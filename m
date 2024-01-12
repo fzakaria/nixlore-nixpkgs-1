@@ -1,52 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komikku: 1.33.0 -> 1.34.2
-Date: Fri, 12 Jan 2024 16:45:10 +0000
-Message-ID: <280506.c1889629402@nixpkgs.nixlore.dev>
-In-Reply-To: <280506@nixpkgs.nixlore.dev>
-References: <280506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: fix evaluation if !stdenv.cc.hasCC
+Date: Fri, 12 Jan 2024 16:49:20 +0000
+Message-ID: <280537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280506#issuecomment-1889629402
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280537
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm struggling to reproduce this error building locally with `nix-build` as it compiles just fine with a working binary, but `nixpkgs-review` is returning the following error while building `pure-protobuf`:
-```python
-Traceback (most recent call last):
-  File "/nix/store/9c3airl0wm4q5pm70r8b2nv137aykvy7-python3.11-pyproject-hooks-1.0.0/lib/python3.11/site-packages/pyproject_hooks/_impl.py>
-    raise BackendUnavailable(data.get('traceback', ''))
-pyproject_hooks._impl.BackendUnavailable: Traceback (most recent call last):
-  File "/nix/store/9c3airl0wm4q5pm70r8b2nv137aykvy7-python3.11-pyproject-hooks-1.0.0/lib/python3.11/site-packages/pyproject_hooks/_in_proc>
-    obj = import_module(mod_path)
-          ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/asiphbpiy2gmidfm3xbwcikayhs66289-python3-3.11.7/lib/python3.11/importlib/__init__.py", line 126, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-ModuleNotFoundError: No module named 'poetry_dynamic_versioning'
+stdenv.cc may throw, e.g. in the case of pkgsCross.ghcjs where we must not force it for the purpose of attribute accessing (`or` doesn't implicitly tryEval…).
 
-ERROR Backend 'poetry_dynamic_versioning.backend' is not available.
-error: builder for '/nix/store/q2z4ac1g9w37rfsd4wflj58rxmlpklrz-python3.11-pure-protobuf-3.0.0.drv' failed with exit code 1;
-       last 10 log lines:
-       >   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
-       >   File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-       >   File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-       >   File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-       >   File "<frozen importlib._bootstrap>", line 1140, in _find_and_load_unlocked
-       > ModuleNotFoundError: No module named 'poetry_dynamic_versioning'
-       >
-       > ERROR Backend 'poetry_dynamic_versioning.backend' is not available.
-       For full logs, run 'nix log /nix/store/q2z4ac1g9w37rfsd4wflj58rxmlpklrz-python3.11-pure-protobuf-3.0.0.drv'.
-error: 1 dependencies of derivation '/nix/store/0qm561rnvz3dcj1wdnkb1isrnfknihvh-komikku-1.34.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/s0x6j0hlzgzb31my42kf2595pr0862hk-review-shell.drv' failed to build
-```
+Regression introduced in 1a5bd697adecf27385b69352485baa52a6e02fe9.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280537
+base-commit: 628a17e514b7fba3f2da43e9e298c1fc01cabeb2

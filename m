@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdt-language-server: move to `pkgs/by-name`, set `passthru.updateScript`
-Date: Fri, 12 Jan 2024 19:58:01 +0000
-Message-ID: <280251.c1889875691@nixpkgs.nixlore.dev>
-In-Reply-To: <280251@nixpkgs.nixlore.dev>
-References: <280251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2p: enable aarch64-linux platform
+Date: Fri, 12 Jan 2024 19:59:01 +0000
+Message-ID: <280510.merged.1705089541@nixpkgs.nixlore.dev>
+In-Reply-To: <280510@nixpkgs.nixlore.dev>
+References: <280510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280251#issuecomment-1889875691
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280510
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main point of my PR is to add an update script, which doesn't conflict with the other PR, so I can just cut out the other changes 👍
+Merged into master as bff44df27228a1bbb9f9c85fd8d1dae64baaa613.

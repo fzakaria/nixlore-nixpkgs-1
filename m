@@ -1,8 +1,8 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lldb: unable to debug executable on macOS
-Date: Fri, 12 Jan 2024 19:37:43 +0000
-Message-ID: <277958.closed.1705088263@nixpkgs.nixlore.dev>
+Date: Fri, 12 Jan 2024 19:44:21 +0000
+Message-ID: <277958.closed.1705088661@nixpkgs.nixlore.dev>
 In-Reply-To: <277958@nixpkgs.nixlore.dev>
 References: <277958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

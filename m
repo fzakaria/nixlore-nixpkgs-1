@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] {libedit,sharutils}: move env vars to `env.*`
-Date: Sat, 13 Jan 2024 06:39:10 +0000
-Message-ID: <280665.rc1451323686@nixpkgs.nixlore.dev>
-In-Reply-To: <280665.patch.d0f90d9ca792@nixpkgs.nixlore.dev>
-References: <280665@nixpkgs.nixlore.dev> <280665.patch.d0f90d9ca792@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 06:41:18 +0000
+Message-ID: <280665.rc1451340596@nixpkgs.nixlore.dev>
+In-Reply-To: <280665.rc1451323686@nixpkgs.nixlore.dev>
+References: <280665@nixpkgs.nixlore.dev> <280665.rc1451323686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280665#discussion_r1451323686
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280665#discussion_r1451340596
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if (stdenv.targetPlatform.isMusl && stdenv.cc.isClang)
 > +    then "-D__STDC_ISO_10646__=201103L" else "";
 
-```suggestion
-    lib.optionalString (stdenv.targetPlatform.isMusl && stdenv.cc.isClang)
-      "-D__STDC_ISO_10646__=201103L";
-```
+That's the function I was looking for, thank you!

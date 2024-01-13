@@ -1,15 +1,17 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin-ffmpeg fails to build: Unknown option "--enable-libaribcaption".
-Date: Sat, 13 Jan 2024 14:38:08 +0000
-Message-ID: <280645.c1890475362@nixpkgs.nixlore.dev>
-In-Reply-To: <280645@nixpkgs.nixlore.dev>
-References: <280645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pip-audit: 2.6.3 -> 2.7.0
+Date: Sat, 13 Jan 2024 14:39:53 +0000
+Message-ID: <280691.r1820026870@nixpkgs.nixlore.dev>
+In-Reply-To: <280691@nixpkgs.nixlore.dev>
+References: <280691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280645#issuecomment-1890475362
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280691#pullrequestreview-1820026870
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Atemu sadly my fix doesn't seem to work. I'm not sure why but I think we'll need to override withAribcaption in jellyfin-ffmpeg.
+Approved.
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

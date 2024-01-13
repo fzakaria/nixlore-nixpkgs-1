@@ -1,43 +1,31 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeimage: mark with knownVulnerabilties
-Date: Sat, 13 Jan 2024 23:23:19 +0000
-Message-ID: <280835.patch.2d9773b7207d@nixpkgs.nixlore.dev>
-In-Reply-To: <280835@nixpkgs.nixlore.dev>
-References: <280835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modprobed-db: init at 2.46
+Date: Sat, 13 Jan 2024 23:24:28 +0000
+Message-ID: <280831.rc1451620442@nixpkgs.nixlore.dev>
+In-Reply-To: <280831.patch.08c9ea860679@nixpkgs.nixlore.dev>
+References: <280831@nixpkgs.nixlore.dev> <280831.patch.08c9ea860679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280835/commits/2d9773b7207dba3307f3fc8dcf63017d9212a9df
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280831#discussion_r1451620442
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/freeimage/default.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+> diff --git a/pkgs/by-name/mo/modprobed-db/package.nix b/pkgs/by-name/mo/modprobed-db/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/graysky2/modprobed-db";
+> +    description = "Useful utility for users wishing to build a minimal kernel via a make localmodconfig";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ NotAShelf ];
+> +    mainProgram = pname;
 
-diff --git a/pkgs/development/libraries/freeimage/default.nix b/pkgs/development/libraries/freeimage/default.nix
-index de1b616fc20a..245ea93f63e4 100644
---- a/pkgs/development/libraries/freeimage/default.nix
-+++ b/pkgs/development/libraries/freeimage/default.nix
-@@ -72,6 +72,20 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Open Source library for accessing popular graphics image file formats";
-     homepage = "http://freeimage.sourceforge.net/";
-     license = "GPL";
-+    knownVulnerabilities = [
-+      "CVE-2021-33367"
-+      "CVE-2021-40262"
-+      "CVE-2021-40263"
-+      "CVE-2021-40264"
-+      "CVE-2021-40265"
-+      "CVE-2021-40266"
-+
-+      "CVE-2023-47992"
-+      "CVE-2023-47993"
-+      "CVE-2023-47994"
-+      "CVE-2023-47995"
-+      "CVE-2023-47996"
-+    ];
-     maintainers = with lib.maintainers; [viric l-as];
-     platforms = with lib.platforms; unix;
-   };
+https://github.com/NixOS/nixpkgs/pull/278611
+
+```suggestion
+    mainProgram = "modprobed-db";
+```

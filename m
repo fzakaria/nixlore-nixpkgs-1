@@ -1,36 +1,31 @@
-From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
+From: "Paul Grandperrin" <paul.grandperrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Yuzu: create multiplayer service module
-Date: Sat, 13 Jan 2024 13:40:34 +0000
-Message-ID: <280731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] yuzu: add platform aarch64-linux
+Date: Sat, 13 Jan 2024 13:40:35 +0000
+Message-ID: <280731.patch.b4ed7c090436@nixpkgs.nixlore.dev>
+In-Reply-To: <280731@nixpkgs.nixlore.dev>
+References: <280731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280731/commits/b4ed7c0904368f761f5a1141109586857b09fdd7
 X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
-
-I wanted to create a `yuzu-room` for my friends and I, so I created a `yuzu` module, and then I thought why not make it a real thing and upstream it.
-
-There are still some small things that I want to add and polish, but the main code is there.
-
-What do you think?
-
-Some info:
-- the name of the service is `yuzu-multiplayer` but maybe it should be `yuzu` or `yuzu-room`, I really don't know
-- the name of the module is `yuzu`, but same question as before.
-- All settings options can be overridden by values in a secretsFile (sops-nix/agenix), so you can hide the password and token, but also the room_name or port if you wish.
-- values in the secretsFile overrides values from the nix options, would you prefer the other way around?
-- The option descriptions comes from the `yuzu-room --help` itself
-- I stole the sandboxing options from the `factorio` service, I'll probably add a few things
-- i put the module in the `game` directory, should I move it elsewhere?
-- And finally, I tested this on `x86_64-linux` and mostly on `aarch64-linux`, which is why I also added `aarch64-linux` to the platforms of the `yuzu` package.
-
-
-@kira64xyz  @IvarWithoutBones @JoshuaFern @sbruder @K900
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/280731
-base-commit: 488da42dca7f2e5f8d5dde140430fbf79fe06ff9
+ pkgs/applications/emulators/yuzu/mainline.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/emulators/yuzu/mainline.nix b/pkgs/applications/emulators/yuzu/mainline.nix
+index e845603f4cc2..534a22aa5b20 100644
+--- a/pkgs/applications/emulators/yuzu/mainline.nix
++++ b/pkgs/applications/emulators/yuzu/mainline.nix
+@@ -180,7 +180,7 @@ stdenv.mkDerivation(finalAttrs: {
+       Using the early-access branch is recommended if you would like to try out experimental features, with a cost of stability.
+     '';
+     mainProgram = "yuzu";
+-    platforms = [ "x86_64-linux" ];
++    platforms = [ "x86_64-linux" "aarch64-linux"];
+     license = with licenses; [
+       gpl3Plus
+       # Icons

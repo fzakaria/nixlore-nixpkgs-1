@@ -1,33 +1,17 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Sat, 13 Jan 2024 17:54:52 +0000
-Message-ID: <276050.c1890624522@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 17:58:06 +0000
+Message-ID: <276050.r1820077297@nixpkgs.nixlore.dev>
 In-Reply-To: <276050@nixpkgs.nixlore.dev>
 References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1890624522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#pullrequestreview-1820077297
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  15 packages built:
-
-- expidus.file-manager
-- expidus.file-manager.pubcache
-- firmware-updater
-- firmware-updater.pubcache
-- fluffychat
-- fluffychat.pubcache
-- flutter
-- flutter313
-- hover
-- intiface-central
-- intiface-central.pubcache
-- localsend
-- localsend.pubcache
-- yubioath-flutter
-- yubioath-flutter.pubcache
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>

@@ -1,43 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.cyclonedx-python-lib: 5.2.0 -> 6.3.0
-Date: Sat, 13 Jan 2024 08:34:46 +0000
-Message-ID: <280680.patch.8229e1eef2fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] checkov: 3.1.46 -> 3.1.57
+Date: Sat, 13 Jan 2024 08:34:47 +0000
+Message-ID: <280680.patch.cccb38bfc65d@nixpkgs.nixlore.dev>
 In-Reply-To: <280680@nixpkgs.nixlore.dev>
 References: <280680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280680/commits/8229e1eef2fb8177aa9b397f01e6435256e4bd06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280680/commits/cccb38bfc65deac62e0298425de8fc90dfaf1e71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CycloneDX/cyclonedx-python-lib/compare/refs/tags/v5.2.0...v6.3.0
-
-Changelog: https://github.com/CycloneDX/cyclonedx-python-lib/releases/tag/v6.3.0
+Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.57
 ---
- .../python-modules/cyclonedx-python-lib/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/checkov/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-index 097dc806e078..e4bd3686b161 100644
---- a/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-+++ b/pkgs/development/python-modules/cyclonedx-python-lib/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
+index 650f58463823..54e68dd852a2 100644
+--- a/pkgs/development/tools/analysis/checkov/default.nix
++++ b/pkgs/development/tools/analysis/checkov/default.nix
+@@ -5,14 +5,14 @@
  
- buildPythonPackage rec {
-   pname = "cyclonedx-python-lib";
--  version = "5.2.0";
-+  version = "6.3.0";
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "checkov";
+-  version = "3.1.46";
++  version = "3.1.57";
+   pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "CycloneDX";
-     repo = "cyclonedx-python-lib";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xgHS2QRzzn6pSremZ8gO4SZxD3qSea9oKDJv4Tk6+VQ=";
-+    hash = "sha256-Q4mz6qNqR7lkZqb70COBkrXsv0+z5TEC149dnSpzhtI=";
+   src = fetchFromGitHub {
+     owner = "bridgecrewio";
+     repo = "checkov";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-scGZtqAdAjRD0bNq9pWp699I9rxPh2CFP4lCz+1yAZ8=";
++    hash = "sha256-kaGvSIM9aC9gQipk8ik3PxlsmE4f9S6O+/dcJqQzPn4=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -23,8 +23,16 @@ python3.pkgs.buildPythonApplication rec {
+     "bc-detect-secrets"
+     "bc-python-hcl2"
+     "dpath"
++    "igraph"
+     "license-expression"
+     "networkx"
++    "openai"
++    "pycep-parser"
++    "termcolor"
++  ];
++
++  pythonRemoveDeps = [
++    # pythonRelaxDeps doesn't work with that one
+     "pycep-parser"
+   ];
+ 

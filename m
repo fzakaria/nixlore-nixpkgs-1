@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.6.0 -> 2.7.1
-Date: Sat, 13 Jan 2024 19:56:44 +0000
-Message-ID: <273229.merged.1705175804@nixpkgs.nixlore.dev>
-In-Reply-To: <273229@nixpkgs.nixlore.dev>
-References: <273229@nixpkgs.nixlore.dev>
+Subject: Re: Apparmor service fails to start after nixos-rebuild switch
+Date: Sat, 13 Jan 2024 22:14:02 +0000
+Message-ID: <273164.closed.1705184042@nixpkgs.nixlore.dev>
+In-Reply-To: <273164@nixpkgs.nixlore.dev>
+References: <273164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273229
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273164
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2284e61bd9df081fb2d4cc162b1d6b3d9752b02d.
+Closed.

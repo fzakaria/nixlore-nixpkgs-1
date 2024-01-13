@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix issues when using `--target-host`
-Date: Sat, 13 Jan 2024 17:52:57 +0000
-Message-ID: <277642.merged.1705168377@nixpkgs.nixlore.dev>
-In-Reply-To: <277642@nixpkgs.nixlore.dev>
-References: <277642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/c2fmzq-server: allow multiple freeform settings
+Date: Sat, 13 Jan 2024 20:09:48 +0000
+Message-ID: <277783.c1890756116@nixpkgs.nixlore.dev>
+In-Reply-To: <277783@nixpkgs.nixlore.dev>
+References: <277783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277642
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277783#issuecomment-1890756116
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 221ad6d7ff2ee75bd062b8425c3c42e8353e4712.
+@ofborg test c2fmzq

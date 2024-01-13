@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-4_4: 4.4.25 -> 4.4.27
-Date: Sat, 13 Jan 2024 19:38:29 +0000
-Message-ID: <280773.r1820087766@nixpkgs.nixlore.dev>
-In-Reply-To: <280773@nixpkgs.nixlore.dev>
-References: <280773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.22 -> 5.0.23
+Date: Sat, 13 Jan 2024 19:38:34 +0000
+Message-ID: <280772.r1820087776@nixpkgs.nixlore.dev>
+In-Reply-To: <280772@nixpkgs.nixlore.dev>
+References: <280772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280773#pullrequestreview-1820087766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280772#pullrequestreview-1820087776
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

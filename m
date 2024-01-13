@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tormeh" <tormeh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-web: 0.1.0 -> 0.2.0
-Date: Fri, 12 Jan 2024 19:10:07 +0000
-Message-ID: <269716.c1889815421@nixpkgs.nixlore.dev>
-In-Reply-To: <269716@nixpkgs.nixlore.dev>
-References: <269716@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: popsicle
+Date: Sat, 13 Jan 2024 02:58:08 +0000
+Message-ID: <269914.c1890270970@nixpkgs.nixlore.dev>
+In-Reply-To: <269914@nixpkgs.nixlore.dev>
+References: <269914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716#issuecomment-1889815421
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269914#issuecomment-1890270970
+X-GitHub-Login: tormeh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #280560
+A new release is out that fixes the build failure. Just need to upgrade popsicle to the new version.
+https://github.com/pop-os/popsicle/releases/tag/1.3.3

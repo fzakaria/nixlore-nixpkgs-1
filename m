@@ -1,30 +1,30 @@
-From: "Arne Keller" <arne.keller@posteo.de>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] re-trigger CI (to be squash)
-Date: Sat, 13 Jan 2024 00:45:21 +0000
-Message-ID: <280623.patch.23c1a35763e1@nixpkgs.nixlore.dev>
-In-Reply-To: <280623@nixpkgs.nixlore.dev>
-References: <280623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edcas-client: init at 0.2.6
+Date: Sat, 13 Jan 2024 00:46:03 +0000
+Message-ID: <280601.rc1451057029@nixpkgs.nixlore.dev>
+In-Reply-To: <280601.patch.1eb69c32348f@nixpkgs.nixlore.dev>
+References: <280601@nixpkgs.nixlore.dev> <280601.patch.1eb69c32348f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280623/commits/23c1a35763e167d503a960ccaa41517734b8274c
-X-GitHub-Login: Fresheyeball
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280601#discussion_r1451057029
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/build-npm-package/hooks/npm-config-hook.sh              | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ed/edcas-client/package.nix b/pkgs/by-name/ed/edcas-client/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +
+> +  postFixup = ''
+> +    patchelf --set-rpath "${lib.makeLibraryPath rpathLibs}:$(patchelf --print-rpath $out/bin/edcas-client)" $out/bin/edcas-client
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/etc/ $out/usr/share $out/graphics/logo
+> +    install -Dm644 $src/graphics/logo/edcas_128.png $src/graphics/logo/edcas.png "$out/graphics/logo"
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-index 6b2866b1a0ff..85464051d90d 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-@@ -82,6 +82,7 @@ npmConfigHook() {
-     fi
- 
-     echo "Setting npm_config_cache to $cachePath..."
-+    # do not modify .npmrc
-     export npm_config_cache="$cachePath"
-     export npm_config_offline="true"
-     export npm_config_progress="false"
+```suggestion
+    install -D -m 644 $src/graphics/logo/edcas_128.png $out/share/icons/hicolor/128x128/apps/edcas.png
+```
+Also, consider adding a `.desktop` file (using `copyDesktopItems` and `makeDesktopItem`)

@@ -1,23 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamrip: init at 2.0.5
-Date: Sat, 13 Jan 2024 14:35:05 +0000
-Message-ID: <280725.c1890474775@nixpkgs.nixlore.dev>
-In-Reply-To: <280725@nixpkgs.nixlore.dev>
-References: <280725@nixpkgs.nixlore.dev>
+Subject: Re: FISH: not recognize programs.fish.enable when shell = pkgs.fish; is set to a different file
+Date: Sat, 13 Jan 2024 14:35:07 +0000
+Message-ID: <280726.c1890474784@nixpkgs.nixlore.dev>
+In-Reply-To: <280726@nixpkgs.nixlore.dev>
+References: <280726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280725#issuecomment-1890474775
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280726#issuecomment-1890474784
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2 packages built:
-streamrip streamrip.dist
-```
-rip shows help ok, but when trying to download something from soundcloud I get
+> ./home-manager/shells/fish/default.nix
 
-```
-Exception: FFmpeg must be installed.
-```
+Oh. Do you mean outside `home-manager.users.${username} = { pkgs, ...}: {` block?

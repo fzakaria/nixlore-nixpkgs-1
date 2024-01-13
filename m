@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pegasus: update unstable-2023-05-22 -> unstable-2023-12-05
-Date: Sat, 13 Jan 2024 06:41:05 +0000
-Message-ID: <277929.merged.1705128065@nixpkgs.nixlore.dev>
-In-Reply-To: <277929@nixpkgs.nixlore.dev>
-References: <277929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
+Date: Sat, 13 Jan 2024 11:23:57 +0000
+Message-ID: <277565.c1890423297@nixpkgs.nixlore.dev>
+In-Reply-To: <277565@nixpkgs.nixlore.dev>
+References: <277565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277929
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#issuecomment-1890423297
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ee435ca57d1fee90239e914ac41202343c23ada.
+Is there any reason why this hasn't been merged yet?

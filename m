@@ -1,17 +1,15 @@
-From: "kloenk" <kloenk@users.noreply.github.com>
+From: "starzation" <starzation@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Fri, 12 Jan 2024 20:14:15 +0000
-Message-ID: <272029.r1818979388@nixpkgs.nixlore.dev>
-In-Reply-To: <272029@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-png: init at unstable-2023-09-09
+Date: Sat, 13 Jan 2024 11:41:47 +0000
+Message-ID: <272001.c1890427117@nixpkgs.nixlore.dev>
+In-Reply-To: <272001@nixpkgs.nixlore.dev>
+References: <272001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#pullrequestreview-1818979388
-X-GitHub-Login: kloenk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272001#issuecomment-1890427117
+X-GitHub-Login: starzation
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kloenk <kloenk@users.noreply.github.com>
+@ofborg build hareThirdParty.hare-png

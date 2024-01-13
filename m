@@ -1,19 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia `withPackages` fails with packages outside of registry
-Date: Sat, 13 Jan 2024 02:41:10 +0000
-Message-ID: <279853.c1890266068@nixpkgs.nixlore.dev>
-In-Reply-To: <279853@nixpkgs.nixlore.dev>
-References: <279853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] netexec: fix packaging
+Date: Sat, 13 Jan 2024 03:06:32 +0000
+Message-ID: <279879.c1890273292@nixpkgs.nixlore.dev>
+In-Reply-To: <279879@nixpkgs.nixlore.dev>
+References: <279879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279853#issuecomment-1890266068
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279879#issuecomment-1890273292
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could be solved by adding the necessary information from the `packageOverride` derivation to the registry if it doesn't exist in the General registry?
+I fixed one last issue in `asn1tools` that also seems to be from recent changes in `master`.
 
-Hmm, that is likely what we'll have to do, because otherwise Julia would have to make network calls to get the dependency information for `CellFishing.jl`. This might add some additional IFD to the process.
-
-This definitely makes sense as an enhancement issue. It'll take me a little while to get to it, but if you want it soon I can help point you towards implementing it.
+And also did some additional changes in the `netexec` package, and it should build successfully.

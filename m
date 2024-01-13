@@ -1,55 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] virglrenderer: 1.0.0 -> 1.0.1
-Date: Sat, 13 Jan 2024 09:28:36 +0000
-Message-ID: <280695.patch.eb316dd80dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <280695@nixpkgs.nixlore.dev>
-References: <280695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aionotion: 2023.11.0 -> 2023.12.0
+Date: Sat, 13 Jan 2024 09:29:57 +0000
+Message-ID: <280681.c1890393743@nixpkgs.nixlore.dev>
+In-Reply-To: <280681@nixpkgs.nixlore.dev>
+References: <280681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280695/commits/eb316dd80dbf8576c7ce68154291d79716df1a7c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280681#issuecomment-1890393743
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/virgl/virglrenderer/-/tags/1.0.1
----
- .../development/libraries/virglrenderer/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 280681` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/virglrenderer/default.nix b/pkgs/development/libraries/virglrenderer/default.nix
-index f64de57fcb89..fa67cbb7edd7 100644
---- a/pkgs/development/libraries/virglrenderer/default.nix
-+++ b/pkgs/development/libraries/virglrenderer/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchurl, meson, ninja, pkg-config, python3
--, libGLU, libepoxy, libX11, libdrm, mesa
-+, libGLU, libepoxy, libX11, libdrm, mesa, gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "virglrenderer";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchurl {
-     url = "https://gitlab.freedesktop.org/virgl/virglrenderer/-/archive/${version}/virglrenderer-${version}.tar.bz2";
--    hash = "sha256-KMGPP2MeuATHFXKr5oW9HuFOMmmYpmkVLvMvQi0cEdg=";
-+    hash = "sha256-U8uPrdCPUmDuV4M/wkiFZUgUOLx6jjTz4RTRLMnZ25o=";
-   };
- 
-   separateDebugInfo = true;
-@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ meson ninja pkg-config python3 ];
- 
-+  passthru = {
-+    updateScript = gitUpdater {
-+      url = "https://gitlab.freedesktop.org/virgl/virglrenderer.git";
-+      rev-prefix = "virglrenderer-";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "A virtual 3D GPU library that allows a qemu guest to use the host GPU for accelerated 3D rendering";
-     homepage = "https://virgil3d.github.io/";
+  2 packages built:
+
+- python311Packages.aionotion
+- python311Packages.aionotion.dist

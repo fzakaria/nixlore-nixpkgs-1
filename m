@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cyclonedx-python: 0.4.3 -> 3.11.7
-Date: Sat, 13 Jan 2024 08:51:03 +0000
-Message-ID: <280683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyclonedx-python: 0.4.3 -> 3.11.7
+Date: Sat, 13 Jan 2024 08:51:04 +0000
+Message-ID: <280683.patch.d6b39f188772@nixpkgs.nixlore.dev>
+In-Reply-To: <280683@nixpkgs.nixlore.dev>
+References: <280683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280683/commits/d6b39f188772eac46aa0ce4a5859c4542970e2e3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,95 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/CycloneDX/cyclonedx-python/compare/refs/tags/v0.4.3...v3.11.7
 
 Changelog: https://github.com/CycloneDX/cyclonedx-python/releases/tag/v3.11.7
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/cyclonedx-python/default.nix | 56 +++++++++++++-------
+ 1 file changed, 37 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280683
-base-commit: 9b19f5e77dd906cb52dade0b7bd280339d2a1f3d
+diff --git a/pkgs/tools/misc/cyclonedx-python/default.nix b/pkgs/tools/misc/cyclonedx-python/default.nix
+index 8284035c99e1..fa5be39000af 100644
+--- a/pkgs/tools/misc/cyclonedx-python/default.nix
++++ b/pkgs/tools/misc/cyclonedx-python/default.nix
+@@ -1,37 +1,54 @@
+ { lib
+-, python3
+ , fetchFromGitHub
++, python3
+ }:
++
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++
++      # Requires 'cyclonedx-python-lib = ">= 2.0.0, < 4.0.0"'
++      cyclonedx-python-lib = super.cyclonedx-python-lib.overridePythonAttrs (oldAttrs: rec {
++        version = "3.1.5";
++        src = fetchFromGitHub {
++          owner = "CycloneDX";
++          repo = "cyclonedx-python-lib";
++          rev = "refs/tags/v${version}";
++          hash = "sha256-4lA8OdmvQD94jTeDf+Iz7ZyEQ9fZzCxnXQG9Ir8FKhk=";
++        };
++      });
++    };
++  };
++in
++with py.pkgs;
++
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cyclonedx-python";
+-  version = "0.4.3";
++  version = "3.11.7";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CycloneDX";
+     repo = "cyclonedx-python";
+-    rev = "v${version}";
+-    sha256 = "BvG4aWBMsllW2L4lLsiRFUCPjgoDpHxN49fsUFdg7tQ=";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-jU/0FkQCyph59TnEE+lckJXsU9whfvWp7dkdfzprYw8=";
+   };
+ 
+-  # They pin versions for exact version numbers because "A bill-of-material such
+-  # as CycloneDX expects exact version numbers" -- but that's unnecessary with
+-  # Nix.
+-  preBuild = ''
+-    sed "s@==.*'@'@" -i setup.py
+-  '';
++  nativeBuildInputs = with py.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with py.pkgs; [
++    chardet
++    cyclonedx-python-lib
+     packageurl-python
+-    requests
+-    xmlschema
++    pip-requirements-parser
+     setuptools
+-    requirements-parser
+-    packaging
+-    chardet
+-    jsonschema
++    toml
+   ];
+ 
+-  # the tests want access to the cyclonedx binary
++  # The tests want access to the cyclonedx binary
+   doCheck = false;
+ 
+   pythonImportsCheck = [
+@@ -41,8 +58,9 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Creates CycloneDX Software Bill of Materials (SBOM) from Python projects";
+     homepage = "https://github.com/CycloneDX/cyclonedx-python";
++    changelog = "https://github.com/CycloneDX/cyclonedx-python/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+     mainProgram = "cyclonedx-py";
+   };
+ }

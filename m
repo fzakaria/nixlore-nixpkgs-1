@@ -1,17 +1,15 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
-Date: Sat, 13 Jan 2024 14:23:43 +0000
-Message-ID: <280539.c1890472270@nixpkgs.nixlore.dev>
-In-Reply-To: <280539@nixpkgs.nixlore.dev>
-References: <280539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modemmanager: Add qmicli and mbimcli when using fccUnlockScripts
+Date: Sat, 13 Jan 2024 14:45:06 +0000
+Message-ID: <280472.c1890477245@nixpkgs.nixlore.dev>
+In-Reply-To: <280472@nixpkgs.nixlore.dev>
+References: <280472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539#issuecomment-1890472270
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280472#issuecomment-1890477245
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, after a confusing moment, I've realised that at least under some circumstances, the a/b shortcuts do work. `j/k` and `up/down` do appear to work! There was definitely a moment where a/b did not work but I can't seem to reproduce that now :thinking:. I'll update the issue body.
-
-`nix run .#jupyter` on `2b4e2bf1883f` and `39bd27fd2e71dbcf87efdb675500496fa3cd2633` in nixpkgs seems to be enough to reproduce the issue.
+This seems like reasonable change, and what's expected here based on upstream docs. Thanks!

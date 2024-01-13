@@ -1,45 +1,46 @@
 From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] kondo: 0.7 -> 0.8
-Date: Sat, 13 Jan 2024 20:02:56 +0000
-Message-ID: <280803.patch.b4d7d18fa5d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] jujutsu: 0.11.0 -> 0.12.0
+Date: Sat, 13 Jan 2024 20:02:57 +0000
+Message-ID: <280803.patch.0608418011dc@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/b4d7d18fa5d17c775ffb387b7a5038b704e59dc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/0608418011dc3600674d8ed794971fbac49840d6
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tbillington/kondo/compare/v0.7...v0.8
+Diff: https://github.com/martinvonz/jj/compare/v0.11.0...v0.12.0
+Changelog: https://github.com/martinvonz/jj/blob/v0.12.0/CHANGELOG.md
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit ee91c1cd8688368997eeb6f6cc6534f4601649ad)
+(cherry picked from commit 6aa4df08f3ebed6f31bcc13c06d71e2addbae291)
 ---
- pkgs/applications/misc/kondo/default.nix | 6 +++---
+ pkgs/applications/version-management/jujutsu/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/kondo/default.nix b/pkgs/applications/misc/kondo/default.nix
-index 7c1f52f81eec..c210c257cc53 100644
---- a/pkgs/applications/misc/kondo/default.nix
-+++ b/pkgs/applications/misc/kondo/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/version-management/jujutsu/default.nix b/pkgs/applications/version-management/jujutsu/default.nix
+index a4e68c190ae1..cd6515c67eac 100644
+--- a/pkgs/applications/version-management/jujutsu/default.nix
++++ b/pkgs/applications/version-management/jujutsu/default.nix
+@@ -20,16 +20,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "kondo";
--  version = "0.7";
-+  version = "0.8";
+   pname = "jujutsu";
+-  version = "0.11.0";
++  version = "0.12.0";
  
    src = fetchFromGitHub {
-     owner = "tbillington";
-     repo = pname;
+     owner = "martinvonz";
+     repo = "jj";
      rev = "v${version}";
--    sha256 = "sha256-m00zRNnryty96+pmZ2/ZFk61vy7b0yiWpomWzAHUAMk=";
-+    hash = "sha256-OqOmOujnyLTqwzNvLWudQi+xa5v37JTtyUXaItnpnfs=";
+-    hash = "sha256-yEW7+0MnJlW0WeZ6UItaCDrihPLA52mLcu15tJwZx9w=";
++    hash = "sha256-9m8GmVIZgHETkemzElXOfVxaZlzJwZaT2sJcTU7vZ2g=";
    };
  
--  cargoHash = "sha256-hG4bvcGYNwdNX9Wsdw30i3a3Ttxud+quNZpolgVKXQE=";
-+  cargoHash = "sha256-WF4GHj/5VYrTUh1E3t29zbpSLjJ6g7RWVpLYqg9msZg=";
+-  cargoHash = "sha256-xA9SDq1Kc0u8qFEPFFCic9uwE2Y/BXJzUHBCs1Czxtw=";
++  cargoHash = "sha256-g1gdFGj0nzczR2yyjCdjpCGtFlmX7yrdAQIa3sQRATg=";
  
-   meta = with lib; {
-     description = "Save disk space by cleaning unneeded files from software projects";
+   cargoBuildFlags = [ "--bin" "jj" ]; # don't install the fake editors
+   useNextest = true; # nextest is the upstream integration framework

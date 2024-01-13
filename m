@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.yesoreyeram-infinity-datasource: init at 2.0.0
-Date: Fri, 24 Nov 2023 09:02:27 +0000
-Message-ID: <264566.c1825346566@nixpkgs.nixlore.dev>
-In-Reply-To: <264566@nixpkgs.nixlore.dev>
-References: <264566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mono: use strictDeps
+Date: Sat, 13 Jan 2024 21:19:12 +0000
+Message-ID: <264569.merged.1705180752@nixpkgs.nixlore.dev>
+In-Reply-To: <264569@nixpkgs.nixlore.dev>
+References: <264569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264566#issuecomment-1825346566
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264569
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/2960
+Merged into master as 8282c5844d6e9a7c3faafa07a9716f08e2431c7f.

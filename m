@@ -1,39 +1,39 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "ThyMYthOS" <ThyMYthOS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] llvmPackages_{16,17,git}.lldb: tell cc-wrapper about libclang*.so
-Date: Sat, 13 Jan 2024 20:03:59 +0000
-Message-ID: <280803.patch.d371649f7f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] fastnetmon-advanced: 2.0.353 -> 2.0.356 (#278685)
+Date: Sat, 13 Jan 2024 20:04:00 +0000
+Message-ID: <280803.patch.78d984110fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/d371649f7f773c29a93be526cbc7da8c84b708ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/78d984110fe623f3a8322780ea64df266c67a902
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It appears that LLVM's build system no longer sets the executable's
-rpath to include the faux resource root we pass in, so we need to make
-sure cc-wrapper does this.
+(cherry picked from commit e2505c88ae8d7ca3786b9342bbc7eff6a1df6afa)
 
-(cherry picked from commit 3c049266e7ae0110e49d9cd7a618b0dc82f9845e)
+Co-authored-by: Yureka <yuka@yuka.dev>
 ---
- pkgs/development/compilers/llvm/common/lldb.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/servers/fastnetmon-advanced/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-index 2444c1795a78..3ab71a8d3e9d 100644
---- a/pkgs/development/compilers/llvm/common/lldb.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb.nix
-@@ -69,6 +69,11 @@ stdenv.mkDerivation (rec {
-     libedit
-     libxml2
-     libllvm
-+  ] ++ lib.optionals (lib.versionAtLeast release_version "16") [
-+    # Starting with LLVM 16, the resource dir patch is no longer enough to get
-+    # libclang into the rpath of the lldb executables. By putting it into
-+    # buildInputs cc-wrapper will set up rpath correctly for us.
-+    (lib.getLib libclang)
-   ] ++ lib.optionals stdenv.isDarwin [
-     darwin.libobjc
-     darwin.apple_sdk.libs.xpc
+diff --git a/pkgs/servers/fastnetmon-advanced/default.nix b/pkgs/servers/fastnetmon-advanced/default.nix
+index 0a06d7b17c3f..33a86a702e06 100644
+--- a/pkgs/servers/fastnetmon-advanced/default.nix
++++ b/pkgs/servers/fastnetmon-advanced/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fastnetmon-advanced";
+-  version = "2.0.353";
++  version = "2.0.356";
+ 
+   src = fetchurl {
+     url = "https://repo.fastnetmon.com/fastnetmon_ubuntu_jammy/pool/fastnetmon/f/fastnetmon/fastnetmon_${version}_amd64.deb";
+-    hash = "sha256-EkZlQL/rb5x+6apV0nZ4Ay6hUEPifPCZF6CQaxKSWuM=";
++    hash = "sha256-M89joml07KoiarET2Z2oR26draITLBd4kHIz0VNzTKM=";
+   };
+ 
+   nativeBuildInputs = [

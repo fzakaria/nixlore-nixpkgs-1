@@ -1,15 +1,15 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3 documentation fix
-Date: Sat, 13 Jan 2024 11:14:55 +0000
-Message-ID: <278599.closed.1705144495@nixpkgs.nixlore.dev>
-In-Reply-To: <278599@nixpkgs.nixlore.dev>
-References: <278599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mos: init at 3.4.1
+Date: Sat, 13 Jan 2024 13:57:51 +0000
+Message-ID: <278645.merged.1705154271@nixpkgs.nixlore.dev>
+In-Reply-To: <278645@nixpkgs.nixlore.dev>
+References: <278645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278599
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278645
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 69607d93079cf505adbe3abd442ba6b7940c34d4.

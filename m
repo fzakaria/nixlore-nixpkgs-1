@@ -1,15 +1,100 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ory: init at 0.3.1
-Date: Sat, 13 Jan 2024 12:32:02 +0000
-Message-ID: <280463.c1890440987@nixpkgs.nixlore.dev>
-In-Reply-To: <280463@nixpkgs.nixlore.dev>
-References: <280463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: 3.3.117 -> 3.3.118
+Date: Sat, 13 Jan 2024 12:41:57 +0000
+Message-ID: <280178.c1890443394@nixpkgs.nixlore.dev>
+In-Reply-To: <280178@nixpkgs.nixlore.dev>
+References: <280178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280463#issuecomment-1890440987
-X-GitHub-Login: nevivurn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280178#issuecomment-1890443394
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this case, I think the other PR is in better shape. Once it gets merged, you could update this PR or open another one to make the 0.2.2 -> 0.3.1 upgrade.
+Deep breath..
+
+CVE-2023-32650
+CVE-2023-34087
+CVE-2023-34436
+CVE-2023-35004
+CVE-2023-35057
+CVE-2023-35128
+CVE-2023-35702
+CVE-2023-35703
+CVE-2023-35704
+CVE-2023-35955
+CVE-2023-35956
+CVE-2023-35957
+CVE-2023-35958
+CVE-2023-35959
+CVE-2023-35960
+CVE-2023-35961
+CVE-2023-35962
+CVE-2023-35963
+CVE-2023-35964
+CVE-2023-35969
+CVE-2023-35970
+CVE-2023-35989
+CVE-2023-35992
+CVE-2023-35994
+CVE-2023-35995
+CVE-2023-35996
+CVE-2023-35997
+CVE-2023-36746
+CVE-2023-36747
+CVE-2023-36861
+CVE-2023-36864
+CVE-2023-36915
+CVE-2023-36916
+CVE-2023-37282
+CVE-2023-37416
+CVE-2023-37417
+CVE-2023-37418
+CVE-2023-37419
+CVE-2023-37420
+CVE-2023-37442
+CVE-2023-37443
+CVE-2023-37444
+CVE-2023-37445
+CVE-2023-37446
+CVE-2023-37447
+CVE-2023-37573
+CVE-2023-37574
+CVE-2023-37575
+CVE-2023-37576
+CVE-2023-37577
+CVE-2023-37578
+CVE-2023-37921
+CVE-2023-37922
+CVE-2023-37923
+CVE-2023-38583
+CVE-2023-38618
+CVE-2023-38619
+CVE-2023-38620
+CVE-2023-38621
+CVE-2023-38622
+CVE-2023-38623
+CVE-2023-38648
+CVE-2023-38649
+CVE-2023-38650
+CVE-2023-38651
+CVE-2023-38652
+CVE-2023-38653
+CVE-2023-38657
+CVE-2023-39234
+CVE-2023-39235
+CVE-2023-39270
+CVE-2023-39271
+CVE-2023-39272
+CVE-2023-39273
+CVE-2023-39274
+CVE-2023-39275
+CVE-2023-39316
+CVE-2023-39317
+CVE-2023-39413
+CVE-2023-39414
+CVE-2023-39443
+CVE-2023-39444
+
+All of the above claim to be fixed by 3.3.118

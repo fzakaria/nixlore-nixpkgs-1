@@ -1,49 +1,147 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgrep: 1.1 -> 1.3
-Date: Sat, 13 Jan 2024 01:21:16 +0000
-Message-ID: <280629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgrep: 1.1 -> 1.3
+Date: Sat, 13 Jan 2024 01:21:17 +0000
+Message-ID: <280629.patch.93254942b176@nixpkgs.nixlore.dev>
+In-Reply-To: <280629@nixpkgs.nixlore.dev>
+References: <280629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280629/commits/93254942b176faa04a0aba56defa3b5b03a39894
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/zeux/qgrep/releases/tag/v1.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qg/qgrep/package.nix | 53 +++++++++++++++++++++++++++++++
+ pkgs/tools/text/qgrep/default.nix | 45 --------------------------
+ pkgs/top-level/all-packages.nix   |  4 ---
+ 3 files changed, 53 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/by-name/qg/qgrep/package.nix
+ delete mode 100644 pkgs/tools/text/qgrep/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280629
-base-commit: 39673b228b72db7604c7930d5234dc010b809a99
+diff --git a/pkgs/by-name/qg/qgrep/package.nix b/pkgs/by-name/qg/qgrep/package.nix
+new file mode 100644
+index 000000000000..57f7d0088d65
+--- /dev/null
++++ b/pkgs/by-name/qg/qgrep/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, darwin
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qgrep";
++  version = "1.3";
++
++  src = fetchFromGitHub {
++    owner = "zeux";
++    repo = "qgrep";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    hash = "sha256-TeXOzfb1Nu6hz9l6dXGZY+xboscPapKm0Z264hv1Aww=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/zeux/qgrep/commit/8810ab153ec59717a5d7537b3e7812c01cd80848.patch";
++      hash = "sha256-lCMvpuLZluT6Rw8RFZ2uY9bffPBoq6sRVWYLUmeXfOg=";
++    })
++  ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreServices
++    darwin.apple_sdk.frameworks.CoreFoundation
++  ];
++
++  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [
++    "-Wno-error=unused-command-line-argument"
++    "-Wno-error=unqualified-std-cast-call"
++  ]);
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 qgrep $out/bin/qgrep
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Fast regular expression grep for source code with incremental index updates";
++    homepage = "https://github.com/zeux/qgrep";
++    license = licenses.mit;
++    maintainers = [ maintainers.yrashk ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/tools/text/qgrep/default.nix b/pkgs/tools/text/qgrep/default.nix
+deleted file mode 100644
+index 7db56539bf2e..000000000000
+--- a/pkgs/tools/text/qgrep/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, CoreServices, CoreFoundation, fetchpatch }:
+-
+-stdenv.mkDerivation rec {
+-  version = "1.1";
+-  pname = "qgrep";
+-
+-  src = fetchFromGitHub {
+-    owner = "zeux";
+-    repo = "qgrep";
+-    rev = "v${version}";
+-    sha256 = "046ccw34vz2k5jn6gyxign5gs2qi7i50jy9b74wqv7sjf5zayrh0";
+-    fetchSubmodules = true;
+-  };
+-
+-  patches = lib.optionals stdenv.isDarwin [
+-    (fetchpatch {
+-      url = "https://github.com/zeux/qgrep/commit/21c4d1a5ab0f0bdaa0b5ca993c1315c041418cc6.patch";
+-      sha256 = "0wpxzrd9pmhgbgby17vb8279xwvkxfdd99gvv7r74indgdxqg7v8";
+-    })
+-  ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ CoreServices CoreFoundation ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
+-    # Needed with GCC 12 but breaks on darwin (with clang) or older gcc
+-    "-Wno-error=mismatched-new-delete"
+-  ]);
+-
+-  postPatch = lib.optionalString stdenv.isAarch64 ''
+-    substituteInPlace Makefile \
+-      --replace "-msse2" "" --replace "-DUSE_SSE2" ""
+-  '';
+-
+-  installPhase = ''
+-    install -Dm755 qgrep $out/bin/qgrep
+-  '';
+-
+-  meta = with lib; {
+-    description = "Fast regular expression grep for source code with incremental index updates";
+-    homepage = "https://github.com/zeux/qgrep";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.yrashk ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bdfb60fec1fa..e45cb02f2fbf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12508,10 +12508,6 @@ with pkgs;
+ 
+   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { } ;
+ 
+-  qgrep = pin-to-gcc12-if-gcc13 (callPackage ../tools/text/qgrep {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices CoreFoundation;
+-  });
+-
+   qhull = callPackage ../development/libraries/qhull { };
+ 
+   qjournalctl = libsForQt5.callPackage ../applications/system/qjournalctl { };

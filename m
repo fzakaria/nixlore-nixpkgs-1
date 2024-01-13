@@ -1,18 +1,17 @@
-From: "RGBCube" <RGBCube@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: nextcloud18.packages.apps.{files_markdown,files_texteditor,memories,news}
-Date: Sat, 13 Jan 2024 11:25:33 +0000
-Message-ID: <280709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeroad: fix build with new gcc and libxml
+Date: Sat, 13 Jan 2024 11:25:45 +0000
+Message-ID: <280626.r1819978739@nixpkgs.nixlore.dev>
+In-Reply-To: <280626@nixpkgs.nixlore.dev>
+References: <280626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280709
-X-GitHub-Login: RGBCube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280626#pullrequestreview-1819978739
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Basically add the entries to https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/servers/nextcloud/packages/28.json. I'm not familiar with the ecosystem at all so I'm opening this issue.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280709
+Reviewed-by: chvp <chvp@users.noreply.github.com>

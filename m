@@ -1,32 +1,38 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] signal-desktop: add eclairevoyant to maintainers
-Date: Sat, 13 Jan 2024 20:04:31 +0000
-Message-ID: <280803.patch.bb395e5d4095@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] element-desktop: 1.11.52 -> 1.11.53
+Date: Sat, 13 Jan 2024 20:04:32 +0000
+Message-ID: <280803.patch.858ce578ebef@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/bb395e5d4095a081b5cb44539385ebf5d77f54f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/858ce578ebefd13dff3e42f25272d60c690bbbcf
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 392411284c117a1c7c649eedd5c1e9b61a435d70)
+https://github.com/vector-im/element-desktop/releases/tag/v1.11.53
+(cherry picked from commit 2996eea7c06a93173812da40690cb52f01257a53)
 ---
- .../networking/instant-messengers/signal-desktop/generic.nix    | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/element/pin.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-index 15db7d09ac42..b29d4d3c9c64 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
-@@ -187,7 +187,7 @@ in stdenv.mkDerivation rec {
-     homepage = "https://signal.org/";
-     changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${version}";
-     license = lib.licenses.agpl3Only;
--    maintainers = with lib.maintainers; [ mic92 equirosa urandom bkchr ];
-+    maintainers = with lib.maintainers; [ eclairevoyant mic92 equirosa urandom bkchr ];
-     mainProgram = pname;
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index 12920bf9aa38..a75cce34abe7 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.52";
++  "version" = "1.11.53";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-kAnEx9wfcpjRLWz3z5md/f0vJkToYW9s888U8SAaQJ4=";
++    "desktopSrcHash" = "sha256-+fqRK7Qatciyu5zSZQBOqzv029J9FAJSa/XdRPCnIXs=";
+     "desktopYarnHash" = "0w9hqiq1dwv6asl0bf5kvqjvm4nfpqvd0k4s0rd84fki5ysl3ijv";
+-    "webSrcHash" = "sha256-+jDymyX66oCSgklTiPqMi9uBFZWd5bga0SVqOc7HW8I=";
+-    "webYarnHash" = "1sj0d4m1dxcix3mzw3g3y2zj6g0pcxl87qmz7ppicxpjbkd77g1i";
++    "webSrcHash" = "sha256-1J0/LUT9IvJVrok/Hx/JMWQ5TXxH4+dShP44Sjv+q6U=";
++    "webYarnHash" = "01kl3qhiwrs018p9ddc97c6k9rgpqbxx6cikz1ld47rliqg4f444";
+   };
+ }

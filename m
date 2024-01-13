@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw: de-vendor Cargo.lock
-Date: Sat, 13 Jan 2024 15:29:09 +0000
-Message-ID: <280639.r1820036280@nixpkgs.nixlore.dev>
-In-Reply-To: <280639@nixpkgs.nixlore.dev>
-References: <280639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trackpoint: fix regression in trackpoint.service introduced with 9b29bc0010a9cee3236511f70f36b8ae95887f5c
+Date: Sat, 13 Jan 2024 15:29:14 +0000
+Message-ID: <280646.r1820036287@nixpkgs.nixlore.dev>
+In-Reply-To: <280646@nixpkgs.nixlore.dev>
+References: <280646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280639#pullrequestreview-1820036280
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280646#pullrequestreview-1820036287
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,15 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rbouar" <rbouar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.cyclonedx-python-lib: 5.2.0 -> 6.3.0, checkov: 3.1.46 -> 3.1.57
-Date: Sat, 13 Jan 2024 20:30:55 +0000
-Message-ID: <280680.merged.1705177855@nixpkgs.nixlore.dev>
-In-Reply-To: <280680@nixpkgs.nixlore.dev>
-References: <280680@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_ldtk_1.4.1_=E2=86=92_1.5.2?=
+Date: Sat, 13 Jan 2024 20:32:09 +0000
+Message-ID: <280809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280680
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280809
+X-GitHub-Login: rbouar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8989c3758a9b3ca18fa3a06e909e725a57505f5b.
+- Package name: ldtk
+- Latest released version: 1.5.2
+
+- Current version on the unstable channel: 1.4.1
+- Current version on the stable/release channel: 1.4.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@felschr
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+Changelog: https://github.com/deepnight/ldtk/releases
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280809

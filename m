@@ -1,27 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readstat: fix `gcc-13` build failure
+Subject: [PATCH 034/100] telegram-desktop: 4.14.1 -> 4.14.2
 Date: Sat, 13 Jan 2024 20:03:26 +0000
-Message-ID: <280754.rc1451596673@nixpkgs.nixlore.dev>
-In-Reply-To: <280754.rc1451592237@nixpkgs.nixlore.dev>
-References: <280754@nixpkgs.nixlore.dev> <280754.rc1451592237@nixpkgs.nixlore.dev>
+Message-ID: <280803.patch.ac4c566cda76@nixpkgs.nixlore.dev>
+In-Reply-To: <280803@nixpkgs.nixlore.dev>
+References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280754#discussion_r1451596673
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/ac4c566cda769f05bda05d1ea2cba784b05d704b
+X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
-> @@ -16,8 +16,22 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  postPatch = ''
-> +    # Drop blanket -Werror to fix builds fore newer toolchains, like
-> +    # gcc-13.
-> +    substituteInPlace Makefile.am \
-> +      --replace ' -Werror ' ' '
-> +  '';
-> +
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.14.1...v4.14.2
 
-i flip flop on `-Werror` for package distribution (as a developer it's great). cases like this where there is a use after free seems like it did good, many others are just a waste of time.
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.14.2
+(cherry picked from commit ccdb1e0c0d73129faf7e02185ccea00a42a90594)
+---
+ .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 1889273e4a59..f953a328b74c 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -80,14 +80,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.14.1";
++  version = "4.14.2";
+ 
+   src = fetchFromGitHub {
+     owner = "telegramdesktop";
+     repo = "tdesktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-Ff8pI4wzM3Lltpnh2v9kc4eoLJfOjHLR58Ayxd4xP4c=";
++    hash = "sha256-1awdqojy2nWUtrK/VS8ALCK47rGWpS8Q6H2LciG2ymw=";
+   };
+ 
+   patches = [

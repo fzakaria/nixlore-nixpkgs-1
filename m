@@ -1,16 +1,24 @@
-From: "tormeh" <tormeh@users.noreply.github.com>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: popsicle
-Date: Sat, 13 Jan 2024 02:58:08 +0000
-Message-ID: <269914.c1890270970@nixpkgs.nixlore.dev>
-In-Reply-To: <269914@nixpkgs.nixlore.dev>
-References: <269914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-web: 0.1.0 -> 0.2.0
+Date: Sat, 13 Jan 2024 14:26:33 +0000
+Message-ID: <269716.rc1451535031@nixpkgs.nixlore.dev>
+In-Reply-To: <269716.rc1404653761@nixpkgs.nixlore.dev>
+References: <269716@nixpkgs.nixlore.dev> <269716.rc1404653761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269914#issuecomment-1890270970
-X-GitHub-Login: tormeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269716#discussion_r1451535031
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A new release is out that fixes the build failure. Just need to upgrade popsicle to the new version.
-https://github.com/pop-os/popsicle/releases/tag/1.3.3
+> diff --git a/pkgs/by-name/ni/nix-web/package.nix b/pkgs/by-name/ni/nix-web/package.nix
+> @@ -3,24 +3,26 @@
+>  , fetchFromGitea
+>  , pkg-config
+>  , openssl
+> -, nix
+> +, nixVersions
+> +, nixVersion ? "nix_2_17"
+
+Whoops, I forgot to actually make this change

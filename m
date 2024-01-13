@@ -1,37 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] cfitsio: 4.3.0 -> 4.3.1
-Date: Sat, 13 Jan 2024 20:04:01 +0000
-Message-ID: <280803.patch.ef8c109a99f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] fastnetmon-advanced: 2.0.356 -> 2.0.357
+Date: Sat, 13 Jan 2024 20:04:02 +0000
+Message-ID: <280803.patch.8c65db5df53a@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/ef8c109a99f6ac7b7a2cd1ea1301012ce8af2d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/8c65db5df53a511d0f2f792e6e3cdc293ec1ee91
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ffddb3f398d8b1ddc65789978524ae0f097f0b12)
+(cherry picked from commit f5889a24725494298e1a983209f9bddae2884c14)
 ---
- .../libraries/science/astronomy/cfitsio/default.nix           | 4 ++--
+ pkgs/servers/fastnetmon-advanced/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-index 426cbd3ff4ea..aa8c3f54e2fe 100644
---- a/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
-+++ b/pkgs/development/libraries/science/astronomy/cfitsio/default.nix
+diff --git a/pkgs/servers/fastnetmon-advanced/default.nix b/pkgs/servers/fastnetmon-advanced/default.nix
+index 33a86a702e06..6d4fed7a7356 100644
+--- a/pkgs/servers/fastnetmon-advanced/default.nix
++++ b/pkgs/servers/fastnetmon-advanced/default.nix
 @@ -8,11 +8,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cfitsio";
--  version = "4.3.0";
-+  version = "4.3.1";
+ stdenv.mkDerivation rec {
+   pname = "fastnetmon-advanced";
+-  version = "2.0.356";
++  version = "2.0.357";
  
    src = fetchurl {
-     url = "https://heasarc.gsfc.nasa.gov/FTP/software/fitsio/c/cfitsio-${finalAttrs.version}.tar.gz";
--    hash = "sha256-/a3AHQnPn1QlOALF7IfrEN5RzkEwQRQVrojDCUBiG4s=";
-+    hash = "sha256-R6fI7gVoe+Hh2O7rlPuI8GD7882KTfUsy4jV6w9QYr4=";
+     url = "https://repo.fastnetmon.com/fastnetmon_ubuntu_jammy/pool/fastnetmon/f/fastnetmon/fastnetmon_${version}_amd64.deb";
+-    hash = "sha256-M89joml07KoiarET2Z2oR26draITLBd4kHIz0VNzTKM=";
++    hash = "sha256-AiFJaTyMDCp1fFLhdwxnj5rK+RrZt5ZB0zgaf7YRFtw=";
    };
  
-   patches = [
+   nativeBuildInputs = [

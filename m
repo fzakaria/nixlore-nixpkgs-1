@@ -1,27 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "slam-bert" <slam-bert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
-Date: Sat, 13 Jan 2024 17:57:31 +0000
-Message-ID: <279953.rc1451581607@nixpkgs.nixlore.dev>
-In-Reply-To: <279953.rc1448875366@nixpkgs.nixlore.dev>
-References: <279953@nixpkgs.nixlore.dev> <279953.rc1448875366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
+Date: Sat, 13 Jan 2024 18:09:08 +0000
+Message-ID: <279958.rc1451583140@nixpkgs.nixlore.dev>
+In-Reply-To: <279958.rc1449952359@nixpkgs.nixlore.dev>
+References: <279958@nixpkgs.nixlore.dev> <279958.rc1449952359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1451581607
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#discussion_r1451583140
+X-GitHub-Login: slam-bert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +        -r ${checkpointArtifacts}/outputs/ .
-> +      patch -p 1 -i "$sourceDifferencePatchFile"
-> +      rm "$sourceDifferencePatchFile"
-> +    '';
-> +  });
-> +
-> +  mkCheckpointedBuild = lib.warn
-> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
+> +    minizip
+> +    qtbase
+> +    qtsvg
+> +    SDL2
+> +    speexdsp
+> +    vulkan-headers
+> +    vulkan-loader
+> +    which
 
-It's not a big deal tbh, but I just can't help it.
+@bachp That's what I did. I was able to declare `which` as a dependency and a `nativeBuildInput` just fine.

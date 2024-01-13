@@ -1,12 +1,12 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] current state of tests
-Date: Sat, 13 Jan 2024 15:36:02 +0000
-Message-ID: <280758.patch.f0f2f0de00a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fix comments and reformat
+Date: Sat, 13 Jan 2024 15:36:03 +0000
+Message-ID: <280758.patch.bb0ea990ed63@nixpkgs.nixlore.dev>
 In-Reply-To: <280758@nixpkgs.nixlore.dev>
 References: <280758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280758/commits/f0f2f0de00a50b955746696b9a4ad40e8a34d3cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280758/commits/bb0ea990ed63125b12c43aefa441afc53571483c
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,191 +14,654 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- nixos/tests/frr/bfd.nix      | 103 ++++++++++++++++++++++++-----------
- nixos/tests/frr/bgp.nix      |   2 +-
- pkgs/servers/frr/default.nix |   2 +-
- 3 files changed, 72 insertions(+), 35 deletions(-)
+ nixos/tests/frr/bfd.nix  | 234 +++++++++++++++++++--------------------
+ nixos/tests/frr/bgp.nix  | 168 ++++++++++++++--------------
+ nixos/tests/frr/ospf.nix | 178 ++++++++++++++---------------
+ 3 files changed, 290 insertions(+), 290 deletions(-)
 
 diff --git a/nixos/tests/frr/bfd.nix b/nixos/tests/frr/bfd.nix
-index 0d1a6a694a82..9086126519af 100644
+index 9086126519af..7b591a95e724 100644
 --- a/nixos/tests/frr/bfd.nix
 +++ b/nixos/tests/frr/bfd.nix
-@@ -3,33 +3,50 @@
+@@ -1,141 +1,141 @@
+-# This test runs FRR and checks if OSPF routing works.
++# This test runs FRR and checks if BFD with OSPF routing works.
+ #
  # Network topology:
  #   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
  #
--# All interfaces are in OSPF Area 0.
  
--import ./make-test-python.nix ({ pkgs, ... }:
-+import ../make-test-python.nix ({ pkgs, ... }:
-   let
+ import ../make-test-python.nix ({ pkgs, ... }:
+-  let
+-  
+-    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
 -
-+  
-     ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+-    bfdConf1 = neigh: ''
+-      bfd
+-        peer ${neigh}
+-          no shutdown
+-        !
+-      !
+-    '';
++let
  
+-    bgpConf1 = neigh: ''
+-      router bgp 10
+-        redistribute kernel
+-        redistribute connected
+-        neighbor ${neigh} remote-as 20
+-        neighbor ${neigh} bfd
+-    '';
++  ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+ 
+-    bfdConf2 = neigh: ''
+-      bfd
+-        peer ${neigh}
+-          no shutdown
+-        !
++  bfdConf1 = neigh: ''
++    bfd
++      peer ${neigh}
++        no shutdown
+       !
+-    '';
+-
+-    bgpConf2 = neigh: ''
+-      router bgp 20
+-        redistribute kernel
+-        redistribute connected
+-        neighbor ${neigh} remote-as 10
+-        neighbor ${neigh} bfd
+-    '';
++    !
++  '';
++
++  bgpConf1 = neigh: ''
++    router bgp 10
++      redistribute kernel
++      redistribute connected
++      neighbor ${neigh} remote-as 20
++      neighbor ${neigh} bfd
++  '';
++
++  bfdConf2 = neigh: ''
++    bfd
++      peer ${neigh}
++        no shutdown
++      !
++    !
++  '';
++
++  bgpConf2 = neigh: ''
++    router bgp 20
++      redistribute kernel
++      redistribute connected
++      neighbor ${neigh} remote-as 10
++      neighbor ${neigh} bfd
++  '';
++
++in
++{
++  name = "frr-bfd";
++
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ thillux ];
++  };
++
++  nodes = {
++
++    client =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 1 ];
++        networking.defaultGateway = ifAddr nodes.router1 "eth1";
++      };
+ 
+-  in
+-    {
+-      name = "frr-bfd";
++    router1 =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 1 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.enable = false;
++        services.frr.bfd = {
++          enable = true;
++          config = (bfdConf1 (ifAddr nodes.router2 "eth2"));
++        };
++        services.frr.bgp = {
++          enable = true;
++          config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
++        };
++      };
+ 
+-      meta = with pkgs.lib.maintainers; {
+-        maintainers = [ thillux ];
++    router2 =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 3 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.enable = false;
++        services.frr.bfd = {
++          enable = true;
++          config = (bfdConf2 (ifAddr nodes.router1 "eth2"));
++        };
++        services.frr.bgp = {
++          enable = true;
++          config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
++        };
+       };
+ 
+-      nodes = {
+-
+-        client =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 1 ];
+-            networking.defaultGateway = ifAddr nodes.router1 "eth1";
+-          };
+-
+-        router1 =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 1 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-            networking.firewall.enable = false;
+-            services.frr.bfd = {
+-              enable = true;
+-              config = (bfdConf1 (ifAddr nodes.router2 "eth2"));
+-            };
+-            services.frr.bgp = {
+-              enable = true;
+-              config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
+-            };
+-          };
+-
+-        router2 =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 3 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-            networking.firewall.enable = false;
+-            services.frr.bfd = {
+-              enable = true;
+-              config = (bfdConf2 (ifAddr nodes.router1 "eth2"));
+-            };
+-            services.frr.bgp = {
+-              enable = true;
+-              config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
+-            };
+-          };
+-
+-        server =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 3 ];
+-            networking.defaultGateway = ifAddr nodes.router2 "eth1";
+-          };
++    server =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 3 ];
++        networking.defaultGateway = ifAddr nodes.router2 "eth1";
+       };
++  };
+ 
+-      testScript =
+-        { nodes, ... }:
+-        ''
+-          start_all()
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
+ 
+-          # Wait for the networking to start on all machines
+-          for machine in client, router1, router2, server:
+-              machine.wait_for_unit("network.target")
++      # Wait for the networking to start on all machines
++      for machine in client, router1, router2, server:
++          machine.wait_for_unit("network.target")
+ 
+-          with subtest("Wait for Zebra and BFDD"):
+-              for gw in router1, router2:
+-                  gw.wait_for_unit("zebra")
+-                  gw.wait_for_unit("bfdd")
++      with subtest("Wait for Zebra and BFDD"):
++          for gw in router1, router2:
++              gw.wait_for_unit("zebra")
++              gw.wait_for_unit("bfdd")
+ 
+-          with subtest("Wait for bfd to form adjacencies"):
+-              for gw in router1, router2:
+-                  gw.wait_until_succeeds("vtysh -c 'show bfd peers' | grep 'Status: up'")
++      with subtest("Wait for bfd to form adjacencies"):
++          for gw in router1, router2:
++              gw.wait_until_succeeds("vtysh -c 'show bfd peers' | grep 'Status: up'")
+ 
+-          with subtest("Wait for BGPD"):
+-              for gw in router1, router2:
+-                  gw.wait_for_unit("bgpd")
++      with subtest("Wait for BGPD"):
++          for gw in router1, router2:
++              gw.wait_for_unit("bgpd")
+ 
+-          with subtest("Wait for BGP to form adjacencies"):
+-              for gw in router1, router2:
+-                  gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
+-                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
++      with subtest("Wait for BGP to form adjacencies"):
++          for gw in router1, router2:
++              gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
++              gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
+ 
+-          # kill bgp and bfd, routes should be gone now
+-          router2.execute("systemctl stop bgpd")
+-          router2.execute("systemctl stop bfdd")
++      # kill bgp and bfd, routes should be gone now
++      router2.execute("systemctl stop bgpd")
++      router2.execute("systemctl stop bfdd")
+ 
+-          # BGP routes should be gone rather fast
+-          router1.wait_until_succeeds("vtysh -c 'show ip route' | grep -v '^B>'", timeout=5)
++      # BGP routes should be gone rather fast
++      router1.wait_until_succeeds("vtysh -c 'show ip route' | grep -v '^B>'", timeout=5)
+ 
+-          # start bgp and bfd again routes should apper fast
+-          router2.execute("systemctl start bfdd")
+-          router2.execute("systemctl start bgpd")
++      # start bgp and bfd again routes should apper fast
++      router2.execute("systemctl start bfdd")
++      router2.execute("systemctl start bgpd")
+ 
+-          router1.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'", timeout=5)
+-        '';
+-    })
++      router1.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'", timeout=5)
++    '';
++})
+diff --git a/nixos/tests/frr/bgp.nix b/nixos/tests/frr/bgp.nix
+index eadd64cdad2b..ca2bc458a203 100644
+--- a/nixos/tests/frr/bgp.nix
++++ b/nixos/tests/frr/bgp.nix
+@@ -1,97 +1,97 @@
+-# This test runs FRR and checks if OSPF routing works.
++# This test runs FRR and checks if BGP routing works.
+ #
+ # Network topology:
+ #   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
+ #
+ 
+ import ../make-test-python.nix ({ pkgs, ... }:
+-  let
+-  
+-    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+-
+-    bgpConf1 = neigh: ''
+-      router bgp 10
+-        redistribute kernel
+-        redistribute connected
+-        neighbor ${neigh} remote-as 20
+-    '';
++let
+ 
+-    bgpConf2 = neigh: ''
+-      router bgp 20
+-        redistribute kernel
+-        redistribute connected
+-        neighbor ${neigh} remote-as 10
+-    '';
++  ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
++
++  bgpConf1 = neigh: ''
++    router bgp 10
++      redistribute kernel
++      redistribute connected
++      neighbor ${neigh} remote-as 20
++  '';
++
++  bgpConf2 = neigh: ''
++    router bgp 20
++      redistribute kernel
++      redistribute connected
++      neighbor ${neigh} remote-as 10
++  '';
+ 
+-  in
+-    {
+-      name = "frr-bgp";
++in
++{
++  name = "frr-bgp";
++
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ thillux ];
++  };
++
++  nodes = {
++
++    client =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 1 ];
++        networking.defaultGateway = ifAddr nodes.router1 "eth1";
++      };
+ 
+-      meta = with pkgs.lib.maintainers; {
+-        maintainers = [ thillux ];
++    router1 =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 1 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
++        services.frr.bgp = {
++          enable = true;
++          config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
++        };
+       };
+ 
+-      nodes = {
+-
+-        client =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 1 ];
+-            networking.defaultGateway = ifAddr nodes.router1 "eth1";
+-          };
+-
+-        router1 =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 1 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
+-            services.frr.bgp = {
+-              enable = true;
+-              config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
+-            };
+-          };
+-
+-        router2 =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 3 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
+-            services.frr.bgp = {
+-              enable = true;
+-              config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
+-            };
+-          };
+-
+-        server =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 3 ];
+-            networking.defaultGateway = ifAddr nodes.router2 "eth1";
+-          };
++    router2 =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 3 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
++        services.frr.bgp = {
++          enable = true;
++          config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
++        };
+       };
+ 
+-      testScript =
+-        { nodes, ... }:
+-        ''
+-          start_all()
+-
+-          # Wait for the networking to start on all machines
+-          for machine in client, router1, router2, server:
+-              machine.wait_for_unit("network.target")
+-
+-          with subtest("Wait for Zebra and BGPD"):
+-              for gw in router1, router2:
+-                  gw.wait_for_unit("zebra")
+-                  gw.wait_for_unit("bgpd")
+-
+-          with subtest("Wait for BGP to form adjacencies"):
+-              for gw in router1, router2:
+-                  gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
+-                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
+-
+-          with subtest("Test ICMP"):
+-              client.wait_until_succeeds("ping -c 3 server >&2")
+-        '';
+-    })
++    server =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 3 ];
++        networking.defaultGateway = ifAddr nodes.router2 "eth1";
++      };
++  };
++
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
++
++      # Wait for the networking to start on all machines
++      for machine in client, router1, router2, server:
++          machine.wait_for_unit("network.target")
++
++      with subtest("Wait for Zebra and BGPD"):
++          for gw in router1, router2:
++              gw.wait_for_unit("zebra")
++              gw.wait_for_unit("bgpd")
++
++      with subtest("Wait for BGP to form adjacencies"):
++          for gw in router1, router2:
++              gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
++              gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
++
++      with subtest("Test ICMP"):
++          client.wait_until_succeeds("ping -c 3 server >&2")
++    '';
++})
+diff --git a/nixos/tests/frr/ospf.nix b/nixos/tests/frr/ospf.nix
+index d71ed9d59b7d..20509c1d7780 100644
+--- a/nixos/tests/frr/ospf.nix
++++ b/nixos/tests/frr/ospf.nix
+@@ -6,103 +6,103 @@
+ # All interfaces are in OSPF Area 0.
+ 
+ import ../make-test-python.nix ({ pkgs, ... }:
+-  let
+-
+-    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+-
 -    ospfConf1 = ''
+-      interface eth2
+-        ip ospf hello-interval 1
+-        ip ospf dead-interval 5
+-      !
 -      router ospf
 -        network 192.168.0.0/16 area 0
-+    bfdConf1 = neigh: ''
-+      bfd
-+        peer ${neigh}
-+          no shutdown
-+        !
-+      !
-     '';
- 
+-    '';
+-
 -    ospfConf2 = ''
 -      interface eth2
 -        ip ospf hello-interval 1
 -        ip ospf dead-interval 5
-+    bgpConf1 = neigh: ''
-+      router bgp 10
-+        redistribute kernel
-+        redistribute connected
-+        neighbor ${neigh} remote-as 20
-+        neighbor ${neigh} bfd
-+    '';
-+
-+    bfdConf2 = neigh: ''
-+      bfd
-+        peer ${neigh}
-+          no shutdown
-+        !
-       !
+-      !
 -      router ospf
 -        network 192.168.0.0/16 area 0
-+    '';
+-    '';
++let
 +
-+    bgpConf2 = neigh: ''
-+      router bgp 20
-+        redistribute kernel
-+        redistribute connected
-+        neighbor ${neigh} remote-as 10
-+        neighbor ${neigh} bfd
-     '';
++  ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
++
++  ospfConf1 = ''
++    interface eth2
++      ip ospf hello-interval 1
++      ip ospf dead-interval 5
++    !
++    router ospf
++      network 192.168.0.0/16 area 0
++  '';
++
++  ospfConf2 = ''
++    interface eth2
++      ip ospf hello-interval 1
++      ip ospf dead-interval 5
++    !
++    router ospf
++      network 192.168.0.0/16 area 0
++  '';
++
++in
++{
++  name = "frr-ospf";
++
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ hexa thillux ];
++  };
++
++  nodes = {
++
++    client =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 1 ];
++        networking.defaultGateway = ifAddr nodes.router1 "eth1";
++      };
  
-   in
-     {
--      name = "frr";
-+      name = "frr-bfd";
+-  in
+-    {
+-      name = "frr-ospf";
++    router1 =
++      { ... }:
++      {
++        virtualisation.vlans = [ 1 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
++        services.frr.ospf = {
++          enable = true;
++          config = ospfConf1;
++        };
++
++        specialisation.ospf.configuration = {
++          services.frr.ospf.config = ospfConf2;
++        };
++      };
  
-       meta = with pkgs.lib.maintainers; {
--        maintainers = [ ];
-+        maintainers = [ thillux ];
+-      meta = with pkgs.lib.maintainers; {
+-        maintainers = [ hexa thillux ];
++    router2 =
++      { ... }:
++      {
++        virtualisation.vlans = [ 3 2 ];
++        boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++        networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
++        services.frr.ospf = {
++          enable = true;
++          config = ospfConf2;
++        };
        };
  
-       nodes = {
-@@ -42,30 +59,34 @@ import ./make-test-python.nix ({ pkgs, ... }:
-           };
- 
-         router1 =
+-      nodes = {
+-
+-        client =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 1 ];
+-            networking.defaultGateway = ifAddr nodes.router1 "eth1";
+-          };
+-
+-        router1 =
 -          { ... }:
-+          { nodes, ... }:
-           {
-             virtualisation.vlans = [ 1 2 ];
-             boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-          {
+-            virtualisation.vlans = [ 1 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
 -            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
 -            services.frr.ospf = {
-+            networking.firewall.enable = false;
-+            services.frr.bfd = {
-               enable = true;
+-              enable = true;
 -              config = ospfConf1;
-+              config = (bfdConf1 (ifAddr nodes.router2 "eth2"));
-             };
+-            };
 -
 -            specialisation.ospf.configuration = {
 -              services.frr.ospf.config = ospfConf2;
-+            services.frr.bgp = {
-+              enable = true;
-+              config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
-             };
-           };
- 
-         router2 =
+-            };
+-          };
+-
+-        router2 =
 -          { ... }:
-+          { nodes, ... }:
-           {
-             virtualisation.vlans = [ 3 2 ];
-             boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
+-          {
+-            virtualisation.vlans = [ 3 2 ];
+-            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
 -            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
 -            services.frr.ospf = {
-+            networking.firewall.enable = false;
-+            services.frr.bfd = {
-+              enable = true;
-+              config = (bfdConf2 (ifAddr nodes.router1 "eth2"));
-+            };
-+            services.frr.bgp = {
-               enable = true;
+-              enable = true;
 -              config = ospfConf2;
-+              config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
-             };
-           };
+-            };
+-          };
+-
+-        server =
+-          { nodes, ... }:
+-          {
+-            virtualisation.vlans = [ 3 ];
+-            networking.defaultGateway = ifAddr nodes.router2 "eth1";
+-          };
++    server =
++      { nodes, ... }:
++      {
++        virtualisation.vlans = [ 3 ];
++        networking.defaultGateway = ifAddr nodes.router2 "eth1";
+       };
++  };
  
-@@ -86,19 +107,35 @@ import ./make-test-python.nix ({ pkgs, ... }:
-           for machine in client, router1, router2, server:
-               machine.wait_for_unit("network.target")
+-      testScript =
+-        { nodes, ... }:
+-        ''
+-          start_all()
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
+ 
+-          # Wait for the networking to start on all machines
+-          for machine in client, router1, router2, server:
+-              machine.wait_for_unit("network.target")
++      # Wait for the networking to start on all machines
++      for machine in client, router1, router2, server:
++          machine.wait_for_unit("network.target")
  
 -          with subtest("Wait for Zebra and OSPFD"):
-+          with subtest("Wait for Zebra and BFDD"):
-               for gw in router1, router2:
-                   gw.wait_for_unit("zebra")
+-              for gw in router1, router2:
+-                  gw.wait_for_unit("zebra")
 -                  gw.wait_for_unit("ospfd")
-+                  gw.wait_for_unit("bfdd")
++      with subtest("Wait for Zebra and OSPFD"):
++          for gw in router1, router2:
++              gw.wait_for_unit("zebra")
++              gw.wait_for_unit("ospfd")
  
 -          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
-+          with subtest("Wait for bfd to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show bfd peers' | grep 'Status: up'")
++      router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
  
 -          with subtest("Wait for OSPF to form adjacencies"):
-+          with subtest("Wait for BGPD"):
-               for gw in router1, router2:
+-              for gw in router1, router2:
 -                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
 -                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
-+                  gw.wait_for_unit("bgpd")
-+
-+          with subtest("Wait for BGP to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
-+
-+          # kill bgp and bfd, routes should be gone now
-+          router2.execute("systemctl stop bgpd")
-+          router2.execute("systemctl stop bfdd")
-+
-+          # BGP routes should be gone rather fast
-+          router1.wait_until_succeeds("vtysh -c 'show ip route' | grep -v '^B>'", timeout=5)
-+
-+          # start bgp and bfd again routes should apper fast
-+          router2.execute("systemctl start bfdd")
-+          router2.execute("systemctl start bgpd")
++      with subtest("Wait for OSPF to form adjacencies"):
++          for gw in router1, router2:
++              gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
++              gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
  
 -          with subtest("Test ICMP"):
 -              client.wait_until_succeeds("ping -c 3 server >&2")
-+          router1.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'", timeout=5)
-         '';
-     })
-diff --git a/nixos/tests/frr/bgp.nix b/nixos/tests/frr/bgp.nix
-index 4e28130c375b..eadd64cdad2b 100644
---- a/nixos/tests/frr/bgp.nix
-+++ b/nixos/tests/frr/bgp.nix
-@@ -6,7 +6,7 @@
- 
- import ../make-test-python.nix ({ pkgs, ... }:
-   let
--
-+  
-     ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
- 
-     bgpConf1 = neigh: ''
-diff --git a/pkgs/servers/frr/default.nix b/pkgs/servers/frr/default.nix
-index d588fee00483..ac52cd17de98 100644
---- a/pkgs/servers/frr/default.nix
-+++ b/pkgs/servers/frr/default.nix
-@@ -242,5 +242,5 @@ stdenv.mkDerivation rec {
-     platforms = (platforms.linux ++ platforms.freebsd ++ platforms.netbsd ++ platforms.openbsd);
-   };
- 
--  passthru.tests = { inherit (nixosTests) frr; };
-+  passthru.tests = { inherit (nixosTests) frr-bfd frr-bgp frr-ospf; };
- }
+-        '';
+-    })
++      with subtest("Test ICMP"):
++          client.wait_until_succeeds("ping -c 3 server >&2")
++    '';
++})

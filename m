@@ -1,15 +1,16 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: change etags for statically compressed files served from store
-Date: Sat, 13 Jan 2024 15:30:16 +0000
-Message-ID: <278380.c1890499303@nixpkgs.nixlore.dev>
-In-Reply-To: <278380@nixpkgs.nixlore.dev>
-References: <278380@nixpkgs.nixlore.dev>
+Subject: Re: Package request: OneTagger
+Date: Sat, 13 Jan 2024 18:05:58 +0000
+Message-ID: <278392.c1890639378@nixpkgs.nixlore.dev>
+In-Reply-To: <278392@nixpkgs.nixlore.dev>
+References: <278392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278380#issuecomment-1890499303
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278392#issuecomment-1890639378
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://trac.nginx.org/nginx/ticket/2351 - this variant is being considered by developers,
+It hasn't been packaged into a release yet, but onetagger-cli is a single binary release that only relies on glibc. It can also run in "server" mode, which doesn't need any dependencies (again, apart from glibc). Perhaps that should be a separate package request though?
+See https://github.com/Marekkon5/onetagger/issues/314

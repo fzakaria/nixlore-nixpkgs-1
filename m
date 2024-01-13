@@ -1,49 +1,52 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unrar-free: backport patch from upstream to fix darwin
-Date: Sat, 13 Jan 2024 03:14:23 +0000
-Message-ID: <280651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unrar-free: backport patch from upstream to fix darwin
+Date: Sat, 13 Jan 2024 03:14:24 +0000
+Message-ID: <280651.patch.0cbba0f7d6cf@nixpkgs.nixlore.dev>
+In-Reply-To: <280651@nixpkgs.nixlore.dev>
+References: <280651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280651/commits/0cbba0f7d6cfc7ac4aad123801f2474b1e3046f8
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream fixed the issue that didn't allow `unrar-free` to build in non-glibc platforms, so let's backport the patch and unmark it as broken in `darwin`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/un/unrar-free/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280651
-base-commit: 28330aa2040cb412315ea884f2864b17cade222e
+diff --git a/pkgs/by-name/un/unrar-free/package.nix b/pkgs/by-name/un/unrar-free/package.nix
+index 29e384c39262..076ec5a767c4 100644
+--- a/pkgs/by-name/un/unrar-free/package.nix
++++ b/pkgs/by-name/un/unrar-free/package.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitLab
++, fetchpatch
+ , autoreconfHook
+ , libarchive
+ , pkg-config
+@@ -17,6 +18,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-pNcbbHFcEzXKGKUg9nLM3NuUCgZFmFjFa4dXmUuuLYo";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "move-from-glibc-error-to-own-implementation.patch";
++      url = "https://gitlab.com/bgermann/unrar-free/-/commit/03f8453cbc04400defeb87b34515a9387a7b45a4.patch";
++      hash = "sha256-ZhF6Qz5mwzw9JZf/GJIfyB7xIT/BES4ne/JAAJG8kaY=";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   buildInputs = [ libarchive ];
+@@ -37,6 +46,5 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "unrar";
+     maintainers = with lib.maintainers; [ thiagokokada ];
+     platforms = lib.platforms.unix;
+-    broken = stdenv.isDarwin;
+   };
+ })

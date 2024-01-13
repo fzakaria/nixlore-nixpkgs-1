@@ -1,51 +1,226 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pretalx: init 2023.1.3
-Date: Sat, 13 Jan 2024 22:24:24 +0000
-Message-ID: <280821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pretalx: init at 2023.1.3
+Date: Sat, 13 Jan 2024 22:24:25 +0000
+Message-ID: <280821.patch.a17b0692ecb4@nixpkgs.nixlore.dev>
+In-Reply-To: <280821@nixpkgs.nixlore.dev>
+References: <280821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280821/commits/a17b0692ecb48ddddec36372bdd03b8f41ec6c86
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Deployed it for 20 years Datenspuren.
-
-based on #231684
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/pretalx/package.nix | 201 ++++++++++++++++++++++++++++
+ 1 file changed, 201 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretalx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280821
-base-commit: d3c09ae008dbb08a238aadfad70d5a168bc63e29
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+new file mode 100644
+index 000000000000..a4bf9fc9b5ef
+--- /dev/null
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -0,0 +1,201 @@
++{ lib
++, buildNpmPackage
++, gettext
++, python3
++, fetchFromGitHub
++, nixosTests
++}:
++
++let
++  python = python3.override {
++    packageOverrides = final: prev: {
++      django-bootstrap4 = prev.django-bootstrap4.overridePythonAttrs (oldAttrs: rec {
++        version = "3.0.0";
++        src = oldAttrs.src.override {
++          rev = "v${version}";
++          hash = "sha256-a8BopUwZjmvxOzBVqs4fTo0SY8sEEloGUw90daYWfz8=";
++        };
++
++        propagatedBuildInputs = with final; [
++          beautifulsoup4
++          django
++        ];
++
++        # fails with some assertions
++        doCheck = false;
++      });
++    };
++  };
++
++  version = "2023.1.3";
++
++  src = fetchFromGitHub {
++    owner = "pretalx";
++    repo = "pretalx";
++    rev = "v${version}";
++    hash = "sha256-YxmkjfftNrInIcSkK21wJXiEU6hbdDa1Od8p+HiLprs=";
++  };
++
++  meta = with lib; {
++    description = "Conference planning tool: CfP, scheduling, speaker management";
++    homepage = "https://github.com/pretalx/pretalx";
++    license = licenses.asl20;
++    maintainers = teams.c3d2.members;
++    platforms = platforms.linux;
++  };
++
++  frontend = buildNpmPackage {
++    pname = "pretalx-frontend";
++    inherit version src;
++
++    sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
++
++    npmDepsHash = "sha256-4cnBHZ8WpHgp/bbsYYbdtrhuD6ffUAZq9ZjoLpWGfRg=";
++
++    npmBuildScript = "build";
++
++    inherit meta;
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "pretalx";
++  inherit version src;
++  pyproject = true;
++
++  outputs = [
++    "out"
++    "static"
++  ];
++
++  postPatch = ''
++    substituteInPlace src/pretalx/common/management/commands/rebuild.py \
++      --replace 'subprocess.check_call(["npm", "run", "build"], cwd=frontend_dir, env=env)' ""
++
++    substituteInPlace src/setup.cfg \
++      --replace "--cov=./" ""
++  '';
++
++  nativeBuildInputs = [
++    gettext
++    python.pkgs.pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "bleach"
++    "cssutils"
++    "django-filter"
++    "django-formtools"
++    "libsass"
++    "markdown"
++    "pillow"
++  ];
++
++  propagatedBuildInputs = with python.pkgs; [
++    beautifulsoup4
++    bleach
++    celery
++    css-inline
++    csscompressor
++    cssutils
++    defusedcsv
++    django
++    django-bootstrap4
++    django-compressor
++    django-context-decorator
++    django-countries
++    django-csp
++    django-filter
++    django-formset-js-improved
++    django-formtools
++    django-hierarkey
++    django-i18nfield
++    django-libsass
++    django-scopes
++    djangorestframework
++    libsass
++    markdown
++    pillow
++    publicsuffixlist
++    python-dateutil
++    qrcode
++    reportlab
++    requests
++    rules
++    urlman
++    vobject
++    whitenoise
++    zxcvbn
++  ] ++ beautifulsoup4.optional-dependencies.lxml;
++
++  passthru.optional-dependencies = {
++    mysql = with python.pkgs; [
++      mysqlclient
++    ];
++    postgres = with python.pkgs; [
++      psycopg2
++    ];
++    redis = with python.pkgs; [
++      redis
++    ];
++  };
++
++  postBuild = ''
++    rm -r ./src/pretalx/frontend/schedule-editor
++    ln -s ${frontend}/lib/node_modules/@pretalx/schedule-editor ./src/pretalx/frontend/schedule-editor
++
++    # Generate all static files, see https://docs.pretalx.org/administrator/commands.html#python-m-pretalx-rebuild
++    PYTHONPATH=$PYTHONPATH:./src python -m pretalx rebuild
++  '';
++
++  postInstall = ''
++    mkdir -p $out/bin
++    cp ./src/manage.py $out/bin/pretalx-manage
++
++    # The processed source files are in the static output, except for fonts, which are duplicated.
++    # See <https://github.com/pretalx/pretalx/issues/1585> for more details.
++    find $out/${python.sitePackages}/pretalx/static \
++      -mindepth 1 \
++      -not -path "$out/${python.sitePackages}/pretalx/static/fonts*" \
++      -delete
++
++    # Copy generated static files into dedicated output
++    mkdir -p $static
++    cp -r ./src/static.dist/** $static/
++
++    # Copy frontend files
++    ln -s ${frontend}/lib/node_modules/@pretalx/schedule-editor/dist/* $static
++  '';
++
++  preCheck = ''
++    export PRETALX_CONFIG_FILE="$src/src/tests/ci_sqlite.cfg"
++    cd src
++  '';
++
++  nativeCheckInputs = with python.pkgs; [
++    faker
++    freezegun
++    pytest-django
++    pytest-mock
++    pytest-xdist
++    pytestCheckHook
++    responses
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
++  disabledTests = [
++    # tries to run npm run i18n:extract
++    "test_common_custom_makemessages_does_not_blow_up"
++    # Expected to perform X queries or less but Y were done
++    "test_schedule_export_public"
++    "test_schedule_frab_json_export"
++    "test_schedule_frab_xml_export"
++  ];
++
++  passthru = {
++    inherit python;
++    tests = {
++      inherit (nixosTests) pretalx;
++    };
++  };
++
++  inherit meta;
++}

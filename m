@@ -1,92 +1,76 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python3-saml: disable failing tests
-Date: Sat, 13 Jan 2024 11:21:32 +0000
-Message-ID: <280707.patch.5ead65aa8720@nixpkgs.nixlore.dev>
-In-Reply-To: <280707@nixpkgs.nixlore.dev>
-References: <280707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.kombu: 5.3.4 -> 5.3.5
+Date: Sat, 13 Jan 2024 11:22:36 +0000
+Message-ID: <280705.c1890422986@nixpkgs.nixlore.dev>
+In-Reply-To: <280705@nixpkgs.nixlore.dev>
+References: <280705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280707/commits/5ead65aa8720b3c0cecc57e23530cf2048fe67e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280705#issuecomment-1890422986
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to pytestCheckHook
-- add patch for build system
----
- .../python-modules/python3-saml/default.nix   | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 280705` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python3-saml/default.nix b/pkgs/development/python-modules/python3-saml/default.nix
-index cca583157ef8..adfea3091c71 100644
---- a/pkgs/development/python-modules/python3-saml/default.nix
-+++ b/pkgs/development/python-modules/python3-saml/default.nix
-@@ -1,17 +1,20 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , freezegun
- , isodate
- , lxml
-+, pytestCheckHook
- , pythonOlder
-+, poetry-core
- , xmlsec
- }:
- 
- buildPythonPackage rec {
-   pname = "python3-saml";
-   version = "1.16.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -22,6 +25,19 @@ buildPythonPackage rec {
-     hash = "sha256-KyDGmqhg/c29FaXPKK8rWKSBP6BOCpKKpOujCavXUcc=";
-   };
- 
-+  patches = [
-+    # Fix build system, https://github.com/SAML-Toolkits/python3-saml/pull/341
-+    (fetchpatch {
-+      name = "switch-to-poetry-core.patch";
-+      url = "https://github.com/SAML-Toolkits/python3-saml/commit/231a7e19543138fdd7424c01435dfe3f82bbe9ce.patch";
-+      hash = "sha256-MvX1LXhf3LJUy3O7L0/ySyVY4KDGc/GKJud4pOkwVIk=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = [
-     isodate
-     lxml
-@@ -30,12 +46,25 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     freezegun
-+    pytestCheckHook
-   ];
- 
-   pythonImportsCheck = [
-     "onelogin.saml2"
-   ];
- 
-+  disabledTests = [
-+    # Tests require network acces or additions files
-+    "OneLogin_Saml2_Metadata_Test"
-+    "OneLogin_Saml2_Response_Test"
-+    "OneLogin_Saml2_Utils_Test"
-+    "OneLogin_Saml2_Settings_Test"
-+    "OneLogin_Saml2_Auth_Test"
-+    "OneLogin_Saml2_Authn_Request_Test"
-+    "OneLogin_Saml2_IdPMetadataParser_Test"
-+    "OneLogin_Saml2_Logout_Request_Test"
-+  ];
-+
-   meta = with lib; {
-     description = "OneLogin's SAML Python Toolkit";
-     homepage = "https://github.com/onelogin/python3-saml";
+  30 packages failed to build:
+
+- baserow
+- baserow.dist
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+
+  25 packages built:
+
+- paperless-ngx
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist

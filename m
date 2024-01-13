@@ -1,37 +1,25 @@
-From: "rbouar" <rbouar@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ldtk_1.4.1_=E2=86=92_1.5.2?=
-Date: Sat, 13 Jan 2024 20:32:09 +0000
-Message-ID: <280809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: use drv version for aribcaption configureFlags logic
+Date: Sat, 13 Jan 2024 20:34:23 +0000
+Message-ID: <280784.rc1451601684@nixpkgs.nixlore.dev>
+In-Reply-To: <280784.patch.66afe6cefc39@nixpkgs.nixlore.dev>
+References: <280784@nixpkgs.nixlore.dev> <280784.patch.66afe6cefc39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280809
-X-GitHub-Login: rbouar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280784#discussion_r1451601684
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: ldtk
-- Latest released version: 1.5.2
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -447,7 +447,7 @@ stdenv.mkDerivation (finalAttrs: {
+>       */
+>      (enableFeature withAlsa "alsa")
+>      # FIXME: see if jellyfin-ffmpeg is already on a version >= 6.1 to use enableFeature
+> -    (optionalString withAribcaption "--enable-libaribcaption")
+> +    (optionalString (withAribcaption && lib.versionAtLeast finalAttrs.version "6.1") "--enable-libaribcaption")
 
-- Current version on the unstable channel: 1.4.1
-- Current version on the stable/release channel: 1.4.1
+Consider duplicating this change on the later `buildInputs` reference.
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@felschr
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-Changelog: https://github.com/deepnight/ldtk/releases
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/280809
+https://github.com/NixOS/nixpkgs/blob/66afe6cefc3909b0a6a4b78ab47e8908507d4886/pkgs/development/libraries/ffmpeg/generic.nix#L566

@@ -1,47 +1,28 @@
-From: "Yaya" <github@uwu.is>
+From: "asmir-abdulahovic" <asmir-abdulahovic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 16.6.0 -> 16.7.0
-Date: Sat, 13 Jan 2024 23:41:42 +0000
-Message-ID: <280840.patch.86550c7b5836@nixpkgs.nixlore.dev>
-In-Reply-To: <280840@nixpkgs.nixlore.dev>
-References: <280840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32cubemx: wrap with FHSEnv
+Date: Sat, 13 Jan 2024 23:45:10 +0000
+Message-ID: <280833.rc1451622880@nixpkgs.nixlore.dev>
+In-Reply-To: <280833.rc1451619341@nixpkgs.nixlore.dev>
+References: <280833@nixpkgs.nixlore.dev> <280833.rc1451619341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280840/commits/86550c7b5836f6acb91a2279bb1e6de30bf54a70
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280833#discussion_r1451622880
+X-GitHub-Login: asmir-abdulahovic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/gitlab-runner/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
+> @@ -1,84 +1,115 @@
+> [...]
+> +        partial Linux® Device Tree for Arm® Cortex®-A core), through a
+> +        step-by-step process.
+> +      '';
+> +      homepage = "https://www.st.com/en/development-tools/stm32cubemx.html";
+> +      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+> +      license = licenses.unfree;
+> +      maintainers = with maintainers; [ angaz wucke13 ];
+> +      platforms = platforms.all;
 
-diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index 479f319c5426..21b2a5a6afde 100644
---- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitLab, fetchurl, bash }:
- 
- let
--  version = "16.6.0";
-+  version = "16.7.0";
- in
- buildGoModule rec {
-   inherit version;
-@@ -17,13 +17,13 @@ buildGoModule rec {
-   # For patchShebangs
-   buildInputs = [ bash ];
- 
--  vendorHash = "sha256-m0+iAJITX0JfBd5ZboqlcG6eNbPJ35gHa4LV21jX5d8=";
-+  vendorHash = "sha256-SHtxkB4qJMfhjo3UVjqBzD647AWIXIk10VtH/CMIB1I=";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     rev = "v${version}";
--    sha256 = "sha256-4N00+yO7Ps0+jy7WmHhm4Eh4MXt3beH00ScZ1RWNByE=";
-+    sha256 = "sha256-pVD3DCrujsrDJPt/DXelMYSK+u25aV2YUMDW+22QHwI=";
-   };
- 
-   patches = [
+That was a bit out of scope since I focused on bugfix.
+Though even more we have reports that the package doesn't work on aarch64 because of upstream issues but I think we should leave platforms revision for later PR if that is fine.

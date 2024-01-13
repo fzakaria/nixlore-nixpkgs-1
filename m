@@ -1,17 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Sat, 13 Jan 2024 17:58:06 +0000
-Message-ID: <276050.r1820077297@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 18:19:15 +0000
+Message-ID: <276050.c1890657907@nixpkgs.nixlore.dev>
 In-Reply-To: <276050@nixpkgs.nixlore.dev>
 References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#pullrequestreview-1820077297
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1890657907
+X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Can this be merged? Is there anything left to do?

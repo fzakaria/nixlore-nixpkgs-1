@@ -1,21 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seq66: fix build against `gcc-13`
-Date: Sat, 13 Jan 2024 20:01:51 +0000
-Message-ID: <280768.r1820090397@nixpkgs.nixlore.dev>
-In-Reply-To: <280768@nixpkgs.nixlore.dev>
-References: <280768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: use drv version for aribcaption configureFlags logic
+Date: Sat, 13 Jan 2024 20:02:12 +0000
+Message-ID: <280784.c1890754179@nixpkgs.nixlore.dev>
+In-Reply-To: <280784@nixpkgs.nixlore.dev>
+References: <280784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280768#pullrequestreview-1820090397
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280784#issuecomment-1890754179
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-builds but segfaults when trying to run:
-```console
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+> jellyfin-ffmpeg is a fork of the regular ffmpeg specifically for use in jellyfin. I don't even know if jellyfin builds on Darwin.
+> 
+> I'd also like to see it fixed but, again, I'd prefer to see that happen using a better pattern for version etc.
 
-[1]    723867 IOT instruction (core dumped)  ./result/bin/qseq66
-```
+It does build for darwin, but I understand.

@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Theaninova" <Theaninova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pmtiles: init at 1.12.0
-Date: Sat, 13 Jan 2024 10:43:19 +0000
-Message-ID: <279791.rc1451447248@nixpkgs.nixlore.dev>
-In-Reply-To: <279791.patch.5a3b55ba70d8@nixpkgs.nixlore.dev>
-References: <279791@nixpkgs.nixlore.dev> <279791.patch.5a3b55ba70d8@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 10:47:42 +0000
+Message-ID: <279791.rc1451448821@nixpkgs.nixlore.dev>
+In-Reply-To: <279791.rc1451447248@nixpkgs.nixlore.dev>
+References: <279791@nixpkgs.nixlore.dev> <279791.rc1451447248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279791#discussion_r1451447248
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279791#discussion_r1451448821
+X-GitHub-Login: Theaninova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > +  theaninova = {
 
-`a` should sorted be after `-`
+Hm, that's how I had it at first but the "check maintainer list is sorted" check yelled at me that I should put it here.

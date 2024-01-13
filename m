@@ -1,17 +1,26 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-19870 -> 5.0-20347
-Date: Sat, 13 Jan 2024 06:26:05 +0000
-Message-ID: <279439.c1890339776@nixpkgs.nixlore.dev>
-In-Reply-To: <279439@nixpkgs.nixlore.dev>
-References: <279439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: 1.2.13 -> 1.3.0
+Date: Sat, 13 Jan 2024 09:49:26 +0000
+Message-ID: <279502.c1890398170@nixpkgs.nixlore.dev>
+In-Reply-To: <279502@nixpkgs.nixlore.dev>
+References: <279502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279439#issuecomment-1890339776
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279502#issuecomment-1890398170
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When testing with this locally, I noticed that the `find-minizip-ng.patch` seems to also be no longer required. At least I got everything to build and run without it.
+For the GPU support to work, I think this is what should be added to the derivation.
+```nix
+  nativeBuildInputs = [
+    addOpenGLRunpath
+  ];
 
-I didn't check it yet, but I believe that without this patch Dolphin uses a vendored version of zlib-ng unless something did change in this release.
+  postFixup = ''
+    addOpenGLRunPath $out/bin/btop
+  '';
+```
+
+That at least makes it work on my system with an Nvidia GPU.  I don't have a machine with an AMD to test this on.

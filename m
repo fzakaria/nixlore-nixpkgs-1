@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readstat: fix `gcc-13` build failure
+Subject: Re: systemd-initrd: LUKS passwords are not re-used when entered incorrectly once
 Date: Sat, 13 Jan 2024 19:22:49 +0000
-Message-ID: <280754.r1820086451@nixpkgs.nixlore.dev>
-In-Reply-To: <280754@nixpkgs.nixlore.dev>
-References: <280754@nixpkgs.nixlore.dev>
+Message-ID: <280785.c1890745942@nixpkgs.nixlore.dev>
+In-Reply-To: <280785@nixpkgs.nixlore.dev>
+References: <280785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280754#pullrequestreview-1820086451
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280785#issuecomment-1890745942
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-built on x64 linux
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Please provide context about the used kernel, system, etc. If this is kernel keyring related, we will need it.

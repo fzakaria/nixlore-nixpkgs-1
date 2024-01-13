@@ -1,15 +1,27 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wagtail: relax django-taggit dependency
-Date: Sat, 13 Jan 2024 10:17:10 +0000
-Message-ID: <275356.c1890407319@nixpkgs.nixlore.dev>
-In-Reply-To: <275356@nixpkgs.nixlore.dev>
-References: <275356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
+Date: Sat, 13 Jan 2024 15:12:50 +0000
+Message-ID: <275195.rc1451549623@nixpkgs.nixlore.dev>
+In-Reply-To: <275195.r1820031561@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev> <275195.r1820031561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275356#issuecomment-1890407319
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1451549623
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review! Is there anything missing to get this PR merged?
+> diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+> @@ -129,15 +129,15 @@ let
+> [...]
+>    # history for bumped dependency pins!
+>    src = fetchFromGitHub {
+>      owner = "google-deepmind";
+> -    repo = pname;
+> -    rev = version;
+> -    hash = "sha256-a8h30psoAlj9dI4j8IfY3WzWjY4MrRosGbvgt79s1BQ=";
+> +    repo = "mujoco";
+> +    rev = "refs/tags/${version}";
+
+Does this pull in something else?

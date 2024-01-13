@@ -1,17 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] stalwart-mail: 0.4.2 -> 0.5.2
+Subject: [PATCH 046/100] qt6.qtbase: add patch for CVE-2023-51714
 Date: Sat, 13 Jan 2024 20:03:38 +0000
-Message-ID: <280803.c1890754489@nixpkgs.nixlore.dev>
+Message-ID: <280803.patch.7687a5cbdd8b@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803#issuecomment-1890754489
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/7687a5cbdd8bb1dd9e6762544ffda88a81fb0aac
+X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
+(cherry picked from commit ddc8bd3f51c73d03c1795b9d11621f6246af48e7)
+---
+ pkgs/development/libraries/qt-6/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 220e60f5c371..e67348a1d14a 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -62,6 +62,16 @@ let
+             revert = true;
+             hash = "sha256-cjB2sC4cvZn0UEc+sm6ZpjyC78ssqB1Kb5nlZQ15M4A=";
+           })
++          # CVE-2023-51714: Potential Integer Overflow in Qt's HTTP2 implementation
++          # https://www.qt.io/blog/security-advisory-potential-integer-overflow-in-qts-http2-implementation
++          (fetchpatch2 {
++            url = "https://download.qt.io/official_releases/qt/6.5/0001-CVE-2023-51714-qtbase-6.5.diff";
++            hash = "sha256-0Xnolq9dWkKUrmLUlv15uQ9nkZXrY3AsmvChaLX8P2I=";
++          })
++          (fetchpatch2 {
++            url = "https://download.qt.io/official_releases/qt/6.6/0002-CVE-2023-51714-qtbase-6.6.diff";
++            hash = "sha256-+/u3vy5Ci6Z4jy00L07iYAnqHvVdqUzqVnT9uVIqs60=";
++          })
+         ];
+       };
+       env = callPackage ./qt-env.nix { };

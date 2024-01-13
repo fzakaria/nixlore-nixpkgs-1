@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pharo: fix non-path argv[0] segfault
-Date: Sat, 13 Jan 2024 22:25:07 +0000
-Message-ID: <280807.r1820109480@nixpkgs.nixlore.dev>
-In-Reply-To: <280807@nixpkgs.nixlore.dev>
-References: <280807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.6.20 -> 1.6.22
+Date: Sat, 13 Jan 2024 22:25:22 +0000
+Message-ID: <280813.c1890783090@nixpkgs.nixlore.dev>
+In-Reply-To: <280813@nixpkgs.nixlore.dev>
+References: <280813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280807#pullrequestreview-1820109480
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280813#issuecomment-1890783090
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 280813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+  2 packages built:
+
+- codeium
+- emacsPackages.codeium

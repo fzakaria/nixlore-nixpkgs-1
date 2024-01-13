@@ -1,49 +1,108 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nebula: default to port 0 for hosts other than lighthouse/relay
-Date: Sat, 13 Jan 2024 23:29:08 +0000
-Message-ID: <280836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/nebula: default to port 0 for hosts other than lighthouse/relay
+Date: Sat, 13 Jan 2024 23:29:09 +0000
+Message-ID: <280836.patch.cdd95bd39ce3@nixpkgs.nixlore.dev>
+In-Reply-To: <280836@nixpkgs.nixlore.dev>
+References: <280836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280836/commits/cdd95bd39ce3ed3efc71698aa0adaf2160b4b3d6
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #277066.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/nebula.nix | 33 +++++++++++++++++---
+ nixos/tests/nebula.nix                       |  6 +++-
+ 2 files changed, 33 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280836
-base-commit: 4335045ba2386b49f56844cec66257fc17cdcfbc
+diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
+index e13876172dac..de68f514f5a6 100644
+--- a/nixos/modules/services/networking/nebula.nix
++++ b/nixos/modules/services/networking/nebula.nix
+@@ -95,8 +95,15 @@ in
+             };
+ 
+             listen.port = mkOption {
+-              type = types.port;
+-              default = 4242;
++              type = types.nullOr types.port;
++              default = null;
++              defaultText = lib.literalExpression ''
++                if (config.services.nebula.networks.''${name}.isLighthouse ||
++                    config.services.nebula.networks.''${name}.isRelay) then
++                  4242
++                else
++                  0;
++              '';
+               description = lib.mdDoc "Port number to listen on.";
+             };
+ 
+@@ -174,7 +181,15 @@ in
+           };
+           listen = {
+             host = netCfg.listen.host;
+-            port = netCfg.listen.port;
++            port = (
++              if netCfg.listen.port == null then
++                if (netCfg.isLighthouse || netCfg.isRelay) then
++                  4242
++                else
++                  0
++              else
++                netCfg.listen.port
++            );
+           };
+           tun = {
+             disabled = netCfg.tun.disable;
+@@ -185,7 +200,15 @@ in
+             outbound = netCfg.firewall.outbound;
+           };
+         } netCfg.settings;
+-        configFile = format.generate "nebula-config-${netName}.yml" settings;
++        configFile = format.generate "nebula-config-${netName}.yml" (
++          warnIf
++            ((settings.lighthouse.am_lighthouse || settings.relay.am_relay) && settings.listen.port < 1)
++            ''
++              Nebula network '${netName}' is configured as a lighthouse or relay, and its port is ${builtins.toString settings.listen.port}.
++              You will experience connectivity issues.
++            ''
++            settings
++          );
+         in
+         {
+           # Create the systemd service for Nebula.
+@@ -229,7 +252,7 @@ in
+ 
+     # Open the chosen ports for UDP.
+     networking.firewall.allowedUDPPorts =
+-      unique (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks);
++      unique (filter (port: port != null && port > 0) (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks));
+ 
+     # Create the service users and groups.
+     users.users = mkMerge (mapAttrsToList (netName: netCfg:
+diff --git a/nixos/tests/nebula.nix b/nixos/tests/nebula.nix
+index 89b91d89fcb3..6c468153d5b2 100644
+--- a/nixos/tests/nebula.nix
++++ b/nixos/tests/nebula.nix
+@@ -10,6 +10,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: let
+       environment.systemPackages = [ pkgs.nebula ];
+       users.users.root.openssh.authorizedKeys.keys = [ snakeOilPublicKey ];
+       services.openssh.enable = true;
++      networking.firewall.enable = true; # Implicitly true, but let's make sure.
+       networking.interfaces.eth1.useDHCP = false;
+ 
+       services.nebula.networks.smoke = {
+@@ -17,7 +18,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: let
+         ca = "/etc/nebula/ca.crt";
+         cert = "/etc/nebula/${name}.crt";
+         key = "/etc/nebula/${name}.key";
+-        listen = { host = "0.0.0.0"; port = 4242; };
++        listen = {
++          host = "0.0.0.0";
++          port = if (config.services.nebula.networks.smoke.isLighthouse || config.services.nebula.networks.smoke.isRelay) then 4242 else 0;
++        };
+       };
+     }
+     extraConfig

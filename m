@@ -1,41 +1,44 @@
-From: "Samuel Tardieu" <sam@rfc1149.net>
+From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] rtthost: 0.21.0 -> 0.22.0
-Date: Sat, 13 Jan 2024 20:04:26 +0000
-Message-ID: <280803.patch.99623b87bf54@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] fre: 0.3.1 -> 0.4.1
+Date: Sat, 13 Jan 2024 20:04:27 +0000
+Message-ID: <280803.patch.1a75877d63f1@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/99623b87bf5419db8b601614fe744326a543a980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/1a75877d63f1025600772719ab8a52a72fac22bc
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 270c6f77d6e8758307f01357c76f7c36fa82d2d3)
+(cherry picked from commit 5179714c44b61bbc077a576b4f0ebb9d8a8cf95c)
 ---
- pkgs/development/tools/rust/rtthost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/fre/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rtthost/default.nix b/pkgs/development/tools/rust/rtthost/default.nix
-index 3389ff7d76c5..8352d4fe7142 100644
---- a/pkgs/development/tools/rust/rtthost/default.nix
-+++ b/pkgs/development/tools/rust/rtthost/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/tools/misc/fre/default.nix b/pkgs/tools/misc/fre/default.nix
+index b3bc0eadae0d..807529f200dc 100644
+--- a/pkgs/tools/misc/fre/default.nix
++++ b/pkgs/tools/misc/fre/default.nix
+@@ -2,16 +2,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "rtthost";
--  version = "0.21.0";
-+  version = "0.22.0";
+   pname = "fre";
+-  version = "0.3.1";
++  version = "0.4.1";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-Vp2TXKDr6Mu4CD6RlHjTL04FIShzKXwNZmu0PIqx1FY=";
-+    hash = "sha256-Pb7Df3JI6ACcJ81+9KZ8qMM5Y/VT0kO5kubC3g0Wtlk=";
+   src = fetchFromGitHub {
+     owner = "camdencheek";
+     repo = "fre";
+-    rev = version;
+-    hash = "sha256-nG2+LsmmzAsan3ZjFXGPMz/6hTdj9jiDfgeAwNpu7Eg=";
++    rev = "v${version}";
++    hash = "sha256-cYqEPohqUmewvBUoGJQfa4ATxw2uny5+nUKtNzrxK38=";
    };
  
--  cargoHash = "sha256-XRxijak3kBMYCx9u39OWvqz3tjnKipjcV3DPEUBYrvQ=";
-+  cargoHash = "sha256-Wb+ZPUrNA3LW4huT1QnyW8RKkh4Ow6gBT1VByHlEwGg=";
+-  cargoHash = "sha256-y0sWe7q5MKebwKObXRgRs348hmjZaklnhYdfUnHoYX0=";
++  cargoHash = "sha256-BEIrjHsIrNkFEEjCrTKwsJL9hptmVOI8x3ZWoo9ZUvQ=";
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
- 
+   meta = with lib; {
+     description = "A CLI tool for tracking your most-used directories and files";

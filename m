@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] apx: 2.1.0 -> 2.1.1
-Date: Sat, 13 Jan 2024 20:03:16 +0000
-Message-ID: <280803.patch.21944a479045@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] telegram-desktop: 4.13.1 -> 4.14.0
+Date: Sat, 13 Jan 2024 20:03:17 +0000
+Message-ID: <280803.patch.a448eb670072@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/21944a479045c9aceee2da1b7f0de1a9fe42c076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/a448eb67007283cc6b27267d3c991c292651b99e
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fffd498163d945fe455f8b2d90a19b472c2a2725)
----
- pkgs/tools/package-management/apx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.13.1...v4.14.0
 
-diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
-index 41446af5151f..748267921075 100644
---- a/pkgs/tools/package-management/apx/default.nix
-+++ b/pkgs/tools/package-management/apx/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "apx";
--  version = "2.1.0";
-+  version = "2.1.1";
+Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.14.0
+(cherry picked from commit 3a43c747fa610eb3735e940c933b1de0eca91034)
+---
+ .../instant-messengers/telegram/telegram-desktop/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+index 899469988607..08d84aba8ef6 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
+@@ -80,14 +80,14 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "4.13.1";
++  version = "4.14.0";
  
    src = fetchFromGitHub {
-     owner = "Vanilla-OS";
-     repo = pname;
+     owner = "telegramdesktop";
+     repo = "tdesktop";
      rev = "v${version}";
--    hash = "sha256-spxZgc1krs8AhOhAZmqGj/yiXzMUefcFFKg/xFpdWj8=";
-+    hash = "sha256-TXGfJHe4dOOpP7iJFbjL5WnqcxHeOn5naKjnBQ3c5dE=";
+     fetchSubmodules = true;
+-    hash = "sha256-WhctvEmOGOxkVQUC84BcC4Td5GUEpY7dOG5La6lTv8E=";
++    hash = "sha256-8bOyMzFAQCtZXrZuJ0yjhmfkarMlrN8+3AjZvT0gGBI=";
    };
  
-   vendorHash = null;
+   patches = [
+@@ -222,6 +222,7 @@ stdenv.mkDerivation rec {
+     "-DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c"
+     # See: https://github.com/NixOS/nixpkgs/pull/130827#issuecomment-885212649
+     "-DDESKTOP_APP_USE_PACKAGED_FONTS=OFF"
++    "-DDESKTOP_APP_DISABLE_SCUDO=ON"
+   ];
+ 
+   preBuild = ''

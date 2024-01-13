@@ -1,15 +1,37 @@
-From: "ThyMYthOS" <ThyMYthOS@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] Merge pull request #278306 from NixOS/backport-278289-to-release-23.11
-Date: Sat, 13 Jan 2024 20:03:35 +0000
-Message-ID: <280803.patch.fc08cc3eb885@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] perlPackages.FinanceQuote: 1.58 -> 1.59
+Date: Sat, 13 Jan 2024 20:03:36 +0000
+Message-ID: <280803.patch.139a96d0b679@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/fc08cc3eb8852fdae00c4720bd1c11a5218e05b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/139a96d0b6790bdac885f710c7b0ccd0eb70d8be
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fc08cc3eb8852fdae00c4720bd1c11a5218e05b4 is a merge and has no patch of its own.]
+Diff: https://github.com/finance-quote/finance-quote/compare/v1.58...v1.59
+(cherry picked from commit eb7fb5506bb042dc3df8b2a421134271dfd810bb)
+---
+ pkgs/top-level/perl-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 59f8235f62cb..2cf6abda64fc 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10351,10 +10351,10 @@ with self; {
+ 
+   FinanceQuote = buildPerlPackage rec {
+     pname = "Finance-Quote";
+-    version = "1.58";
++    version = "1.59";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/B/BP/BPSCHUCK/Finance-Quote-${version}.tar.gz";
+-      hash = "sha256-jN3qDTgJo2aVzuaaKGK+qs1hU1f+uv23JkGnerRna4A=";
++      hash = "sha256-mukoeazGgv9AFuHsqSScjko4y38wHnKio21fIVfxKSg=";
+     };
+     buildInputs = [ DateManip DateRange DateSimple DateTime DateTimeFormatISO8601 StringUtil TestKwalitee TestPerlCritic TestPod TestPodCoverage ];
+     propagatedBuildInputs = [ DateManip DateTimeFormatStrptime Encode HTMLTableExtract HTMLTokeParserSimple HTMLTree HTMLTreeBuilderXPath HTTPCookies JSON IOCompress IOString LWPProtocolHttps Readonly StringUtil SpreadsheetXLSX TextTemplate TryTiny WebScraper XMLLibXML libwwwperl ];

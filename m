@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] protonup-qt: 2.8.2 -> 2.9.1
-Date: Sat, 13 Jan 2024 15:30:21 +0000
-Message-ID: <280634.merged.1705159821@nixpkgs.nixlore.dev>
-In-Reply-To: <280634@nixpkgs.nixlore.dev>
-References: <280634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/trackpoint: fix regression in trackpoint.service introduced with 9b29bc0010a9cee3236511f70f36b8ae95887f5c
+Date: Sat, 13 Jan 2024 15:30:40 +0000
+Message-ID: <280646.c1890499860@nixpkgs.nixlore.dev>
+In-Reply-To: <280646@nixpkgs.nixlore.dev>
+References: <280646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280634
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280646#issuecomment-1890499860
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 277808e7753ef807ba0773db28111609c37fffd6.
+The changes looks good, would you mind prefixing your commit with `nixos/trackpoint:`?

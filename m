@@ -1,60 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] bitwarden: 2023.12.0 -> 2023.12.1
-Date: Sat, 13 Jan 2024 20:03:07 +0000
-Message-ID: <280803.patch.d706b8d0900f@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] fish: 3.6.4 -> 3.7.0
+Date: Sat, 13 Jan 2024 20:03:08 +0000
+Message-ID: <280803.patch.532d7c246755@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/d706b8d0900f070e55d08e3b3aaf0fb68a3bd555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/532d7c2467553679de6ac76a3dec4951c7dfb64f
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.12.0...desktop-v2023.12.1
-
-Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.12.1
-(cherry picked from commit 31928d049dc63579d6247f8dc999a5d24ce87e84)
+(cherry picked from commit fe9849404a8e7f6db136d8a620ce505a7fac5889)
 ---
- pkgs/tools/security/bitwarden/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/shells/fish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index 7c2554f6365e..f5091a4b084c 100644
---- a/pkgs/tools/security/bitwarden/default.nix
-+++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -30,13 +30,13 @@ let
-   electron = electron_27;
- in buildNpmPackage rec {
-   pname = "bitwarden";
--  version = "2023.12.0";
-+  version = "2023.12.1";
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index b756da0754eb..b3673fb9ec6b 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -135,7 +135,7 @@ let
  
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     rev = "desktop-v${version}";
--    hash = "sha256-WYhLKV3j3Ktite5u1H4fSku38hCCrMzKoxtjq6aT9yo=";
-+    hash = "sha256-kmMEi9jYMPFHIdXyZAkeu8rh+34fEAkFw9uhwUt5k9o=";
-   };
+   fish = stdenv.mkDerivation rec {
+     pname = "fish";
+-    version = "3.6.4";
++    version = "3.7.0";
  
-   patches = [
-@@ -53,7 +53,7 @@ in buildNpmPackage rec {
+     src = fetchurl {
+       # There are differences between the release tarball and the tarball GitHub
+@@ -145,7 +145,7 @@ let
+       # --version`), as well as the local documentation for all builtins (and
+       # maybe other things).
+       url = "https://github.com/fish-shell/fish-shell/releases/download/${version}/${pname}-${version}.tar.xz";
+-      hash = "sha256-Dz9hDlgN4JL76ILIqnZiPs+Ruxb98FQyQebpDV1Lw5M=";
++      hash = "sha256-3xtzeLcU8GkLKF7Z5OWK/icKyY28nKWDlYnBr8yjOrE=";
+     };
  
-   makeCacheWritable = true;
-   npmWorkspace = "apps/desktop";
--  npmDepsHash = "sha256-QwG+D0M94HN1AyQlmzKeScZyksiUr5A9igEaox9DYN4=";
-+  npmDepsHash = "sha256-IDqyHiXdMezdPNlZDyRdNzwC3SO5G3gI3h5zoxzzz/g=";
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${pname}-${version}";
-@@ -69,7 +69,7 @@ in buildNpmPackage rec {
-       patches;
-     patchFlags = [ "-p4" ];
-     sourceRoot = "${src.name}/${cargoRoot}";
--    hash = "sha256-pCy3hGhI3mXm4uTOaFMykOzJqK2PC0t0hE8MrJKtA/k=";
-+    hash = "sha256-8A33f2q9GoSM8Wh55iqnSfqWIpeRBz+EQT+rmsZsuXs=";
-   };
-   cargoRoot = "apps/desktop/desktop_native";
- 
+     # Fix FHS paths in tests

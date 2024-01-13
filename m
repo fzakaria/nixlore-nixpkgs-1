@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.lazr-restfulclient: 0.14.5 -> 0.14.6
-Date: Sat, 13 Jan 2024 06:14:33 +0000
-Message-ID: <280426.merged.1705126473@nixpkgs.nixlore.dev>
-In-Reply-To: <280426@nixpkgs.nixlore.dev>
-References: <280426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multipass: 1.12.2 -> 1.13.0
+Date: Sat, 13 Jan 2024 09:10:16 +0000
+Message-ID: <280234.c1890389512@nixpkgs.nixlore.dev>
+In-Reply-To: <280234@nixpkgs.nixlore.dev>
+References: <280234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280426
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280234#issuecomment-1890389512
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c9312d3dbd21bc9d4eeb86900b3abd1c5386f7e.
+Thanks for the tips @NickCao!

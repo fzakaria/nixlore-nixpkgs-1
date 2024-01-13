@@ -1,31 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-api: Apply patch for GCC13 support
-Date: Sat, 13 Jan 2024 01:03:46 +0000
-Message-ID: <280596.c1890224352@nixpkgs.nixlore.dev>
-In-Reply-To: <280596@nixpkgs.nixlore.dev>
-References: <280596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garmin-plugin: remove
+Date: Sat, 13 Jan 2024 01:04:17 +0000
+Message-ID: <280584.merged.1705107857@nixpkgs.nixlore.dev>
+In-Reply-To: <280584@nixpkgs.nixlore.dev>
+References: <280584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280596#issuecomment-1890224352
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280584
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280596` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- lomiri.gmenuharness
-- lomiri.lomiri-api
-- lomiri.lomiri-api.dev
-- lomiri.lomiri-api.doc
-- lomiri.lomiri-app-launch
-- lomiri.lomiri-app-launch.dev
-- lomiri.lomiri-app-launch.doc
-- lomiri.lomiri-download-manager
-- lomiri.lomiri-download-manager.dev
-- lomiri.lomiri-download-manager.doc
-- lomiri.lomiri-notifications
-- lomiri.lomiri-url-dispatcher
-- lomiri.lomiri-url-dispatcher.dev
+Merged into master as 97e55af0ee4fb0e0d8d463610a21a1bbf6e87432.

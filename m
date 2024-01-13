@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cmdstanpy: relax dependency, drop legacy builder
-Date: Sat, 13 Jan 2024 20:57:59 +0000
-Message-ID: <280777.c1890767216@nixpkgs.nixlore.dev>
-In-Reply-To: <280777@nixpkgs.nixlore.dev>
-References: <280777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2023.1231.0 -> 2024.113.0
+Date: Sat, 13 Jan 2024 20:58:31 +0000
+Message-ID: <280771.c1890767305@nixpkgs.nixlore.dev>
+In-Reply-To: <280771@nixpkgs.nixlore.dev>
+References: <280771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280777#issuecomment-1890767216
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280771#issuecomment-1890767305
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280777` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280771` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  1 package built:
 
-- python311Packages.cmdstanpy
-- python311Packages.cmdstanpy.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
+- osu-lazer-bin

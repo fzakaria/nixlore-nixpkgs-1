@@ -1,49 +1,47 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zeroad: fix build with new gcc and libxml
-Date: Sat, 13 Jan 2024 00:58:03 +0000
-Message-ID: <280626.patch.1d7100a082df@nixpkgs.nixlore.dev>
-In-Reply-To: <280626@nixpkgs.nixlore.dev>
-References: <280626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] aemu: restrict to supported platforms
+Date: Sat, 13 Jan 2024 00:59:40 +0000
+Message-ID: <280627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280626/commits/1d7100a082dffe49d94f1afe26be484cd07e3c6f
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280627
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #280611.
----
- pkgs/games/0ad/game.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/games/0ad/game.nix b/pkgs/games/0ad/game.nix
-index 1738c26659d2..eadb8bd27457 100644
---- a/pkgs/games/0ad/game.nix
-+++ b/pkgs/games/0ad/game.nix
-@@ -55,7 +55,24 @@ stdenv.mkDerivation rec {
-     "-L${nvidia-texture-tools.lib}/lib/static"
-   ];
- 
--  patches = [ ./rootdir_env.patch ];
-+  patches = [
-+    ./rootdir_env.patch
-+
-+    # Fix build with libxml v2.12
-+    # FIXME: Remove with next package update
-+    (fetchpatch {
-+      name = "libxml-2.12-fix.patch";
-+      url = "https://github.com/0ad/0ad/commit/d242631245edb66816ef9960bdb2c61b68e56cec.patch";
-+      hash = "sha256-Ik8ThkewB7wyTPTI7Y6k88SqpWUulXK698tevfSBr6I=";
-+    })
-+    # Fix build with GCC 13
-+    # FIXME: Remove with next package update
-+    (fetchpatch {
-+      name = "gcc-13-fix.patch";
-+      url = "https://github.com/0ad/0ad/commit/093e1eb23519ab4a4633a999a555a58e4fd5343e.patch";
-+      hash = "sha256-NuWO64narU1JID/F3cj7lJKjo96XR7gSW0w8I3/hhuw=";
-+    })
-+  ];
- 
-   configurePhase = ''
-     # Delete shipped libraries which we don't need.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280627
+base-commit: cb2820199889c61547eb4c3b49a89b97fa12abaa

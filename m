@@ -1,49 +1,39 @@
 From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netbsd.sys: make compiler and linker warnings non-fatal
-Date: Sat, 13 Jan 2024 01:42:53 +0000
-Message-ID: <280632.patch.f690ed36bfae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] netbsd.sys: patch nocombreloc linker flag
+Date: Sat, 13 Jan 2024 01:42:54 +0000
+Message-ID: <280632.patch.608d4c920730@nixpkgs.nixlore.dev>
 In-Reply-To: <280632@nixpkgs.nixlore.dev>
 References: <280632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280632/commits/f690ed36bfaef7f3ca211ffcb27f3ad66bf3a967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280632/commits/608d4c920730652e662aea9b80a79ef883206a02
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 26b585aa7b1291580fd2152f5c1295731ced6b9a)
+(cherry picked from commit 32ec12551fba06ca890566bf85b1e3d569fe49a7)
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/os-specific/bsd/netbsd/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 5012a0c7d3c7..fc6dfa834926 100644
+index fc6dfa834926..c44936ddcb47 100644
 --- a/pkgs/os-specific/bsd/netbsd/default.nix
 +++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -603,6 +603,12 @@ in makeScopeWithSplicing' {
-     version = "9.2";
-     sha256 = "03s18q8d9giipf05bx199fajc2qwikji0djz7hw63d2lya6bfnpj";
+@@ -618,8 +618,13 @@ in makeScopeWithSplicing' {
+       ./sys-headers-incsdir.patch
+     ];
  
-+    # Make the build ignore linker warnings
-+    prePatch = ''
-+      substituteInPlace sys/conf/Makefile.kern.inc \
-+        --replace "-Wa,--fatal-warnings" ""
-+    '';
-+
-     patches = [
-       # Fix this error when building bootia32.efi and bootx64.efi:
-       # error: PHDR segment not covered by LOAD segment
-@@ -634,7 +640,11 @@ in makeScopeWithSplicing' {
-     makeFlags = defaultMakeFlags ++ [ "FIRMWAREDIR=$(out)/libdata/firmware" ];
-     hardeningDisable = [ "pic" ];
-     MKKMOD = "no";
--    env.NIX_CFLAGS_COMPILE = toString [ "-Wa,--no-warn" ];
-+    env.NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-error=array-parameter"
-+      "-Wno-error=array-bounds"
-+      "-Wa,--no-warn"
-+    ];
+-    # multiple header dirs, see above
+-    inherit (self.include) postPatch;
++    postPatch =
++      ''
++        substituteInPlace sys/arch/i386/stand/efiboot/Makefile.efiboot \
++          --replace "-nocombreloc" "-z nocombreloc"
++      '' +
++      # multiple header dirs, see above
++      self.include.postPatch;
  
-     postBuild = ''
-       make -C arch/$MACHINE/compile/$CONFIG $makeFlags
+     CONFIG = "GENERIC";
+ 

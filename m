@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radiotray-ng: fix gcc13 errors with upstream patch
-Date: Sat, 13 Jan 2024 15:49:35 +0000
-Message-ID: <280699.merged.1705160975@nixpkgs.nixlore.dev>
-In-Reply-To: <280699@nixpkgs.nixlore.dev>
-References: <280699@nixpkgs.nixlore.dev>
+Subject: Re: FISH: not recognize programs.fish.enable when shell = pkgs.fish; is set to a different file
+Date: Sat, 13 Jan 2024 15:49:58 +0000
+Message-ID: <280726.c1890526527@nixpkgs.nixlore.dev>
+In-Reply-To: <280726@nixpkgs.nixlore.dev>
+References: <280726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280699
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280726#issuecomment-1890526527
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 493e7e962155e52f72e55dc9e2f7657e56b68db7.
+Yes, assuming that is a NixOS configuration file.

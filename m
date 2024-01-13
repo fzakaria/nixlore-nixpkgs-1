@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbls: 1.72.0 -> 1.72.1
-Date: Sat, 13 Jan 2024 01:55:48 +0000
-Message-ID: <280633.patch.b8f55513c7fe@nixpkgs.nixlore.dev>
-In-Reply-To: <280633@nixpkgs.nixlore.dev>
-References: <280633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] protonup-qt: 2.8.2 -> 2.9.1
+Date: Sat, 13 Jan 2024 02:00:30 +0000
+Message-ID: <280634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280633/commits/b8f55513c7fe494760f2c631c30f9f00975e8b02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280634
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/tbls/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #279515.
 
-diff --git a/pkgs/tools/misc/tbls/default.nix b/pkgs/tools/misc/tbls/default.nix
-index 9a3c99359548..060232d8c2f7 100644
---- a/pkgs/tools/misc/tbls/default.nix
-+++ b/pkgs/tools/misc/tbls/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "tbls";
--  version = "1.72.0";
-+  version = "1.72.1";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "tbls";
-     rev = "v${version}";
--    hash = "sha256-FxG8vTbBMgFa+z1/8+ci7UxOfU88JynenZfVBh+0UPM=";
-+    hash = "sha256-ZkJ1+o4xWQX63/2hdhnE5hyVrZIn1O2kmaiZ1853X/8=";
-   };
- 
--  vendorHash = "sha256-1w1pQyHTuEJ1w01lJIZhXuEArFigjoFKGvi0cpFd8m0=";
-+  vendorHash = "sha256-IczwqqCQeTpXiDSJxX8ErmO4Ap+coIRAQTmRoDNtdXs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280634
+base-commit: 2bce5ccff0ad7abda23e8bb56434b6877a446694

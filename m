@@ -1,25 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-lsp-booster: init at v0.1.1
-Date: Sat, 13 Jan 2024 13:27:43 +0000
-Message-ID: <279902.r1820015795@nixpkgs.nixlore.dev>
-In-Reply-To: <279902@nixpkgs.nixlore.dev>
-References: <279902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
+Date: Sat, 13 Jan 2024 14:02:23 +0000
+Message-ID: <279958.rc1451526659@nixpkgs.nixlore.dev>
+In-Reply-To: <279958.rc1449952359@nixpkgs.nixlore.dev>
+References: <279958@nixpkgs.nixlore.dev> <279958.rc1449952359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279902#pullrequestreview-1820015795
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#discussion_r1451526659
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    minizip
+> +    qtbase
+> +    qtsvg
+> +    SDL2
+> +    speexdsp
+> +    vulkan-headers
+> +    vulkan-loader
+> +    which
 
-Result of `nixpkgs-review pr 279902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- emacs-lsp-booster
-
-Binary works, OfBorg is all-green on other platforms. LGTM.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+@slam-bert Did you build this locally on your machine? For example with `nix-build -A rmg` from inside your nixpkgs directory.

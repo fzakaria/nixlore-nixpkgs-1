@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waylandpp: pull `gcc-13` fix pending upstream inclusion
-Date: Sat, 13 Jan 2024 17:31:32 +0000
-Message-ID: <280679.merged.1705167092@nixpkgs.nixlore.dev>
-In-Reply-To: <280679@nixpkgs.nixlore.dev>
-References: <280679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readstat: fix `gcc-13` build failure
+Date: Sat, 13 Jan 2024 17:35:44 +0000
+Message-ID: <280754.c1890602953@nixpkgs.nixlore.dev>
+In-Reply-To: <280754@nixpkgs.nixlore.dev>
+References: <280754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280679
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280754#issuecomment-1890602953
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8695ee22a227ecec17d46b59341bcf4d43bbe627.
+Can you send PR upstream?

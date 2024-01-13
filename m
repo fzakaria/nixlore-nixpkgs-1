@@ -1,38 +1,30 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] iperf: 3.15 -> 3.16
-Date: Sat, 13 Jan 2024 20:03:32 +0000
-Message-ID: <280803.patch.5e5c1b19d83c@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] ocrmypdf: set meta.mainProgram
+Date: Sat, 13 Jan 2024 20:03:33 +0000
+Message-ID: <280803.patch.7f2c5bb35380@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/5e5c1b19d83cec0740e0fdca9eb263d25ed2384f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/7f2c5bb35380bcedfeb860ea921da106bd952888
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit 2e1b3d05f0d104524ea0b4a398ce710333ebd37d)
+(cherry picked from commit c41a1ad561cef65c39b48723139892dc510e251d)
 ---
- pkgs/tools/networking/iperf/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ocrmypdf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
-index ad5f92b48320..ffb1d5c4627a 100644
---- a/pkgs/tools/networking/iperf/3.nix
-+++ b/pkgs/tools/networking/iperf/3.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iperf";
--  version = "3.15";
-+  version = "3.16";
- 
-   src = fetchurl {
-     url = "https://downloads.es.net/pub/iperf/iperf-${version}.tar.gz";
--    hash = "sha256-vbd8EfcrzpAhSIMVlXf6JEEgE+YrIIPPX1Q5HXmx2P8=";
-+    hash = "sha256-zHQMa76hBDmMw+RmvvxRWiWJbsheRKZi1fSnZ7nPcT4=";
+diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
+index c6e16c25d52c..93e3b0bf22f9 100644
+--- a/pkgs/development/python-modules/ocrmypdf/default.nix
++++ b/pkgs/development/python-modules/ocrmypdf/default.nix
+@@ -106,5 +106,6 @@ buildPythonPackage rec {
+     license = with licenses; [ mpl20 mit ];
+     maintainers = with maintainers; [ kiwi dotlambda ];
+     changelog = "https://github.com/ocrmypdf/OCRmyPDF/blob/${src.rev}/docs/release_notes.rst";
++    mainProgram = "ocrmypdf";
    };
- 
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ lksctp-tools ];
+ }

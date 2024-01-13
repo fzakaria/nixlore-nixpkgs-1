@@ -1,34 +1,36 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bundler: 2.5.3 -> 2.5.4
-Date: Sat, 13 Jan 2024 14:23:29 +0000
-Message-ID: <280743.patch.ac17462172cf@nixpkgs.nixlore.dev>
-In-Reply-To: <280743@nixpkgs.nixlore.dev>
-References: <280743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_betterdiscord-installer_1.0.0-beta=E2=86=92_1.3?= =?utf-8?q?.0?=
+Date: Sat, 13 Jan 2024 14:25:08 +0000
+Message-ID: <280744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280743/commits/ac17462172cf2e1b3a1086903e16c03fccfdd60b
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280744
+X-GitHub-Login: RoccoRakete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/rubygems/rubygems/blob/bundler-v2.5.4/bundler/CHANGELOG.md
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name:
+- Latest released version: 1.3.0
+- Current version on the unstable channel: 1.0.0-beta
+- Current version on the stable/release channel: 1.0.0-beta
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 05d1bfbf64e6..d3f66b570019 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.5.3";
--  source.sha256 = "sha256-JJzQdaxPM1rnD3iMm+D0wYgJOk2n0FvVO+K67z8l58s=";
-+  version = "2.5.4";
-+  source.sha256 = "sha256-97nwjEfoxmVhOmaKobYz32P4GLmRg87kt5dwSoFu3v4=";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+- [ X ] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+[Ivar](https://github.com/IvarWithoutBones) <[ivar.scholten@protonmail.com](mailto:ivar.scholten@protonmail.com)>
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280744

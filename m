@@ -1,60 +1,50 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "eikef" <eikef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jellyfin-ffmpeg fails to build: Unknown option "--enable-libaribcaption".
-Date: Sat, 13 Jan 2024 02:53:21 +0000
-Message-ID: <280645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/trackpoint: fix regression in trackpoint.service introduced with 9b29bc0010a9cee3236511f70f36b8ae95887f5c
+Date: Sat, 13 Jan 2024 02:53:35 +0000
+Message-ID: <280646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280645
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280646
+X-GitHub-Login: eikef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Jellyfin-ffmpeg overrides `ffmpeg_6-full` in a way that passes one version value (`6.1`) to the outer scope and a different value to the derivation scope (`6.0.1`). As a result `withAribcaption = true` is set and the build fails with `Unknown option "--enable-libaribcaption".`.
+## Description of changes
 
-A rough fix looks like:
-```diff
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index 7109a5d6dfd1..0b398b41f73a 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -4,7 +4,9 @@
- , lib
- }:
- 
--ffmpeg_6-full.overrideAttrs (old: rec {
-+(ffmpeg_6-full.override{
-+  withAribcaption = false; # ffmpeg_6-full sets this to true based on a meta version value of '6.1' not the '6.0.1' used below  
-+}).overrideAttrs (old: rec {
-   pname = "jellyfin-ffmpeg";
-   version = "6.0.1-1";
-```
-Looks like https://github.com/NixOS/nixpkgs/issues/271863 also may change things in this area.
+9b29bc0010a9cee3236511f70f36b8ae95887f5c omitted the closing quotation marks in this service's ExecStart, leading to spurious `trackpoint.service: Cannot add dependency job, ignoring: Unit trackpoint.service has a bad unit file setting.` log messages in the journal. This patch reintroduces that character. 
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build -f <localnixpkgscheckout> jellyfin-ffmpeg`
-2. build fails with `Unknown option "--enable-libaribcaption".`
+This is a trivial one-character fix to modules/tasks/trackpoint.nix.
+## Things done
 
-### Expected behavior
-Jellyfin-ffmpeg builds
-
-### Additional context
-https://github.com/NixOS/nixpkgs/pull/271905 bumped ffmpeg in several places. It uses the existing pattern for guarding against version inconsistencies: https://github.com/NixOS/nixpkgs/blob/8bb443b2b8d6bf55a6d65402435dc81f6369ebfd/pkgs/development/libraries/ffmpeg/generic.nix#L30 This doesn't work as the `version` value referenced is from the outer function scope passed in when creating `ffmpeg_6-full = ffmpeg_6.override{ ...` https://github.com/NixOS/nixpkgs/blob/8bb443b2b8d6bf55a6d65402435dc81f6369ebfd/pkgs/development/libraries/ffmpeg/6.nix#L1-L4 not the library `version` value set later in https://github.com/NixOS/nixpkgs/blob/8bb443b2b8d6bf55a6d65402435dc81f6369ebfd/pkgs/development/libraries/jellyfin-ffmpeg/default.nix#L7-L9.
-
-### Notify maintainers
-@arthsmn @justinas @Atemu
-
-### Metadata
-Building from current master
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280645
+GitHub: https://github.com/NixOS/nixpkgs/pull/280646
+base-commit: 2284e61bd9df081fb2d4cc162b1d6b3d9752b02d

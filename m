@@ -1,31 +1,51 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_solana-cli:_1.14.23_=E2=86=92_1.16.27?=
-Date: Sat, 13 Jan 2024 21:51:53 +0000
-Message-ID: <280788.c1890777338@nixpkgs.nixlore.dev>
-In-Reply-To: <280788@nixpkgs.nixlore.dev>
-References: <280788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pythran: 0.14.0 -> 0.15.0
+Date: Sat, 13 Jan 2024 21:51:54 +0000
+Message-ID: <280817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280788#issuecomment-1890777338
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280817
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of ``nixpkgs-review pr 280788``
-```
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/280788/head:refs/nixpkgs-review/1
-remote: Enumerating objects: 106, done.
-remote: Counting objects: 100% (90/90), done.
-remote: Compressing objects: 100% (28/28), done.
-remote: Total 48 (delta 37), reused 28 (delta 18), pack-reused 0
-Unpacking objects: 100% (48/48), 8.60 KiB | 4.00 KiB/s, done.
-From https://github.com/NixOS/nixpkgs
-   d431d30e0bba..e0d20bfe6c1f  master     -> refs/nixpkgs-review/0
-$ git worktree add /home/aikoo7/.cache/nixpkgs-review/pr-280788-4/nixpkgs e0d20bfe6c1f4fc3eb2e20799133fb5d2256ad9d
-Preparing worktree (detached HEAD e0d20bfe6c1f)
-Updating files: 100% (38928/38928), done.
-HEAD is now at e0d20bfe6c1f Merge pull request #280771 from uku3lig/osu-lazer-2024-113
-$ nix-env --extra-experimental-features no-url-literals --option system x86_64-linux -f <nixpkgs> --nix-path nixpkgs=/home/aikoo7/.cache/nixpkgs-review/pr-280788-4/nixpkgs nixpkgs-overlays=/tmp/tmp95yi7ze0 -qaP --xml --out-path --show-trace --no-allow-import-from-derivationhttps://github.com/NixOS/nixpkgs/pull/280788 failed to build: Failed to list packages: nix-env failed with exit code -9
-$ git worktree remove -f /home/aikoo7/.cache/nixpkgs-review/pr-280788-4/nixpkgs
-```
+Diff: https://github.com/serge-sans-paille/pythran/compare/0.14.0...0.15.0
+
+## Description of changes
+
+## Things done
+
+Tested scipy (dependent package) builds with this, but on branch `master`.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280817
+base-commit: c7fb3e6f82059ddd3b5902e9e454273abb02e2fc

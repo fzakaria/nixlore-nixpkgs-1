@@ -1,33 +1,32 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] signal-desktop-beta: 6.43.0-beta.1 -> 6.44.0-beta.1
-Date: Sat, 13 Jan 2024 20:04:30 +0000
-Message-ID: <280803.patch.604025b852c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] signal-desktop: add eclairevoyant to maintainers
+Date: Sat, 13 Jan 2024 20:04:31 +0000
+Message-ID: <280803.patch.bb395e5d4095@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/604025b852c4adbdd09b50c045cf76e9cf2acc44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/bb395e5d4095a081b5cb44539385ebf5d77f54f9
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ee8bf84b4fc495dd0bfb84d9c80d00c93dd01ee)
+(cherry picked from commit 392411284c117a1c7c649eedd5c1e9b61a435d70)
 ---
- .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/signal-desktop/generic.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-index 02b54fd1de94..53a515c5bd00 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
-@@ -2,7 +2,7 @@
- callPackage ./generic.nix {} rec {
-   pname = "signal-desktop-beta";
-   dir = "Signal Beta";
--  version = "6.43.0-beta.1";
-+  version = "6.44.0-beta.1";
-   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
--  hash = "sha256-7UlfpOWAalJjZjAJLa2CL3HdR2LFlE1/5sdec5Sj/tg=";
-+  hash = "sha256-SW/br1k7lO0hQngST0qV9Qol1hA9f1NZe86A5uyYhcI=";
- }
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+index 15db7d09ac42..b29d4d3c9c64 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/generic.nix
+@@ -187,7 +187,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://signal.org/";
+     changelog = "https://github.com/signalapp/Signal-Desktop/releases/tag/v${version}";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ mic92 equirosa urandom bkchr ];
++    maintainers = with lib.maintainers; [ eclairevoyant mic92 equirosa urandom bkchr ];
+     mainProgram = pname;
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

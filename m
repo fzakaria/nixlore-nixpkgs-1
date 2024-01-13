@@ -1,100 +1,59 @@
-From: "serpent213" <serpent213@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.node-red.withNpmAndGcc does not work as expected, project support
-Date: Sat, 13 Jan 2024 16:51:18 +0000
-Message-ID: <280767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] seq66: fix build against `gcc-13`
+Date: Sat, 13 Jan 2024 16:56:29 +0000
+Message-ID: <280768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280767
-X-GitHub-Login: serpent213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280768
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Even with `withNpmAndGcc` I was not able to install `node-red-contrib-modbus` via the palette manager. Result was:
+Without the chnage build fails on `master` as:
 
-```
-13 Jan 04:53:24 - [info] Modul wird installiert: node-red-contrib-modbus, Version: 5.27.2
-13 Jan 04:53:35 - [warn] Installation des Moduls node-red-contrib-modbus ist fehlgeschlagen:
-13 Jan 04:53:35 - [warn] ------------------------------------------
-13 Jan 04:53:35 - [warn] npm WARN config production Use `--omit=dev` instead.
-npm WARN deprecated vm2@3.9.19: The library contains critical security issues and should not be used for production! The maintenance of the project has been discontinued. Consider migrating your code to isolated-vm.
-npm ERR! code ENOENT
-npm ERR! syscall spawn sh
-npm ERR! path /persist/node-red/node_modules/serialport/node_modules/@serialport/bindings-cpp
-npm ERR! errno -2
-npm ERR! enoent spawn sh ENOENT
-npm ERR! enoent This is related to npm not being able to find a file.
-npm ERR! enoent
-npm ERR! A complete log of this run can be found in: /persist/node-red/.npm/_logs/2024-01-13T03_53_25_156Z-debug-0.log
-13 Jan 04:53:35 - [warn] ------------------------------------------
-Error: Installation fehlgeschlagen
-    at /nix/store/3bn3fgd1yqwf4rnpff6f0b954vlfxrra-node-red-3.1.0/lib/node_modules/node-red/node_modules/@node-red/registry/lib/installer.js:285:25
-    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
-13 Jan 04:53:35 - [error] Error: Installation fehlgeschlagen
-```
+    In file included from os/daemonize.cpp:64:
+    ../include/os/daemonize.hpp:58:8: error: 'uint32_t' does not name a type
+       58 | extern uint32_t daemonize
+          |        ^~~~~~~~
+    ../include/os/daemonize.hpp:36:1: note: 'uint32_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+       35 | #include "seq66_platform_macros.h"      /* for detecting 32-bit builds      */
+      +++ |+#include <cstdint>
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setup node-red service with `withNpmAndGcc` enabled
-2. Open web interface, palette manager, install `node-red-contrib-modbus`
+As upstream changes are quite invasive for backport I am only injecting missing headers.
 
-Running nixpkgs-23.11, tried with nodejs_18 and nodejs_20.
+## Description of changes
 
-### Expected behavior
-Clean install of the module. The palette manager works fine as is for `node-red-dashboard`, for example.
+## Things done
 
-### Additional context
-I was able to solve it with an override:
-
-```nix
-    (final: prev:
-    {
-      node-red = prev.nodePackages.node-red.overrideAttrs (oldAttrs: {
-        nativeBuildInputs = oldAttrs.nativeBuildInputs or [] ++ [ prev.makeWrapper ];
-        postInstall = oldAttrs.postInstall or "" + ''
-          mkdir -p $out/bin
-          wrapProgram $out/bin/node-red \
-            --prefix PATH : "${prev.lib.makeBinPath [
-              # module installation
-              final.nodejs
-              final.nodePackages.npm
-              final.bash
-              final.gcc
-              # projects
-              final.git
-              final.openssl
-              final.openssh ]}"
-        '';
-      });
-    })
-```
-
-I would rename `withNpmAndGcc` to `withBuildEnv` (and have it include nodejs and bash) and add an additional option `withProjects` to provide deps for the new NodeRED project manager – but my Nix fu is reaching its limits here, to implement this cleanly.
-
-### Notify maintainers
-
-@pbsds @emilylange @chewblacka @h7x4 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.20240108.6723fa4`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280767
+GitHub: https://github.com/NixOS/nixpkgs/pull/280768
+base-commit: d2cdc8b3c410db8a348e556efe9a2f4036dc8c60

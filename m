@@ -1,26 +1,27 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "woojiq" <woojiq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.2.13 -> 1.3.0
-Date: Sat, 13 Jan 2024 09:49:26 +0000
-Message-ID: <279502.c1890398170@nixpkgs.nixlore.dev>
-In-Reply-To: <279502@nixpkgs.nixlore.dev>
-References: <279502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Keyd application mapping
+Date: Sat, 13 Jan 2024 11:25:46 +0000
+Message-ID: <279348.rc1451462413@nixpkgs.nixlore.dev>
+In-Reply-To: <279348.patch.10e7bfc6a91e@nixpkgs.nixlore.dev>
+References: <279348@nixpkgs.nixlore.dev> <279348.patch.10e7bfc6a91e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279502#issuecomment-1890398170
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279348#discussion_r1451462413
+X-GitHub-Login: woojiq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the GPU support to work, I think this is what should be added to the derivation.
-```nix
-  nativeBuildInputs = [
-    addOpenGLRunpath
-  ];
+> diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
+> @@ -57,13 +62,15 @@ stdenv.mkDerivation {
+> [...]
+>    buildInputs = [ systemd ];
+>  
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+>    enableParallelBuilding = true;
+>  
+>    # post-2.4.2 may need this to unbreak the test
+>    # makeFlags = [ "SOCKET_PATH/run/keyd/keyd.socket" ];
 
-  postFixup = ''
-    addOpenGLRunPath $out/bin/btop
-  '';
-```
-
-That at least makes it work on my system with an Nvidia GPU.  I don't have a machine with an AMD to test this on.
+outdated comment

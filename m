@@ -1,15 +1,51 @@
-From: "ThyMYthOS" <ThyMYthOS@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Merge pull request #278073 from NixOS/backport-263279-to-release-23.11
-Date: Sat, 13 Jan 2024 20:03:52 +0000
-Message-ID: <280803.patch.26e9eafae1f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] build-support/buildenv: Hoist builder instantiation
+Date: Sat, 13 Jan 2024 20:03:53 +0000
+Message-ID: <280803.patch.83eeaf01fee5@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/26e9eafae1f68cb6dc34e2f5b6752972b1ca04da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/83eeaf01fee58fdef9f509d72f1508e6af64c707
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 26e9eafae1f68cb6dc34e2f5b6752972b1ca04da is a merge and has no patch of its own.]
+(cherry picked from commit dda7578745d1d5eddf70068a4a161b24fbe17751)
+---
+ pkgs/build-support/buildenv/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index 786a2ad5da02..560f59bcce7d 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -3,6 +3,13 @@
+ 
+ { buildPackages, runCommand, lib, substituteAll }:
+ 
++let
++  builder = substituteAll {
++    src = ./builder.pl;
++    inherit (builtins) storeDir;
++  };
++in
++
+ lib.makeOverridable
+ ({ name
+ 
+@@ -43,13 +50,6 @@ lib.makeOverridable
+ , meta ? {}
+ }:
+ 
+-let
+-  builder = substituteAll {
+-    src = ./builder.pl;
+-    inherit (builtins) storeDir;
+-  };
+-in
+-
+ runCommand name
+   rec {
+     inherit manifest ignoreCollisions checkCollisionContents passthru

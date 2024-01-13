@@ -1,13 +1,13 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: 1.26.0 -> 1.31.0, use upstream wrapper
-Date: Sat, 13 Jan 2024 03:01:32 +0000
-Message-ID: <279285.rc1451125444@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 03:05:14 +0000
+Message-ID: <279285.rc1451128442@nixpkgs.nixlore.dev>
 In-Reply-To: <279285.rc1450723932@nixpkgs.nixlore.dev>
 References: <279285@nixpkgs.nixlore.dev> <279285.rc1450723932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#discussion_r1451125444
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#discussion_r1451128442
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    sha256 = "sha256-ul/l7jsqg5UofiSu8gzm4Xg0z46HcRfmyqysamiKbFM=";
 > +  src = fetchzip {
 
-Is one better than the other in general? Tbh I didn't really have a reason for switching.
+the only thing I can think of is, with `fetchurl` you will put compressed src into store and only extract for build, with fetchzip you will put extracted src into store

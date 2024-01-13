@@ -1,27 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "RoccoRakete" <RoccoRakete@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readstat: fix `gcc-13` build failure
-Date: Sat, 13 Jan 2024 19:52:35 +0000
-Message-ID: <280754.rc1451595328@nixpkgs.nixlore.dev>
-In-Reply-To: <280754.rc1451592237@nixpkgs.nixlore.dev>
-References: <280754@nixpkgs.nixlore.dev> <280754.rc1451592237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_betterdiscord-installer_1.0.0-beta=E2=86=92?= =?utf-8?q?_1.3.0?=
+Date: Sat, 13 Jan 2024 19:56:56 +0000
+Message-ID: <280744.c1890753008@nixpkgs.nixlore.dev>
+In-Reply-To: <280744@nixpkgs.nixlore.dev>
+References: <280744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280754#discussion_r1451595328
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280744#issuecomment-1890753008
+X-GitHub-Login: RoccoRakete
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
-> @@ -16,8 +16,22 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  postPatch = ''
-> +    # Drop blanket -Werror to fix builds fore newer toolchains, like
-> +    # gcc-13.
-> +    substituteInPlace Makefile.am \
-> +      --replace ' -Werror ' ' '
-> +  '';
-> +
+The website mentions 1.9.7
 
-OK, I give up. Removed.
+![Screenshot_13-01-24_20-56](https://github.com/NixOS/nixpkgs/assets/44879342/a8c7eaeb-ce2c-4eec-a393-c9ffe164b5e9)
+
+
+That's the appimage

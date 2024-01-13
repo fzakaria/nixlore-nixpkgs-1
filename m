@@ -1,40 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.boltztrap2: 22.12.1 -> 24.1.1
-Date: Sat, 13 Jan 2024 17:42:21 +0000
-Message-ID: <280778.patch.ef9fddc0e7af@nixpkgs.nixlore.dev>
-In-Reply-To: <280778@nixpkgs.nixlore.dev>
-References: <280778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.django-allauth: 0.57.0 -> 0.60.0, python311Packages.dj-rest-auth: refactor
+Date: Sat, 13 Jan 2024 17:50:48 +0000
+Message-ID: <280764.c1890619156@nixpkgs.nixlore.dev>
+In-Reply-To: <280764@nixpkgs.nixlore.dev>
+References: <280764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280778/commits/ef9fddc0e7aff2503a878e9eb8133960f0f36530
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280764#issuecomment-1890619156
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boltztrap2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 280764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/boltztrap2/default.nix b/pkgs/development/python-modules/boltztrap2/default.nix
-index b8b493258354..6f5155643432 100644
---- a/pkgs/development/python-modules/boltztrap2/default.nix
-+++ b/pkgs/development/python-modules/boltztrap2/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "boltztrap2";
--  version = "22.12.1";
-+  version = "24.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "BoltzTraP2";
-     inherit version;
--    hash = "sha256-gzjWAMUJcF5AyDS1Qx7opVbYewaqGgmFMDGWCh/2Wz4=";
-+    hash = "sha256-kgv4lPBxcBmRKihaTwPRz8bHTWAWUOGZADtJUb3y+C4=";
-   };
- 
-   dontUseCmakeConfigure = true;
+  8 packages failed to build:
+
+- baserow
+- baserow.dist
+- mailman-web
+- mailman-web.dist
+- peering-manager
+- python311Packages.django-mailman3
+- python311Packages.django-mailman3.dist
+- tandoor-recipes
+
+  10 packages built:
+
+- netbox (netbox_3_6)
+- netbox_3_5
+- python311Packages.dj-rest-auth
+- python311Packages.dj-rest-auth.dist
+- python311Packages.django-allauth
+- python311Packages.django-allauth-2fa
+- python311Packages.django-allauth-2fa.dist
+- python311Packages.django-allauth.dist
+- python311Packages.drf-spectacular
+- python311Packages.drf-spectacular.dist

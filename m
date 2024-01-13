@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] obs-studio-plugins.obs-replay-source: 1.6.12 -> 1.6.13
-Date: Sat, 13 Jan 2024 20:02:55 +0000
-Message-ID: <280803.patch.1aa5ee6476c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] kondo: 0.7 -> 0.8
+Date: Sat, 13 Jan 2024 20:02:56 +0000
+Message-ID: <280803.patch.b4d7d18fa5d1@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/1aa5ee6476c8928cb14df277582934755a488950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/b4d7d18fa5d17c775ffb387b7a5038b704e59dc1
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db8669d39a652508269ea4395ea768bc81785218)
+Diff: https://github.com/tbillington/kondo/compare/v0.7...v0.8
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
+(cherry picked from commit ee91c1cd8688368997eeb6f6cc6534f4601649ad)
 ---
- .../video/obs-studio/plugins/obs-replay-source.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/kondo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-index 994a56d4c86d..c3987ab33ff0 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/misc/kondo/default.nix b/pkgs/applications/misc/kondo/default.nix
+index 7c1f52f81eec..c210c257cc53 100644
+--- a/pkgs/applications/misc/kondo/default.nix
++++ b/pkgs/applications/misc/kondo/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-replay-source";
--  version = "1.6.12";
-+  version = "1.6.13";
+ rustPlatform.buildRustPackage rec {
+   pname = "kondo";
+-  version = "0.7";
++  version = "0.8";
  
    src = fetchFromGitHub {
-     owner = "exeldro";
-     repo = "obs-replay-source";
-     rev = finalAttrs.version;
--    sha256 = "sha256-MzugH6r/jY5Kg7GIR8/o1BN36FenBzMnqrPUceJmbPs=";
-+    sha256 = "sha256-i64rpIVnUplA9AKZtR3xeByeawca7B00kGmEcKi7DWQ=";
+     owner = "tbillington";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-m00zRNnryty96+pmZ2/ZFk61vy7b0yiWpomWzAHUAMk=";
++    hash = "sha256-OqOmOujnyLTqwzNvLWudQi+xa5v37JTtyUXaItnpnfs=";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  cargoHash = "sha256-hG4bvcGYNwdNX9Wsdw30i3a3Ttxud+quNZpolgVKXQE=";
++  cargoHash = "sha256-WF4GHj/5VYrTUh1E3t29zbpSLjJ6g7RWVpLYqg9msZg=";
+ 
+   meta = with lib; {
+     description = "Save disk space by cleaning unneeded files from software projects";

@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.7-zen1 -> 6.7-zen2 ; linuxKernel.kernels.linux_lqx: 6.6.10-lqx1 -> 6.6.11-lqx1
-Date: Sat, 13 Jan 2024 12:52:08 +0000
-Message-ID: <280656.merged.1705150328@nixpkgs.nixlore.dev>
-In-Reply-To: <280656@nixpkgs.nixlore.dev>
-References: <280656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gtkwave: 3.3.117 -> 3.3.118
+Date: Sat, 13 Jan 2024 12:58:03 +0000
+Message-ID: <280723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280656
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85cbb44a8399d85d0a72e70436b3e511416b0277.
+Bot-based backport to `release-23.11`, triggered by a label in #280178.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280723
+base-commit: 930956eacc337189ca7abfaec875130a18441ed5

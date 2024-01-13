@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] sftpgo: 2.5.5 -> 2.5.6
-Date: Sat, 13 Jan 2024 20:02:54 +0000
-Message-ID: <280803.patch.a017d7c3b06e@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] obs-studio-plugins.obs-replay-source: 1.6.12 -> 1.6.13
+Date: Sat, 13 Jan 2024 20:02:55 +0000
+Message-ID: <280803.patch.1aa5ee6476c8@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/a017d7c3b06e5fc5787ff3ff628f2f3ca9bdc386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/1aa5ee6476c8928cb14df277582934755a488950
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ea12ff9f3241809abf006fb7d56b0f732e9b9e0)
+(cherry picked from commit db8669d39a652508269ea4395ea768bc81785218)
 ---
- pkgs/servers/sftpgo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../video/obs-studio/plugins/obs-replay-source.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sftpgo/default.nix b/pkgs/servers/sftpgo/default.nix
-index 95e55c0edbb5..ee6d8c8d15b5 100644
---- a/pkgs/servers/sftpgo/default.nix
-+++ b/pkgs/servers/sftpgo/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
+index 994a56d4c86d..c3987ab33ff0 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-replay-source.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule rec {
-   pname = "sftpgo";
--  version = "2.5.5";
-+  version = "2.5.6";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "obs-replay-source";
+-  version = "1.6.12";
++  version = "1.6.13";
  
    src = fetchFromGitHub {
-     owner = "drakkan";
-     repo = "sftpgo";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-SW+8Lp2NNW2I1BoOGVRzIx+1+DsffxlmHf8xFCxTyNw=";
-+    hash = "sha256-ea4DbPwi2tcRgmbNsZKKUOVkp6vjRbr679yAP7znNUc=";
+     owner = "exeldro";
+     repo = "obs-replay-source";
+     rev = finalAttrs.version;
+-    sha256 = "sha256-MzugH6r/jY5Kg7GIR8/o1BN36FenBzMnqrPUceJmbPs=";
++    sha256 = "sha256-i64rpIVnUplA9AKZtR3xeByeawca7B00kGmEcKi7DWQ=";
    };
  
--  vendorHash = "sha256-IQg50z+X0dUOk2zEiGejywEE+8SCtS3mdgUAxIddcQs=";
-+  vendorHash = "sha256-8TBDaDBLy+82BwsaLncDknVIrauF0eop9e2ZhwcLmIs=";
- 
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [ cmake ];

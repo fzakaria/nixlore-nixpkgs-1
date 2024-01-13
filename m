@@ -1,12 +1,12 @@
 From: "Markus Theil" <theil.markus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] add more frr tests
-Date: Sat, 13 Jan 2024 15:36:00 +0000
-Message-ID: <280758.patch.14999e43bfc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] add simple bgp test
+Date: Sat, 13 Jan 2024 15:36:01 +0000
+Message-ID: <280758.patch.362cd7b80258@nixpkgs.nixlore.dev>
 In-Reply-To: <280758@nixpkgs.nixlore.dev>
 References: <280758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280758/commits/14999e43bfc64f27ee3841cabb70e158c89686ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280758/commits/362cd7b80258eb84c2a4de367bcaff0446dd394f
 X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,55 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Markus Theil <theil.markus@gmail.com>
 ---
- nixos/tests/all-tests.nix |   4 +-
- nixos/tests/frr.nix       | 104 ------------------------------------
- nixos/tests/frr/bfd.nix   | 104 ++++++++++++++++++++++++++++++++++++
- nixos/tests/frr/bgp.nix   | 104 ++++++++++++++++++++++++++++++++++++
- nixos/tests/frr/ospf.nix  | 108 ++++++++++++++++++++++++++++++++++++++
- 5 files changed, 319 insertions(+), 105 deletions(-)
- delete mode 100644 nixos/tests/frr.nix
- create mode 100644 nixos/tests/frr/bfd.nix
- create mode 100644 nixos/tests/frr/bgp.nix
- create mode 100644 nixos/tests/frr/ospf.nix
+ nixos/tests/frr/bgp.nix  | 59 ++++++++++++++++++----------------------
+ nixos/tests/frr/ospf.nix |  4 +--
+ 2 files changed, 28 insertions(+), 35 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 2c08fdba6c98..00b81a739cd1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -327,7 +327,9 @@ in {
-   freshrss-http-auth = handleTest ./freshrss-http-auth.nix {};
-   frigate = handleTest ./frigate.nix {};
-   frp = handleTest ./frp.nix {};
--  frr = handleTest ./frr.nix {};
-+  frr-bfd = handleTest ./frr/bfd.nix {};
-+  frr-bgp = handleTest ./frr/bgp.nix {};
-+  frr-ospf = handleTest ./frr/ospf.nix {};
-   fsck = handleTest ./fsck.nix {};
-   fsck-systemd-stage-1 = handleTest ./fsck.nix { systemdStage1 = true; };
-   ft2-clone = handleTest ./ft2-clone.nix {};
-diff --git a/nixos/tests/frr.nix b/nixos/tests/frr.nix
-deleted file mode 100644
-index 0d1a6a694a82..000000000000
---- a/nixos/tests/frr.nix
-+++ /dev/null
-@@ -1,104 +0,0 @@
--# This test runs FRR and checks if OSPF routing works.
--#
--# Network topology:
--#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
--#
+diff --git a/nixos/tests/frr/bgp.nix b/nixos/tests/frr/bgp.nix
+index 598d7a7d2867..4e28130c375b 100644
+--- a/nixos/tests/frr/bgp.nix
++++ b/nixos/tests/frr/bgp.nix
+@@ -3,33 +3,32 @@
+ # Network topology:
+ #   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
+ #
 -# All interfaces are in OSPF Area 0.
--
+ 
 -import ./make-test-python.nix ({ pkgs, ... }:
--  let
--
--    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
--
++import ../make-test-python.nix ({ pkgs, ... }:
+   let
+ 
+     ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
+ 
 -    ospfConf1 = ''
 -      router ospf
 -        network 192.168.0.0/16 area 0
--    '';
--
++    bgpConf1 = neigh: ''
++      router bgp 10
++        redistribute kernel
++        redistribute connected
++        neighbor ${neigh} remote-as 20
+     '';
+ 
 -    ospfConf2 = ''
 -      interface eth2
 -        ip ospf hello-interval 1
@@ -70,417 +51,100 @@ index 0d1a6a694a82..000000000000
 -      !
 -      router ospf
 -        network 192.168.0.0/16 area 0
--    '';
--
--  in
--    {
++    bgpConf2 = neigh: ''
++      router bgp 20
++        redistribute kernel
++        redistribute connected
++        neighbor ${neigh} remote-as 10
+     '';
+ 
+   in
+     {
 -      name = "frr";
--
--      meta = with pkgs.lib.maintainers; {
--        maintainers = [ ];
--      };
--
--      nodes = {
--
--        client =
--          { nodes, ... }:
--          {
--            virtualisation.vlans = [ 1 ];
--            networking.defaultGateway = ifAddr nodes.router1 "eth1";
--          };
--
--        router1 =
++      name = "frr-bgp";
+ 
+       meta = with pkgs.lib.maintainers; {
+-        maintainers = [ hexa ];
++        maintainers = [ thillux ];
+       };
+ 
+       nodes = {
+@@ -42,30 +41,26 @@ import ./make-test-python.nix ({ pkgs, ... }:
+           };
+ 
+         router1 =
 -          { ... }:
--          {
--            virtualisation.vlans = [ 1 2 ];
--            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++          { nodes, ... }:
+           {
+             virtualisation.vlans = [ 1 2 ];
+             boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
 -            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
 -            services.frr.ospf = {
--              enable = true;
++            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
++            services.frr.bgp = {
+               enable = true;
 -              config = ospfConf1;
 -            };
 -
 -            specialisation.ospf.configuration = {
 -              services.frr.ospf.config = ospfConf2;
--            };
--          };
--
--        router2 =
++              config = (bgpConf1 (ifAddr nodes.router2 "eth2"));
+             };
+           };
+ 
+         router2 =
 -          { ... }:
--          {
--            virtualisation.vlans = [ 3 2 ];
--            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++          { nodes, ... }:
+           {
+             virtualisation.vlans = [ 3 2 ];
+             boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
 -            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
 -            services.frr.ospf = {
--              enable = true;
++            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p tcp --dport 179 -j ACCEPT";
++            services.frr.bgp = {
+               enable = true;
 -              config = ospfConf2;
--            };
--          };
--
--        server =
--          { nodes, ... }:
--          {
--            virtualisation.vlans = [ 3 ];
--            networking.defaultGateway = ifAddr nodes.router2 "eth1";
--          };
--      };
--
--      testScript =
--        { nodes, ... }:
--        ''
--          start_all()
--
--          # Wait for the networking to start on all machines
--          for machine in client, router1, router2, server:
--              machine.wait_for_unit("network.target")
--
++              config = (bgpConf2 (ifAddr nodes.router1 "eth2"));
+             };
+           };
+ 
+@@ -86,17 +81,15 @@ import ./make-test-python.nix ({ pkgs, ... }:
+           for machine in client, router1, router2, server:
+               machine.wait_for_unit("network.target")
+ 
 -          with subtest("Wait for Zebra and OSPFD"):
--              for gw in router1, router2:
--                  gw.wait_for_unit("zebra")
++          with subtest("Wait for Zebra and BGPD"):
+               for gw in router1, router2:
+                   gw.wait_for_unit("zebra")
 -                  gw.wait_for_unit("ospfd")
 -
 -          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
--
++                  gw.wait_for_unit("bgpd")
+ 
 -          with subtest("Wait for OSPF to form adjacencies"):
--              for gw in router1, router2:
++          with subtest("Wait for BGP to form adjacencies"):
+               for gw in router1, router2:
 -                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
 -                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
--
--          with subtest("Test ICMP"):
--              client.wait_until_succeeds("ping -c 3 server >&2")
--        '';
--    })
-diff --git a/nixos/tests/frr/bfd.nix b/nixos/tests/frr/bfd.nix
-new file mode 100644
-index 000000000000..0d1a6a694a82
---- /dev/null
-+++ b/nixos/tests/frr/bfd.nix
-@@ -0,0 +1,104 @@
-+# This test runs FRR and checks if OSPF routing works.
-+#
-+# Network topology:
-+#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
-+#
-+# All interfaces are in OSPF Area 0.
-+
-+import ./make-test-python.nix ({ pkgs, ... }:
-+  let
-+
-+    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
-+
-+    ospfConf1 = ''
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+    ospfConf2 = ''
-+      interface eth2
-+        ip ospf hello-interval 1
-+        ip ospf dead-interval 5
-+      !
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+  in
-+    {
-+      name = "frr";
-+
-+      meta = with pkgs.lib.maintainers; {
-+        maintainers = [ ];
-+      };
-+
-+      nodes = {
-+
-+        client =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 1 ];
-+            networking.defaultGateway = ifAddr nodes.router1 "eth1";
-+          };
-+
-+        router1 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 1 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf1;
-+            };
-+
-+            specialisation.ospf.configuration = {
-+              services.frr.ospf.config = ospfConf2;
-+            };
-+          };
-+
-+        router2 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 3 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf2;
-+            };
-+          };
-+
-+        server =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 3 ];
-+            networking.defaultGateway = ifAddr nodes.router2 "eth1";
-+          };
-+      };
-+
-+      testScript =
-+        { nodes, ... }:
-+        ''
-+          start_all()
-+
-+          # Wait for the networking to start on all machines
-+          for machine in client, router1, router2, server:
-+              machine.wait_for_unit("network.target")
-+
-+          with subtest("Wait for Zebra and OSPFD"):
-+              for gw in router1, router2:
-+                  gw.wait_for_unit("zebra")
-+                  gw.wait_for_unit("ospfd")
-+
-+          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
-+
-+          with subtest("Wait for OSPF to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
-+
-+          with subtest("Test ICMP"):
-+              client.wait_until_succeeds("ping -c 3 server >&2")
-+        '';
-+    })
-diff --git a/nixos/tests/frr/bgp.nix b/nixos/tests/frr/bgp.nix
-new file mode 100644
-index 000000000000..598d7a7d2867
---- /dev/null
-+++ b/nixos/tests/frr/bgp.nix
-@@ -0,0 +1,104 @@
-+# This test runs FRR and checks if OSPF routing works.
-+#
-+# Network topology:
-+#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
-+#
-+# All interfaces are in OSPF Area 0.
-+
-+import ./make-test-python.nix ({ pkgs, ... }:
-+  let
-+
-+    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
-+
-+    ospfConf1 = ''
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+    ospfConf2 = ''
-+      interface eth2
-+        ip ospf hello-interval 1
-+        ip ospf dead-interval 5
-+      !
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+  in
-+    {
-+      name = "frr";
-+
-+      meta = with pkgs.lib.maintainers; {
-+        maintainers = [ hexa ];
-+      };
-+
-+      nodes = {
-+
-+        client =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 1 ];
-+            networking.defaultGateway = ifAddr nodes.router1 "eth1";
-+          };
-+
-+        router1 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 1 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf1;
-+            };
-+
-+            specialisation.ospf.configuration = {
-+              services.frr.ospf.config = ospfConf2;
-+            };
-+          };
-+
-+        router2 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 3 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf2;
-+            };
-+          };
-+
-+        server =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 3 ];
-+            networking.defaultGateway = ifAddr nodes.router2 "eth1";
-+          };
-+      };
-+
-+      testScript =
-+        { nodes, ... }:
-+        ''
-+          start_all()
-+
-+          # Wait for the networking to start on all machines
-+          for machine in client, router1, router2, server:
-+              machine.wait_for_unit("network.target")
-+
-+          with subtest("Wait for Zebra and OSPFD"):
-+              for gw in router1, router2:
-+                  gw.wait_for_unit("zebra")
-+                  gw.wait_for_unit("ospfd")
-+
-+          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
-+
-+          with subtest("Wait for OSPF to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
-+
-+          with subtest("Test ICMP"):
-+              client.wait_until_succeeds("ping -c 3 server >&2")
-+        '';
-+    })
++                  gw.wait_until_succeeds("vtysh -c 'show bgp neighbors' | grep 'established 1'")
++                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^B>'")
+ 
+           with subtest("Test ICMP"):
+               client.wait_until_succeeds("ping -c 3 server >&2")
 diff --git a/nixos/tests/frr/ospf.nix b/nixos/tests/frr/ospf.nix
-new file mode 100644
-index 000000000000..06f1dc27d697
---- /dev/null
+index 06f1dc27d697..d71ed9d59b7d 100644
+--- a/nixos/tests/frr/ospf.nix
 +++ b/nixos/tests/frr/ospf.nix
-@@ -0,0 +1,108 @@
-+# This test runs FRR and checks if OSPF routing works.
-+#
-+# Network topology:
-+#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
-+#
-+# All interfaces are in OSPF Area 0.
-+
-+import ../make-test-python.nix ({ pkgs, ... }:
-+  let
-+
-+    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
-+
-+    ospfConf1 = ''
-+      interface eth2
-+        ip ospf hello-interval 1
-+        ip ospf dead-interval 5
-+      !
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+    ospfConf2 = ''
-+      interface eth2
-+        ip ospf hello-interval 1
-+        ip ospf dead-interval 5
-+      !
-+      router ospf
-+        network 192.168.0.0/16 area 0
-+    '';
-+
-+  in
-+    {
-+      name = "frr";
-+
-+      meta = with pkgs.lib.maintainers; {
-+        maintainers = [ hexa ];
-+      };
-+
-+      nodes = {
-+
-+        client =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 1 ];
-+            networking.defaultGateway = ifAddr nodes.router1 "eth1";
-+          };
-+
-+        router1 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 1 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf1;
-+            };
-+
-+            specialisation.ospf.configuration = {
-+              services.frr.ospf.config = ospfConf2;
-+            };
-+          };
-+
-+        router2 =
-+          { ... }:
-+          {
-+            virtualisation.vlans = [ 3 2 ];
-+            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
-+            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospfigp -j ACCEPT";
-+            services.frr.ospf = {
-+              enable = true;
-+              config = ospfConf2;
-+            };
-+          };
-+
-+        server =
-+          { nodes, ... }:
-+          {
-+            virtualisation.vlans = [ 3 ];
-+            networking.defaultGateway = ifAddr nodes.router2 "eth1";
-+          };
-+      };
-+
-+      testScript =
-+        { nodes, ... }:
-+        ''
-+          start_all()
-+
-+          # Wait for the networking to start on all machines
-+          for machine in client, router1, router2, server:
-+              machine.wait_for_unit("network.target")
-+
-+          with subtest("Wait for Zebra and OSPFD"):
-+              for gw in router1, router2:
-+                  gw.wait_for_unit("zebra")
-+                  gw.wait_for_unit("ospfd")
-+
-+          router1.succeed("${nodes.router1.config.system.build.toplevel}/specialisation/ospf/bin/switch-to-configuration test >&2")
-+
-+          with subtest("Wait for OSPF to form adjacencies"):
-+              for gw in router1, router2:
-+                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
-+                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
-+
-+          with subtest("Test ICMP"):
-+              client.wait_until_succeeds("ping -c 3 server >&2")
-+        '';
-+    })
+@@ -30,10 +30,10 @@ import ../make-test-python.nix ({ pkgs, ... }:
+ 
+   in
+     {
+-      name = "frr";
++      name = "frr-ospf";
+ 
+       meta = with pkgs.lib.maintainers; {
+-        maintainers = [ hexa ];
++        maintainers = [ hexa thillux ];
+       };
+ 
+       nodes = {

@@ -1,15 +1,35 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.asf-search: 6.7.2 -> 6.7.3
-Date: Sat, 13 Jan 2024 15:46:34 +0000
-Message-ID: <280719.merged.1705160794@nixpkgs.nixlore.dev>
-In-Reply-To: <280719@nixpkgs.nixlore.dev>
-References: <280719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.weasel: relax constraint for cloudpathlib
+Date: Sat, 13 Jan 2024 15:47:10 +0000
+Message-ID: <280746.c1890522954@nixpkgs.nixlore.dev>
+In-Reply-To: <280746@nixpkgs.nixlore.dev>
+References: <280746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280719
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280746#issuecomment-1890522954
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40cae66b52c1571f3ec46485b6cee401206f9996.
+Result of `nixpkgs-review pr 280746` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages failed to build:
+
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+
+  2 packages built:
+
+- python311Packages.weasel
+- python311Packages.weasel.dist

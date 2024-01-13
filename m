@@ -1,97 +1,62 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] opengrm-ngram: migrate to by-name
-Date: Sat, 13 Jan 2024 05:34:13 +0000
-Message-ID: <280667.patch.385908392348@nixpkgs.nixlore.dev>
-In-Reply-To: <280667@nixpkgs.nixlore.dev>
-References: <280667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.mpris-server: 0.8.1 -> 0.4.2; revert python-updates
+Date: Sat, 13 Jan 2024 05:44:05 +0000
+Message-ID: <280668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280667/commits/3859083923487b1a47bb4a42fe17f818dd284d25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280668
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opengrm-ngram/package.nix     | 25 +++++++++++++++++++
- .../libraries/opengrm-ngram/default.nix       | 25 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 25 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/by-name/op/opengrm-ngram/package.nix
- delete mode 100644 pkgs/development/libraries/opengrm-ngram/default.nix
+downgrade mpris-server to support python < 3.12
 
-diff --git a/pkgs/by-name/op/opengrm-ngram/package.nix b/pkgs/by-name/op/opengrm-ngram/package.nix
-new file mode 100644
-index 000000000000..ec1b297da834
---- /dev/null
-+++ b/pkgs/by-name/op/opengrm-ngram/package.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, autoreconfHook, fetchurl, openfst }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "opengrm-ngram";
-+  version = "1.3.16";
-+
-+  src = fetchurl {
-+    url = "http://www.openfst.org/twiki/pub/GRM/NGramDownload/ngram-${version}.tar.gz";
-+    hash = "sha256-pcwP0VVW8H+0Y2Fsmh4WaH4whPPJlE3WyBI4VJfsES4=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  buildInputs = [ openfst ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "Library to make and modify n-gram language models encoded as weighted finite-state transducers";
-+    homepage = "https://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ mic92 ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/development/libraries/opengrm-ngram/default.nix b/pkgs/development/libraries/opengrm-ngram/default.nix
-deleted file mode 100644
-index ec1b297da834..000000000000
---- a/pkgs/development/libraries/opengrm-ngram/default.nix
-+++ /dev/null
-@@ -1,25 +0,0 @@
--{ lib, stdenv, autoreconfHook, fetchurl, openfst }:
--
--stdenv.mkDerivation rec {
--  pname = "opengrm-ngram";
--  version = "1.3.16";
--
--  src = fetchurl {
--    url = "http://www.openfst.org/twiki/pub/GRM/NGramDownload/ngram-${version}.tar.gz";
--    hash = "sha256-pcwP0VVW8H+0Y2Fsmh4WaH4whPPJlE3WyBI4VJfsES4=";
--  };
--
--  nativeBuildInputs = [ autoreconfHook ];
--
--  buildInputs = [ openfst ];
--
--  enableParallelBuilding = true;
--
--  meta = with lib; {
--    description = "Library to make and modify n-gram language models encoded as weighted finite-state transducers";
--    homepage = "https://www.openfst.org/twiki/bin/view/GRM/NGramLibrary";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ mic92 ];
--    platforms = platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 39ac42ed0a76..f6017ccd5f7e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -41647,8 +41647,6 @@ with pkgs;
- 
-   houdini = callPackage ../applications/misc/houdini { };
- 
--  opengrm-ngram = callPackage ../development/libraries/opengrm-ngram { };
--
-   openring = callPackage ../applications/misc/openring { };
- 
-   openrisk = callPackage ../tools/security/openrisk { };
+mpris-server version 0.8+ uses python 3.12 typing syntax downgrade to a version which still supports python 3.11
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- monophony
+- python311Packages.mpris-server
+- python311Packages.mpris-server.dist
+- python312Packages.mpris-server
+- python312Packages.mpris-server.dist
+
+testing: ran monophony, played a song.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+  - [ ] x86_64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280668
+base-commit: 488da42dca7f2e5f8d5dde140430fbf79fe06ff9

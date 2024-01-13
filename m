@@ -1,22 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marnym" <marnym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmtiles: init at 1.12.0
-Date: Sat, 13 Jan 2024 11:03:54 +0000
-Message-ID: <279791.rc1451454671@nixpkgs.nixlore.dev>
-In-Reply-To: <279791.rc1451447248@nixpkgs.nixlore.dev>
-References: <279791@nixpkgs.nixlore.dev> <279791.rc1451447248@nixpkgs.nixlore.dev>
+Subject: Re: Julia `withPackages` fails with packages outside of registry
+Date: Sat, 13 Jan 2024 11:20:33 +0000
+Message-ID: <279853.c1890422480@nixpkgs.nixlore.dev>
+In-Reply-To: <279853@nixpkgs.nixlore.dev>
+References: <279853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279791#discussion_r1451454671
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279853#issuecomment-1890422480
+X-GitHub-Login: marnym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -18338,6 +18338,15 @@
->        fingerprint = "D2A2 F0A1 E7A8 5E6F B711  DEE5 63A4 4817 A52E AB7B";
->      }];
->    };
-> +  theaninova = {
-
-yes, sorting is correct
+I am more than happy to implement it, but it would be nice to know how it should be implemented so that there isn't any unnecessary work done.

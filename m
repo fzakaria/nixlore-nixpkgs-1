@@ -1,56 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mikmod: fix startup crash on `_FORTIFY_SOURCE=3`
-Date: Sat, 13 Jan 2024 22:54:23 +0000
-Message-ID: <280832.patch.d6d5c923f641@nixpkgs.nixlore.dev>
-In-Reply-To: <280832@nixpkgs.nixlore.dev>
-References: <280832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
+Date: Sat, 13 Jan 2024 22:54:25 +0000
+Message-ID: <280830.c1890787867@nixpkgs.nixlore.dev>
+In-Reply-To: <280830@nixpkgs.nixlore.dev>
+References: <280830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280832/commits/d6d5c923f641510da94be1a09507a356be1bcc25
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280830#issuecomment-1890787867
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change `mikmod` crashes at startup as:
+I got the following error locally:
+```
+gtk4-ding_at_smedius.gitlab.com.patch> building '/nix/store/hdamyxbc1m2sraihk4xbwxx0kzfirrfa-gtk4-ding_at_smedius.gitlab.com.patch.drv'
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> building '/nix/store/c4gfxgjh8hgjxc297h1irvpb2wyqj2kw-gnome-shell-extension-gtk4-desktop-icons-ng-ding-70.drv'
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Running phase: unpackPhase
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> unpacking source archive /nix/store/hzfpbl9jfckg2q3pkz0xyfspr0j78dqx-source
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> source root is source
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Running phase: patchPhase
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> applying patch /nix/store/33vlfajgg3p9p3nq7wkv89bs1islgb63-gtk4-ding_at_smedius.gitlab.com.patch
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> patching file app/fileItemMenu.js
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #1 FAILED at 683.
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> 1 out of 1 hunk FAILED -- saving rejects to file app/fileItemMenu.js.rej
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> patching file app/preferences.js
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #1 succeeded at 29 with fuzz 1 (offset -2 lines).
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #2 succeeded at 37 with fuzz 1 (offset -2 lines).
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #3 succeeded at 49 with fuzz 1 (offset 1 line).
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> patching file dingManager.js
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #1 succeeded at 401 (offset 4 lines).
+gnome-shell-extension-gtk4-desktop-icons-ng-ding> Hunk #2 succeeded at 425 with fuzz 2 (offset 4 lines).
+error: builder for '/nix/store/c4gfxgjh8hgjxc297h1irvpb2wyqj2kw-gnome-shell-extension-gtk4-desktop-icons-ng-ding-70.drv' failed with exit code 1;
+       last 10 log lines:
+       > patching file app/fileItemMenu.js
+       > Hunk #1 FAILED at 683.
+       > 1 out of 1 hunk FAILED -- saving rejects to file app/fileItemMenu.js.rej
+       > patching file app/preferences.js
+       > Hunk #1 succeeded at 29 with fuzz 1 (offset -2 lines).
+       > Hunk #2 succeeded at 37 with fuzz 1 (offset -2 lines).
+       > Hunk #3 succeeded at 49 with fuzz 1 (offset 1 line).
+       > patching file dingManager.js
+       > Hunk #1 succeeded at 401 (offset 4 lines).
+       > Hunk #2 succeeded at 425 with fuzz 2 (offset 4 lines).
+       For full logs, run 'nix log /nix/store/c4gfxgjh8hgjxc297h1irvpb2wyqj2kw-gnome-shell-extension-gtk4-desktop-icons-ng-ding-70.drv'.
+```
 
-    $ nix run nixpkgs#mikmod
-    *** buffer overflow detected ***: terminated
-    Aborted (core dumped)
-
-The change fixes `snprintf()` buffer size accounting by picking patch
-proposed for upstream inclusion:
-
-    https://sourceforge.net/p/mikmod/patches/17/
----
- pkgs/applications/audio/mikmod/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/mikmod/default.nix b/pkgs/applications/audio/mikmod/default.nix
-index 4cc0fec2e2f6..bb604d6bade2 100644
---- a/pkgs/applications/audio/mikmod/default.nix
-+++ b/pkgs/applications/audio/mikmod/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, libmikmod, ncurses }:
-+{ lib, stdenv, fetchurl, fetchpatch, libmikmod, ncurses }:
- 
- stdenv.mkDerivation rec {
-   pname = "mikmod";
-@@ -9,6 +9,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1k54p8pn3jinha0f2i23ad15pf1pamibzcxjrbzjbklpcz1ipc6v";
-   };
- 
-+  patches = [
-+    # Fix player startup crash due to stack overflow check:
-+    #   https://sourceforge.net/p/mikmod/patches/17/
-+    (fetchpatch {
-+      name = "fortify-source-3.patch";
-+      url = "https://sourceforge.net/p/mikmod/patches/17/attachment/0001-mikmod-fix-startup-crash-on-_FROTIFY_SOURCE-3-system.patch";
-+      stripLen = 1;
-+      hash = "sha256-YtbnLTsW3oYPo4r3fh3DUd3DD5ogWrCNlrDcneY03U0=";
-+    })
-+  ];
-+
-   buildInputs = [ libmikmod ncurses ];
- 
-   meta = {
+I'll see if I can fix it...

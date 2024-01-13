@@ -1,65 +1,64 @@
-From: "Paulie420" <Paulie420@users.noreply.github.com>
+From: "anonimasu747" <anonimasu747@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: syncterm
-Date: Sat, 13 Jan 2024 02:12:02 +0000
-Message-ID: <280637@nixpkgs.nixlore.dev>
+Subject: Mutt: unable to store certificate permanently
+Date: Sat, 13 Jan 2024 02:13:19 +0000
+Message-ID: <280638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280637
-X-GitHub-Login: Paulie420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280638
+X-GitHub-Login: anonimasu747
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+When sending emails with gmx.net, mutt requires to accept the unknown gmx certificate at every new start of mutt. Mutt does not offer the option to save the certificate, only options offered are reject/accept once.
+A quick google search indicates this to be a common problem, but the solution to create a ./mutt/certificates and setting the mutt variable certificate_file=./mutt/certificates does not work. This problem does not occur on fedora/debian. Diffing the debian mutt package, debian sets the ssl_ca_certificates_file= variable. According to this mutt bug report, this variable is only available for mutt compiled with gnutls:
+https://gitlab.com/muttmua/mutt/-/issues/30
+Both debian and fedora mutt package are compiled with gnutls flag, and both don't have this bug.
+Both the Arch and Nixos mutt are compiled without the gnutls flag and both present this bug.
+Gentoo allows compiling with gnutls flag
+https://wiki.gentoo.org/wiki/Mutt
+I'm guessing same problem happens with neomutt. Note Arch compiles neomutt with gnutls, nixos does not.
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. nix-shell -p syncterm
+Configure mutt to send mail with a gmx account e.g. add this to your mutt config:
+set smtp_url = "smtps://youremail@gmx.net@smtp.gmx.com:465/"
+set smtp_pass = "your password"
+set from="youremail@gmx.net"
+set ssl_starttls = yes
+set use_from = yes
+set realname="your name"
 
-### Build log
-
-```
-`$ nix-shell -p syncterm
-error:
-       … while calling the 'derivationStrict' builtin
-
-         at /builtin/derivation.nix:9:12: (source not available)
-
-       … while evaluating derivation 'shell'
-         whose name attribute is located at /nix/store/g1j5nh72wxnprc8dliz11ggy6w7ki7rm-nixos-23.11/nixos/pkgs/stdenv/generic/make-derivation.nix:348:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'shell'
-
-         at /nix/store/g1j5nh72wxnprc8dliz11ggy6w7ki7rm-nixos-23.11/nixos/pkgs/stdenv/generic/make-derivation.nix:395:7:
-
-          394|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          395|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          396|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       error: Package ‘syncterm-1.1’ in /nix/store/g1j5nh72wxnprc8dliz11ggy6w7ki7rm-nixos-23.11/nixos/pkgs/applications/terminal-emulators/syncterm/default.nix:38 is marked as broken, refusing to evaluate.
-
-       a) To temporarily allow broken packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_BROKEN=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowBroken = true; }
-       in configuration.nix to override this.
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowBroken = true; }
-       to ~/.config/nixpkgs/config.nix.
-`
-```
+### Expected behavior
+When sending an email for the first time, mutt should offer 3 options to deal with the unknown gmx certificate: reject/accept once/ accept always (save it)
+Currently mutt only offers two first options.
+### Screenshots
+If applicable, add screenshots to help explain your problem.
 
 ### Additional context
-This is my first time entering an issue, but I really need his terminal software for BBSing; syncterm is broke regardless of how I try to build. Whether its in my configuration.nix or I use nix-shell, etc etc.
+Add any other context about the problem here.
 
-On Arch, there was just a really simple Add overrideAttrs where needed solution - I hope I'm giving enough information here, and if I'm not please inform me how to better report; I don't mind doing more work to help NixOS, but learning... I'll do anything I can to help repair the syncterm package, and know the developer if I need to find out more information. Thanks!!
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.2596.c1be43e8e837`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280637
+GitHub: https://github.com/NixOS/nixpkgs/issues/280638

@@ -1,29 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readstat: fix `gcc-13` build failure
-Date: Sat, 13 Jan 2024 19:26:06 +0000
-Message-ID: <280754.rc1451592237@nixpkgs.nixlore.dev>
-In-Reply-To: <280754.patch.10697291ccac@nixpkgs.nixlore.dev>
-References: <280754@nixpkgs.nixlore.dev> <280754.patch.10697291ccac@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] starship: 1.17.0 -> 1.17.1
+Date: Sat, 13 Jan 2024 19:28:16 +0000
+Message-ID: <280790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280754#discussion_r1451592237
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280790
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/readstat/default.nix b/pkgs/applications/science/math/readstat/default.nix
-> @@ -16,8 +16,22 @@ stdenv.mkDerivation rec {
-> [...]
->  
-> +  postPatch = ''
-> +    # Drop blanket -Werror to fix builds fore newer toolchains, like
-> +    # gcc-13.
-> +    substituteInPlace Makefile.am \
-> +      --replace ' -Werror ' ' '
-> +  '';
-> +
+Bot-based backport to `release-23.11`, triggered by a label in #278333.
 
-```suggestion
-```
-this is no longer needed.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280790
+base-commit: 4f0f2036c2f7d18565258567c0ac9222be841673

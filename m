@@ -1,32 +1,38 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nv-codec-headers: 12.0.16.0 -> 12.1.14.0, ffmpeg: 6.0 -> 6.1, jellyfin-ffmpeg: 6.0-7 -> 6.0.1-1
-Date: Sat, 13 Jan 2024 23:01:22 +0000
-Message-ID: <271905.c1890788920@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 23:14:27 +0000
+Message-ID: <271905.c1890791190@nixpkgs.nixlore.dev>
 In-Reply-To: <271905@nixpkgs.nixlore.dev>
 References: <271905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#issuecomment-1890788920
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271905#issuecomment-1890791190
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not familiar with the stability of these packages across minor version bumps, but is this backportable to 23.11? `punes` on current 23.11 segfaults on startup:
->
-> ```
-> Thread 1 ".punes-wrapped" received signal SIGSEGV, Segmentation fault.
-> 0x00007ffff5a50147 in av_fifo_read () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavutil.so.58
-> (gdb) bt
-> #0  0x00007ffff5a50147 in av_fifo_read () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavutil.so.58
-> #1  0x00007ffff5cac3c2 in reorder_queue_flush () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavcodec.so.60
-> #2  0x00007ffff5cae0d1 in ff_nvenc_encode_close () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavcodec.so.60
-> #3  0x00007ffff5c7ecca in avcodec_close () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavcodec.so.60
-> #4  0x00007ffff5c7ee34 in avcodec_open2[cold] () from /nix/store/dkxlgdrafqv3r91w8mfm06zvp7m24xj5-ffmpeg-6.0-lib/lib/libavcodec.so.60
-> #5  0x0000000000567176 in recording_init () at /build/source/src/core/recording.c:206
-> #6  0x0000000000454c3d in main (argc=<optimized out>, argv=0x7fffffffc978) at /build/source/src/core/main.c:95
-> ```
->
-> Cherry-picking this merge onto `nixos-23.11` fixes the crash locally.
+This broke jellyfin-ffmpeg. It now fails with:
 
-I think they don't bump versions on stable releases, maybe @Atemu can give a way.
+```
+Unknown option "--enable-libaribcaption".
+```
+
+It can be fixed with
+
+```diff
+diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+index 7109a5d6dfd1..f519fb15b9b9 100644
+--- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
++++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
+@@ -4,7 +4,7 @@
+ , lib
+ }:
+ 
+-ffmpeg_6-full.overrideAttrs (old: rec {
++(ffmpeg_6-full.override { withAribcaption = false; }).overrideAttrs (old: rec {
+   pname = "jellyfin-ffmpeg";
+   version = "6.0.1-1";
+```
+
+But I have no idea if this is actually an acceptable fix. It looks like jellyfin-ffmpeg has not been updated with ffmpeg 6.1

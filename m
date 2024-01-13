@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garmin-plugin: remove
-Date: Sat, 13 Jan 2024 01:04:17 +0000
-Message-ID: <280584.merged.1705107857@nixpkgs.nixlore.dev>
-In-Reply-To: <280584@nixpkgs.nixlore.dev>
-References: <280584@nixpkgs.nixlore.dev>
+Subject: Re: Hedgedoc hardening regresses Sqlite backend
+Date: Sat, 13 Jan 2024 01:04:33 +0000
+Message-ID: <280588.c1890224787@nixpkgs.nixlore.dev>
+In-Reply-To: <280588@nixpkgs.nixlore.dev>
+References: <280588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280584
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280588#issuecomment-1890224787
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97e55af0ee4fb0e0d8d463610a21a1bbf6e87432.
+The database path is supposed to be added to `ReadWritePaths`, whitelisting it from `ProtectSystem`. There was no default value provided for `settings.db.storage` before #244941, so I don't think the updated example (and now default) of `/var/lib/${name}/db.${name}.sqlite` -> `/var/lib/${name}/db.sqlite` should be causing any issues.
+
+I noticed that it only gets added when using `settings.db.storage`, and not with `settings.dbUrl`. I believe there's a case where if you had configured your database by `dbURL = "sqlite:/var/lib/codimd/db.codimd.sqlite"`, it would be broken in this way. But looking at config from the gist, that doesn't seem to be what's happening here.
+
+@bgamari Do you have the value of `ReadWritePaths` on the broken setup readily available? If not, I'll set up a reproduction.

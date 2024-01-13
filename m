@@ -1,60 +1,60 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] bitwarden: Filter patches for cargo sourceRoot
-Date: Sat, 13 Jan 2024 20:03:06 +0000
-Message-ID: <280803.patch.1610118477ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] bitwarden: 2023.12.0 -> 2023.12.1
+Date: Sat, 13 Jan 2024 20:03:07 +0000
+Message-ID: <280803.patch.d706b8d0900f@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/1610118477cafe62a645ff422238777cce2d8fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/d706b8d0900f070e55d08e3b3aaf0fb68a3bd555
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since we pass `sourceRoot` to `fetchCargoTarball`, any patches that
-affect files outside of that `sourceRoot` will fail to apply. So map
-each patch to remove any diff hunks outside that `sourceRoot`.
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2023.12.0...desktop-v2023.12.1
 
-This was only working before due to the FOD being cached from before
-such problematic patches were added (in commit
-333dadbe66d8b97cc27b9806d869e615ecc05b37).
-
-(cherry picked from commit 9201c2e674f2a6985f115b04159023be9199f341)
+Changelog: https://github.com/bitwarden/clients/releases/tag/desktop-v2023.12.1
+(cherry picked from commit 31928d049dc63579d6247f8dc999a5d24ce87e84)
 ---
- pkgs/tools/security/bitwarden/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/tools/security/bitwarden/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/security/bitwarden/default.nix b/pkgs/tools/security/bitwarden/default.nix
-index c08da90f59b4..7c2554f6365e 100644
+index 7c2554f6365e..f5091a4b084c 100644
 --- a/pkgs/tools/security/bitwarden/default.nix
 +++ b/pkgs/tools/security/bitwarden/default.nix
-@@ -16,8 +16,10 @@
- , moreutils
- , napi-rs-cli
- , nodejs_18
-+, patchutils_0_4_2
- , pkg-config
- , python3
-+, runCommand
- , rustc
- , rustPlatform
- }:
-@@ -55,7 +57,16 @@ in buildNpmPackage rec {
+@@ -30,13 +30,13 @@ let
+   electron = electron_27;
+ in buildNpmPackage rec {
+   pname = "bitwarden";
+-  version = "2023.12.0";
++  version = "2023.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bitwarden";
+     repo = "clients";
+     rev = "desktop-v${version}";
+-    hash = "sha256-WYhLKV3j3Ktite5u1H4fSku38hCCrMzKoxtjq6aT9yo=";
++    hash = "sha256-kmMEi9jYMPFHIdXyZAkeu8rh+34fEAkFw9uhwUt5k9o=";
+   };
+ 
+   patches = [
+@@ -53,7 +53,7 @@ in buildNpmPackage rec {
+ 
+   makeCacheWritable = true;
+   npmWorkspace = "apps/desktop";
+-  npmDepsHash = "sha256-QwG+D0M94HN1AyQlmzKeScZyksiUr5A9igEaox9DYN4=";
++  npmDepsHash = "sha256-IDqyHiXdMezdPNlZDyRdNzwC3SO5G3gI3h5zoxzzz/g=";
  
    cargoDeps = rustPlatform.fetchCargoTarball {
      name = "${pname}-${version}";
--    inherit patches src;
-+    inherit src;
-+    patches = map
-+      (patch: runCommand
-+        (builtins.baseNameOf patch)
-+        { nativeBuildInputs = [ patchutils_0_4_2 ]; }
-+        ''
-+          < ${patch} filterdiff -p1 --include=${lib.escapeShellArg cargoRoot}'/*' > $out
-+        ''
-+      )
-+      patches;
+@@ -69,7 +69,7 @@ in buildNpmPackage rec {
+       patches;
      patchFlags = [ "-p4" ];
      sourceRoot = "${src.name}/${cargoRoot}";
-     hash = "sha256-pCy3hGhI3mXm4uTOaFMykOzJqK2PC0t0hE8MrJKtA/k=";
+-    hash = "sha256-pCy3hGhI3mXm4uTOaFMykOzJqK2PC0t0hE8MrJKtA/k=";
++    hash = "sha256-8A33f2q9GoSM8Wh55iqnSfqWIpeRBz+EQT+rmsZsuXs=";
+   };
+   cargoRoot = "apps/desktop/desktop_native";
+ 

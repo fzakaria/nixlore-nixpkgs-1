@@ -1,53 +1,60 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "octodi" <octodi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] passdetective: init at 1.0.7
-Date: Sat, 13 Jan 2024 15:56:09 +0000
-Message-ID: <280760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] passdetective: init at 1.0.7
+Date: Sat, 13 Jan 2024 15:56:10 +0000
+Message-ID: <280760.patch.fb74449aeaef@nixpkgs.nixlore.dev>
+In-Reply-To: <280760@nixpkgs.nixlore.dev>
+References: <280760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280760/commits/fb74449aeaefe38fd7e7bb64d79ca0a30a065ec7
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added PassDetective, it [scans command history to detect mistakenly written passwords, API keys, and secrets](https://github.com/aydinnyunus/PassDetective)
-
-https://github.com/aydinnyunus/PassDetective
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/passdetective/package.nix | 35 +++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/pa/passdetective/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280760
-base-commit: 8b81f5336289bf3dad8b65fc476690c27d1ef8ed
+diff --git a/pkgs/by-name/pa/passdetective/package.nix b/pkgs/by-name/pa/passdetective/package.nix
+new file mode 100644
+index 000000000000..2e921beb8c7d
+--- /dev/null
++++ b/pkgs/by-name/pa/passdetective/package.nix
+@@ -0,0 +1,35 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "passdetective";
++  version = "1.0.7";
++
++  src = fetchFromGitHub {
++    owner = "aydinnyunus";
++    repo = "PassDetective";
++    rev = version;
++    hash = "sha256-ln+nKESCYNQwTB6njNQBNUGmF+NXqgzmM1sb/d6ZBcU=";
++  };
++
++  vendorHash = "sha256-4FF0aQiuVN382RBCYI7SpoB8U8MZoXTomuFEvcbcREg=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-extldflags"
++    "-static"
++    "-X=main.build=${version}"
++  ];
++
++  meta = with lib; {
++    description = "Scans command history to detect mistakenly written passwords, API keys, and secrets";
++    homepage = "https://github.com/aydinnyunus/PassDetective";
++    changelog = "https://github.com/aydinnyunus/PassDetective/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ octodi ];
++    mainProgram = "PassDetective";
++  };
++}

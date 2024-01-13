@@ -1,21 +1,51 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_betterdiscord-installer_1.0.0-beta=E2=86=92?= =?utf-8?q?_1.3.0?=
-Date: Sat, 13 Jan 2024 20:20:49 +0000
-Message-ID: <280744.c1890758943@nixpkgs.nixlore.dev>
-In-Reply-To: <280744@nixpkgs.nixlore.dev>
-References: <280744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.argparse-dataclass: 1.0.0 -> 2.0.0
+Date: Sat, 13 Jan 2024 20:21:43 +0000
+Message-ID: <280808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280744#issuecomment-1890758943
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280808
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The website mentions 1.9.7
-> 
-> ![Screenshot_13-01-24_20-56](https://private-user-images.githubusercontent.com/44879342/296512525-a8c7eaeb-ce2c-4eec-a393-c9ffe164b5e9.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MDUxNzc0NzIsIm5iZiI6MTcwNTE3NzE3MiwicGF0aCI6Ii80NDg3OTM0Mi8yOTY1MTI1MjUtYThjN2VhZWItY2UyYy00ZWVjLWEzOTMtYzlmZmUxNjRiNWU5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDAxMTMlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQwMTEzVDIwMTkzMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTk3OGY3ZjMyMzJhMzcyMjI2MWM3OTQxOTljYjlkZTYwZTZiYWQ3YWZhZmM1NmI3MzczMDAyNDQ3NTFlNWZlNWQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JmFjdG9yX2lkPTAma2V5X2lkPTAmcmVwb19pZD0wIn0.rVxpTYRm5A-eaa7vaQzaNerLd67FABVIuZEfyKyS63c)
-> 
-> That's the appimage
+Diff: https://github.com/mivade/argparse_dataclass/compare/refs/tags/1.0.0...2.0.0
 
-Well, that is probably the better discord version, [the latest better discord-installer version is 1.3.0](https://github.com/BetterDiscord/Installer/releases)
+Changelog: https://github.com/mivade/argparse_dataclass/blob/2.0.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280808
+base-commit: 2284e61bd9df081fb2d4cc162b1d6b3d9752b02d

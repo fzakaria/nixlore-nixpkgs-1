@@ -1,23 +1,17 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: albert launcher license/distribution issues
-Date: Sat, 13 Jan 2024 04:28:36 +0000
-Message-ID: <279226.c1890302311@nixpkgs.nixlore.dev>
-In-Reply-To: <279226@nixpkgs.nixlore.dev>
-References: <279226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-19870 -> 5.0-20347
+Date: Sat, 13 Jan 2024 06:26:05 +0000
+Message-ID: <279439.c1890339776@nixpkgs.nixlore.dev>
+In-Reply-To: <279439@nixpkgs.nixlore.dev>
+References: <279439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279226#issuecomment-1890302311
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279439#issuecomment-1890339776
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eli-schwartz: as someone coming from outside of the NixOS community, ***please*** do not use our issue tracker as a place to discuss in an inflammatory manner. (And to be fair, people of the NixOS community, please be good and don't.)
+> When testing with this locally, I noticed that the `find-minizip-ng.patch` seems to also be no longer required. At least I got everything to build and run without it.
 
-@ManuelSchneid3r: feel free to respond in kind when you are directly concerned, but also keep in mind that this is a tracking issue for our distro, for the licensing issue, which should be considered of neutral sentiment here.
-
-(It's not for us to decide, we mainly need to correct the misrepresentation and faithfully represent the reality.)
-
-* * *
-
-The debate about whether the project itself is or isn't OSS, is or isn't doing it legitimately, likely should be *continued* at the project. And all parties, please be good and think of the people in the discussions. It seems in this situation there is a lot of nuance.
+I didn't check it yet, but I believe that without this patch Dolphin uses a vendored version of zlib-ng unless something did change in this release.

@@ -1,17 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-clipboard-rs: init at 0.8.0-unstable-2023-11-27
-Date: Sat, 13 Jan 2024 00:46:46 +0000
-Message-ID: <280271.c1890190706@nixpkgs.nixlore.dev>
-In-Reply-To: <280271@nixpkgs.nixlore.dev>
-References: <280271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.29.0 -> 1.30.0
+Date: Sat, 13 Jan 2024 00:47:11 +0000
+Message-ID: <280438.merged.1705106831@nixpkgs.nixlore.dev>
+In-Reply-To: <280438@nixpkgs.nixlore.dev>
+References: <280438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280271#issuecomment-1890190706
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280438
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Darwin builds are failing, please take a look at them if you can.
-
-Set `platforms = lib.platforms.linux` since it seems `wayland-client` in Rust doesn't support Darwin.
+Merged into master as 71d557149370aab1fa5f0f29ea7c3ac0945d7670.

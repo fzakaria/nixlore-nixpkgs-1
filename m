@@ -1,36 +1,54 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seq66: fix build against `gcc-13`
-Date: Sat, 13 Jan 2024 22:27:45 +0000
-Message-ID: <280768.c1890783563@nixpkgs.nixlore.dev>
-In-Reply-To: <280768@nixpkgs.nixlore.dev>
-References: <280768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librdf_raptor2: unstable-2022-06-06 -> 2.0.16
+Date: Sat, 13 Jan 2024 22:28:11 +0000
+Message-ID: <280822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280768#issuecomment-1890783563
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280822
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to run successfully against `pipewire` for me:
+## Description of changes
 
-```
-nix run github:NixOS/nixpkgs/pull/280768/head#seq66
-[Reading rc configuration /home/slyfox/.config/seq66/qseq66.rc]
-[Reading MIDI control file /home/slyfox/.config/seq66/qseq66.ctrl]
-[32 loop-control lines]
-[32 mute-group-control lines]
-[50 automation-control lines]
-[Reading mute group file /home/slyfox/.config/seq66/qseq66.mutes]
-[Filter-by-channel off]
-[Reading user configuration /home/slyfox/.config/seq66/qseq66.usr]
-[Non-I/O port 'PipeWire-System']
-[Non-I/O port 'PipeWire-RT-Event']
-[Initialized, running without JACK sync]
-3 rtmidi ports created:
-Input ports (2):
-  [0] 0:1 system:announce (system)
-  [1] 14:0 Midi Through:Midi Through Port-0
-Output ports (1):
-  [0] 14:0 Midi Through:Midi Through Port-0
-```
+You can find the release notes [here](https://librdf.org/raptor/RELEASE.html#rel2_0_16) and a detailed diff [here](https://github.com/dajobe/raptor/compare/3cca62a33da68143b687c9e486eefc7c7cbb4586...raptor2_2_0_16).
+
+While the CVE fixes were already included in the previous packaged version, it now also contains the following fixes:
+- dajobe/raptor#52
+- dajobe/raptor#53
+- dajobe/raptor#55
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280822
+base-commit: c02b9e5bb6141a60caaf2896988528288bde7bba

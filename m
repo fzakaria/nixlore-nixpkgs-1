@@ -1,28 +1,27 @@
-From: "asmir-abdulahovic" <asmir-abdulahovic@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stm32cubemx: wrap with FHSEnv
-Date: Sat, 13 Jan 2024 23:45:10 +0000
-Message-ID: <280833.rc1451622880@nixpkgs.nixlore.dev>
-In-Reply-To: <280833.rc1451619341@nixpkgs.nixlore.dev>
-References: <280833@nixpkgs.nixlore.dev> <280833.rc1451619341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.bdffont: 0.0.15 -> 0.0.16
+Date: Sat, 13 Jan 2024 23:50:53 +0000
+Message-ID: <280762.c1890797094@nixpkgs.nixlore.dev>
+In-Reply-To: <280762@nixpkgs.nixlore.dev>
+References: <280762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280833#discussion_r1451622880
-X-GitHub-Login: asmir-abdulahovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280762#issuecomment-1890797094
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
-> @@ -1,84 +1,115 @@
-> [...]
-> +        partial Linux® Device Tree for Arm® Cortex®-A core), through a
-> +        step-by-step process.
-> +      '';
-> +      homepage = "https://www.st.com/en/development-tools/stm32cubemx.html";
-> +      sourceProvenance = with sourceTypes; [ binaryBytecode ];
-> +      license = licenses.unfree;
-> +      maintainers = with maintainers; [ angaz wucke13 ];
-> +      platforms = platforms.all;
+Result of `nixpkgs-review pr 280762` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-That was a bit out of scope since I focused on bugfix.
-Though even more we have reports that the package doesn't work on aarch64 because of upstream issues but I think we should leave platforms revision for later PR if that is fine.
+  9 packages built:
+
+- ark-pixel-font
+- python311Packages.bdffont
+- python311Packages.bdffont.dist
+- python311Packages.pixel-font-builder
+- python311Packages.pixel-font-builder.dist
+- python312Packages.bdffont
+- python312Packages.bdffont.dist
+- python312Packages.pixel-font-builder
+- python312Packages.pixel-font-builder.dist

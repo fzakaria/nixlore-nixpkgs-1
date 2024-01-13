@@ -1,29 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests.buildFHSEnv.libtinfo: init
-Date: Sat, 13 Jan 2024 18:42:19 +0000
-Message-ID: <279844.rc1451587349@nixpkgs.nixlore.dev>
-In-Reply-To: <279844.rc1446462486@nixpkgs.nixlore.dev>
-References: <279844@nixpkgs.nixlore.dev> <279844.rc1446462486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
+Date: Sat, 13 Jan 2024 20:40:57 +0000
+Message-ID: <279958.rc1451603206@nixpkgs.nixlore.dev>
+In-Reply-To: <279958.rc1449952359@nixpkgs.nixlore.dev>
+References: <279958@nixpkgs.nixlore.dev> <279958.rc1449952359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279844#discussion_r1451587349
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#discussion_r1451603206
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/buildFHSEnv/default.nix b/pkgs/test/buildFHSEnv/default.nix
-> @@ -0,0 +1,49 @@
+> diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +let
-> +  makeSharedObjectTest = sharedObject: targetPkgs: let
-> +    lddFHSEnv = buildFHSEnv {
-> +      name = "ldd-with-ncurses-FHS-env";
-> +      inherit targetPkgs;
-> +      runScript = "ldd";
-> +    };
-> +    ldd-in-FHS = "${lddFHSEnv}/bin/${lddFHSEnv.name}";
+> +    minizip
+> +    qtbase
+> +    qtsvg
+> +    SDL2
+> +    speexdsp
+> +    vulkan-headers
+> +    vulkan-loader
+> +    which
 
-Ah, indeed `mainProgram` is only the exe name; I got confused.
-
-Though thinking about it again, with  `mainProgram` we could use `getExe` here. That's a discussion for another PR though.
+Did you check everything in corretly, as you can see from CI this still doesn't evaluate properly.

@@ -1,15 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [Backport release-23.11] checkpointBuildTools: init
-Date: Sat, 13 Jan 2024 17:56:14 +0000
-Message-ID: <279953.merged.1705168574@nixpkgs.nixlore.dev>
-In-Reply-To: <279953@nixpkgs.nixlore.dev>
-References: <279953@nixpkgs.nixlore.dev>
+Date: Sat, 13 Jan 2024 17:57:31 +0000
+Message-ID: <279953.rc1451581607@nixpkgs.nixlore.dev>
+In-Reply-To: <279953.rc1448875366@nixpkgs.nixlore.dev>
+References: <279953@nixpkgs.nixlore.dev> <279953.rc1448875366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279953#discussion_r1451581607
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 2ef871778884c26584e561ec64d2be8054d96caa.
+> diff --git a/pkgs/build-support/checkpoint-build.nix b/pkgs/build-support/checkpoint-build.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +        -r ${checkpointArtifacts}/outputs/ .
+> +      patch -p 1 -i "$sourceDifferencePatchFile"
+> +      rm "$sourceDifferencePatchFile"
+> +    '';
+> +  });
+> +
+> +  mkCheckpointedBuild = lib.warn
+> +    "`mkCheckpointedBuild` is deprecated, use `mkCheckpointBuild` instead!"
+
+It's not a big deal tbh, but I just can't help it.

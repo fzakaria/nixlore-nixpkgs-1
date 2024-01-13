@@ -1,25 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmtiles: init at 1.12.0
-Date: Sat, 13 Jan 2024 12:17:26 +0000
-Message-ID: <279791.r1819987779@nixpkgs.nixlore.dev>
-In-Reply-To: <279791@nixpkgs.nixlore.dev>
-References: <279791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-lsp-booster: init at v0.1.1
+Date: Sat, 13 Jan 2024 13:27:43 +0000
+Message-ID: <279902.r1820015795@nixpkgs.nixlore.dev>
+In-Reply-To: <279902@nixpkgs.nixlore.dev>
+References: <279902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279791#pullrequestreview-1819987779
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279902#pullrequestreview-1820015795
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 279791` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279902` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- pmtiles
+- emacs-lsp-booster
 
-thank you for your contribution and welcome to nixpkgs !
+Binary works, OfBorg is all-green on other platforms. LGTM.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

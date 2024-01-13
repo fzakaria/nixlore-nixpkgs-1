@@ -1,75 +1,41 @@
-From: "emilylange" <git@emilylange.de>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] chromium: remove maintainer handles from README.md, mention electron
-Date: Sat, 13 Jan 2024 20:04:23 +0000
-Message-ID: <280803.patch.b08dd2343abe@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] hydrus: 554 -> 557
+Date: Sat, 13 Jan 2024 20:04:24 +0000
+Message-ID: <280803.patch.22278d0f3608@nixpkgs.nixlore.dev>
 In-Reply-To: <280803@nixpkgs.nixlore.dev>
 References: <280803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/b08dd2343abe309f436b24ecd80c2b814060dc71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280803/commits/22278d0f3608270199f43f541e30b47580fec974
 X-GitHub-Login: ThyMYthOS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically the maintainers section is quite outdated and prone to get
-out of sync with whatever primary data we have (mostly meta.maintainers)
-in each derivation.
-
-In an attempt to lower the risk of ending up out of sync again, we
-simply remove the maintainer handles.
-
-Also adds a mention for the newly from source built electron variant, as
-almost everything except `upstream-info.nix` bumps will trigger electron
-rebuilds as well.
-
-And lastly, removes mentions of `chromium{Beta,Dev}` and the
-accompanying `google-chrome-{beta,dev}, that have been removed a few
-months ago.
-
-I might look into reworking bigger parts of the README.md in the future,
-but this honestly isn't that high of a priority for me for now.
-
-(cherry picked from commit cdf5db87d48a1264b9ce68cb1755fe696a9e6713)
+Diff: https://github.com/hydrusnetwork/hydrus/compare/refs/tags/v554...v557
+(cherry picked from commit db281a6451b04c988e3296b41cdb7004022c3760)
 ---
- .../networking/browsers/chromium/README.md    | 22 ++++++-------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/applications/graphics/hydrus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/README.md b/pkgs/applications/networking/browsers/chromium/README.md
-index c5a537147c48..c543ded56452 100644
---- a/pkgs/applications/networking/browsers/chromium/README.md
-+++ b/pkgs/applications/networking/browsers/chromium/README.md
-@@ -1,26 +1,18 @@
- # Maintainers
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index 544b67fe26c2..1792c6355862 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -12,14 +12,14 @@
  
- - Note: We could always use more contributors, testers, etc. E.g.:
--  - A dedicated maintainer for the NixOS stable channel
-+  - Dedicated maintainers for the NixOS stable channel
-   - PRs with cleanups, improvements, fixes, etc. (but please try to make reviews
-     as easy as possible)
-   - People who handle stale issues/PRs
--- Primary maintainer (responsible for all updates): @primeos
--- Testers (test all stable channel updates)
--  - `nixos-unstable`:
--    - `x86_64`: @danielfullmer
--    - `aarch64`: @thefloweringash
--  - Stable channel:
--    - `x86_64`: @Frostman
-+
- - Other relevant packages:
--  - `chromiumBeta` and `chromiumDev`: For testing purposes only (not build on
--    Hydra). We use these channels for testing and to fix build errors in advance
--    so that `chromium` updates are trivial and can be merged fast.
--  - `google-chrome`, `google-chrome-beta`, `google-chrome-dev`: Updated via
--    Chromium's `upstream-info.nix`
--  - `ungoogled-chromium`: @squalus
-+  - `google-chrome`: Updated via Chromium's `upstream-info.nix`.
-+  - `ungoogled-chromium`: A patch set for Chromium, that has its own entry in Chromium's `upstream-info.nix`.
-   - `chromedriver`: Updated via Chromium's `upstream-info.nix` and not built
--    from source.
-+    from source. Must match Chromium's major version.
-+  - `electron-source`: Various version of electron that are built from source using Chromium's
-+    `-unwrapped` derivation, due to electron being based on Chromium.
+ python3Packages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "554";
++  version = "557";
+   format = "other";
  
- # Upstream links
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BNAEM9XFkdKLQUAWerM6IWts04FWdd8SSCJZaymmxGo=";
++    hash = "sha256-upijLCj+mxTQ9EO2mfvnfPjqIvRaAqtByeRY/N1ANlU=";
+   };
  
+   nativeBuildInputs = [

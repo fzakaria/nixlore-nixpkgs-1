@@ -1,15 +1,20 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nialov" <nialov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/starship: add presets
-Date: Sun, 14 Jan 2024 07:34:15 +0000
-Message-ID: <267440.c1890872361@nixpkgs.nixlore.dev>
-In-Reply-To: <267440@nixpkgs.nixlore.dev>
-References: <267440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis: add server support
+Date: Sun, 14 Jan 2024 07:48:29 +0000
+Message-ID: <267301.c1890875091@nixpkgs.nixlore.dev>
+In-Reply-To: <267301@nixpkgs.nixlore.dev>
+References: <267301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267440#issuecomment-1890872361
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267301#issuecomment-1890875091
+X-GitHub-Login: nialov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's possible.
+Result of `nixpkgs-review pr 267301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- qgis
+- qgis-ltr

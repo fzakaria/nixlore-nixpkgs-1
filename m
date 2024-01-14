@@ -1,60 +1,75 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Industrial" <Industrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xed-editor: Fix typelib path
-Date: Sun, 14 Jan 2024 13:24:21 +0000
-Message-ID: <280933.patch.bfb58157d580@nixpkgs.nixlore.dev>
-In-Reply-To: <280933@nixpkgs.nixlore.dev>
-References: <280933@nixpkgs.nixlore.dev>
+Subject: Yubikey Manager fails to build
+Date: Sun, 14 Jan 2024 13:26:22 +0000
+Message-ID: <280934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280933/commits/bfb58157d580deeaf69a96a71a4e9ddfdd1b997e
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280934
+X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We patch gobject-introspection and meson to store absolute paths to libraries in
-typelibs but that requires the install_dir is an absolute path.
+### Describe the bug
+Yubikey Manager fails to build
 
-ref: https://github.com/NixOS/nixpkgs/commit/1b2a061c87fd079f57a05c5390a42dcc777498f0
+### Steps To Reproduce
+```
+{
+  settings,
+  pkgs,
+  ...
+}: {
+  services.udev.packages = with pkgs; [
+    yubikey-personalization
+  ];
+
+  programs.gnupg.agent.enable = true;
+  programs.gnupg.agent.enableSSHSupport = true;
+
+  security.pam.services.login.u2fAuth = true;
+  security.pam.services.sudo.u2fAuth = true;
+}
+```
+
+```
+error: builder for '/nix/store/qmrsbq2hx46g3gcabvx3fd5568xl0sqk-python3.11-yubikey-manager-4.0.9.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       >     def __getattr__(self, attr: str) -> object:
+       > >       obj = getattr(self._module, attr)
+       > E       AttributeError: module 'OpenSSL.crypto' has no attribute 'load_pkcs12'
+       >
+       > /nix/store/ik0kva2c6iwjy4kx6ar730wc4447vskk-python3.11-cryptography-41.0.7/lib/python3.11/site-packages/cryptography/utils.py:71: AttributeError
+       > =========================== short test summary info ============================
+       > FAILED tests/test_util.py::TestUtilityFunctions::test_parse_pkcs12 - AttributeError: module 'OpenSSL.crypto' has no attribute 'load_pkcs12'
+       > ================== 1 failed, 34 passed, 311 skipped in 0.56s ===================
+       > /nix/store/v5irq7wvkr7kih0hhnch5nnv2dcq8c4f-stdenv-linux/setup: line 1557: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/qmrsbq2hx46g3gcabvx3fd5568xl0sqk-python3.11-yubikey-manager-4.0.9.drv'.
+error: 1 dependencies of derivation '/nix/store/5yyd9vvrfmqzygzz4lcjld950apn00jj-yubikey-manager-qt-1.2.5.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/in0dbnkn1cilcwm9dcnwnl7c6399h2g7-home-manager-path.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/wjjcn31mrxjsqw6lp0shlza7maysn34p-man-paths.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/ybkm7p6bdnn6m0kp8k8dwapcd1565kqy-yubikey-manager-qt-1.2.5-fish-completions.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/9zmnzggrys7fvr3zsy7k4hna3vif4cbv-home-manager-generation.drv' failed to build
+```
+
+### Expected behavior
+Successful build.
+
+### Notify maintainers
+@benley @Lassulus @pinpox 
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.71, NixOS, 24.05 (Uakari), 24.05.20240113.9b19f5e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager, nixos-22.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../editors/xed-editor/correct-gir-lib-path.patch   | 13 +++++++++++++
- pkgs/applications/editors/xed-editor/default.nix    |  6 ++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
-
-diff --git a/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch b/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
-new file mode 100644
-index 000000000000..fa530e9a12af
---- /dev/null
-+++ b/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
-@@ -0,0 +1,13 @@
-+diff --git a/xed/meson.build b/xed/meson.build
-+index 7525bad..ae0814e 100644
-+--- a/xed/meson.build
-++++ b/xed/meson.build
-+@@ -143,7 +143,7 @@ libxed = library(
-+     dependencies: xed_deps,
-+     include_directories: include_dirs,
-+     install: true,
-+-    install_dir: join_paths(libdir, 'xed')
-++    install_dir: join_paths(prefix, libdir, 'xed')
-+ )
-+ 
-+ install_headers(
-diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
-index 164b1fee45de..8ce15bdce09e 100644
---- a/pkgs/applications/editors/xed-editor/default.nix
-+++ b/pkgs/applications/editors/xed-editor/default.nix
-@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-MXRxzmRo/dRhp5Llib9ng1gzWW8uvzqTMjUVK8a3eJ8=";
-   };
- 
-+  patches = [
-+    # We patch gobject-introspection and meson to store absolute paths to libraries in typelibs
-+    # but that requires the install_dir is an absolute path.
-+    ./correct-gir-lib-path.patch
-+  ];
-+
-   nativeBuildInputs = [
-     meson
-     pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/issues/280934

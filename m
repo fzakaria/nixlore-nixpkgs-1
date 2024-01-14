@@ -1,17 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cmdstanpy: relax dependency, drop legacy builder
-Date: Sun, 14 Jan 2024 03:25:27 +0000
-Message-ID: <280777.c1890834491@nixpkgs.nixlore.dev>
-In-Reply-To: <280777@nixpkgs.nixlore.dev>
-References: <280777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.5.5 -> 1.5.6
+Date: Sun, 14 Jan 2024 03:28:23 +0000
+Message-ID: <280648.merged.1705202903@nixpkgs.nixlore.dev>
+In-Reply-To: <280648@nixpkgs.nixlore.dev>
+References: <280648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280777#issuecomment-1890834491
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280648
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Only with this new builder did it actually complain about the version range.
-
-Probably because [python-updates](https://github.com/NixOS/nixpkgs/pull/271586) reintroduced version checking.
+Merged into master as cabbeeb4eff607375b57ed61383a8b5b3164e90b.

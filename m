@@ -1,39 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openswitcher: 0.9.1 -> 0.10.0
-Date: Sun, 14 Jan 2024 21:16:31 +0000
-Message-ID: <281016.patch.fa25fe24b35a@nixpkgs.nixlore.dev>
-In-Reply-To: <281016@nixpkgs.nixlore.dev>
-References: <281016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyopengl: fix substituteInPlace
+Date: Sun, 14 Jan 2024 21:16:33 +0000
+Message-ID: <281017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281016/commits/fa25fe24b35a2f1b1e4d9828c7d6f7ef61daab54
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281017
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openswitcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/op/openswitcher/package.nix b/pkgs/by-name/op/openswitcher/package.nix
-index f8e3a5edef8e..569ed3597ea6 100644
---- a/pkgs/by-name/op/openswitcher/package.nix
-+++ b/pkgs/by-name/op/openswitcher/package.nix
-@@ -14,14 +14,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "openswitcher";
--  version = "0.9.1";
-+  version = "0.10.0";
-   format = "other";
- 
-   src = fetchFromSourcehut {
-     owner = "~martijnbraam";
-     repo = "pyatem";
-     rev = version;
--    hash = "sha256-264XqBl+1qsAc5vOxJabbkubY+F72xo06WWishVEQOI=";
-+    hash = "sha256-O+f1vVwfGJjLem25hsYE1Q1V4vzjrc0HxTBUCANCEwE=";
-   };
- 
-   outputs = [
+Pyopengl is broken on `platform/glx`, which is what x86_64-linux seems to default to.
+The substitutions were broken in 726628629f7ef3bf9b392e9f89b5a60b22f9836f during `python-updates`.
+This would've been caught with #260776. _(please review it xoxo)_
+
+I also took the liberty to fix some of the erroneous and missing patching I found. Now `pkgs.libglvnd` and `pkgs.gle` have become a part of the runtime closure.
+For the interested, [here](https://gist.github.com/pbsds/116ba90c8362659188b2d42d7edb46ae) is a diff in `lib/python3.12/site-packages/OpenGL/platform` between v3.1.6 from before 726628629f7ef3bf9b392e9f89b5a60b22f9836f and v3.1.7 with these fixes applied.
+
+Unbreaks https://hydra.nixos.org/build/246287273 and likely many others
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281017
+base-commit: 3763c9f08f7838b80bf9726782ec84a8e9f27d33

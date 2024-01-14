@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] python3Packages.strawberry-graphql: 0.217.1 -> 0.219.2
-Date: Sun, 14 Jan 2024 11:00:31 +0000
-Message-ID: <280904.patch.0145a8474de1@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python3Packages.stripe: 7.11.0 -> 8.6.0
+Date: Sun, 14 Jan 2024 11:00:32 +0000
+Message-ID: <280904.patch.8974eec1ddb8@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/0145a8474de12b498a4ecec49d45972a0f0ddc6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/8974eec1ddb8f2f23673d35374e231faf9332b08
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/strawberry-graphql/strawberry/blob/0.219.2/CHANGELOG.md
+https://github.com/stripe/stripe-python/blob/v8.6.0/CHANGELOG.md
 ---
- .../development/python-modules/strawberry-graphql/default.nix | 4 ++--
+ pkgs/development/python-modules/stripe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
-index 8cdffc96759f..494a5414bcf0 100644
---- a/pkgs/development/python-modules/strawberry-graphql/default.nix
-+++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
-@@ -42,7 +42,7 @@
+diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
+index 6fb53df48063..c4ea849251b7 100644
+--- a/pkgs/development/python-modules/stripe/default.nix
++++ b/pkgs/development/python-modules/stripe/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage rec {
-   pname = "strawberry-graphql";
--  version = "0.217.1";
-+  version = "0.219.2";
-   format = "pyproject";
+   pname = "stripe";
+-  version = "7.11.0";
++  version = "8.6.0";
+   pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-     owner = "strawberry-graphql";
-     repo = "strawberry";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Rorbqh/YwBlrkVgS7rV5vb4n773V/EmGAMGP0fuF6V4=";
-+    hash = "sha256-uIUETjzuDnlQp6wM7uxyLRSMT5uyrXFrI9NilcjP0BU=";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-vf8IJ/jZNopMXoOIdv+dwdXhYVsFrJirRQyB6589MDU=";
++    hash = "sha256-zz27JZGwSpLfxhbQ/gYqTTk+2Ca6ZkErmpLbu1fc3+A=";
    };
  
-   patches = [
+   nativeBuildInputs = [

@@ -1,31 +1,49 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: Let the "Hompage" of all packages also be searchable.
-Date: Sun, 14 Jan 2024 16:28:50 +0000
-Message-ID: <280962@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] Live555 updates
+Date: Sun, 14 Jan 2024 16:32:20 +0000
+Message-ID: <280963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280962
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Feature request: Let the "Hompage" of all packages also be searchable.**
+## Description of changes
 
-For example, if I search for the package `"lmms"`, all is fine. 
+Closes https://github.com/NixOS/nixpkgs/issues/280885
 
-But if I type `"https://lmms.io/"` or `"lmms.io"` in the search field, no results are returned.
-See attached screenshots.
+## Things done
 
-NixOS has the biggest package repository of all distributions.
-This would make it easier for users to find packages, when they do not know what the package name is.
-Searching by using the official domain of the product should also be possible..
-
-![Bildschirmfoto vom 2024-01-14 17-15-46](https://github.com/NixOS/nixpkgs/assets/4227548/73e937d8-4c45-40d3-afdc-bce861541108)
-
-![Bildschirmfoto vom 2024-01-14 17-15-56](https://github.com/NixOS/nixpkgs/assets/4227548/06053d73-77a1-4aaf-8d58-dfc02d64898e)
-
-![Bildschirmfoto vom 2024-01-14 17-16-05](https://github.com/NixOS/nixpkgs/assets/4227548/57df821f-f42f-4a7a-b759-8cdf8c22a72c)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280962
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280963
+base-commit: d533e493ece5b54b00f7afb7101652a07d01a26d

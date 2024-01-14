@@ -1,48 +1,55 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: guestmount fails due to mismatched appliance
-Date: Sun, 14 Jan 2024 07:41:09 +0000
-Message-ID: <280881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ray: 2.7.0 -> 2.9.0; fix build
+Date: Sun, 14 Jan 2024 07:48:10 +0000
+Message-ID: <280882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280881
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280882
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The current version of libguestfs in nixpkgs is 1.50.1 at the time of writing. However, the current version of the libguestfs appliance in nixpkgs is currently 1.46.0. This causes somewhat confusing errors in `guestmount` that are only visible when using `--no-fork --verbose`:
+## Description of changes
 
-> guestfsd: error: dispatch_incoming_message: unknown procedure number 511, set LIBGUESTFS_PATH to point to the matching libguestfs appliance directory
+fix build:
+https://hydra.nixos.org/build/246120529
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs\#libguestfs-with-appliance -c guestmount -a $DISKIMAGE -m $DEVICE $MOUNTPOINT --ro --no-fork --verbose`
-2. `ls $MOUNTPOINT`
-3. The `ls` will fail with invalid argument, while errors about unknown procedures will appear in the verbose log.
+upgrade to v 2.9.0. drop python3.9 due to unsupported dependencies (at least django)
 
-### Expected behavior
-The mountpoint should be accessible and functional.
+https://github.com/ray-project/ray/releases/tag/ray-2.9.0
+https://github.com/ray-project/ray/compare/ray-2.7.0...ray-2.9.0
 
-### Additional context
-The problem exists here because libguestfs-appliance is supposed to match libguestfs, but NixOS does not currently build the libguestfs-appliance, instead downloading the binary directly. Unfortunately, it looks like new libguestfs-appliance binaries are no longer being posted (?), so now the nixpkgs version of libguestfs has become quite newer than the version of libguestfs-appliance.
+## Things done
 
-@minijackson seems to have been recently working on making libguestfs-appliance build inside nixpkgs rather than pulling external binaries in #278954, which would resolve this issue the proper way. However, I wanted to raise this issue because I don't really know if it's obvious enough that libguestfs and libguestfs-appliance need to be the same version. Right now it's possibly preferable to allow them to desync because otherwise libguestfs would be stuck on an old version and not all utilities in libguestfs are broken by this; however, libguestfs-with-appliance is effectively broken right now due to this mismatch. Once it's possible, it would be nice to ensure that these two derivations are always kept in sync.
-
-If I use an overlay to revert back to libguestfs 1.46, everything works as expected again.
-
-### Notify maintainers
-@offlinehacker 
-
-Recent contributors as well, for visibility...
-@r-vdp @wegank
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280881
+GitHub: https://github.com/NixOS/nixpkgs/pull/280882
+base-commit: f0894671ff14d23c044c9e3291d159c68d099c03

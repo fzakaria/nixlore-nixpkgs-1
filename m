@@ -1,61 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.inquirerpy: refactor
-Date: Sun, 14 Jan 2024 17:07:23 +0000
-Message-ID: <280972.patch.6f98d8fdc7cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.aiolifx: 1.0.0 -> 1.0.1
+Date: Sun, 14 Jan 2024 17:07:24 +0000
+Message-ID: <280972.patch.03f4092aed8c@nixpkgs.nixlore.dev>
 In-Reply-To: <280972@nixpkgs.nixlore.dev>
 References: <280972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280972/commits/6f98d8fdc7cf5ba61d7f9bdfb97fe1c3781b4b30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280972/commits/03f4092aed8c5a33469291609414219af5e1e221
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/frawau/aiolifx/releases/tag/1.0.1
 ---
- .../development/python-modules/inquirerpy/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/aiolifx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/inquirerpy/default.nix b/pkgs/development/python-modules/inquirerpy/default.nix
-index c5460abaf7b9..37d08f41512f 100644
---- a/pkgs/development/python-modules/inquirerpy/default.nix
-+++ b/pkgs/development/python-modules/inquirerpy/default.nix
-@@ -1,23 +1,19 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, furo
--, myst-parser
- , pfzy
- , poetry-core
- , prompt-toolkit
- , pytestCheckHook
- , pythonOlder
--, sphinx
--, sphinx-autobuild
--, sphinx-copybutton
- }:
+diff --git a/pkgs/development/python-modules/aiolifx/default.nix b/pkgs/development/python-modules/aiolifx/default.nix
+index 9bda581ff39f..852f50fa93a3 100644
+--- a/pkgs/development/python-modules/aiolifx/default.nix
++++ b/pkgs/development/python-modules/aiolifx/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "inquirerpy";
-   version = "0.3.4";
--  format = "pyproject";
-+  pyproject = true;
+   pname = "aiolifx";
+-  version = "1.0.0";
++  version = "1.0.1";
+   pyproject = true;
  
-+  disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "kazhala";
-@@ -51,11 +47,10 @@ buildPythonPackage rec {
-     "tests/base/test_list.py"
-   ];
- 
--
-   meta = with lib; {
-     description = "Python port of Inquirer.js";
-     homepage = "https://github.com/kazhala/InquirerPy";
--    changelog = "https://github.com/kazhala/InquirerPy/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/kazhala/InquirerPy/blob/${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-2lWC2eTYh/YX0Pn3W11uVqqT2ycsa993siiDR2BV4qU=";
++    hash = "sha256-r42M7aqKKLdGgRaCym44M1nvu0vTGK7ricBp/AsbFRk=";
    };
+ 
+   nativeBuildInputs = [

@@ -1,17 +1,30 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "xemadx" <xemadx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types: Include the suboptions of both types for either
-Date: Sun, 14 Jan 2024 20:53:27 +0000
-Message-ID: <280989.c1891069301@nixpkgs.nixlore.dev>
-In-Reply-To: <280989@nixpkgs.nixlore.dev>
-References: <280989@nixpkgs.nixlore.dev>
+Subject: Package request: google.generativeai
+Date: Sun, 14 Jan 2024 21:00:54 +0000
+Message-ID: <281013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280989#issuecomment-1891069301
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281013
+X-GitHub-Login: xemadx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Earlier work: https://github.com/NixOS/nixpkgs/pull/208227
+**Project description**
 
-I don't have any energy to review this, sorry.
+**Metadata**
+
+* homepage URL:
+* source URL:
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281013

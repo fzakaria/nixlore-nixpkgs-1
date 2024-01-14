@@ -1,19 +1,28 @@
-From: "bzm3r" <bzm3r@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
-Date: Sun, 14 Jan 2024 07:14:17 +0000
-Message-ID: <277534.r1820162641@nixpkgs.nixlore.dev>
-In-Reply-To: <277534@nixpkgs.nixlore.dev>
-References: <277534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
+Date: Sun, 14 Jan 2024 10:05:49 +0000
+Message-ID: <277531.rc1451699114@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.patch.727bfcd1e1ff@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.patch.727bfcd1e1ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#pullrequestreview-1820162641
-X-GitHub-Login: bzm3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1451699114
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
+> @@ -0,0 +1,79 @@
+> +{ config
+> +, pkgs
+> +, lib
+> +, ...
+> +}:
+> +with lib; let
 
-:+1:
+```suggestion
+let
+```
 
-Reviewed-by: bzm3r <bzm3r@users.noreply.github.com>
+And use `lib.` explicitly.

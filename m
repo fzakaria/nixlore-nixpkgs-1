@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.casbin: 1.34.0 -> 1.35.0
-Date: Sun, 14 Jan 2024 11:56:34 +0000
-Message-ID: <280795.merged.1705233394@nixpkgs.nixlore.dev>
-In-Reply-To: <280795@nixpkgs.nixlore.dev>
-References: <280795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.fireflyalgorithm: 0.3.4 -> 0.4.4
+Date: Sun, 14 Jan 2024 11:57:06 +0000
+Message-ID: <280892.c1890930780@nixpkgs.nixlore.dev>
+In-Reply-To: <280892@nixpkgs.nixlore.dev>
+References: <280892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280892#issuecomment-1890930780
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d71a8b12f406cbf3c97e90b2f88adf6081114ff.
+Result of `nixpkgs-review pr 280892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.fireflyalgorithm
+- python311Packages.fireflyalgorithm.dist
+- python312Packages.fireflyalgorithm
+- python312Packages.fireflyalgorithm.dist

@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dbt-semantic-interfaces: 0.4.2 -> 0.4.3
-Date: Sun, 14 Jan 2024 01:50:05 +0000
-Message-ID: <280850.patch.fa8ba8e3b829@nixpkgs.nixlore.dev>
-In-Reply-To: <280850@nixpkgs.nixlore.dev>
-References: <280850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cvxpy: fix build
+Date: Sun, 14 Jan 2024 01:59:41 +0000
+Message-ID: <280823.c1890821826@nixpkgs.nixlore.dev>
+In-Reply-To: <280823@nixpkgs.nixlore.dev>
+References: <280823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280850/commits/fa8ba8e3b829872b090efe518a7a3bad4fff683a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280823#issuecomment-1890821826
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbt-semantic-interfaces/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I have not seen the error this PR claims to fix but all builds seem to be [failing](https://logs.ofborg.org/?key=nixos/nixpkgs.280823&attempt_id=706369ff-9544-4c61-b869-bca85792e577) due to a missing package dependency.
+```console
+Checking runtime dependencies for cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
+  - clarabel not installed
+error: builder for '/nix/store/4l6dppjl35jyk7pq21clhj2850h13b44-python3.11-cvxpy-1.4.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > adding 'cvxpy-1.4.1.dist-info/RECORD'
+       > removing build/bdist.macosx-11.0-arm64/wheel
+       > Successfully built cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > buildPhase completed in 40 seconds
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
+       >   - clarabel not installed
+       For full logs, run 'nix log /nix/store/4l6dppjl35jyk7pq21clhj2850h13b44-python3.11-cvxpy-1.4.1.drv'.
+```
 
-diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-index 6dc4c6155adf..a47ab059dfc6 100644
---- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-+++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "dbt-semantic-interfaces";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Q3aKUyXB+HzPCpwbJ66zDv92n04Gb0w7ivWfga3UX3s=";
-+    hash = "sha256-mYAOAi0Qb89zp4o7vRdR7fw7vrlXt1TFVqGR09QcRSA=";
-   };
- 
-   propagatedBuildInputs = [
+I added clarabel in PR https://github.com/NixOS/nixpkgs/pull/280682 and cvxpy builds fine on linux and darwin

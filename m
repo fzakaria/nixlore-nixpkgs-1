@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "arijoon" <arijoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gotenberg-client: 0.4.1 -> 0.5.0
-Date: Sun, 14 Jan 2024 17:00:17 +0000
-Message-ID: <280928.merged.1705251617@nixpkgs.nixlore.dev>
-In-Reply-To: <280928@nixpkgs.nixlore.dev>
-References: <280928@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_solana-cli:_1.14.23_=E2=86=92_1.16.27?=
+Date: Sun, 14 Jan 2024 17:00:52 +0000
+Message-ID: <280788.rc1451769447@nixpkgs.nixlore.dev>
+In-Reply-To: <280788.rc1451706786@nixpkgs.nixlore.dev>
+References: <280788@nixpkgs.nixlore.dev> <280788.rc1451706786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280928
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280788#discussion_r1451769447
+X-GitHub-Login: arijoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376725d0c4cefa82059a2126a56e35b705013858.
+> diff --git a/pkgs/applications/blockchains/solana/default.nix b/pkgs/applications/blockchains/solana/default.nix
+> @@ -59,6 +46,21 @@ rustPlatform.buildRustPackage rec {
+>      inherit sha256;
+>    };
+>  
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
+
+outcome is the same, only benefit is it saves you from keeping the cargo.lock in this repo and updating it the next time version is bumped. Unsure where I saw this pattern. Unfortunately I'm not that versed in the Rust ecosystem

@@ -1,49 +1,51 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql: add support to PL/Python
-Date: Sun, 14 Jan 2024 16:10:59 +0000
-Message-ID: <280959.patch.005a253cb210@nixpkgs.nixlore.dev>
-In-Reply-To: <280959@nixpkgs.nixlore.dev>
-References: <280959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipx: fix check & build failure
+Date: Sun, 14 Jan 2024 16:19:49 +0000
+Message-ID: <280960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280959/commits/005a253cb21061f969b4d2cebffb023e30546303
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280960
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Fix check & build which is [currently failing](https://hydra.nixos.org/job/nixpkgs/trunk/pipx.x86_64-linux).
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 69acb0cd1a85..11fae33a6edd 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -25,6 +25,10 @@ let
-       , nukeReferences, patchelf, llvmPackages
-       , makeRustPlatform, buildPgxExtension, cargo, rustc
- 
-+      # PL/Python
-+      , pythonSupport ? false
-+      , python3
-+
-       # detection of crypt fails when using llvm stdenv, so we add it manually
-       # for <13 (where it got removed: https://github.com/postgres/postgres/commit/c45643d618e35ec2fe91438df15abd4f3c0d85ca)
-       , libxcrypt
-@@ -63,6 +67,7 @@ let
-       ++ lib.optionals lz4Enabled [ lz4 ]
-       ++ lib.optionals zstdEnabled [ zstd ]
-       ++ lib.optionals enableSystemd [ systemd ]
-+      ++ lib.optionals pythonSupport [ python3 ]
-       ++ lib.optionals gssSupport [ libkrb5 ]
-       ++ lib.optionals stdenv'.isLinux [ linux-pam ]
-       ++ lib.optionals (!stdenv'.isDarwin) [ libossp_uuid ];
-@@ -97,6 +102,7 @@ let
-     ] ++ lib.optionals lz4Enabled [ "--with-lz4" ]
-       ++ lib.optionals zstdEnabled [ "--with-zstd" ]
-       ++ lib.optionals gssSupport [ "--with-gssapi" ]
-+      ++ lib.optionals pythonSupport [ "--with-python" ]
-       ++ lib.optionals stdenv'.hostPlatform.isRiscV [ "--disable-spinlocks" ]
-       ++ lib.optionals jitSupport [ "--with-llvm" ]
-       ++ lib.optionals stdenv'.isLinux [ "--with-pam" ];
+From [the log](https://hydra.nixos.org/build/246493214/nixlog/1) it seems that `git` is required in tests, so I simply added it and it does the job. I am not sure if this is the right way to do it though; please confirm!
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280960
+base-commit: 1e481992643f8cbb6de9d8ab220bbbfbca00e3f9

@@ -1,15 +1,31 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folks: disable checks
-Date: Sun, 14 Jan 2024 11:13:47 +0000
-Message-ID: <280909.c1890921242@nixpkgs.nixlore.dev>
-In-Reply-To: <280909@nixpkgs.nixlore.dev>
-References: <280909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aemu: restrict to supported platforms
+Date: Sun, 14 Jan 2024 11:14:46 +0000
+Message-ID: <280627.rc1451709300@nixpkgs.nixlore.dev>
+In-Reply-To: <280627.patch.a80424a7021b@nixpkgs.nixlore.dev>
+References: <280627@nixpkgs.nixlore.dev> <280627.patch.a80424a7021b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280909#issuecomment-1890921242
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280627#discussion_r1451709300
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather fix it but since the timeouts are extremely random I've not had the time to put together something for reproing this yet.
+> diff --git a/pkgs/development/libraries/rutabaga_gfx/default.nix b/pkgs/development/libraries/rutabaga_gfx/default.nix
+> @@ -13,9 +19,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-0RJDKzeU7U6hc6CLKks8QcRs3fxN+/LYUbB0t6W790M=";
+>    };
+>  
+> +  patches = [
+> +    # Make gfxstream optional
+> +    # https://chromium-review.googlesource.com/c/crosvm/crosvm/+/4860836
+> +    (fetchpatch {
+> +      url = "https://github.com/google/crosvm/commit/c3ad0e43eb12cbf737a6049e0134d483e337363f.patch";
+
+Let's fetch this from upstream, not a mirror:
+
+```suggestion
+      url = "https://chromium.googlesource.com/crosvm/crosvm/+/c3ad0e43eb12cbf737a6049e0134d483e337363f%5E%21/?format=TEXT";
+      decode = "base64 -d";
+```

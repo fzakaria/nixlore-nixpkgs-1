@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mpd2: 3.1.0 -> 3.1.1
-Date: Sun, 14 Jan 2024 21:35:07 +0000
-Message-ID: <281020.patch.5e104185a9fa@nixpkgs.nixlore.dev>
-In-Reply-To: <281020@nixpkgs.nixlore.dev>
-References: <281020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.6 -> 2.1.7
+Date: Sun, 14 Jan 2024 21:40:59 +0000
+Message-ID: <280994.c1891080136@nixpkgs.nixlore.dev>
+In-Reply-To: <280994@nixpkgs.nixlore.dev>
+References: <280994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281020/commits/5e104185a9fac56ece41a400f8f4bbf46fcf84db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280994#issuecomment-1891080136
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mpd2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/development/python-modules/mpd2/default.nix b/pkgs/development/python-modules/mpd2/default.nix
-index 4957b392e56f..b7b9d7f69ed3 100644
---- a/pkgs/development/python-modules/mpd2/default.nix
-+++ b/pkgs/development/python-modules/mpd2/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-mpd2";
--  version = "3.1.0";
-+  version = "3.1.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-8zws2w1rqnSjZyTzjBxKCZp84sjsSiu3GSFQpYVd9HY=";
-+    hash = "sha256-S67DWEzEPtmUjVVZB5+vwmebBrKt4nPpCbNYJlSys/U=";
-   };
- 
-   passthru.optional-dependencies = {
+Result of `nixpkgs-review pr 280994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist

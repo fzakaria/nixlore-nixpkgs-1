@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] GNOME updates 2024-01-09
-Date: Sun, 14 Jan 2024 11:23:38 +0000
-Message-ID: <279843.c1890923369@nixpkgs.nixlore.dev>
-In-Reply-To: <279843@nixpkgs.nixlore.dev>
-References: <279843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clifm: 1.15 -> 1.16
+Date: Sun, 14 Jan 2024 12:25:22 +0000
+Message-ID: <279922.c1890938191@nixpkgs.nixlore.dev>
+In-Reply-To: <279922@nixpkgs.nixlore.dev>
+References: <279922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279843#issuecomment-1890923369
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279922#issuecomment-1890938191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disabling checks again for `folks` in #280909.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3271

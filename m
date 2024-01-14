@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datefudge: 1.24 -> 1.25
-Date: Sun, 14 Jan 2024 04:54:49 +0000
-Message-ID: <280868.patch.aa6165163223@nixpkgs.nixlore.dev>
-In-Reply-To: <280868@nixpkgs.nixlore.dev>
-References: <280868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modprobed-db: init at 2.46
+Date: Sun, 14 Jan 2024 05:22:40 +0000
+Message-ID: <280831.rc1451659778@nixpkgs.nixlore.dev>
+In-Reply-To: <280831.rc1451621355@nixpkgs.nixlore.dev>
+References: <280831@nixpkgs.nixlore.dev> <280831.rc1451621355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280868/commits/aa6165163223245f7fe970efcd4f8d5a462dcd99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280831#discussion_r1451659778
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/datefudge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mo/modprobed-db/package.nix b/pkgs/by-name/mo/modprobed-db/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, fetchFromGitHub
+> +, pkg-config
+> +, libevdev
+> +, kmod
+> +, bash
+> +, installShellFiles
+> +}:
+> +let
 
-diff --git a/pkgs/tools/system/datefudge/default.nix b/pkgs/tools/system/datefudge/default.nix
-index e32fb70e2e09..f1810c24a8fe 100644
---- a/pkgs/tools/system/datefudge/default.nix
-+++ b/pkgs/tools/system/datefudge/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "datefudge";
--  version = "1.24";
-+  version = "1.25";
- 
-   src = fetchgit {
-     url = "https://salsa.debian.org/debian/${pname}.git";
-     rev = "debian/${version}";
--    sha256 = "1nh433yx4y4djp0bs6aawqbwk7miq7fsbs9wpjlyh2k9dvil2lrm";
-+    sha256 = "sha256-FDrwd5kahIfKGfUBIm7BBuqHwrQ/+UE1gRQrJNd031o=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Staying consistent with other packages (plus it looks cleaner IMO)

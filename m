@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python3Packages.tzdata: 2023.3 -> 2024.1
-Date: Sun, 14 Jan 2024 11:01:09 +0000
-Message-ID: <280904.patch.ece4627a3759@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.uc-micro-py: 1.0.2 -> 1.0.3
+Date: Sun, 14 Jan 2024 11:01:10 +0000
+Message-ID: <280904.patch.56ed857f51cc@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/ece4627a375900d849c08f0976f6b68e5c18a11e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/56ed857f51cc97fdeedfcbd409ba7bae5e5e60df
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tzdata/default.nix | 4 ++--
+ pkgs/development/python-modules/uc-micro-py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
-index 91bbc854a26d..ac25b071a31b 100644
---- a/pkgs/development/python-modules/tzdata/default.nix
-+++ b/pkgs/development/python-modules/tzdata/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/uc-micro-py/default.nix b/pkgs/development/python-modules/uc-micro-py/default.nix
+index f6aa059d709c..77f7eb1625d9 100644
+--- a/pkgs/development/python-modules/uc-micro-py/default.nix
++++ b/pkgs/development/python-modules/uc-micro-py/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "tzdata";
--  version = "2023.3";
-+  version = "2024.1";
+   pname = "uc-micro-py";
+-  version = "1.0.2";
++  version = "1.0.3";
    format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Ee8eCOVKyw1Plb2xvgXaZZZz3krL0hv5xp6UzF6Qejo=";
-+    hash = "sha256-JnQSD42JGQl1HDirzf04asCloRJ5VPvDMq9rXOrgfv0=";
+   disabled = pythonOlder "3.7";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "tsutsu3";
+     repo = "uc.micro-py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-PUeWYG/VyxCfhB7onAcDFow1yYqArjmfMT99+058P7U=";
++    hash = "sha256-Z7XHWeV5I/y19EKg4lzcl9pwRexWnSQ7d8CpQu5xdnI=";
    };
  
    nativeBuildInputs = [

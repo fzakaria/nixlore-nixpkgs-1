@@ -1,53 +1,82 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "octodi" <octodi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] altdns: init at unstable-2021-09-09
-Date: Sun, 14 Jan 2024 16:51:14 +0000
-Message-ID: <280967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] altdns: init at unstable-2021-09-09
+Date: Sun, 14 Jan 2024 16:51:15 +0000
+Message-ID: <280967.patch.998dac69c663@nixpkgs.nixlore.dev>
+In-Reply-To: <280967@nixpkgs.nixlore.dev>
+References: <280967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280967/commits/998dac69c66351d4c6877955c83040af8c4c39b9
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update package.nix
 
-Added altdns [a DNS recon tool](https://github.com/infosec-au/altdns)
-
-https://github.com/infosec-au/altdns/
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: Fabian Affolter <mail@fabian-affolter.ch>
+Co-Authored-By: Arthur <150680976+arthsmn@users.noreply.github.com>
 ---
+ pkgs/by-name/al/altdns/package.nix | 53 ++++++++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/al/altdns/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280967
-base-commit: 165090ed665fd56e1cabc4e2ac3b3b5524596a6a
+diff --git a/pkgs/by-name/al/altdns/package.nix b/pkgs/by-name/al/altdns/package.nix
+new file mode 100644
+index 000000000000..7b019f35109b
+--- /dev/null
++++ b/pkgs/by-name/al/altdns/package.nix
+@@ -0,0 +1,53 @@
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication {
++  pname = "altdns";
++  version = "unstable-2021-09-09";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "infosec-au";
++    repo = "altdns";
++    rev = "8c1de0fa8365153832bb58d74475caa15d2d077a";
++    hash = "sha256-ElY6AZ7IBnOh7sRWNSQNmq7AYGlnjvYRn8/U+29BwWA=";
++  };
++
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    dnspython
++    termcolor
++    tldextract
++  ];
++
++  prePatch = ''
++  substituteInPlace requirements.txt \
++    --replace "argparse" ""
++  substituteInPlace setup.py \
++    --replace "argparse" ""
++  '';
++
++  postInstall = ''
++    cp $src/words.txt $out/
++  '';
++
++  # Project has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "altdns"
++  ];
++
++  meta = with lib; {
++    description = "Generates permutations, alterations and mutations of subdomains and then resolves them";
++    homepage = "https://github.com/infosec-au/altdns";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ octodi ];
++    mainProgram = "altdns";
++  };
++}

@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.argparse-dataclass: 1.0.0 -> 2.0.0
-Date: Sun, 14 Jan 2024 09:00:12 +0000
-Message-ID: <280808.merged.1705222812@nixpkgs.nixlore.dev>
-In-Reply-To: <280808@nixpkgs.nixlore.dev>
-References: <280808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioboto3: 11.3.0 -> 12.1.0
+Date: Sun, 14 Jan 2024 09:00:50 +0000
+Message-ID: <280801.merged.1705222850@nixpkgs.nixlore.dev>
+In-Reply-To: <280801@nixpkgs.nixlore.dev>
+References: <280801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280801
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 010dff2cc1259d9dd9f3e36edc74d7d656414038.
+Merged into master as 13eb1f9853c70a4f36b35af997c0a43ffc9536fc.

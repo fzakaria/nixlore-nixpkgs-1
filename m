@@ -1,25 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shells-environment: allow int and float in environment variables
-Date: Sun, 14 Jan 2024 20:28:54 +0000
-Message-ID: <276818.rc1451798117@nixpkgs.nixlore.dev>
-In-Reply-To: <276818.patch.c5371710de5d@nixpkgs.nixlore.dev>
-References: <276818@nixpkgs.nixlore.dev> <276818.patch.c5371710de5d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bupstash: init module
+Date: Sun, 14 Jan 2024 20:58:54 +0000
+Message-ID: <276866.rc1451802253@nixpkgs.nixlore.dev>
+In-Reply-To: <276866.rc1450710497@nixpkgs.nixlore.dev>
+References: <276866@nixpkgs.nixlore.dev> <276866.rc1450710497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#discussion_r1451798117
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1451802253
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -42,8 +42,8 @@ in
->          strings.  The latter is concatenated, interspersed with colon
->          characters.
->        '';
-> -      type = with types; attrsOf (oneOf [ (listOf str) str path ]);
-> -      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else "${v}");
-> +      type = with types; attrsOf (oneOf [ (listOf (oneOf [ float int str ])) float int str path ]);
-> +      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else toString v);
+> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+> @@ -0,0 +1,281 @@
+> [...]
+> +  };
+> +
+> +  config = mkMerge [
+> +    (mkIf (cfg.jobs != {}) {
+> +      systemd.tmpfiles.rules =
+> +        mapAttrsToList
+> +          (name: job: "d /var/lib/bupstash/send-logs/${name} 0700 ${job.user} ${job.group} - -")
+> +          cfg.jobs;
 
-`concatStringSep` cannot handle a list of float or int.
+After testing, bupstash does not create this path alone, it can create the file for the repository log, but does not create the parent directories if they do not exist

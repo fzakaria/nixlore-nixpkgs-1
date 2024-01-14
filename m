@@ -1,49 +1,197 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Live555 updates
-Date: Sun, 14 Jan 2024 16:32:20 +0000
-Message-ID: <280963@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] live555: migrate to by-name
+Date: Sun, 14 Jan 2024 16:32:21 +0000
+Message-ID: <280963.patch.8a05729f0b84@nixpkgs.nixlore.dev>
+In-Reply-To: <280963@nixpkgs.nixlore.dev>
+References: <280963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963/commits/8a05729f0b84488239da0deeb8a3759f74e20e37
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/280885
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/live555/package.nix           | 75 +++++++++++++++++++
+ .../development/libraries/live555/default.nix | 75 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 75 insertions(+), 77 deletions(-)
+ create mode 100644 pkgs/by-name/li/live555/package.nix
+ delete mode 100644 pkgs/development/libraries/live555/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280963
-base-commit: d533e493ece5b54b00f7afb7101652a07d01a26d
+diff --git a/pkgs/by-name/li/live555/package.nix b/pkgs/by-name/li/live555/package.nix
+new file mode 100644
+index 000000000000..369e9ff825f7
+--- /dev/null
++++ b/pkgs/by-name/li/live555/package.nix
+@@ -0,0 +1,75 @@
++{ lib
++, stdenv
++, fetchurl
++, darwin
++, openssl
++
++# major and only downstream dependency
++, vlc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "live555";
++  version = "2023.05.10";
++
++  src = fetchurl {
++    urls = [
++      "http://www.live555.com/liveMedia/public/live.${version}.tar.gz"
++      "https://download.videolan.org/contrib/live555/live.${version}.tar.gz"
++      "mirror://sourceforge/slackbuildsdirectlinks/live.${version}.tar.gz"
++    ];
++    sha256 = "sha256-6ph9x4UYELkkJVIE9r25ycc5NOYbPcgAy9LRZebvGFY=";
++  };
++
++  nativeBuildInputs = lib.optional stdenv.isDarwin darwin.cctools;
++
++  buildInputs = [ openssl ];
++
++  postPatch = ''
++    substituteInPlace config.macosx-catalina \
++      --replace '/usr/lib/libssl.46.dylib' "${lib.getLib openssl}/lib/libssl.dylib" \
++      --replace '/usr/lib/libcrypto.44.dylib' "${lib.getLib openssl}/lib/libcrypto.dylib"
++    sed -i -e 's|/bin/rm|rm|g' genMakefiles
++    sed -i \
++      -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
++      config.linux
++  '' # condition from icu/base.nix
++    + lib.optionalString (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") ''
++    substituteInPlace liveMedia/include/Locale.hh \
++      --replace '<xlocale.h>' '<locale.h>'
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    ./genMakefiles ${
++      if stdenv.isLinux then
++        "linux"
++      else if stdenv.isDarwin then
++        "macosx-catalina"
++      else
++        throw "Unsupported platform ${stdenv.hostPlatform.system}"}
++
++    runHook postConfigure
++  '';
++
++  makeFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "PREFIX="
++  ];
++
++  enableParallelBuilding = true;
++
++  passthru.tests = {
++    inherit vlc;
++  };
++
++  meta = with lib; {
++    homepage = "http://www.live555.com/liveMedia/";
++    description = "Set of C++ libraries for multimedia streaming, using open standard protocols (RTP/RTCP, RTSP, SIP)";
++    changelog = "http://www.live555.com/liveMedia/public/changelog.txt";
++    license = licenses.lgpl21Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/live555/default.nix b/pkgs/development/libraries/live555/default.nix
+deleted file mode 100644
+index 369e9ff825f7..000000000000
+--- a/pkgs/development/libraries/live555/default.nix
++++ /dev/null
+@@ -1,75 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, darwin
+-, openssl
+-
+-# major and only downstream dependency
+-, vlc
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "live555";
+-  version = "2023.05.10";
+-
+-  src = fetchurl {
+-    urls = [
+-      "http://www.live555.com/liveMedia/public/live.${version}.tar.gz"
+-      "https://download.videolan.org/contrib/live555/live.${version}.tar.gz"
+-      "mirror://sourceforge/slackbuildsdirectlinks/live.${version}.tar.gz"
+-    ];
+-    sha256 = "sha256-6ph9x4UYELkkJVIE9r25ycc5NOYbPcgAy9LRZebvGFY=";
+-  };
+-
+-  nativeBuildInputs = lib.optional stdenv.isDarwin darwin.cctools;
+-
+-  buildInputs = [ openssl ];
+-
+-  postPatch = ''
+-    substituteInPlace config.macosx-catalina \
+-      --replace '/usr/lib/libssl.46.dylib' "${lib.getLib openssl}/lib/libssl.dylib" \
+-      --replace '/usr/lib/libcrypto.44.dylib' "${lib.getLib openssl}/lib/libcrypto.dylib"
+-    sed -i -e 's|/bin/rm|rm|g' genMakefiles
+-    sed -i \
+-      -e 's/$(INCLUDES) -I. -O2 -DSOCKLEN_T/$(INCLUDES) -I. -O2 -I. -fPIC -DRTSPCLIENT_SYNCHRONOUS_INTERFACE=1 -DSOCKLEN_T/g' \
+-      config.linux
+-  '' # condition from icu/base.nix
+-    + lib.optionalString (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl") ''
+-    substituteInPlace liveMedia/include/Locale.hh \
+-      --replace '<xlocale.h>' '<locale.h>'
+-  '';
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    ./genMakefiles ${
+-      if stdenv.isLinux then
+-        "linux"
+-      else if stdenv.isDarwin then
+-        "macosx-catalina"
+-      else
+-        throw "Unsupported platform ${stdenv.hostPlatform.system}"}
+-
+-    runHook postConfigure
+-  '';
+-
+-  makeFlags = [
+-    "DESTDIR=${placeholder "out"}"
+-    "PREFIX="
+-  ];
+-
+-  enableParallelBuilding = true;
+-
+-  passthru.tests = {
+-    inherit vlc;
+-  };
+-
+-  meta = with lib; {
+-    homepage = "http://www.live555.com/liveMedia/";
+-    description = "Set of C++ libraries for multimedia streaming, using open standard protocols (RTP/RTCP, RTSP, SIP)";
+-    changelog = "http://www.live555.com/liveMedia/public/changelog.txt";
+-    license = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79239e00c3e1..5b5a4ad42576 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23823,8 +23823,6 @@ with pkgs;
+ 
+   litehtml = callPackage ../development/libraries/litehtml { };
+ 
+-  live555 = callPackage ../development/libraries/live555 { };
+-
+   llhttp = callPackage ../development/libraries/llhttp { };
+ 
+   log4cpp = callPackage ../development/libraries/log4cpp { };

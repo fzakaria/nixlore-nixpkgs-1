@@ -1,17 +1,26 @@
-From: "neirenoir" <neirenoir@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vintage story fails to capture mouse on wayland
-Date: Sun, 14 Jan 2024 02:25:07 +0000
-Message-ID: <265817.c1890826383@nixpkgs.nixlore.dev>
-In-Reply-To: <265817@nixpkgs.nixlore.dev>
-References: <265817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mitmproxy-rs: fix platforms; python3Packages.mitmproxy-wireguard: drop
+Date: Sun, 14 Jan 2024 19:34:52 +0000
+Message-ID: <265841.rc1451790797@nixpkgs.nixlore.dev>
+In-Reply-To: <265841.patch.104962081f5e@nixpkgs.nixlore.dev>
+References: <265841@nixpkgs.nixlore.dev> <265841.patch.104962081f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265817#issuecomment-1890826383
-X-GitHub-Login: neirenoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265841#discussion_r1451790797
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this is the exact behavior I am getting.
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -270,6 +270,7 @@ mapAliases ({
+>    mir_eval = mir-eval; # added 2024-01-07
+>    mistune_0_8 = throw "mistune_0_8 was removed because it was outdated and insecure"; # added 2022-08-12
+>    mistune_2_0 = mistune; # added 2022-08-12
+> +  mitmproxy-wireguard = throw "mitmproxy-wireguard has been removed because it was replaced by upstream with mitmproxy_rs"; # added 2023-11-06
 
-At least the game is playable, but it still would be nice to know why is this happening in order to fix the visible cursor.
+```suggestion
+  mitmproxy-wireguard = throw "mitmproxy-wireguard has been removed because it was replaced by upstream with mitmproxy-rs"; # added 2023-11-06
+```
+
+As is called in nixpkgs.

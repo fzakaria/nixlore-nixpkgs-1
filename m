@@ -1,49 +1,40 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "wackbyte" <wackbyte@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typst-live: 0.6.0 -> 0.7.0
-Date: Sun, 14 Jan 2024 04:45:30 +0000
-Message-ID: <280866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typst-live: 0.6.0 -> 0.7.0
+Date: Sun, 14 Jan 2024 04:45:31 +0000
+Message-ID: <280866.patch.b0ee9915ad1f@nixpkgs.nixlore.dev>
+In-Reply-To: <280866@nixpkgs.nixlore.dev>
+References: <280866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280866/commits/b0ee9915ad1fb1db1a72b8db2ee58672a61331ad
 X-GitHub-Login: wackbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Diff](https://github.com/ItsEthra/typst-live/compare/ae652364cadcc16719d7c52a771d21b93591e1fa...4e974f2cfd41470ab8f73c871c64f03683807b8f)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/typst-live/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280866
-base-commit: dd5621df6dcb90122b50da5ec31c411a0de3e538
+diff --git a/pkgs/tools/typesetting/typst-live/default.nix b/pkgs/tools/typesetting/typst-live/default.nix
+index bb705c5ce96a..8968adbb5e1b 100644
+--- a/pkgs/tools/typesetting/typst-live/default.nix
++++ b/pkgs/tools/typesetting/typst-live/default.nix
+@@ -9,14 +9,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "typst-live";
+-  version = "0.6.0";
++  version = "0.7.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-8YndEqhIESC3Cbe4klQfkVqesNFeZ2g1oRd1VoVrMnE=";
++    hash = "sha256-9GhrWhT0mYU2OOeoHGd5XY7BKO/S7cKTnURXi9dF+IU=";
+   };
+ 
+-  cargoHash = "sha256-62tBefXek6W01RfdPczXBuYhrLK+wG1YQ7va7FQmAhA=";
++  cargoHash = "sha256-KGwmTXkY2nv5oWwjs5ZLz6u3bJ7YWJQPqOqJJNxKDkM=";
+ 
+   nativeBuildInputs = [
+     makeWrapper

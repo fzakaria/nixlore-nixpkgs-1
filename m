@@ -1,15 +1,19 @@
-From: "altsalt" <altsalt@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xp-pen-deco-01-v2-driver: 3.2.3.230215-1 -> 3.4.9-231023
-Date: Fri, 05 Jan 2024 07:23:44 +0000
-Message-ID: <267753.c1878240501@nixpkgs.nixlore.dev>
-In-Reply-To: <267753@nixpkgs.nixlore.dev>
-References: <267753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet-sdk: add more tests
+Date: Sun, 14 Jan 2024 20:32:30 +0000
+Message-ID: <267743.c1891064826@nixpkgs.nixlore.dev>
+In-Reply-To: <267743@nixpkgs.nixlore.dev>
+References: <267743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267753#issuecomment-1878240501
-X-GitHub-Login: altsalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267743#issuecomment-1891064826
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is probably worth noting that there is another effort to combine the XP-Pen drivers going on in #213263
+Could we just extend the smoke-test to test these different build combinations?  I think that would reduce a lot of the boiler plate here.
+
+I mentioned something similar here: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1889931839
+
+So there might even be more permutations to test.

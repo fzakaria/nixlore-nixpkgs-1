@@ -1,15 +1,17 @@
-From: "Silverdev2482" <Silverdev2482@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Klipper flash script is broken
-Date: Sun, 14 Jan 2024 23:36:01 +0000
-Message-ID: <279552.c1891112027@nixpkgs.nixlore.dev>
-In-Reply-To: <279552@nixpkgs.nixlore.dev>
-References: <279552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: add lib to repl to make debugging even easier
+Date: Sun, 14 Jan 2024 23:39:25 +0000
+Message-ID: <279170.c1891112937@nixpkgs.nixlore.dev>
+In-Reply-To: <279170@nixpkgs.nixlore.dev>
+References: <279170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279552#issuecomment-1891112027
-X-GitHub-Login: Silverdev2482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170#issuecomment-1891112937
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait, I can just flash it using a sd card. What am I thinking?
+Great!
+
+I've added two commits to make sure it's going to return the correct variation of `lib`.

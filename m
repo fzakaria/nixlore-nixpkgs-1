@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lxsameer" <lxsameer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.5.1 -> 2.6.0
-Date: Sun, 14 Jan 2024 16:25:54 +0000
-Message-ID: <280753.merged.1705249554@nixpkgs.nixlore.dev>
-In-Reply-To: <280753@nixpkgs.nixlore.dev>
-References: <280753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add MLIR package to llvm 17
+Date: Sun, 14 Jan 2024 16:27:10 +0000
+Message-ID: <280572.rc1451763571@nixpkgs.nixlore.dev>
+In-Reply-To: <280572.rc1450945528@nixpkgs.nixlore.dev>
+References: <280572@nixpkgs.nixlore.dev> <280572.rc1450945528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280753
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280572#discussion_r1451763571
+X-GitHub-Login: lxsameer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 090900c7dd48c8665783291f234e9acfb683f7b9.
+> diff --git a/pkgs/development/compilers/llvm/17/mlir/default.nix b/pkgs/development/compilers/llvm/17/mlir/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  ];
+> +
+> +  nativeBuildInputs = [ cmake ninja ];
+> +  buildInputs = [ libllvm libxml2 ];
+> +
+> +  ninjaFlags = [ "-v " ];
+> +  cmakeFlags = [
+> +    "-DLLVM_BUILD_TOOLS=ON"
+
+ahhh interesting, but just to follow the same style as other modules in the llvm dir let's keey it this way

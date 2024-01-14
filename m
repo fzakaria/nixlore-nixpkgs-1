@@ -1,18 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellFull: 0.88.1 -> 0.89.0
-Date: Sun, 14 Jan 2024 15:48:29 +0000
-Message-ID: <279928.c1890988132@nixpkgs.nixlore.dev>
-In-Reply-To: <279928@nixpkgs.nixlore.dev>
-References: <279928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-licenses: fix returning empty output when GOROOT differs from built environment
+Date: Sun, 14 Jan 2024 16:14:20 +0000
+Message-ID: <279620.merged.1705248860@nixpkgs.nixlore.dev>
+In-Reply-To: <279620@nixpkgs.nixlore.dev>
+References: <279620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279928#issuecomment-1890988132
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279620
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-everytime there is a nushell update, the plugins need to have their hash updated too.
-I know I've needed to make a proper update script for sometime now.
-in the meanwhile here is the following PR to unbreak the plugins
-https://github.com/NixOS/nixpkgs/pull/280955
+Merged into master as 1e481992643f8cbb6de9d8ab220bbbfbca00e3f9.

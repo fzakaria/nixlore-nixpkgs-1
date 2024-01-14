@@ -1,15 +1,17 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default-gcc-version: 12 -> 13 on aarch64-linux
-Date: Sun, 14 Jan 2024 18:13:03 +0000
-Message-ID: <280950.closed.1705255983@nixpkgs.nixlore.dev>
-In-Reply-To: <280950@nixpkgs.nixlore.dev>
-References: <280950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin: add starship theme
+Date: Sun, 14 Jan 2024 18:24:56 +0000
+Message-ID: <280779.r1820281453@nixpkgs.nixlore.dev>
+In-Reply-To: <280779@nixpkgs.nixlore.dev>
+References: <280779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280950
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280779#pullrequestreview-1820281453
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>

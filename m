@@ -1,111 +1,50 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: live555
-Date: Sun, 14 Jan 2024 08:14:02 +0000
-Message-ID: <280885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.astropy-healpix: remove patch; fix build
+Date: Sun, 14 Jan 2024 08:15:20 +0000
+Message-ID: <280886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280885
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280886
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+package updated in commit eb2d2e4de1fcbe7d04d239c78a9d0749f277b49e resulted in build failure due to patch conflict. removed conflicting patch.
 
-Steps to reproduce the behavior:
-1. `nix build nixpkgs#live555 --option substitute false`
+https://hydra.nixos.org/build/245496527
 
-### Build log
+## Things done
 
-Upstream source is gone. Has upstream rearranged their mirrors or removed an old version?
-
-```
-$ nix log /nix/store/i3i6asnqh33kq8z4b9drhjxy7y4rra1g-live.2023.05.10.tar.gz.drv
-warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/i3i6asnqh33kq8z4b9drhjxy7y4rra1g-live.2023.05.10.tar.gz.drv^*'
-
-trying http://www.live555.com/liveMedia/public/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   196    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://download.videolan.org/contrib/live555/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   153    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://downloads.sourceforge.net/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://prdownloads.sourceforge.net/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   >
-curl: (22) The requested URL returned error: 404
-
-trying https://netcologne.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   138  100   138    0     0    127      0  0:00:01  0:00:01 --:--:--   127
-^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://versaweb.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   154  100   154    0     0    227      0 --:--:-- --:--:-- --:--:--   227
-^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://freefr.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   327    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404
-
-trying https://osdn.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   162  100   162    0     0    319      0 --:--:-- --:--:-- --:--:--   319^M100   162  100   162    0     0    318      0 --:--:-- --:--:-- --:--:--   318
-^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
-curl: (22) The requested URL returned error: 404
-error: cannot download live.2023.05.10.tar.gz from any mirror
-```
-
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@AndersonTorres 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.3, NixOS, 24.05 (Uakari), 24.05pre555097.91050ea1e57e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280885
+GitHub: https://github.com/NixOS/nixpkgs/pull/280886
+base-commit: 9c0581d47f7a8118d252a2f42e739faf6d541dba

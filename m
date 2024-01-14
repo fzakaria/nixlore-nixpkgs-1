@@ -1,21 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins: hash update for 0.89.0
-Date: Sun, 14 Jan 2024 15:56:15 +0000
-Message-ID: <280955.c1890990149@nixpkgs.nixlore.dev>
-In-Reply-To: <280955@nixpkgs.nixlore.dev>
-References: <280955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
+Date: Sun, 14 Jan 2024 15:57:31 +0000
+Message-ID: <280940.c1890990450@nixpkgs.nixlore.dev>
+In-Reply-To: <280940@nixpkgs.nixlore.dev>
+References: <280940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280955#issuecomment-1890990149
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#issuecomment-1890990450
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280955` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+~1400 rebuilds on each -linux, ~600 on each -darwin. Likely a result from touching the elasticsearch module.
 
-  3 packages built:
-
-- nushellPlugins.formats
-- nushellPlugins.gstat
-- nushellPlugins.query
+But going through a staging cycle to get the propagation fixed on master seems unreasonable.

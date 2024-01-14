@@ -1,13 +1,13 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/dovecot: add support for sieve extensions, in particular imapsieve and pipe
-Date: Sun, 14 Jan 2024 20:40:08 +0000
-Message-ID: <275031.rc1451799641@nixpkgs.nixlore.dev>
-In-Reply-To: <275031.patch.7004ee65c2d2@nixpkgs.nixlore.dev>
-References: <275031@nixpkgs.nixlore.dev> <275031.patch.7004ee65c2d2@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 20:47:04 +0000
+Message-ID: <275031.rc1451800529@nixpkgs.nixlore.dev>
+In-Reply-To: <275031.rc1451799641@nixpkgs.nixlore.dev>
+References: <275031@nixpkgs.nixlore.dev> <275031.rc1451799641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275031#discussion_r1451799641
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275031#discussion_r1451800529
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ++ optional (el.from != null) "imapsieve_mailbox${toString idx}_from = ${el.from}"
 > +              ++ optional (el.causes != null) "imapsieve_mailbox${toString idx}_causes = ${el.causes}"
 
-This should have been a list, I believe.
+Yup, it should have. My bad!

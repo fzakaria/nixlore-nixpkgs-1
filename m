@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aiotractive: 0.5.6 -> 0.5.7
-Date: Sun, 14 Jan 2024 12:38:56 +0000
-Message-ID: <280889.merged.1705235936@nixpkgs.nixlore.dev>
-In-Reply-To: <280889@nixpkgs.nixlore.dev>
-References: <280889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdgpu_top: 0.3.1 -> 0.6.1
+Date: Sun, 14 Jan 2024 12:39:36 +0000
+Message-ID: <280919.r1820222796@nixpkgs.nixlore.dev>
+In-Reply-To: <280919@nixpkgs.nixlore.dev>
+References: <280919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280889
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280919#pullrequestreview-1820222796
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f3d57f6fb6cc956cbeed099c85b0d63710c085f.
+Approved.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>

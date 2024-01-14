@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] girara: 0.4.1 -> 0.4.2
-Date: Sun, 14 Jan 2024 05:29:42 +0000
-Message-ID: <280870.patch.781b05613f11@nixpkgs.nixlore.dev>
-In-Reply-To: <280870@nixpkgs.nixlore.dev>
-References: <280870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.refery: init at 2.1.0 and maintainers: add rostan-t
+Date: Sun, 14 Jan 2024 05:30:10 +0000
+Message-ID: <280798.rc1451660364@nixpkgs.nixlore.dev>
+In-Reply-To: <280798.patch.d04bb2d74f72@nixpkgs.nixlore.dev>
+References: <280798@nixpkgs.nixlore.dev> <280798.patch.d04bb2d74f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280870/commits/781b05613f11d143067a101014e150f82632c303
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280798#discussion_r1451660364
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/girara/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/refery/default.nix b/pkgs/development/python-modules/refery/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "refery";
+> +  version = "2.1.0";
+> +  format = "pyproject";
+> +
+> +  src = fetchPypi {
 
-diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
-index d5a0f09e451b..18cfd01229ae 100644
---- a/pkgs/applications/misc/girara/default.nix
-+++ b/pkgs/applications/misc/girara/default.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "girara";
--  version = "0.4.1";
-+  version = "0.4.2";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     owner = "pwmt";
-     repo = "girara";
-     rev = version;
--    sha256 = "sha256-47ff7NBunVvYlCEQN/LwTRG33aButisVvdwxlh28LUM=";
-+    hash = "sha256-/9pj6gB46sKIilImDGdJ8H7UHip/z5ckZWZnJLw/0YU=";
-   };
- 
-   nativeBuildInputs = [
+Can you instead build from source? I think it should be a trivial modification

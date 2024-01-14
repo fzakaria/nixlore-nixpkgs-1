@@ -1,31 +1,32 @@
-From: "hacker1024" <hacker1024@users.sourceforge.net>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pub2nix: Fix language version regex on Darwin
-Date: Sun, 14 Jan 2024 06:31:29 +0000
-Message-ID: <280875.patch.ee18b58cf491@nixpkgs.nixlore.dev>
-In-Reply-To: <280875@nixpkgs.nixlore.dev>
-References: <280875@nixpkgs.nixlore.dev>
+Subject: Package request: python3Packages.edgedb
+Date: Sun, 14 Jan 2024 06:38:30 +0000
+Message-ID: <280876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280875/commits/ee18b58cf4916c5e0a0f80396114ee8786a9f1bb
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280876
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/dart/pub2nix/package-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/build-support/dart/pub2nix/package-config.nix b/pkgs/build-support/dart/pub2nix/package-config.nix
-index 309e51ec84a1..70abb0a76cef 100644
---- a/pkgs/build-support/dart/pub2nix/package-config.nix
-+++ b/pkgs/build-support/dart/pub2nix/package-config.nix
-@@ -41,7 +41,7 @@ in
-     fi
- 
-     languageConstraint="$(yq -r .environment.sdk "''${packageSources["$package"]}/''${packageRoots["$package"]}/pubspec.yaml")"
--    if [[ "$languageConstraint" =~ ^[[:space:]]*(\^|>=|>|)[[:space:]]*([[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+.*$ ]]; then
-+    if [[ "$languageConstraint" =~ ^[[:space:]]*(\^|>=|>)?[[:space:]]*([[:digit:]]+\.[[:digit:]]+)\.[[:digit:]]+.*$ ]]; then
-       languageVersionJson="\"''${BASH_REMATCH[2]}\""
-     elif [ "$languageConstraint" = 'any' ]; then
-       languageVersionJson='null'
+Official Python SDK for edgedb
+
+**Metadata**
+
+* homepage URL: https://www.edgedb.com/docs/clients/python/index
+* source URL: https://github.com/edgedb/edgedb-python
+* license: apache-2.0
+* platforms: linux, windows (maybe macos works, but I doesn't test it)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280876

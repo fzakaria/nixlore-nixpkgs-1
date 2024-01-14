@@ -1,52 +1,26 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] osu-lazer: 2024.113.0 -> 2023.114.0
-Date: Sun, 14 Jan 2024 23:39:32 +0000
-Message-ID: <281040.patch.7ff48c20eeba@nixpkgs.nixlore.dev>
-In-Reply-To: <281040@nixpkgs.nixlore.dev>
-References: <281040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
+Date: Sun, 14 Jan 2024 23:40:35 +0000
+Message-ID: <281001.rc1451826323@nixpkgs.nixlore.dev>
+In-Reply-To: <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
+References: <281001@nixpkgs.nixlore.dev> <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281040/commits/7ff48c20eeba8944b8c2f8ce614501144ba82f6a
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451826323
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/osu-lazer/default.nix | 4 ++--
- pkgs/games/osu-lazer/deps.nix    | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -501,6 +517,13 @@ in
+>          ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
+>  
+>        sieve.globalExtensions = optional (cfg.sieve.pipeBins != []) "vnd.dovecot.pipe";
+> +
+> +      pluginSettings = lib.mapAttrs (n: lib.mkDefault) ({
+> +        sieve_plugins = concatStringsSep " "cfg.sieve.plugins;
 
-diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
-index 471ec4818d12..1bd769b472b9 100644
---- a/pkgs/games/osu-lazer/default.nix
-+++ b/pkgs/games/osu-lazer/default.nix
-@@ -16,13 +16,13 @@
- 
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2024.113.0";
-+  version = "2024.114.0";
- 
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     rev = version;
--    hash = "sha256-pyaHqaNt2E/6uYys8CxOBp2Bst8yfSicdvePbhXwcNc=";
-+    hash = "sha256-6cvfKpBhJHCJ9XJ36YbgVRtRXIH9UL2lNW44LXj4mWM=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
-diff --git a/pkgs/games/osu-lazer/deps.nix b/pkgs/games/osu-lazer/deps.nix
-index 45cc5015d4eb..82807ca692cc 100644
---- a/pkgs/games/osu-lazer/deps.nix
-+++ b/pkgs/games/osu-lazer/deps.nix
-@@ -137,7 +137,7 @@
-   (fetchNuGet { pname = "ppy.ManagedBass.Fx"; version = "2022.1216.0"; sha256 = "1vw573mkligpx9qiqasw1683cqaa1kgnxhlnbdcj9c4320b1pwjm"; })
-   (fetchNuGet { pname = "ppy.ManagedBass.Mix"; version = "2022.1216.0"; sha256 = "185bpvgbnd8y20r7vxb1an4pd1aal9b7b5wvmv3knz0qg8j0chd9"; })
-   (fetchNuGet { pname = "ppy.ManagedBass.Wasapi"; version = "2022.1216.0"; sha256 = "0h2ncf59sza8whvrwwqi8b6fcrkqrnfgfhd0vnhyw0s98nj74f0z"; })
--  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.113.0"; sha256 = "0q1kyi86yzqkhmjzk1q4kbl7zlz958i1gbcz3f7jfnk1ivrnszbc"; })
-+  (fetchNuGet { pname = "ppy.osu.Framework"; version = "2024.114.0"; sha256 = "1xyfc9j5qiy0skhy8xxxdyss6jpd0bcrbbigq2z3mx750mi77rif"; })
-   (fetchNuGet { pname = "ppy.osu.Framework.NativeLibs"; version = "2023.1225.0-nativelibs"; sha256 = "008kj91i9486ff2q7fcgb8mmpinskvnmfsqza2m5vafh295y3h7m"; })
-   (fetchNuGet { pname = "ppy.osu.Framework.SourceGeneration"; version = "2023.720.0"; sha256 = "001vvxyv483ibid25fdknvij77x0y983mp4psx2lbg3x2al7yxax"; })
-   (fetchNuGet { pname = "ppy.osu.Game.Resources"; version = "2023.1228.0"; sha256 = "09qjfavp71nlzyl6fqgpjfpsilii2fbsjyjggdbq9hf9i49hwz7s"; })
+```suggestion
+        sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
+```

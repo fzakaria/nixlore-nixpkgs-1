@@ -1,80 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.ics: refactor
-Date: Sun, 14 Jan 2024 21:47:57 +0000
-Message-ID: <281022.patch.06cbb08c1fc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calcure: refactor
+Date: Sun, 14 Jan 2024 21:47:58 +0000
+Message-ID: <281022.patch.c35f2b069fc5@nixpkgs.nixlore.dev>
 In-Reply-To: <281022@nixpkgs.nixlore.dev>
 References: <281022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281022/commits/06cbb08c1fc1c84dd7c54f92afb725df3b18fa54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281022/commits/c35f2b069fc59711f2900794c9584b68b2178db6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ics/default.nix            | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/applications/misc/calcure/default.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ics/default.nix b/pkgs/development/python-modules/ics/default.nix
-index 7b732d589fc0..f6e86242c612 100644
---- a/pkgs/development/python-modules/ics/default.nix
-+++ b/pkgs/development/python-modules/ics/default.nix
-@@ -1,17 +1,20 @@
- { lib
-+, arrow
-+, attrs
- , buildPythonPackage
- , fetchFromGitHub
-+, pytest-flakes
-+, pytestCheckHook
- , pythonOlder
-+, setuptools
- , tatsu
--, arrow
--, pytestCheckHook
--, pytest-flakes
- }:
- 
- buildPythonPackage rec {
-   pname = "ics";
-   version = "0.7.2";
--  format = "setuptools";
+diff --git a/pkgs/applications/misc/calcure/default.nix b/pkgs/applications/misc/calcure/default.nix
+index f9a2fc9d8a38..dcd2c62d2185 100644
+--- a/pkgs/applications/misc/calcure/default.nix
++++ b/pkgs/applications/misc/calcure/default.nix
+@@ -6,33 +6,34 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "calcure";
+   version = "3.0.1";
+-  format = "pyproject";
 +  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-@@ -21,7 +24,12 @@ buildPythonPackage rec {
-     hash = "sha256-hdtnET7YfSb85+TGwpwzoxOfxPT7VSj9eKSiV6AXUS8=";
+     owner = "anufrievroman";
+     repo = "calcure";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-rs3TCZjMndeh2N7e+U62baLs+XqWK1Mk7KVnypSnWPg=";
    };
  
-+  nativeBuildInputs = [
+-  nativeBuildInputs = [
+-    python3.pkgs.setuptools
+-    python3.pkgs.wheel
++  nativeBuildInputs = with python3.pkgs; [
 +    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-+    attrs
-     arrow
-     tatsu
-   ];
-@@ -45,7 +53,9 @@ buildPythonPackage rec {
-     "test_many_lines"
    ];
  
--  pythonImportsCheck = [ "ics" ];
+   propagatedBuildInputs = with python3.pkgs; [
+-    jdatetime
+     holidays
+     icalendar
+-    ics
+-    attrs
++    jdatetime
++    taskw
+   ];
+ 
+-  pythonImportsCheck = [ "calcure" ];
 +  pythonImportsCheck = [
-+    "ics"
++    "calcure"
 +  ];
  
    meta = with lib; {
-     description = "Pythonic and easy iCalendar library (RFC 5545)";
-@@ -53,7 +63,7 @@ buildPythonPackage rec {
-       Ics.py is a pythonic and easy iCalendar library. Its goals are to read and
-       write ics data in a developer friendly way.
-     '';
--    homepage = "http://icspy.readthedocs.org/en/stable/";
-+    homepage = "http://icspy.readthedocs.org/";
-     changelog = "https://github.com/ics-py/ics-py/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
+     description = "Modern TUI calendar and task manager with minimal and customizable UI";
+     homepage = "https://github.com/anufrievroman/calcure";
++    changelog = "https://github.com/anufrievroman/calcure/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dit7ya ];
+   };

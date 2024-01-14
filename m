@@ -1,29 +1,27 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "tulilirockz" <tulilirockz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
-Date: Sun, 14 Jan 2024 23:42:35 +0000
-Message-ID: <281001.rc1451826678@nixpkgs.nixlore.dev>
-In-Reply-To: <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
-References: <281001@nixpkgs.nixlore.dev> <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] writers: support for more writers
+Date: Sun, 14 Jan 2024 23:43:13 +0000
+Message-ID: <281039.rc1451826803@nixpkgs.nixlore.dev>
+In-Reply-To: <281039.rc1451826624@nixpkgs.nixlore.dev>
+References: <281039@nixpkgs.nixlore.dev> <281039.rc1451826624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451826678
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281039#discussion_r1451826803
+X-GitHub-Login: tulilirockz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -4,14 +4,39 @@ let
+> diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+> @@ -185,6 +185,46 @@ rec {
 > [...]
-> +    } ++ optional (el.before != null) {
-> +      name = "imapsieve_mailbox${toString idx}_before";
-> +      value = "file:${stateDir}/imapsieve/before/${baseNameOf el.before}";
-> +    } ++ optional (el.after != null) {
-> +      name = "imapsieve_mailbox${toString idx}_after";
-> +      value = "file:${stateDir}/imapsieve/after/${baseNameOf el.after}";
-> +    }
-> +    ) cfg.imapsieve.mailbox));
+> +  # Like writeScript but the first line is a shebang to lua
+> +  #
+> +  # Example:
+> +  #   writeLua "example" ''
+> +  #    print("hello world")
+> +  #   ''
+> +  writeLua = makeScriptWriter {
+> +    interpreter = "${pkgs.lua}/bin/lua";
 
-```suggestion
-  ) cfg.imapsieve.mailbox));
-```
+True! Do you want me to add this to all the interpreters and try to test them out?

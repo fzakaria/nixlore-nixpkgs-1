@@ -1,34 +1,47 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cvxpy: fix build
-Date: Sun, 14 Jan 2024 01:59:41 +0000
-Message-ID: <280823.c1890821826@nixpkgs.nixlore.dev>
-In-Reply-To: <280823@nixpkgs.nixlore.dev>
-References: <280823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chezmoi: 2.42.3 -> 2.45.0
+Date: Sun, 14 Jan 2024 02:11:15 +0000
+Message-ID: <280851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280823#issuecomment-1890821826
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280851
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not seen the error this PR claims to fix but all builds seem to be [failing](https://logs.ofborg.org/?key=nixos/nixpkgs.280823&attempt_id=706369ff-9544-4c61-b869-bca85792e577) due to a missing package dependency.
-```console
-Checking runtime dependencies for cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
-  - clarabel not installed
-error: builder for '/nix/store/4l6dppjl35jyk7pq21clhj2850h13b44-python3.11-cvxpy-1.4.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > adding 'cvxpy-1.4.1.dist-info/RECORD'
-       > removing build/bdist.macosx-11.0-arm64/wheel
-       > Successfully built cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
-       > Finished creating a wheel...
-       > Finished executing pypaBuildPhase
-       > buildPhase completed in 40 seconds
-       > Running phase: pythonRuntimeDepsCheckHook
-       > Executing pythonRuntimeDepsCheck
-       > Checking runtime dependencies for cvxpy-1.4.1-cp311-cp311-macosx_11_0_arm64.whl
-       >   - clarabel not installed
-       For full logs, run 'nix log /nix/store/4l6dppjl35jyk7pq21clhj2850h13b44-python3.11-cvxpy-1.4.1.drv'.
-```
+## Description of changes
 
-I added clarabel in PR https://github.com/NixOS/nixpkgs/pull/280682 and cvxpy builds fine on linux and darwin
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280851
+base-commit: c2b01772442bfd937abcc9bfa216536af55e962c

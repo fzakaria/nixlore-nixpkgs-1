@@ -1,49 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [23.11] python311Packages.afdko: fix tests due to new year
-Date: Sun, 14 Jan 2024 15:49:27 +0000
-Message-ID: <280957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.afdko: fix tests due to new year
+Date: Sun, 14 Jan 2024 15:49:28 +0000
+Message-ID: <280957.patch.72b445072a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <280957@nixpkgs.nixlore.dev>
+References: <280957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280957/commits/72b445072a3ae6a8fa8d79d302135e62660fcb00
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-(very) partial backport of #279427. The tests for `afdko` won't pass now that the year is 2024.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(partial cherry pick from commit
+9dbb6cc654601658c33773206382f2db008a056a)
 ---
+ pkgs/development/python-modules/afdko/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/280957
-base-commit: 4d5cc57ae4c5ec87b18004ce4a07a7c5b672bea0
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 556261277ea0..398200eb593d 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -64,6 +64,11 @@ buildPythonPackage rec {
+     ./use-dynamic-system-antlr4-runtime.patch
+   ];
+ 
++  # Happy new year
++  postPatch = ''
++    substituteInPlace tests/tx_data/expected_output/alt-missing-glif.pfb --replace 2023 2024
++  '';
++
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
+     "-Wno-error=incompatible-function-pointer-types"
+     "-Wno-error=int-conversion"

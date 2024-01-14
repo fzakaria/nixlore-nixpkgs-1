@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.1.57 -> 3.1.60
-Date: Sun, 14 Jan 2024 22:55:59 +0000
-Message-ID: <280968.merged.1705272959@nixpkgs.nixlore.dev>
-In-Reply-To: <280968@nixpkgs.nixlore.dev>
-References: <280968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zamg: 0.3.4 -> 0.3.5
+Date: Sun, 14 Jan 2024 22:56:13 +0000
+Message-ID: <280966.merged.1705272973@nixpkgs.nixlore.dev>
+In-Reply-To: <280966@nixpkgs.nixlore.dev>
+References: <280966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280966
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a661bfbec0986fca25c7d10cba849f3fda2c5c.
+Merged into master as 515fbe66f464b84258b217f0b3410ddc5727a6fc.

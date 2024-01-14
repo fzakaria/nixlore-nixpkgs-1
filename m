@@ -1,66 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] calcure: refactor
-Date: Sun, 14 Jan 2024 21:47:58 +0000
-Message-ID: <281022.patch.c35f2b069fc5@nixpkgs.nixlore.dev>
-In-Reply-To: <281022@nixpkgs.nixlore.dev>
-References: <281022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kanidm: fix build for rust v1.75
+Date: Sun, 14 Jan 2024 21:57:06 +0000
+Message-ID: <281023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281022/commits/c35f2b069fc59711f2900794c9584b68b2178db6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281023
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/calcure/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/calcure/default.nix b/pkgs/applications/misc/calcure/default.nix
-index f9a2fc9d8a38..dcd2c62d2185 100644
---- a/pkgs/applications/misc/calcure/default.nix
-+++ b/pkgs/applications/misc/calcure/default.nix
-@@ -6,33 +6,34 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "calcure";
-   version = "3.0.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "anufrievroman";
-     repo = "calcure";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-rs3TCZjMndeh2N7e+U62baLs+XqWK1Mk7KVnypSnWPg=";
-   };
- 
--  nativeBuildInputs = [
--    python3.pkgs.setuptools
--    python3.pkgs.wheel
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
--    jdatetime
-     holidays
-     icalendar
--    ics
--    attrs
-+    jdatetime
-+    taskw
-   ];
- 
--  pythonImportsCheck = [ "calcure" ];
-+  pythonImportsCheck = [
-+    "calcure"
-+  ];
- 
-   meta = with lib; {
-     description = "Modern TUI calendar and task manager with minimal and customizable UI";
-     homepage = "https://github.com/anufrievroman/calcure";
-+    changelog = "https://github.com/anufrievroman/calcure/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dit7ya ];
-   };
+closes: #281018
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281023
+base-commit: 5be2ce477a14eefe0ce37b3942c575ba80af1985

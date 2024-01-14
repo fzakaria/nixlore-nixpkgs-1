@@ -1,17 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
-Date: Sun, 14 Jan 2024 15:57:31 +0000
-Message-ID: <280940.c1890990450@nixpkgs.nixlore.dev>
-In-Reply-To: <280940@nixpkgs.nixlore.dev>
-References: <280940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openfst: 1.8.2 -> 1.8.3
+Date: Sun, 14 Jan 2024 16:05:10 +0000
+Message-ID: <280667.c1890992405@nixpkgs.nixlore.dev>
+In-Reply-To: <280667@nixpkgs.nixlore.dev>
+References: <280667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#issuecomment-1890990450
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280667#issuecomment-1890992405
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~1400 rebuilds on each -linux, ~600 on each -darwin. Likely a result from touching the elasticsearch module.
+Result of `nixpkgs-review pr 280667` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-But going through a staging cycle to get the propagation fixed on master seems unreasonable.
+  2 packages marked as broken and skipped:
+
+- python311Packages.dragonfly
+- python311Packages.dragonfly.dist
+
+  1 package failed to build:
+
+- opengrm-ngram
+
+  1 package built:
+
+- openfst

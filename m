@@ -1,25 +1,24 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
-Date: Sun, 14 Jan 2024 21:09:34 +0000
-Message-ID: <281001.rc1451803627@nixpkgs.nixlore.dev>
-In-Reply-To: <281001.rc1451799279@nixpkgs.nixlore.dev>
-References: <281001@nixpkgs.nixlore.dev> <281001.rc1451799279@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 21:11:13 +0000
+Message-ID: <281001.rc1451803893@nixpkgs.nixlore.dev>
+In-Reply-To: <281001.rc1451799935@nixpkgs.nixlore.dev>
+References: <281001@nixpkgs.nixlore.dev> <281001.rc1451799935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451803627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451803893
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -118,9 +110,11 @@ let
->  
->      ''
->        plugin {
-> +        ${concatStringsSep "\n" (mapAttrsToList (to: from: "sieve_${to} = ${stateDir}/sieve/${to}") cfg.sieve.scripts)}
->          sieve_plugins = ${concatStringsSep " " cfg.sieve.plugins}
->          sieve_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions)}
->          sieve_global_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions)}
+> @@ -473,6 +468,17 @@ in
+>          description = "Programs available for use by the vnd.dovecot.pipe extension";
+>          type = types.listOf types.path;
+>        };
+> +
+> +      extraPluginSettings = mkOption {
+> +        type = types.attrsOf types.anything;
 
-Kinda done.
+Done

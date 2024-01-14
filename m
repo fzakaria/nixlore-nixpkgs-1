@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aemu: restrict to supported platforms
-Date: Sun, 14 Jan 2024 00:35:39 +0000
-Message-ID: <280627.c1890807472@nixpkgs.nixlore.dev>
-In-Reply-To: <280627@nixpkgs.nixlore.dev>
-References: <280627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modprobed-db: init at 2.46
+Date: Sun, 14 Jan 2024 00:35:50 +0000
+Message-ID: <280831.r1820125817@nixpkgs.nixlore.dev>
+In-Reply-To: <280831@nixpkgs.nixlore.dev>
+References: <280831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280627#issuecomment-1890807472
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280831#pullrequestreview-1820125817
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason `rutabaga_gfx` is not properly producing binaries of the correct platform when cross compiling.
+Approved.
+
+Runs fine on my end, and the built output lgtm
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

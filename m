@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pongo1231" <pongo1231@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] swift: force-unwrap file handles in `swift-tools-support-core`
-Date: Sat, 13 Jan 2024 21:47:23 +0000
-Message-ID: <269015.merged.1705182443@nixpkgs.nixlore.dev>
-In-Reply-To: <269015@nixpkgs.nixlore.dev>
-References: <269015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] distrobox: 1.5.0.2 -> 1.6.0.1
+Date: Sun, 14 Jan 2024 19:41:23 +0000
+Message-ID: <268800.c1891052083@nixpkgs.nixlore.dev>
+In-Reply-To: <268800@nixpkgs.nixlore.dev>
+References: <268800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269015
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268800#issuecomment-1891052083
+X-GitHub-Login: pongo1231
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a291d04a1578b7dcd020ba475f0fa3552914dc46.
+Replaced `finalAttrs.pname` with `"distrobox"` for the repo name as per [this suggestion](https://github.com/NixOS/nixpkgs/pull/275684#discussion_r1433346616) from the other PR.

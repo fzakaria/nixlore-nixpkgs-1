@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k9s: 0.31.1 -> 0.31.5
-Date: Sun, 14 Jan 2024 17:21:11 +0000
-Message-ID: <280280.merged.1705252871@nixpkgs.nixlore.dev>
-In-Reply-To: <280280@nixpkgs.nixlore.dev>
-References: <280280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] win2xcur: init at 0.1.2
+Date: Sun, 14 Jan 2024 17:21:57 +0000
+Message-ID: <280133.merged.1705252917@nixpkgs.nixlore.dev>
+In-Reply-To: <280133@nixpkgs.nixlore.dev>
+References: <280133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280133
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039d3eb6fb2ae7c5b3e325fb8518dc83f214fbdf.
+Merged into release-23.11 as 47e1e6f3409853223e4009baed3f9de4d423e4f9.

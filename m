@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.117 -> 2.4.118
-Date: Sun, 14 Jan 2024 05:24:44 +0000
-Message-ID: <269129.c1890852302@nixpkgs.nixlore.dev>
-In-Reply-To: <269129@nixpkgs.nixlore.dev>
-References: <269129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.fabricmanager: deprecate phases
+Date: Sun, 14 Jan 2024 17:40:02 +0000
+Message-ID: <269080.r1820275837@nixpkgs.nixlore.dev>
+In-Reply-To: <269080@nixpkgs.nixlore.dev>
+References: <269080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269129#issuecomment-1890852302
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269080#pullrequestreview-1820275837
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #280869
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
-Date: Sun, 14 Jan 2024 21:11:18 +0000
-Message-ID: <281001.rc1451803902@nixpkgs.nixlore.dev>
-In-Reply-To: <281001.rc1451800223@nixpkgs.nixlore.dev>
-References: <281001@nixpkgs.nixlore.dev> <281001.rc1451800223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.types: Include the suboptions of both types for either
+Date: Sun, 14 Jan 2024 21:11:24 +0000
+Message-ID: <280989.c1891073465@nixpkgs.nixlore.dev>
+In-Reply-To: <280989@nixpkgs.nixlore.dev>
+References: <280989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451803902
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280989#issuecomment-1891073465
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -405,14 +394,16 @@ in
-> [...]
-> 
->                This has no effect on the user script, which is always executed no matter the cause.
->              '';
-> -            example = "COPY";
-> -            type = types.nullOr (types.enum [ "APPEND" "COPY" "FLAG" ]);
-> +            example = literalExpression ''
-> +              [ "COPY" "APPEND" ]
-> +            '';
-
-Done
+In view of that previous PR I'm not really sure this approach is going to cut it :/

@@ -1,20 +1,91 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] outline: 0.73.1 -> 0.74.0
-Date: Sun, 14 Jan 2024 22:31:44 +0000
-Message-ID: <281032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] outline: 0.73.1 -> 0.74.0
+Date: Sun, 14 Jan 2024 22:31:45 +0000
+Message-ID: <281032.patch.0249ee57d196@nixpkgs.nixlore.dev>
+In-Reply-To: <281032@nixpkgs.nixlore.dev>
+References: <281032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281032/commits/0249ee57d1964af24bee87859cd8cde660be2ef4
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #275007.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ac345ff3906965f0a711a6e78f71a902130a0e2b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281032
-base-commit: 38bc33ee470f11ce5f57a697893a86c8e1ccbd8e
+ nixos/modules/services/web-apps/outline.nix | 31 +++++++++++++++++++++
+ pkgs/servers/web-apps/outline/default.nix   |  6 ++--
+ 2 files changed, 34 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
+index d97b45d62418..702755dfa2ab 100644
+--- a/nixos/modules/services/web-apps/outline.nix
++++ b/nixos/modules/services/web-apps/outline.nix
+@@ -586,6 +586,37 @@ in
+       ensureDatabases = [ "outline" ];
+     };
+ 
++    # Outline is unable to create the uuid-ossp extension when using postgresql 12, in later version this
++    # extension can be created without superuser permission. This services therefor this extension before
++    # outline starts and postgresql 12 is using on the host.
++    #
++    # Can be removed after postgresql 12 is dropped from nixos.
++    systemd.services.outline-postgresql =
++      let
++        pgsql = config.services.postgresql;
++      in
++        lib.mkIf (cfg.databaseUrl == "local" && pgsql.package == pkgs.postgresql_12) {
++          after = [ "postgresql.service" ];
++          bindsTo = [ "postgresql.service" ];
++          wantedBy = [ "outline.service" ];
++          partOf = [ "outline.service" ];
++          path = [
++            pgsql.package
++          ];
++          script = ''
++            set -o errexit -o pipefail -o nounset -o errtrace
++            shopt -s inherit_errexit
++
++            psql outline -tAc 'CREATE EXTENSION IF NOT EXISTS "uuid-ossp"'
++          '';
++
++          serviceConfig = {
++            User = pgsql.superUser;
++            Type = "oneshot";
++            RemainAfterExit = true;
++          };
++        };
++
+     services.redis.servers.outline = lib.mkIf (cfg.redisUrl == "local") {
+       enable = true;
+       user = config.services.outline.user;
+diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+index b555d1e371cd..6313d1e42c0e 100644
+--- a/pkgs/servers/web-apps/outline/default.nix
++++ b/pkgs/servers/web-apps/outline/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "outline";
+-  version = "0.73.1";
++  version = "0.74.0";
+ 
+   src = fetchFromGitHub {
+     owner = "outline";
+     repo = "outline";
+     rev = "v${version}";
+-    hash = "sha256-t1m9pKsM9E2iAg9vv/nKmQioRi6kMjFGcTXzcT3cMxs=";
++    hash = "sha256-fF//SgcBYcJmPDaev8G1s+svCW1bU9CmN3uWEoEeMUk=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper yarn2nix-moretea.fixup_yarn_lock ];
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-TRZlkDe7ARLGmfw5a0Dw9hSBRhqWvOfuBfPZ5/Bt/TI=";
++    hash = "sha256-T5FrtPN0CxLjF5KkQyH6dA61kvzIOj1Fe5rIY7l+aFE=";
+   };
+ 
+   configurePhase = ''

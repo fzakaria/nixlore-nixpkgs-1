@@ -1,27 +1,29 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Sun, 14 Jan 2024 04:33:15 +0000
-Message-ID: <275195.rc1451654004@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1449167364@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1449167364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qmltermwidget: Fetch patch to Lomiri's patch series
+Date: Sun, 14 Jan 2024 21:51:50 +0000
+Message-ID: <275475.rc1451809451@nixpkgs.nixlore.dev>
+In-Reply-To: <275475.patch.84127ed33765@nixpkgs.nixlore.dev>
+References: <275475@nixpkgs.nixlore.dev> <275475.patch.84127ed33765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1451654004
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275475#discussion_r1451809451
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    cloudpickle
-> +    numpy
-> +    torch
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "tensordict"
-> +    "tensordict._tensordict"
+> diff --git a/pkgs/development/libraries/qmltermwidget/default.nix b/pkgs/development/libraries/qmltermwidget/default.nix
+> @@ -38,6 +38,14 @@ stdenv.mkDerivation {
+>        hash = "sha256-1GjC2mdfP3NpePDWZaT8zvIq3vwWIZs+iQ9o01iQtD4=";
+>      })
+>  
+> +    # A fix to the above series of patches, to fix a crash in lomiri-terminal-app
+> +    # Remove (and update the above fetchpatch) when https://github.com/gber/qmltermwidget/pull/1 merged
+> +    (fetchpatch {
+> +      name = "0002-qmltermwidget-Mark-ColorSchemeManager-singleton-as-C++-owned.patch";
+> +      url = "https://github.com/gber/qmltermwidget/pull/1/commits/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch";
 
-either way is fine by me, but i think including a private import in `pythonImportsCheck` warrants a comment explaining why if that's the direction you choose to go
+```suggestion
+      url = "https://github.com/gber/qmltermwidget/commit/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch";
+```
+i think is more stable tho i am unclear if these nodes ever get garbage collected once the change merges and a new hash is assigned.

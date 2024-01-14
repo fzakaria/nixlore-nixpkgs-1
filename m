@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
-Date: Sun, 14 Jan 2024 19:45:39 +0000
-Message-ID: <277221.rc1451792048@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 19:55:26 +0000
+Message-ID: <277221.rc1451793334@nixpkgs.nixlore.dev>
 In-Reply-To: <277221.rc1446624014@nixpkgs.nixlore.dev>
 References: <277221@nixpkgs.nixlore.dev> <277221.rc1446624014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#discussion_r1451792048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#discussion_r1451793334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    else if xserverCfg.desktopManager.xfce.enable then
 > -      "gtk2"
 
-I think we can drop this change after 3cdf1705f5374d82d7fa208be92b86e6320ec3f8 which fixes the bug I avoided here.
+Just felt like doing this in this PR. I hope this is the last step to make this perfect and we don't increase the scope further.

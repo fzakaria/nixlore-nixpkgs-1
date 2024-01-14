@@ -1,38 +1,35 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] go-musicfox: unpin go
-Date: Sun, 14 Jan 2024 00:30:45 +0000
-Message-ID: <280843.patch.450917023fcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] k0sctl: unpin go
+Date: Sun, 14 Jan 2024 00:30:46 +0000
+Message-ID: <280843.patch.d8f54aa74aad@nixpkgs.nixlore.dev>
 In-Reply-To: <280843@nixpkgs.nixlore.dev>
 References: <280843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280843/commits/450917023fcd4a3009a91928753e74455d2413a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280843/commits/d8f54aa74aad9c708f579432a654aa520bae1900
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/go-musicfox/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/k0sctl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/go-musicfox/default.nix b/pkgs/applications/audio/go-musicfox/default.nix
-index 0432224fa3c3..549ab0f692e7 100644
---- a/pkgs/applications/audio/go-musicfox/default.nix
-+++ b/pkgs/applications/audio/go-musicfox/default.nix
-@@ -1,5 +1,5 @@
+diff --git a/pkgs/applications/networking/cluster/k0sctl/default.nix b/pkgs/applications/networking/cluster/k0sctl/default.nix
+index 90c69e8c3340..2165fd41cdc7 100644
+--- a/pkgs/applications/networking/cluster/k0sctl/default.nix
++++ b/pkgs/applications/networking/cluster/k0sctl/default.nix
+@@ -1,10 +1,10 @@
  { lib
 -, buildGo121Module
 +, buildGoModule
  , fetchFromGitHub
- , pkg-config
- , alsa-lib
-@@ -7,7 +7,7 @@
- , nix-update-script
+ , installShellFiles
  }:
  
 -buildGo121Module rec {
 +buildGoModule rec {
-   pname = "go-musicfox";
-   version = "4.3.0";
+   pname = "k0sctl";
+   version = "0.17.3";
  

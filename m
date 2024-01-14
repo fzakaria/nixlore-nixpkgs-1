@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
-Date: Sun, 14 Jan 2024 16:07:03 +0000
-Message-ID: <264593.rc1451759770@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 16:07:50 +0000
+Message-ID: <264593.rc1451759862@nixpkgs.nixlore.dev>
 In-Reply-To: <264593.patch.9707745cf8af@nixpkgs.nixlore.dev>
 References: <264593@nixpkgs.nixlore.dev> <264593.patch.9707745cf8af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1451759770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1451759862
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,84 @@
 > [...]
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    assertions = [
-> +      {
-> +        assertion = !config.services.timesyncd.enable;
-> +        message = ''
-> +          `ntpd-rs` is not compatible with `services.timesyncd`. Please disable one of them.
-> +        '';
+> +    systemd.services.ntpd-rs = {
+> +      wantedBy = [ "multi-user.target" ];
+> +      serviceConfig = {
+> +        User = "";
+> +        Group = "";
+> +        DynamicUser = true;
+> +        ExecStart = [ "" "${lib.makeBinPath [ pkgs.ntpd-rs ]}/ntp-daemon --config=${configFile}" ];
 
-```suggestion
-        message = "`ntpd-rs` is not compatible with `services.timesyncd`. Please disable one of them!";
-```
+We should add and use a package option.

@@ -1,17 +1,15 @@
-From: "s1341" <s1341@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipa: 4.11.0 -> 4.11.1
-Date: Sun, 14 Jan 2024 15:28:39 +0000
-Message-ID: <280415.r1820250215@nixpkgs.nixlore.dev>
-In-Reply-To: <280415@nixpkgs.nixlore.dev>
-References: <280415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.stable: 2.18.1 -> 2.19.2
+Date: Sun, 14 Jan 2024 16:16:13 +0000
+Message-ID: <280092.c1890995153@nixpkgs.nixlore.dev>
+In-Reply-To: <280092@nixpkgs.nixlore.dev>
+References: <280092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280415#pullrequestreview-1820250215
-X-GitHub-Login: s1341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280092#issuecomment-1890995153
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: s1341 <s1341@users.noreply.github.com>
+Maybe Nix should be locked to the release-managers team in ther CODE_OWNERS to avoid this in the future

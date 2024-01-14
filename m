@@ -1,44 +1,60 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xed-editor: Fix typelib path
-Date: Sun, 14 Jan 2024 13:24:20 +0000
-Message-ID: <280933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xed-editor: Fix typelib path
+Date: Sun, 14 Jan 2024 13:24:21 +0000
+Message-ID: <280933.patch.bfb58157d580@nixpkgs.nixlore.dev>
+In-Reply-To: <280933@nixpkgs.nixlore.dev>
+References: <280933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280933/commits/bfb58157d580deeaf69a96a71a4e9ddfdd1b997e
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We patch gobject-introspection and meson to store absolute paths to libraries in typelibs but that requires the install_dir is an absolute path.
+We patch gobject-introspection and meson to store absolute paths to libraries in
+typelibs but that requires the install_dir is an absolute path.
 
 ref: https://github.com/NixOS/nixpkgs/commit/1b2a061c87fd079f57a05c5390a42dcc777498f0
-
-*(Fixes for plugins also requires 4422e611fe76cd1d692e3d9122b7249924ae713f)*
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/280933
-base-commit: 8ec878066cb131c31035ff5604faaa9cc34961ed
+ .../editors/xed-editor/correct-gir-lib-path.patch   | 13 +++++++++++++
+ pkgs/applications/editors/xed-editor/default.nix    |  6 ++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
+
+diff --git a/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch b/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
+new file mode 100644
+index 000000000000..fa530e9a12af
+--- /dev/null
++++ b/pkgs/applications/editors/xed-editor/correct-gir-lib-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/xed/meson.build b/xed/meson.build
++index 7525bad..ae0814e 100644
++--- a/xed/meson.build
+++++ b/xed/meson.build
++@@ -143,7 +143,7 @@ libxed = library(
++     dependencies: xed_deps,
++     include_directories: include_dirs,
++     install: true,
++-    install_dir: join_paths(libdir, 'xed')
+++    install_dir: join_paths(prefix, libdir, 'xed')
++ )
++ 
++ install_headers(
+diff --git a/pkgs/applications/editors/xed-editor/default.nix b/pkgs/applications/editors/xed-editor/default.nix
+index 164b1fee45de..8ce15bdce09e 100644
+--- a/pkgs/applications/editors/xed-editor/default.nix
++++ b/pkgs/applications/editors/xed-editor/default.nix
+@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-MXRxzmRo/dRhp5Llib9ng1gzWW8uvzqTMjUVK8a3eJ8=";
+   };
+ 
++  patches = [
++    # We patch gobject-introspection and meson to store absolute paths to libraries in typelibs
++    # but that requires the install_dir is an absolute path.
++    ./correct-gir-lib-path.patch
++  ];
++
+   nativeBuildInputs = [
+     meson
+     pkg-config

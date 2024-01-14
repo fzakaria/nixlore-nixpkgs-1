@@ -1,12 +1,12 @@
 From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Sun, 14 Jan 2024 01:00:45 +0000
-Message-ID: <275195.rc1451633988@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 01:24:35 +0000
+Message-ID: <275195.rc1451636054@nixpkgs.nixlore.dev>
 In-Reply-To: <275195.rc1451550147@nixpkgs.nixlore.dev>
 References: <275195@nixpkgs.nixlore.dev> <275195.rc1451550147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1451633988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1451636054
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    pyopengl
 > +  ];
 
-Cannot repro on `x86_64-linux` with https://github.com/tmplt/nixpkgs/commit/c480fd6bca1de0ed0ce3a7b089ff891c2f28ee78; but the python dep additions are ok: I get the same build error without them.
-
-Are you getting this on a native `aarch64-linux` system or are you cross compiling?
+Can't repro on `aarch64-linux` either with
+```
+$ nix build github:tmplt/nixpkgs#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.mujoco
+```
+Don't have the resources to try building the Python library; `pkgsCross` isn't in the binary cache.

@@ -1,53 +1,26 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eris-go: 20231219 -> 20240128
-Date: Sun, 14 Jan 2024 10:24:13 +0000
-Message-ID: <280898.patch.1bd5ed99a168@nixpkgs.nixlore.dev>
-In-Reply-To: <280898@nixpkgs.nixlore.dev>
-References: <280898@nixpkgs.nixlore.dev>
+Subject: Re: services.node-red.withNpmAndGcc does not work as expected, project support
+Date: Sun, 14 Jan 2024 10:28:05 +0000
+Message-ID: <280767.c1890911150@nixpkgs.nixlore.dev>
+In-Reply-To: <280767@nixpkgs.nixlore.dev>
+References: <280767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280898/commits/1bd5ed99a1684f21950e85624ff3da3a1e507c97
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280767#issuecomment-1890911150
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/eris-go/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I should also note that nodes are just NPM packages that can be packaged as part of `nodePackages` in Nixpkgs, and if they were this would mean you could easily include them in a list. 
 
-diff --git a/pkgs/by-name/er/eris-go/package.nix b/pkgs/by-name/er/eris-go/package.nix
-index 50a37c008ffd..5823756e301d 100644
---- a/pkgs/by-name/er/eris-go/package.nix
-+++ b/pkgs/by-name/er/eris-go/package.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "eris-go";
--  version = "20231219";
-+  version = "20240128";
-   outputs = [ "out" "man" ];
- 
-   src = fetchFromGitea {
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     owner = "eris";
-     repo = "eris-go";
-     rev = version;
--    hash = "sha256-eXLfBkJgG51ZjR1qXRE2BgTrIpQsPW5SKeMlGd3J1NE=";
-+    hash = "sha256-mS5PMrp6rBR8ehlpDAZaTQL8vhFSpcztMaQF5zjozxc=";
-   };
- 
-   vendorHash = "sha256-pA/fz7JpDwdTRFfLDY0M6p9TeBOK68byhy/0Cw53p4M=";
-@@ -23,10 +23,10 @@ buildGoModule rec {
-   '';
-   postBuild = "tupBuild";
-   postInstall = ''
--    install -D *.1.man -t $man/share/man/man1
-+    install -D *.1.gz -t $man/share/man/man1
-   '';
- 
--  skipNetworkTests = true;
-+  env.skipNetworkTests = true;
- 
-   passthru.tests = { inherit (nixosTests) eris-server; };
- 
+So if you can put https://flows.nodered.org/node/node-red-contrib-modbus into `nodePackages` I can make a module option for node-red that looks like
+```nix
+{
+  services.node-red = {
+    enable = true;
+    nodes = [  nodePackages.node-red-contrib-modbus ];
+  };
+}
+```
+I prefer the dream2nix approach described above though, so I don't think I'll spend any time on this since what I've described above is easy to implement in your own system.  Maintaining the node-red nodes as part of nodePackages in Nixpkgs will likely be a maintenance burden compared to calling a single dream2nix function in your own system flake.

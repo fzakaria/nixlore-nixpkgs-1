@@ -1,42 +1,39 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: morgen
-Date: Sun, 14 Jan 2024 09:49:25 +0000
-Message-ID: <280893@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.pyqtgraph
+Date: Sun, 14 Jan 2024 09:53:00 +0000
+Message-ID: <280894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280893
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280894
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Steps To Reproduce
 
-Steps to reproduce the behavior:
-1. build *morgen*
+https://hydra.nixos.org/build/246267265
 
 ### Build log
 
-```
-trying https://dl.todesktop.com/210203cqcj00tw1/versions/3.1.6/linux/deb
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 1 seconds. 3 retries left.
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 2 seconds. 2 retries left.
-curl: (22) The requested URL returned error: 500
-Warning: Problem : HTTP error. Will retry in 4 seconds. 1 retries left.
-curl: (22) The requested URL returned error: 500
-error: cannot download deb from any mirror
-```
-
-### Additional context
-
-As previously mentioned in pull request #274212, the download URL for the deb file appears to be unstable, resulting in a 500 HTTP error code after the release of a new version. In the mentioned pull request, it appeared that this issue had been addressed by todesktop (as highlighted by @mdehollander). Unfortunately, it seems that we are experiencing some misfortune, as the problem has resurfaced once again.
+https://hydra.nixos.org/build/246267265/nixlog/1
 
 ### Notify maintainers
-@justanotherariel
-@wolfangaukang
 
+ @k0ral @mweinelt
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05.20240113.9b19f5e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/b0l3v8509hrl3qbv6fj2zl0mjb2rwhdy-source`
+```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -45,4 +42,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280893
+GitHub: https://github.com/NixOS/nixpkgs/issues/280894

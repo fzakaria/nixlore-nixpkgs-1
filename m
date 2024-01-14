@@ -1,43 +1,37 @@
-From: "squalus" <squalus@squalus.net>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 121.0-1 -> 121.0.1-1
-Date: Sun, 14 Jan 2024 19:30:31 +0000
-Message-ID: <280997.patch.c607932d27f5@nixpkgs.nixlore.dev>
-In-Reply-To: <280997@nixpkgs.nixlore.dev>
-References: <280997@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_qsynth_0.9.4_=E2=86=92_0.9.13?=
+Date: Sun, 14 Jan 2024 19:33:55 +0000
+Message-ID: <280998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280997/commits/c607932d27f54592db0f5da51ce1c042677e2bb8
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280998
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+- Package name: qsynth
+- Latest released version: 0.9.13
+- Current version on the unstable channel: 0.9.4
+- Current version on the stable/release channel: 0.9.4
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 89856df00ed4..3d242e750c70 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,15 +1,15 @@
- {
--  "packageVersion": "121.0-1",
-+  "packageVersion": "121.0.1-1",
-   "source": {
--    "rev": "121.0-1",
--    "sha256": "1vd4vz4i27p1lwx5ibaxqf7r1ll5zlvf54n6mqmaya3q0lrawb14"
-+    "rev": "121.0.1-1",
-+    "sha256": "15zcrl47w6ib00wai63kks5ykcpfh5wfa0ixxj62v06v50bnd78x"
-   },
-   "settings": {
-     "rev": "41623492f2b6970972014f6ce196015d3d7f1b59",
-     "sha256": "0ayyyw44q0gh668bzlv6cfl7baa0818bnz83g53l5j2f10xd52by"
-   },
-   "firefox": {
--    "version": "121.0",
--    "sha512": "52e9e21ce825c4e58f09fd2c7347f1ac4efbca47e119136a712f0d4ee80c769ef80a43bad74a4c88cd377f804f5780b07f7af5b779f3fb5d244fa095e6b3b18a"
-+    "version": "121.0.1",
-+    "sha512": "7810850a922cb4a274ced6556e14256d3ff518a96f10a0f86d1f8e40daa0a8b1a5cfcc9cbf1391029d920944e94a9149951ee107a0e718a294954bb50b6ced2e"
-   }
- }
+**Notify maintainers**
+
+@cillianderoiste
+
+Changelog: https://sourceforge.net/p/qsynth/code/ci/main/tree/ChangeLog
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280998

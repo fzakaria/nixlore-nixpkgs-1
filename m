@@ -1,27 +1,17 @@
-From: "lxsameer" <lxsameer@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add MLIR package to llvm 17
-Date: Sun, 14 Jan 2024 16:27:10 +0000
-Message-ID: <280572.rc1451763571@nixpkgs.nixlore.dev>
-In-Reply-To: <280572.rc1450945528@nixpkgs.nixlore.dev>
-References: <280572@nixpkgs.nixlore.dev> <280572.rc1450945528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.command_runner: 1.5.2 -> 1.6.0
+Date: Sun, 14 Jan 2024 16:27:25 +0000
+Message-ID: <280841.r1820262629@nixpkgs.nixlore.dev>
+In-Reply-To: <280841@nixpkgs.nixlore.dev>
+References: <280841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280572#discussion_r1451763571
-X-GitHub-Login: lxsameer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280841#pullrequestreview-1820262629
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/17/mlir/default.nix b/pkgs/development/compilers/llvm/17/mlir/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  ];
-> +
-> +  nativeBuildInputs = [ cmake ninja ];
-> +  buildInputs = [ libllvm libxml2 ];
-> +
-> +  ninjaFlags = [ "-v " ];
-> +  cmakeFlags = [
-> +    "-DLLVM_BUILD_TOOLS=ON"
+Approved.
 
-ahhh interesting, but just to follow the same style as other modules in the llvm dir let's keey it this way
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

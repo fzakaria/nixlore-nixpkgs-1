@@ -1,23 +1,21 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_solana-cli:_1.14.23_=E2=86=92_1.16.27?=
-Date: Sun, 14 Jan 2024 12:43:10 +0000
-Message-ID: <280788.rc1451726456@nixpkgs.nixlore.dev>
-In-Reply-To: <280788.rc1451706786@nixpkgs.nixlore.dev>
-References: <280788@nixpkgs.nixlore.dev> <280788.rc1451706786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Various VSCode / VSCodium extension themes
+Date: Sun, 14 Jan 2024 12:46:27 +0000
+Message-ID: <280922.r1820223876@nixpkgs.nixlore.dev>
+In-Reply-To: <280922@nixpkgs.nixlore.dev>
+References: <280922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280788#discussion_r1451726456
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280922#pullrequestreview-1820223876
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/solana/default.nix b/pkgs/applications/blockchains/solana/default.nix
-> @@ -59,6 +46,21 @@ rustPlatform.buildRustPackage rec {
->      inherit sha256;
->    };
->  
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+Changes requested.
 
-Yes but the [documentation](https://ryantm.github.io/nixpkgs/languages-frameworks/rust/) told me to do this way
+Please make sure to target `master` branch for new packages.
+
+To avoid mass-pinging everyone, please also follow the guide in contributing.md that explains the rebase commands necessary to switch the branch.
+
+Commits should also be split up, one commit per package.

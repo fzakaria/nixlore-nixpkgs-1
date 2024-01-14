@@ -1,40 +1,36 @@
-From: "Bryan Lai" <bryanlais@gmail.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipx: fix test failure
-Date: Sun, 14 Jan 2024 16:19:50 +0000
-Message-ID: <280960.patch.2952f4a579e8@nixpkgs.nixlore.dev>
-In-Reply-To: <280960@nixpkgs.nixlore.dev>
-References: <280960@nixpkgs.nixlore.dev>
+Subject: Build failure: oh-my-posh
+Date: Sun, 14 Jan 2024 16:21:44 +0000
+Message-ID: <280961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280960/commits/2952f4a579e8f32d64ead60bfd7d71f762778b57
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280961
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build which is currently failing.
-See: https://hydra.nixos.org/job/nixpkgs/trunk/pipx.x86_64-linux
----
- pkgs/development/python-modules/pipx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/pipx/default.nix b/pkgs/development/python-modules/pipx/default.nix
-index ae575ec0a263..330abf560fb7 100644
---- a/pkgs/development/python-modules/pipx/default.nix
-+++ b/pkgs/development/python-modules/pipx/default.nix
-@@ -10,6 +10,7 @@
- , pytestCheckHook
- , pythonOlder
- , userpath
-+, git
- }:
- 
- buildPythonPackage rec {
-@@ -41,6 +42,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    git
-   ];
- 
-   preCheck = ''
+Steps to reproduce the behavior:
+1. build *oh-my-posh* package as part of a system flake on nixos-unstable branch
+2. only broke today, however most recent working commit I have found is: 6660475dea29309327ee3b2e6824ec0011589017 which is obviously confusing
+
+### Build log
+
+[issue with response and log and error message, referred to you by author](https://github.com/JanDeDobbeleer/oh-my-posh/issues/4622)
+
+### Additional context
+
+package author says not their issue, but also says the package is out of date as they are on 19.5.2 and the package is on 18.26.1
+My system config is:
+https://github.com/BirdeeHub/birdeeSystems
+Dont judge im kinda new I havent worked on secrets yet so I just dont have any secrets in it
+
+### Notify maintainers
+
+@lucperkins 
+@urandom2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280961

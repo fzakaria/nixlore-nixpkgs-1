@@ -1,16 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Freax13" <Freax13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ray: 2.7.0 -> 2.9.0; fix build
-Date: Sun, 14 Jan 2024 08:32:51 +0000
-Message-ID: <280882.c1890884587@nixpkgs.nixlore.dev>
-In-Reply-To: <280882@nixpkgs.nixlore.dev>
-References: <280882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gef: 2023.08 -> 2024.01
+Date: Sun, 14 Jan 2024 08:34:21 +0000
+Message-ID: <280603.r1820177100@nixpkgs.nixlore.dev>
+In-Reply-To: <280603@nixpkgs.nixlore.dev>
+References: <280603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280882#issuecomment-1890884587
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280603#pullrequestreview-1820177100
+X-GitHub-Login: Freax13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it has been fixed in 2.9.0. https://github.com/ray-project/ray/pull/41376
-Can you upgrade to a newer version?
+Approved.
+
+Looks good to me, thanks!
+
+Reviewed-by: Freax13 <Freax13@users.noreply.github.com>

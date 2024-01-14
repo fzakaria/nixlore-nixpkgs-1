@@ -1,49 +1,69 @@
-From: "tulilirockz" <tulilirockz@users.noreply.github.com>
+From: "Tulili" <tulilirockz@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] writers: support for more writers
-Date: Sun, 14 Jan 2024 23:32:14 +0000
-Message-ID: <281039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pkgs.writers add snu, lua and ruby
+Date: Sun, 14 Jan 2024 23:32:15 +0000
+Message-ID: <281039.patch.05ad04bdd339@nixpkgs.nixlore.dev>
+In-Reply-To: <281039@nixpkgs.nixlore.dev>
+References: <281039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281039/commits/05ad04bdd339da27b207fec7157e7701e881a36e
 X-GitHub-Login: tulilirockz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds some functions to `pkgs.writers`, those being: `write{Nu,Ruby,Lua}{,Bin}` so that people can have support for more useful ""glue"" languages for their nix scripts.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/writers/scripts.nix | 40 ++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281039
-base-commit: 0b8f8e0cd9a072620f3054d066acbcc7d5566dd3
+diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+index 184ecee68777..c268876e1e27 100644
+--- a/pkgs/build-support/writers/scripts.nix
++++ b/pkgs/build-support/writers/scripts.nix
+@@ -185,6 +185,46 @@ rec {
+   writeHaskellBin = name:
+     writeHaskell "/bin/${name}";
+ 
++  # Like writeScript but the first line is a shebang to nu
++  #
++  # Example:
++  #   writeNu "example" ''
++  #     echo hello world
++  #   ''
++  writeNu = makeScriptWriter {
++    interpreter = "${pkgs.nushell}/bin/nu --no-config-file";
++  };
++
++  # Like writeScriptBin but the first line is a shebang to nu
++  writeNuBin = name:
++    writeNu "/bin/${name}";
++
++  # Like writeScript but the first line is a shebang to ruby
++  #
++  # Example:
++  #   writeRuby "example" ''
++  #    puts "hello world"
++  #   ''
++  writeRuby = makeScriptWriter {
++    interpreter = "${pkgs.ruby}/bin/ruby";
++  };
++
++  writeRubyBin = name:
++    writeRuby "/bin/${name}";
++
++  # Like writeScript but the first line is a shebang to lua
++  #
++  # Example:
++  #   writeLua "example" ''
++  #    print("hello world")
++  #   ''
++  writeLua = makeScriptWriter {
++    interpreter = "${pkgs.lua}/bin/lua";
++  };
++
++  writeLuaBin = name:
++    writeLua "/bin/${name}";
++
+   writeRust = name: {
+       rustc ? pkgs.rustc,
+       rustcArgs ? [],

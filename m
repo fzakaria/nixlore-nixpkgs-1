@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuev: 2.4.0 -> 2.4.1
-Date: Sun, 14 Jan 2024 14:10:11 +0000
-Message-ID: <278868.c1890963593@nixpkgs.nixlore.dev>
-In-Reply-To: <278868@nixpkgs.nixlore.dev>
-References: <278868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3 documentation fix
+Date: Sun, 14 Jan 2024 16:33:39 +0000
+Message-ID: <278599.rc1451764678@nixpkgs.nixlore.dev>
+In-Reply-To: <278599.rc1441185863@nixpkgs.nixlore.dev>
+References: <278599@nixpkgs.nixlore.dev> <278599.rc1441185863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278868#issuecomment-1890963593
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278599#discussion_r1451764678
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #280937
+> diff --git a/nixos/modules/services/x11/window-managers/i3.nix b/nixos/modules/services/x11/window-managers/i3.nix
+> @@ -16,6 +16,9 @@ in
+>        description = lib.mdDoc ''
+>          Path to the i3 configuration file.
+>          If left at the default value, $HOME/.i3/config will be used.
+> +
+> +        To pass in derivation paths from nix,
+
+Your explanation was/is confusing.

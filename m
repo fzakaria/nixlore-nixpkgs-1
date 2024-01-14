@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_skrooge_2.28.0_=E2=86=92_2.31.0?=
-Date: Sun, 14 Jan 2024 13:50:43 +0000
-Message-ID: <280507.closed.1705240243@nixpkgs.nixlore.dev>
-In-Reply-To: <280507@nixpkgs.nixlore.dev>
-References: <280507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Sun, 14 Jan 2024 14:02:30 +0000
+Message-ID: <280440.merged.1705240950@nixpkgs.nixlore.dev>
+In-Reply-To: <280440@nixpkgs.nixlore.dev>
+References: <280440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280507
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 42e8dd45791b84a8047fcfc01056760650fdd70b.

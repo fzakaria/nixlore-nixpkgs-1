@@ -1,39 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "arijoon" <arijoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.garth: add changelog to meta
-Date: Sun, 14 Jan 2024 10:50:51 +0000
-Message-ID: <280903.patch.8dcf8f957212@nixpkgs.nixlore.dev>
-In-Reply-To: <280903@nixpkgs.nixlore.dev>
-References: <280903@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_solana-cli:_1.14.23_=E2=86=92_1.16.27?=
+Date: Sun, 14 Jan 2024 10:56:45 +0000
+Message-ID: <280788.rc1451706786@nixpkgs.nixlore.dev>
+In-Reply-To: <280788.patch.b3189792a618@nixpkgs.nixlore.dev>
+References: <280788@nixpkgs.nixlore.dev> <280788.patch.b3189792a618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280903/commits/8dcf8f9572124f18f171d8336ace9862f3daa6dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280788#discussion_r1451706786
+X-GitHub-Login: arijoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/garth/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/blockchains/solana/default.nix b/pkgs/applications/blockchains/solana/default.nix
+> @@ -59,6 +46,21 @@ rustPlatform.buildRustPackage rec {
+>      inherit sha256;
+>    };
+>  
+> +  cargoLock = {
+> +    lockFile = ./Cargo.lock;
 
-diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
-index df0a5fbbad93..f6612811a692 100644
---- a/pkgs/development/python-modules/garth/default.nix
-+++ b/pkgs/development/python-modules/garth/default.nix
-@@ -13,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "garth";
-   version = "0.4.44";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -59,6 +59,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Garmin SSO auth and connect client";
-     homepage = "https://github.com/matin/garth";
-+    changelog = "https://github.com/matin/garth/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+you can also use `"${src.outPath}/Cargo.lock"` to avoid having to update the cargo lock in this repo

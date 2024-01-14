@@ -1,21 +1,24 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folks: disable checks
-Date: Sun, 14 Jan 2024 14:32:24 +0000
-Message-ID: <280909.c1890969098@nixpkgs.nixlore.dev>
-In-Reply-To: <280909@nixpkgs.nixlore.dev>
-References: <280909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: 2.12 -> 2.13
+Date: Sun, 14 Jan 2024 14:32:43 +0000
+Message-ID: <280907.c1890969190@nixpkgs.nixlore.dev>
+In-Reply-To: <280907@nixpkgs.nixlore.dev>
+References: <280907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280909#issuecomment-1890969098
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280907#issuecomment-1890969190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did no one test that the package actually builds with this change? `doCheck = false` removes the `nativeCheckInputs`, which causes the package to fail during configure with
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-```
-Program python3 (dbusmock) found: NO
-
-meson.build:117:28: ERROR: python3 not found
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-280907-to-release-23.11 origin/release-23.11
+cd .worktree/backport-280907-to-release-23.11
+git switch --create backport-280907-to-release-23.11
+git cherry-pick -x e467119a1565ccf9ca150820ae82661e7ad331bc
 ```

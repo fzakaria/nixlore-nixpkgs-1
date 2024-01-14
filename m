@@ -1,27 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
-Date: Sun, 14 Jan 2024 13:52:32 +0000
-Message-ID: <264593.rc1451737856@nixpkgs.nixlore.dev>
-In-Reply-To: <264593.rc1413065745@nixpkgs.nixlore.dev>
-References: <264593@nixpkgs.nixlore.dev> <264593.rc1413065745@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 16:06:07 +0000
+Message-ID: <264593.rc1451759642@nixpkgs.nixlore.dev>
+In-Reply-To: <264593.patch.a39d50f8b3a2@nixpkgs.nixlore.dev>
+References: <264593@nixpkgs.nixlore.dev> <264593.patch.a39d50f8b3a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1451737856
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1451759642
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/pkgs/tools/networking/ntpd-rs/default.nix b/pkgs/tools/networking/ntpd-rs/default.nix
+> @@ -1,39 +1,51 @@
 > [...]
-> +
-> +    systemd.services.ntpd-rs = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        User = "";
-> +        Group = "";
-> +        DynamicUser = true;
-> +        ExecStart = [ "" "${pkgs.ntpd-rs}/bin/ntp-daemon --config=${configFile}" ];
+> -    install -vDt $out/lib/systemd/system pkg/common/ntpd-rs.service
+> -
+> -    for testprog in demobilize-server rate-limit-server nts-ke nts-ke-server peer-state simple-daemon; do
+> -      moveToOutput bin/$testprog "$tests"
+> -    done
+> +    install -Dm444 -t $out/lib/systemd/system docs/examples/conf/{ntpd-rs,ntpd-rs-metrics}.service
+> +    install -Dt $man/share/man/man5 docs/precompiled/man/ntp.toml.5
+> +    install -Dt $man/share/man/man8 docs/precompiled/man/{ntp-ctl,ntp-daemon,ntp-metrics-exporter}.8
 
-I agree with using `lib.makeBinPath`. Not sure about what to set for `meta.mainProgram` since there is also `ntpd-ctl` which controls a running `ntp-daemon`.
+```suggestion
+    installManPage docs/precompiled/man/{ntp.toml.5,ntp-ctl.8,ntp-daemon.8,ntp-metrics-exporter.8}
+```

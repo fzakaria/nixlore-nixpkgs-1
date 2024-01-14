@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.virt-firmware: 23.11 -> 24.1.1
-Date: Sun, 14 Jan 2024 11:46:37 +0000
-Message-ID: <280075.merged.1705232797@nixpkgs.nixlore.dev>
-In-Reply-To: <280075@nixpkgs.nixlore.dev>
-References: <280075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] redis: 7.2.3 -> 7.2.4
+Date: Sun, 14 Jan 2024 12:02:47 +0000
+Message-ID: <280372.merged.1705233767@nixpkgs.nixlore.dev>
+In-Reply-To: <280372@nixpkgs.nixlore.dev>
+References: <280372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280075
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280372
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d57ca6508117b604029b3944526c51ebb61a209.
+Merged into staging-23.11 as 4d5cc57ae4c5ec87b18004ce4a07a7c5b672bea0.

@@ -1,38 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.ujson: 5.8.0 -> 5.9.0
-Date: Sun, 14 Jan 2024 11:01:13 +0000
-Message-ID: <280904.patch.4cdf63ef2c9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.unstructured-inference: 0.7.21 -> 0.7.24
+Date: Sun, 14 Jan 2024 11:01:14 +0000
+Message-ID: <280904.patch.9aa52eb5399f@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/4cdf63ef2c9f73e9701419ef9c2de2417907d338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/9aa52eb5399f47edd0a09052a863e00788694d73
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Unstructured-IO/unstructured-inference/blob/refs/tags/0.7.24/CHANGELOG.md
 ---
- pkgs/development/python-modules/ujson/default.nix | 4 ++--
+ .../python-modules/unstructured-inference/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ujson/default.nix b/pkgs/development/python-modules/ujson/default.nix
-index 7eb4e5e3814b..1dd98186e26f 100644
---- a/pkgs/development/python-modules/ujson/default.nix
-+++ b/pkgs/development/python-modules/ujson/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/unstructured-inference/default.nix b/pkgs/development/python-modules/unstructured-inference/default.nix
+index fe3ae5d9ccd3..82cda0652a51 100644
+--- a/pkgs/development/python-modules/unstructured-inference/default.nix
++++ b/pkgs/development/python-modules/unstructured-inference/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "ujson";
--  version = "5.8.0";
-+  version = "5.9.0";
+   pname = "unstructured-inference";
+-  version = "0.7.21";
++  version = "0.7.24";
    format = "setuptools";
-   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-eOMY3vSt6JikYbPZKnn5RB5+Dk0q1UGavtQzbXAsdCU=";
-+    hash = "sha256-icyS5z1VAbin9IV17rFK0nFWrQksLp/H48+UnwfnVTI=";
+   src = fetchFromGitHub {
+     owner = "Unstructured-IO";
+     repo = "unstructured-inference";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-EuLzQHtcAPNuKCrUXHPbgF5i3QDvst/XOZ9RcCck+N8=";
++    hash = "sha256-AxQHTUgE4CyiinT7HEh6fvbw+uVi7lKUgfOc1KZOezU=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''

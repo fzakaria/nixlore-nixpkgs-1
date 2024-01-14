@@ -1,17 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] catppuccin: add starship theme
-Date: Sun, 14 Jan 2024 22:38:44 +0000
-Message-ID: <280779.r1820313317@nixpkgs.nixlore.dev>
-In-Reply-To: <280779@nixpkgs.nixlore.dev>
-References: <280779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rotary-embedding-torch: add beartype
+Date: Sun, 14 Jan 2024 22:54:56 +0000
+Message-ID: <280721.merged.1705272896@nixpkgs.nixlore.dev>
+In-Reply-To: <280721@nixpkgs.nixlore.dev>
+References: <280721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280779#pullrequestreview-1820313317
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280721
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+Merged into master as e6dad6ee459aa3ee545503771895c63d5b5fc929.

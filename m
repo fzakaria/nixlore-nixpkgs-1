@@ -1,42 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] sigma-cli: 0.7.11 -> 1.0.0
+Subject: [PATCH 4/6] nixos/parsedmarc: use top-level parsedmarc package
 Date: Sun, 14 Jan 2024 14:18:13 +0000
-Message-ID: <280938.patch.d6d484ac1f46@nixpkgs.nixlore.dev>
-In-Reply-To: <280938@nixpkgs.nixlore.dev>
-References: <280938@nixpkgs.nixlore.dev>
+Message-ID: <280940.patch.1f670eeed324@nixpkgs.nixlore.dev>
+In-Reply-To: <280940@nixpkgs.nixlore.dev>
+References: <280940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938/commits/d6d484ac1f468e1498543711d60304507006d957
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940/commits/1f670eeed324218d7a9e6431aa9bfc244f27ff13
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/sigma-cli/compare/refs/tags/v0.7.11...v1.0.0
-
-Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v1.0.0
 ---
- pkgs/tools/security/sigma-cli/default.nix | 4 ++--
+ nixos/modules/services/monitoring/parsedmarc.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
-index 817f45995643..4f12607ff06a 100644
---- a/pkgs/tools/security/sigma-cli/default.nix
-+++ b/pkgs/tools/security/sigma-cli/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+index 9191a4a697e0..fa15e3b9e9c9 100644
+--- a/nixos/modules/services/monitoring/parsedmarc.nix
++++ b/nixos/modules/services/monitoring/parsedmarc.nix
+@@ -438,7 +438,7 @@ in
+             ];
+         dashboards.settings.providers = lib.mkIf cfg.provision.grafana.dashboard [{
+           name = "parsedmarc";
+-          options.path = "${pkgs.python3Packages.parsedmarc.dashboard}";
++          options.path = "${pkgs.parsedmarc.dashboard}";
+         }];
+       };
+     };
+@@ -530,7 +530,7 @@ in
+             MemoryDenyWriteExecute = true;
+             LockPersonality = true;
+             SystemCallArchitectures = "native";
+-            ExecStart = "${pkgs.python3Packages.parsedmarc}/bin/parsedmarc -c /run/parsedmarc/parsedmarc.ini";
++            ExecStart = "${lib.getExe pkgs.parsedmarc} -c /run/parsedmarc/parsedmarc.ini";
+           };
+         };
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "sigma-cli";
--  version = "0.7.11";
-+  version = "1.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "sigma-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cNrI+YWwLK9sgvVYPOcTXW29omVRqnhh/458FuaoODo=";
-+    hash = "sha256-TVsWGExs4diHoAhfbUs2q9Dh9xVr8WyDRMRhhAFpB8A=";
-   };
- 
-   postPatch = ''

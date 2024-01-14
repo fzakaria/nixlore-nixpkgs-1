@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aaxtomp3: fix eval for non-glibc targets
-Date: Sun, 14 Jan 2024 17:31:22 +0000
-Message-ID: <278044.merged.1705253482@nixpkgs.nixlore.dev>
-In-Reply-To: <278044@nixpkgs.nixlore.dev>
-References: <278044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zitadel: 2.40.3 -> 2.42.10, build fixes and cleanup
+Date: Sun, 14 Jan 2024 19:40:34 +0000
+Message-ID: <277643.c1891051910@nixpkgs.nixlore.dev>
+In-Reply-To: <277643@nixpkgs.nixlore.dev>
+References: <277643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278044
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277643#issuecomment-1891051910
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f47556950962ab1f9467f9f0482db4d737cc4629.
+> Putting this one in draft mode while I figure out the darwin failures for `protoc-gen-js`
+
+The current build doesn't build at the moment, so any merge would be a great help :)
+
+Thanks in advance.

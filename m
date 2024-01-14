@@ -1,40 +1,71 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] python3Packages.vcrpy: 5.1.0 -> 6.0.1
-Date: Sun, 14 Jan 2024 11:01:16 +0000
-Message-ID: <280904.patch.efd94b2461cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python3Packages.versioningit: 2.3.0 -> 3.0.0
+Date: Sun, 14 Jan 2024 11:01:17 +0000
+Message-ID: <280904.patch.3eb46bfc222e@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/efd94b2461cce76b7e9616dc904d66fc3971661d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/3eb46bfc222e9d7debe34318bab6c13bf64337e5
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kevin1024/vcrpy/releases/tag/v6.0.1
+https://versioningit.readthedocs.io/en/latest/changelog.html
 ---
- pkgs/development/python-modules/vcrpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/versioningit/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vcrpy/default.nix b/pkgs/development/python-modules/vcrpy/default.nix
-index fc4283766b52..c60d3310cda7 100644
---- a/pkgs/development/python-modules/vcrpy/default.nix
-+++ b/pkgs/development/python-modules/vcrpy/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/versioningit/default.nix b/pkgs/development/python-modules/versioningit/default.nix
+index b87ec1e1a9aa..9643f28e6dff 100644
+--- a/pkgs/development/python-modules/versioningit/default.nix
++++ b/pkgs/development/python-modules/versioningit/default.nix
+@@ -4,27 +4,27 @@
+ , fetchPypi
+ , importlib-metadata
+ , packaging
+-, setuptools
+ , tomli
+ , pytestCheckHook
+ , build
+ , hatchling
+ , pydantic
+ , pytest-mock
++, setuptools
+ , git
+ , mercurial
+ }:
  
  buildPythonPackage rec {
-   pname = "vcrpy";
--  version = "5.1.0";
-+  version = "6.0.1";
-   format = "setuptools";
+   pname = "versioningit";
+-  version = "2.3.0";
++  version = "3.0.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-u/FTLyYYoE8RvOKpmvOpZHoyyICVcpP/keCl8Ye2s9I=";
-+    hash = "sha256-ngI/7n+JK6oLvaL32nyKxRFlwcbjj/hohoOhKkvekng=";
+-    hash = "sha256-HQ1xz6PCvE+N+z1KFcFE64qmoJ2dqYkj1BCZSi74Juo=";
++    hash = "sha256-TjzkemQk2FCunlXhsTSgIOn8vLiVM48QfytcUdNMnBs=";
    };
  
+   postPatch = ''
+@@ -35,7 +35,7 @@ buildPythonPackage rec {
+   '';
+ 
+   nativeBuildInputs = [
+-    setuptools
++    hatchling
+   ];
+ 
    propagatedBuildInputs = [
+@@ -52,6 +52,7 @@ buildPythonPackage rec {
+     hatchling
+     pydantic
+     pytest-mock
++    setuptools
+     git
+     mercurial
+   ];

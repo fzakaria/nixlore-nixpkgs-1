@@ -1,52 +1,39 @@
 From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Sun, 14 Jan 2024 06:42:22 +0000
-Message-ID: <276050.c1890864145@nixpkgs.nixlore.dev>
-In-Reply-To: <276050@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 06:59:08 +0000
+Message-ID: <276050.rc1451668992@nixpkgs.nixlore.dev>
+In-Reply-To: <276050.rc1451649030@nixpkgs.nixlore.dev>
+References: <276050@nixpkgs.nixlore.dev> <276050.rc1451649030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1890864145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#discussion_r1451668992
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the macOS compilation issues in #280875, but some artifact hashes appear to be wrong. I am not entirely sure that the use of the version patch is enough to correctly set the artifact platform; it was never meant for that to begin with.
+> diff --git a/pkgs/development/compilers/flutter/update/update.py b/pkgs/development/compilers/flutter/update/update.py
+> @@ -0,0 +1,340 @@
+> [...]
+> +    code = load_code(
+> +        "get-pubspec-lock.nix",
+> +        flutter_compact_version=flutter_compact_version,
+> +        flutter_src=flutter_src)
+> +
+> +    stderr = nix_build_to_fail(code)
+> +
+> +    pattern = re.compile(r"For full logs, run '+(.+?)'\.\n")
 
-```
-┏━ 2 Errors: 
-┃ error: hash mismatch in fixed-output derivation '/nix/store/nlmys1hksch6y3mhcbd9wlmpigh216w0-flutter-artifacts-android-x86_64-darwin.drv':
-┃          specified: sha256-j8jstEE1RsTVHJbq6f6We0An+CyJz9JH/YClyNA4mwg=
-┃             got:    sha256-0FBI0CGMcxyttkzrdyjJlkGAjFd/yMuAQS3pDrNXZZw=
-┃ error: hash mismatch in fixed-output derivation '/nix/store/9zmspxfx323k13y127wmj9rszsd9rmpn-flutter-artifacts-universal-x86_64-darwin.drv':
-┃          specified: sha256-quSFKx7TZRJpK+4YDt5f9jwr7rZsSsaXMxhJ8vIcczQ=
-┃             got:    sha256-Qwf12gMqrW5nDC9Is08oxWTbKMptRQRAIb58JETq3xA=
-┣━ Dependency Graph:
-┃    ┌─ ✔ flutter-artifacts-macos-x86_64-darwin ⏱ 38s
-┃    ├─ ✔ flutter-artifacts-ios-x86_64-darwin ⏱ 56s
-┃    │  ┌─ ⚠ flutter-artifacts-android-x86_64-darwin failed with hash mismatch after ⏱ 1m35s
-┃    ├─ ⏸ flutter-artifacts-android-x86_64-darwin
-┃    │  ┌─ ⚠ flutter-artifacts-universal-x86_64-darwin failed with hash mismatch after ⏱ 58s
-┃    ├─ ⏸ flutter-artifacts-universal-x86_64-darwin
-┃    │  ┌─ ✔ flutter-artifacts-web-x86_64-darwin ⏱ 33s
-┃    ├─ ✔ flutter-artifacts-web-x86_64-darwin ⏱ 27s
-┃ ┌─ ⏸ flutter-cache-dir
-┃ ⏸ flutter-wrapped-3.16.7-sdk-links
-┣━━━ Builds         
-┗━ ∑ ⏵ 0 │ ✔ 4 │ ⏸ 4 │ ⚠ Exited after 2 build failures at 22:41:35 after 1m49s
-```
+> You need to call `nix log <derivation's .drv file>. Which I don't know of another way to get aside from getting it from the user messages.
 
-```
---- /nix/store/ik96y9b15zcaj13acq1xgszrxx7jwp1j-flutter-artifacts-universal-x86_64-darwin
-+++ /nix/store/i6zj3ll0jd5m2yzvqpyz0ihc3ddalsay-flutter-artifacts-universal-x86_64-darwin
-│   --- /nix/store/ik96y9b15zcaj13acq1xgszrxx7jwp1j-flutter-artifacts-universal-x86_64-darwin/artifacts
-├── +++ /nix/store/i6zj3ll0jd5m2yzvqpyz0ihc3ddalsay-flutter-artifacts-universal-x86_64-darwin/artifacts
-│ │   --- /nix/store/ik96y9b15zcaj13acq1xgszrxx7jwp1j-flutter-artifacts-universal-x86_64-darwin/artifacts/engine
-│ ├── +++ /nix/store/i6zj3ll0jd5m2yzvqpyz0ihc3ddalsay-flutter-artifacts-universal-x86_64-darwin/artifacts/engine
-│ │ ├── file list
-│ │ │ @@ -1,2 +1,2 @@
-│ │ │  common
-│ │ │ -linux-x64
-│ │ │ +darwin-x64
-```
+`nix-instantiate` should do it - instead of `nix-build`, use `nix-instantiate`, grab the `.drv` path, build it with `nix-store --realise`, and check the logs with `nix log`.
+
+> Does this comment for a stable api also apply to the got: <hash> messages this script is parsing? Since I don't know of another way of getting it and it's what other update script/tools also do.
+
+I suppose it does, but I don't know any other way either.
+
+> Not sure if these are good reasons, but if we can get pubspec.lock from the tarball I think that is the preferable way.. What do you think?
+
+The tarball is more of a last resort as it has the potential to download quite a lot.
+
+I'm thinking, when you use a blank hash and it spits out the real one, it still keeps that output in the store, right? Because when you rebuild with the right hash it's instant. So I wonder if we can make the FOD output the `pubspec.lock`. and use the hash from the error message to obtain the true output path. Then we can just copy the `pubspec.lock` from there.

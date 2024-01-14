@@ -1,30 +1,19 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.flask-caching: disable more tests on darwin
-Date: Sun, 14 Jan 2024 10:02:36 +0000
-Message-ID: <280896.patch.3d0a1fef9f6a@nixpkgs.nixlore.dev>
-In-Reply-To: <280896@nixpkgs.nixlore.dev>
-References: <280896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.0.1 -> 2.0.2
+Date: Sun, 14 Jan 2024 10:03:56 +0000
+Message-ID: <280571.r1820193400@nixpkgs.nixlore.dev>
+In-Reply-To: <280571@nixpkgs.nixlore.dev>
+References: <280571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280896/commits/3d0a1fef9f6a0d128dd7d8bef83f340cad83ab0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280571#pullrequestreview-1820193400
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flask-caching/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/flask-caching/default.nix b/pkgs/development/python-modules/flask-caching/default.nix
-index 4d4dfb952241..e9b1e3643bdb 100644
---- a/pkgs/development/python-modules/flask-caching/default.nix
-+++ b/pkgs/development/python-modules/flask-caching/default.nix
-@@ -47,6 +47,7 @@ buildPythonPackage rec {
-     "Memcache"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # ignore flaky test
-+    "test_cache_timeout_dynamic"
-     "test_cached_view_class"
-   ];
- 
+The diff looks good to me, *ausweisapp* builds and runs smoothly.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

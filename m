@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bluez-alsa: cleanup
-Date: Sun, 14 Jan 2024 13:26:21 +0000
-Message-ID: <277332.merged.1705238781@nixpkgs.nixlore.dev>
-In-Reply-To: <277332@nixpkgs.nixlore.dev>
-References: <277332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/prowlarr: check for folder existence
+Date: Sun, 14 Jan 2024 13:39:27 +0000
+Message-ID: <277501.merged.1705239567@nixpkgs.nixlore.dev>
+In-Reply-To: <277501@nixpkgs.nixlore.dev>
+References: <277501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277332
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277501
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8a7fb08dca24a748da75196ff30b693abebaa9.
+Merged into master as 99f4714039e639c6d2dcc0e7f71a6f258c5686bf.

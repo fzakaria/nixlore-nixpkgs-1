@@ -1,29 +1,29 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pinentry-rofi: add 'meta.mainProgram'
-Date: Sun, 14 Jan 2024 17:33:38 +0000
-Message-ID: <280982.patch.1a76b6cc783c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pinentry_mac: add 'meta.mainProgram'
+Date: Sun, 14 Jan 2024 17:33:39 +0000
+Message-ID: <280982.patch.ec836290b03a@nixpkgs.nixlore.dev>
 In-Reply-To: <280982@nixpkgs.nixlore.dev>
 References: <280982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280982/commits/1a76b6cc783c01157372e31fbb768a767e5f7580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280982/commits/ec836290b03ac2eef0e083720a6186894c89ffeb
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/pinentry-rofi/default.nix | 1 +
+ pkgs/tools/security/pinentry/mac.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/pinentry-rofi/default.nix b/pkgs/tools/security/pinentry-rofi/default.nix
-index a7f92818b8b7..e0fffff7cedf 100644
---- a/pkgs/tools/security/pinentry-rofi/default.nix
-+++ b/pkgs/tools/security/pinentry-rofi/default.nix
-@@ -37,5 +37,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Plus;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ seqizz ];
-+    mainProgram = "pinentry-rofi";
+diff --git a/pkgs/tools/security/pinentry/mac.nix b/pkgs/tools/security/pinentry/mac.nix
+index d824a816dc90..4620aedecc75 100644
+--- a/pkgs/tools/security/pinentry/mac.nix
++++ b/pkgs/tools/security/pinentry/mac.nix
+@@ -85,5 +85,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl2Plus;
+     homepage = "https://github.com/GPGTools/pinentry-mac";
+     platforms = lib.platforms.darwin;
++    mainProgram = passthru.binaryPath;
    };
  }

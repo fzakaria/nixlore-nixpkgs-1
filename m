@@ -1,26 +1,21 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
-Date: Sun, 14 Jan 2024 23:40:35 +0000
-Message-ID: <281001.rc1451826323@nixpkgs.nixlore.dev>
-In-Reply-To: <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
-References: <281001@nixpkgs.nixlore.dev> <281001.patch.3cb78237388c@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: poetry
+Date: Sun, 14 Jan 2024 23:41:16 +0000
+Message-ID: <281034.c1891113369@nixpkgs.nixlore.dev>
+In-Reply-To: <281034@nixpkgs.nixlore.dev>
+References: <281034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001#discussion_r1451826323
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281034#issuecomment-1891113369
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -501,6 +517,13 @@ in
->          ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
->  
->        sieve.globalExtensions = optional (cfg.sieve.pipeBins != []) "vnd.dovecot.pipe";
-> +
-> +      pluginSettings = lib.mapAttrs (n: lib.mkDefault) ({
-> +        sieve_plugins = concatStringsSep " "cfg.sieve.plugins;
+> This seems to have been already fixed on master
 
-```suggestion
-        sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
-```
+#280522, to be precise.
+
+Workaround: `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/48eaf250701d20017dfbd8cde3bcf53226910605.tar.gz --packages poetry`
+
+Closing.

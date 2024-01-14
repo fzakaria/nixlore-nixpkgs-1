@@ -1,20 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.soco: 0.30.1 -> 0.30.2
-Date: Sun, 14 Jan 2024 16:44:25 +0000
-Message-ID: <280964.c1891001591@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 16:44:31 +0000
+Message-ID: <280964.c1891001608@nixpkgs.nixlore.dev>
 In-Reply-To: <280964@nixpkgs.nixlore.dev>
 References: <280964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280964#issuecomment-1891001591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280964#issuecomment-1891001608
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280964` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280964` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  23 packages built:
+  8 packages failed to build:
 
 - beets
 - beets-unstable
@@ -24,7 +24,9 @@ Result of `nixpkgs-review pr 280964` run on x86_64-linux [1](https://github.com/
 - beets.dist
 - beets.doc
 - beets.man
-- home-assistant-component-tests.sonos
+
+  14 packages built:
+
 - mkchromecast
 - mkchromecast.dist
 - python311Packages.soco

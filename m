@@ -1,56 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest-django: drop pytest-xdist
-Date: Sun, 14 Jan 2024 23:48:40 +0000
-Message-ID: <281041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest-django: drop pytest-xdist
+Date: Sun, 14 Jan 2024 23:48:41 +0000
+Message-ID: <281041.patch.3327390efee9@nixpkgs.nixlore.dev>
+In-Reply-To: <281041@nixpkgs.nixlore.dev>
+References: <281041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281041/commits/3327390efee9dee3b016ecabb0cb26dc52c8f59f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 A handful of tests fails because of this.
-One of the errors is: django.db.utils.OperationalError: no such table: app_item which suggests that the tests in general don't work in parallel.
+One of the errors is: django.db.utils.OperationalError: no such table: app_item
+which suggests that the tests in general don't work in parallel.
 
 I don't think that worked since 843ea199a316541433f9de059da8257f1722acc2
 
 see also issue tracker https://github.com/pytest-dev/pytest-django/issues/867
-
-more complete log https://gist.github.com/SuperSandro2000/a6749da88b713e9d260533785081b2b5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/pytest-django/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281041
-base-commit: 5614bd58587f1337aca11d7b2bdfcca4ca44fccc
+diff --git a/pkgs/development/python-modules/pytest-django/default.nix b/pkgs/development/python-modules/pytest-django/default.nix
+index a9c8743badf8..a7f2e38f3362 100644
+--- a/pkgs/development/python-modules/pytest-django/default.nix
++++ b/pkgs/development/python-modules/pytest-django/default.nix
+@@ -7,7 +7,6 @@
+ , django-configurations
+ , pytest
+ , pytestCheckHook
+-, pytest-xdist
+ }:
+ buildPythonPackage rec {
+   pname = "pytest-django";
+@@ -35,7 +34,6 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     django-configurations
+     pytestCheckHook
+-    pytest-xdist
+   ];
+ 
+   preCheck = ''

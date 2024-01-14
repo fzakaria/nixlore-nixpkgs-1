@@ -1,35 +1,15 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folks: disable checks
-Date: Sun, 14 Jan 2024 11:12:54 +0000
-Message-ID: <280909.patch.f5dfc9716403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folks: disable checks
+Date: Sun, 14 Jan 2024 11:13:47 +0000
+Message-ID: <280909.c1890921242@nixpkgs.nixlore.dev>
 In-Reply-To: <280909@nixpkgs.nixlore.dev>
 References: <280909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280909/commits/f5dfc9716403cb950f3bdb50de77cf4249b045b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280909#issuecomment-1890921242
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-checks were re-enabled in #279843 / 10dad205777ae16ca27c336142e649295ec14978
-but inconsistent timeouts still occur
----
- pkgs/development/libraries/folks/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/folks/default.nix b/pkgs/development/libraries/folks/default.nix
-index 582a05d2ea85..a169f01fb543 100644
---- a/pkgs/development/libraries/folks/default.nix
-+++ b/pkgs/development/libraries/folks/default.nix
-@@ -86,7 +86,9 @@ stdenv.mkDerivation rec {
-   # ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
- 
--  doCheck = stdenv.isLinux;
-+  # Checks last re-enabled in https://github.com/NixOS/nixpkgs/pull/279843, but timeouts in tests still
-+  # occur inconsistently
-+  doCheck = false;
- 
-   # Prevents e-d-s add-contacts-stress-test from timing out
-   checkPhase = ''
+I'd rather fix it but since the timeouts are extremely random I've not had the time to put together something for reproing this yet.

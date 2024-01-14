@@ -1,36 +1,37 @@
 From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] risor: unpin go
-Date: Sun, 14 Jan 2024 00:30:53 +0000
-Message-ID: <280843.patch.266037332c06@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] turso-cli: unpin go
+Date: Sun, 14 Jan 2024 00:30:54 +0000
+Message-ID: <280843.patch.9d75411f78f6@nixpkgs.nixlore.dev>
 In-Reply-To: <280843@nixpkgs.nixlore.dev>
 References: <280843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280843/commits/266037332c067bf3f44b81b8aeebe19d8525735f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280843/commits/9d75411f78f61defe79ed669837696167a848fed
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/risor/default.nix | 4 ++--
+ pkgs/development/tools/turso-cli/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/risor/default.nix b/pkgs/development/interpreters/risor/default.nix
-index 1408b196f4a3..9798c6fdefaf 100644
---- a/pkgs/development/interpreters/risor/default.nix
-+++ b/pkgs/development/interpreters/risor/default.nix
-@@ -1,11 +1,11 @@
- { lib
--, buildGo121Module
-+, buildGoModule
- , fetchFromGitHub
- , testers
- , risor
+diff --git a/pkgs/development/tools/turso-cli/default.nix b/pkgs/development/tools/turso-cli/default.nix
+index 1aacba1646b8..e115ec44533b 100644
+--- a/pkgs/development/tools/turso-cli/default.nix
++++ b/pkgs/development/tools/turso-cli/default.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   stdenv,
+-  buildGo121Module,
++  buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+   nix-update-script,
  }:
- 
 -buildGo121Module rec {
 +buildGoModule rec {
-   pname = "risor";
-   version = "1.1.2";
+   pname = "turso-cli";
+   version = "0.87.8";
  

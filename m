@@ -1,23 +1,32 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyqt5-multimedia: rename from pyqt5_with_qtmultimedia
-Date: Sun, 14 Jan 2024 20:54:03 +0000
-Message-ID: <279394.rc1451801539@nixpkgs.nixlore.dev>
-In-Reply-To: <279394.rc1451795538@nixpkgs.nixlore.dev>
-References: <279394@nixpkgs.nixlore.dev> <279394.rc1451795538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2023.12.35 -> 2024.1.11 rebrand from rtx
+Date: Sun, 14 Jan 2024 20:56:11 +0000
+Message-ID: <279158.c1891069817@nixpkgs.nixlore.dev>
+In-Reply-To: <279158@nixpkgs.nixlore.dev>
+References: <279158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279394#discussion_r1451801539
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279158#issuecomment-1891069817
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -11013,7 +11013,7 @@ self: super: with self; {
->  
->    pyqt5-sip = callPackage ../development/python-modules/pyqt/sip.nix { };
->  
-> -  pyqt5_with_qtmultimedia = self.pyqt5.override {
-> +  pyqt5-multimedia = self.pyqt5.override {
+# Reviewed points
 
-yes we can decide how to name this one. I am not a fan to include `with`/`without`/... in names.
+Result of `nixpkgs-review pr 279158` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mise
+
+- [X] package name fits guidelines
+- [X] package version fits guidelines
+- [X] package builds on x86_64-linux
+- [X] executables tested on x86_64-linux
+- [X] all depending packages build
+- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+	- N/A: No patches are applied
+- [ ] patches that are remotely available are fetched rather than vendored
+	- N/A: No patches are applied
+- [X] package rename ensures an addition of the old name to `pkgs/top-level/aliases.nix`

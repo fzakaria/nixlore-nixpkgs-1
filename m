@@ -1,15 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: 2.7.5 -> 2.8
-Date: Sun, 14 Jan 2024 13:13:47 +0000
-Message-ID: <278432.merged.1705238027@nixpkgs.nixlore.dev>
-In-Reply-To: <278432@nixpkgs.nixlore.dev>
-References: <278432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-fcitx5: init at 2022-10-05
+Date: Sun, 14 Jan 2024 19:47:35 +0000
+Message-ID: <278312.r1820291182@nixpkgs.nixlore.dev>
+In-Reply-To: <278312@nixpkgs.nixlore.dev>
+References: <278312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278432
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278312#pullrequestreview-1820291182
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0f337d1812d6dfbc933cc109a03ee9853683cb7.
+Approved.
+
+Result of `nixpkgs-review pr 278312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- catppuccin-fcitx5
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

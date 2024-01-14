@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Sun, 14 Jan 2024 21:22:43 +0000
-Message-ID: <276866.rc1451805488@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 21:31:42 +0000
+Message-ID: <276866.rc1451806676@nixpkgs.nixlore.dev>
 In-Reply-To: <276866.rc1450710497@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev> <276866.rc1450710497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1451805488
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1451806676
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +          (name: job: "d /var/lib/bupstash/send-logs/${name} 0700 ${job.user} ${job.group} - -")
 > +          cfg.jobs;
 
-After some more research, it is tied to the call to `sqlite3_open_v2` inside rusqlite, so it might be hard to fix upstream
+Just setting `environment.HOME = "/var/lib/bupstash"` should solve this.
+
+> --send-log PATH
+>
+>    Path to the send log file, defaults to one of the following, in order, provided the appropriate environment variables are set, $BUPSTASH_SEND_LOG, $XDG_CACHE_HOME/.cache/bupstash/bupstash.sendlog or $HOME/.cache/bupstash/bupstash.sendlog.
+
+https://bupstash.io/doc/man/bupstash-put.html

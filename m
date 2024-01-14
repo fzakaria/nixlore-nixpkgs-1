@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-crontab: disable failing test
-Date: Sun, 14 Jan 2024 23:22:06 +0000
-Message-ID: <280766.rc1451823323@nixpkgs.nixlore.dev>
-In-Reply-To: <280766.rc1451663859@nixpkgs.nixlore.dev>
-References: <280766@nixpkgs.nixlore.dev> <280766.rc1451663859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
+Date: Sun, 14 Jan 2024 23:30:05 +0000
+Message-ID: <280940.c1891110348@nixpkgs.nixlore.dev>
+In-Reply-To: <280940@nixpkgs.nixlore.dev>
+References: <280940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280766#discussion_r1451823323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#issuecomment-1891110348
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
-> @@ -37,6 +37,8 @@ buildPythonPackage rec {
->      "test_03_usage"
->      # AssertionError: 4 != 0
->      "test_19_frequency_at_month"
-> +    # AssertionError: 48 != 24
+The backporting of the package fix is needed indeed :/
 
-Comment updated, thanks.
+Parsedmarc tests on `release-23.11` do also fail with `ModuleNotFoundError: No module named 'elastic_transport'`.

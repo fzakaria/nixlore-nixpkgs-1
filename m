@@ -1,17 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folks: Really disable tests
-Date: Sun, 14 Jan 2024 15:17:32 +0000
-Message-ID: <280946.c1890980404@nixpkgs.nixlore.dev>
-In-Reply-To: <280946@nixpkgs.nixlore.dev>
-References: <280946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-23.11] Electron updates
+Date: Sun, 14 Jan 2024 15:18:38 +0000
+Message-ID: <280838.merged.1705245518@nixpkgs.nixlore.dev>
+In-Reply-To: <280838@nixpkgs.nixlore.dev>
+References: <280838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280946#issuecomment-1890980404
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280838
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (I wonder if we want to replace ${finalAttrs.pname} with fixed string folks here)
-
-Okay I will do it, it is very related to this PR since `finalAttrs` is not `rec` :upside_down_face: -- https://github.com/NixOS/nixpkgs/pull/280953
+Merged into release-23.11 as 3b12004226274149838c7725988e120ab7b5b9dc.

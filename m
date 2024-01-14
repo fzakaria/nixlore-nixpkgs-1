@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mcaselector: add missing wrapGAppsHook
-Date: Sun, 14 Jan 2024 10:41:01 +0000
-Message-ID: <280536.c1890913928@nixpkgs.nixlore.dev>
-In-Reply-To: <280536@nixpkgs.nixlore.dev>
-References: <280536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.virt-firmware: 23.11 -> 24.1.1
+Date: Sun, 14 Jan 2024 11:45:51 +0000
+Message-ID: <280075.r1820212889@nixpkgs.nixlore.dev>
+In-Reply-To: <280075@nixpkgs.nixlore.dev>
+References: <280075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280536#issuecomment-1890913928
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280075#pullrequestreview-1820212889
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, interestingly enough, I didn't need this hook on my system. Though from what I can tell, Java uses the portal to open the dialog in my environment
+Approved.
+
+Reviewed-by: lheckemann <lheckemann@users.noreply.github.com>

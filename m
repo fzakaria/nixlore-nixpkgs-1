@@ -1,19 +1,17 @@
-From: "Freax13" <Freax13@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gef: 2023.08 -> 2024.01
-Date: Sun, 14 Jan 2024 08:34:21 +0000
-Message-ID: <280603.r1820177100@nixpkgs.nixlore.dev>
-In-Reply-To: <280603@nixpkgs.nixlore.dev>
-References: <280603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-vite: 3.0.1 -> 3.0.2
+Date: Sun, 14 Jan 2024 08:35:25 +0000
+Message-ID: <280877.r1820177359@nixpkgs.nixlore.dev>
+In-Reply-To: <280877@nixpkgs.nixlore.dev>
+References: <280877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280603#pullrequestreview-1820177100
-X-GitHub-Login: Freax13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280877#pullrequestreview-1820177359
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me, thanks!
-
-Reviewed-by: Freax13 <Freax13@users.noreply.github.com>
+Reviewed-by: sephii <sephii@users.noreply.github.com>

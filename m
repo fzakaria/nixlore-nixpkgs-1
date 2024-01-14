@@ -1,153 +1,211 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
-Date: Sun, 14 Jan 2024 20:10:09 +0000
-Message-ID: <281001@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/mail/dovecot2: re-introduce extra settings and rename `sieveScripts`
+Date: Sun, 14 Jan 2024 20:10:10 +0000
+Message-ID: <281001.patch.caf9e51e0f83@nixpkgs.nixlore.dev>
+In-Reply-To: <281001@nixpkgs.nixlore.dev>
+References: <281001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281001/commits/caf9e51e0f836a14f34acafef3cde2e608f15f33
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/275031 introduced structured configuration for the dovecot2 sieve plugin, by doing so, it broke SNM configuration doing Sieve configurations.
-
-I also made `imapsieve.mailbox.*.causes` a list instead of an element.
-
-I introduced a warning mechanism to give help to users who may have used `extraConfig` and will have it explode on them.
+https://github.com/NixOS/nixpkgs/pull/275031 introduced structured configuration
+for the dovecot2 sieve plugin, by doing so, it broke SNM configuration doing Sieve configurations.
 
 This attempts to fix up the public API to make it possible for SNM to pick up the pieces.
-
-Here's patch for SNM, GitLab is too broken for me to open a PR over there:
-```patch
-From a15c4eef88d126ea9d02efbfbfdfd0fcbf9a9976 Mon Sep 17 00:00:00 2001
-From: Raito Bezarius <masterancpp@gmail.com>
-Date: Sun, 14 Jan 2024 20:55:20 +0100
-Subject: [PATCH] dovecot: support new `sieve` API in nixpkgs
-
-Since https://github.com/NixOS/nixpkgs/pull/275031 things have became more structured
-when it comes to the sieve plugin.
-
-Relies on https://github.com/NixOS/nixpkgs/pull/281001 for full
-features.
 ---
- mail-server/dovecot.nix | 50 +++++++++++++++++++++--------------------
- 1 file changed, 26 insertions(+), 24 deletions(-)
+ nixos/modules/services/mail/dovecot.nix | 89 +++++++++++++++++++------
+ 1 file changed, 69 insertions(+), 20 deletions(-)
 
-diff --git a/mail-server/dovecot.nix b/mail-server/dovecot.nix
-index 7d73ee2..3e5f9fb 100644
---- a/mail-server/dovecot.nix
-+++ b/mail-server/dovecot.nix
-@@ -175,8 +175,14 @@ in
-       mailPlugins.globally.enable = lib.optionals cfg.fullTextSearch.enable [ "fts" "fts_xapian" ];
-       protocols = lib.optional cfg.enableManageSieve "sieve";
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index 25c7017a1d25..13f3e337cec2 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -4,7 +4,8 @@ let
+   inherit (lib) any attrValues concatMapStringsSep concatStrings
+     concatStringsSep flatten imap1 isList literalExpression mapAttrsToList
+     mkEnableOption mkIf mkOption mkRemovedOptionModule optional optionalAttrs
+-    optionalString singleton types;
++    optionalString singleton types mkRenamedOptionModule nameValuePair
++    mapAttrs' listToAttrs;
  
--      sieveScripts = {
--        after = builtins.toFile "spam.sieve" ''
-+      pluginSettings = {
-+        sieve = "file:${cfg.sieveDirectory}/%u/scripts;active=${cfg.sieveDirectory}/%u/active.sieve";
-+        sieve_default = "file:${cfg.sieveDirectory}/%u/default.sieve";
-+        sieve_default_name = "default";
-+      };
-+
-+      sieve = {
-+        scripts.after = builtins.toFile "spam.sieve" ''
-           require "fileinto";
+   cfg = config.services.dovecot2;
+   dovecotPkg = pkgs.dovecot;
+@@ -12,6 +13,30 @@ let
+   baseDir = "/run/dovecot2";
+   stateDir = "/var/lib/dovecot";
  
-           if header :is "X-Spam" "Yes" {
-@@ -184,8 +190,26 @@ in
-               stop;
-           }
-         '';
++  sieveScriptSettings = mapAttrs' (to: from: nameValuePair "sieve_${to}" "${stateDir}/sieve/${from}") cfg.sieve.scripts;
++  imapSieveMailboxSettings = listToAttrs (flatten (imap1 (idx: el:
++    singleton {
++      name = "imapsieve_mailbox${toString idx}_name";
++      value = el.name;
++    } ++ optional (el.from != null) {
++      name = "imapsieve_mailbox${toString idx}_from";
++      value = el.from;
++    } ++ optional (el.causes != []) {
++      name = "imapsieve_mailbox${toString idx}_causes";
++      value = concatStringsSep "," el.causes;
++    } ++ optional (el.before != null) {
++      name = "imapsieve_mailbox${toString idx}_before";
++      value = "file:${stateDir}/imapsieve/before/${baseNameOf el.before}";
++    } ++ optional (el.after != null) {
++      name = "imapsieve_mailbox${toString idx}_after";
++      value = "file:${stateDir}/imapsieve/after/${baseNameOf el.after}";
++    }
++  ) cfg.imapsieve.mailbox));
++  sievePipeBinScriptDirectory = pkgs.linkFarm "sieve-pipe-bins" (map (el: {
++      name = builtins.unsafeDiscardStringContext (baseNameOf el);
++      path = el;
++  }) cfg.sieve.pipeBins);
 +
-+        pipeBins = [
-+          pipeBin
-+        ];
+   dovecotConf = concatStrings [
+     ''
+       base_dir = ${baseDir}
+@@ -77,14 +102,6 @@ let
+       ''
+     )
+ 
+-    (
+-      optionalString (cfg.sieveScripts != {}) ''
+-        plugin {
+-          ${concatStringsSep "\n" (mapAttrsToList (to: from: "sieve_${to} = ${stateDir}/sieve/${to}") cfg.sieveScripts)}
+-        }
+-      ''
+-    )
+-
+     (
+       optionalString (cfg.mailboxes != {}) ''
+         namespace inbox {
+@@ -116,11 +133,16 @@ let
+       ''
+     )
+ 
++    # General plugin settings:
++    # - sieve is mostly generated here, refer to `pluginSettings` to follow
++    # the control flow.
+     ''
+       plugin {
++        ${concatStringsSep "\n" (mapAttrsToList (to: from: "sieve_${to} = ${stateDir}/sieve/${to}") cfg.sieve.scripts)}
+         sieve_plugins = ${concatStringsSep " " cfg.sieve.plugins}
+         sieve_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions)}
+         sieve_global_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions)}
++        ${concatStringsSep "\n" (mapAttrsToList (key: value: "${key} = ${value}") cfg.sieve.extraPluginSettings)}
+     ''
+     (optionalString (cfg.imapsieve.mailbox != []) ''
+       ${
+@@ -199,6 +221,7 @@ in
+ {
+   imports = [
+     (mkRemovedOptionModule [ "services" "dovecot2" "package" ] "")
++    (mkRenamedOptionModule [ "services" "dovecot2" "sieveScripts" ] [ "services" "dovecot2" "sieve" "scripts" ])
+   ];
+ 
+   options.services.dovecot2 = {
+@@ -337,12 +360,6 @@ in
+ 
+     enableDHE = mkEnableOption (lib.mdDoc "ssl_dh and generation of primes for the key exchange") // { default = true; };
+ 
+-    sieveScripts = mkOption {
+-      type = types.attrsOf types.path;
+-      default = {};
+-      description = lib.mdDoc "Sieve scripts to be executed. Key is a sequence, e.g. 'before2', 'after' etc.";
+-    };
+-
+     showPAMFailure = mkEnableOption (lib.mdDoc "showing the PAM failure message on authentication error (useful for OTPW)");
+ 
+     mailboxes = mkOption {
+@@ -376,6 +393,26 @@ in
+       description = lib.mdDoc "Quota limit for the user in bytes. Supports suffixes b, k, M, G, T and %.";
+     };
+ 
++
++    pluginSettings = mkOption {
++      # types.str does not coerce from packages, like `sievePipeBinScriptDirectory`.
++      type = types.attrsOf (types.oneOf [ types.str types.package ]);
++      default = {};
++      example = literalExpression ''
++        {
++          sieve = "file:~/sieve;active=~/.dovecot.sieve";
++        }
++      '';
++      description = ''
++        Plugin settings for dovecot in general, e.g. `sieve`, `sieve_default`, etc.
++
++        Some of the other knobs of this module will influence by default the plugin settings, but you
++        can still override any plugin settings.
++
++        If you override a plugin setting, its value is cleared and you have to copy over the defaults.
++      '';
++    };
++
+     imapsieve.mailbox = mkOption {
+       default = [];
+       description = "Configure Sieve filtering rules on IMAP actions";
+@@ -462,6 +499,12 @@ in
+         type = types.listOf types.str;
        };
  
-+      imapsieve.mailbox = [
-+        {
-+          name = junkMailboxName;
-+          causes = [ "COPY" "APPEND" ];
-+          before = "${stateDir}/imap_sieve/report-spam.sieve";
-+        }
-+        {
-+          name = "*";
-+          from = junkMailboxName;
-+          causes = [ "COPY" ];
-+          before = "${stateDir}/imap_sieve/report-ham.sieve";
-+        }
-+      ];
++      scripts = mkOption {
++        type = types.attrsOf types.path;
++        default = {};
++        description = lib.mdDoc "Sieve scripts to be executed. Key is a sequence, e.g. 'before2', 'after' etc.";
++      };
 +
-       mailboxes = cfg.mailboxes;
+       pipeBins = mkOption {
+         default = [];
+         example = literalExpression ''
+@@ -476,7 +519,6 @@ in
+     };
+   };
  
-       extraConfig = ''
-@@ -307,28 +331,6 @@ in
-           inbox = yes
-         }
+-
+   config = mkIf cfg.enable {
+     security.pam.services.dovecot2 = mkIf cfg.enablePAM {};
  
--        plugin {
--          sieve_plugins = sieve_imapsieve sieve_extprograms
--          sieve = file:${cfg.sieveDirectory}/%u/scripts;active=${cfg.sieveDirectory}/%u/active.sieve
--          sieve_default = file:${cfg.sieveDirectory}/%u/default.sieve
--          sieve_default_name = default
--
--          # From elsewhere to Spam folder
--          imapsieve_mailbox1_name = ${junkMailboxName}
--          imapsieve_mailbox1_causes = COPY,APPEND
--          imapsieve_mailbox1_before = file:${stateDir}/imap_sieve/report-spam.sieve
--
--          # From Spam folder to elsewhere
--          imapsieve_mailbox2_name = *
--          imapsieve_mailbox2_from = ${junkMailboxName}
--          imapsieve_mailbox2_causes = COPY
--          imapsieve_mailbox2_before = file:${stateDir}/imap_sieve/report-ham.sieve
--
--          sieve_pipe_bin_dir = ${pipeBin}/pipe/bin
--
--          sieve_global_extensions = +vnd.dovecot.pipe +vnd.dovecot.environment
--        }
--
-         ${lib.optionalString cfg.fullTextSearch.enable ''
-         plugin {
-           plugin = fts fts_xapian
--- 
-2.43.0
-```
-I also needed to add `services.dovecot2.sieve.extensions = [ "fileinto" ];`, I'm not sure why.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281001
-base-commit: 875cce1e7225f3bb4a7947eb2df59d11fb300f9e
+@@ -501,6 +543,13 @@ in
+         ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
+ 
+       sieve.globalExtensions = optional (cfg.sieve.pipeBins != []) "vnd.dovecot.pipe";
++
++      pluginSettings = lib.mapAttrs (n: lib.mkDefault) ({
++        sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
++        sieve_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions);
++        sieve_global_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions);
++        sieve_pipe_bin_dir = sievePipeBinScriptDirectory;
++      } // sieveScriptSettings // imapSieveMailboxSettings);
+     };
+ 
+     users.users = {
+@@ -556,7 +605,7 @@ in
+       # the source file and Dovecot won't try to compile it.
+       preStart = ''
+         rm -rf ${stateDir}/sieve ${stateDir}/imapsieve
+-      '' + optionalString (cfg.sieveScripts != {}) ''
++      '' + optionalString (cfg.sieve.scripts != {}) ''
+         mkdir -p ${stateDir}/sieve
+         ${concatStringsSep "\n" (
+         mapAttrsToList (
+@@ -569,7 +618,7 @@ in
+             fi
+             ${pkgs.dovecot_pigeonhole}/bin/sievec '${stateDir}/sieve/${to}'
+           ''
+-        ) cfg.sieveScripts
++        ) cfg.sieve.scripts
+       )}
+         chown -R '${cfg.mailUser}:${cfg.mailGroup}' '${stateDir}/sieve'
+       ''
+@@ -615,8 +664,8 @@ in
+         message = "dovecot is configured with showPAMFailure while enablePAM is disabled";
+       }
+       {
+-        assertion = cfg.sieveScripts != {} -> (cfg.mailUser != null && cfg.mailGroup != null);
+-        message = "dovecot requires mailUser and mailGroup to be set when sieveScripts is set";
++        assertion = cfg.sieve.scripts != {} -> (cfg.mailUser != null && cfg.mailGroup != null);
++        message = "dovecot requires mailUser and mailGroup to be set when `sieve.scripts` is set";
+       }
+     ];
+ 

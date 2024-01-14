@@ -1,33 +1,20 @@
-From: "lxsymington" <lxsymington@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: VSCode JS Debug
-Date: Sun, 14 Jan 2024 22:31:39 +0000
-Message-ID: <281031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] outline: 0.73.1 -> 0.74.0
+Date: Sun, 14 Jan 2024 22:31:44 +0000
+Message-ID: <281032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281031
-X-GitHub-Login: lxsymington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281032
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-23.11`, triggered by a label in #275007.
 
-A DAP-based JS debugger built for VSCode. Can be built standalone and used with other editors that support the Debug Adapter Protocol. Supercedes https://github.com/microsoft/vscode-node-debug.
-
-For example used standalone in Neovim via https://github.com/mfussenegger/nvim-dap-vscode-js
-
-**Metadata**
-
-* homepage URL: https://github.com/microsoft/vscode-js-debug
-* source URL: https://github.com/microsoft/vscode-js-debug
-* license: mit
-* platforms: unix, linux, darwin
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281031
+GitHub: https://github.com/NixOS/nixpkgs/pull/281032
+base-commit: 38bc33ee470f11ce5f57a697893a86c8e1ccbd8e

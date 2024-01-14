@@ -1,43 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.aiolifx-themes: 0.4.11 -> 0.4.12
-Date: Sun, 14 Jan 2024 17:07:25 +0000
-Message-ID: <280972.patch.81db2e7e7769@nixpkgs.nixlore.dev>
-In-Reply-To: <280972@nixpkgs.nixlore.dev>
-References: <280972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aiohomekit: 3.1.2 -> 3.1.3
+Date: Sun, 14 Jan 2024 17:10:30 +0000
+Message-ID: <280969.c1891008124@nixpkgs.nixlore.dev>
+In-Reply-To: <280969@nixpkgs.nixlore.dev>
+References: <280969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280972/commits/81db2e7e776926762c16734a83fdc7abc486dde3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280969#issuecomment-1891008124
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Djelibeybi/aiolifx-themes/compare/refs/tags/v0.4.11...v0.4.12
+Result of `nixpkgs-review pr 280969` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/Djelibeybi/aiolifx-themes/releases/tag/v0.4.12
----
- pkgs/development/python-modules/aiolifx-themes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  3 packages built:
 
-diff --git a/pkgs/development/python-modules/aiolifx-themes/default.nix b/pkgs/development/python-modules/aiolifx-themes/default.nix
-index 593d1e77b460..8a10eb3cdb9b 100644
---- a/pkgs/development/python-modules/aiolifx-themes/default.nix
-+++ b/pkgs/development/python-modules/aiolifx-themes/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiolifx-themes";
--  version = "0.4.11";
-+  version = "0.4.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "Djelibeybi";
-     repo = "aiolifx-themes";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pldmkdkDI6RFMcBOF1MtQBddOo+uF23CMHPztEV+kf0=";
-+    hash = "sha256-dV8xLZQaWiCSqXsY45vme4IMPT6UDmeAOkxEEU5UIW4=";
-   };
- 
-   prePatch = ''
+- home-assistant-component-tests.homekit_controller
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist

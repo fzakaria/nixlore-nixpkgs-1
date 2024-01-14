@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
-Date: Sun, 14 Jan 2024 19:52:23 +0000
-Message-ID: <271789.c1891054667@nixpkgs.nixlore.dev>
-In-Reply-To: <271789@nixpkgs.nixlore.dev>
-References: <271789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-png: init at unstable-2023-09-09
+Date: Sun, 14 Jan 2024 23:55:22 +0000
+Message-ID: <272001.merged.1705276522@nixpkgs.nixlore.dev>
+In-Reply-To: <272001@nixpkgs.nixlore.dev>
+References: <272001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#issuecomment-1891054667
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272001
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1383
+Merged into master as 500129c8b2739e99e05d56c6757bb6d176c0ca1b.

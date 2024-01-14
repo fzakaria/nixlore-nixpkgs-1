@@ -1,58 +1,35 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sweet-folders: init at unstable-2023-03-18
-Date: Sun, 14 Jan 2024 17:13:25 +0000
-Message-ID: <280975.patch.12781302a75e@nixpkgs.nixlore.dev>
-In-Reply-To: <280975@nixpkgs.nixlore.dev>
-References: <280975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipx: fix check & build failure
+Date: Sun, 14 Jan 2024 17:15:59 +0000
+Message-ID: <280960.c1891009537@nixpkgs.nixlore.dev>
+In-Reply-To: <280960@nixpkgs.nixlore.dev>
+References: <280960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280975/commits/12781302a75e19cd286fc7d4324b4680a58d579c
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280960#issuecomment-1891009537
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/sweet-folders/package.nix | 33 +++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/sw/sweet-folders/package.nix
+> LGTM, waiting for ofborg.
 
-diff --git a/pkgs/by-name/sw/sweet-folders/package.nix b/pkgs/by-name/sw/sweet-folders/package.nix
-new file mode 100644
-index 000000000000..e4cd25ed8f51
---- /dev/null
-+++ b/pkgs/by-name/sw/sweet-folders/package.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "sweet-folders";
-+  version = "unstable-2023-03-18";
-+
-+  src = fetchFromGitHub {
-+    owner = "EliverLara";
-+    repo = "Sweet-folders";
-+    rev = "b2192ff1412472f036fdf9778c6b9dbcb6c044ec";
-+    hash = "sha256-QexfqXH5a1IEhKBRjWSMdrEvThvLRzd4M32Xti1DCGE=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/icons
-+    cp -r Sweet-* $out/share/icons/
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Folders icons for Sweet GTK theme";
-+    homepage = "https://github.com/EliverLara/Sweet-folders";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+    license = licenses.gpl3Plus;
-+  };
-+}
+Awesome! [nixpkgs-review happy:](https://github.com/bryango/nix-build-action/actions/runs/7520498935/job/20470248883)
+
+ Result of `nixpkgs-review pr 280960` run on `x86_64-linux`
+
+  4 packages built:
+
+- pipx (python311Packages.pipx)
+- pipx.dist (python311Packages.pipx.dist)
+- python312Packages.pipx
+- python312Packages.pipx.dist
+
+Result of `nixpkgs-review pr 280960` run on `x86_64-darwin`
+
+  4 packages built:
+
+- pipx (python311Packages.pipx)
+- pipx.dist (python311Packages.pipx.dist)
+- python312Packages.pipx
+- python312Packages.pipx.dist

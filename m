@@ -1,40 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.fireflyalgorithm: 0.3.4 -> 0.4.4
-Date: Sun, 14 Jan 2024 09:43:55 +0000
-Message-ID: <280892.patch.572c9e5aa83b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.fireflyalgorithm: refactor
+Date: Sun, 14 Jan 2024 09:43:56 +0000
+Message-ID: <280892.patch.e0fe0f7d52cc@nixpkgs.nixlore.dev>
 In-Reply-To: <280892@nixpkgs.nixlore.dev>
 References: <280892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280892/commits/572c9e5aa83ba7f2502d88afd785cdda0c52fa80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280892/commits/e0fe0f7d52cc52e0fe58c93bb33794b3729f84bb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fireflyalgorithm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/fireflyalgorithm/default.nix           | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fireflyalgorithm/default.nix b/pkgs/development/python-modules/fireflyalgorithm/default.nix
-index cabee97bed9c..c052cf07c67a 100644
+index c052cf07c67a..38ddb6772a70 100644
 --- a/pkgs/development/python-modules/fireflyalgorithm/default.nix
 +++ b/pkgs/development/python-modules/fireflyalgorithm/default.nix
-@@ -9,7 +9,7 @@
+@@ -8,15 +8,15 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "FireflyAlgorithm";
--  version = "0.3.4";
-+  version = "0.4.4";
-   format = "pyproject";
+-  pname = "FireflyAlgorithm";
++  pname = "fireflyalgorithm";
+   version = "0.4.4";
+-  format = "pyproject";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
      owner = "firefly-cpp";
-     repo = pname;
+-    repo = pname;
++    repo = "FireflyAlgorithm";
      rev = "refs/tags/${version}";
--    hash = "sha256-rJOcPQU/oz/qP787OpZsfbjSsT2dWvhJLTs4N5TriWc=";
-+    hash = "sha256-xsTgSHBtN4gGw+9YvprcLubnCXSNRdn4abcz391cMEE=";
+     hash = "sha256-xsTgSHBtN4gGw+9YvprcLubnCXSNRdn4abcz391cMEE=";
    };
- 
-   nativeBuildInputs = [

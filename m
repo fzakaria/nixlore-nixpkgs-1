@@ -1,31 +1,59 @@
 From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] Update pkgs/data/icons/kuyen-icon-theme/default.nix
-Date: Sun, 14 Jan 2024 06:28:25 +0000
-Message-ID: <280874.patch.d4cc761a24ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] add kuyen-icon-theme to pkgs/by-name
+Date: Sun, 14 Jan 2024 06:28:26 +0000
+Message-ID: <280874.patch.2d034f7bf2c4@nixpkgs.nixlore.dev>
 In-Reply-To: <280874@nixpkgs.nixlore.dev>
 References: <280874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874/commits/d4cc761a24eed1c621d396371206cf529d0af634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874/commits/2d034f7bf2c4b64b2cf827663e3bde478e987868
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- pkgs/data/icons/kuyen-icon-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ku/kuyen-icon-theme/package.nix | 33 ++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
+ create mode 100644 pkgs/by-name/ku/kuyen-icon-theme/package.nix
 
-diff --git a/pkgs/data/icons/kuyen-icon-theme/default.nix b/pkgs/data/icons/kuyen-icon-theme/default.nix
-index ed10c360b2e1..09afc41c3cb6 100644
---- a/pkgs/data/icons/kuyen-icon-theme/default.nix
-+++ b/pkgs/data/icons/kuyen-icon-theme/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenvNoCC, fetchFromGitLab }:
- 
--stdenvNoCC.mkDerivation rec {
+diff --git a/pkgs/by-name/ku/kuyen-icon-theme/package.nix b/pkgs/by-name/ku/kuyen-icon-theme/package.nix
+new file mode 100644
+index 000000000000..b49c88a73f9b
+--- /dev/null
++++ b/pkgs/by-name/ku/kuyen-icon-theme/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenvNoCC, fetchFromGitLab }:
++
 +stdenvNoCC.mkDerivation {
-   pname = "kuyen-icon-theme";
-   version = "0-unstable-2024-01-27";
- 
++  pname = "kuyen-icon-theme";
++  version = "0-unstable-2024-01-27";
++
++  src = fetchFromGitLab {
++    owner = "froodo_alexis";
++    repo = "kuyen-icons";
++    rev = "9fc6c0e4";
++    hash = "sha256-6BK6+6CZhcPgDNuBIF9cYXGwS414NlL+KvRdsDzziaQ=";
++  };
++
++  dontDropIconThemeCache = true;
++
++  installPhase = ''
++    runHook preInstall
++  
++    mkdir -p $out/share/icons/kuyen-icons
++    cp -r * $out/share/icons/kuyen-icons
++    
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A colourful flat theme designed for Plasma Desktop";
++    homepage = "https://gitlab.com/froodo_alexis/kuyen-icons";
++    changelog = "https://gitlab.com/froodo_alexis/kuyen-icons/-/releases";
++    license = licenses.cc-by-nc-sa-30;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ iamanaws ];
++  };
++}
+\ No newline at end of file

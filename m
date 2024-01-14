@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: always set `-buildid=` as ldflag
-Date: Sun, 14 Jan 2024 13:13:16 +0000
-Message-ID: <276685.merged.1705237996@nixpkgs.nixlore.dev>
-In-Reply-To: <276685@nixpkgs.nixlore.dev>
-References: <276685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bupstash: init module
+Date: Sun, 14 Jan 2024 16:47:42 +0000
+Message-ID: <276866.rc1451767287@nixpkgs.nixlore.dev>
+In-Reply-To: <276866.rc1450669150@nixpkgs.nixlore.dev>
+References: <276866@nixpkgs.nixlore.dev> <276866.rc1450669150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276685
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1451767287
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a292058564022422d26461512a1fd18bdd4f87ec.
+> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+> @@ -0,0 +1,281 @@
+> [...]
+> +                          } \
+> +                          :: ${if (job.command == null) then builtins.toString job.paths else job.command}
+> +                      ''
+> +                    )
+> +                    job.repositories
+> +                  )
+> +                  ++ [ job.postStash ]
+> +                );
+
+With how quirky the CLI of bupstash is, `toGNUCommandLine` is less useful than anticipated.

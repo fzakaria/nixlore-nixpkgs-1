@@ -1,38 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.stevedore: 5.1.0 -> 5.2.0
-Date: Sun, 14 Jan 2024 11:00:30 +0000
-Message-ID: <280904.patch.43e7f573f4e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.strawberry-graphql: 0.217.1 -> 0.219.2
+Date: Sun, 14 Jan 2024 11:00:31 +0000
+Message-ID: <280904.patch.0145a8474de1@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/43e7f573f4e5f180989ed5f75951f3947f156a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/0145a8474de12b498a4ecec49d45972a0f0ddc6d
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/strawberry-graphql/strawberry/blob/0.219.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/stevedore/default.nix | 4 ++--
+ .../development/python-modules/strawberry-graphql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index b2328f8d9ff4..3e7d9dfab324 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/strawberry-graphql/default.nix b/pkgs/development/python-modules/strawberry-graphql/default.nix
+index 8cdffc96759f..494a5414bcf0 100644
+--- a/pkgs/development/python-modules/strawberry-graphql/default.nix
++++ b/pkgs/development/python-modules/strawberry-graphql/default.nix
+@@ -42,7 +42,7 @@
  
  buildPythonPackage rec {
-   pname = "stevedore";
--  version = "5.1.0";
-+  version = "5.2.0";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
+   pname = "strawberry-graphql";
+-  version = "0.217.1";
++  version = "0.219.2";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-pUU0rPm4m8ftJkgHATtQW/B/dNvkvPo30yvQY4cLCHw=";
-+    hash = "sha256-Rrk8pA4RFM6pPXOKbB42U5aYG7a7eMJwRbdYfJRzVE0=";
+   disabled = pythonOlder "3.8";
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
+     owner = "strawberry-graphql";
+     repo = "strawberry";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Rorbqh/YwBlrkVgS7rV5vb4n773V/EmGAMGP0fuF6V4=";
++    hash = "sha256-uIUETjzuDnlQp6wM7uxyLRSMT5uyrXFrI9NilcjP0BU=";
    };
  
-   propagatedBuildInputs = [
+   patches = [

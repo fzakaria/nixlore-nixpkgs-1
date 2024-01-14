@@ -1,117 +1,53 @@
-From: "lukash" <lukash@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgs.overcommit fails to run as a hook and doesn't find files
-Date: Sun, 14 Jan 2024 11:36:49 +0000
-Message-ID: <280916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] python3Packages.fonttools: add patch for CVE-2023-45139
+Date: Sun, 14 Jan 2024 11:43:42 +0000
+Message-ID: <280917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280916
-X-GitHub-Login: lukash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280917
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When `overcommit` hooks are installed in a git repo, the pre-commit hook fails:
-```
-$ git commit -am "test"
-This repository contains hooks installed by Overcommit, but the `overcommit` gem is not installed.
-Install it with `gem install overcommit`.
-```
+## Description of changes
 
-When running `overcommit --run`, it runs, but it fails to process any files in the repo.
-```
-git rev-parse --show-toplevel
-EXIT STATUS: 0
-STDOUT: "/home/lu/dev/test\n"
-STDERR: ""
-git config --local --get overcommit.configuration.signature
-EXIT STATUS: 0
-STDOUT: "87144b2a9223a4252b8b2091d4432f9b82847dab1afaf00438f69c877a5f1074\n"
-STDERR: ""
-git config --local --get overcommit.configuration.signature
-EXIT STATUS: 0
-STDOUT: "87144b2a9223a4252b8b2091d4432f9b82847dab1afaf00438f69c877a5f1074\n"
-STDERR: ""
-git ls-files /home/lu/dev/test/clang-format --error-unmatch
-EXIT STATUS: 1
-STDOUT: ""
-STDERR: "error: pathspec '/home/lu/test/clang-format' did not match any file(s) known to git\nDid you forget to 'git add'?\n"
-git config --local --get overcommit.PreCommit.ClangFormat.signature
-EXIT STATUS: 0
-STDOUT: "f36c7a2348262635a4e22c619af14e54689a02f397bed3245378132cacb7205d\n"
-STDERR: ""
-Running pre-commit hooks
-clang-format --verbose
-EXIT STATUS: 0
-STDOUT: "\n"
-STDERR: ""
-Run ClangFormat.........................................[ClangFormat] OK
-```
+https://nvd.nist.gov/vuln/detail/CVE-2023-45139
 
-My `.overcommit.yml`:
-```
-PreCommit:
-  ALL:
-    problem_on_unmodified_line: warn
-    requires_files: true
-    required: false
-    quiet: false
+Extremely simple patch. Fix is in 4.43.0, but backportable master bumps bring it all the way up to 4.46.0 which we can easily avoid with the patch.
 
-  AuthorEmail:
-    enabled: false
-  AuthorName:
-    enabled: false
-  BrokenSymlinks:
-    enabled: false
-  MergeConflicts:
-    enabled: false
-  CaseConflicts:
-    enabled: false
+Tested packages from  #280929 on both platforms (with help of  #280957)
 
-  ClangFormat:
-    enabled: true
-    command: [ 'clang-format' ]
-    flags: [ '--verbose' ]
-    parallelize: false
-    include:
-      - '**/*.c'
-      - '**/*.h'
-```
-(There are `.c` and `.h` files in the repo)
+## Things done
 
- I've been trying to find out what's going on but so far unsuccessfully. Upstream documentation fails to mention how exactly the files are passed to hooks, to me it seems to be over `stdin`. If I add `flags: [ '--verbose', '-i' ] to the `ClangFormat` hook, this is the output, the STDERR confirms the theory:
-```
-...
-Running pre-commit hooks
-clang-format --verbose -i
-EXIT STATUS: 0
-STDOUT: ""
-STDERR: "error: cannot use -i when reading from stdin.\n"
-Run ClangFormat.........................................[ClangFormat] OK
-```
-Tried to put `cat` instead of `clang-format`, printed nothing.
-
-### Expected behavior
-`overcommit` runs without error when executed from a `git` hook.
-
-`overcommit --run` operates on all repository files (matching the `include` patterns).
-
-### Notify maintainers
-@Br1ght0ne
-@anthonyroussel 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
-- host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.20240103.b0b2c54`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.18.1`
-- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280916
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/280917
+base-commit: 4d5cc57ae4c5ec87b18004ce4a07a7c5b672bea0

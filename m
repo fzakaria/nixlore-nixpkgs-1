@@ -1,39 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python311Packages.pysigma-pipeline-sysmon: add changelog to meta
-Date: Sun, 14 Jan 2024 14:18:05 +0000
-Message-ID: <280938.patch.4e8d2ff7d0d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python311Packages.pysigma: 0.11.3 -> 0.11.3
+Date: Sun, 14 Jan 2024 14:18:06 +0000
+Message-ID: <280938.patch.3eadde2d82dd@nixpkgs.nixlore.dev>
 In-Reply-To: <280938@nixpkgs.nixlore.dev>
 References: <280938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938/commits/4e8d2ff7d0d11f17b8970fb54a04d2c2d3c6bf6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938/commits/3eadde2d82dd1ed0676e37267486cfd05b35cf2c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pysigma-pipeline-sysmon/default.nix         | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Diff: https://github.com/SigmaHQ/pySigma/compare/refs/tags/v0.11.3...v0.11.3
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix b/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-index dbe1485ba92d..a60b50f2bc2b 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-sysmon/default.nix
-@@ -10,7 +10,7 @@
+Changelog: https://github.com/SigmaHQ/pySigma/releases/tag/v0.11.3
+---
+ pkgs/development/python-modules/pysigma/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysigma/default.nix b/pkgs/development/python-modules/pysigma/default.nix
+index 7b32afb6f4b6..b883c5ea147f 100644
+--- a/pkgs/development/python-modules/pysigma/default.nix
++++ b/pkgs/development/python-modules/pysigma/default.nix
+@@ -15,8 +15,8 @@
+ 
  buildPythonPackage rec {
-   pname = "pysigma-pipeline-sysmon";
-   version = "1.0.4";
+   pname = "pysigma";
+-  version = "0.11.0";
 -  format = "pyproject";
++  version = "0.11.3";
 +  pyproject = true;
  
    disabled = pythonOlder "3.8";
  
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library to support Sysmon pipeline for pySigma";
-     homepage = "https://github.com/SigmaHQ/pySigma-pipeline-sysmon";
-+    changelog = "https://github.com/SigmaHQ/pySigma-pipeline-sysmon/releases/tag/v${version}";
-     license = with licenses; [ lgpl21Only ];
-     maintainers = with maintainers; [ fab ];
+@@ -24,10 +24,11 @@ buildPythonPackage rec {
+     owner = "SigmaHQ";
+     repo = "pySigma";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-wkCwGIQsaZa74KO6qMH+k7cHot+XVxSKEWP5lbUZewI=";
++    hash = "sha256-G3/ksQXAN981i8iZC8/Ho0r/iHQqqtBPg/VdDTWxC9Y=";
    };
+ 
+   pythonRelaxDeps = [
++    "jinja2"
+     "packaging"
+   ];
+ 

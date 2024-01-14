@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] avidemux: fix missing libraries at startup
-Date: Sat, 13 Jan 2024 11:53:40 +0000
-Message-ID: <265545.rc1451471833@nixpkgs.nixlore.dev>
-In-Reply-To: <265545.patch.fa1e6b8f4570@nixpkgs.nixlore.dev>
-References: <265545@nixpkgs.nixlore.dev> <265545.patch.fa1e6b8f4570@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 16:42:25 +0000
+Message-ID: <265545.rc1451766512@nixpkgs.nixlore.dev>
+In-Reply-To: <265545.rc1451471833@nixpkgs.nixlore.dev>
+References: <265545@nixpkgs.nixlore.dev> <265545.rc1451471833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265545#discussion_r1451471833
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265545#discussion_r1451766512
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          --prefix LD_LIBRARY_PATH : ${libXext}/lib \
 > +          --prefix LD_LIBRARY_PATH : $out/lib
 
-should probably be `--prefix LD_LIBRBARY_PATH : ${lib.makeLibraryPath [ libXext (placeholder "out") ]}` or something like this.
+Done!

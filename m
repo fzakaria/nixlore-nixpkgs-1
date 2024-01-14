@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brook: 20230606 -> 20240214
-Date: Sun, 14 Jan 2024 22:13:13 +0000
-Message-ID: <281026.patch.9ecb8b53f9bc@nixpkgs.nixlore.dev>
-In-Reply-To: <281026@nixpkgs.nixlore.dev>
-References: <281026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] python311Packages.afdko: fix tests due to new year
+Date: Sun, 14 Jan 2024 22:15:09 +0000
+Message-ID: <280957.c1891089015@nixpkgs.nixlore.dev>
+In-Reply-To: <280957@nixpkgs.nixlore.dev>
+References: <280957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281026/commits/9ecb8b53f9bccd67c75d4bd36df64fc07c1ad66e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280957#issuecomment-1891089015
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/brook/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Yeah I would probably have disabled the test, but thought it better to just follow master.
 
-diff --git a/pkgs/tools/networking/brook/default.nix b/pkgs/tools/networking/brook/default.nix
-index ed01beeb7838..bdc16874779b 100644
---- a/pkgs/tools/networking/brook/default.nix
-+++ b/pkgs/tools/networking/brook/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "brook";
--  version = "20230606";
-+  version = "20240214";
- 
-   src = fetchFromGitHub {
-     owner = "txthinking";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-F4muuU696YbKcPkpD1LAeyD8ghQAe65UdqV5wS1fATI=";
-+    sha256 = "sha256-5+AqlmDa11PrB24XkelOFHK4sBi4j78WMLQrzDuP1/M=";
-   };
- 
--  vendorHash = "sha256-uKlO1x5sGM8B1htmvRt9kND7tuH36iLN/Mev77vwZ6M=";
-+  vendorHash = "sha256-cTw9k4AqS4NOJ0vX0InR0xxOfCXIgA3FxgL6oXryOnA=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/txthinking/brook";
+I think the idea is that upstream will never be wrong for long and we'll probably never be keeping one release for more than a year. Hopefully upstream themselves will tire of fixing the test and sort it out properly.

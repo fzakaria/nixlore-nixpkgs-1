@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.vacuum-map-parser-base: set version
-Date: Sun, 14 Jan 2024 09:11:32 +0000
-Message-ID: <280609.merged.1705223492@nixpkgs.nixlore.dev>
-In-Reply-To: <280609@nixpkgs.nixlore.dev>
-References: <280609@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.prophet
+Date: Sun, 14 Jan 2024 09:11:54 +0000
+Message-ID: <280751.c1890893626@nixpkgs.nixlore.dev>
+In-Reply-To: <280751@nixpkgs.nixlore.dev>
+References: <280751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280609
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280751#issuecomment-1890893626
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f75c71636305e517058de35c7f2ede6813e52eb9.
+Thank you Toma for fast response and resolution!

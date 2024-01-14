@@ -1,71 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.versioningit: 2.3.0 -> 3.0.0
-Date: Sun, 14 Jan 2024 11:01:17 +0000
-Message-ID: <280904.patch.3eb46bfc222e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.vharfbuzz: 0.2.0 -> 0.3.0
+Date: Sun, 14 Jan 2024 11:01:18 +0000
+Message-ID: <280904.patch.17cb2cf3b4e5@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/3eb46bfc222e9d7debe34318bab6c13bf64337e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/17cb2cf3b4e50aeeb4040ea50d837ce09f14f42f
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://versioningit.readthedocs.io/en/latest/changelog.html
 ---
- pkgs/development/python-modules/versioningit/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/vharfbuzz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/versioningit/default.nix b/pkgs/development/python-modules/versioningit/default.nix
-index b87ec1e1a9aa..9643f28e6dff 100644
---- a/pkgs/development/python-modules/versioningit/default.nix
-+++ b/pkgs/development/python-modules/versioningit/default.nix
-@@ -4,27 +4,27 @@
- , fetchPypi
- , importlib-metadata
- , packaging
--, setuptools
- , tomli
- , pytestCheckHook
- , build
- , hatchling
- , pydantic
- , pytest-mock
-+, setuptools
- , git
- , mercurial
- }:
+diff --git a/pkgs/development/python-modules/vharfbuzz/default.nix b/pkgs/development/python-modules/vharfbuzz/default.nix
+index 27ea9d84f256..6551ef2cbb7a 100644
+--- a/pkgs/development/python-modules/vharfbuzz/default.nix
++++ b/pkgs/development/python-modules/vharfbuzz/default.nix
+@@ -8,12 +8,12 @@
  
  buildPythonPackage rec {
-   pname = "versioningit";
--  version = "2.3.0";
-+  version = "3.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
+   pname = "vharfbuzz";
+-  version = "0.2.0";
++  version = "0.3.0";
+   format = "setuptools";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-HQ1xz6PCvE+N+z1KFcFE64qmoJ2dqYkj1BCZSi74Juo=";
-+    hash = "sha256-TjzkemQk2FCunlXhsTSgIOn8vLiVM48QfytcUdNMnBs=";
+-    hash = "sha256-uDX2fYqxV4wmAAIMfA3dBohWmq1N0VurSTEFOjSRpmY=";
++    hash = "sha256-bBKmVvLuc/CtQF+TSri8ngglnj4QCh77FV+JHPzsFAI=";
    };
  
-   postPatch = ''
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-   '';
- 
-   nativeBuildInputs = [
--    setuptools
-+    hatchling
-   ];
- 
    propagatedBuildInputs = [
-@@ -52,6 +52,7 @@ buildPythonPackage rec {
-     hatchling
-     pydantic
-     pytest-mock
-+    setuptools
-     git
-     mercurial
-   ];

@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] python3Packages.twisted: 23.10.0 -> 24.3.0
-Date: Sun, 14 Jan 2024 11:01:03 +0000
-Message-ID: <280904.patch.90c3a9cc2c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] python3Packages.typed-settings: 23.1.1 -> 24.1.0
+Date: Sun, 14 Jan 2024 11:01:04 +0000
+Message-ID: <280904.patch.3c0e0035d97d@nixpkgs.nixlore.dev>
 In-Reply-To: <280904@nixpkgs.nixlore.dev>
 References: <280904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/90c3a9cc2c317b5a6a525c301a78cc29e6803fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280904/commits/3c0e0035d97d79f3113e0b994234440ff9354799
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/twisted/twisted/blob/twisted-24.3.0/NEWS.rst
+https://gitlab.com/sscherfke/typed-settings/-/blob/24.1.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/twisted/default.nix | 4 ++--
+ pkgs/development/python-modules/typed-settings/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index f641afea9b66..d919aa568d9d 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -54,7 +54,7 @@
+diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
+index 6415e590af06..4b28386a1192 100644
+--- a/pkgs/development/python-modules/typed-settings/default.nix
++++ b/pkgs/development/python-modules/typed-settings/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "twisted";
--  version = "23.10.0";
-+  version = "24.3.0";
+   pname = "typed-settings";
+-  version = "23.1.1";
++  version = "24.1.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -62,7 +62,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-mHhHoHkKLFlxl2E2huJ4T9VBZ986VdD7F8hBIwXXbOU=";
-+    hash = "sha256-azi27Ocpa14SLJ6xfaLuqz2YoZj1DKnv0A+wPltP1K4=";
+     pname = "typed_settings";
+     inherit version;
+-    hash = "sha256-0esWiZ0dVnIJ+TDSD+0+zq63I1JcKH3iVe34pFRQX9U=";
++    hash = "sha256-luUfVsN6uNYZkXfcAUc5P6Y+WYpfAdU6D01kgQMNniw=";
    };
  
-   patches = [
+   nativeBuildInputs = [

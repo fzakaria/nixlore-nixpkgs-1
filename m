@@ -1,28 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sun, 14 Jan 2024 10:05:49 +0000
-Message-ID: <277531.rc1451699114@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.patch.727bfcd1e1ff@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.patch.727bfcd1e1ff@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 10:06:44 +0000
+Message-ID: <277531.rc1451699269@nixpkgs.nixlore.dev>
+In-Reply-To: <277531.patch.edd34bced4b7@nixpkgs.nixlore.dev>
+References: <277531@nixpkgs.nixlore.dev> <277531.patch.edd34bced4b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1451699114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1451699269
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
-> @@ -0,0 +1,79 @@
-> +{ config
-> +, pkgs
-> +, lib
-> +, ...
-> +}:
-> +with lib; let
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    mesa
+> +    systemd
+> +    wayland
+> +    wayland-protocols
+> +  ];
+> +
+> +  mesonFlags = [
+> +    "-Dsd-bus-provider=libsystemd"
 
 ```suggestion
-let
+    (lib.mesonOption "sd-bus-provider" "libsystemd")
 ```
-
-And use `lib.` explicitly.

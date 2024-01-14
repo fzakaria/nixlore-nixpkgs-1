@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nitrocode" <nitrocode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.pantheon: Extend the test
-Date: Sun, 14 Jan 2024 06:20:50 +0000
-Message-ID: <280526.c1890861065@nixpkgs.nixlore.dev>
-In-Reply-To: <280526@nixpkgs.nixlore.dev>
-References: <280526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.16.0 -> 1.53.0
+Date: Sun, 14 Jan 2024 06:27:38 +0000
+Message-ID: <280139.r1820157997@nixpkgs.nixlore.dev>
+In-Reply-To: <280139@nixpkgs.nixlore.dev>
+References: <280139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280526#issuecomment-1890861065
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280139#pullrequestreview-1820157997
+X-GitHub-Login: nitrocode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+Approved.
+
+Reviewed-by: nitrocode <nitrocode@users.noreply.github.com>

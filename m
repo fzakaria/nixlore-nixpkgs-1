@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.fireflyalgorithm: 0.3.4 -> 0.4.4
-Date: Sun, 14 Jan 2024 11:57:06 +0000
-Message-ID: <280892.c1890930780@nixpkgs.nixlore.dev>
-In-Reply-To: <280892@nixpkgs.nixlore.dev>
-References: <280892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemctl-tui: 0.2.2 -> 0.2.4
+Date: Sun, 14 Jan 2024 11:58:39 +0000
+Message-ID: <280854.c1890931109@nixpkgs.nixlore.dev>
+In-Reply-To: <280854@nixpkgs.nixlore.dev>
+References: <280854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280892#issuecomment-1890930780
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280854#issuecomment-1890931109
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.fireflyalgorithm
-- python311Packages.fireflyalgorithm.dist
-- python312Packages.fireflyalgorithm
-- python312Packages.fireflyalgorithm.dist
+Upstream commits look good, merging.

@@ -1,35 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.langchain: 0.0.344 -> 0.1.0
-Date: Sun, 14 Jan 2024 08:48:16 +0000
-Message-ID: <280884.c1890887875@nixpkgs.nixlore.dev>
-In-Reply-To: <280884@nixpkgs.nixlore.dev>
-References: <280884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.junos-eznc: 2.6.8 -> 2.7.0
+Date: Sun, 14 Jan 2024 08:58:06 +0000
+Message-ID: <280735.c1890890101@nixpkgs.nixlore.dev>
+In-Reply-To: <280735@nixpkgs.nixlore.dev>
+References: <280735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280884#issuecomment-1890887875
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280735#issuecomment-1890890101
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280884` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 280735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  11 packages built:
 
-- khoj
-- khoj.dist
-
-  12 packages built:
-
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.langchain
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
+- napalm
+- napalm.dist
+- peering-manager
+- python311Packages.junos-eznc
+- python311Packages.junos-eznc.dist
+- python311Packages.napalm
+- python311Packages.napalm-hp-procurve
+- python311Packages.napalm-hp-procurve.dist
+- python311Packages.napalm.dist
+- python312Packages.junos-eznc
+- python312Packages.junos-eznc.dist

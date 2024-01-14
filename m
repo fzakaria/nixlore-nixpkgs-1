@@ -1,13 +1,13 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gpuctypes: init at unstable-2023-11-26
-Date: Sun, 14 Jan 2024 10:40:05 +0000
-Message-ID: <278187.rc1451704288@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 11:26:28 +0000
+Message-ID: <278187.rc1451711056@nixpkgs.nixlore.dev>
 In-Reply-To: <278187.rc1451420173@nixpkgs.nixlore.dev>
 References: <278187@nixpkgs.nixlore.dev> <278187.rc1451420173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278187#discussion_r1451704288
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278187#discussion_r1451711056
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  version = "unstable-2023-11-26";
 > +
 
-@natsukium There is no `pyproject.toml` in the root of the repo, but only a `setup.py`. I'm not a python packaging expert, can you explain to me why the function argument is named `pyproject` and what the effect of enabling it is, when there is no pyproject.toml in the root of the repo?
+As I said before, please read the document first.
+https://github.com/NixOS/nixpkgs/pull/236913#discussion_r1438114588

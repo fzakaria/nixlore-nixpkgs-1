@@ -1,15 +1,19 @@
-From: "slam-bert" <slam-bert@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmg: init at 0.5.4
-Date: Sun, 14 Jan 2024 21:29:29 +0000
-Message-ID: <279958.c1891077590@nixpkgs.nixlore.dev>
-In-Reply-To: <279958@nixpkgs.nixlore.dev>
-References: <279958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gjs: 1.78.1 -> 1.78.3
+Date: Sun, 14 Jan 2024 21:58:26 +0000
+Message-ID: <279871.c1891084110@nixpkgs.nixlore.dev>
+In-Reply-To: <279871@nixpkgs.nixlore.dev>
+References: <279871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279958#issuecomment-1891077590
-X-GitHub-Login: slam-bert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279871#issuecomment-1891084110
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bachp `ofborg` has `rmg.passthru.tests on aarch64-darwin` and `rmg on aarch64-darwin`running for some reason, even though I marked the `platforms` in `meta` as `platforms.linux`. When I visited the `ofborg` web interface, I found that the two checks seem to be stuck on `Subscribing to "nixos/nixpkgs.279958"...`. Is there a way to fix this?
+Bisected `gjs` test suite regression down to `mesa` update in be9351cb7cbd712c20d35282226288f7321809b8 `mesa: 23.3.1 -> 23.3.2`.
+
+Reverting be9351cb7cbd712c20d35282226288f7321809b8 `mesa: 23.3.1 -> 23.3.2` restores the test.
+
+UPDATE: added the comment as https://github.com/NixOS/nixpkgs/pull/277570#issuecomment-1891084198

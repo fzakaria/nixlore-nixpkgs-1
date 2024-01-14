@@ -1,43 +1,94 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "arthsmn" <arth.sh@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] python311Packages.pysigma-pipeline-windows: 1.1.1 -> 1.2.0
+Subject: [PATCH 1/1] plymouth: 23.360.11 -> 24.004.60
 Date: Sun, 14 Jan 2024 14:18:03 +0000
-Message-ID: <280938.patch.2fd31414d0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <280938@nixpkgs.nixlore.dev>
-References: <280938@nixpkgs.nixlore.dev>
+Message-ID: <280939.patch.9e817011deed@nixpkgs.nixlore.dev>
+In-Reply-To: <280939@nixpkgs.nixlore.dev>
+References: <280939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938/commits/2fd31414d0e17a28cdfafc02a726437ed6b8da88
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280939/commits/9e817011deed363d92ad3f21e9604a6501011ced
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SigmaHQ/pySigma-pipeline-windows/compare/refs/tags/v1.1.1...v1.2.0
-
-Changelog: https://github.com/SigmaHQ/pySigma-pipeline-windows/releases/tag/v1.2.0
 ---
- .../python-modules/pysigma-pipeline-windows/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/plymouth/default.nix   | 11 ++++++++--
+ .../linux/plymouth/fix-paths.patch            | 21 +++++++++++++++++++
+ 2 files changed, 30 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/plymouth/fix-paths.patch
 
-diff --git a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-index b6f47d9f4a44..5b6518bbf8d8 100644
---- a/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-+++ b/pkgs/development/python-modules/pysigma-pipeline-windows/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/os-specific/linux/plymouth/default.nix b/pkgs/os-specific/linux/plymouth/default.nix
+index 90f400defc2d..02245a108611 100644
+--- a/pkgs/os-specific/linux/plymouth/default.nix
++++ b/pkgs/os-specific/linux/plymouth/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , fetchFromGitLab
+ , writeText
++, substituteAll
+ , meson
+ , pkg-config
+ , ninja
+@@ -16,11 +17,12 @@
+ , pango
+ , systemd
+ , xorg
++, fontconfig
+ }:
  
- buildPythonPackage rec {
-   pname = "pysigma-pipeline-windows";
--  version = "1.1.1";
-+  version = "1.2.0";
-   format = "pyproject";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "plymouth";
+-  version = "23.360.11";
++  version = "24.004.60";
  
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "SigmaHQ";
-     repo = "pySigma-pipeline-windows";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-279+nP5IeZiIjKNhJ2adbcJSDzcu7yqIB5JNFK5CPF0=";
-+    hash = "sha256-Ss0OMd8urCYQUlvsm/m8Kz0jY4pVSEoZuLxs1JLWxQA=";
+   outputs = [ "out" "dev" ];
+ 
+@@ -29,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "plymouth";
+     repo = "plymouth";
+     rev = finalAttrs.version;
+-    hash = "sha256-Uun4KtrbkFCiGq3WpZlZ8NKKCOnM+jcgYa8qoqAYdaw=";
++    hash = "sha256-9JmZCm8bjteJTQrMSJeL4x2CAI6RpKowFUDSCcMS4MM=";
    };
  
-   nativeBuildInputs = [
+   patches = [
+@@ -37,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
+     ./dont-create-broken-symlink.patch
+     # add support for loading plugins from /run to assist NixOS module
+     ./add-runtime-plugin-path.patch
++    # fix FHS hardcoded paths
++    (substituteAll {
++      src = ./fix-paths.patch;
++      fcmatch = "${fontconfig}/bin/fc-match";
++    })
+   ];
+ 
+   strictDeps = true;
+diff --git a/pkgs/os-specific/linux/plymouth/fix-paths.patch b/pkgs/os-specific/linux/plymouth/fix-paths.patch
+new file mode 100644
+index 000000000000..5f930403f8ac
+--- /dev/null
++++ b/pkgs/os-specific/linux/plymouth/fix-paths.patch
+@@ -0,0 +1,21 @@
++diff --git a/src/plugins/controls/label-freetype/plugin.c b/src/plugins/controls/label-freetype/plugin.c
++index 917b04c0..83f2bec2 100644
++--- a/src/plugins/controls/label-freetype/plugin.c
+++++ b/src/plugins/controls/label-freetype/plugin.c
++@@ -127,7 +127,7 @@ find_default_font_path (void)
++         FILE *fp;
++         static char fc_match_out[PATH_MAX];
++
++-        fp = popen ("/usr/bin/fc-match -f %{file}", "r");
+++        fp = popen ("@fcmatch@ -f %{file}", "r");
++         if (!fp)
++                 return FONT_FALLBACK;
++
++@@ -144,7 +144,7 @@ find_default_monospace_font_path (void)
++         FILE *fp;
++         static char fc_match_out[PATH_MAX];
++
++-        fp = popen ("/usr/bin/fc-match -f %{file} monospace", "r");
+++        fp = popen ("@fcmatch@ -f %{file} monospace", "r");
++         if (!fp)
++                 return MONOSPACE_FONT_FALLBACK;

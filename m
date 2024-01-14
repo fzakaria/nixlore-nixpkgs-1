@@ -1,247 +1,111 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.langchain: 0.0.344 -> 0.1.0
-Date: Sun, 14 Jan 2024 08:07:17 +0000
-Message-ID: <280884.patch.ba1518e683fb@nixpkgs.nixlore.dev>
-In-Reply-To: <280884@nixpkgs.nixlore.dev>
-References: <280884@nixpkgs.nixlore.dev>
+Subject: Build failure: live555
+Date: Sun, 14 Jan 2024 08:14:02 +0000
+Message-ID: <280885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280884/commits/ba1518e683fb22bd68736bfd28e3a831f1ae63db
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280885
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hwchase17/langchain/compare/refs/tags/v0.0.344...v0.1.0
+### Steps To Reproduce
 
-Changelog: https://github.com/hwchase17/langchain/releases/tag/v0.1.0
+Steps to reproduce the behavior:
+1. `nix build nixpkgs#live555 --option substitute false`
+
+### Build log
+
+Upstream source is gone. Has upstream rearranged their mirrors or removed an old version?
+
+```
+$ nix log /nix/store/i3i6asnqh33kq8z4b9drhjxy7y4rra1g-live.2023.05.10.tar.gz.drv
+warning: The interpretation of store paths arguments ending in `.drv` recently changed. If this command is now failing try again with '/nix/store/i3i6asnqh33kq8z4b9drhjxy7y4rra1g-live.2023.05.10.tar.gz.drv^*'
+
+trying http://www.live555.com/liveMedia/public/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   196    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://download.videolan.org/contrib/live555/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   153    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://downloads.sourceforge.net/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://prdownloads.sourceforge.net/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   >
+curl: (22) The requested URL returned error: 404
+
+trying https://netcologne.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   138  100   138    0     0    127      0  0:00:01  0:00:01 --:--:--   127
+^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://versaweb.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   154  100   154    0     0    227      0 --:--:-- --:--:-- --:--:--   227
+^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://freefr.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0   327    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+^M  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+
+trying https://osdn.dl.sourceforge.net/sourceforge/slackbuildsdirectlinks/live.2023.05.10.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M100   162  100   162    0     0    319      0 --:--:-- --:--:-- --:--:--   319^M100   162  100   162    0     0    318      0 --:--:-- --:--:-- --:--:--   318
+^M  0   154    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download live.2023.05.10.tar.gz from any mirror
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@AndersonTorres 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.3, NixOS, 24.05 (Uakari), 24.05pre555097.91050ea1e57e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- .../python-modules/langchain/default.nix      | 132 +++---------------
- 1 file changed, 16 insertions(+), 116 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 429689452a83..d39942c769ac 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -6,11 +6,12 @@
- , pythonRelaxDepsHook
- , poetry-core
- , aiohttp
--, anyio
- , async-timeout
- , dataclasses-json
- , jsonpatch
- , langsmith
-+, langchain-core
-+, langchain-community
- , numpy
- , pydantic
- , pyyaml
-@@ -18,60 +19,27 @@
- , sqlalchemy
- , tenacity
-   # optional dependencies
--, atlassian-python-api
- , azure-core
- , azure-cosmos
- , azure-identity
--, beautifulsoup4
- , chardet
- , clarifai
- , cohere
--, duckduckgo-search
--, elasticsearch
- , esprima
--, faiss
--, google-api-python-client
--, google-auth
--, google-search-results
--, gptcache
--, html2text
- , huggingface-hub
--, jinja2
--, jq
- , lark
--, librosa
--, lxml
- , manifest-ml
--, neo4j
--, networkx
- , nlpcloud
--, nltk
- , openai
--, opensearch-py
--, pdfminer-six
--, pgvector
--, pinecone-client
--, psycopg2
--, pymongo
--, pyowm
--, pypdf
--, pytesseract
--, python-arango
- , qdrant-client
--, rdflib
--, redis
--, requests-toolbelt
- , sentence-transformers
- , tiktoken
- , torch
- , transformers
- , typer
--, weaviate-client
--, wikipedia
-   # test dependencies
- , freezegun
- , pandas
--, pexpect
- , pytest-asyncio
- , pytest-mock
- , pytest-socket
-@@ -84,16 +52,16 @@
- 
- buildPythonPackage rec {
-   pname = "langchain";
--  version = "0.0.344";
-+  version = "0.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
--    owner = "hwchase17";
-+    owner = "langchain-ai";
-     repo = "langchain";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pvoY2QuGTZhqeCi9oLOH1XrxfT4FMfHwNkIGIaYTEo8=";
-+    hash = "sha256-izaSah1S0INsskdzE9b7Iw4yWBsNmN5fBI6BQgaHgE4=";
-   };
- 
-   sourceRoot = "${src.name}/libs/langchain";
-@@ -108,17 +76,18 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
-+    langchain-core
-+    langchain-community
-     pydantic
-     sqlalchemy
-     requests
-     pyyaml
-     numpy
--    dataclasses-json
--    tenacity
-     aiohttp
--    langsmith
--    anyio
-+    tenacity
-     jsonpatch
-+    dataclasses-json
-+    langsmith
-   ] ++ lib.optionals (pythonOlder "3.11") [
-     async-timeout
-   ];
-@@ -169,81 +138,9 @@ buildPythonPackage rec {
-       # azure-ai-vision
-       # azure-cognitiveservices-speech
-       # azure-search-documents
-+      # azure-ai-textanalytics
-     ];
-     all = [
--      clarifai
--      cohere
--      openai
--      nlpcloud
--      huggingface-hub
--      manifest-ml
--      elasticsearch
--      opensearch-py
--      google-search-results
--      faiss
--      sentence-transformers
--      transformers
--      nltk
--      wikipedia
--      beautifulsoup4
--      tiktoken
--      torch
--      jinja2
--      pinecone-client
--      # pinecone-text
--      # marqo
--      pymongo
--      weaviate-client
--      redis
--      google-api-python-client
--      google-auth
--      # wolframalpha
--      qdrant-client
--      # tensorflow-text
--      pypdf
--      networkx
--      # nomic
--      # aleph-alpha-client
--      # deeplake
--      # libdeeplake
--      pgvector
--      psycopg2
--      pyowm
--      pytesseract
--      html2text
--      atlassian-python-api
--      gptcache
--      duckduckgo-search
--      # arxiv
--      azure-identity
--      # clickhouse-connect
--      azure-cosmos
--      # lancedb
--      # langkit
--      lark
--      pexpect
--      # pyvespa
--      # O365
--      jq
--      # docarray
--      pdfminer-six
--      lxml
--      requests-toolbelt
--      neo4j
--      # openlm
--      # azure-ai-formrecognizer
--      # azure-ai-vision
--      # azure-cognitiveservices-speech
--      # momento
--      # singlestoredb
--      # tigrisdb
--      # nebula3-python
--      # awadb
--      esprima
--      rdflib
--      # amadeus
--      librosa
--      python-arango
-     ];
-     cli = [
-       typer
-@@ -277,6 +174,9 @@ buildPythonPackage rec {
- 
-     # these tests have network access
-     "test_socket_disabled"
-+
-+    # this test may require a specific version of langchain-community
-+    "test_compatible_vectorstore_documentation"
-   ];
- 
-   pythonImportsCheck = [
-@@ -285,8 +185,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Building applications with LLMs through composability";
--    homepage = "https://github.com/hwchase17/langchain";
--    changelog = "https://github.com/hwchase17/langchain/releases/tag/v${version}";
-+    homepage = "https://github.com/langchain-ai/langchain";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ natsukium ];
-   };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/280885

@@ -1,80 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] parsedmarc: override msgraph-core version
-Date: Sun, 14 Jan 2024 14:18:12 +0000
-Message-ID: <280940.patch.471a8ed428b1@nixpkgs.nixlore.dev>
-In-Reply-To: <280940@nixpkgs.nixlore.dev>
-References: <280940@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] sigma-cli: 0.7.11 -> 1.0.0
+Date: Sun, 14 Jan 2024 14:18:13 +0000
+Message-ID: <280938.patch.d6d484ac1f46@nixpkgs.nixlore.dev>
+In-Reply-To: <280938@nixpkgs.nixlore.dev>
+References: <280938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940/commits/471a8ed428b1734b2ca95358285e8803438d2d76
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938/commits/d6d484ac1f468e1498543711d60304507006d957
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/parsedmarc/package.nix | 41 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 --
- 2 files changed, 41 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/pa/parsedmarc/package.nix
+Diff: https://github.com/SigmaHQ/sigma-cli/compare/refs/tags/v0.7.11...v1.0.0
 
-diff --git a/pkgs/by-name/pa/parsedmarc/package.nix b/pkgs/by-name/pa/parsedmarc/package.nix
-new file mode 100644
-index 000000000000..fab1e01e8ba4
---- /dev/null
-+++ b/pkgs/by-name/pa/parsedmarc/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+let
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      # https://github.com/domainaware/parsedmarc/issues/464
-+      msgraph-core = super.msgraph-core.overridePythonAttrs (old: rec {
-+        version = "0.2.2";
-+
-+        src = fetchFromGitHub {
-+          owner = "microsoftgraph";
-+          repo = "msgraph-sdk-python-core";
-+          rev = "v${version}";
-+          hash = "sha256-eRRlG3GJX3WeKTNJVWgNTTHY56qiUGOlxtvEZ2xObLA=";
-+        };
-+
-+        nativeBuildInputs = with self; [
-+          flit-core
-+        ];
-+
-+        propagatedBuildInputs = with self; [
-+          requests
-+        ];
-+
-+        nativeCheckInputs = with self; [
-+          pytestCheckHook
-+          responses
-+        ];
-+
-+        disabledTestPaths = [
-+          "tests/integration"
-+        ];
-+
-+        pythonImportsCheck = [ "msgraph.core" ];
-+      });
-+    };
-+  };
-+in with python.pkgs; toPythonApplication parsedmarc
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6d228524c591..962cd2146625 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -40062,8 +40062,6 @@ with pkgs;
+Changelog: https://github.com/SigmaHQ/sigma-cli/releases/tag/v1.0.0
+---
+ pkgs/tools/security/sigma-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/sigma-cli/default.nix b/pkgs/tools/security/sigma-cli/default.nix
+index 817f45995643..4f12607ff06a 100644
+--- a/pkgs/tools/security/sigma-cli/default.nix
++++ b/pkgs/tools/security/sigma-cli/default.nix
+@@ -5,14 +5,14 @@
  
-   OSCAR = qt5.callPackage ../applications/misc/OSCAR { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sigma-cli";
+-  version = "0.7.11";
++  version = "1.0.0";
+   pyproject = true;
  
--  parsedmarc = with python3Packages; toPythonApplication parsedmarc;
--
-   pgmanage = callPackage ../applications/misc/pgmanage { };
+   src = fetchFromGitHub {
+     owner = "SigmaHQ";
+     repo = "sigma-cli";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cNrI+YWwLK9sgvVYPOcTXW29omVRqnhh/458FuaoODo=";
++    hash = "sha256-TVsWGExs4diHoAhfbUs2q9Dh9xVr8WyDRMRhhAFpB8A=";
+   };
  
-   pgadmin4 = callPackage ../tools/admin/pgadmin { };
+   postPatch = ''

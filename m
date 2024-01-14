@@ -1,36 +1,31 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: oh-my-posh
-Date: Sun, 14 Jan 2024 16:21:44 +0000
-Message-ID: <280961@nixpkgs.nixlore.dev>
+Subject: Feature request: Let the "Hompage" of all packages also be searchable.
+Date: Sun, 14 Jan 2024 16:28:50 +0000
+Message-ID: <280962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280961
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280962
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+**Feature request: Let the "Hompage" of all packages also be searchable.**
 
-Steps to reproduce the behavior:
-1. build *oh-my-posh* package as part of a system flake on nixos-unstable branch
-2. only broke today, however most recent working commit I have found is: 6660475dea29309327ee3b2e6824ec0011589017 which is obviously confusing
+For example, if I search for the package `"lmms"`, all is fine. 
 
-### Build log
+But if I type `"https://lmms.io/"` or `"lmms.io"` in the search field, no results are returned.
+See attached screenshots.
 
-[issue with response and log and error message, referred to you by author](https://github.com/JanDeDobbeleer/oh-my-posh/issues/4622)
+NixOS has the biggest package repository of all distributions.
+This would make it easier for users to find packages, when they do not know what the package name is.
+Searching by using the official domain of the product should also be possible..
 
-### Additional context
+![Bildschirmfoto vom 2024-01-14 17-15-46](https://github.com/NixOS/nixpkgs/assets/4227548/73e937d8-4c45-40d3-afdc-bce861541108)
 
-package author says not their issue, but also says the package is out of date as they are on 19.5.2 and the package is on 18.26.1
-My system config is:
-https://github.com/BirdeeHub/birdeeSystems
-Dont judge im kinda new I havent worked on secrets yet so I just dont have any secrets in it
+![Bildschirmfoto vom 2024-01-14 17-15-56](https://github.com/NixOS/nixpkgs/assets/4227548/06053d73-77a1-4aaf-8d58-dfc02d64898e)
 
-### Notify maintainers
-
-@lucperkins 
-@urandom2
+![Bildschirmfoto vom 2024-01-14 17-16-05](https://github.com/NixOS/nixpkgs/assets/4227548/57df821f-f42f-4a7a-b759-8cdf8c22a72c)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/280961
+GitHub: https://github.com/NixOS/nixpkgs/issues/280962

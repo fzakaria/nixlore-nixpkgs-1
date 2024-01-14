@@ -1,23 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etcd: fixes etcd failing to start at boot and add openFirewall option
-Date: Sun, 14 Jan 2024 00:28:50 +0000
-Message-ID: <279268.rc1451631356@nixpkgs.nixlore.dev>
-In-Reply-To: <279268.rc1451617004@nixpkgs.nixlore.dev>
-References: <279268@nixpkgs.nixlore.dev> <279268.rc1451617004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.update-checker: rename from update_checker
+Date: Sun, 14 Jan 2024 01:15:39 +0000
+Message-ID: <279351.r1820128282@nixpkgs.nixlore.dev>
+In-Reply-To: <279351@nixpkgs.nixlore.dev>
+References: <279351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279268#discussion_r1451631356
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279351#pullrequestreview-1820128282
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/etcd.nix b/nixos/modules/services/misc/etcd.nix
-> @@ -159,7 +159,8 @@ in {
->      systemd.services.etcd = {
->        description = "etcd key-value store";
->        wantedBy = [ "multi-user.target" ];
-> -      after = [ "network.target" ];
-> +      after = [ "firewall.service" "network-online.target" ];
+Approved.
 
-The optional for the firewall makes sense, will update.
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

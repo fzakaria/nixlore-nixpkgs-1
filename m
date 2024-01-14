@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.qmltermwidget: Fetch patch to Lomiri's patch series
-Date: Sun, 14 Jan 2024 22:08:18 +0000
-Message-ID: <275475.rc1451812222@nixpkgs.nixlore.dev>
+Date: Sun, 14 Jan 2024 22:20:50 +0000
+Message-ID: <275475.rc1451814096@nixpkgs.nixlore.dev>
 In-Reply-To: <275475.rc1451809451@nixpkgs.nixlore.dev>
 References: <275475@nixpkgs.nixlore.dev> <275475.rc1451809451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275475#discussion_r1451812222
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275475#discussion_r1451814096
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,16 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +      name = "0002-qmltermwidget-Mark-ColorSchemeManager-singleton-as-C++-owned.patch";
 > +      url = "https://github.com/gber/qmltermwidget/pull/1/commits/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch";
 
-`https://github.com/gber/qmltermwidget/pull/1/commits/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch` just redirects to `https://github.com/gber/qmltermwidget/commit/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch`, but I like the extra bit of self-documentation that `pull/1/commits` in the patch URL gives.
+i delete my forks regularly so i prefer the repo to match the origin -- i think it is easier to get reviewed  as the patch will match the origin even if it doesn't provide any additional assurances... (not asking for any changes here)
 
-If you think it's better to not use this indirection, then I think I would prefer:
-```suggestion
-      url = "https://github.com/OPNA2608/qmltermwidget/commit/f3050bda066575eebdcff70fc1c3a393799e1d6d.patch";
-```
-
-otherwise you get this upon manual inspection:
-![image](https://github.com/NixOS/nixpkgs/assets/23431373/f36beb8c-24b2-42fc-a608-152096c7ec8f)
-
----
-
-As for them getting garbage collected, I don't think they ever get removed. Even 5 year old merged PRs from deleted branches still work with this. It would likely break if GitHub does the nuclear ban option and purges all of my opened repos, issues & PRs, but I'm not sure what we *could* do in that case…
+https://github.com/NixOS/nixpkgs/pull/268449#discussion_r1398348510 is the comment i got about the stability of `pulls/commits` url and i thought there was some best practices i read about using the `commit` one but can't locate it -- i apologize if this is all an urban legend.

@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swww: 0.8.1 -> 0.8.2
-Date: Mon, 15 Jan 2024 16:08:31 +0000
-Message-ID: <281142.r1821970379@nixpkgs.nixlore.dev>
-In-Reply-To: <281142@nixpkgs.nixlore.dev>
-References: <281142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghc96: Remove unnecessary jailbreaks
+Date: Mon, 15 Jan 2024 16:09:06 +0000
+Message-ID: <281159.c1892446425@nixpkgs.nixlore.dev>
+In-Reply-To: <281159@nixpkgs.nixlore.dev>
+References: <281159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281142#pullrequestreview-1821970379
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281159#issuecomment-1892446425
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@ofBorg test haskellPackages.algebraic-graphs haskellPackages.co-log-core haskellPackages.lens haskellPackages.cryptohash-sha1 haskellPackages.cryptohash-md5 haskellPackages.tasty-hspec haskellPackages.constraints-extras haskellPackages.tree-diff haskellPackages.implicit-hie-cradle haskellPackages.focus haskellPackages.hie-compat haskellPackages.dbus haskellPackages.haskintex haskellPackages.profiteur haskellPackages.mfsolve haskellPackages.cubicbezier haskellPackages.dhall

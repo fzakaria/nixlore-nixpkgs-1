@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "AnhQuanTrl" <AnhQuanTrl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libayatana-common: Enable Lomiri features
-Date: Sun, 14 Jan 2024 20:52:15 +0000
-Message-ID: <262118.c1891069053@nixpkgs.nixlore.dev>
-In-Reply-To: <262118@nixpkgs.nixlore.dev>
-References: <262118@nixpkgs.nixlore.dev>
+Subject: Re: Package request: HTTPie Desktop
+Date: Mon, 15 Jan 2024 18:00:47 +0000
+Message-ID: <262494.c1892593486@nixpkgs.nixlore.dev>
+In-Reply-To: <262494@nixpkgs.nixlore.dev>
+References: <262494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262118#issuecomment-1891069053
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262494#issuecomment-1892593486
+X-GitHub-Login: AnhQuanTrl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fine again.
+This package is currently closed-source I think. So literally no way to start it :)

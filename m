@@ -1,41 +1,20 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freerdp: use latest ffmpeg
-Date: Mon, 15 Jan 2024 00:17:12 +0000
-Message-ID: <281044.patch.ff67c91cf88a@nixpkgs.nixlore.dev>
-In-Reply-To: <281044@nixpkgs.nixlore.dev>
-References: <281044@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] starship: fix aarch64-darwin build
+Date: Mon, 15 Jan 2024 00:20:50 +0000
+Message-ID: <281045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281044/commits/ff67c91cf88a721a3e9a5ddf75b74c404b8fec0f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281045
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It no longer fails to build with newer ffmpeg version.
----
- pkgs/applications/networking/remote/freerdp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #279419.
 
-diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-index b159bd0a996a..0796e03a17d5 100644
---- a/pkgs/applications/networking/remote/freerdp/default.nix
-+++ b/pkgs/applications/networking/remote/freerdp/default.nix
-@@ -8,7 +8,7 @@
- , alsa-lib
- , faac
- , faad2
--, ffmpeg_5 # Depends on deprecated libav features
-+, ffmpeg
- , glib
- , openh264
- , openssl
-@@ -112,7 +112,7 @@ stdenv.mkDerivation rec {
-     cairo
-     cups
-     faad2
--    ffmpeg_5
-+    ffmpeg
-     glib
-     gst-plugins-base
-     gst-plugins-good
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281045
+base-commit: d71f20967da064275ce084dd823cbd2bd31d5cba

@@ -1,40 +1,56 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] deepin.dtkgui: avoid use freeimage
-Date: Mon, 15 Jan 2024 03:03:34 +0000
-Message-ID: <281058.patch.b833c891a3ca@nixpkgs.nixlore.dev>
-In-Reply-To: <281058@nixpkgs.nixlore.dev>
-References: <281058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haredo: wrap program with a shell
+Date: Mon, 15 Jan 2024 03:18:55 +0000
+Message-ID: <281059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281058/commits/b833c891a3ca2cf16ae2c5926b94f728e73b2776
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281059
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/deepin/library/dtkgui/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/desktops/deepin/library/dtkgui/default.nix b/pkgs/desktops/deepin/library/dtkgui/default.nix
-index 7d21911be6b1..0094f5a305f8 100644
---- a/pkgs/desktops/deepin/library/dtkgui/default.nix
-+++ b/pkgs/desktops/deepin/library/dtkgui/default.nix
-@@ -12,8 +12,6 @@
- , qtimageformats
- , lxqt
- , librsvg
--, freeimage
--, libraw
- }:
- 
- stdenv.mkDerivation rec {
-@@ -50,8 +48,6 @@ stdenv.mkDerivation rec {
-     qtbase
-     lxqt.libqtxdg
-     librsvg
--    freeimage
--    libraw
-   ];
- 
-   propagatedBuildInputs = [
+The program relies on the presence of a shell, specifically `sh`, on its
+PATH[1].
+
+Also set `enableParallelChecking` to true, which can speed up the build
+proccess significantly, specially when using emulated native compilation
+through `binfmt`.
+
+[1]: https://git.sr.ht/~autumnull/haredo/tree/34136cfca3500935643f8c39eca3748047f3a829/item/src/haredo.ha#L282
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281059
+base-commit: 87b9bf8ea4bf9f961376e44a2c9d5ea9a5cf9207

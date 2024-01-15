@@ -1,24 +1,30 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "foolnotion" <foolnotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] writeShellApplication: Document and extend arguments
-Date: Mon, 15 Jan 2024 22:42:25 +0000
-Message-ID: <280592.rc1452782832@nixpkgs.nixlore.dev>
-In-Reply-To: <280592.rc1452757477@nixpkgs.nixlore.dev>
-References: <280592@nixpkgs.nixlore.dev> <280592.rc1452757477@nixpkgs.nixlore.dev>
+Subject: Re: pcsclite: polkit policy actions not registered
+Date: Mon, 15 Jan 2024 22:47:04 +0000
+Message-ID: <280826.c1892842589@nixpkgs.nixlore.dev>
+In-Reply-To: <280826@nixpkgs.nixlore.dev>
+References: <280826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592#discussion_r1452782832
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280826#issuecomment-1892842589
+X-GitHub-Login: foolnotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -410,7 +415,9 @@ rec {
->          in
->          if checkPhase == null then ''
->            runHook preCheck
-> +        '' + lib.optionalString (runtimeShell == stdenv.shell) ''
->            ${stdenv.shellDryRun} "$target"
-> +        '' + ''
+> Looks like a regression in [9ac6715](https://github.com/NixOS/nixpkgs/commit/9ac6715549ce35ce0170a4dbf9965e477f5878b4) (#272529) - `makeFlags` is implying to me that polkit actions get included in the `out` output, however:
+> 
+> ```
+> nix-repl> :p pkgs.pcscliteWithPolkit.meta.outputsToInstall
+> [ "bin" "man" ]
+> ```
+> 
+> `out` isn't included, which explains why adding `pcscliteWithPolkit.out` to `environment.systemPackages` fixes the issue.
+> 
+> Solution ideas:
+> 
+>     * Add `out` to `meta.outputsToInstall`. Not sure about this one? `out` seems to also contain some libraries that probably don't need to be installed.
+> 
+>     * Install polkit actions to `bin` instead of `out`. IMO this one makes the most sense, especially as it seems to have been the previous behaviour before this change.
 
-I think customising the the shell makes perfect sense. Otherwise we can just rename it to `writeBashApplication`.
+I also think the `bin` location should be fine, the `systemd` files are also there.

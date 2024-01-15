@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 16.7.2 -> 16.7.3
-Date: Mon, 15 Jan 2024 15:11:10 +0000
-Message-ID: <281152.closed.1705331470@nixpkgs.nixlore.dev>
-In-Reply-To: <281152@nixpkgs.nixlore.dev>
-References: <281152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swww: 0.8.1 -> 0.8.2
+Date: Mon, 15 Jan 2024 15:25:09 +0000
+Message-ID: <281142.r1821897774@nixpkgs.nixlore.dev>
+In-Reply-To: <281142@nixpkgs.nixlore.dev>
+References: <281142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281152
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281142#pullrequestreview-1821897774
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>

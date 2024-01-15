@@ -1,18 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "ajmasia" <ajmasia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-cash: 4.2.10 -> 4.3.1
-Date: Mon, 15 Jan 2024 12:41:14 +0000
-Message-ID: <281086.c1892105141@nixpkgs.nixlore.dev>
-In-Reply-To: <281086@nixpkgs.nixlore.dev>
-References: <281086@nixpkgs.nixlore.dev>
+Subject: Re: Mullvad VPN block all connections when install as NixOS service
+Date: Mon, 15 Jan 2024 12:51:34 +0000
+Message-ID: <281102.c1892120844@nixpkgs.nixlore.dev>
+In-Reply-To: <281102@nixpkgs.nixlore.dev>
+References: <281102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281086#issuecomment-1892105141
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281102#issuecomment-1892120844
+X-GitHub-Login: ajmasia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-getting this warning when starting, not sure if thats a big problem though:
-```
-Electron Cash was unable to find the secp256k1 library on this system. Elliptic curve cryptography operations will be performed in slow Python-only mode.
-```
+@Lowdude I had to deactivate the service after upgrading this morning :cry:

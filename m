@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpich: optional pmix support
-Date: Mon, 15 Jan 2024 16:32:14 +0000
-Message-ID: <274804.rc1452578713@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 16:38:59 +0000
+Message-ID: <274804.rc1452584835@nixpkgs.nixlore.dev>
 In-Reply-To: <274804.rc1452536640@nixpkgs.nixlore.dev>
 References: <274804@nixpkgs.nixlore.dev> <274804.rc1452536640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452578713
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452584835
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +
 
-I meant we could allow the strings in 24.05 but display a warning about only accepting lists in 24.11. This way it doesn't matter whether we're correct in assuming that nobody's using this out-of-tree
+Sure, that is an option. Then we need a warning. 
+Keep in mind that this also adds a maintenance burden as someone has to keep track of it and remove it later.

@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-protobuf: 3.0.0 -> 2.3.0
-Date: Mon, 15 Jan 2024 13:04:43 +0000
-Message-ID: <280551.c1892141236@nixpkgs.nixlore.dev>
-In-Reply-To: <280551@nixpkgs.nixlore.dev>
-References: <280551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soundtracker: 1.0.3 -> 1.0.4, use fetchzip
+Date: Mon, 15 Jan 2024 13:06:28 +0000
+Message-ID: <280061.merged.1705323988@nixpkgs.nixlore.dev>
+In-Reply-To: <280061@nixpkgs.nixlore.dev>
+References: <280061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280551#issuecomment-1892141236
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280061
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.pure-protobuf
+Merged into master as 6b06d958ee7a947380b28bdfc55d1f8797ff0e77.

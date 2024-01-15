@@ -1,49 +1,50 @@
-From: "ysangkok" <ysangkok@users.noreply.github.com>
+From: "Janus Troelsen" <ysangkok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell.packages.ghc96: Remove unnecessary jailbreaks
-Date: Mon, 15 Jan 2024 15:42:54 +0000
-Message-ID: <281159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell.packages.ghc96: Remove unnecessary jailbreaks
+Date: Mon, 15 Jan 2024 15:42:55 +0000
+Message-ID: <281159.patch.c0a8edd289aa@nixpkgs.nixlore.dev>
+In-Reply-To: <281159@nixpkgs.nixlore.dev>
+References: <281159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281159/commits/c0a8edd289aa8de78bc5d27a725f5ef34c71383f
 X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I have manually check these.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-ghc-9.6.x.nix | 17 -----------------
+ 1 file changed, 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281159
-base-commit: bc98a9a450ad9aa1499b3a0cac5fb580fd5f6fd6
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 03d601a25400..27524c69add6 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -136,27 +136,10 @@ self: super: {
+ 
+   inherit (pkgs.lib.mapAttrs (_: doJailbreak ) super)
+     hls-cabal-plugin
+-    algebraic-graphs
+-    co-log-core
+-    lens
+-    cryptohash-sha1
+-    cryptohash-md5
+     ghc-trace-events
+-    tasty-hspec
+-    constraints-extras
+-    tree-diff
+-    implicit-hie-cradle
+-    focus
+-    hie-compat
+-    dbus       # template-haskell >=2.18 && <2.20, transformers <0.6, unix <2.8
+     gi-cairo-connector          # mtl <2.3
+-    haskintex                   # text <2
+     lens-family-th              # template-haskell <2.19
+     ghc-prof                    # base <4.18
+-    profiteur                   # vector <0.13
+-    mfsolve                     # mtl <2.3
+-    cubicbezier                 # mtl <2.3
+-    dhall                       # template-haskell <2.20
+     env-guard                   # doctest <0.21
+     package-version             # doctest <0.21, tasty-hedgehog <1.4
+   ;

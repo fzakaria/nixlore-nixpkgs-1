@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] default-gcc-version: 12 -> 13 if stdenv.isAarch64
-Date: Mon, 15 Jan 2024 16:58:26 +0000
-Message-ID: <272674.c1892518667@nixpkgs.nixlore.dev>
-In-Reply-To: <272674@nixpkgs.nixlore.dev>
-References: <272674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aws-azure-login: Link Puppeteer to Chromium
+Date: Mon, 15 Jan 2024 18:12:42 +0000
+Message-ID: <272592.merged.1705342362@nixpkgs.nixlore.dev>
+In-Reply-To: <272592@nixpkgs.nixlore.dev>
+References: <272592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272674#issuecomment-1892518667
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am seeing a new failure on pkgs.reptyr: https://termbin.com/nqqk
+Merged into master as 192f06934eeee862bde5f861d7ebc8a65c39216f.

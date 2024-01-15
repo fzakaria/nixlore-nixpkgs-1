@@ -1,18 +1,22 @@
-From: "pabloaul" <pabloaul@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edcas-client: init at 0.2.6
-Date: Mon, 15 Jan 2024 18:44:05 +0000
-Message-ID: <280601.c1892637811@nixpkgs.nixlore.dev>
-In-Reply-To: <280601@nixpkgs.nixlore.dev>
-References: <280601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stm32cubemx: wrap with FHSEnv
+Date: Mon, 15 Jan 2024 19:26:09 +0000
+Message-ID: <280833.r1822177825@nixpkgs.nixlore.dev>
+In-Reply-To: <280833@nixpkgs.nixlore.dev>
+References: <280833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280601#issuecomment-1892637811
-X-GitHub-Login: pabloaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280833#pullrequestreview-1822177825
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You'd want to amend to the older init commit instead of creating a new one. Please see the [commit guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)
+Approved.
 
-If I understand this correctly, the commit tagged with fixup should be squashed automatically so this should be okay.
-I am still fixing the substitution paths because the missing icons now cause it to crash...
+Cool. Thanks for updating the `platforms`.
+Everything looks good to me.
+
+I'm not certain if the commit history is correct. Should changing the `platforms` be in it's own commit?
+
+Reviewed-by: angaz <angaz@users.noreply.github.com>

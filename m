@@ -1,51 +1,20 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus: 2.48.1 -> 2.49.0
-Date: Mon, 15 Jan 2024 12:46:23 +0000
-Message-ID: <281132.patch.6b4b34130330@nixpkgs.nixlore.dev>
-In-Reply-To: <281132@nixpkgs.nixlore.dev>
-References: <281132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] soundtracker: 1.0.3 -> 1.0.4, use fetchzip
+Date: Mon, 15 Jan 2024 13:06:59 +0000
+Message-ID: <281133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281132/commits/6b4b34130330f3f54ffc997bfa52550c0e3a3004
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281133
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prometheus/prometheus/compare/v2.48.1...v2.49.0
-Changelog: https://github.com/prometheus/prometheus/blob/v2.49.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #280061.
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 76a0155e7dfd..01945f08ccdf 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -31,10 +31,10 @@
- }:
- 
- let
--  version = "2.48.1";
-+  version = "2.49.0";
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-8by9sz0EtiVuyoXR32h4++Fy01CyO8DfcsqPK3pSWHc=";
-+    hash = "sha256-VchnXJ+WBHDywjwXtsT4q8CZLnGHkMbcU7MpShe5d78=";
-   };
- in
- buildGoModule rec {
-@@ -47,10 +47,10 @@ buildGoModule rec {
-     owner = "prometheus";
-     repo = "prometheus";
-     rev = "v${version}";
--    hash = "sha256-9vdbjqmIaomg0acWguWELIxmEZ9jVXYvFlAF+Uo3dMw=";
-+    hash = "sha256-l8gjOrDCQbglXc3wVvN4BriW9qw9sPVXmlYr6VVRXas=";
-   };
- 
--  vendorHash = "sha256-OHTmAfhN+aPOJAIweW+GuvN2lNn2A+JeVU8chT1hqLU=";
-+  vendorHash = "sha256-fDT7YrnUfS93yseo+1mLrSGPBewm7CpcHPCz1kxM6Uo=";
- 
-   excludedPackages = [ "documentation/prometheus-mixin" ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281133
+base-commit: a735ca18509ac2c71c21c0039f15a61819e3863f

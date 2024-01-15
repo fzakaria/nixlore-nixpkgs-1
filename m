@@ -1,48 +1,112 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.vyper: refactor
-Date: Mon, 15 Jan 2024 08:53:36 +0000
-Message-ID: <281088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.vyper: refactor
+Date: Mon, 15 Jan 2024 08:53:37 +0000
+Message-ID: <281088.patch.c08ebe49faf5@nixpkgs.nixlore.dev>
+In-Reply-To: <281088@nixpkgs.nixlore.dev>
+References: <281088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281088/commits/c08ebe49faf53504e19ac75b25641e5b7495bccb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246488540)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/vyper/default.nix | 43 +++++++++++++-------
+ 1 file changed, 28 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281088
-base-commit: 817c314ea6911512f61a21cc0cf8296e3b085145
+diff --git a/pkgs/development/compilers/vyper/default.nix b/pkgs/development/compilers/vyper/default.nix
+index 1a621f54acd4..fb83f299bd8c 100644
+--- a/pkgs/development/compilers/vyper/default.nix
++++ b/pkgs/development/compilers/vyper/default.nix
+@@ -1,20 +1,20 @@
+ { lib
++, asttokens
+ , buildPythonPackage
++, cbor2
+ , fetchPypi
++, git
++, importlib-metadata
++, packaging
++, pycryptodome
++, pytest-runner
+ , pythonOlder
+ , pythonRelaxDepsHook
+-, writeText
+-, asttokens
+-, pycryptodome
+-, importlib-metadata
+-, cbor2
+ , recommonmark
+-, semantic-version
++, setuptools-scm
+ , sphinx
+ , sphinx-rtd-theme
+-, pytest-runner
+-, setuptools-scm
+-, git
++, writeText
+ }:
+ 
+ let
+@@ -30,15 +30,21 @@ in
+ buildPythonPackage rec {
+   pname = "vyper";
+   version = "0.3.10";
+-  format = "setuptools";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-jcH1AcqrQX+wzpxoppRFh/AUfsfMfTiJzzpFwZRm5Ik=";
+   };
+ 
++  postPatch = ''
++    # pythonRelaxDeps doesn't work
++    substituteInPlace setup.py \
++      --replace "setuptools_scm>=7.1.0,<8.0.0" "setuptools_scm>=7.1.0"
++  '';
++
+   nativeBuildInputs = [
+     # Git is used in setup.py to compute version information during building
+     # ever since https://github.com/vyperlang/vyper/pull/2816
+@@ -49,14 +55,16 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
+-  pythonRelaxDeps = [ "asttokens" "semantic-version" ];
++  pythonRelaxDeps = [
++    "asttokens"
++  ];
+ 
+   propagatedBuildInputs = [
+     asttokens
+-    pycryptodome
+-    semantic-version
+-    importlib-metadata
+     cbor2
++    importlib-metadata
++    packaging
++    pycryptodome
+ 
+     # docs
+     recommonmark
+@@ -68,9 +76,14 @@ buildPythonPackage rec {
+     $out/bin/vyper "${sample-contract}"
+   '';
+ 
++  pythonImportsCheck = [
++    "vyper"
++  ];
++
+   meta = with lib; {
+     description = "Pythonic Smart Contract Language for the EVM";
+     homepage = "https://github.com/vyperlang/vyper";
++    changelog = "https://github.com/vyperlang/vyper/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ siraben ];
+   };

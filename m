@@ -1,15 +1,17 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: komikku
-Date: Mon, 15 Jan 2024 18:54:25 +0000
-Message-ID: <281198.c1892647241@nixpkgs.nixlore.dev>
-In-Reply-To: <281198@nixpkgs.nixlore.dev>
-References: <281198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sip: 6.8.0 -> 6.8.1
+Date: Mon, 15 Jan 2024 18:59:30 +0000
+Message-ID: <281180.c1892652028@nixpkgs.nixlore.dev>
+In-Reply-To: <281180@nixpkgs.nixlore.dev>
+References: <281180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281198#issuecomment-1892647241
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281180#issuecomment-1892652028
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a side note, this is related to a build failure for **python3.11-pure-protobuf** but seeing the maintainer is the same (@chuangzhu) I will not open a second issue.
+> Why not update to 6.8.2?
+
+6.8.2 release is not yet announced in [news](https://riverbankcomputing.com/news). I am not sure whether it is released or not.

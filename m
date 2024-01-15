@@ -1,15 +1,15 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_graphite-cli_1.0.9_=E2=86=92_1.1.1?=
-Date: Mon, 15 Jan 2024 00:42:31 +0000
-Message-ID: <281024.c1891137887@nixpkgs.nixlore.dev>
-In-Reply-To: <281024@nixpkgs.nixlore.dev>
-References: <281024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] python311Packages.afdko: fix tests due to new year
+Date: Mon, 15 Jan 2024 00:55:02 +0000
+Message-ID: <280957.merged.1705280102@nixpkgs.nixlore.dev>
+In-Reply-To: <280957@nixpkgs.nixlore.dev>
+References: <280957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281024#issuecomment-1891137887
-X-GitHub-Login: aikooo7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280957
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @Guibi1, thanks for the request, I will try to go from node2nix to build from source as the issue linked suggestes
+Merged into staging-23.11 as 45c2245cad9eefbb3f98a8a27c0ef8b4a26400e0.

@@ -1,42 +1,46 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] uplosi: 0.1.2 -> 0.1.3
-Date: Mon, 15 Jan 2024 13:54:00 +0000
-Message-ID: <281139.patch.cf01a563f44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uplosi: add shell completion
+Date: Mon, 15 Jan 2024 13:54:01 +0000
+Message-ID: <281139.patch.29a3d47d2e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <281139@nixpkgs.nixlore.dev>
 References: <281139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281139/commits/cf01a563f44b6e8f080880b819bb3ca497a00606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281139/commits/29a3d47d2e8f1daa9658688ac036df42f9c6189f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/up/uplosi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/up/uplosi/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/by-name/up/uplosi/package.nix b/pkgs/by-name/up/uplosi/package.nix
-index 0f91177636d2..e5801fb70ad0 100644
+index e5801fb70ad0..57d7fab92ec7 100644
 --- a/pkgs/by-name/up/uplosi/package.nix
 +++ b/pkgs/by-name/up/uplosi/package.nix
-@@ -4,16 +4,16 @@
+@@ -1,6 +1,7 @@
+ { lib
+ , fetchFromGitHub
+ , buildGoModule
++, installShellFiles
  }:
  buildGoModule rec {
    pname = "uplosi";
--  version = "0.1.2";
-+  version = "0.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "edgelesssys";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-9hOeKnjH6r3CPQSe6fQ6PXlVPEJ9NiyXvp5N1krG2XA=";
-+    hash = "sha256-RqjaI/1Sx36JfpvnLblt8hPfgSral3Gvp8M6BshKVwo=";
-   };
- 
--  vendorHash = "sha256-RsjUPLe8omoN+XGyNhHDxzNfZR7VVTkh/f/On1oCRqM=";
-+  vendorHash = "sha256-eZ0/piSxMUC1ZM7qBhFW40l9p8ZPMIj1HyrS2Dy4wJQ=";
- 
-   CGO_ENABLED = "0";
+@@ -19,6 +20,15 @@ buildGoModule rec {
    ldflags = [ "-s" "-w" "-X main.version=${version}" ];
+   flags = [ "-trimpath" ];
+ 
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd uplosi \
++      --bash <($out/bin/uplosi completion bash) \
++      --fish <($out/bin/uplosi completion fish) \
++      --zsh <($out/bin/uplosi completion zsh)
++  '';
++
+   meta = with lib; {
+     description = "Upload OS images to cloud provider";
+     homepage = "https://github.com/edgelesssys/uplosi";

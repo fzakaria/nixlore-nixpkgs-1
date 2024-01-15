@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
-Date: Mon, 15 Jan 2024 02:20:33 +0000
-Message-ID: <279927.c1891201801@nixpkgs.nixlore.dev>
-In-Reply-To: <279927@nixpkgs.nixlore.dev>
-References: <279927@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vector:_0.34.2_=E2=86=92_0.35.0?=
+Date: Mon, 15 Jan 2024 08:53:36 +0000
+Message-ID: <280027.c1891608872@nixpkgs.nixlore.dev>
+In-Reply-To: <280027@nixpkgs.nixlore.dev>
+References: <280027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1891201801
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280027#issuecomment-1891608872
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cudatoolkit` should not be used anymore, as we now have split derivations that are more granular. The given CUDA capabilities are also not being taken into account here, and CUDA is still broken for Python as well.
-
-I have fixed these things in #273665, but I haven't had the time to act on the feedback.
+Master is now using rustc 1.75 which brakes vector build, I've extracted relevant changes from upstream PR https://github.com/vectordotdev/vector/pull/19518, feel free to cherry-pick https://github.com/tvbeat/nixpkgs/commit/a1104bbb559cd72aea3cbc0ec6472605098fd87a

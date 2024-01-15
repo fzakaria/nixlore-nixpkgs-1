@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.types-dateutil: 2.8.19.9 -> 2.8.19.20240106
-Date: Mon, 15 Jan 2024 18:02:54 +0000
-Message-ID: <281193.patch.211eb220046d@nixpkgs.nixlore.dev>
-In-Reply-To: <281193@nixpkgs.nixlore.dev>
-References: <281193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.pgvecto-rs: init at 0.2.1
+Date: Mon, 15 Jan 2024 18:03:11 +0000
+Message-ID: <281192.rc1452647019@nixpkgs.nixlore.dev>
+In-Reply-To: <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
+References: <281192@nixpkgs.nixlore.dev> <281192.patch.6b97ba66a467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281193/commits/211eb220046db6d748dddfcc3596e62a129b9319
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281192#discussion_r1452647019
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/types-dateutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/default.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +, cargo-pgrx
+> +, fetchCrate
+> +, openssl
+> +, clang
+> +}:
+> +
+> +let
+> +  cargo-pgrx_0_11_2 = cargo-pgrx.overrideAttrs (old: rec {
 
-diff --git a/pkgs/development/python-modules/types-dateutil/default.nix b/pkgs/development/python-modules/types-dateutil/default.nix
-index 92dfde3b5e6f..a0e4c6e9121d 100644
---- a/pkgs/development/python-modules/types-dateutil/default.nix
-+++ b/pkgs/development/python-modules/types-dateutil/default.nix
-@@ -5,13 +5,13 @@
- 
- buildPythonPackage rec {
-   pname = "types-dateutil";
--  version = "2.8.19.9";
-+  version = "2.8.19.20240106";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "types-python-dateutil";
-     inherit version;
--    hash = "sha256-Y3cW+zr73H62g/ZBFx+HSTevExSc1Faoxj6PgRJ6Oe0=";
-+    hash = "sha256-H42yIcO5jmygLqg6WDcbIsN09Crlu98YbbnJp2WBRZ8=";
-   };
- 
-   pythonImportsCheck = [
+I've pinned the version of `cargo-pgrx`, even though this is the one present in nixpkgs at the moment. It appears that upstream is really sensitive to this version (see [build instructions](https://docs.pgvecto.rs/developers/development.html); step 6 of environment setup). Should I remove it?

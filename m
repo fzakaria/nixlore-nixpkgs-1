@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mcdonc" <mcdonc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.moreheaders: 0.33 -> 0.36; adopt
-Date: Mon, 15 Jan 2024 16:27:04 +0000
-Message-ID: <277449.c1892473477@nixpkgs.nixlore.dev>
-In-Reply-To: <277449@nixpkgs.nixlore.dev>
-References: <277449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
+Date: Mon, 15 Jan 2024 16:30:17 +0000
+Message-ID: <277534.rc1452577014@nixpkgs.nixlore.dev>
+In-Reply-To: <277534.rc1452516158@nixpkgs.nixlore.dev>
+References: <277534@nixpkgs.nixlore.dev> <277534.rc1452516158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277449#issuecomment-1892473477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#discussion_r1452577014
+X-GitHub-Login: mcdonc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only seen your comment just now and based on that did #281167
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -84,37 +174,261 @@ writeTextFile {
+>    executable = true;
+>    destination = "/bin/my-file";
+>  }
+> -# Writes contents of file to /nix/store/<store path>
+> +```
+> +:::
+> +
+
+This has been done.

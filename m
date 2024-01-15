@@ -1,76 +1,47 @@
-From: "s1n7ax" <s1n7ax@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchurl: reliable downloads for large blobs (e.g. 4GiB)
-Date: Sun, 14 Jan 2024 05:11:04 +0000
-Message-ID: <281101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.7-zen2 -> 6.7-zen3
+Date: Mon, 15 Jan 2024 02:52:27 +0000
+Message-ID: <281056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281101
-X-GitHub-Login: s1n7ax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281056
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facing 'curl: (56) Recv failure: Connection reset by peer' error for large packages
+## Description of changes
 
-## Platform
+## Things done
 
-- [x] Linux: NixOS 23.05
-- [ ] macOS
-- [ ] WSL
-
-## Additional information
-
-I installed NixOS version `23.05` and so far I could 99% of the packages on `NixOS`, `nix-shell`, and `home-manger`. However, I tried installing `davinci-resolve` and it failed due to `Connection reset by peer` error. Interestingly, this occurs after at lease 1/2 of the content is already downloaded. I have a pretty garbage internet (5Mbps download) but I have checked whether I'm connected to internet or not at the time of this error and I was.
-
-I faced this for the first time when I was using `23.05` channel (At the time, it was the stable channel). [Here is the reddit post](https://www.reddit.com/r/NixOS/comments/15skxpj/connection_reset_by_peer_error_when_installing/) I created 5 months ago. I was trying to install `davinci-resolve` and I have tried more than 5 times but failed consistently. Alternatively, I [created a flake](https://github.com/s1n7ax/nix-flakes/blob/0996d856a9d8f23b3c5b437e295c3ee5962b7d91/davinci-resolve/davinci-resolve.nix) to use `axel` instead of `curl` and it works perfectly.
-
-Now I'm using `23.11` channel and I have upgraded all the packages. Once again I wanted to install `cudatoolkit` this time in a `nix-shell` so I followed [CUDA wiki](https://nixos.wiki/wiki/CUDA) from NixOS. Once again, cuda fails consistently. This time, from the log I can see, it has downloaded the content 100%. As a solution, I once again used `axel` and once again It worked perfectly.
-```
-{ pkgs ? import <nixpkgs> {
-  overlays = [
-    (final: prev: {
-      cudatoolkit = prev.cudatoolkit.overrideAttrs (finalAttrs: previousAttrs: {
-        pname = previousAttrs.pname;
-        src = pkgs.runCommand "${previousAttrs.pname}.run" {
-          nativeBuildInputs = [ pkgs.axel ];
-          outputHashMode = previousAttrs.src.outputHashMode;
-          outputHashAlgo = previousAttrs.src.outputHashAlgo;
-          outputHash = previousAttrs.src.outputHash;
-        } ''
-          axel \
-            --num-connections=10 \
-            --verbose \
-            --insecure \
-            --output "$out" \
-            "${previousAttrs.src.url}"
-        '';
-      });
-    })
-  ];
-} }:
-```
-I added `cudaPackages.cudnn` to the same `shell.nix` file. The `src` is around 900MB but it got downloaded and installed without any issue using `curl` (I figured that just looking at the log it looks like `curl` output).
-
-So, I'm suspecting that there is something wrong downloading large files.
-
-## Output
-
-Output
-In following log, it has downloaded 1/2 of the content but I have had situation where log shows received content is equal to total but it kinda hangs there for few minutes and fail with `Connection reset by peer` error.
-```text
-[1/0/3 built, 4 copied (183.8/183.8 MiB), 42.8 MiB DL] building cuda_11.8.0_520.61.05_linux.run:                                  Dload  Upload   Total   Spent    Left
-error: builder for '/nix/store/idz14mzbsv4k5v5ims095jcjk2r50glr-cuda_11.8.0_520.61.05_linux.run.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying https://developer.download.nvidia.com/compute/cuda/11.8.0/local_installers/cuda_11.8.0_520.61.05_linux.run
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >  49 4135M   49 2044M    0     0   772k      0  1:31:20  0:45:08  0:46:12     0
-       > curl: (56) Recv failure: Connection reset by peer
-```
-## Priorities
-
-Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281101
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281056
+base-commit: 87b9bf8ea4bf9f961376e44a2c9d5ea9a5cf9207

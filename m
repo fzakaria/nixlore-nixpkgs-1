@@ -1,17 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nh: fix darwin build
-Date: Mon, 15 Jan 2024 12:12:20 +0000
-Message-ID: <281012.c1892052837@nixpkgs.nixlore.dev>
-In-Reply-To: <281012@nixpkgs.nixlore.dev>
-References: <281012@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vdirsyncer
+Date: Mon, 15 Jan 2024 12:15:13 +0000
+Message-ID: <280970.c1892059979@nixpkgs.nixlore.dev>
+In-Reply-To: <280970@nixpkgs.nixlore.dev>
+References: <280970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281012#issuecomment-1892052837
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280970#issuecomment-1892059979
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> More than 13 hours of waiting is totally unbearable, is there anyone who can confirm that this is building fine on `aarch64-darwin` ?
+Closed by https://github.com/NixOS/nixpkgs/pull/280935 as far as I can see. Please reopen in case of troubles!
 
-Yes I can confirm it.
+PR tracker: https://nixpk.gs/pr-tracker.html?pr=280935

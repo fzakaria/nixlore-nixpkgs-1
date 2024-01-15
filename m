@@ -1,38 +1,60 @@
-From: "ajs124" <git@ajs124.de>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-container-registry: fix hashes
-Date: Mon, 15 Jan 2024 14:30:06 +0000
-Message-ID: <281149.patch.2ec94378d0fa@nixpkgs.nixlore.dev>
-In-Reply-To: <281149@nixpkgs.nixlore.dev>
-References: <281149@nixpkgs.nixlore.dev>
+Subject: Build failure: csvkit
+Date: Mon, 15 Jan 2024 14:30:16 +0000
+Message-ID: <281150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281149/commits/2ec94378d0faa478c508df05b9339ba732ba3987
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281150
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-something seems to have went wrong in 24c72d8dd01da01582e6fef7c0439566a10c7e33
-but I'm not sure what exactly. re-running the update script does not
-reproduce this issue.
----
- .../gitlab/gitlab-container-registry/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-index ffec1e0057d3..bc4093e72000 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-container-registry/default.nix
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "gitlab-org";
-     repo = "container-registry";
-     inherit rev;
--    hash = "sha256-vQ5bP2S1McZxD+Mjw0y/+GB8ntv8nQynM1cIWtUK7pU=";
-+    hash = "sha256-egslb+8+RsDjpL5xQpdCU3QwFH59grRCkODQnAkZe/0=";
-   };
- 
--  vendorHash = "sha256-rDmmCwz/+FBzbREKIqwQulcOKwd4Y6/MITyNpB+pfwQ=";
-+  vendorHash = "sha256-IFXIr0xYJCKM5VUHQV+4S/+FEAhFEjbMaU+9JWIh8cA=";
- 
-   patches = [
-     ./Disable-inmemory-storage-driver-test.patch
+Steps to reproduce the behavior:
+
+1. build *csvkit*
+
+### Build log
+```
+error: builder for '/nix/store/df1rmavv09n80a0dixq4w9ciqrbsk85g-python3.11-agate-1.7.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > ----------------------------------------------------------------------
+       > Traceback (most recent call last):
+       >   File "/build/source/tests/test_type_tester.py", line 217, in test_types_number_locale
+       >     self.assertIsInstance(inferred[0], Number)
+       > AssertionError: <agate.data_types.text.Text object at 0x7fffe4ccfc90> is not an instance of <class 'agate.data_types.number.Number'>
+       >
+       > ----------------------------------------------------------------------
+       > Ran 460 tests in 4.224s
+       >
+       > FAILED (SKIP=1, errors=1, failures=1)
+       For full logs, run 'nix log /nix/store/df1rmavv09n80a0dixq4w9ciqrbsk85g-python3.11-agate-1.7.1.drv'.
+error: 1 dependencies of derivation '/nix/store/1kj6c7pbav2axdyk8ljf338g4805b431-csvkit-1.1.1.drv' failed to build
+```
+### Additional context
+
+This was on an update yesterday to `nixpkgs-unstable`.
+
+### Notify maintainers
+
+@vrthra
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8-zen1, NixOS, 24.05 (Uakari), 24.05.20240114.dd5621d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(kiara): `"home-manager"`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/mkj2la46j2lp83rx0mgwz2awi8l6m1wp-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281150

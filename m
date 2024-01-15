@@ -1,25 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pabloaul" <pabloaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aemu: restrict to supported platforms
-Date: Mon, 15 Jan 2024 17:03:19 +0000
-Message-ID: <280627.rc1452606030@nixpkgs.nixlore.dev>
-In-Reply-To: <280627.patch.bc59f1626ef1@nixpkgs.nixlore.dev>
-References: <280627@nixpkgs.nixlore.dev> <280627.patch.bc59f1626ef1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edcas-client: init at 0.2.6
+Date: Mon, 15 Jan 2024 17:16:17 +0000
+Message-ID: <280601.rc1452615764@nixpkgs.nixlore.dev>
+In-Reply-To: <280601.rc1451055593@nixpkgs.nixlore.dev>
+References: <280601@nixpkgs.nixlore.dev> <280601.rc1451055593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280627#discussion_r1452606030
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280601#discussion_r1452615764
+X-GitHub-Login: pabloaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gfxstream/default.nix b/pkgs/development/libraries/gfxstream/default.nix
-> @@ -13,7 +13,8 @@ stdenv.mkDerivation {
->    };
->  
->    nativeBuildInputs = [ meson ninja pkg-config python3 ];
-> -  buildInputs = [ aemu libglvnd vulkan-headers vulkan-loader xorg.libX11 ]
-> +  buildInputs = [ libglvnd vulkan-headers vulkan-loader xorg.libX11 ];
-> +  propagatedBuildInputs = [ aemu ]
->      ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform libdrm) libdrm;
+> diff --git a/pkgs/by-name/ed/edcas-client/package.nix b/pkgs/by-name/ed/edcas-client/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    pkg-config
+> +    cmake
+> +    rustPlatform.bindgenHook
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace ./src/app/materials.rs --replace '/usr/share/edcas-client/' "$out/usr/share/"
+> +    substituteInPlace ./src/app/settings.rs --replace '/etc/edcas-client/' "$out/etc/"
 
-These are only listed in gfxstream_backend.pc in the Requires.private section.  This section is only used for static linking, and in that case in Nixpkgs, all build inputs are propagated.
+The upstream package does the path handling manually so they have to be patched for the program to not crash.

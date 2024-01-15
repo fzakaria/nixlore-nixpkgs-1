@@ -1,15 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-lint-js: 2.19.0 -> 3.0.0
-Date: Mon, 15 Jan 2024 12:52:45 +0000
-Message-ID: <278027.c1892122700@nixpkgs.nixlore.dev>
-In-Reply-To: <278027@nixpkgs.nixlore.dev>
-References: <278027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zitadel: 2.40.3 -> 2.42.10, build fixes and cleanup
+Date: Mon, 15 Jan 2024 14:50:06 +0000
+Message-ID: <277643.c1892317267@nixpkgs.nixlore.dev>
+In-Reply-To: <277643@nixpkgs.nixlore.dev>
+References: <277643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278027#issuecomment-1892122700
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277643#issuecomment-1892317267
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@strager upto you. If its little effort you can update part of this PR. otherwise you can split into two PRs
+Result of `nixpkgs-review pr 277643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- protoc-gen-js
+- zitadel

@@ -1,16 +1,55 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ches" <ches@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchurl: reliable downloads for large blobs (e.g. 4GiB)
-Date: Mon, 15 Jan 2024 10:24:50 +0000
-Message-ID: <281101.c1891815343@nixpkgs.nixlore.dev>
-In-Reply-To: <281101@nixpkgs.nixlore.dev>
-References: <281101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry: Relax dep requirement check for xattr
+Date: Mon, 15 Jan 2024 10:27:02 +0000
+Message-ID: <281103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281101#issuecomment-1891815343
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281103
+X-GitHub-Login: ches
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was moved from `NixOS/nix` because this is a problem with the specific fixed-output-derivation that is declared in Nixpkgs; not an issue with the nix installer and most likely not a behavior that can be fixed in Nix itself.
-In fact, it may well be a problem with developer.download.nvidia.com, but that is up to the @NixOS/cuda-maintainers to determine.
+Following from #280522, the xattr dependency still failed the pythonRuntimeDepsCheck hook, likely overlooked because it is a Darwin-only dep:
+
+    > Checking runtime dependencies for poetry-1.7.1-py3-none-any.whl
+    >   - xattr<0.11.0,>=0.10.0 not satisfied by version 1.0.0
+
+From 0.10.0 to 1.0.0 there are no functional changes with compatibility implications, only dropped support for Python 2.
+
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/281184
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281103
+base-commit: d6e9e26d2351c4aa26adcd7ec96d2cbe9c7aaf0b

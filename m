@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netop: init at 0.1.4
-Date: Mon, 15 Jan 2024 14:32:21 +0000
-Message-ID: <278344.merged.1705329141@nixpkgs.nixlore.dev>
-In-Reply-To: <278344@nixpkgs.nixlore.dev>
-References: <278344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprpaper: 0.5.0 -> 0.6.0
+Date: Mon, 15 Jan 2024 16:21:57 +0000
+Message-ID: <278364.c1892465801@nixpkgs.nixlore.dev>
+In-Reply-To: <278364@nixpkgs.nixlore.dev>
+References: <278364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278344
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278364#issuecomment-1892465801
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a26e94b7e3dbbd6008d96838c5d00687575f198c.
+Result of `nixpkgs-review pr 278364` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- hyprlang
+- hyprlang.dev
+- hyprpaper

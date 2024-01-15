@@ -1,27 +1,17 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
-Date: Mon, 15 Jan 2024 00:21:09 +0000
-Message-ID: <279852.rc1451833945@nixpkgs.nixlore.dev>
-In-Reply-To: <279852.rc1451732856@nixpkgs.nixlore.dev>
-References: <279852@nixpkgs.nixlore.dev> <279852.rc1451732856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Mon, 15 Jan 2024 02:20:33 +0000
+Message-ID: <279927.c1891201801@nixpkgs.nixlore.dev>
+In-Reply-To: <279927@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1451833945
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1891201801
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-> @@ -19,21 +20,38 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  # FIXME: Is this a bug or a nix-ism?
-> +  # Tries to install to the 'systemd-minimal' and 'udev' nix installation paths
-> +  postPatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace "\$(shell \$(PKG_CONFIG) --variable=systemdsystemunitdir systemd)" "$out/lib/systemd/system" \
+`cudatoolkit` should not be used anymore, as we now have split derivations that are more granular. The given CUDA capabilities are also not being taken into account here, and CUDA is still broken for Python as well.
 
-Thanks for pointing this out!
+I have fixed these things in #273665, but I haven't had the time to act on the feedback.

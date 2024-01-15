@@ -1,15 +1,21 @@
-From: "mdehollander" <mdehollander@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: morgen
-Date: Mon, 15 Jan 2024 08:29:33 +0000
-Message-ID: <280893.c1891554585@nixpkgs.nixlore.dev>
-In-Reply-To: <280893@nixpkgs.nixlore.dev>
-References: <280893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.pandoc-cli: install man pages
+Date: Mon, 15 Jan 2024 09:11:56 +0000
+Message-ID: <280814.c1891636702@nixpkgs.nixlore.dev>
+In-Reply-To: <280814@nixpkgs.nixlore.dev>
+References: <280814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280893#issuecomment-1891554585
-X-GitHub-Login: mdehollander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280814#issuecomment-1891636702
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To bad the todesktop links are really unstable. Hereby I ping @davej from ToDesktop. He solved he issue the last time. I will also send him a message via the email thread we have. Hope the todesktop links can become stable, otherwise the workaround archive.org or something like that needs to be used.
+> This change has already been made on haskell-updates. 
+
+Ah, thanks. I'll close this, then.
+
+> On master, the haskellPackages.pandoc package has the man pages.
+
+The thing is that `pkgs.pandoc` doesn't have the manual, `haskellPackages.pandoc` does, but doesn't contain the `pandoc` executable and probably pulls in GHC and a ton of dependencies.

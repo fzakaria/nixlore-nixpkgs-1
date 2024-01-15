@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.qmltermwidget: Fetch patch to Lomiri's patch series
-Date: Mon, 15 Jan 2024 17:23:25 +0000
-Message-ID: <275475.merged.1705339405@nixpkgs.nixlore.dev>
-In-Reply-To: <275475@nixpkgs.nixlore.dev>
-References: <275475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
+Date: Mon, 15 Jan 2024 17:41:17 +0000
+Message-ID: <275539.c1892572205@nixpkgs.nixlore.dev>
+In-Reply-To: <275539@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275475
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#issuecomment-1892572205
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f076b5178287f8e8a6f989435fd9f5ac6e94074.
+Noticed CI [failing](https://github.com/NixOS/nixpkgs/runs/20359869647) at the last second, now fixed, see commit message. I'll merge once CI passes! Thanks to @Ericson2314 for sticking around to help with this :heart: 
+
+@ofborg build tests.nixpkgs-check-by-name

@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.sqlalchemy_1_4: init at 1.4.51
-Date: Mon, 15 Jan 2024 03:58:05 +0000
-Message-ID: <278396.c1891264232@nixpkgs.nixlore.dev>
-In-Reply-To: <278396@nixpkgs.nixlore.dev>
-References: <278396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildGoModule: warn if `-trimpath` or `-mod=` is used, remove explicit usage
+Date: Mon, 15 Jan 2024 07:32:12 +0000
+Message-ID: <278115.r1821101522@nixpkgs.nixlore.dev>
+In-Reply-To: <278115@nixpkgs.nixlore.dev>
+References: <278115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278396#issuecomment-1891264232
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115#pullrequestreview-1821101522
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Already merged, since I introduced the workaround for sqlalchemy 2.0 myself.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>

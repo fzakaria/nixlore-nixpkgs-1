@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpich: optional pmix support
-Date: Mon, 15 Jan 2024 16:01:17 +0000
-Message-ID: <274804.rc1452548679@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 16:01:45 +0000
+Message-ID: <274804.rc1452549172@nixpkgs.nixlore.dev>
 In-Reply-To: <274804.rc1452536640@nixpkgs.nixlore.dev>
 References: <274804@nixpkgs.nixlore.dev> <274804.rc1452536640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452548679
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452549172
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +
 
-Otoh I didn't add any warning...
+> and do that for the other release
+
+I am not sure I understand what you mean by "other release".

@@ -1,42 +1,31 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imv: fix build with `strictDeps = true;`
-Date: Sun, 14 Jan 2024 23:54:25 +0000
-Message-ID: <281042.patch.f5b79154ff7c@nixpkgs.nixlore.dev>
-In-Reply-To: <281042@nixpkgs.nixlore.dev>
-References: <281042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: fix build for rust v1.75
+Date: Mon, 15 Jan 2024 00:07:54 +0000
+Message-ID: <281023.r1820329843@nixpkgs.nixlore.dev>
+In-Reply-To: <281023@nixpkgs.nixlore.dev>
+References: <281023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281042/commits/f5b79154ff7c098a0b9705457197663506dd9146
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281023#pullrequestreview-1820329843
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/imv/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/imv/default.nix b/pkgs/applications/graphics/imv/default.nix
-index 30a8a24e3bc2..044814c88a1c 100644
---- a/pkgs/applications/graphics/imv/default.nix
-+++ b/pkgs/applications/graphics/imv/default.nix
-@@ -78,9 +78,10 @@ stdenv.mkDerivation rec {
-     "-Dman=enabled"
-   ] ++ backendFlags;
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     asciidoc
--    cmocka
-     docbook_xsl
-     libxslt
-     meson
-@@ -89,6 +90,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
-+    cmocka
-     icu
-     libxkbcommon
-     pango
+Result of `nixpkgs-review pr 281023` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kanidm
+
+-----
+
+Result of `nixpkgs-review pr 281023` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- kanidm
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

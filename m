@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Mon, 15 Jan 2024 16:02:02 +0000
-Message-ID: <281161.r1821960329@nixpkgs.nixlore.dev>
-In-Reply-To: <281161@nixpkgs.nixlore.dev>
-References: <281161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swww: 0.8.1 -> 0.8.2
+Date: Mon, 15 Jan 2024 16:07:56 +0000
+Message-ID: <281142.c1892444666@nixpkgs.nixlore.dev>
+In-Reply-To: <281142@nixpkgs.nixlore.dev>
+References: <281142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#pullrequestreview-1821960329
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281142#issuecomment-1892444666
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Ok, made the change to meta.homepage as well.

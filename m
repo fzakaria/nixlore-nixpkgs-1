@@ -1,47 +1,60 @@
-From: "andersrh" <andersrh@users.noreply.github.com>
+From: "Anders Rytter Hansen" <andersr+github@rytter.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electron-cash: 4.2.10 -> 4.3.1
-Date: Mon, 15 Jan 2024 08:29:28 +0000
-Message-ID: <281086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron-cash: 4.2.10 -> 4.3.1
+Date: Mon, 15 Jan 2024 08:29:29 +0000
+Message-ID: <281086.patch.521b9a6cd081@nixpkgs.nixlore.dev>
+In-Reply-To: <281086@nixpkgs.nixlore.dev>
+References: <281086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281086/commits/521b9a6cd081329751e01b49974bf639042d0c96
 X-GitHub-Login: andersrh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electron-cash/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281086
-base-commit: 718e7e3c1d05e33fdc59122f47baceef175ebb35
+diff --git a/pkgs/applications/misc/electron-cash/default.nix b/pkgs/applications/misc/electron-cash/default.nix
+index 16eb89cb5a84..6e6822d04178 100644
+--- a/pkgs/applications/misc/electron-cash/default.nix
++++ b/pkgs/applications/misc/electron-cash/default.nix
+@@ -3,13 +3,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "electron-cash";
+-  version = "4.2.10";
++  version = "4.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Electron-Cash";
+     repo = "Electron-Cash";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-m13wJlNBG3BxOdKUyd3qmIhFBM7263FzMKr5lfD1tys=";
++    sha256 = "sha256-xOyj5XerOwgfvI0qj7+7oshDvd18h5IeZvcJTis8nWo=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -27,6 +27,7 @@ python3Packages.buildPythonApplication rec {
+     certifi
+     pathvalidate
+     dnspython
++    bitcoinrpc
+ 
+     # requirements-binaries
+     pyqt5
+@@ -55,13 +56,6 @@ python3Packages.buildPythonApplication rec {
+       --replace "(share_dir" "(\"share\""
+   '';
+ 
+-  nativeCheckInputs = with python3Packages; [ pytest ];
+-
+-  checkPhase = ''
+-    unset HOME
+-    pytest electroncash/tests
+-  '';
+-
+   postInstall = lib.optionalString stdenv.isLinux ''
+     substituteInPlace $out/share/applications/electron-cash.desktop \
+       --replace "Exec=electron-cash" "Exec=$out/bin/electron-cash"

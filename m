@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pecigonzalo" <pecigonzalo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
-Date: Mon, 15 Jan 2024 01:17:36 +0000
-Message-ID: <264593.merged.1705281456@nixpkgs.nixlore.dev>
-In-Reply-To: <264593@nixpkgs.nixlore.dev>
-References: <264593@nixpkgs.nixlore.dev>
+Subject: Re: Infinite recursion blocking upgrade on boot.swraid.mdadmConf setting to config value.
+Date: Mon, 15 Jan 2024 13:54:13 +0000
+Message-ID: <264669.c1892220371@nixpkgs.nixlore.dev>
+In-Reply-To: <264669@nixpkgs.nixlore.dev>
+References: <264669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264669#issuecomment-1892220371
+X-GitHub-Login: pecigonzalo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 678b899ac082766af4369d8f877ca399622fa86f.
+Just FYI, the user likely had that (as did I) because of guides like https://github.com/nix-community/nixos-install-scripts/blob/master/hosters/hetzner-dedicated/hetzner-dedicated-wipe-and-install-nixos.sh#L244 that do that sort of reference.
+
+This issue was helpful at finding the recursion, as I was not getting clues about it being the `mdadmConf`

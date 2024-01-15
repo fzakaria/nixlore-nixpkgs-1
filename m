@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio: fix build with alsa/pulseaudio/pipewire support disabled
-Date: Mon, 15 Jan 2024 10:45:29 +0000
-Message-ID: <273575.r1821431084@nixpkgs.nixlore.dev>
-In-Reply-To: <273575@nixpkgs.nixlore.dev>
-References: <273575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: add systemd dependencies for depends
+Date: Mon, 15 Jan 2024 11:54:00 +0000
+Message-ID: <273642.c1892024615@nixpkgs.nixlore.dev>
+In-Reply-To: <273642@nixpkgs.nixlore.dev>
+References: <273642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273575#pullrequestreview-1821431084
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273642#issuecomment-1892024615
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Yeah, I like the idea of chrooting the mount in principle, but it's complicated significantly by mount helpers which need to be exec'd (how do you ensure that they're there? how do you find them (especially in our non-FHS case)? and what if you want to use the helpers from the initrd?). I've spent some time thinking about the problem and the only real conclusion I've drawn so far is that the design of mounts and mount namespaces just kind of sucks for what we want to do :(

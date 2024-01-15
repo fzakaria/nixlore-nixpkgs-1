@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump cachix/cachix-action from 13 to 14
-Date: Mon, 15 Jan 2024 12:04:11 +0000
-Message-ID: <281122.r1821555088@nixpkgs.nixlore.dev>
-In-Reply-To: <281122@nixpkgs.nixlore.dev>
-References: <281122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-datacatalog: 3.17.0 -> 3.17.2
+Date: Mon, 15 Jan 2024 12:05:09 +0000
+Message-ID: <281123.c1892041767@nixpkgs.nixlore.dev>
+In-Reply-To: <281123@nixpkgs.nixlore.dev>
+References: <281123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281122#pullrequestreview-1821555088
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281123#issuecomment-1892041767
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 281123` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery.dist
+
+  2 packages built:
+
+- python311Packages.google-cloud-datacatalog
+- python311Packages.google-cloud-datacatalog.dist

@@ -1,125 +1,68 @@
-From: "cotswold66" <cotswold66@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: run wrappers as correct user
-Date: Mon, 15 Jan 2024 19:32:26 +0000
-Message-ID: <281187.c1892682843@nixpkgs.nixlore.dev>
-In-Reply-To: <281187@nixpkgs.nixlore.dev>
-References: <281187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
+Date: Mon, 15 Jan 2024 19:37:54 +0000
+Message-ID: <281183.c1892687930@nixpkgs.nixlore.dev>
+In-Reply-To: <281183@nixpkgs.nixlore.dev>
+References: <281183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281187#issuecomment-1892682843
-X-GitHub-Login: cotswold66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1892687930
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi
+@katexochen have you noticed that on master currently 2.55.0 does not build anymore ?
 
-I applied the patch but it did not work. Couldn't get my b2 credentials
-from the sops-nix secrets file. Anyway, I reverted back to master and
-restic-<name> now works as expected. I have no idea why it is working today
-and not yesterday. I feel like I may have done something wrong yesterday!
-Maybe I needed to reboot or something even though I thought I had!
+It seems some runtime dependencies are missing for some azure-mgmt packages.
 
-Anyway, I appreciate your support and sorry for wasting your time. If for
-some reason this reverts to not working again I will follow up.
+Notably msrest. I think that's one issue.
 
-Best regards
+But it's not related to the failing tests.
 
-John
---
-John Lord
-Tel: +1 512 550 4917
+EDIT :  Add logs of failure 
 
-On Mon, Jan 15, 2024 at 11:42 AM ajs124 ***@***.***> wrote:
-
-> Description of changes
->
-> Closes #280947 <https://github.com/NixOS/nixpkgs/issues/280947>
->
-> Only ran the test so far, which only runs backups as root.
-> Can you check if this works for you @cotswold66
-> <https://github.com/cotswold66>
-> Things done
->
->    - Built on platform(s)
->       - x86_64-linux
->       - aarch64-linux
->       - x86_64-darwin
->       - aarch64-darwin
->    - For non-Linux: Is sandboxing enabled in nix.conf? (See Nix manual
->    <https://nixos.org/manual/nix/stable/command-ref/conf-file.html>)
->       - sandbox = relaxed
->       - sandbox = true
->    - Tested, as applicable:
->       - NixOS test(s)
->       <https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests>
->       (look inside nixos/tests
->       <https://github.com/NixOS/nixpkgs/blob/master/nixos/tests>)
->       - and/or package tests
->       <https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests>
->       - or, for functions and "core" functionality, tests in lib/tests
->       <https://github.com/NixOS/nixpkgs/blob/master/lib/tests> or
->       pkgs/test <https://github.com/NixOS/nixpkgs/blob/master/pkgs/test>
->       - made sure NixOS tests are linked
->       <https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking>
->       to the relevant packages
->    - Tested compilation of all packages that depend on this change using nix-shell
->    -p nixpkgs-review --run "nixpkgs-review rev HEAD". Note: all changes
->    have to be committed, also see nixpkgs-review usage
->    <https://github.com/Mic92/nixpkgs-review#usage>
->    - Tested basic functionality of all binary files (usually in
->    ./result/bin/)
->    - 24.05 Release Notes
->    <https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md>
->    (or backporting 23.05
->    <https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md>
->    and 23.11
->    <https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md>
->    Release notes)
->       - (Package updates) Added a release notes entry if the change is
->       major or breaking
->       - (Module updates) Added a release notes entry if the change is
->       significant
->       - (Module addition) Added a release notes entry if adding a new
->       NixOS module
->    - Fits CONTRIBUTING.md
->    <https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md>.
->
-> ------------------------------
->
-> Add a 👍 reaction
-> <https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/>
-> to pull requests you find important
-> <https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc>
-> .
-> ------------------------------
-> You can view, comment on, or merge this pull request online at:
->
->   https://github.com/NixOS/nixpkgs/pull/281187
-> Commit Summary
->
->    - 19715eb
->    <https://github.com/NixOS/nixpkgs/pull/281187/commits/19715eb18e82feb8f1b7bf512926e32d0913450f>
->    nixos/restic: run wrappers as correct user
->
-> File Changes
->
-> (1 file <https://github.com/NixOS/nixpkgs/pull/281187/files>)
->
->    - *M* nixos/modules/services/backup/restic.nix
->    <https://github.com/NixOS/nixpkgs/pull/281187/files#diff-60425e884c8d22815ecefadb60a2b1efdb50ec134701f236ee5a2f561b528ed4>
->    (10)
->
-> Patch Links:
->
->    - https://github.com/NixOS/nixpkgs/pull/281187.patch
->    - https://github.com/NixOS/nixpkgs/pull/281187.diff
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/281187>, or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/ALTNBCU6BNXRVS7CLRIE2Z3YOVS6VAVCNFSM6AAAAABB3T52NWVHI2DSMVQWIX3LMV43ASLTON2WKOZSGA4DENBVHA3TSNA>
-> .
-> You are receiving this because you were mentioned.Message ID:
-> ***@***.***>
->
+```bash
+uccessfully built azure_mgmt_batch-17.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for azure_mgmt_batch-17.0.0-py3-none-any.whl
+copying path '/nix/store/lbdpi5hcjdcjay2vcmvlkf67p8crlg54-python3.11-azure-mgmt-eventgrid-10.2.0b2' from 'https://cache.nixos.org'...
+copying path '/nix/store/0n4i84rysa30yn9gbgm7icih8g1sqbzl-python3.11-azure-mgmt-dns-8.0.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/ycpzr61d9983mpzax3dglqx84qdrfsc0-python3.11-azure-mgmt-eventhub-10.1.0' from 'https://cache.nixos.org'...
+Finished executing setuptoolsBuildPhase
+Running phase: installPhase
+Executing pypaInstallPhase
+  - msrest not installed
+error: builder for '/nix/store/ayfdf7b6d93qp0sh807sm7flavvj95vc-python3.11-azure-mgmt-batch-17.0.0.drv' failed with exit code 1;
+       last 25 log lines:
+       > adding 'azure/mgmt/batch/models/_patch.py'
+       > adding 'azure/mgmt/batch/operations/__init__.py'
+       > adding 'azure/mgmt/batch/operations/_application_operations.py'
+       > adding 'azure/mgmt/batch/operations/_application_package_operations.py'
+       > adding 'azure/mgmt/batch/operations/_batch_account_operations.py'
+       > adding 'azure/mgmt/batch/operations/_certificate_operations.py'
+       > adding 'azure/mgmt/batch/operations/_location_operations.py'
+       > adding 'azure/mgmt/batch/operations/_operations.py'
+       > adding 'azure/mgmt/batch/operations/_patch.py'
+       > adding 'azure/mgmt/batch/operations/_pool_operations.py'
+       > adding 'azure/mgmt/batch/operations/_private_endpoint_connection_operations.py'
+       > adding 'azure/mgmt/batch/operations/_private_link_resource_operations.py'
+       > adding 'azure_mgmt_batch-17.0.0.dist-info/LICENSE'
+       > adding 'azure_mgmt_batch-17.0.0.dist-info/METADATA'
+       > adding 'azure_mgmt_batch-17.0.0.dist-info/WHEEL'
+       > adding 'azure_mgmt_batch-17.0.0.dist-info/top_level.txt'
+       > adding 'azure_mgmt_batch-17.0.0.dist-info/RECORD'
+       > removing build/bdist.linux-x86_64/wheel
+       > Successfully built azure_mgmt_batch-17.0.0-py3-none-any.whl
+       > Finished creating a wheel...
+       > Finished executing pypaBuildPhase
+       > Running phase: pythonRuntimeDepsCheckHook
+       > Executing pythonRuntimeDepsCheck
+       > Checking runtime dependencies for azure_mgmt_batch-17.0.0-py3-none-any.whl
+       >   - msrest not installed
+       For full logs, run 'nix log /nix/store/ayfdf7b6d93qp0sh807sm7flavvj95vc-python3.11-azure-mgmt-batch-17.0.0.drv'.
+error: 1 dependencies of derivation '/nix/store/fq89ayyxdwlp3v9hii1pa9dbb0gs26a4-python3.11-azure-cli-2.55.0.drv' failed to build
+```

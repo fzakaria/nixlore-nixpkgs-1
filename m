@@ -1,17 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: add systemd dependencies for depends
-Date: Sun, 14 Jan 2024 22:24:50 +0000
-Message-ID: <273642.c1891091687@nixpkgs.nixlore.dev>
-In-Reply-To: <273642@nixpkgs.nixlore.dev>
-References: <273642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: fix build with alsa/pulseaudio/pipewire support disabled
+Date: Mon, 15 Jan 2024 00:08:26 +0000
+Message-ID: <273575.c1891122307@nixpkgs.nixlore.dev>
+In-Reply-To: <273575@nixpkgs.nixlore.dev>
+References: <273575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273642#issuecomment-1891091687
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273575#issuecomment-1891122307
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann The idea of putting things in `/run` is intriguing, but it's worth noting that it requires that any `depends` can only be on something in `/run`. There are certainly scenarios where that won't work, e.g. when you want an overylay's upper dir to be persistent.
+> > yeah I noticed that too, not sure if it goes with this PR or should be separate.
+> 
+> Either seems fine to me.
 
-This is an extremely frustrating problem, and honestly I think the answer is a systemd feature. I think we want "chroot mount units" or something. I've tried to hack this together manually with `RootDirectory=` on mount units, but I don't think it can be done currently.
+In that case I'd rather do a separate PR, as it will require effort to make sure things work properly.

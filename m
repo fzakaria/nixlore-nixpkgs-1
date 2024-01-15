@@ -1,120 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Mon, 15 Jan 2024 12:33:43 +0000
-Message-ID: <281128.patch.90ffd1c0efe0@nixpkgs.nixlore.dev>
-In-Reply-To: <281128@nixpkgs.nixlore.dev>
-References: <281128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.formulaic: refactor
+Date: Mon, 15 Jan 2024 12:37:01 +0000
+Message-ID: <281129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128/commits/90ffd1c0efe07a0a6fc56b61d21cbb4e66ce698d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/keras-team/keras/releases/tag/v3.3.3
----
- .../python-modules/keras/default.nix          | 80 +++++++++++++------
- 1 file changed, 57 insertions(+), 23 deletions(-)
+## Description of changes
+Fix build (https://hydra.nixos.org/build/246580506)
 
-diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-index 156f8f5c2cd5..52a1c941fc82 100644
---- a/pkgs/development/python-modules/keras/default.nix
-+++ b/pkgs/development/python-modules/keras/default.nix
-@@ -1,39 +1,73 @@
--{ lib, buildPythonPackage, fetchPypi
--, pytest, pytest-cov, pytest-xdist
--, six, numpy, scipy, pyyaml, h5py, optree
--, keras-applications, keras-preprocessing
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, setuptools
-+, absl-py
-+, dm-tree
-+, markdown-it-py
-+, ml-dtypes
-+, namex
-+, numpy
-+, optree
-+, rich
-+, tensorflow
-+
-+
-+, fetchPypi
-+, pytest
-+, pytest-cov
-+, pytest-xdist
-+, six
-+, scipy
-+, pyyaml
-+, h5py
-+, keras-applications
-+, keras-preprocessing
- }:
- 
- buildPythonPackage rec {
-   pname = "keras";
--  version = "3.2.1";
--  format = "wheel";
--
--  src = fetchPypi {
--    inherit format pname version;
--    hash = "sha256-C+HomwQeaXvlYthCLsuVjuVIGs/AiZEyAJJsVh0ligM=";
--    python = "py3";
--    dist = "py3";
-+  version = "3.3.3";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "keras-team";
-+    repo = "keras";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hhY28Ocv4zacZiwFflJtufKpeKfH1MD1PZJ+NTJfpH0=";
-   };
- 
--  nativeCheckInputs = [
--    pytest
--    pytest-cov
--    pytest-xdist
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    absl-py
-+    dm-tree
-+    h5py
-+    markdown-it-py
-+    ml-dtypes
-+    namex
-+    numpy
-+    optree
-+    rich
-+    tensorflow
-   ];
- 
--  propagatedBuildInputs = [
--    six pyyaml numpy scipy h5py
--    keras-applications keras-preprocessing
-+  pythonImportsCheck = [
-+    "keras"
-   ];
- 
-   # Couldn't get tests working
-   doCheck = false;
- 
--  meta = with lib; {
--    description = "Deep Learning library for Theano and TensorFlow";
-+  meta = {
-+    description = "Multi-backend implementation of the Keras API, with support for TensorFlow, JAX, and PyTorch";
-     homepage = "https://keras.io";
--    license = licenses.mit;
--    maintainers = with maintainers; [ NikolaMandic ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ NikolaMandic ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281129
+base-commit: a382cd09c265d1951c3ea6c7a1de61d8318b1353

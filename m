@@ -1,84 +1,27 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-azure-login: Link Puppeteer to Chromium
-Date: Mon, 15 Jan 2024 08:41:29 +0000
-Message-ID: <272592.r1821180835@nixpkgs.nixlore.dev>
-In-Reply-To: <272592@nixpkgs.nixlore.dev>
-References: <272592@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 09:16:19 +0000
+Message-ID: <272592.rc1452105179@nixpkgs.nixlore.dev>
+In-Reply-To: <272592.rc1452062291@nixpkgs.nixlore.dev>
+References: <272592@nixpkgs.nixlore.dev> <272592.rc1452062291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592#pullrequestreview-1821180835
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592#discussion_r1452105179
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/aw/aws-azure-login/package.nix b/pkgs/by-name/aw/aws-azure-login/package.nix
+> @@ -60,17 +62,40 @@ stdenv.mkDerivation rec {
+> [...]
+> +      azure_app_id_uri=4fbf61f5-7302-42e5-9585-b18ad0e4649d
+> +      azure_default_username=user@example.org
+> +      azure_default_role_arn=
+> +      azure_default_duration_hours=1
+> +      azure_default_remember_me=false
+> +      EOF
+> +
+> +      ! ${lib.getExe pkgs.aws-azure-login} --profile=my-profile 2> stderr
 
-Thanks for fixing the package. Fix looks good to me but I'll made some comments and requested few changes. After that, I am good to merge this PR.
-
-Here is the example of using `finalAttrs` function plus some other changes I requested:
-
-```diff
-diff --git a/pkgs/by-name/aw/aws-azure-login/package.nix b/pkgs/by-name/aw/aws-azure-login/package.nix
-index e6eaa7fde372..164be566ee2f 100644
---- a/pkgs/by-name/aw/aws-azure-login/package.nix
-+++ b/pkgs/by-name/aw/aws-azure-login/package.nix
-@@ -1,28 +1,28 @@
- { lib
-+, runCommand
- , stdenv
--, callPackage
-+
- , chromium
- , fetchFromGitHub
- , fetchYarnDeps
- , makeWrapper
- , nodejs
--, pkgs
- , prefetch-yarn-deps
- , yarn
- }:
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-azure-login";
-   version = "3.6.1";
-
-   src = fetchFromGitHub {
-     owner = "aws-azure-login";
-     repo = "aws-azure-login";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-PvPnqaKD98h3dCjEOwF+Uc86xCJzn2b9XNHHn13h/2Y=";
-   };
-
-   offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = "sha256-SXQPRzF6b1FJl5HkyXNm3kGoNSDXux+0RYXBX93mOts=";
-   };
-
-@@ -69,7 +69,7 @@ stdenv.mkDerivation rec {
-   '';
-
-   passthru.tests.aws-azure-login =
--    pkgs.runCommand "${pname}-tests"
-+    runCommand "${finalAttrs.pname}-tests"
-       {
-         HOME = "/tmp/home";
-       } ''
-@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
-       azure_default_remember_me=false
-       EOF
-
--      ! ${lib.getExe pkgs.aws-azure-login} --profile=my-profile 2> stderr
-+      ! ${lib.getExe finalAttrs.finalPackage} --profile=my-profile 2> stderr
-       [[ "$(cat stderr)" == 'Unable to recognize page state! A screenshot has been dumped to aws-azure-login-unrecognized-state.png. If this problem persists, try running with --mode=gui or --mode=debug' ]]
-
-       touch $out
-@@ -98,4 +98,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ l0b0 ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
-```
+Nice, I didn't know avoiding `rec` was that easy!

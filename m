@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] mpich: optional pmix support
-Date: Mon, 15 Jan 2024 15:59:49 +0000
-Message-ID: <274804.rc1452547156@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 16:01:17 +0000
+Message-ID: <274804.rc1452548679@nixpkgs.nixlore.dev>
 In-Reply-To: <274804.rc1452536640@nixpkgs.nixlore.dev>
 References: <274804@nixpkgs.nixlore.dev> <274804.rc1452536640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452547156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1452548679
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +
 
-We could do that, or we could avoid making guesses and do that for the other release
+Otoh I didn't add any warning...

@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gpgme: fix build
-Date: Mon, 15 Jan 2024 20:00:04 +0000
-Message-ID: <281135.r1822203665@nixpkgs.nixlore.dev>
-In-Reply-To: <281135@nixpkgs.nixlore.dev>
-References: <281135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-container-registry: fix hashes
+Date: Mon, 15 Jan 2024 20:01:52 +0000
+Message-ID: <281149.merged.1705348912@nixpkgs.nixlore.dev>
+In-Reply-To: <281149@nixpkgs.nixlore.dev>
+References: <281149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281135#pullrequestreview-1822203665
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281149
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Should go to staging.
+Merged into master as 69890ec251cc1be9dfb71c1570008230dcf771f0.

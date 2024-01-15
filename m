@@ -1,33 +1,19 @@
-From: "FlafyDev" <FlafyDev@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Mon, 15 Jan 2024 15:24:35 +0000
-Message-ID: <276050.c1892375243@nixpkgs.nixlore.dev>
-In-Reply-To: <276050@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscube: unstable-2018-06-17 -> unstable-2023-09-25
+Date: Mon, 15 Jan 2024 17:45:39 +0000
+Message-ID: <275777.r1822092132@nixpkgs.nixlore.dev>
+In-Reply-To: <275777@nixpkgs.nixlore.dev>
+References: <275777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1892375243
-X-GitHub-Login: FlafyDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275777#pullrequestreview-1822092132
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 276050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  15 packages built:
+Diff looks reasonable to me.
 
-- expidus.file-manager
-- expidus.file-manager.pubcache
-- firmware-updater
-- firmware-updater.pubcache
-- fluffychat
-- fluffychat.pubcache
-- flutter
-- flutter313
-- hover
-- intiface-central
-- intiface-central.pubcache
-- localsend
-- localsend.pubcache
-- yubioath-flutter
-- yubioath-flutter.pubcache
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

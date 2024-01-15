@@ -1,26 +1,15 @@
-From: "devvythelopper" <devvythelopper@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: dnss
-Date: Mon, 15 Jan 2024 18:05:42 +0000
-Message-ID: <281194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.gpgme: fix build
+Date: Mon, 15 Jan 2024 18:08:48 +0000
+Message-ID: <281135.c1892601998@nixpkgs.nixlore.dev>
+In-Reply-To: <281135@nixpkgs.nixlore.dev>
+References: <281135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281194
-X-GitHub-Login: devvythelopper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281135#issuecomment-1892601998
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-
-forwards dns over https queries to normal dns servers and vice versa.
-
-**Metadata**
-
-* homepage URL: https://blitiri.com.ar/git/r/dnss/b/master/t/f=README.md.html
-* source URL: https://github.com/albertito/dnss
-* license: apache 2.0
-* platforms: unix, linux, darwin, ...
-* ubuntu package url: https://packages.ubuntu.com/jammy/dnssu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281194
+The second link sounds good to me. Let's give it a try.

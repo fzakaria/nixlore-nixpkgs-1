@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librealsense: unbreak on gcc13
-Date: Mon, 15 Jan 2024 16:00:08 +0000
-Message-ID: <281030.merged.1705334408@nixpkgs.nixlore.dev>
-In-Reply-To: <281030@nixpkgs.nixlore.dev>
-References: <281030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.1.6 -> 2.1.7
+Date: Mon, 15 Jan 2024 16:02:24 +0000
+Message-ID: <280994.c1892435689@nixpkgs.nixlore.dev>
+In-Reply-To: <280994@nixpkgs.nixlore.dev>
+References: <280994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280994#issuecomment-1892435689
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d06a1f1b44fc57655048035851fab1736a09c36.
+Please squash the commits.

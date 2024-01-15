@@ -1,30 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-crontab: disable failing test
-Date: Mon, 15 Jan 2024 14:24:53 +0000
-Message-ID: <281147.patch.90f8fd06c84a@nixpkgs.nixlore.dev>
-In-Reply-To: <281147@nixpkgs.nixlore.dev>
-References: <281147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 1.6.10 -> 1.6.11
+Date: Mon, 15 Jan 2024 14:27:46 +0000
+Message-ID: <281146.c1892276688@nixpkgs.nixlore.dev>
+In-Reply-To: <281146@nixpkgs.nixlore.dev>
+References: <281146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281147/commits/90f8fd06c84a3b0b221c57ee2b1ec2914db6fcf2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281146#issuecomment-1892276688
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-crontab/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 281146` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-crontab/default.nix b/pkgs/development/python-modules/python-crontab/default.nix
-index 0cbb5666bb05..8af332aa316b 100644
---- a/pkgs/development/python-modules/python-crontab/default.nix
-+++ b/pkgs/development/python-modules/python-crontab/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-     "test_03_usage"
-     # Test is assuming $CURRENT_YEAR is not a leap year
-     "test_19_frequency_at_month"
-+    "test_20_frequency_at_year"
-   ];
- 
-   pythonImportsCheck = [
+  2 packages built:
+
+- pyprland
+- pyprland.dist

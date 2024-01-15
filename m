@@ -1,38 +1,19 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.forgit: 23.04.0 -> 24.01.0
-Date: Mon, 15 Jan 2024 18:42:37 +0000
-Message-ID: <281199.patch.30e8820750ff@nixpkgs.nixlore.dev>
-In-Reply-To: <281199@nixpkgs.nixlore.dev>
-References: <281199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
+Date: Mon, 15 Jan 2024 18:44:37 +0000
+Message-ID: <281183.c1892638314@nixpkgs.nixlore.dev>
+In-Reply-To: <281183@nixpkgs.nixlore.dev>
+References: <281183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281199/commits/30e8820750ff8e5318208c7cb824892b00f4a98a
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1892638314
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/forgit.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I'm aware of these test issue however I haven't managed to find the root cause yet, reverting both PRs you mentioned allow the test to pass ? I'll try that in order to check.
 
-diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
-index 80a40aff0e99..7d6a89098900 100644
---- a/pkgs/shells/fish/plugins/forgit.nix
-+++ b/pkgs/shells/fish/plugins/forgit.nix
-@@ -2,13 +2,13 @@
- 
- buildFishPlugin rec {
-   pname = "forgit";
--  version = "23.04.0";
-+  version = "24.01.0";
- 
-   src = fetchFromGitHub {
-     owner = "wfxr";
-     repo = "forgit";
-     rev = version;
--    sha256 = "sha256-3lvYIuzuJw0CQlaAQG6hAyfUgSXM+3BOmKRVDNFUN/U=";
-+    hash = "sha256-WHhyllOr/PgR+vlrfMQs/3/d3xpmDylT6BlLCu50a2g=";
-   };
- 
-   postInstall = ''
+Test failure seems to be caused by the update.
+I'v reverted the PRs on master: builds
+I'v cherry-picked the update commit on top: test failure

@@ -1,32 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "proofconstruction" <proofconstruction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginxModules.echo: 0.62 -> 0.63, nginxModules.lua: 0.10.22 -> 0.10.26
-Date: Mon, 15 Jan 2024 14:42:13 +0000
-Message-ID: <277450.c1892303518@nixpkgs.nixlore.dev>
-In-Reply-To: <277450@nixpkgs.nixlore.dev>
-References: <277450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
+Date: Mon, 15 Jan 2024 15:18:33 +0000
+Message-ID: <277534.rc1452501831@nixpkgs.nixlore.dev>
+In-Reply-To: <277534.patch.b22ec91243c1@nixpkgs.nixlore.dev>
+References: <277534@nixpkgs.nixlore.dev> <277534.patch.b22ec91243c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277450#issuecomment-1892303518
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#discussion_r1452501831
+X-GitHub-Login: proofconstruction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> No PR message, absolutely no diff in the commit messages, nothing.
-> 
-> Sandro, I hate to say that, but it makes me very confused about whether the feedback that other committers provided to you is taken into consideration or not.
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -58,24 +58,114 @@ Variant of `runCommand` that forces the derivation to be built locally, it is no
+> [...]
+> +`writeText`, `writeTextDir`, `writeScript`, `writeScriptBin`, `writeShellScript`, and `writeShellScriptBin` are convenience functions over `writeTextFile`.
+> +
+> +These are useful for creating files from Nix expressions, which may be scripts or non-executable text files.
+> +
+> +Each of these functions will cause a derivation to be produced.  When you coerce the result of each of these functions to a string, it will evaluate to the *store path* of this derivation.
+> +
+> +:::: {.warning}
+> +Some of these functions will put the resulting files within a directory inside the derivation output.  If you need to refer to the resulting files somewhere else in Nix code, remember to append the path to the file  For example:
 
-I thought I wrote at least some short description, not sure if GitHub ate that after a refresh or I my brain is hallucinating things like ChatGPT. Sorry, about that.
-
-Breaking old habits is not always easy and sometimes things still slip by and I don't recognise that I missed some thing when I take a second look at the changes before opening the PR. I think I just need some more time to get used to it and a friendly reminder when I forget it again is certainly helpful.
-
-I certainly do not want to waste your time or was that ever my intention. 
-
-> [`master`/pkgs/README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?rgh-link-date=2024-01-02T16%3A04%3A10Z#commit-conventions)
-> This is what we write in our conventions: link to release notes. This is missing. Usually, maintainers are expected to share release notes, show they read release notes, took a note of what could go wrong and inform people accordingly. If no release notes are available, diff links are acceptable. Without such links, this review becomes annoying because I have to go look for it myself.
-
-I would appreciate it, if that section could get expanded to include clear wording that links to release notes, news, docs, diffs, etc must be included. Right now you kinda need to know it, to know it.
-
----
-
-I've slightly changed the package definition to allow nix-update to auto generated the diff links in the commit trailer. I hope that is enough and a pattern we can agree on to make updates to those packages easier.
+```suggestion
+Some of these functions will put the resulting files within a directory inside the derivation output.  If you need to refer to the resulting files somewhere else in Nix code, remember to append the path to the file. For example:
+```

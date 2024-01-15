@@ -1,49 +1,113 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neovim-unwrapped: use finalAttrs
-Date: Mon, 15 Jan 2024 17:09:29 +0000
-Message-ID: <281176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neovim-unwrapped: use finalAttrs
+Date: Mon, 15 Jan 2024 17:09:30 +0000
+Message-ID: <281176.patch.4da2f5d67aca@nixpkgs.nixlore.dev>
+In-Reply-To: <281176@nixpkgs.nixlore.dev>
+References: <281176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281176/commits/4da2f5d67aca343436bc0239091c3a91760df1e9
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-basically making the neovim unwrapped more inspectable via REPL, I suspect I have the wrong treesitter grammars with my neovim nightly and these changes make it easier to investigate/override those attributes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+finalAttrs is more discoverable via REPL, hence I
+- referenced doCheck via finalAttrs
 ---
+ pkgs/applications/editors/neovim/default.nix | 27 ++++++++++----------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281176
-base-commit: 8298d445bc8fca11a7d4ca0a2566bea600c0e28f
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index 60035e3f1b58..82bb404fd24a 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -12,11 +12,10 @@
+ 
+ # now defaults to false because some tests can be flaky (clipboard etc), see
+ # also: https://github.com/neovim/neovim/issues/16233
+-, doCheck ? false
+ , nodejs ? null, fish ? null, python3 ? null
+ }:
+-
+-let
++stdenv.mkDerivation (finalAttrs:
++  let
+   nvim-lpeg-dylib = luapkgs: if stdenv.isDarwin
+     then (luapkgs.lpeg.overrideAttrs (oa: {
+       preConfigure = ''
+@@ -42,7 +41,7 @@ let
+     (nvim-lpeg-dylib ps)
+     luabitop
+     mpack
+-  ] ++ lib.optionals doCheck [
++  ] ++ lib.optionals finalAttrs.doCheck [
+     luv
+     coxpcall
+     busted
+@@ -64,17 +63,15 @@ let
+         in deterministicLuajit.withPackages(ps: [ ps.mpack (nvim-lpeg-dylib ps) ])
+       else lua.luaOnBuild;
+ 
+-  pyEnv = python3.withPackages(ps: with ps; [ pynvim msgpack ]);
+ 
+-in
+-  stdenv.mkDerivation rec {
++in {
+     pname = "neovim-unwrapped";
+     version = "0.9.5";
+ 
+     src = fetchFromGitHub {
+       owner = "neovim";
+       repo = "neovim";
+-      rev = "v${version}";
++      rev = "v${finalAttrs.version}";
+       hash = "sha256-CcaBqA0yFCffNPmXOJTo8c9v1jrEBiqAl8CG5Dj5YxE=";
+     };
+ 
+@@ -105,15 +102,17 @@ in
+       tree-sitter
+       unibilium
+     ] ++ lib.optionals stdenv.isDarwin [ libiconv CoreServices ]
+-      ++ lib.optionals doCheck [ glibcLocales procps ]
++      ++ lib.optionals finalAttrs.doCheck [ glibcLocales procps ]
+     ;
+ 
+-    inherit doCheck;
++    doCheck = false;
+ 
+     # to be exhaustive, one could run
+     # make oldtests too
+     checkPhase = ''
++      runHook preCheck
+       make functionaltest
++      runHook postCheck
+     '';
+ 
+     nativeBuildInputs = [
+@@ -123,7 +122,9 @@ in
+     ];
+ 
+     # extra programs test via `make functionaltest`
+-    nativeCheckInputs = [
++    nativeCheckInputs = let
++      pyEnv = python3.withPackages(ps: with ps; [ pynvim msgpack ]);
++    in [
+       fish
+       nodejs
+       pyEnv      # for src/clint.py
+@@ -166,7 +167,7 @@ in
+         ln -s \
+           ${tree-sitter.buildGrammar {
+             inherit language src;
+-            version = "neovim-${version}";
++            version = "neovim-${finalAttrs.version}";
+           }}/parser \
+           $out/lib/nvim/parser/${language}.so
+       '')
+@@ -199,4 +200,4 @@ in
+       maintainers = with maintainers; [ manveru rvolosatovs ];
+       platforms   = platforms.unix;
+     };
+-  }
++  })

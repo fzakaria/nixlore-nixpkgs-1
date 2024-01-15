@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 6.7-zen2 -> 6.7-zen3
-Date: Mon, 15 Jan 2024 08:12:59 +0000
-Message-ID: <281056.merged.1705306379@nixpkgs.nixlore.dev>
-In-Reply-To: <281056@nixpkgs.nixlore.dev>
-References: <281056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-do: init at 0.1.0
+Date: Mon, 15 Jan 2024 08:16:01 +0000
+Message-ID: <281083.c1891536299@nixpkgs.nixlore.dev>
+In-Reply-To: <281083@nixpkgs.nixlore.dev>
+References: <281083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281056
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281083#issuecomment-1891536299
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6987e9935b6be7dca31f170165d36c51bc231d16.
+Result of `nixpkgs-review pr 281083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- obs-do

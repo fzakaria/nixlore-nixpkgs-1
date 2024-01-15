@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 121.0-1 -> 121.0.1-1
-Date: Mon, 15 Jan 2024 08:32:11 +0000
-Message-ID: <280997.c1891559300@nixpkgs.nixlore.dev>
-In-Reply-To: <280997@nixpkgs.nixlore.dev>
-References: <280997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csharp-ls: add darwin platforms
+Date: Mon, 15 Jan 2024 08:39:47 +0000
+Message-ID: <281005.c1891570195@nixpkgs.nixlore.dev>
+In-Reply-To: <281005@nixpkgs.nixlore.dev>
+References: <281005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280997#issuecomment-1891559300
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281005#issuecomment-1891570195
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @mweinelt
+I guess that we should just get rid of the `platforms = ` line entirely.

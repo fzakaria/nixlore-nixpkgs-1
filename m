@@ -1,53 +1,119 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] Test nixos-rebuild --build-host
-Date: Mon, 15 Jan 2024 12:41:06 +0000
-Message-ID: <281130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP
+Date: Mon, 15 Jan 2024 12:41:07 +0000
+Message-ID: <281130.patch.ef3ff92e30db@nixpkgs.nixlore.dev>
+In-Reply-To: <281130@nixpkgs.nixlore.dev>
+References: <281130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281130/commits/ef3ff92e30db71d6d148b9eff4b603231dbfa573
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I keep getting `deployer # Host key verification failed.`
-Currently seems to be the `target` host though, which used to work. A bit puzzling, but probably nothing too crazy, considering that I did change some of the original test setup.
-cc @Enzime who authored the original setup for SSH to `target`. Was `UserKnownHostsFile=/dev/null` really necessary?
-
-I'd really appreciate some help with this one.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/nixos-rebuild-target-host.nix     | 32 +++++++++++++++++--
+ .../linux/nixos-rebuild/nixos-rebuild.sh      | 11 +++++++
+ 2 files changed, 40 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281130
-base-commit: a382cd09c265d1951c3ea6c7a1de61d8318b1353
+diff --git a/nixos/tests/nixos-rebuild-target-host.nix b/nixos/tests/nixos-rebuild-target-host.nix
+index 8d60b788abf3..0571c6907139 100644
+--- a/nixos/tests/nixos-rebuild-target-host.nix
++++ b/nixos/tests/nixos-rebuild-target-host.nix
+@@ -26,6 +26,23 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       system.build.publicKey = snakeOilPublicKey;
+     };
+ 
++    builder = { nodes, lib, ... }: {
++      nix.settings = {
++        substituters = lib.mkForce [ ];
++        hashed-mirrors = null;
++        connect-timeout = 1;
++      };
++
++      system.includeBuildDependencies = true;
++
++      services.openssh.enable = true;
++      users.users.root.openssh.authorizedKeys.keys = [ nodes.deployer.system.build.publicKey ];
++      virtualisation = {
++        cores = 2;
++        memorySize = 2048;
++      };
++    };
++
+     target = { nodes, lib, ... }: let
+       targetConfig = {
+         documentation.enable = false;
+@@ -65,7 +82,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+   testScript = { nodes, ... }:
+     let
+       sshConfig = builtins.toFile "ssh.conf" ''
+-        UserKnownHostsFile=/dev/null
++        # UserKnownHostsFile=/dev/null
+         StrictHostKeyChecking=no
+       '';
+ 
+@@ -99,14 +116,23 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     in
+     ''
+       start_all()
+-      target.wait_for_open_port(22)
+ 
+       deployer.wait_until_succeeds("ping -c1 target")
+       deployer.succeed("install -Dm 600 ${nodes.deployer.system.build.privateKey} ~root/.ssh/id_ecdsa")
+       deployer.succeed("install ${sshConfig} ~root/.ssh/config")
+ 
++      builder.wait_for_open_port(22)
++      # Nix needs a host key for the builder.
++      # nixos-rebuild otoh can be configured with an ssh config, because that's
++      # not behind nix-daemon.
++      deployer.succeed("ssh-keyscan builder >> ~root/.ssh/known_hosts")
++
+       target.succeed("nixos-generate-config")
++      target.wait_for_open_port(22)
+       deployer.succeed("scp alice@target:/etc/nixos/hardware-configuration.nix /root/hardware-configuration.nix")
++      deployer.succeed("cat ~root/.ssh/known_hosts >&2")
++      deployer.succeed("""echo "~ is" ~  " and ~root is " ~root >&2""")
++      deployer.succeed("find /root >&2")
+ 
+       deployer.copy_from_host("${configFile "config-1-deployed"}", "/root/configuration-1.nix")
+       deployer.copy_from_host("${configFile "config-2-deployed"}", "/root/configuration-2.nix")
+@@ -119,7 +145,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+       # This test also ensures that sudo is not called without --use-remote-sudo
+       with subtest("Deploy to root@target"):
+-        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target &>/dev/console")
++        deployer.succeed("nixos-rebuild switch -I nixos-config=/root/configuration-1.nix --target-host root@target --build-host builder &>/dev/console")
+         target_hostname = deployer.succeed("ssh alice@target cat /etc/hostname").rstrip()
+         assert target_hostname == "config-1-deployed", f"{target_hostname=}"
+ 
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index 006b5db6320c..db1ecd82911f 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -7,6 +7,13 @@ set -e
+ set -o pipefail
+ shopt -s inherit_errexit
+ 
++setx() {
++    set -x
++    PS4='+ ${BASH_SOURCE[0]-$0}:$LINENO: '
++}
++# feel free to uncomment if you're working on tests etc
++setx
++
+ export PATH=@path@:$PATH
+ 
+ showSyntax() {
+@@ -86,6 +93,10 @@ while [ "$#" -gt 0 ]; do
+         extraBuildFlags+=("$i")
+         ;;
+       --verbose|-v|-vv|-vvv|-vvvv|-vvvvv)
++        # at two verbosity levels or more we enable setx
++        # if [[ "${verboseScript:-false}" = true -o "$i" = -vv -o "$i" = -vvv -o "$i" = -vvvv -o "$i" = -vvvvv ]]; then
++        #     set  x
++        #  fi
+         verboseScript="true"
+         extraBuildFlags+=("$i")
+         ;;

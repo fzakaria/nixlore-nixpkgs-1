@@ -1,25 +1,15 @@
-From: "mcdonc" <mcdonc@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
-Date: Mon, 15 Jan 2024 16:30:17 +0000
-Message-ID: <277534.rc1452577014@nixpkgs.nixlore.dev>
-In-Reply-To: <277534.rc1452516158@nixpkgs.nixlore.dev>
-References: <277534@nixpkgs.nixlore.dev> <277534.rc1452516158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
+Date: Mon, 15 Jan 2024 16:35:21 +0000
+Message-ID: <277221.c1892485664@nixpkgs.nixlore.dev>
+In-Reply-To: <277221@nixpkgs.nixlore.dev>
+References: <277221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#discussion_r1452577014
-X-GitHub-Login: mcdonc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#issuecomment-1892485664
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-> @@ -84,37 +174,261 @@ writeTextFile {
->    executable = true;
->    destination = "/bin/my-file";
->  }
-> -# Writes contents of file to /nix/store/<store path>
-> +```
-> +:::
-> +
-
-This has been done.
+Some of the useful changes here have been carried over to #133542. Since this PR effectively breaks pinentry's fallback feature, we'll continue in the other PR.

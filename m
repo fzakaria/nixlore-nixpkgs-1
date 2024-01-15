@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
-Date: Mon, 15 Jan 2024 19:51:04 +0000
-Message-ID: <281183.c1892700197@nixpkgs.nixlore.dev>
-In-Reply-To: <281183@nixpkgs.nixlore.dev>
-References: <281183@nixpkgs.nixlore.dev>
+Subject: Re: Use mirror:// source in linux-firmware
+Date: Mon, 15 Jan 2024 19:54:05 +0000
+Message-ID: <281202.c1892703144@nixpkgs.nixlore.dev>
+In-Reply-To: <281202@nixpkgs.nixlore.dev>
+References: <281202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1892700197
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281202#issuecomment-1892703144
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So if we want to fix master fast, I can cherry pick the the commit that fixes the build failure on master into a separate PR.
+Do we actually care here? It'll basically never be a cache miss for 99% of people.

@@ -1,28 +1,27 @@
-From: "asmir-abdulahovic" <asmir-abdulahovic@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stm32cubemx: wrap with FHSEnv
-Date: Mon, 15 Jan 2024 14:42:19 +0000
-Message-ID: <280833.rc1452460265@nixpkgs.nixlore.dev>
-In-Reply-To: <280833.rc1451619341@nixpkgs.nixlore.dev>
-References: <280833@nixpkgs.nixlore.dev> <280833.rc1451619341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradioPackages.fosphor: init at unstable-2024-03-23
+Date: Mon, 15 Jan 2024 15:15:27 +0000
+Message-ID: <280805.rc1452498319@nixpkgs.nixlore.dev>
+In-Reply-To: <280805.patch.ac5f925c6cf9@nixpkgs.nixlore.dev>
+References: <280805@nixpkgs.nixlore.dev> <280805.patch.ac5f925c6cf9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280833#discussion_r1452460265
-X-GitHub-Login: asmir-abdulahovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280805#discussion_r1452498319
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/stm32/stm32cubemx/default.nix b/pkgs/development/embedded/stm32/stm32cubemx/default.nix
-> @@ -1,84 +1,115 @@
+> diff --git a/pkgs/development/gnuradio-modules/fosphor/default.nix b/pkgs/development/gnuradio-modules/fosphor/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +        partial Linux® Device Tree for Arm® Cortex®-A core), through a
-> +        step-by-step process.
-> +      '';
-> +      homepage = "https://www.st.com/en/development-tools/stm32cubemx.html";
-> +      sourceProvenance = with sourceTypes; [ binaryBytecode ];
-> +      license = licenses.unfree;
-> +      maintainers = with maintainers; [ angaz wucke13 ];
-> +      platforms = platforms.all;
+> +    gmp
+> +    boost
+> +    libGL
+> +    opencl-headers
+> +    ocl-icd
+> +    freetype
+> +    fftwFloat
+> +  ] ++ lib.optionals enableQt [
 
-Missed this.
-OK, I changed it to x86_64-linux only.
+Maybe we can condition this based on whether `gnuradio.hasFeature "gr-qtgui"`?

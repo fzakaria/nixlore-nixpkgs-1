@@ -1,16 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/parsedmarc: Fix build and runtime
-Date: Sun, 14 Jan 2024 23:48:56 +0000
-Message-ID: <280940.c1891115300@nixpkgs.nixlore.dev>
-In-Reply-To: <280940@nixpkgs.nixlore.dev>
-References: <280940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] starship: 1.17.0 -> 1.17.1
+Date: Mon, 15 Jan 2024 00:19:41 +0000
+Message-ID: <280790.merged.1705277981@nixpkgs.nixlore.dev>
+In-Reply-To: <280790@nixpkgs.nixlore.dev>
+References: <280790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280940#issuecomment-1891115300
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280790
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-more or less a duplicate of #279068
-(not the runtime fixes but the module one and at least related)
+Merged into release-23.11 as d71f20967da064275ce084dd823cbd2bd31d5cba.

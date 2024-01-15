@@ -1,103 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.yamlfix: 1.13.0 -> 1.16.0
-Date: Mon, 15 Jan 2024 17:44:17 +0000
-Message-ID: <281188.patch.e7d59de98176@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.ruyaml: refactor
+Date: Mon, 15 Jan 2024 17:44:18 +0000
+Message-ID: <281188.patch.101794f0b40f@nixpkgs.nixlore.dev>
 In-Reply-To: <281188@nixpkgs.nixlore.dev>
 References: <281188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281188/commits/e7d59de9817689bd5632a07bf9f36950f9d77d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281188/commits/101794f0b40f4e965ff71440fc579eba2490d40b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lyz-code/yamlfix/compare/refs/tags/1.13.0...1.16.0
-
-Changelog: https://github.com/lyz-code/yamlfix/blob/1.16.0/CHANGELOG.md
 ---
- .../python-modules/yamlfix/default.nix        | 40 +++++++++++++++----
- 1 file changed, 33 insertions(+), 7 deletions(-)
+ .../python-modules/ruyaml/default.nix         | 28 +++++++------------
+ 1 file changed, 10 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/yamlfix/default.nix b/pkgs/development/python-modules/yamlfix/default.nix
-index 122a39d82615..26b39ed87ed5 100644
---- a/pkgs/development/python-modules/yamlfix/default.nix
-+++ b/pkgs/development/python-modules/yamlfix/default.nix
-@@ -3,7 +3,8 @@
- , click
- , fetchFromGitHub
- , maison
--, pdm-pep517
-+, pdm-backend
-+, pytest-freezegun
- , pytest-xdist
- , pytestCheckHook
- , pythonOlder
-@@ -13,21 +14,21 @@
- 
+diff --git a/pkgs/development/python-modules/ruyaml/default.nix b/pkgs/development/python-modules/ruyaml/default.nix
+index e5b2108831df..38e33e5fe33f 100644
+--- a/pkgs/development/python-modules/ruyaml/default.nix
++++ b/pkgs/development/python-modules/ruyaml/default.nix
+@@ -11,32 +11,23 @@
  buildPythonPackage rec {
-   pname = "yamlfix";
--  version = "1.13.0";
--  format = "pyproject";
-+  version = "1.16.0";
+   pname = "ruyaml";
+   version = "0.91.0";
+-  format = "setuptools";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "lyz-code";
+     owner = "pycontribs";
 -    repo = pname;
-+    repo = "yamlfix";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GoCQtanQHYOFrhRvZjzk/cCPnUFwYUAclZuYGZfNg5E=";
-+    hash = "sha256-nadyBIzXHbWm0QvympRaYU38tuPJ3TPJg8EbvVv+4L0=";
+-    rev = "v${version}";
+-    sha256 = "0gxvwry7n1gczxkjzyfrr3fammllkvnnamja4yln8xrg3n1h89al";
++    repo = "ruyaml";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-A37L/voBrn2aZ7xT8+bWdZJxbWRjnxbstQtSyUeN1sA=";
    };
  
-   nativeBuildInputs = [
-     setuptools
--    pdm-pep517
-+    pdm-backend
-   ];
- 
-   propagatedBuildInputs = [
-@@ -37,14 +38,39 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    pytest-freezegun
-     pytest-xdist
-     pytestCheckHook
-   ];
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
+-  patches = [
+-    (fetchpatch {
+-      name = "remove-setuptools-scm-git-archive-from-setupcfg.patch";
+-      url = "https://github.com/pycontribs/ruyaml/commit/8922dd826cbb97b29e9826b00fb28a65d584e985.patch";
+-      includes = [ "setup.cfg" ];
+-      hash = "sha256-XAsORoPvYRElHswlZ4S377UwuJNCU1JuCz5iyFXoXOQ=";
+-    })
+-
++  postPatch = ''
+     # https://github.com/pycontribs/ruyaml/pull/107
+-    (fetchpatch {
+-      name = "remove-setuptools-scm-git-archive-from-pyproject.patch";
+-      url = "https://github.com/pycontribs/ruyaml/commit/4d605bf63f799696c8ba3c1f0a0f505db0ca33ce.patch";
+-      hash = "sha256-X6HWXBot5ZIo+odoSHhXMb03tgpQfRw/Ze8nFgH43ZI=";
+-    })
+-  ];
++    substituteInPlace pyproject.toml \
++      --replace '"pip >= 19.3.1",' "" \
++      --replace '"setuptools_scm_git_archive >= 1.1",' ""
 +  '';
-+
-   pythonImportsCheck = [
-     "yamlfix"
-   ];
  
-+  disabledTests = [
-+    # AssertionError: assert ... Fixed <stdin> in...
-+    "test_check_one_file_no_changes"
-+    "test_config_parsing"
-+    "test_corrects_code_from_stdin"
-+    "test_corrects_one_file"
-+    "test_corrects_three_files"
-+    "test_empty_list_inline_comment_indentation"
-+    "test_find_files"
-+    "test_fix_code_converts_non_valid_false_booleans"
-+    "test_ignores_correct_files"
-+    "test_include_exclude_files"
-+    "test_read_prefixed_environment_variables"
-+    "test_section_whitelines"
-+    "test_whitelines"
-+    "test_sequence_style_env_enum_parsing"
-+    "test_verbose_option"
-+    "test_enforcing_flow_style_together_with_adjustable_newlines"
-+  ];
-+
+   nativeBuildInputs = [
+     setuptools-scm
+@@ -61,6 +52,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Python YAML formatter that keeps your comments";
-     homepage = "https://github.com/lyz-code/yamlfix";
+     description = "YAML 1.2 loader/dumper package for Python";
+     homepage = "https://ruyaml.readthedocs.io/";
++    changelog = "https://github.com/pycontribs/ruyaml/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

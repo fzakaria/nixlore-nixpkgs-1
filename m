@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.78.1 -> 1.78.3
-Date: Mon, 15 Jan 2024 19:46:22 +0000
-Message-ID: <279871.c1892695756@nixpkgs.nixlore.dev>
-In-Reply-To: <279871@nixpkgs.nixlore.dev>
-References: <279871@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vector:_0.34.2_=E2=86=92_0.35.0?=
+Date: Mon, 15 Jan 2024 20:00:08 +0000
+Message-ID: <280027.c1892708389@nixpkgs.nixlore.dev>
+In-Reply-To: <280027@nixpkgs.nixlore.dev>
+References: <280027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279871#issuecomment-1892695756
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280027#issuecomment-1892708389
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Vladimir suggested testing fresher `staging` that contains `mesa-23.3.3` and that makes that error to go away.
+Result of `nixpkgs-review pr 280027` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-One more fix is needed for `gjs` to pass. It's a `pam` regression. Proposed fix as https://github.com/NixOS/nixpkgs/pull/281182
+  1 package built:
+
+- vector

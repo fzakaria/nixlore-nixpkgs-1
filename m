@@ -1,23 +1,27 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "yaleman" <yaleman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: include file cosmic-greeter.toml in the package
-Date: Mon, 15 Jan 2024 04:28:40 +0000
-Message-ID: <280965.rc1451918853@nixpkgs.nixlore.dev>
-In-Reply-To: <280965.rc1451774938@nixpkgs.nixlore.dev>
-References: <280965@nixpkgs.nixlore.dev> <280965.rc1451774938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: fix build for rust v1.75
+Date: Mon, 15 Jan 2024 04:33:10 +0000
+Message-ID: <281023.rc1451920333@nixpkgs.nixlore.dev>
+In-Reply-To: <281023.patch.6a0afae6c206@nixpkgs.nixlore.dev>
+References: <281023@nixpkgs.nixlore.dev> <281023.patch.6a0afae6c206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280965#discussion_r1451918853
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281023#discussion_r1451920333
+X-GitHub-Login: yaleman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -48,6 +48,10 @@ rustPlatform.buildRustPackage rec {
->      "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-greeter"
->    ];
->  
-> +  postInstall = ''
-> +    install -m644 -D cosmic-greeter.toml $out/etc/greetd/cosmic-greeter.toml
+> diff --git a/pkgs/servers/kanidm/0001-fix-warnings-for-rust-v1.75.patch b/pkgs/servers/kanidm/0001-fix-warnings-for-rust-v1.75.patch
+> @@ -0,0 +1,81 @@
+> [...]
+> +index ef13192b9..27e3321a8 100644
+> +--- a/unix_integration/nss_kanidm/src/lib.rs
+> ++++ b/unix_integration/nss_kanidm/src/lib.rs
+> +@@ -20,5 +20,4 @@ extern crate lazy_static;
+> + #[cfg(target_family = "unix")]
+> + mod implementation;
+> +
+> +-#[cfg(target_family = "unix")]
 
-Yeah, now that I think of it, it makes sense to have it in `programs.cosmic-greeter`. At which point, I should instead work on getting it in `services.xserver.display-manager.cosmic-greeter`. What do you think?
+Removing these lines effectively stops the module from doing *anything*! It's the whole implementation 😄

@@ -1,52 +1,31 @@
-From: "arichtman" <arichtman@users.noreply.github.com>
+From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: btop on darwin
-Date: Mon, 15 Jan 2024 11:20:41 +0000
-Message-ID: <281107@nixpkgs.nixlore.dev>
+Subject: Package request: vesktop with openasar
+Date: Mon, 15 Jan 2024 11:25:22 +0000
+Message-ID: <281108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281107
-X-GitHub-Login: arichtman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281108
+X-GitHub-Login: LennyLizowzskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+**Vesktop - An alternate client for Discord with Vencord built-in. OpenAsar boosts Discord performance and doesn't require additional configuration (drop-in replacement of the original `app.asar`).**
 
-Steps to reproduce the behavior:
+Package for the original Vesktop already exists in `nixpkgs`: [vesktop/package.nix](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ve/vesktop/package.nix#L164)
+I with there would be an alternative package with the [OpenAsar](https://github.com/GooseMod/OpenAsar) included.
 
-1. build `btop` on x86_64-darwin
+**Metadata**
 
-### Build log
-
-[gist link](https://gist.github.com/arichtman/5d9f00b0a6b61ac2d490b0f6beb0ba77)
-
-### Additional context
-
-Thanks for looking!
-
-Broken commit: `ea780f3de2d169f982564128804841500e85e373`
-Working commit: `e97b3e4186bcadf0ef1b6be22b8558eab1cdeb5d`
-
-### Notify maintainers
-
-@rmcgibbo 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-info -m
- - system: `"x86_64-darwin"`
- - host os: `Darwin 21.6.0, macOS 10.16`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.2`
- - channels(root): `"darwin"`
- - nixpkgs: `not found`
-```
+* homepage URL: https://github.com/Vencord/Vesktop, https://openasar.dev
+* source URL: https://github.com/Vencord/Vesktop, https://github.com/GooseMod/OpenAsar
+* license: GPL v3.0 (Vesktop), AGPL v3.0 (OpenAsar)
+* platforms: x86_64-linux, aarch64-linux
 
 ---
+
+Pinging here the maintainers of the original package:
+@getchoo @Scrumplex @vgskye @pluiedev 
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -54,4 +33,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281107
+GitHub: https://github.com/NixOS/nixpkgs/issues/281108

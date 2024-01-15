@@ -1,46 +1,64 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.extendDerivation: derivation -> derivation.path
-Date: Mon, 15 Jan 2024 15:57:17 +0000
-Message-ID: <281161.patch.57d8b20a9384@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib/tests/misc: Test extendDerivation (basic)
+Date: Mon, 15 Jan 2024 15:57:18 +0000
+Message-ID: <281161.patch.187270f91b7b@nixpkgs.nixlore.dev>
 In-Reply-To: <281161@nixpkgs.nixlore.dev>
 References: <281161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161/commits/57d8b20a938465299c08955f832a3011e981b4e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161/commits/187270f91b7b39f499f7bb7f3190809e3b0840a3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/customisation.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ lib/tests/misc.nix | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-diff --git a/lib/customisation.nix b/lib/customisation.nix
-index 969e62185c0a..03c596be7717 100644
---- a/lib/customisation.nix
-+++ b/lib/customisation.nix
-@@ -251,7 +251,10 @@ rec {
-             inherit (drv.${outputName}) type outputName;
-             outputSpecified = true;
-             # unsafeDiscardOutputDependency: see below
--            derivation = assert condition; drv.${outputName}.derivation or (builtins.unsafeDiscardOutputDependency drv.${outputName}.drvPath);
-+            derivation = assert condition; drv.${outputName}.derivation or {
-+              # NOTE: keep lean and align with https://github.com/NixOS/nix/issues/9774
-+              path = builtins.unsafeDiscardOutputDependency drv.${outputName}.drvPath;
-+            };
-             drvPath = assert condition; drv.${outputName}.drvPath;
-             outPath = assert condition; drv.${outputName}.outPath;
-           } //
-@@ -283,7 +286,10 @@ rec {
-       # - `nix build foo.derivation` does not realise anything, because it only
-       #   needs to instantiate a normal `.drv` closure, and that already constitutes
-       #   a valid store path.
--      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
-+      derivation = assert condition; drv.derivation or {
-+        # NOTE: keep lean and align with https://github.com/NixOS/nix/issues/9774
-+        path = builtins.unsafeDiscardOutputDependency drv.drvPath;
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index 3059878ba069..9e11e18c6ce1 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -55,6 +55,41 @@ runTests {
+     expected = { a = false; b = false; c = true; };
+   };
+ 
++  testExtendDerivationSimple = {
++    expr =
++      let actual = extendDerivation
++            # assertion condition: all good
++            true
++            # "passthru"
++            { tests = { nixos.foo = { }; }; }
++            # result of derivation or mkDerivation
++            (fix (d: {
++              type = "derivation";
++              drvPath = "/foo/bar.drv";
++              outPath = "/foo/bar";
++              out = d;
++              all = [ d ];
++              outputName = "out";
++            }));
++      in
++        {
++          inherit (actual) type drvPath outPath derivation;
++          # TODO test more attrs
++          out_derivation = actual.out.derivation;
++          all_derivation = (head actual.all).derivation;
++        };
++    expected = rec {
++      type = "derivation";
++      drvPath = "/foo/bar.drv";
++      outPath = "/foo/bar";
++      derivation = {
++        path = "/foo/bar.drv";
 +      };
-       drvPath = assert condition; drv.drvPath;
-       outPath = assert condition; drv.outPath;
-     };
++      out_derivation = derivation;
++      all_derivation = derivation;
++    };
++  };
++
+ # TRIVIAL
+ 
+   testId = {

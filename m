@@ -1,30 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vdirsyncer
-Date: Mon, 15 Jan 2024 11:24:31 +0000
-Message-ID: <280970.c1891982895@nixpkgs.nixlore.dev>
-In-Reply-To: <280970@nixpkgs.nixlore.dev>
-References: <280970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] outline: 0.73.1 -> 0.74.0
+Date: Mon, 15 Jan 2024 11:51:45 +0000
+Message-ID: <281032.merged.1705319505@nixpkgs.nixlore.dev>
+In-Reply-To: <281032@nixpkgs.nixlore.dev>
+References: <281032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280970#issuecomment-1891982895
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281032
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haven't checked if the executable still works but at least it fixes the build.
-```
-diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index 70446323f1d9..515c885221ec 100644
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -38,6 +38,8 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     sed -i -e '/--cov/d' -e '/--no-cov/d' pyproject.toml
-+
-+    substituteInPlace setup.py --replace '"aiostream>=0.4.3,<0.5.0",' '"aiostream>=0.4.3",'
-   '';
- 
-   nativeBuildInputs = [
-```
+Merged into release-23.11 as cc6a282d32159b47ff9285fff2e25655ef216c1f.

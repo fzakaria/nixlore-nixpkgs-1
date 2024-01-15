@@ -1,45 +1,47 @@
 From: "Pavel Sobolev" <paveloomm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] sourcekit-lsp: force-unwrap file handles in `swift-tools-support-core`
-Date: Mon, 15 Jan 2024 14:52:24 +0000
-Message-ID: <281153.patch.13f3a8159c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] swift-format: force-unwrap file handles in `swift-tools-support-core`
+Date: Mon, 15 Jan 2024 14:52:25 +0000
+Message-ID: <281153.patch.ec0887fc1cd6@nixpkgs.nixlore.dev>
 In-Reply-To: <281153@nixpkgs.nixlore.dev>
 References: <281153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281153/commits/13f3a8159c2fc9381b12d73c3edee9619f247bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281153/commits/ec0887fc1cd6f6c2c8bae123682930d8287e0028
 X-GitHub-Login: donn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes building sourcekit-lsp
+fixes building swift-format
 
-(cherry picked from commit d231730525f543e661a8be96b832b714d5d52faa)
+(cherry picked from commit 92e04e12ca7402b0e98172847edd78246cf23a80)
 ---
- .../compilers/swift/sourcekit-lsp/default.nix |  3 ++
+ .../compilers/swift/swift-format/default.nix  |  5 ++-
  .../patches/force-unwrap-file-handles.patch   | 33 +++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
+ 2 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/swift/swift-format/patches/force-unwrap-file-handles.patch
 
-diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
-index 5cf928dc424b..caba3e3441f3 100644
---- a/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
-+++ b/pkgs/development/compilers/swift/sourcekit-lsp/default.nix
-@@ -40,6 +40,9 @@ stdenv.mkDerivation {
-     swiftpmMakeMutable indexstore-db
-     patch -p1 -d .build/checkouts/indexstore-db -i ${./patches/indexstore-db-macos-target.patch}
+diff --git a/pkgs/development/compilers/swift/swift-format/default.nix b/pkgs/development/compilers/swift/swift-format/default.nix
+index 188208ebf492..4e56fecf11e3 100644
+--- a/pkgs/development/compilers/swift/swift-format/default.nix
++++ b/pkgs/development/compilers/swift/swift-format/default.nix
+@@ -19,7 +19,10 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ swift swiftpm ];
+   buildInputs = [ Foundation ];
  
+-  configurePhase = generated.configure;
++  configurePhase = generated.configure + ''
 +    swiftpmMakeMutable swift-tools-support-core
 +    patch -p1 -d .build/checkouts/swift-tools-support-core -i ${./patches/force-unwrap-file-handles.patch}
-+
-     # This toggles a section specific to Xcode XCTest, which doesn't work on
-     # Darwin, where we also use swift-corelibs-xctest.
-     substituteInPlace Sources/LSPTestSupport/PerfTestCase.swift \
-diff --git a/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch b/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
++  '';
+ 
+   # We only install the swift-format binary, so don't need the other products.
+   swiftpmFlags = [ "--product swift-format" ];
+diff --git a/pkgs/development/compilers/swift/swift-format/patches/force-unwrap-file-handles.patch b/pkgs/development/compilers/swift/swift-format/patches/force-unwrap-file-handles.patch
 new file mode 100644
 index 000000000000..a2f2d38c37c8
 --- /dev/null
-+++ b/pkgs/development/compilers/swift/sourcekit-lsp/patches/force-unwrap-file-handles.patch
++++ b/pkgs/development/compilers/swift/swift-format/patches/force-unwrap-file-handles.patch
 @@ -0,0 +1,33 @@
 +From 8d9ab4b6ed24a97e8af0cc338a52aacdcf438b8c Mon Sep 17 00:00:00 2001
 +From: Pavel Sobolev <paveloom@riseup.net>

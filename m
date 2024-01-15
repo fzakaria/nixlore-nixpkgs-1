@@ -1,55 +1,69 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/podman: open firewall for aardvark-dns
-Date: Mon, 15 Jan 2024 17:41:32 +0000
-Message-ID: <281186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/podman: open firewall for aardvark-dns
+Date: Mon, 15 Jan 2024 17:41:33 +0000
+Message-ID: <281186.patch.38b27787654a@nixpkgs.nixlore.dev>
+In-Reply-To: <281186@nixpkgs.nixlore.dev>
+References: <281186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281186/commits/38b27787654a6a8d429776bc91243cc2eb4dbb4c
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Podman starts aardvark-dns on the host when using `enable_dns = true` in the network settings and configures containers to use that as their resolver in `/etc/resolv.conf`. By default the NixOS firewall blocks containers from accessing that service however. This opens port 53 on the podman network interface to allow containers to access DNS.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/272480
-
-Not sure if it's good behavior to automatically open the firewall (noted, only on the podman interface) or if we should instead just add an assertion, guiding the user to open the firewall themselves.
-
-The podman test explicitly opens the firewall https://github.com/NixOS/nixpkgs/blob/f9709a74f05f814460e241b8236607c2e8bc391a/nixos/tests/podman/default.nix#L28
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/virtualisation/podman/default.nix | 33 +++++++++++--------
+ 1 file changed, 20 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281186
-base-commit: 2f076b5178287f8e8a6f989435fd9f5ac6e94074
+diff --git a/nixos/modules/virtualisation/podman/default.nix b/nixos/modules/virtualisation/podman/default.nix
+index ec0b713e58b3..47382f9beab0 100644
+--- a/nixos/modules/virtualisation/podman/default.nix
++++ b/nixos/modules/virtualisation/podman/default.nix
+@@ -150,26 +150,33 @@ in
+ 
+   };
+ 
+-  config = lib.mkIf cfg.enable
+-    {
++  config =
++    let
++      networkConfig = ({
++        dns_enabled = false;
++        driver = "bridge";
++        id = "0000000000000000000000000000000000000000000000000000000000000000";
++        internal = false;
++        ipam_options = { driver = "host-local"; };
++        ipv6_enabled = false;
++        name = "podman";
++        network_interface = "podman0";
++        subnets = [{ gateway = "10.88.0.1"; subnet = "10.88.0.0/16"; }];
++      } // cfg.defaultNetwork.settings);
++      inherit (networkConfig) dns_enabled network_interface;
++    in
++    lib.mkIf cfg.enable {
+       environment.systemPackages = [ cfg.package ]
+         ++ lib.optional cfg.dockerCompat dockerCompat;
+ 
+       # https://github.com/containers/podman/blob/097cc6eb6dd8e598c0e8676d21267b4edb11e144/docs/tutorials/basic_networking.md#default-network
+       environment.etc."containers/networks/podman.json" = lib.mkIf (cfg.defaultNetwork.settings != { }) {
+-        source = json.generate "podman.json" ({
+-          dns_enabled = false;
+-          driver = "bridge";
+-          id = "0000000000000000000000000000000000000000000000000000000000000000";
+-          internal = false;
+-          ipam_options = { driver = "host-local"; };
+-          ipv6_enabled = false;
+-          name = "podman";
+-          network_interface = "podman0";
+-          subnets = [{ gateway = "10.88.0.1"; subnet = "10.88.0.0/16"; }];
+-        } // cfg.defaultNetwork.settings);
++        source = json.generate "podman.json" networkConfig;
+       };
+ 
++      # containers cannot reach aardvark-dns otherwise
++      networking.firewall.interfaces.${network_interface}.allowedUDPPorts = lib.mkIf dns_enabled [ 53 ];
++
+       virtualisation.containers = {
+         enable = true; # Enable common /etc/containers configuration
+         containersConf.settings = {

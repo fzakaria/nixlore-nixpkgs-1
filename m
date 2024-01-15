@@ -1,32 +1,22 @@
-From: "williballenthin" <williballenthin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ssh-tpm-agent
-Date: Mon, 15 Jan 2024 08:58:20 +0000
-Message-ID: <281090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vyper: refactor
+Date: Mon, 15 Jan 2024 08:59:49 +0000
+Message-ID: <281088.c1891618084@nixpkgs.nixlore.dev>
+In-Reply-To: <281088@nixpkgs.nixlore.dev>
+References: <281088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281090
-X-GitHub-Login: williballenthin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281088#issuecomment-1891618084
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 281088` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ssh-tpm-agent is a ssh-agent compatible agent that allows keys to be created by the Trusted Platform Module (TPM) for authentication towards ssh servers.
+  4 packages built:
 
-**Metadata**
-
-* homepage URL:
-* source URL: https://github.com/Foxboron/ssh-tpm-agent
-* license: MIT
-* platforms: unix (at least)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281090
+- vyper (python311Packages.vyper)
+- vyper.dist (python311Packages.vyper.dist)
+- python312Packages.vyper
+- python312Packages.vyper.dist

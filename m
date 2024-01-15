@@ -1,23 +1,20 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: include file cosmic-greeter.toml in the package
-Date: Mon, 15 Jan 2024 20:00:30 +0000
-Message-ID: <280965.rc1452709680@nixpkgs.nixlore.dev>
-In-Reply-To: <280965.rc1451774938@nixpkgs.nixlore.dev>
-References: <280965@nixpkgs.nixlore.dev> <280965.rc1451774938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mix2nix: 0.1.8 -> 0.1.9
+Date: Mon, 15 Jan 2024 20:19:48 +0000
+Message-ID: <281029.c1892725421@nixpkgs.nixlore.dev>
+In-Reply-To: <281029@nixpkgs.nixlore.dev>
+References: <281029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280965#discussion_r1452709680
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281029#issuecomment-1892725421
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -48,6 +48,10 @@ rustPlatform.buildRustPackage rec {
->      "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-greeter"
->    ];
->  
-> +  postInstall = ''
-> +    install -m644 -D cosmic-greeter.toml $out/etc/greetd/cosmic-greeter.toml
+hey thanks a lot for contributing!
 
-Are we looking at moving it completely then and updating it at the same time?
+would you mind just changing the commit message to be 
+`mix2nix: 0.1.8 -> 0.1.9`
+(I can change the PR title, don't worry about that).
+appart from that, LGTM.

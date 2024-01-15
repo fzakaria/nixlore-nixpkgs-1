@@ -1,62 +1,47 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: curaengine
-Date: Mon, 15 Jan 2024 14:22:36 +0000
-Message-ID: <281145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyprland: 1.6.10 -> 1.6.11
+Date: Mon, 15 Jan 2024 14:22:40 +0000
+Message-ID: <281146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281145
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281146
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
+## Things done
 
-1. build *curaengine*
-
-### Build log
-
-```
-error: builder for '/nix/store/jrqs5n1jj6dqd7spfa7xhks43wwiaiib-curaengine-4.13.1.drv' failed with exit code 2;
-       last 10 log lines:
-       >    22 |     int img_x, img_y, img_z; // stbi requires pointer to int rather than to coord_t
-       >       |                ^~~~~
-       > /build/source/src/infill/ImageBasedDensityProvider.cpp:24:18: warning: 'img_x' may be used uninitialized [8;;https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html#index-Wmaybe-uninitialized-Wmaybe-uninitialized8;;]
-       >    24 |     image_size = Point3(img_x, img_y, img_z);
-       >       |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-       > /build/source/src/infill/ImageBasedDensityProvider.cpp:22:9: note: 'img_x' declared here
-       >    22 |     int img_x, img_y, img_z; // stbi requires pointer to int rather than to coord_t
-       >       |         ^~~~~
-       > make[1]: *** [CMakeFiles/Makefile2:113: CMakeFiles/_CuraEngine.dir/all] Error 2
-       > make: *** [Makefile:156: all] Error 2
-       For full logs, run 'nix log /nix/store/jrqs5n1jj6dqd7spfa7xhks43wwiaiib-curaengine-4.13.1.drv'.
-```
-
-### Additional context
-
-This was on an update yesterday to `nixpkgs-unstable`.
-
-### Notify maintainers
-
-@abbradar @gebner
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.8-zen1, NixOS, 24.05 (Uakari), 24.05.20240114.dd5621d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(kiara): `"home-manager"`
- - channels(root): `""`
- - nixpkgs: `/nix/store/mkj2la46j2lp83rx0mgwz2awi8l6m1wp-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281145
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281146
+base-commit: fe3649c55756508577e8308db0f5542071597714

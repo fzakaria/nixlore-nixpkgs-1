@@ -1,95 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.formulaic: refactor
-Date: Mon, 15 Jan 2024 12:37:02 +0000
-Message-ID: <281129.patch.be44cd624772@nixpkgs.nixlore.dev>
-In-Reply-To: <281129@nixpkgs.nixlore.dev>
-References: <281129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] Test nixos-rebuild --build-host
+Date: Mon, 15 Jan 2024 12:41:06 +0000
+Message-ID: <281130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281129/commits/be44cd6247725b7ed37bff68bd6f8eca21bc700a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281130
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/formulaic/default.nix      | 33 ++++++++++++-------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/formulaic/default.nix b/pkgs/development/python-modules/formulaic/default.nix
-index f6aa82c9682c..bf448a42c95b 100644
---- a/pkgs/development/python-modules/formulaic/default.nix
-+++ b/pkgs/development/python-modules/formulaic/default.nix
-@@ -1,25 +1,27 @@
- { lib
-+, astor
- , buildPythonPackage
- , fetchFromGitHub
--, pytestCheckHook
--, hatchling
--, hatch-vcs
- , git
--, astor
-+, hatch-vcs
-+, hatchling
- , interface-meta
- , numpy
- , pandas
-+, pytestCheckHook
-+, pythonOlder
- , scipy
- , sympy
--, wrapt
- , typing-extensions
-+, wrapt
- }:
- 
- buildPythonPackage rec {
-   pname = "formulaic";
-   version = "1.0.1";
-+  pyproject = true;
- 
--  format = "pyproject";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "matthewwardrop";
-@@ -28,6 +30,8 @@ buildPythonPackage rec {
-     hash = "sha256-qivWv1LtFkW55tVKD/Zjd8Q5gVbxhDpZ0inkV6NR7bA=";
-   };
- 
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-   nativeBuildInputs = [
-     hatchling
-     hatch-vcs
-@@ -44,18 +48,23 @@ buildPythonPackage rec {
-     sympy
-   ];
- 
--  pythonImportsCheck = [ "formulaic" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [
-+    "formulaic"
-+  ];
- 
-   disabledTestPaths = [
-     "tests/transforms/test_poly.py"
-   ];
- 
--  meta = {
-+  meta = with lib; {
-+    description = "High-performance implementation of Wilkinson formulas";
-     homepage = "https://matthewwardrop.github.io/formulaic/";
--    description = "High-performance implementation of Wilkinson formulas for";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ swflint ];
-+    changelog = "https://github.com/matthewwardrop/formulaic/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ swflint ];
-   };
- }
+I keep getting `deployer # Host key verification failed.`
+Currently seems to be the `target` host though, which used to work. A bit puzzling, but probably nothing too crazy, considering that I did change some of the original test setup.
+cc @Enzime who authored the original setup for SSH to `target`. Was `UserKnownHostsFile=/dev/null` really necessary?
+
+I'd really appreciate some help with this one.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281130
+base-commit: a382cd09c265d1951c3ea6c7a1de61d8318b1353

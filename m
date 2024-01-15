@@ -1,43 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pyatag: 3.5.1 -> 0.3.7.1
-Date: Mon, 15 Jan 2024 12:00:54 +0000
-Message-ID: <281119.patch.cd0956717510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pyatag: exclude from bulk updates
+Date: Mon, 15 Jan 2024 12:00:55 +0000
+Message-ID: <281119.patch.05b060948bb8@nixpkgs.nixlore.dev>
 In-Reply-To: <281119@nixpkgs.nixlore.dev>
 References: <281119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281119/commits/cd09567175100947de3e5d78d6956a7ea6bc6fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281119/commits/05b060948bb846e2c6be0e98d5bed3c5cfed801d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatsNl/pyatag/compare/refs/tags/3.5.1...0.3.7.1
-
-Changelog: https://github.com/MatsNl/pyatag/releases/tag/0.3.7.1
 ---
- pkgs/development/python-modules/pyatag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyatag/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/python-modules/pyatag/default.nix b/pkgs/development/python-modules/pyatag/default.nix
-index 1920466295e6..47cbf5b6c797 100644
+index 47cbf5b6c797..7e7a3ba593d3 100644
 --- a/pkgs/development/python-modules/pyatag/default.nix
 +++ b/pkgs/development/python-modules/pyatag/default.nix
-@@ -8,7 +8,7 @@
+@@ -36,6 +36,9 @@ buildPythonPackage rec {
+     "pyatag.discovery"
+   ];
  
- buildPythonPackage rec {
-   pname = "pyatag";
--  version = "3.5.1";
-+  version = "0.3.7.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "MatsNl";
-     repo = "pyatag";
-     rev = "refs/tags/${version}";
--    hash = "sha256-hyGos0LFVKv63jf1ODPFfk+R47oyHea+8MGvxeKpop8=";
-+    hash = "sha256-3h9mpopTbEULCx7rcEt/I/ZnUA0L/fJ7Y3L5h/6EuC4=";
-   };
- 
-   nativeBuildInputs = [
++  # it would use the erroneous tag 3.5.1
++  passthru.skipBulkUpdate = true;
++
+   meta = with lib; {
+     description = "Python module to talk to Atag One";
+     homepage = "https://github.com/MatsNl/pyatag";

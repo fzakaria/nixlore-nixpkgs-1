@@ -1,22 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis: add server support
-Date: Mon, 15 Jan 2024 09:38:17 +0000
-Message-ID: <267301.c1891700866@nixpkgs.nixlore.dev>
-In-Reply-To: <267301@nixpkgs.nixlore.dev>
-References: <267301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/invoiceplane: add nginx as a webserver option
+Date: Mon, 15 Jan 2024 18:34:23 +0000
+Message-ID: <267519.c1892627487@nixpkgs.nixlore.dev>
+In-Reply-To: <267519@nixpkgs.nixlore.dev>
+References: <267519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267301#issuecomment-1891700866
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267519#issuecomment-1892627487
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 267301` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages failed to build:
-
-- qgis
-- qgis-ltr
-
-`qgis` fails during `sip-build (see: https://github.com/NixOS/nixpkgs/issues/281100) which a new issue.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1385

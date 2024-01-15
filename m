@@ -1,27 +1,27 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aws-azure-login: Link Puppeteer to Chromium
-Date: Mon, 15 Jan 2024 08:31:36 +0000
-Message-ID: <272592.rc1452057895@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 08:32:24 +0000
+Message-ID: <272592.rc1452058589@nixpkgs.nixlore.dev>
 In-Reply-To: <272592.patch.44896b15cb8c@nixpkgs.nixlore.dev>
 References: <272592@nixpkgs.nixlore.dev> <272592.patch.44896b15cb8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592#discussion_r1452057895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272592#discussion_r1452058589
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/aw/aws-azure-login/package.nix b/pkgs/by-name/aw/aws-azure-login/package.nix
-> @@ -1,13 +1,15 @@
+> @@ -60,17 +62,40 @@ stdenv.mkDerivation rec {
 > [...]
->  , stdenv
-> +, callPackage
-> +, chromium
->  , fetchFromGitHub
->  , fetchYarnDeps
->  , makeWrapper
->  , nodejs
-> +, pkgs
+> +      --add-flags "$out/lib/node_modules/aws-azure-login/lib/index.js" \
+> +      --set PUPPETEER_EXECUTABLE_PATH "${lib.getExe chromium}"
+>  
+>      runHook postInstall
+>    '';
+>  
+> +  passthru.tests.aws-azure-login =
+> +    pkgs.runCommand "${pname}-tests"
 
-Don't import all `pkgs` for using `pkgs.runCommand`. Just import `runCommand` instead .
+Use `runCommand` instead of `pkgs.runCommand` as suggested above.

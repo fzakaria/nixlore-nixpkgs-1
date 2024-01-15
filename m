@@ -1,52 +1,59 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Mon, 15 Jan 2024 15:57:15 +0000
-Message-ID: <281161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib.extendDerivation: Add derivation attribute
+Date: Mon, 15 Jan 2024 15:57:16 +0000
+Message-ID: <281161.patch.7e91840895ac@nixpkgs.nixlore.dev>
+In-Reply-To: <281161@nixpkgs.nixlore.dev>
+References: <281161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161/commits/7e91840895acd35e43cfcc37fc604979b6263c67
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Add a `derivation` attribute to all package, with appropriate string context; see code comment.
-
-As discussed in the Nix team and in agreeance with Infinisil's advice to make this change in a non-breaking manner - with a new attribute that eventually makes drvPath obsolete.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As discussed in the Nix team and in agreeance with Infinisil's
+advice to make this change in a non-breaking manner - with a new
+attribute that eventually makes drvPath obsolete.
 ---
+ lib/customisation.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281161
-base-commit: 2a71ef0387ec9b19a79cd4c2b8af3fa07ca24889
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index 0b5cad71fddf..969e62185c0a 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -250,6 +250,8 @@ rec {
+           value = commonAttrs // {
+             inherit (drv.${outputName}) type outputName;
+             outputSpecified = true;
++            # unsafeDiscardOutputDependency: see below
++            derivation = assert condition; drv.${outputName}.derivation or (builtins.unsafeDiscardOutputDependency drv.${outputName}.drvPath);
+             drvPath = assert condition; drv.${outputName}.drvPath;
+             outPath = assert condition; drv.${outputName}.outPath;
+           } //
+@@ -264,6 +266,24 @@ rec {
+ 
+       outputsList = map outputToAttrListElement outputs;
+     in commonAttrs // {
++      # unsafeDiscardOutputDependency:
++      # Not unsafe.
++      # Nix has two kinds of string contexts for derivation paths:
++      # - Regular store path dependency. It makes the `.drv` and the closure
++      #   of `.drvs` as well as all referenced input sources available.
++      # - DrvDeep, which causes all outputs of all derivations in the closure
++      #   to be added as dependencies. This behavior is rarely what you want,
++      #   unless, say, you're building a 25GB+ image containing everything to
++      #   rebuild each package in the closure of build dependencies for an
++      #   otherwise empty NixOS system. It'd be so big because it includes all
++      #   dependencies, all the way up to the bootstrap binaries.
++      # drvPath was traditionally a DrvDeep dependency, which makes it unsuitable
++      # for many use cases, including usage from a well-behaved Nix CLI.
++      # - `nix build foo.drvPath` _should_ mean: realise all those 25+ GB!
++      # - `nix build foo.derivation` does not realise anything, because it only
++      #   needs to instantiate a normal `.drv` closure, and that already constitutes
++      #   a valid store path.
++      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
+       drvPath = assert condition; drv.drvPath;
+       outPath = assert condition; drv.outPath;
+     };

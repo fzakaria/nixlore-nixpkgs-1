@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-unwrapped: use finalAttrs
-Date: Mon, 15 Jan 2024 22:47:54 +0000
-Message-ID: <281176.r1822318757@nixpkgs.nixlore.dev>
-In-Reply-To: <281176@nixpkgs.nixlore.dev>
-References: <281176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] gitlab-container-registry: fix hashes
+Date: Mon, 15 Jan 2024 22:49:43 +0000
+Message-ID: <281209.merged.1705358983@nixpkgs.nixlore.dev>
+In-Reply-To: <281209@nixpkgs.nixlore.dev>
+References: <281209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281176#pullrequestreview-1822318757
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281209
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, this is  a good idea indeed.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-23.11 as 9c924a5005f79e7c36ce2a5a1f6f5f99ffcaad6a.

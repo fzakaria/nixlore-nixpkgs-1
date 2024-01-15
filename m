@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-cl: provide the original pname as an attribute
-Date: Mon, 15 Jan 2024 18:06:03 +0000
-Message-ID: <280384.merged.1705341963@nixpkgs.nixlore.dev>
-In-Reply-To: <280384@nixpkgs.nixlore.dev>
-References: <280384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update conventions with repl examples and function (in|out)puts
+Date: Mon, 15 Jan 2024 18:16:08 +0000
+Message-ID: <280520.c1892609367@nixpkgs.nixlore.dev>
+In-Reply-To: <280520@nixpkgs.nixlore.dev>
+References: <280520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280384
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280520#issuecomment-1892609367
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 857390998c1975a34509fccd9f635acde935e1d0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2024-01-15-documentation-team-meeting-notes-104/38305/1

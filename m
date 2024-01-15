@@ -1,86 +1,120 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.tf-keras: init at 2.15.0
-Date: Mon, 15 Jan 2024 12:33:42 +0000
-Message-ID: <281128.patch.79aed7c91821@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Mon, 15 Jan 2024 12:33:43 +0000
+Message-ID: <281128.patch.90ffd1c0efe0@nixpkgs.nixlore.dev>
 In-Reply-To: <281128@nixpkgs.nixlore.dev>
 References: <281128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128/commits/79aed7c91821407361c946ed90e567751003c787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128/commits/90ffd1c0efe07a0a6fc56b61d21cbb4e66ce698d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/keras-team/keras/releases/tag/v3.3.3
 ---
- .../python-modules/tf-keras/default.nix       | 47 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/tf-keras/default.nix
+ .../python-modules/keras/default.nix          | 80 +++++++++++++------
+ 1 file changed, 57 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tf-keras/default.nix b/pkgs/development/python-modules/tf-keras/default.nix
-new file mode 100644
-index 000000000000..9f30c928bf84
---- /dev/null
-+++ b/pkgs/development/python-modules/tf-keras/default.nix
-@@ -0,0 +1,47 @@
+diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+index 156f8f5c2cd5..52a1c941fc82 100644
+--- a/pkgs/development/python-modules/keras/default.nix
++++ b/pkgs/development/python-modules/keras/default.nix
+@@ -1,39 +1,73 @@
+-{ lib, buildPythonPackage, fetchPypi
+-, pytest, pytest-cov, pytest-xdist
+-, six, numpy, scipy, pyyaml, h5py, optree
+-, keras-applications, keras-preprocessing
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
-+, fetchPypi
++, fetchFromGitHub
 +, setuptools
-+, wheel
++, absl-py
++, dm-tree
++, markdown-it-py
++, ml-dtypes
++, namex
 +, numpy
++, optree
++, rich
 +, tensorflow
-+, pytestCheckHook
-+}:
 +
-+buildPythonPackage rec {
-+  pname = "tf-keras";
-+  version = "2.15.0";
++
++, fetchPypi
++, pytest
++, pytest-cov
++, pytest-xdist
++, six
++, scipy
++, pyyaml
++, h5py
++, keras-applications
++, keras-preprocessing
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "keras";
+-  version = "3.2.1";
+-  format = "wheel";
+-
+-  src = fetchPypi {
+-    inherit format pname version;
+-    hash = "sha256-C+HomwQeaXvlYthCLsuVjuVIGs/AiZEyAJJsVh0ligM=";
+-    python = "py3";
+-    dist = "py3";
++  version = "3.3.3";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
 +
-+  src = fetchPypi {
-+    pname = "tf_keras";
-+    inherit version;
-+    hash = "sha256-11WcK6QGZ2efyyEF0+S2i7wH7K+/EDdGLOezl0w8Z5g=";
-+  };
-+
-+  nativeBuildInputs = [
++  src = fetchFromGitHub {
++    owner = "keras-team";
++    repo = "keras";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-hhY28Ocv4zacZiwFflJtufKpeKfH1MD1PZJ+NTJfpH0=";
+   };
+ 
+-  nativeCheckInputs = [
+-    pytest
+-    pytest-cov
+-    pytest-xdist
++  build-system = [
 +    setuptools
-+    wheel
 +  ];
 +
-+  propagatedBuildInputs = [
++  dependencies = [
++    absl-py
++    dm-tree
++    h5py
++    markdown-it-py
++    ml-dtypes
++    namex
 +    numpy
++    optree
++    rich
 +    tensorflow
-+  ];
-+
-+  pythonImportsCheck = [ "tf_keras" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Deep learning for humans";
-+    homepage = "https://pypi.org/project/tf-keras/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cccec2e7f826..ae2d67addd87 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15067,6 +15067,8 @@ self: super: with self; {
+   ];
  
-   textx = callPackage ../development/python-modules/textx { };
+-  propagatedBuildInputs = [
+-    six pyyaml numpy scipy h5py
+-    keras-applications keras-preprocessing
++  pythonImportsCheck = [
++    "keras"
+   ];
  
-+  tf-keras = callPackage ../development/python-modules/tf-keras { };
-+
-   tf2onnx = callPackage ../development/python-modules/tf2onnx { };
+   # Couldn't get tests working
+   doCheck = false;
  
-   tflearn = callPackage ../development/python-modules/tflearn { };
+-  meta = with lib; {
+-    description = "Deep Learning library for Theano and TensorFlow";
++  meta = {
++    description = "Multi-backend implementation of the Keras API, with support for TensorFlow, JAX, and PyTorch";
+     homepage = "https://keras.io";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ NikolaMandic ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ NikolaMandic ];
+   };
+ }

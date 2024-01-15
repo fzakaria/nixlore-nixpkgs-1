@@ -1,42 +1,20 @@
-From: "toastal" <toastal@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_lightningcss:_1.22.0_=E2=86=92_1.23.0?=
-Date: Mon, 15 Jan 2024 15:29:07 +0000
-Message-ID: <281156.patch.8249c1fa880b@nixpkgs.nixlore.dev>
-In-Reply-To: <281156@nixpkgs.nixlore.dev>
-References: <281156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] nmt, nmd: turn into fixed-output derivations
+Date: Mon, 15 Jan 2024 15:39:14 +0000
+Message-ID: <281157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281156/commits/8249c1fa880b62d025577521ff9751381aea41b8
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281157
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/lightningcss/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #281111.
 
-diff --git a/pkgs/development/tools/lightningcss/default.nix b/pkgs/development/tools/lightningcss/default.nix
-index 47a4b1e94b8d..7edc7e3695aa 100644
---- a/pkgs/development/tools/lightningcss/default.nix
-+++ b/pkgs/development/tools/lightningcss/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lightningcss";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "parcel-bundler";
-     repo = "lightningcss";
-     rev = "refs/tags/v${version}";
--    sha256 = "K7whGWIukMrCqGaunHVuvr9k1EOTPSMb0x/A2JysVI0=";
-+    hash = "sha256-vMxf5WQtoj7FycU1zHn5t/bJtwh6t4wqyKfoetzojzU=";
-   };
- 
--  cargoHash = "sha256-itwU6JIxDbem93KIpjWyKBiZhQP62D9h8ohIcMD14+0=";
-+  cargoHash = "sha256-g7/1s3FvuwsJvypeHOqJA/lVBkQcLATWtlygI8IW+QA=";
- 
-   buildFeatures = [
-     "cli"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281157
+base-commit: b8dd8be3c790215716e7c12b247f45ca525867e2

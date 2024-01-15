@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.oslo-context: 5.1.1 -> 5.3.0
-Date: Mon, 15 Jan 2024 10:24:39 +0000
-Message-ID: <281049.r1821394151@nixpkgs.nixlore.dev>
-In-Reply-To: <281049@nixpkgs.nixlore.dev>
-References: <281049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt.obconf-qt: 0.16.3 -> 0.16.4
+Date: Mon, 15 Jan 2024 10:41:24 +0000
+Message-ID: <281006.c1891847214@nixpkgs.nixlore.dev>
+In-Reply-To: <281006@nixpkgs.nixlore.dev>
+References: <281006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281049#pullrequestreview-1821394151
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281006#issuecomment-1891847214
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 281006` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+  1 package built:
+
+- lxqt.obconf-qt

@@ -1,32 +1,28 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.agate: 1.7.1 -> 1.9.1
-Date: Mon, 15 Jan 2024 08:20:04 +0000
-Message-ID: <280993.c1891541564@nixpkgs.nixlore.dev>
-In-Reply-To: <280993@nixpkgs.nixlore.dev>
-References: <280993@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 08:22:00 +0000
+Message-ID: <280993.rc1452048352@nixpkgs.nixlore.dev>
+In-Reply-To: <280993.patch.4ea89c0114cf@nixpkgs.nixlore.dev>
+References: <280993@nixpkgs.nixlore.dev> <280993.patch.4ea89c0114cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280993#issuecomment-1891541564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280993#discussion_r1452048352
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280993` at 4ea89c01 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
+> @@ -18,7 +18,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "agate";
+> -  version = "1.7.1";
+> +  version = "1.9.1";
+>    format = "setuptools";
 
-  6 packages marked as broken and skipped:
-
-- dbt
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-core
-- python311Packages.dbt-postgres
-- python311Packages.dbt-redshift
-- python311Packages.dbt-snowflake
-
-  5 packages built successfully:
-
-- csvkit
-- python311Packages.agate
-- python311Packages.agate-dbf
-- python311Packages.agate-excel
-- python311Packages.agate-sql
+```suggestion
+  pyproject = true;
+```
+The next time you see `format = setuptools`, please change it to `pyproject = true` to avoid legacy build.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

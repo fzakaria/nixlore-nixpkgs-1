@@ -1,19 +1,15 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assetfinder: init at v0.1.1
-Date: Mon, 15 Jan 2024 15:40:20 +0000
-Message-ID: <279165.c1892401147@nixpkgs.nixlore.dev>
-In-Reply-To: <279165@nixpkgs.nixlore.dev>
-References: <279165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.nose-warnings-filters: rename from nose_warnings_filters
+Date: Mon, 15 Jan 2024 20:01:02 +0000
+Message-ID: <279336.merged.1705348862@nixpkgs.nixlore.dev>
+In-Reply-To: <279336@nixpkgs.nixlore.dev>
+References: <279336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279165#issuecomment-1892401147
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279336
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279165` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- assetfinder
+Merged into master as fb98282d53d7859c0f18872b8ea3c7c61ce26b40.

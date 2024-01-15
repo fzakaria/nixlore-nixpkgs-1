@@ -1,17 +1,24 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btop: 1.2.13 -> 1.3.0
-Date: Mon, 15 Jan 2024 21:08:04 +0000
-Message-ID: <281155.c1892766128@nixpkgs.nixlore.dev>
-In-Reply-To: <281155@nixpkgs.nixlore.dev>
-References: <281155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.3.5 -> 1.4.1
+Date: Mon, 15 Jan 2024 21:14:15 +0000
+Message-ID: <281216.rc1452746926@nixpkgs.nixlore.dev>
+In-Reply-To: <281216.patch.f320925fc031@nixpkgs.nixlore.dev>
+References: <281216@nixpkgs.nixlore.dev> <281216.patch.f320925fc031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281155#issuecomment-1892766128
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281216#discussion_r1452746926
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btop 1.3 supports building with clang, but previous versions didn’t, which is probably why 1.2.13 started failing to build after https://github.com/NixOS/nixpkgs/commit/c8cadde6999b25e0fd1aac2a7abf450c97fbe277 was merged.
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+> @@ -69,7 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
+>    checkFlags = [ "BCACHEFS_TEST_USE_VALGRIND=no" ];
+>  
+>    makeFlags = [
+> -    "PREFIX=${placeholder "out"}"
+> +    "DESTDIR=${placeholder "out"}"
+> +    "PREFIX="
 
-I was going to request changing it to build with clang on Darwin, but it seems that’s already the case now. If 1.3 does work, and it seems it does, that’s great!
+What's the deal with this change?

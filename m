@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] soundtracker: 1.0.3 -> 1.0.4, use fetchzip
-Date: Mon, 15 Jan 2024 13:07:00 +0000
-Message-ID: <280061.c1892144729@nixpkgs.nixlore.dev>
-In-Reply-To: <280061@nixpkgs.nixlore.dev>
-References: <280061@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 13:20:55 +0000
+Message-ID: <280061.rc1452370445@nixpkgs.nixlore.dev>
+In-Reply-To: <280061.patch.2aedf2c9544e@nixpkgs.nixlore.dev>
+References: <280061@nixpkgs.nixlore.dev> <280061.patch.2aedf2c9544e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280061#issuecomment-1892144729
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280061#discussion_r1452370445
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #281133
+> diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
+> @@ -8,19 +8,21 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "soundtracker";
+> -  version = "1.0.3";
+> +  version = "1.0.4";
+>  
+> -  src = fetchurl {
+> +  src = fetchzip {
+
+may I ask why change to fetchzip ?

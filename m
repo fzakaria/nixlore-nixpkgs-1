@@ -1,15 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vdirsyncer
-Date: Mon, 15 Jan 2024 21:21:43 +0000
-Message-ID: <280970.c1892776938@nixpkgs.nixlore.dev>
-In-Reply-To: <280970@nixpkgs.nixlore.dev>
-References: <280970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Live555 updates
+Date: Mon, 15 Jan 2024 21:33:33 +0000
+Message-ID: <280963.c1892786667@nixpkgs.nixlore.dev>
+In-Reply-To: <280963@nixpkgs.nixlore.dev>
+References: <280963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280970#issuecomment-1892776938
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963#issuecomment-1892786667
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue: https://github.com/pimutils/vdirsyncer/issues/1111
+CVE-2023-37117

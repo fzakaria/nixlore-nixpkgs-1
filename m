@@ -1,16 +1,23 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Mon, 15 Jan 2024 10:02:57 +0000
-Message-ID: <276866.c1891779718@nixpkgs.nixlore.dev>
-In-Reply-To: <276866@nixpkgs.nixlore.dev>
-References: <276866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doxygen: 1.9.8 -> 1.10.0
+Date: Mon, 15 Jan 2024 16:47:09 +0000
+Message-ID: <276748.rc1452592240@nixpkgs.nixlore.dev>
+In-Reply-To: <276748.patch.0569a9280356@nixpkgs.nixlore.dev>
+References: <276748@nixpkgs.nixlore.dev> <276748.patch.0569a9280356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#issuecomment-1891779718
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276748#discussion_r1452592240
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed a lot of things @mweinelt , we now have a target unit for each backup jobs, spawning services for each repository, and the pre-hook and post-hook scripts. `DynamicUser` is set to true, but the jobs have read access to all files.
-For the server, I added a `ForceCommand` (that can be disabled) to check that only subcommands of `bupstash` are run, allowing for the auto init to succeed.
+> diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
+> @@ -8,18 +8,18 @@
+>  , qt5
+>  , CoreServices
+>  , libiconv
+> -, withSqlite ? true, sqlite
+> +, sqlite
+
+Since this was the default and it was apparently not disabled anywhere in nixpkgs this is probably fine

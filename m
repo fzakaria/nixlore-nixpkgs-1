@@ -1,27 +1,25 @@
 From: "FlafyDev" <FlafyDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
-Date: Mon, 15 Jan 2024 01:36:45 +0000
-Message-ID: <276050.rc1451853003@nixpkgs.nixlore.dev>
-In-Reply-To: <276050.rc1451648435@nixpkgs.nixlore.dev>
-References: <276050@nixpkgs.nixlore.dev> <276050.rc1451648435@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 01:40:31 +0000
+Message-ID: <276050.c1891172241@nixpkgs.nixlore.dev>
+In-Reply-To: <276050@nixpkgs.nixlore.dev>
+References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#discussion_r1451853003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#issuecomment-1891172241
 X-GitHub-Login: FlafyDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/patches/disable-auto-update.patch b/pkgs/development/compilers/flutter/patches/disable-auto-update.patch
-> @@ -1,16 +1,3 @@
-> [...]
-> -index 3532c23114..25dfcae4c7 100644
-> ---- a/bin/internal/shared.sh
-> -+++ b/bin/internal/shared.sh
-> -@@ -229,8 +229,6 @@ function shared::execute() {
-> -     exit 1
-> -   fi
-> -
-> --  upgrade_flutter 7< "$PROG_NAME"
+> 
+> Sounds good to me - this would let us maintain Apple Silicon support as well.
+> 
+> That environment variable name is a little vague though - maybe something like `NIX_FLUTTER_ARTIFACT_BUILD_PLATFORM`? Or maybe something less lengthy, names are hard 😶
 
-Done. Each flutter version has it's own patch for that file now.
+I kept `NIX_FLUTTER_HOST_PLATFORM` and `NIX_FLUTTER_OPERATING_SYSTEM` as they are because I want them to tell exactly what they do in flutter_tools:
+
+ `NIX_FLUTTER_HOST_PLATFORM` = changes hostPlatform variable
+ `NIX_FLUTTER_OPERATING_SYSTEM` = changes operatingSystem variable
+
+and we have 2 variables that control the artifact platform, can't name them both `NIX_FLUTTER_ARTIFACT_BUILD_PLATFORM`

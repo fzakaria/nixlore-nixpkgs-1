@@ -1,15 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: btop
-Date: Mon, 15 Jan 2024 16:10:03 +0000
-Message-ID: <281158.c1892447840@nixpkgs.nixlore.dev>
-In-Reply-To: <281158@nixpkgs.nixlore.dev>
-References: <281158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghc96: Remove unnecessary jailbreaks
+Date: Mon, 15 Jan 2024 16:10:23 +0000
+Message-ID: <281159.c1892448359@nixpkgs.nixlore.dev>
+In-Reply-To: <281159@nixpkgs.nixlore.dev>
+References: <281159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281158#issuecomment-1892447840
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281159#issuecomment-1892448359
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc. @rmcgibbo as maintainer.
+@ofBorg build haskellPackages.algebraic-graphs haskellPackages.co-log-core haskellPackages.lens haskellPackages.cryptohash-sha1 haskellPackages.cryptohash-md5 haskellPackages.tasty-hspec haskellPackages.constraints-extras haskellPackages.tree-diff haskellPackages.implicit-hie-cradle haskellPackages.focus haskellPackages.hie-compat haskellPackages.dbus haskellPackages.haskintex haskellPackages.profiteur haskellPackages.mfsolve haskellPackages.cubicbezier haskellPackages.dhall

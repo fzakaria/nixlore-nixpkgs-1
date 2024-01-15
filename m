@@ -1,49 +1,64 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Kira Bruneau" <kira.bruneau@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake-language-server: 0.1.8 -> 0.1.9
-Date: Mon, 15 Jan 2024 21:55:58 +0000
-Message-ID: <281225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cmake-language-server: 0.1.8 -> 0.1.9
+Date: Mon, 15 Jan 2024 21:55:59 +0000
+Message-ID: <281225.patch.f354301373bf@nixpkgs.nixlore.dev>
+In-Reply-To: <281225@nixpkgs.nixlore.dev>
+References: <281225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281225/commits/f354301373bf86e5b1a2eebd89bcb564716c584f
 X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/regen100/cmake-language-server/releases/tag/v0.1.9
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/misc/cmake-language-server/default.nix      | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281225
-base-commit: 8d9eb920d364b1810955b5beb977718d18f790bd
+diff --git a/pkgs/development/tools/misc/cmake-language-server/default.nix b/pkgs/development/tools/misc/cmake-language-server/default.nix
+index 93ad66cd0596..f3ecd30cd4a2 100644
+--- a/pkgs/development/tools/misc/cmake-language-server/default.nix
++++ b/pkgs/development/tools/misc/cmake-language-server/default.nix
+@@ -1,27 +1,27 @@
+ { lib
+ , buildPythonApplication
++, pythonOlder
+ , fetchFromGitHub
++, pdm-backend
+ , cmake-format
+ , pygls
+ , cmake
+-, pdm-backend
+ , pytest-datadir
+ , pytestCheckHook
+-, pythonOlder
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "cmake-language-server";
+-  version = "0.1.8";
++  version = "0.1.9";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "regen100";
+     repo = "cmake-language-server";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-7AlF+FqhZR+6lLsR1dxAGHd/GU+mB3ojYLDXVm7Il4M=";
++    hash = "sha256-8ypl0YA6ep8/jBL3tsutSgCW13NZTZzaNafaOamcT08=";
+   };
+ 
+   patches = [
+@@ -64,6 +64,7 @@ buildPythonApplication rec {
+   meta = with lib; {
+     description = "CMake LSP Implementation";
+     homepage = "https://github.com/regen100/cmake-language-server";
++    changelog = "https://github.com/regen100/cmake-language-server/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ kira-bruneau ];
+     mainProgram = "cmake-language-server";

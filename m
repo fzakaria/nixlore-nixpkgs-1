@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnx: Fix build
-Date: Mon, 15 Jan 2024 06:40:34 +0000
-Message-ID: <281011.c1891393542@nixpkgs.nixlore.dev>
-In-Reply-To: <281011@nixpkgs.nixlore.dev>
-References: <281011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nh: fix darwin build
+Date: Mon, 15 Jan 2024 06:55:24 +0000
+Message-ID: <281012.c1891424249@nixpkgs.nixlore.dev>
+In-Reply-To: <281012@nixpkgs.nixlore.dev>
+References: <281012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281011#issuecomment-1891393542
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281012#issuecomment-1891424249
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I don't have any macos machine to to aprove or request changes

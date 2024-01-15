@@ -1,37 +1,37 @@
 From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qgis: don't build with grass by default
-Date: Mon, 15 Jan 2024 17:47:25 +0000
-Message-ID: <281189.patch.57d54f9dfa69@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qgis-ltr: don't build with grass by default
+Date: Mon, 15 Jan 2024 17:47:26 +0000
+Message-ID: <281189.patch.5fe419864fa7@nixpkgs.nixlore.dev>
 In-Reply-To: <281189@nixpkgs.nixlore.dev>
 References: <281189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281189/commits/57d54f9dfa69ce11afc3c41cb55c12ce1c0bfaa4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281189/commits/5fe419864fa7354703c56b08a7c90993a91b6d31
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/gis/qgis/unwrapped.nix | 3 ++-
+ pkgs/applications/gis/qgis/unwrapped-ltr.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
-index 5322b1fb3441..12915d631132 100644
---- a/pkgs/applications/gis/qgis/unwrapped.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+index 7a19b6b94b4a..20bdc69852e1 100644
+--- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
++++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
+@@ -7,7 +7,7 @@
+ , substituteAll
  , wrapGAppsHook
- , wrapQtAppsHook
  
 -, withGrass ? true
 +, withGrass ? false
  , withWebKit ? false
  
  , bison
-@@ -156,6 +156,7 @@ in mkDerivation rec {
+@@ -155,6 +155,7 @@ in mkDerivation rec {
      "-DWITH_3D=True"
-     "-DWITH_PDAL=True"
+     "-DWITH_PDAL=TRUE"
      "-DENABLE_TESTS=False"
 +    (lib.cmakeBool "WITH_GRASS" withGrass)
    ] ++ lib.optional (!withWebKit) "-DWITH_QTWEBKIT=OFF"

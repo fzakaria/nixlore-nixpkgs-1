@@ -1,19 +1,15 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "ysangkok" <ysangkok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.formulaic: refactor
-Date: Mon, 15 Jan 2024 17:18:44 +0000
-Message-ID: <281129.r1822064538@nixpkgs.nixlore.dev>
-In-Reply-To: <281129@nixpkgs.nixlore.dev>
-References: <281129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.packages.ghc96: Remove unnecessary jailbreaks
+Date: Mon, 15 Jan 2024 17:19:35 +0000
+Message-ID: <281159.c1892546450@nixpkgs.nixlore.dev>
+In-Reply-To: <281159@nixpkgs.nixlore.dev>
+References: <281159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281129#pullrequestreview-1822064538
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281159#issuecomment-1892546450
+X-GitHub-Login: ysangkok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Provided all tests pass (I see no reason that they won't), LGTM.
-
-Reviewed-by: swflint <swflint@users.noreply.github.com>
+Done. I am unsure if e.g. profiteur should still be marked broken on GHC 9.8 somehow. Not sure how to do that.

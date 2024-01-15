@@ -1,15 +1,23 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: add darwin platforms
-Date: Mon, 15 Jan 2024 19:59:00 +0000
-Message-ID: <281005.c1892707392@nixpkgs.nixlore.dev>
-In-Reply-To: <281005@nixpkgs.nixlore.dev>
-References: <281005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-greeter: include file cosmic-greeter.toml in the package
+Date: Mon, 15 Jan 2024 20:00:30 +0000
+Message-ID: <280965.rc1452709680@nixpkgs.nixlore.dev>
+In-Reply-To: <280965.rc1451774938@nixpkgs.nixlore.dev>
+References: <280965@nixpkgs.nixlore.dev> <280965.rc1451774938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281005#issuecomment-1892707392
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280965#discussion_r1452709680
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Side note: @GaetanLepage how did you enter a repl in nixpkgs? That's pretty neat!
+> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+> @@ -48,6 +48,10 @@ rustPlatform.buildRustPackage rec {
+>      "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-greeter"
+>    ];
+>  
+> +  postInstall = ''
+> +    install -m644 -D cosmic-greeter.toml $out/etc/greetd/cosmic-greeter.toml
+
+Are we looking at moving it completely then and updating it at the same time?

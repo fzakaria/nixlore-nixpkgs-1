@@ -1,51 +1,96 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] envoy: 1.27.1 -> 1.27.2
-Date: Mon, 15 Jan 2024 05:28:29 +0000
-Message-ID: <281073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] envoy: 1.27.1 -> 1.27.2
+Date: Mon, 15 Jan 2024 05:28:30 +0000
+Message-ID: <281073.patch.1ee4635ed33a@nixpkgs.nixlore.dev>
+In-Reply-To: <281073@nixpkgs.nixlore.dev>
+References: <281073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281073/commits/1ee4635ed33abfaff2ed421f4c1933d6a1bc5555
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/envoyproxy/envoy/releases/tag/v1.27.2
-
-This fixes the build as well, which is broken. https://hydra.nixos.org/build/246117649
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/http/envoy/default.nix | 31 ++++++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281073
-base-commit: 3e52ebf6078987515f0705d725cb9dbb0381e633
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index 0b1d88e43e0d..87379c4d7df1 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -3,6 +3,7 @@
+ , bazel-gazelle
+ , buildBazelPackage
+ , fetchFromGitHub
++, fetchpatch
+ , stdenv
+ , cmake
+ , gn
+@@ -24,19 +25,25 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.27.1";
+-    rev = "6b9db09c69965d5bfb37bdd29693f8b7f9e9e9ec";
++    version = "1.27.2";
++    rev = "ae07f9a11715245f7d25d2a13699c260c2ae8ebb";
++    hash = "sha256-VgP3st26Wkx51tTM++tKAZX7+BmPGgy1MIJFGLDu4JU=";
+   };
++
++  # these need to be updated for any changes to fetchAttrs
++  depsHash = {
++    x86_64-linux = "sha256-389CaxJ3F66eMID7+KgwzCdlT2QPOTkKPLnqpmM49ig=";
++    aarch64-linux = "sha256-ui7AUzWouAn2DZ7kUpp1huNxPGBqzKXqtwcuRZUhmqo=";
++  }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
+ in
+-buildBazelPackage rec {
++buildBazelPackage {
+   pname = "envoy";
+   inherit (srcVer) version;
+   bazel = bazel_6;
+   src = fetchFromGitHub {
+     owner = "envoyproxy";
+     repo = "envoy";
+-    inherit (srcVer) rev;
+-    hash = "sha256-eZ3UCVqQbtK2GbawUVef5+BMSQbqe+owtwH+b887mQE=";
++    inherit (srcVer) hash rev;
+ 
+     postFetch = ''
+       chmod -R +w $out
+@@ -62,6 +69,12 @@ buildBazelPackage rec {
+ 
+     # use system C/C++ tools
+     ./0003-nixpkgs-use-system-C-C-toolchains.patch
++
++    # bump proxy-wasm-cpp-host until > 1.27.2/1.28.0
++    (fetchpatch {
++      url = "https://github.com/envoyproxy/envoy/pull/31451.patch";
++      hash = "sha256-n8k7bho3B8Gm0dJbgf43kU7ymvo15aGJ2Twi2xR450g=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
+@@ -82,10 +95,7 @@ buildBazelPackage rec {
+   hardeningDisable = [ "format" ];
+ 
+   fetchAttrs = {
+-    sha256 = {
+-      x86_64-linux = "sha256-OQ4vg4S3DpM+Zo+igncx3AXJnL8FkJbwh7KnBhbnCUM=";
+-      aarch64-linux = "sha256-/X8i1vzQ4QvFxi1+5rc1/CGHmRhhu5F3X5A3PgbW+Mc=";
+-    }.${stdenv.system} or (throw "unsupported system ${stdenv.system}");
++    sha256 = depsHash;
+     dontUseCmakeConfigure = true;
+     dontUseGnConfigure = true;
+     preInstall = ''
+@@ -111,6 +121,9 @@ buildBazelPackage rec {
+ 
+       # Remove Unix timestamps from go cache.
+       rm -rf $bazelOut/external/bazel_gazelle_go_repository_cache/{gocache,pkg/mod/cache,pkg/sumdb}
++
++      # fix tcmalloc failure https://github.com/envoyproxy/envoy/issues/30838
++      sed -i '/TCMALLOC_GCC_FLAGS = \[/a"-Wno-changes-meaning",' $bazelOut/external/com_github_google_tcmalloc/tcmalloc/copts.bzl
+     '';
+   };
+   buildAttrs = {

@@ -1,18 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yaleman" <yaleman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: add darwin platforms
-Date: Mon, 15 Jan 2024 12:36:10 +0000
-Message-ID: <281005.c1892097727@nixpkgs.nixlore.dev>
-In-Reply-To: <281005@nixpkgs.nixlore.dev>
-References: <281005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: fix build for rust v1.75
+Date: Mon, 15 Jan 2024 12:37:27 +0000
+Message-ID: <281023.rc1452326405@nixpkgs.nixlore.dev>
+In-Reply-To: <281023.rc1451920333@nixpkgs.nixlore.dev>
+References: <281023@nixpkgs.nixlore.dev> <281023.rc1451920333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281005#issuecomment-1892097727
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281023#discussion_r1452326405
+X-GitHub-Login: yaleman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If no platform is specified, the package does not have prebuilt binaries.
+> diff --git a/pkgs/servers/kanidm/0001-fix-warnings-for-rust-v1.75.patch b/pkgs/servers/kanidm/0001-fix-warnings-for-rust-v1.75.patch
+> @@ -0,0 +1,81 @@
+> [...]
+> +index ef13192b9..27e3321a8 100644
+> +--- a/unix_integration/nss_kanidm/src/lib.rs
+> ++++ b/unix_integration/nss_kanidm/src/lib.rs
+> +@@ -20,5 +20,4 @@ extern crate lazy_static;
+> + #[cfg(target_family = "unix")]
+> + mod implementation;
+> +
+> +-#[cfg(target_family = "unix")]
 
-Are you sure that there is no "default value" ? I have never specified the `platforms` for software I packaged.
-I am able to look at many examples in the repo which have no platforms defined.
+You should just have to update to the latest commit of the tag/branch, as far as I can tell?

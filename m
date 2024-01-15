@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.pandoc-cli: install man pages
-Date: Mon, 15 Jan 2024 07:47:34 +0000
-Message-ID: <280814.c1891492340@nixpkgs.nixlore.dev>
-In-Reply-To: <280814@nixpkgs.nixlore.dev>
-References: <280814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-crontab: disable failing test
+Date: Mon, 15 Jan 2024 08:02:49 +0000
+Message-ID: <280766.merged.1705305769@nixpkgs.nixlore.dev>
+In-Reply-To: <280766@nixpkgs.nixlore.dev>
+References: <280766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280814#issuecomment-1891492340
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280766
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change has already been made on haskell-updates. On master, the haskellPackages.pandoc package has the man pages.
+Merged into master as 1ec24b6654bd7a0a314f3687681869f79a106b97.

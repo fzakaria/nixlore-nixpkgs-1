@@ -1,51 +1,52 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_ocamlPackages.ocsigen-start:_6.1.0_=E2=86=92_6.1.2?=
-Date: Mon, 15 Jan 2024 05:56:51 +0000
-Message-ID: <281076.patch.6c30c6786e37@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.ocsigen-toolkit:_3.2.0_=E2=86=92_3.3.?= =?utf-8?q?4?=
+Date: Mon, 15 Jan 2024 05:56:52 +0000
+Message-ID: <281076.patch.8e1b04d17e64@nixpkgs.nixlore.dev>
 In-Reply-To: <281076@nixpkgs.nixlore.dev>
 References: <281076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281076/commits/6c30c6786e370ee767bb487b1ad03c8171e5b75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281076/commits/8e1b04d17e64a18a43bd2d27945963640abc0345
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/ocsigen-start/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../ocaml-modules/ocsigen-toolkit/default.nix        | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-index 86dcbe053eff..7923a24f0401 100644
---- a/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-+++ b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-@@ -1,17 +1,16 @@
- { stdenv, lib, fetchFromGitHub, ocaml, findlib, ocsigen-toolkit, pgocaml_ppx, safepass, yojson
- , cohttp-lwt-unix, eliom
- , resource-pooling
--, ocamlnet
- , ocsigen-ppx-rpc
- }:
- 
+diff --git a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
+index aaa68c214460..b5638229e0c4 100644
+--- a/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
++++ b/pkgs/development/ocaml-modules/ocsigen-toolkit/default.nix
+@@ -5,18 +5,12 @@
  stdenv.mkDerivation rec {
-   pname = "ocaml${ocaml.version}-ocsigen-start";
--  version = "6.1.0";
-+  version = "6.1.2";
+  pname = "ocsigen-toolkit";
+  name = "ocaml${ocaml.version}-${pname}-${version}";
+- version = "3.2.0";
++ version = "3.3.4";
  
-   nativeBuildInputs = [ ocaml findlib eliom ];
-   buildInputs = [ ocsigen-ppx-rpc ];
--  propagatedBuildInputs = [ pgocaml_ppx safepass ocsigen-toolkit yojson resource-pooling cohttp-lwt-unix ocamlnet ];
-+  propagatedBuildInputs = [ pgocaml_ppx safepass ocsigen-toolkit yojson resource-pooling cohttp-lwt-unix ];
+  propagatedBuildInputs = [ calendar js_of_ocaml-ppx_deriving_json eliom ];
+  nativeBuildInputs = [ ocaml findlib opaline eliom ];
  
-   strictDeps = true;
+- # Remove widgets not compatible with jsoo 4.1.0
+- # https://github.com/ocsigen/ocsigen-toolkit/issues/221
+- preConfigure = ''
+-   rm src/widgets/ot_{carousel,drawer,swipe,tongue}.eliom{,i}
+- '';
+-
+-  strictDeps = true;
++ strictDeps = true;
  
-@@ -21,7 +20,7 @@ stdenv.mkDerivation rec {
+  installPhase = ''
+     runHook preInstall
+@@ -31,7 +25,7 @@ stdenv.mkDerivation rec {
      owner = "ocsigen";
-     repo = "ocsigen-start";
+     repo = pname;
      rev = version;
--    hash = "sha256-gHFPutoPYKTDsFninwBTc2WOIFd3+ghRYW2hi1y5MUs=";
-+    hash = "sha256-GhuH3rNdauJztEhygct6jCf+EmAtbSeyYP45stMzGFU=";
+-    sha256 = "sha256:13n0y8a80bl94la4lnp9dr2x7b8plhm17g9zgf0l6x42g3886pw7";
++    hash = "sha256-6ccu8WJxUwpR5YyB4j1jQPWba8GhQDxuw+IDHswQpSA=";
    };
  
-   preInstall = ''
+   meta = {

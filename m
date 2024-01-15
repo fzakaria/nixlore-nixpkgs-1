@@ -1,16 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs/build-support/writers/test.nix is dead code
-Date: Mon, 15 Jan 2024 12:00:06 +0000
-Message-ID: <277521.c1892033640@nixpkgs.nixlore.dev>
-In-Reply-To: <277521@nixpkgs.nixlore.dev>
-References: <277521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/gnupg: drop references to gtk2; pinentry-*: build dependent variant with an override instead of choosing the output
+Date: Mon, 15 Jan 2024 13:29:02 +0000
+Message-ID: <277221.c1892179214@nixpkgs.nixlore.dev>
+In-Reply-To: <277221@nixpkgs.nixlore.dev>
+References: <277221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277521#issuecomment-1892033640
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277221#issuecomment-1892179214
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure where the other pkgs.tests are run by ofborg? but generally tests can be run like this in a checkout of nixpkgs:
-`nix-build . -A tests.writers`
+> Based on this I am not sure that is even working.
+
+I'm using this functionality daily and others have also noted they are using this in other PRs regarding the breakage of pinentry-gtk2.

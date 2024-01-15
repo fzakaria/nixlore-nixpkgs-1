@@ -1,50 +1,52 @@
-From: "ajs124" <git@ajs124.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/restic: run wrappers as correct user
-Date: Mon, 15 Jan 2024 17:41:52 +0000
-Message-ID: <281187.patch.19715eb18e82@nixpkgs.nixlore.dev>
-In-Reply-To: <281187@nixpkgs.nixlore.dev>
-References: <281187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.maison: 1.4.2 -> 1.4.3
+Date: Mon, 15 Jan 2024 17:44:15 +0000
+Message-ID: <281188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281187/commits/19715eb18e82feb8f1b7bf512926e32d0913450f
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281188
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/280947
----
- nixos/modules/services/backup/restic.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Diff: https://github.com/dbatten5/maison/compare/refs/tags/v1.4.2...v1.4.3
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index b222dd952d15..c28a873045d0 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -378,19 +378,23 @@ in
-     # generate wrapper scripts, as described in the createWrapper option
-     environment.systemPackages = lib.mapAttrsToList (name: backup: let
-       extraOptions = lib.concatMapStrings (arg: " -o ${arg}") backup.extraOptions;
-+      envVars = lib.filterAttrs (n: v: v != null && n != "PATH") config.systemd.services."restic-backups-${name}".environment;
-       resticCmd = "${backup.package}/bin/restic${extraOptions}";
-     in pkgs.writeShellScriptBin "restic-${name}" ''
-       set -a  # automatically export variables
-       ${lib.optionalString (backup.environmentFile != null) "source ${backup.environmentFile}"}
-       # set same environment variables as the systemd service
--      ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
--        (lib.filterAttrs (n: v: v != null && n != "PATH"))
-+      ${lib.pipe envVars [
-         (lib.mapAttrsToList (n: v: "${n}=${v}"))
-         (lib.concatStringsSep "\n")
-       ]}
-       PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
- 
--      exec ${resticCmd} $@
-+      sudo=exec
-+      ${lib.optionalString (config.security.sudo.enable && backup.user != "root") ''
-+        sudo='exec /run/wrappers/bin/sudo -u ${backup.user} --preserve-env=${lib.concatStringsSep "," ((lib.attrNames envVars) ++ [ "PATH" ])}'
-+      ''}
-+      $sudo ${resticCmd} $@
-     '') (lib.filterAttrs (_: v: v.createWrapper) config.services.restic.backups);
-   };
- }
+Changelog: https://github.com/dbatten5/maison/releases/tag/v1.4.3
+
+## Description of changes
+Fix build (https://hydra.nixos.org/build/246380786)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281188
+base-commit: f9709a74f05f814460e241b8236607c2e8bc391a

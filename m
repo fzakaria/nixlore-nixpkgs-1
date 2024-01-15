@@ -1,15 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fritzing: unstable-2022-07-01 -> 1.0.1
-Date: Sun, 14 Jan 2024 04:33:55 +0000
-Message-ID: <264092.c1890844531@nixpkgs.nixlore.dev>
-In-Reply-To: <264092@nixpkgs.nixlore.dev>
-References: <264092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/matter-server: init
+Date: Mon, 15 Jan 2024 21:36:20 +0000
+Message-ID: <264087.rc1452756528@nixpkgs.nixlore.dev>
+In-Reply-To: <264087.rc1375406890@nixpkgs.nixlore.dev>
+References: <264087@nixpkgs.nixlore.dev> <264087.rc1375406890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264092#issuecomment-1890844531
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1452756528
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the update! 1.0.2 has already been released. Would you like to update this PR?
+> diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +with lib;
+> +
+> +let
+> +  cfg = config.services.matter-server;
+> +in
+> +
+> +{
+> +  meta.maintainers = with lib.maintainers; [ hexa ];
+
+Done.

@@ -1,17 +1,15 @@
-From: "proofconstruction" <proofconstruction@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
-Date: Mon, 15 Jan 2024 15:39:40 +0000
-Message-ID: <277534.r1821886172@nixpkgs.nixlore.dev>
-In-Reply-To: <277534@nixpkgs.nixlore.dev>
-References: <277534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.moreheaders: 0.33 -> 0.36; adopt
+Date: Mon, 15 Jan 2024 16:27:04 +0000
+Message-ID: <277449.c1892473477@nixpkgs.nixlore.dev>
+In-Reply-To: <277449@nixpkgs.nixlore.dev>
+References: <277449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#pullrequestreview-1821886172
-X-GitHub-Login: proofconstruction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277449#issuecomment-1892473477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Discussed in nix documentation meeting.
+I've only seen your comment just now and based on that did #281167

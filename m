@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.1 -> 23.3.2
-Date: Mon, 15 Jan 2024 19:45:17 +0000
-Message-ID: <277570.c1892694747@nixpkgs.nixlore.dev>
-In-Reply-To: <277570@nixpkgs.nixlore.dev>
-References: <277570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frei0r: 1.8.0 -> 2.3.1
+Date: Mon, 15 Jan 2024 21:15:57 +0000
+Message-ID: <277934.c1892772301@nixpkgs.nixlore.dev>
+In-Reply-To: <277934@nixpkgs.nixlore.dev>
+References: <277934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277570#issuecomment-1892694747
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277934#issuecomment-1892772301
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The .3 bump of mesa didn't fix this?
+> `obs-studio-plugins.obs-replay-source` seems to build without this commit
 
-`staging` with `mesa-23.3.3` works fine. Thank you!
+It didn't when I made this PR two weeks ago.  I just tried it and the build fails with the `uthash` error on that `master` revision.
+
+Anyway, I've rebased and now `obs-studio-plugins.obs-replay-source` builds fine on this branch too.

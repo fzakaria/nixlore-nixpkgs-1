@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
-Date: Mon, 15 Jan 2024 23:17:21 +0000
-Message-ID: <278956.rc1452794875@nixpkgs.nixlore.dev>
-In-Reply-To: <278956.rc1449049636@nixpkgs.nixlore.dev>
-References: <278956@nixpkgs.nixlore.dev> <278956.rc1449049636@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 23:18:32 +0000
+Message-ID: <278956.rc1452795212@nixpkgs.nixlore.dev>
+In-Reply-To: <278956.rc1449076076@nixpkgs.nixlore.dev>
+References: <278956@nixpkgs.nixlore.dev> <278956.rc1449076076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1452794875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1452795212
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
 > @@ -36,84 +48,216 @@ buildImage {
 > [...]
-> +`runAsRoot` _optional_
+> +  This attribute is ignored if `runAsRoot` is `null`.
 > +
-> +: A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
-> +  This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
-> +  A value of `null` means that this step in the image generation process will be skipped.
+> +    _Default value:_ 512.
 > +
-> +  :::{.caution}
-> +  Using this attribute requires the `kvm` device to be available.
+> +`created` _optional_
+> +
+> +: Specifies the time of creation of the generated image.
+> +  This should be either an ISO-8601-formatted date and time or `"now"`, in which case `buildImage` will use the current date.
 
 ```suggestion
-  Using this attribute requires the `kvm` device to be available, see [`system-features`](https://nixos.org/manual/nix/stable/command-ref/conf-file.html#conf-system-features)
+  This should be either a date and time formatted according to [ISO-8601](https://en.wikipedia.org/wiki/ISO_8601)  or `"now"`, in which case `buildImage` will use the current date.
 ```

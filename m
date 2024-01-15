@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: install shell completion
-Date: Mon, 15 Jan 2024 16:10:33 +0000
-Message-ID: <275400.merged.1705335033@nixpkgs.nixlore.dev>
-In-Reply-To: <275400@nixpkgs.nixlore.dev>
-References: <275400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
+Date: Mon, 15 Jan 2024 16:27:16 +0000
+Message-ID: <275539.rc1452574216@nixpkgs.nixlore.dev>
+In-Reply-To: <275539.rc1448164491@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev> <275539.rc1448164491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275400
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#discussion_r1452574216
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3528ac5517c68ef67bce66b9dce5433a402ceda.
+> diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
+> @@ -203,7 +276,7 @@ pub fn check_values(
+>      ));
+>  
+>      Ok(check_result.map(|elems| ratchet::Nixpkgs {
+> -        package_names,
+> +        package_names: elems.iter().map(|(name, _)| name.to_owned()).collect(),
+
+Yeah it's just a small nit. No a merge blocker.

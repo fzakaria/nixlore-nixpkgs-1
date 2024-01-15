@@ -1,27 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundtracker: 1.0.3 -> 1.0.4, use fetchzip
-Date: Mon, 15 Jan 2024 13:20:55 +0000
-Message-ID: <280061.rc1452370445@nixpkgs.nixlore.dev>
-In-Reply-To: <280061.patch.2aedf2c9544e@nixpkgs.nixlore.dev>
-References: <280061@nixpkgs.nixlore.dev> <280061.patch.2aedf2c9544e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.11 -> 0.1.13, python311Packages.python-lsp-ruff: 2.0.1 -> 2.0.2
+Date: Mon, 15 Jan 2024 13:23:05 +0000
+Message-ID: <280440.c1892170081@nixpkgs.nixlore.dev>
+In-Reply-To: <280440@nixpkgs.nixlore.dev>
+References: <280440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280061#discussion_r1452370445
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280440#issuecomment-1892170081
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
-> @@ -8,19 +8,21 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
->    pname = "soundtracker";
-> -  version = "1.0.3";
-> +  version = "1.0.4";
->  
-> -  src = fetchurl {
-> +  src = fetchzip {
-
-may I ask why change to fetchzip ?
+These failing packages do not depend in any way on ruff and I'm not sure how this PR would relate to their failure.

@@ -1,53 +1,91 @@
-From: "autolyticus" <autolyticus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: reproc x86_64-linux
-Date: Mon, 15 Jan 2024 01:32:50 +0000
-Message-ID: <281051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyopengl: fix substituteInPlace
+Date: Mon, 15 Jan 2024 02:09:17 +0000
+Message-ID: <281017.r1820499799@nixpkgs.nixlore.dev>
+In-Reply-To: <281017@nixpkgs.nixlore.dev>
+References: <281017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281051
-X-GitHub-Login: autolyticus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281017#pullrequestreview-1820499799
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Approved.
 
-Steps to reproduce the behavior:
-1. build *reproc*
+Failures seem unrelated -- mix of gcc13 errors, python missing dependencies, etc.
 
-### Build log
+Result of `nixpkgs-review pr 281017` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://gist.github.com/ereduled/3308931e551b08c765310246243fb99e
+  2 packages marked as broken and skipped:
 
-### Additional context
+- python311Packages.stytra
+- python311Packages.stytra.dist
 
-Found when trying to install `nixpkgs.micromamba`
-### Notify maintainers
-@mausch
-Since this seems to be breaking micromamba builds for me, I thought I'd notify you. I apologise if you're not the right person.
+  15 packages failed to build:
 
-### Metadata
+- gnss-sdr
+- gnuradio3_9
+- gnuradio3_9Packages.grnet
+- gnuradio3_9Packages.osmosdr
+- gnuradio3_9Packages.osmosdr.dev
+- ib-controller
+- inkcut
+- inkcut.dist
+- inkscape-extensions.inkcut
+- linien-gui
+- linien-gui.dist
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+- python311Packages.enamlx
+- python311Packages.enamlx.dist
 
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/v8p3m2vgkcd3ykrdylm5vi9alrxbwhip-nix-info
-copying path '/nix/store/v8p3m2vgkcd3ykrdylm5vi9alrxbwhip-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.63, NixOS, 24.05 (Uakari), 24.05.20240102.bd645e8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
+  44 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
+- friture
+- friture.dist
+- gnuradio
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradioPackages.osmosdr
+- gnuradioPackages.osmosdr.dev
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- mnemosyne
+- mnemosyne.dist
+- mymcplus
+- mymcplus.dist
+- opcua-client-gui
+- opcua-client-gui.dist
+- plots
+- plots.dist
+- printrun
+- printrun.dist
+- python311Packages.binwalk-full
+- python311Packages.binwalk-full.dist
+- python311Packages.openusd
+- python311Packages.openusd.doc
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.pyopengl
+- python311Packages.pyopengl.dist
+- python311Packages.pyqtgraph
+- python311Packages.pyqtgraph.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- spyder (python311Packages.spyder)
+- spyder.dist (python311Packages.spyder.dist)
+- python312Packages.pyopengl
+- python312Packages.pyopengl.dist
+- run-scaled
+- steamos-devkit
+- steamos-devkit.dist
+- tribler
+- video2midi
+- xpra
+- xpra.dist
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281051
+Reviewed-by: ghost <ghost@users.noreply.github.com>

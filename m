@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haredo: wrap program with a shell
-Date: Mon, 15 Jan 2024 11:09:25 +0000
-Message-ID: <281059.c1891936551@nixpkgs.nixlore.dev>
-In-Reply-To: <281059@nixpkgs.nixlore.dev>
-References: <281059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {opendht,jami}: use msgpack-cxx instead of msgpack
+Date: Mon, 15 Jan 2024 11:11:03 +0000
+Message-ID: <281061.r1821473649@nixpkgs.nixlore.dev>
+In-Reply-To: <281061@nixpkgs.nixlore.dev>
+References: <281061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281059#issuecomment-1891936551
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281061#pullrequestreview-1821473649
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3277
+Reviewed-by: linsui <linsui@users.noreply.github.com>

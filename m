@@ -1,15 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: morgen
-Date: Mon, 15 Jan 2024 11:46:12 +0000
-Message-ID: <280893.closed.1705319172@nixpkgs.nixlore.dev>
-In-Reply-To: <280893@nixpkgs.nixlore.dev>
-References: <280893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: fix darwin builds
+Date: Mon, 15 Jan 2024 12:07:12 +0000
+Message-ID: <280825.c1892045154@nixpkgs.nixlore.dev>
+In-Reply-To: <280825@nixpkgs.nixlore.dev>
+References: <280825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280893
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280825#issuecomment-1892045154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3278

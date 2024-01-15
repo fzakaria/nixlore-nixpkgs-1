@@ -1,43 +1,51 @@
-From: "Emil Thorsoe" <jekarlson@gmail.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trace-cmd: search path properly when running commands
-Date: Mon, 15 Jan 2024 14:12:09 +0000
-Message-ID: <281143.patch.cd5fd58b7213@nixpkgs.nixlore.dev>
-In-Reply-To: <281143@nixpkgs.nixlore.dev>
-References: <281143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hpx: 1.8.1 -> 1.9.1
+Date: Mon, 15 Jan 2024 14:17:40 +0000
+Message-ID: <281144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281143/commits/cd5fd58b7213553692e9552a4d0185e034e22b4f
-X-GitHub-Login: ethorsoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281144
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/trace-cmd/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## Description of changes
+- Version bump: to 1.9.1 released in august 2023 (https://hpx-docs.stellar-group.org/tags/v1.9.1/html/releases/whats_new_1_9_1.html)
+- Moved `hwloc` to propagated build inputs as `hpx` will not compile anything if that is not available.
 
-diff --git a/pkgs/os-specific/linux/trace-cmd/default.nix b/pkgs/os-specific/linux/trace-cmd/default.nix
-index 7bdadc2cea15..d19754cdb5e0 100644
---- a/pkgs/os-specific/linux/trace-cmd/default.nix
-+++ b/pkgs/os-specific/linux/trace-cmd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchzip, pkg-config, asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libtraceevent, libtracefs, zstd, sourceHighlight }:
-+{ lib, stdenv, fetchpatch, fetchzip, pkg-config, asciidoc, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt, libtraceevent, libtracefs, zstd, sourceHighlight }:
- stdenv.mkDerivation rec {
-   pname = "trace-cmd";
-   version = "3.2";
-@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
-     hash   = "sha256-rTcaaEQ3Y4cneNnZSGiMZNp+Z7dyAa3oNTNMAEXr28g=";
-   };
- 
-+  patches = [
-+    # Upstream patches to be released in the next version
-+    (fetchpatch {
-+      sha256 = "sha256-eGuHODm29M7rbGYsyXUPoNe1xsIG3eJYhwXQDakRJHA=";
-+      url = "https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/patch/?id=6b07a7df871342068604b204711ab741d421d051";
-+    })
-+  ];
-+
-   # Don't build and install html documentation
-   postPatch = ''
-     sed -i -e '/^all:/ s/html//' -e '/^install:/ s/install-html//' \
+## Things done
+
+I created a nix-shell with this that compiled a CMake project using HPX (the hello world from the manual)
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281144
+base-commit: 41a9a7f170c740acb24f3390323877d11c69d5ee

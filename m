@@ -1,19 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] writeShellApplication: Document and extend arguments
-Date: Mon, 15 Jan 2024 21:47:55 +0000
-Message-ID: <280592.r1822269911@nixpkgs.nixlore.dev>
-In-Reply-To: <280592@nixpkgs.nixlore.dev>
-References: <280592@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 21:51:38 +0000
+Message-ID: <280592.rc1452763180@nixpkgs.nixlore.dev>
+In-Reply-To: <280592.patch.63f7c9b415fa@nixpkgs.nixlore.dev>
+References: <280592@nixpkgs.nixlore.dev> <280592.patch.63f7c9b415fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592#pullrequestreview-1822269911
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592#discussion_r1452763180
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+> @@ -322,22 +333,18 @@ rec {
+> [...]
+> -    list, e.g. [ "SC2016" ].
+> -    Automatically includes sane set of shellopts (errexit, nounset, pipefail)
+> -    and handles creation of PATH based on runtimeInputs
+> -
+> -    Note that the checkPhase uses stdenv.shell for the test run of the script,
+> -    while the generated shebang uses runtimeShell. If, for whatever reason,
+> -    those were to mismatch you might lose fidelity in the default checks.
+> +    Similar to `writeShellScriptBin` and `writeScriptBin`.
 
-The new tests are awesome, thanks!
+Maybe better:
 
-I have some comments for the other bits though :)
+```suggestion
+    Similar to [](#trivial-builder-writeShellScriptBin) and [](#trivial-builder-writeScriptBin).
+```
+
+This will render sensibly in HTML now that https://github.com/NixOS/nixpkgs/pull/277534 is merged.

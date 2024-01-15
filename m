@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "endgame" <endgame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-hello: init at 0.1.6
-Date: Mon, 15 Jan 2024 09:28:46 +0000
-Message-ID: <280599.rc1452119751@nixpkgs.nixlore.dev>
-In-Reply-To: <280599.rc1450980736@nixpkgs.nixlore.dev>
-References: <280599@nixpkgs.nixlore.dev> <280599.rc1450980736@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: live555
+Date: Mon, 15 Jan 2024 10:02:59 +0000
+Message-ID: <280885.c1891779778@nixpkgs.nixlore.dev>
+In-Reply-To: <280885@nixpkgs.nixlore.dev>
+References: <280885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280599#discussion_r1452119751
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280885#issuecomment-1891779778
+X-GitHub-Login: endgame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nw/nwg-hello/package.nix b/pkgs/by-name/nw/nwg-hello/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    install -D -m 644 -t $out/etc/nwg-hello/ nwg-hello-default.json
-> +    install -D -m 644 -t $out/etc/nwg-hello/ nwg-hello-default.css
-> +    install -D -m 644 -t $out/etc/nwg-hello/ hyprland.conf
-> +    install -D -m 644 -t $out/etc/nwg-hello/ sway-config
-> +    install -D -m 644 -t $out/etc/nwg-hello/ README
-> +    install -D -m 644 -t $out/usr/share/nwg-hello/ nwg.jpg
-
-Yes, just `$out/share/`.
+I think that's what the https://sourceforge.net/projects/slackbuildsdirectlinks/ project was trying to do, by mirroring each release tarball. But they seem to have missed this one. A repo might also work: I saw https://github.com/rgaufman/live555 but am not sure if it's a pristine copy.

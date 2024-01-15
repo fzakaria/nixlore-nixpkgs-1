@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-rebuild: fix issues when using `--target-host`
-Date: Mon, 15 Jan 2024 12:42:29 +0000
-Message-ID: <277642.c1892106972@nixpkgs.nixlore.dev>
-In-Reply-To: <277642@nixpkgs.nixlore.dev>
-References: <277642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quick-lint-js: 2.19.0 -> 3.0.0
+Date: Mon, 15 Jan 2024 12:52:45 +0000
+Message-ID: <278027.c1892122700@nixpkgs.nixlore.dev>
+In-Reply-To: <278027@nixpkgs.nixlore.dev>
+References: <278027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277642#issuecomment-1892106972
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278027#issuecomment-1892122700
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made a start here. Would appreciate some help.
- - #281130
+@strager upto you. If its little effort you can update part of this PR. otherwise you can split into two PRs

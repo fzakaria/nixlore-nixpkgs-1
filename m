@@ -1,104 +1,141 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.fsspec-xrootd: init at 0.2.4
-Date: Mon, 15 Jan 2024 23:36:14 +0000
-Message-ID: <281235.patch.d89bdab1b219@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.coffea: 2024.1.0 -> 2024.2.1
+Date: Mon, 15 Jan 2024 23:36:15 +0000
+Message-ID: <281235.patch.49c7d4fa14d4@nixpkgs.nixlore.dev>
 In-Reply-To: <281235@nixpkgs.nixlore.dev>
 References: <281235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281235/commits/d89bdab1b219aec81fde4e42e78b257c6ef677fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281235/commits/49c7d4fa14d4b97a3aa5283dcbe6fcf0120f7960
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/CoffeaTeam/coffea/releases/tag/v2024.2.1
 ---
- .../python-modules/fsspec-xrootd/default.nix  | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/fsspec-xrootd/default.nix
+ .../python-modules/coffea/default.nix         | 61 ++++++++++---------
+ 1 file changed, 32 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fsspec-xrootd/default.nix b/pkgs/development/python-modules/fsspec-xrootd/default.nix
-new file mode 100644
-index 000000000000..f601c9b86ce2
---- /dev/null
-+++ b/pkgs/development/python-modules/fsspec-xrootd/default.nix
-@@ -0,0 +1,65 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/coffea/default.nix b/pkgs/development/python-modules/coffea/default.nix
+index b990801ab564..633b2d2c9847 100644
+--- a/pkgs/development/python-modules/coffea/default.nix
++++ b/pkgs/development/python-modules/coffea/default.nix
+@@ -1,29 +1,30 @@
+ { lib
+ , buildPythonPackage
 +, pythonOlder
-+, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
-+, fsspec
-+, xrootd
-+, pkgs
-+, pytestCheckHook
-+, stdenv
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "fsspec-xrootd";
-+  version = "0.2.4";
-+  pyproject = true;
-+
+ , fetchFromGitHub
+ , hatchling
+ , hatch-vcs
+ , awkward
+-, uproot
++, cachetools
++, cloudpickle
++, correctionlib
+ , dask
+ , dask-awkward
+ , dask-histogram
+-, correctionlib
+-, pyarrow
+-, fsspec
++, fsspec-xrootd
++, hist
++, lz4
+ , matplotlib
++, mplhep
+ , numba
+ , numpy
+-, scipy
+-, tqdm
+-, lz4
+-, cloudpickle
+-, toml
+-, mplhep
+ , packaging
+ , pandas
+-, hist
+-, cachetools
++, pyarrow
++, scipy
++, toml
++, tqdm
++, uproot
+ , distributed
+ , pyinstrument
+ , pytestCheckHook
+@@ -31,19 +32,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "coffea";
+-  version = "2024.1.0";
++  version = "2024.2.1";
+   pyproject = true;
+ 
 +  disabled = pythonOlder "3.8";
 +
-+  src = fetchFromGitHub {
-+    owner = "CoffeaTeam";
-+    repo = "fsspec-xrootd";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-8TT+49SF/3i2OMIDcDD0AXEn0J9UkNX2q/SBkfoMXso=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    fsspec
-+    xrootd
-+  ];
-+
-+  pythonImportsCheck = [
-+    "fsspec_xrootd"
-+  ];
-+
-+  nativeCheckInputs = [
-+    pkgs.xrootd
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Fails (on aarch64-linux) as it runs sleep, touch, stat and makes assumptions about the
-+    # scheduler and the filesystem.
-+    "test_touch_modified"
-+  ];
-+
-+  # Timeout related tests hang indifinetely
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "tests/test_basicio.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "An XRootD implementation for fsspec";
-+    homepage = "https://github.com/CoffeaTeam/fsspec-xrootd";
-+    changelog = "https://github.com/CoffeaTeam/fsspec-xrootd/releases/tag/v${version}";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index eff5f3514d69..672a96ddbe43 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4394,6 +4394,8 @@ self: super: with self; {
+   src = fetchFromGitHub {
+     owner = "CoffeaTeam";
+     repo = "coffea";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jw8ACKXJZhj4fE7oppTxLUR4mhi+gh2ZD7lnUT3pcwc=";
++    hash = "sha256-TQ0aC2iFPWh24ce1WoVRluPvnwvBscLtFl8/wcW/Clg=";
+   };
  
-   fschat = callPackage ../development/python-modules/fschat { };
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "numba>=0.58.1" "numba"
++      --replace-fail "numba>=0.58.1" "numba"
+   '';
  
-+  fsspec-xrootd = callPackage ../development/python-modules/fsspec-xrootd { };
-+
-   fsspec = callPackage ../development/python-modules/fsspec { };
+   nativeBuildInputs = [
+@@ -53,28 +56,27 @@ buildPythonPackage rec {
  
-   fst-pso = callPackage ../development/python-modules/fst-pso { };
+   propagatedBuildInputs = [
+     awkward
+-    uproot
++    cachetools
++    cloudpickle
++    correctionlib
+     dask
+-    dask.optional-dependencies.array
+     dask-awkward
+     dask-histogram
+-    correctionlib
+-    pyarrow
+-    fsspec
++    fsspec-xrootd
++    hist
++    lz4
+     matplotlib
++    mplhep
+     numba
+     numpy
+-    scipy
+-    tqdm
+-    lz4
+-    cloudpickle
+-    toml
+-    mplhep
+     packaging
+     pandas
+-    hist
+-    cachetools
+-  ];
++    pyarrow
++    scipy
++    toml
++    tqdm
++    uproot
++  ] ++ dask.optional-dependencies.array;
+ 
+   nativeCheckInputs = [
+     distributed
+@@ -89,6 +91,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Basic tools and wrappers for enabling not-too-alien syntax when running columnar Collider HEP analysis";
+     homepage = "https://github.com/CoffeaTeam/coffea";
++    changelog = "https://github.com/CoffeaTeam/coffea/releases/tag/v${version}";
+     license = with licenses; [ bsd3 ];
+     maintainers = with maintainers; [ veprbl ];
+   };

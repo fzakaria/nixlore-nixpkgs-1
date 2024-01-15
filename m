@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] doc: improve documentation for trivial text writing functions
-Date: Mon, 15 Jan 2024 18:16:07 +0000
-Message-ID: <277534.c1892609356@nixpkgs.nixlore.dev>
+Date: Mon, 15 Jan 2024 21:34:40 +0000
+Message-ID: <277534.merged.1705354480@nixpkgs.nixlore.dev>
 In-Reply-To: <277534@nixpkgs.nixlore.dev>
 References: <277534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534#issuecomment-1892609356
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277534
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/2024-01-15-documentation-team-meeting-notes-104/38305/1
+Merged into master as 2392daed231374d0d1c857cd7a75edd89e084513.

@@ -1,49 +1,68 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deepin: don't install packages using freeimage by default
-Date: Mon, 15 Jan 2024 03:03:32 +0000
-Message-ID: <281058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deepin: don't install packages using freeimage by default
+Date: Mon, 15 Jan 2024 03:03:33 +0000
+Message-ID: <281058.patch.44c752a58a62@nixpkgs.nixlore.dev>
+In-Reply-To: <281058@nixpkgs.nixlore.dev>
+References: <281058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281058/commits/44c752a58a62dce270c44e355c8aec2991dbd39b
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/280835
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/desktop-managers/deepin.nix   | 9 +++++----
+ .../deepin/core/dde-gsettings-schemas/default.nix        | 2 --
+ 2 files changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281058
-base-commit: 141a1ec41df16831e96abdae72b0828bfe2845e7
+diff --git a/nixos/modules/services/x11/desktop-managers/deepin.nix b/nixos/modules/services/x11/desktop-managers/deepin.nix
+index 7fdd50b1ed26..68aaccef0791 100644
+--- a/nixos/modules/services/x11/desktop-managers/deepin.nix
++++ b/nixos/modules/services/x11/desktop-managers/deepin.nix
+@@ -180,19 +180,20 @@ in
+           ];
+           optionalPackages = [
+             onboard # dde-dock plugin
+-            deepin-camera
+             deepin-calculator
+             deepin-compressor
+             deepin-editor
+             deepin-picker
+             deepin-draw
+-            deepin-album
+-            deepin-image-viewer
+             deepin-music
+             deepin-movie-reborn
+             deepin-system-monitor
+-            deepin-screen-recorder
+             deepin-shortcut-viewer
++            # freeimage has knownVulnerabilties, don't install packages using freeiamge by default
++            # deepin-album
++            # deepin-camera
++            # deepin-image-viewer
++            # deepin-screen-recorder
+           ];
+         in
+         requiredPackages
+diff --git a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+index a609d707a03c..c1a26e100a29 100644
+--- a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
++++ b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+@@ -9,7 +9,6 @@
+ , dde-file-manager
+ , deepin-desktop-schemas
+ , deepin-movie-reborn
+-, deepin-screen-recorder
+ , deepin-system-monitor
+ , gsettings-desktop-schemas
+ , extraGSettingsOverrides ? ""
+@@ -24,7 +23,6 @@ let
+     dde-file-manager
+     deepin-desktop-schemas
+     deepin-movie-reborn
+-    deepin-screen-recorder
+     deepin-system-monitor
+     gsettings-desktop-schemas # dde-appearance need org.gnome.desktop.background
+   ] ++ extraGSettingsOverridePackages;

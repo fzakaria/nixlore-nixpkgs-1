@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flipr-api: 1.5.0 -> 1.5.1
-Date: Tue, 16 Jan 2024 09:17:38 +0000
-Message-ID: <281287.c1893347169@nixpkgs.nixlore.dev>
-In-Reply-To: <281287@nixpkgs.nixlore.dev>
-References: <281287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prevo: adjust wrapper, loosen platforms
+Date: Tue, 16 Jan 2024 09:17:39 +0000
+Message-ID: <281284.c1893347184@nixpkgs.nixlore.dev>
+In-Reply-To: <281284@nixpkgs.nixlore.dev>
+References: <281284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281287#issuecomment-1893347169
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281284#issuecomment-1893347184
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281287` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I can't test on OS X, as I don't have a Mac.
 
-  4 packages built:
-
-- python311Packages.flipr-api
-- python311Packages.flipr-api.dist
-- python312Packages.flipr-api
-- python312Packages.flipr-api.dist
+@ehmry Feel free to add yourself to `meta.maintainers` if you're willing to co-maintain this package. :smile:

@@ -1,27 +1,27 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "freyacodes" <freyacodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: Check if all nix files are parseable
-Date: Tue, 16 Jan 2024 17:46:15 +0000
-Message-ID: <279892.rc1453767764@nixpkgs.nixlore.dev>
-In-Reply-To: <279892.rc1453763362@nixpkgs.nixlore.dev>
-References: <279892@nixpkgs.nixlore.dev> <279892.rc1453763362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
+Date: Tue, 16 Jan 2024 18:52:22 +0000
+Message-ID: <280039.rc1453863480@nixpkgs.nixlore.dev>
+In-Reply-To: <280039.rc1452951603@nixpkgs.nixlore.dev>
+References: <280039@nixpkgs.nixlore.dev> <280039.rc1452951603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279892#discussion_r1453767764
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#discussion_r1453863480
+X-GitHub-Login: freyacodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +    steps:
-> +    - name: Get list of changed files from PR
-> +      env:
-> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-> +      run: |
-> +        gh api \
-> +          repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
-> +          | jq '.[] | select(.status != "removed" and (.filename | endswith(".nix"))) | .filename' \
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir $out
+> +    cp build/linux-x86_64/poptracker $out
+> +    cp -r assets $out/assets
 
-I see you've got [a pull request](https://github.com/NixOS/nixpkgs/pull/281366). Thanks!
+I don't like the sound of this not working seamlessly in nix-shell or nix-env. The UI fails to render properly if it does not find the assets, and it does not look in `../assets`. Is there a workaround for this? Would it be frowned upon to add the assets to `$out/bin` ?

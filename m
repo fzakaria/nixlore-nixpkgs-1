@@ -1,28 +1,45 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tests.nixpkgs-check-by-name: Minor improvements
-Date: Tue, 16 Jan 2024 21:14:19 +0000
-Message-ID: <281399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.nixpkgs-check-by-name: Limit source files
+Date: Tue, 16 Jan 2024 21:14:20 +0000
+Message-ID: <281399.patch.64ad8b683643@nixpkgs.nixlore.dev>
+In-Reply-To: <281399@nixpkgs.nixlore.dev>
+References: <281399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281399/commits/64ad8b683643e31f490c59930300b57bb86c434f
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Does two minor improvements to `nixpkgs-check-by-name`:
-- Uses file sets to filter the source for the Nix build, avoiding unnecessary rebuilds when e.g. the `default.nix` file changes
-- Use `NIX_PATH` to pass all extra test files, making the Rust code smaller and allowing the Nixpkgs tests to be evaluated with e.g. bare `nix-instantiate --eval` within the `nix-shell`.
-
+To prevent more rebuilds than necessary
 ---
+ pkgs/test/nixpkgs-check-by-name/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281399
-base-commit: a48d8eafc6bc99800f0599027f0d3b12e3d41e34
+diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
+index f2a6473ad202..0f6761c02d8e 100644
+--- a/pkgs/test/nixpkgs-check-by-name/default.nix
++++ b/pkgs/test/nixpkgs-check-by-name/default.nix
+@@ -26,10 +26,20 @@ let
+     nix-store --init
+   '';
+ 
++  fs = lib.fileset;
++
+   package =
+     rustPlatform.buildRustPackage {
+       name = "nixpkgs-check-by-name";
+-      src = lib.cleanSource ./.;
++      src = fs.toSource {
++        root = ./.;
++        fileset = fs.unions [
++          ./Cargo.lock
++          ./Cargo.toml
++          ./src
++          ./tests
++        ];
++      };
+       cargoLock.lockFile = ./Cargo.lock;
+       nativeBuildInputs = [
+         nix

@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioridwell: 2023.12.0 -> 2024.01.0
-Date: Tue, 16 Jan 2024 09:17:55 +0000
-Message-ID: <281285.c1893347608@nixpkgs.nixlore.dev>
-In-Reply-To: <281285@nixpkgs.nixlore.dev>
-References: <281285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prevo: adjust wrapper, loosen platforms
+Date: Tue, 16 Jan 2024 09:17:59 +0000
+Message-ID: <281284.r1822865086@nixpkgs.nixlore.dev>
+In-Reply-To: <281284@nixpkgs.nixlore.dev>
+References: <281284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281285#issuecomment-1893347608
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281284#pullrequestreview-1822865086
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281285` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+:+1: commits LGTM
+:+1: changes LGTM
+:heavy_check_mark: resulting executable `prevo` seems to work as intended
 
-- python311Packages.aioridwell
-- python311Packages.aioridwell.dist
+:shipit: Ship it!
+
+Reviewed-by: das-g <das-g@users.noreply.github.com>

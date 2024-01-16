@@ -1,16 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
-Date: Tue, 16 Jan 2024 15:43:32 +0000
-Message-ID: <278784.c1894007067@nixpkgs.nixlore.dev>
-In-Reply-To: <278784@nixpkgs.nixlore.dev>
-References: <278784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalpel: init at 2.1
+Date: Tue, 16 Jan 2024 15:44:40 +0000
+Message-ID: <278750.rc1453615875@nixpkgs.nixlore.dev>
+In-Reply-To: <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
+References: <278750@nixpkgs.nixlore.dev> <278750.patch.5ec01e69b483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278784#issuecomment-1894007067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1453615875
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the aarch64-linux is [failing](https://logs.ofborg.org/?key=nixos/nixpkgs.278784&attempt_id=319465a3-bd31-4e94-9b1b-c2338c4f73c2) to build.
-argh. aarch64 hasn't moved to gcc13, it is just x86-64. i guess the gcc13stdenv are needed. sorry about that.
+> diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  preConfigure = ''
+> +    ./bootstrap
+> +  '';
+> +
+> +  configureFlags = [
+> +    "--with-pic"
+> +    "CXXFLAGS=-std=c++14"
+
+```suggestion
+```

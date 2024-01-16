@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wike:_2.0.1_=E2=86=92_2.1.0?=
-Date: Tue, 16 Jan 2024 16:57:54 +0000
-Message-ID: <280359.merged.1705424274@nixpkgs.nixlore.dev>
-In-Reply-To: <280359@nixpkgs.nixlore.dev>
-References: <280359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipa: 4.11.0 -> 4.11.1
+Date: Tue, 16 Jan 2024 16:58:08 +0000
+Message-ID: <280415.merged.1705424288@nixpkgs.nixlore.dev>
+In-Reply-To: <280415@nixpkgs.nixlore.dev>
+References: <280415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280359
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280415
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46cd13fa0cc9931d1519b8a2bc8804d9bef642cd.
+Merged into master as bd4233863c913b8a8d802597d4d3509c5852bacc.

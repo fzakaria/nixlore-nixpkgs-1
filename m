@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] home-assistant: 2024.1.2 -> 2024.1.3
-Date: Tue, 16 Jan 2024 12:43:50 +0000
-Message-ID: <280587.r1823248904@nixpkgs.nixlore.dev>
-In-Reply-To: <280587@nixpkgs.nixlore.dev>
-References: <280587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-ninja: 1.0.1 -> 1.1.0
+Date: Tue, 16 Jan 2024 13:13:31 +0000
+Message-ID: <280860.r1823324415@nixpkgs.nixlore.dev>
+In-Reply-To: <280860@nixpkgs.nixlore.dev>
+References: <280860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280587#pullrequestreview-1823248904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280860#pullrequestreview-1823324415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

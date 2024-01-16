@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.pydash: 5.1.1 -> 7.0.6
-Date: Tue, 16 Jan 2024 16:15:36 +0000
-Message-ID: <281357@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.pydash: 5.1.1 -> 7.0.6
+Date: Tue, 16 Jan 2024 16:15:37 +0000
+Message-ID: <281357.patch.a3f1cb07a102@nixpkgs.nixlore.dev>
+In-Reply-To: <281357@nixpkgs.nixlore.dev>
+References: <281357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281357/commits/a3f1cb07a1022e6d117d80bc69f9de7c83ec1da5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,40 +15,89 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/dgilland/pydash/compare/refs/tags/v5.1.1...v7.0.6
 
 Changelog: https://github.com/dgilland/pydash/blob/v7.0.6/CHANGELOG.rst
-
-## Description of changes
-Fix builds (https://hydra.nixos.org/build/246566920, https://hydra.nixos.org/build/246450363)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pydash/default.nix         | 44 +++++++++++++------
+ 1 file changed, 30 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281357
-base-commit: 12031aa556f531afcbbe488cc38f3d9df216a75c
+diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
+index 14e7ffdfcd6e..05ae5e165c27 100644
+--- a/pkgs/development/python-modules/pydash/default.nix
++++ b/pkgs/development/python-modules/pydash/default.nix
+@@ -1,47 +1,63 @@
+-{ stdenv
+-, lib
++{ lib
++, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+ , invoke
+ , mock
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ , sphinx-rtd-theme
++, typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pydash";
+-  version = "5.1.1";
+-  format = "pyproject";
++  version = "7.0.6";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "dgilland";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-VbuRzKwPMh5S4GZQYnh0sZOBi4LNFjMuol95tMC43b0=";
++    repo = "pydash";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-zwtUdP2fFFE5X0SDkBDetAQbKnZ1v24DGdzN3fQLa0A=";
+   };
+ 
++  postPatch = ''
++    sed -i "/--cov/d" setup.cfg
++    sed -i "/--no-cov/d" setup.cfg
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++  ];
++
+   nativeCheckInputs = [
+     invoke
+     mock
+-    sphinx-rtd-theme
+     pytestCheckHook
++    sphinx-rtd-theme
+   ];
+ 
+-  postPatch = ''
+-    sed -i "/--cov/d" setup.cfg
+-    sed -i "/--no-cov/d" setup.cfg
+-  '';
+-
+   pythonImportsCheck = [
+     "pydash"
+   ];
+ 
++  disabledTestPaths = [
++    # Disable mypy testing
++    "tests/pytest_mypy_testing/"
++  ];
++
+   meta = with lib; {
+     description = "Python utility libraries for doing stuff in a functional way";
+     homepage = "https://pydash.readthedocs.io";
++    changelog = "https://github.com/dgilland/pydash/blob/v${version}/CHANGELOG.rst";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ma27 ];
+   };

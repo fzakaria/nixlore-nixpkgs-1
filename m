@@ -1,17 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: fix transitive dependencies
-Date: Tue, 16 Jan 2024 09:24:58 +0000
-Message-ID: <281213.c1893359127@nixpkgs.nixlore.dev>
-In-Reply-To: <281213@nixpkgs.nixlore.dev>
-References: <281213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.3.7 -> 1.3.8
+Date: Tue, 16 Jan 2024 09:27:26 +0000
+Message-ID: <281291.c1893363128@nixpkgs.nixlore.dev>
+In-Reply-To: <281291@nixpkgs.nixlore.dev>
+References: <281291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281213#issuecomment-1893359127
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281291#issuecomment-1893363128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe this commit might be the source of the build failure : [9490738](https://github.com/NixOS/nixpkgs/commit/9490738be7b6a33844e4faf192f168bb755539e6) (source : [#281164 (comment)](https://github.com/NixOS/nixpkgs/issues/281164#issuecomment-1892754362))
+Result of `nixpkgs-review pr 281291` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@AkechiShiro Reverting this commit on master doesn't seem to fix the build failure.
+  1 package built:
+
+- httpx

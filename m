@@ -1,52 +1,80 @@
-From: "matdibu" <matdibu@users.noreply.github.com>
+From: "Matei Dibu" <contact@mateidibu.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libvirt: 9.10.0 -> 10.0.0
-Date: Tue, 16 Jan 2024 10:47:29 +0000
-Message-ID: <281303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libvirt: 9.10.0 -> 10.0.0
+Date: Tue, 16 Jan 2024 10:47:30 +0000
+Message-ID: <281303.patch.150c0721dad9@nixpkgs.nixlore.dev>
+In-Reply-To: <281303@nixpkgs.nixlore.dev>
+References: <281303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281303/commits/150c0721dad9bd5534b9ea60119fc7ff59e28366
 X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As per the comment in `pkgs/development/libraries/libvirt/default.nix`, the following version bumps were applied:
-- `libvirt`: `9.10.0` to `10.0.0`
-- `python<version>Packages.libvirt`: `9.10.0` to `10.0.0`
-- `perl<version>Packages.SysVirt`: `9.8.0` to `10.0.0`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvirt/default.nix      | 4 ++--
+ pkgs/development/python-modules/libvirt/default.nix | 4 ++--
+ pkgs/top-level/perl-packages.nix                    | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281303
-base-commit: 7eb48c319fba665695f268b339cefe42e88662d3
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index ff40c3693fff..17875c415b14 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -114,13 +114,13 @@ stdenv.mkDerivation rec {
+   # NOTE: You must also bump:
+   # <nixpkgs/pkgs/development/python-modules/libvirt/default.nix>
+   # SysVirt in <nixpkgs/pkgs/top-level/perl-packages.nix>
+-  version = "9.10.0";
++  version = "10.0.0";
+ 
+   src = fetchFromGitLab {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-SYk3aseaVD31rnGKj/7eoLldGbOdJfKMw4tVDjtjcwY=";
++    hash = "sha256-xFl8AHcbeuydWzhJNnwZ3Bd7TQiTU8hjBxaALXvcLgE=";
+     fetchSubmodules = true;
+   };
+ 
+diff --git a/pkgs/development/python-modules/libvirt/default.nix b/pkgs/development/python-modules/libvirt/default.nix
+index de5a75ee9eea..e10f7c056c6b 100644
+--- a/pkgs/development/python-modules/libvirt/default.nix
++++ b/pkgs/development/python-modules/libvirt/default.nix
+@@ -2,14 +2,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "libvirt";
+-  version = "9.10.0";
++  version = "10.0.0";
+   format = "setuptools";
+ 
+   src = fetchFromGitLab {
+     owner = "libvirt";
+     repo = "libvirt-python";
+     rev = "v${version}";
+-    hash = "sha256-7qJieTLPzyHvhOLUsti4Mbt94iba2eTZd6OvPn3uLEA=";
++    hash = "sha256-zl1Hfm7flRflNjIpLoLAlPDysYlieC05HEd/mzFW8pU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 924afc1577c4..0b4118717108 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -23927,12 +23927,12 @@ with self; {
+ 
+   SysVirt = buildPerlModule rec {
+     pname = "Sys-Virt";
+-    version = "9.8.0";
++    version = "10.0.0";
+     src = fetchFromGitLab {
+       owner = "libvirt";
+       repo = "libvirt-perl";
+       rev = "v${version}";
+-      hash = "sha256-xLrqD1fFbDYS4HH85vYCeaKZeNwXQpjPXfGpJCFumg8=";
++      hash = "sha256-FK2SaerA/GB0ZAg/QXG9Ig1Cvpg6v9lh1sKPjYU52M8=";
+     };
+     nativeBuildInputs = [ pkgs.pkg-config ];
+     buildInputs = [ pkgs.libvirt CPANChanges TestPod TestPodCoverage XMLXPath ];

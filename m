@@ -1,31 +1,53 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "xbz-24" <xbz-24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anydesk: fix desktop file
-Date: Tue, 16 Jan 2024 12:09:28 +0000
-Message-ID: <281319.patch.ae8abf36cfcd@nixpkgs.nixlore.dev>
-In-Reply-To: <281319@nixpkgs.nixlore.dev>
-References: <281319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dpp: init at 10.0.29
+Date: Tue, 16 Jan 2024 12:13:00 +0000
+Message-ID: <281320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281319/commits/ae8abf36cfcdad2ccc3bf3e9c4ca7089021c51e7
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320
+X-GitHub-Login: xbz-24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/anydesk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/remote/anydesk/default.nix b/pkgs/applications/networking/remote/anydesk/default.nix
-index 1f60abbcf970..5155e29a0bda 100644
---- a/pkgs/applications/networking/remote/anydesk/default.nix
-+++ b/pkgs/applications/networking/remote/anydesk/default.nix
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation rec {
-   desktopItems = [
-     (makeDesktopItem {
-       name = "AnyDesk";
--      exec = "${placeholder "out"}/bin/anydesk %u";
-+      exec = "anydesk %u";
-       icon = "anydesk";
-       desktopName = "AnyDesk";
-       genericName = description;
+I have successfully built and tested the dpp package on my x86_64-linux machine. I have tested the package on other platforms like Darwin, but that one needs further testing, I mostly developed using dpp library on x86_64 so I am sure at least this architecture is supported, any feedback or testing on platforms like darwin or other would be greatly appreciated
+
+links
+https://github.com/brainboxdotcc/DPP
+https://dpp.dev/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281320
+base-commit: ae09f7a5321315a5c2065ea1ae5383507b07a0eb

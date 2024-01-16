@@ -1,49 +1,90 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Xorg security updates for 2024-01-16
-Date: Tue, 16 Jan 2024 15:48:10 +0000
-Message-ID: <281349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] x11: sort pkg-config modules
+Date: Tue, 16 Jan 2024 15:48:11 +0000
+Message-ID: <281349.patch.fa83d552b8ea@nixpkgs.nixlore.dev>
+In-Reply-To: <281349@nixpkgs.nixlore.dev>
+References: <281349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281349/commits/fa83d552b8eaa16bcc058a0b3be0c3eae76dc0bd
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://lists.x.org/archives/xorg/2024-January/061525.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/x11/xorg/default.nix                    | 12 ++++++------
+ pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281349
-base-commit: b1d33fb030a0e89f939d04889f8d88c32ded1a56
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index ec79b05c4f65..b2919d5cca6e 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -1450,7 +1450,7 @@ self: with self; {
+     buildInputs = [ libX11 libXext xorgproto libXt ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xmuu" "xmu" ];
++      pkgConfigModules = [ "xmu" "xmuu" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+@@ -1650,7 +1650,7 @@ self: with self; {
+     buildInputs = [ xorgproto libX11 libXext libXv ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xvmc-wrapper" "xvmc" ];
++      pkgConfigModules = [ "xvmc" "xvmc-wrapper" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+@@ -1811,7 +1811,7 @@ self: with self; {
+     buildInputs = [ libxslt libpthreadstubs libXau xcbproto libXdmcp ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xcb-composite" "xcb-xtest" "xcb-record" "xcb-glx" "xcb-dpms" "xcb-xevie" "xcb-dri2" "xcb-shm" "xcb-sync" "xcb-xprint" "xcb-dri3" "xcb-screensaver" "xcb-render" "xcb-xkb" "xcb-xinput" "xcb-shape" "xcb-ge" "xcb-xfixes" "xcb" "xcb-damage" "xcb-present" "xcb-xf86dri" "xcb-xvmc" "xcb-randr" "xcb-xinerama" "xcb-xselinux" "xcb-xv" "xcb-res" ];
++      pkgConfigModules = [ "xcb" "xcb-composite" "xcb-damage" "xcb-dbe" "xcb-dpms" "xcb-dri2" "xcb-dri3" "xcb-ge" "xcb-glx" "xcb-present" "xcb-randr" "xcb-record" "xcb-render" "xcb-res" "xcb-screensaver" "xcb-shape" "xcb-shm" "xcb-sync" "xcb-xevie" "xcb-xf86dri" "xcb-xfixes" "xcb-xinerama" "xcb-xinput" "xcb-xkb" "xcb-xprint" "xcb-xselinux" "xcb-xtest" "xcb-xv" "xcb-xvmc" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+@@ -2271,7 +2271,7 @@ self: with self; {
+     buildInputs = [ gperf libxcb xorgproto ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xcb-atom" "xcb-event" "xcb-aux" "xcb-util" ];
++      pkgConfigModules = [ "xcb-atom" "xcb-aux" "xcb-event" "xcb-util" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+@@ -2391,7 +2391,7 @@ self: with self; {
+     buildInputs = [ gperf libxcb xorgproto ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xcb-icccm" "xcb-ewmh" ];
++      pkgConfigModules = [ "xcb-ewmh" "xcb-icccm" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+@@ -4151,7 +4151,7 @@ self: with self; {
+     buildInputs = [ libXt ];
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     meta = {
+-      pkgConfigModules = [ "xf86vidmodeproto" "xineramaproto" "xproxymngproto" "glproto" "presentproto" "applewmproto" "xcmiscproto" "recordproto" "resourceproto" "printproto" "xcalibrateproto" "renderproto" "fontsproto" "dpmsproto" "kbproto" "videoproto" "dri2proto" "bigreqsproto" "dri3proto" "evieproto" "inputproto" "fixesproto" "lg3dproto" "xf86rushproto" "compositeproto" "xwaylandproto" "trapproto" "dmxproto" "xextproto" "xproto" "xf86dgaproto" "xf86miscproto" "xf86bigfontproto" "windowswmproto" "scrnsaverproto" "damageproto" "xf86driproto" "randrproto" "fontcacheproto" ];
++      pkgConfigModules = [ "applewmproto" "bigreqsproto" "compositeproto" "damageproto" "dmxproto" "dpmsproto" "dri2proto" "dri3proto" "evieproto" "fixesproto" "fontcacheproto" "fontsproto" "glproto" "inputproto" "kbproto" "lg3dproto" "presentproto" "printproto" "randrproto" "recordproto" "renderproto" "resourceproto" "scrnsaverproto" "trapproto" "videoproto" "windowswmproto" "xcalibrateproto" "xcmiscproto" "xextproto" "xf86bigfontproto" "xf86dgaproto" "xf86driproto" "xf86miscproto" "xf86rushproto" "xf86vidmodeproto" "xineramaproto" "xproto" "xproxymngproto" "xwaylandproto" ];
+       platforms = lib.platforms.unix;
+     };
+   })) {};
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 175ee92208d8..94755a1637ba 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -332,7 +332,7 @@ foreach my $pkg (sort (keys %pkgURLs)) {
+ 
+     my $pcProvidesStr = "";
+     if (defined $pcProvides{$pkg}) {
+-      $pcProvidesStr = join "", map { "\"" . $_ . "\" " } @{$pcProvides{$pkg}};
++      $pcProvidesStr = join "", map { "\"" . $_ . "\" " } (sort @{$pcProvides{$pkg}});
+     }
+ 
+     print OUT <<EOF

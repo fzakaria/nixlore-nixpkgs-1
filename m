@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Tue, 16 Jan 2024 09:31:34 +0000
-Message-ID: <275730.c1893369659@nixpkgs.nixlore.dev>
-In-Reply-To: <275730@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] qemu: add rutabaga-gfx-ffi support (aka wayland/vulkan forwarding)
+Date: Tue, 16 Jan 2024 10:45:11 +0000
+Message-ID: <275820.c1893493125@nixpkgs.nixlore.dev>
+In-Reply-To: <275820@nixpkgs.nixlore.dev>
+References: <275820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#issuecomment-1893369659
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275820#issuecomment-1893493125
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you add a nixos test?
-
-How so? Do you want to test if the binary can run or the service works?
+Oh! I'm pretty sure the reason upstream hasn't responded to your patches is that you haven't [added any reviewers](https://crosvm.dev/book/contributing/contributing.html#getting-reviews).  I've been successful so far just Git to find who's worked on that part of the code before, and requesting review from them.

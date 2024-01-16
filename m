@@ -1,54 +1,86 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pdm: 2.10.4 -> 2.12.1, fix build
-Date: Tue, 16 Jan 2024 13:58:36 +0000
-Message-ID: <281328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.dep-logic: init at 0.0.4
+Date: Tue, 16 Jan 2024 13:58:37 +0000
+Message-ID: <281328.patch.7be7fc508cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <281328@nixpkgs.nixlore.dev>
+References: <281328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281328/commits/7be7fc508cfb3f1bbfc73131ff83a49d467e1114
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/281289
-
-This PR adds `dep-logic`, which is a new dependency of `pdm`.
-I also added the `truststore` python package as a dependency, which was missing, and caused a build failure.
-
-I also switched over to `pyproject = true` instead of the legacy way of doing it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/dep-logic/default.nix      | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dep-logic/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281328
-base-commit: f666630f4a982c1a311e8d0c437e6fa1a9ef1b1d
+diff --git a/pkgs/development/python-modules/dep-logic/default.nix b/pkgs/development/python-modules/dep-logic/default.nix
+new file mode 100644
+index 000000000000..122862e8c29e
+--- /dev/null
++++ b/pkgs/development/python-modules/dep-logic/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pdm-backend
++, packaging
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "dep-logic";
++  version = "0.0.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "pdm-project";
++    repo = "dep-logic";
++    rev = version;
++    hash = "sha256-AFiCNzHlo3BADqbjRBruA80cfM6Ytdb+gReEg5hUmro=";
++  };
++
++  nativeBuildInputs = [
++    pdm-backend
++  ];
++
++  propagatedBuildInputs = [
++    packaging
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "dep_logic"
++  ];
++
++  meta = {
++    changelog = "https://github.com/pdm-project/dep-logic/releases/tag/${src.rev}";
++    description = "Python dependency specifications supporting logical operations";
++    homepage = "https://github.com/pdm-project/dep-logic";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tomasajt ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 32bbf7295f89..ded4c318dbd9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2806,6 +2806,8 @@ self: super: with self; {
+ 
+   denonavr = callPackage ../development/python-modules/denonavr { };
+ 
++  dep-logic = callPackage ../development/python-modules/dep-logic { };
++
+   dependency-injector = callPackage ../development/python-modules/dependency-injector { };
+ 
+   deploykit = callPackage ../development/python-modules/deploykit { };

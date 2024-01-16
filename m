@@ -1,16 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-by-name: Remove legacy script
-Date: Tue, 16 Jan 2024 20:53:43 +0000
-Message-ID: <281394.c1894496283@nixpkgs.nixlore.dev>
-In-Reply-To: <281394@nixpkgs.nixlore.dev>
-References: <281394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sphinx-multitoc-numbering: refactor
+Date: Tue, 16 Jan 2024 20:53:47 +0000
+Message-ID: <281343.rc1454022269@nixpkgs.nixlore.dev>
+In-Reply-To: <281343.patch.c6cf6e5f3885@nixpkgs.nixlore.dev>
+References: <281343@nixpkgs.nixlore.dev> <281343.patch.c6cf6e5f3885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281394#issuecomment-1894496283
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281343#discussion_r1454022269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can also see in CI that the old script isn't used anymore: 
-![2024-01-16_21-53](https://github.com/NixOS/nixpkgs/assets/20525370/f5038d93-beb6-4daf-a997-3872cff2d81d)
+> diff --git a/pkgs/development/python-modules/sphinx-multitoc-numbering/default.nix b/pkgs/development/python-modules/sphinx-multitoc-numbering/default.nix
+> @@ -2,25 +2,38 @@
+> [...]
+>  
+> -  propagatedBuildInputs = [ sphinx ];
+> +  nativeBuildInputs = [
+> +    setuptools
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    sphinx
+
+I think this is a general note but if we propagate sphinx, it could become pretty hard to overwrite it. Maybe we need to do something similar like we already do with pytest plugins and only putting pytest in buildInputs. Or are we already doing that?

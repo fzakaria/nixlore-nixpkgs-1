@@ -1,13 +1,13 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scalpel: init at 2.1
-Date: Tue, 16 Jan 2024 17:25:22 +0000
-Message-ID: <278750.rc1453745363@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 17:37:20 +0000
+Message-ID: <278750.rc1453758346@nixpkgs.nixlore.dev>
 In-Reply-To: <278750.rc1453619752@nixpkgs.nixlore.dev>
 References: <278750@nixpkgs.nixlore.dev> <278750.rc1453619752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1453745363
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#discussion_r1453758346
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = platforms.unix;
 > +    sourceProvenance = with sourceTypes; [ fromSource binaryNativeCode ];
 
-@a-n-n-a-l-e-e I double checked, you are right, I'll remove `binaryNativeCode`. I re-built with the changes and it works. Thanks again.
+> @a-n-n-a-l-e-e I double checked, you are right, I'll remove `binaryNativeCode`. I re-built with the changes and it works. Thanks again.
+
+remove the line please.
+https://nixos.org/manual/nixpkgs/stable/#sec-meta-sourceProvenance
+when not set built from source is implied.

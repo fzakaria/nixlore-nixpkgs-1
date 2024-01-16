@@ -1,26 +1,41 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/shairport-sync: fix dbus support
-Date: Tue, 16 Jan 2024 12:59:59 +0000
-Message-ID: <276693.rc1453395800@nixpkgs.nixlore.dev>
-In-Reply-To: <276693.rc1437989088@nixpkgs.nixlore.dev>
-References: <276693@nixpkgs.nixlore.dev> <276693.rc1437989088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bupstash: init module
+Date: Tue, 16 Jan 2024 14:47:40 +0000
+Message-ID: <276866.rc1453535397@nixpkgs.nixlore.dev>
+In-Reply-To: <276866.rc1450669150@nixpkgs.nixlore.dev>
+References: <276866@nixpkgs.nixlore.dev> <276866.rc1450669150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276693#discussion_r1453395800
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1453535397
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/shairport-sync.nix b/nixos/modules/services/networking/shairport-sync.nix
-> @@ -6,6 +6,37 @@ let
->  
->    cfg = config.services.shairport-sync;
->  
-> +  # This is based off the upstream versions, but they can't be used directly because
+> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+> @@ -0,0 +1,281 @@
+> [...]
+> +                          } \
+> +                          :: ${if (job.command == null) then builtins.toString job.paths else job.command}
+> +                      ''
+> +                    )
+> +                    job.repositories
+> +                  )
+> +                  ++ [ job.postStash ]
+> +                );
 
-> How's this?
-> 
-> [vs49688@20bd259](https://github.com/vs49688/nixpkgs/commit/20bd259c782a1126b8aa8bb089e6d5fc1dbf25de)
+I think the best approach to allow for concurrent execution is to move the hooks into dedicated systemd units. The setup could be as follows:
 
-Nice. Could you update the PR?
+- pre-hook:
+  - `Before=`
+    - put-jobs
+  - `Type=exec`
+  - `RemainAfterExit=true` (so it will only run once)
+- put job(s):
+  - `Wants=`
+    - pre-hook, post-hook
+- post-hook
+  - `Type=exec`
+  - `After=`
+    - put-jobs
+  - `ExecStopPost=systemctl stop pre-hook`

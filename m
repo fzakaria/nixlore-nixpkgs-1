@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pixi: init at 0.11.1
-Date: Tue, 16 Jan 2024 16:07:33 +0000
-Message-ID: <280920.r1823951165@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 16:07:40 +0000
+Message-ID: <280920.merged.1705421260@nixpkgs.nixlore.dev>
 In-Reply-To: <280920@nixpkgs.nixlore.dev>
 References: <280920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280920#pullrequestreview-1823951165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280920
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 42dfd2b428ec195bcade3bd0b06ed4c6c3000af8.

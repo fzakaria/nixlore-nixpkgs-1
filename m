@@ -1,19 +1,15 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: reproc x86_64-linux
-Date: Tue, 16 Jan 2024 09:03:02 +0000
-Message-ID: <281051.c1893323812@nixpkgs.nixlore.dev>
-In-Reply-To: <281051@nixpkgs.nixlore.dev>
-References: <281051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imv: fix build with `strictDeps = true;`
+Date: Tue, 16 Jan 2024 09:05:52 +0000
+Message-ID: <281042.merged.1705395952@nixpkgs.nixlore.dev>
+In-Reply-To: <281042@nixpkgs.nixlore.dev>
+References: <281042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281051#issuecomment-1893323812
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281042
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is affecting `micromamba` yeah, but I've never touched `reproc`... hopefully the original committer @suhr knows what this is about?
-
-Upstream issues:
-- https://github.com/DaanDeMeyer/reproc/issues/94
-- https://github.com/DaanDeMeyer/reproc/issues/107
+Merged into master as 91cec1e6b4b5d8d23b959a107dc60c5a56329195.

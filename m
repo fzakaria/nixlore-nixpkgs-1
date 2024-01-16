@@ -1,17 +1,42 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ff2mpv: refactor
-Date: Tue, 16 Jan 2024 13:45:04 +0000
-Message-ID: <281239.c1893772765@nixpkgs.nixlore.dev>
-In-Reply-To: <281239@nixpkgs.nixlore.dev>
-References: <281239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.asn1tools: disable failing tests
+Date: Tue, 16 Jan 2024 13:45:44 +0000
+Message-ID: <281313.c1893773814@nixpkgs.nixlore.dev>
+In-Reply-To: <281313@nixpkgs.nixlore.dev>
+References: <281313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281239#issuecomment-1893772765
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281313#issuecomment-1893773814
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any merit in having the ruby version?
+Result of `nixpkgs-review pr 281313` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know, but I think it is good to be there, as people might prefer or have a specific case for it.
+  4 packages failed to build:
+
+- crackmapexec
+- crackmapexec.dist
+- netexec
+- netexec.dist
+
+  17 packages built:
+
+- asn1editor
+- asn1editor.dist
+- echidna
+- python311Packages.aardwolf
+- python311Packages.aardwolf.dist
+- python311Packages.asn1tools
+- python311Packages.asn1tools.dist
+- python311Packages.eth-account
+- python311Packages.eth-account.dist
+- python311Packages.eth-keyfile
+- python311Packages.eth-keyfile.dist
+- python311Packages.eth-keys
+- python311Packages.eth-keys.dist
+- slither-analyzer (python311Packages.slither-analyzer)
+- slither-analyzer.dist (python311Packages.slither-analyzer.dist)
+- python311Packages.web3
+- python311Packages.web3.dist

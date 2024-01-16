@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 2.13.13 -> 2.13.15
-Date: Tue, 16 Jan 2024 16:37:36 +0000
-Message-ID: <281166.merged.1705423056@nixpkgs.nixlore.dev>
-In-Reply-To: <281166@nixpkgs.nixlore.dev>
-References: <281166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tableauserverclient: 0.28 -> 0.29
+Date: Tue, 16 Jan 2024 16:38:11 +0000
+Message-ID: <281165.r1824099077@nixpkgs.nixlore.dev>
+In-Reply-To: <281165@nixpkgs.nixlore.dev>
+References: <281165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281165#pullrequestreview-1824099077
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59a9b6f29949b855295cf31e8183332cd5ea2827.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

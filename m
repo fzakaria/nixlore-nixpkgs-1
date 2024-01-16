@@ -1,15 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Tue, 16 Jan 2024 19:51:29 +0000
-Message-ID: <281161.c1894410816@nixpkgs.nixlore.dev>
-In-Reply-To: <281161@nixpkgs.nixlore.dev>
-References: <281161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenvAdapters.useLibsFrom: use targetStdenv.cc.override
+Date: Tue, 16 Jan 2024 19:52:19 +0000
+Message-ID: <281371.rc1453945358@nixpkgs.nixlore.dev>
+In-Reply-To: <281371.rc1453914967@nixpkgs.nixlore.dev>
+References: <281371@nixpkgs.nixlore.dev> <281371.rc1453914967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#issuecomment-1894410816
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281371#discussion_r1453945358
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling it `derivationPath` and making it just a string because of the uncertainties re https://github.com/NixOS/nix/issues/9774#issuecomment-1894409130 is also compelling to me.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+
+What annoys me a bit is that the current form doesn't let one pass a cxxStdlib directly, in place of `modelStdenv`
+
+`useLibsFrom = { stdenvForLibs ? null, cxxStdlib ? stdenvForLibs.cc.cc.lib }: targetStdenv: ...` would...

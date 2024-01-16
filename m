@@ -1,32 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Tue, 16 Jan 2024 14:17:28 +0000
-Message-ID: <281161.rc1453491739@nixpkgs.nixlore.dev>
-In-Reply-To: <281161.rc1452783857@nixpkgs.nixlore.dev>
-References: <281161@nixpkgs.nixlore.dev> <281161.rc1452783857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minder: 1.16.0 -> 1.16.2
+Date: Tue, 16 Jan 2024 14:23:31 +0000
+Message-ID: <281330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#discussion_r1453491739
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281330
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -264,6 +266,24 @@ rec {
-> [...]
-> +      #   dependencies, all the way up to the bootstrap binaries.
-> +      # drvPath was traditionally a DrvDeep dependency, which makes it unsuitable
-> +      # for many use cases, including usage from a well-behaved Nix CLI.
-> +      # - `nix build foo.drvPath` _should_ mean: realise all those 25+ GB!
-> +      # - `nix build foo.derivation` does not realise anything, because it only
-> +      #   needs to instantiate a normal `.drv` closure, and that already constitutes
-> +      #   a valid store path.
-> +      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
+https://github.com/phase1geo/minder/compare/1.16.0...1.16.2
 
-Ok, so the plan is
-1. `builtins.derivation` return value becomes legacy https://github.com/NixOS/nix/issues/9774
-2. `stdenv.mkDerivation` returns a package attrset; not a derivation
+## Things done
 
-As for (3): `.drv` is the serialised form of the accurate derivation concept. This is good, and I think the change from `.derivation` to `.derivation.path` clarifies the relation between the in-store derivation and the attrset that represents it.
-A distinction between the real thing and its representation in a programming language happens all the time, even for things that are entirely virtual, such as files.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281330
+base-commit: 2a71ef0387ec9b19a79cd4c2b8af3fa07ca24889

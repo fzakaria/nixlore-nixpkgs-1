@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: Check if all nix files are parseable
-Date: Tue, 16 Jan 2024 08:39:04 +0000
-Message-ID: <279892.rc1453089178@nixpkgs.nixlore.dev>
-In-Reply-To: <279892.rc1447038856@nixpkgs.nixlore.dev>
-References: <279892@nixpkgs.nixlore.dev> <279892.rc1447038856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.geopandas: 0.14.1 -> 0.14.2
+Date: Tue, 16 Jan 2024 09:22:01 +0000
+Message-ID: <279713.c1893354354@nixpkgs.nixlore.dev>
+In-Reply-To: <279713@nixpkgs.nixlore.dev>
+References: <279713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279892#discussion_r1453089178
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279713#issuecomment-1893354354
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
-> @@ -0,0 +1,35 @@
-> [...]
-> +      env:
-> +        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-> +      run: |
-> +        gh api \
-> +          repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
-> +          | jq '.[] | select(.status != "removed") | .filename' \
-> +          > "$HOME/changed_files"
-> +    - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # v4.1.1
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yep. Looks good.
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/3

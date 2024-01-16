@@ -1,27 +1,18 @@
 From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 16 Jan 2024 23:47:39 +0000
-Message-ID: <273641.rc1454213758@nixpkgs.nixlore.dev>
-In-Reply-To: <273641.rc1454212471@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev> <273641.rc1454212471@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 23:49:26 +0000
+Message-ID: <273641.r1825783042@nixpkgs.nixlore.dev>
+In-Reply-To: <273641@nixpkgs.nixlore.dev>
+References: <273641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1454213758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#pullrequestreview-1825783042
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  version = "${version}-${release}";
-> +
-> +  src = fetchbzr {
-> +    url = "https://code.launchpad.net/~arcachofo/simulide/${branch}";
-> +    inherit rev sha256;
-> +  };
-> +
-> +  postPatch = ''
+Changes requested.
 
-I tried doing `env.CXXFLAGS = "-include cstdint";` but it didn't seem to work. So I came up with this instead, inspired by other packages that had to patch GCC 13
+There were some changes to the gcc13 default headers, so `cstdint` needs to be explicitly included.
+You should probably do a rebase to a more recent commit (which has gcc13), so you can check if it works properly.

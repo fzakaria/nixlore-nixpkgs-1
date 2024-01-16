@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flare-signal: 0.11.1 -> 0.11.2
-Date: Tue, 16 Jan 2024 19:01:51 +0000
-Message-ID: <279693.merged.1705431711@nixpkgs.nixlore.dev>
-In-Reply-To: <279693@nixpkgs.nixlore.dev>
-References: <279693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
+Date: Tue, 16 Jan 2024 19:03:04 +0000
+Message-ID: <279952.c1894344749@nixpkgs.nixlore.dev>
+In-Reply-To: <279952@nixpkgs.nixlore.dev>
+References: <279952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279693
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#issuecomment-1894344749
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acfe2c0f6c27f27dc6266f197a76d6a8806f57d2.
+A related issue where `coreutils` weren't properly handled by `wrapCCWith` (problematic for us because we rely on `stdenvAdapters.useLibsFrom`, which uses it internally) is handled in #281371.

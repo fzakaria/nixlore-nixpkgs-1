@@ -1,47 +1,52 @@
-From: "p-alik" <p-alik@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ivsc-firmware: file not found vsc/soc_a1_prod/ivsc_fw_a1_prod.bin
-Date: Tue, 16 Jan 2024 18:47:24 +0000
-Message-ID: <281373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-by-name: Pin nixpkgs-check-by-name tool
+Date: Tue, 16 Jan 2024 18:48:01 +0000
+Message-ID: <281374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281373
-X-GitHub-Login: p-alik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281374
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> [!important]
+> This needs to be merged quickly because https://github.com/NixOS/nixpkgs/pull/275539 will take effect in like a day and would break master! See https://github.com/NixOS/nixpkgs/pull/281390
 
-Observed the problem after enabling Intel IPU6 webcam-support #225743
-``` 
-[:~]$ dmesg | grep vsc
-..
-[   12.898799] intel vsc not ready
-[   12.909779] mei_vsc spi-INTC1094:00: Direct firmware load for vsc/soc_a1_prod/ivsc_fw_a1_prod.bin failed with error -2
-[   12.909784] mei_vsc spi-INTC1094:00: file not found vsc/soc_a1_prod/ivsc_fw_a1_prod.bin
-```
+## Description of changes
 
-The issue was resolved as mentioned in the discourse's thread [Missing ivsc-firmware on Dell XPS 13 Plus 9320](https://discourse.nixos.org/t/missing-ivsc-firmware-on-dell-xps-13-plus-9320/36724/2?u=palik) almost by `cp firmware/ivsc_fw.bin $out/lib/firmware/vsc/soc_a1_prod/ivsc_fw_a1_prod.bin`
+Before this, the tool for CI would update when nixos-unstable updated, which is kind of terrible because you don't know when it happens, and it might break master.
 
-Looks like that's the only difference to [os-specific/linux/firmware/ivsc-firmware/default.nix](https://github.com/NixOS/nixpkgs/blob/b263ab4b464169289c25f5ed417aea66ed24189f/pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix#L23).
+In fact, the tooling _right now_ has a serious bug and shouldn't be used! See https://github.com/NixOS/nixpkgs/pull/281390 for details and a fix.
 
-### Notify maintainers
+This PR addresses this by _pinning_ the tooling in Nixpkgs itself.
 
-@hexa due to [ivsc-firmware/default.nix](https://github.com/NixOS/nixpkgs/blob/b263ab4b464169289c25f5ed417aea66ed24189f/pkgs/os-specific/linux/firmware/ivsc-firmware/default.nix#L37)
+Updating the tooling now requires two PRs:
+- The first PR to update the tooling source
+- (wait for Hydra to build and publish it in nixos-unstable)
+- The second PR to update the pinned tooling
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+In turn you know exactly when the changes are going to take effect.
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.68, NixOS, 23.11 (Tapir), 23.11.2004.1e2e384c5b7c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+This change however has additional benefits:
+- It makes CI more reproducible, because it doesn't depend on the state of nixos-unstable anymore
+- Updates to the tooling can be tested with the workflow itself, because PRs that update the pinned tool will be tested on the updated version
+- CI gets a sizable speed boost, because there's no need to download and evaluate a channel anymore
+- It makes it more realistic to move the source of the tool into a separate repository
+- It removes the brittle branch-specific logic that was previously needed to ensure that release branches use their own version of the tooling.
+
+## Things done
+
+- Ran `./update-pinned-tool.sh` successfully
+- Ran `./run-local.sh master` successfully
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281373
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281374
+base-commit: 74831a221d1482f5757f1eca86c0789b40f28c36

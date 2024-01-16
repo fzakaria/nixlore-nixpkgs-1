@@ -1,41 +1,51 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci: Fix nix-parse workflow
-Date: Tue, 16 Jan 2024 17:38:49 +0000
-Message-ID: <281366.patch.2ccf45ee95e4@nixpkgs.nixlore.dev>
-In-Reply-To: <281366@nixpkgs.nixlore.dev>
-References: <281366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix for nix-parse.yml workflow
+Date: Tue, 16 Jan 2024 17:43:17 +0000
+Message-ID: <281367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281366/commits/2ccf45ee95e4ceba8365837d773e284030e28d6f
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281367
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nix_path definition was missing :/
----
- .github/workflows/nix-parse.yml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/.github/workflows/nix-parse.yml b/.github/workflows/nix-parse.yml
-index 36560ae22558..6eacd7836db7 100644
---- a/.github/workflows/nix-parse.yml
-+++ b/.github/workflows/nix-parse.yml
-@@ -19,7 +19,7 @@ jobs:
-       run: |
-         gh api \
-           repos/NixOS/nixpkgs/pulls/${{github.event.number}}/files --paginate \
--          | jq '.[] | select(.status != "removed" and (.filename | endswith(".nix"))) | .filename' \
-+          | jq --raw-output '.[] | select(.status != "removed" and (.filename | endswith(".nix"))) | .filename' \
-           > "$HOME/changed_files"
-         if [[ -s "$HOME/changed_files" ]]; then
-           echo "CHANGED_FILES=$HOME/changed_files" > "$GITHUB_ENV"
-@@ -30,6 +30,8 @@ jobs:
-         ref: refs/pull/${{ github.event.pull_request.number }}/merge
-       if: ${{ env.CHANGED_FILES && env.CHANGED_FILES != '' }}
-     - uses: cachix/install-nix-action@7ac1ec25491415c381d9b62f0657c7a028df52a7 # v24
-+      with:
-+        nix_path: nixpkgs=channel:nixpkgs-unstable
-     - name: Parse all changed or added nix files
-       run: |
-         ret=0
+jq emits quoted strings, unless asked for raw output.
+
+Fix for #279892
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281367
+base-commit: 9779ca85b3bcfb7f2e4da1940f862311e0261e9e

@@ -1,38 +1,20 @@
-From: "Victor Engmark" <victor@engmark.name>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vcard: Avoid recursive evaluation
-Date: Tue, 16 Jan 2024 05:37:59 +0000
-Message-ID: <281267.patch.965018f4b723@nixpkgs.nixlore.dev>
-In-Reply-To: <281267@nixpkgs.nixlore.dev>
-References: <281267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] prometheus: 2.48.1 -> 2.49.0
+Date: Tue, 16 Jan 2024 05:44:58 +0000
+Message-ID: <281268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281267/commits/965018f4b7238470ba66f6350035fb09696e8b70
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281268
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vcard/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #281132.
 
-diff --git a/pkgs/development/python-modules/vcard/default.nix b/pkgs/development/python-modules/vcard/default.nix
-index d94c1f612c85..41fecf60da03 100644
---- a/pkgs/development/python-modules/vcard/default.nix
-+++ b/pkgs/development/python-modules/vcard/default.nix
-@@ -8,9 +8,13 @@
-   pythonAtLeast,
-   pythonOlder,
- }:
--buildPythonPackage rec {
--  pname = "vcard";
-+let
-   version = "0.15.4";
-+in
-+buildPythonPackage {
-+  inherit version;
-+
-+  pname = "vcard";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8" || pythonAtLeast "3.12";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281268
+base-commit: 106907b97de540575b29889e8536eeffc198a024

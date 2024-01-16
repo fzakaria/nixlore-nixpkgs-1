@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.asn1tools: disable failing tests
-Date: Tue, 16 Jan 2024 13:45:44 +0000
-Message-ID: <281313.c1893773814@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 13:45:46 +0000
+Message-ID: <281313.c1893773875@nixpkgs.nixlore.dev>
 In-Reply-To: <281313@nixpkgs.nixlore.dev>
 References: <281313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281313#issuecomment-1893773814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281313#issuecomment-1893773875
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281313` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 281313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages failed to build:
 

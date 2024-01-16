@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mdcat: 2.1.0 -> 2.1.1
-Date: Tue, 16 Jan 2024 13:47:08 +0000
-Message-ID: <281327.patch.b5ccd620cc07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mdcat: add changelog to meta
+Date: Tue, 16 Jan 2024 13:47:09 +0000
+Message-ID: <281327.patch.d6c1cdcc30cb@nixpkgs.nixlore.dev>
 In-Reply-To: <281327@nixpkgs.nixlore.dev>
 References: <281327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281327/commits/b5ccd620cc07eea03b6304a0fa857a66b5a8e1fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281327/commits/d6c1cdcc30cbe00c7e7fd691446f0436dce8c2eb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/mdcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/text/mdcat/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index fbab292263a1..e17fbfa93b91 100644
+index e17fbfa93b91..6fa512c39bf3 100644
 --- a/pkgs/tools/text/mdcat/default.nix
 +++ b/pkgs/tools/text/mdcat/default.nix
-@@ -13,20 +13,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "2.1.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "swsnr";
-     repo = "mdcat";
-     rev = "mdcat-${version}";
--    hash = "sha256-b/iLjqNcCUGaGllSXA5eq04mz/I8cbz0pXJ/Dn+yDDo=";
-+    hash = "sha256-2ThjIv77kdjHyOpGcQplYZXPdu+cN4oBnyHRGptN7f4=";
+@@ -56,6 +56,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "cat for markdown";
+     homepage = "https://github.com/swsnr/mdcat";
++    changelog = "https://github.com/swsnr/mdcat/releases/tag/mdcat-${version}";
+     license = with licenses; [ mpl20 ];
+     maintainers = with maintainers; [ SuperSandro2000 ];
    };
- 
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  cargoHash = "sha256-RGpqTVafG7YzeUwTj8uU0PsqX2bq3BVg/ci9MVyeH80=";
-+  cargoHash = "sha256-y828L8HHkFeem/76yizQWX7DpCGQP+HzJP+pQnxAn70=";
- 
-   nativeCheckInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.

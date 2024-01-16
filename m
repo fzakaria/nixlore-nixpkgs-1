@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] fix python3Packages.cvxpy build; add clarabel dependancy
-Date: Tue, 16 Jan 2024 01:44:08 +0000
-Message-ID: <281077.merged.1705369448@nixpkgs.nixlore.dev>
-In-Reply-To: <281077@nixpkgs.nixlore.dev>
-References: <281077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.45 -> 3.1.46
+Date: Tue, 16 Jan 2024 05:05:07 +0000
+Message-ID: <281078.r1822529519@nixpkgs.nixlore.dev>
+In-Reply-To: <281078@nixpkgs.nixlore.dev>
+References: <281078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281077
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281078#pullrequestreview-1822529519
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 81af6654cd5492cd65f9fed33bc3698eb7b96778.
+Changes requested.
+
+I think you should correct the commit message, as it has the wrong version number of the update.  Otherwise, good to go. :+1:

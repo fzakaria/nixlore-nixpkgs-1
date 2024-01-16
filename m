@@ -1,53 +1,70 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages: __structuredAttrs works with autoPatchelf since #272752
-Date: Tue, 16 Jan 2024 19:24:19 +0000
-Message-ID: <281376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages: __structuredAttrs works with autoPatchelf since #272752
+Date: Tue, 16 Jan 2024 19:24:20 +0000
+Message-ID: <281376.patch.c86b13ed6db7@nixpkgs.nixlore.dev>
+In-Reply-To: <281376@nixpkgs.nixlore.dev>
+References: <281376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281376/commits/c86b13ed6db7fe1ea3325218e30a3d9fa9705e71
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#272752 introduced support for using `__structuredAttrs` with `autoPatchelf` to ignore dependencies.
-
-This PR updates use-sites across `cudaPackages` to switch away from the `env` workaround.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @NixOS/cuda-maintainers
-
 ---
+ pkgs/development/cuda-modules/cuda/overrides.nix    | 13 ++++++++-----
+ .../cuda-modules/generic-builders/manifest.nix      |  9 ++++-----
+ 2 files changed, 12 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281376
-base-commit: bf54848f3be7a0c9a1e050eed1b79856624ec08f
+diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+index b4b59ce1f4a6..37dc7bf29c35 100644
+--- a/pkgs/development/cuda-modules/cuda/overrides.nix
++++ b/pkgs/development/cuda-modules/cuda/overrides.nix
+@@ -23,9 +23,9 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+         final.pkgs.rdma-core
+       ];
+       # Before 11.7 libcufile depends on itself for some reason.
+-      env.autoPatchelfIgnoreMissingDeps =
+-        prevAttrs.env.autoPatchelfIgnoreMissingDeps
+-        + strings.optionalString (cudaVersionOlder "11.7") " libcufile.so.0";
++      autoPatchelfIgnoreMissingDeps =
++        prevAttrs.autoPatchelfIgnoreMissingDeps
++        ++ lists.optionals (cudaVersionOlder "11.7") [ "libcufile.so.0" ];
+     }
+   );
+ 
+@@ -69,8 +69,11 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+ 
+   cuda_compat = prev.cuda_compat.overrideAttrs (
+     prevAttrs: {
+-      env.autoPatchelfIgnoreMissingDeps =
+-        prevAttrs.env.autoPatchelfIgnoreMissingDeps + " libnvrm_gpu.so libnvrm_mem.so libnvdla_runtime.so";
++      autoPatchelfIgnoreMissingDeps = prevAttrs.autoPatchelfIgnoreMissingDeps ++ [
++        "libnvrm_gpu.so"
++        "libnvrm_mem.so"
++        "libnvdla_runtime.so"
++      ];
+       # `cuda_compat` only works on aarch64-linux, and only when building for Jetson devices.
+       badPlatformsConditions = prevAttrs.badPlatformsConditions // {
+         "Trying to use cuda_compat on aarch64-linux targeting non-Jetson devices" =
+diff --git a/pkgs/development/cuda-modules/generic-builders/manifest.nix b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+index d39c659a7cb9..38b80ff29f77 100644
+--- a/pkgs/development/cuda-modules/generic-builders/manifest.nix
++++ b/pkgs/development/cuda-modules/generic-builders/manifest.nix
+@@ -276,11 +276,10 @@ backendStdenv.mkDerivation (
+     '';
+ 
+     # libcuda needs to be resolved during runtime
+-    # NOTE: Due to the use of __structuredAttrs, we can't use a list for autoPatchelfIgnoreMissingDeps, since it
+-    # will take only the first value. Instead, we produce a string with the values separated by spaces.
+-    # Using the `env` attribute ensures that the value is representable as one of the primitives allowed by
+-    # bash's environment variables.
+-    env.autoPatchelfIgnoreMissingDeps = "libcuda.so libcuda.so.*";
++    autoPatchelfIgnoreMissingDeps = [
++      "libcuda.so"
++      "libcuda.so.*"
++    ];
+ 
+     # The out output leverages the same functionality which backs the `symlinkJoin` function in
+     # Nixpkgs:

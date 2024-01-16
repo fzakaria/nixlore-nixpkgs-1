@@ -1,17 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mountpoint-s3: init at 1.3.2
-Date: Tue, 16 Jan 2024 15:28:12 +0000
-Message-ID: <280289.r1823782505@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 15:28:20 +0000
+Message-ID: <280289.merged.1705418900@nixpkgs.nixlore.dev>
 In-Reply-To: <280289@nixpkgs.nixlore.dev>
 References: <280289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280289#pullrequestreview-1823782505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280289
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Merged into master as bb121a85e789abdd037ba78fa4613eb133a9f55e.

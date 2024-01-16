@@ -1,48 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xorg.xserver: 21.1.10 -> 21.1.11
-Date: Tue, 16 Jan 2024 15:48:12 +0000
-Message-ID: <281349.patch.a3b999b17ff4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xwayland: 23.2.3 -> 23.2.4
+Date: Tue, 16 Jan 2024 15:48:13 +0000
+Message-ID: <281349.patch.3b22cec46006@nixpkgs.nixlore.dev>
 In-Reply-To: <281349@nixpkgs.nixlore.dev>
 References: <281349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281349/commits/a3b999b17ff44a3a5bd25cb7fbaa3a2034f667df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281349/commits/3b22cec4600677335e32a6956abf0af7bf3302cc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index b2919d5cca6e..8786e0798627 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -4159,11 +4159,11 @@ self: with self; {
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xorgserver = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, openssl, libX11, libXau, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, testers }: stdenv.mkDerivation (finalAttrs: {
-     pname = "xorg-server";
--    version = "21.1.10";
-+    version = "21.1.11";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/xserver/xorg-server-21.1.10.tar.xz";
--      sha256 = "1l0iaq83vbl9jr34sa7v7630c5bnp64drlw8yg6c6yn5xyib7c6f";
-+      url = "mirror://xorg/individual/xserver/xorg-server-21.1.11.tar.xz";
-+      sha256 = "1vr6sc38sqipazsm61bcym2ggbgfgaamz7wf05mb31pvayyssg8x";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     strictDeps = true;
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index c7f54a0c0ecc..1234f05b9723 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -218,4 +218,4 @@ mirror://xorg/individual/util/lndir-1.0.4.tar.xz
- mirror://xorg/individual/util/makedepend-1.0.8.tar.xz
- mirror://xorg/individual/util/util-macros-1.20.0.tar.xz
- mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz
--mirror://xorg/individual/xserver/xorg-server-21.1.10.tar.xz
-+mirror://xorg/individual/xserver/xorg-server-21.1.11.tar.xz
+diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
+index 30fc6a1e35fd..6b2efa04a5c4 100644
+--- a/pkgs/servers/x11/xorg/xwayland.nix
++++ b/pkgs/servers/x11/xorg/xwayland.nix
+@@ -46,11 +46,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xwayland";
+-  version = "23.2.3";
++  version = "23.2.4";
+ 
+   src = fetchurl {
+     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-652apyMsR0EsiDXsFal8V18DVjcmx4d1T/DAGb0H4wI=";
++    sha256 = "sha256-qZ4Vm20NMwmLO2qyKoi/zs4jyLnQynLFNcVdywaBtGs=";
+   };
+ 
+   depsBuildBuild = [

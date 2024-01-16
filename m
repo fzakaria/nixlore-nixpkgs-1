@@ -1,15 +1,17 @@
-From: "kquote03" <kquote03@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After update to 23.11 audio input exhibits weird behaviour
-Date: Tue, 16 Jan 2024 18:29:41 +0000
-Message-ID: <275431.c1894299847@nixpkgs.nixlore.dev>
-In-Reply-To: <275431@nixpkgs.nixlore.dev>
-References: <275431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
+Date: Tue, 16 Jan 2024 18:50:40 +0000
+Message-ID: <275539.c1894327465@nixpkgs.nixlore.dev>
+In-Reply-To: <275539@nixpkgs.nixlore.dev>
+References: <275539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275431#issuecomment-1894299847
-X-GitHub-Login: kquote03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539#issuecomment-1894327465
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-deleting `~/.local/state/wireplumber` and rebooting fixed it for me
+Unfortunately this has a bug that needs to be addressed. Without doing anything, all PRs to master would start failing CI in like 1 day once nixos-unstable updates. I opened this PR to prevent this: https://github.com/NixOS/nixpkgs/pull/281374
+
+Here's a follow up to fix the bug and improve CI to prevent this in the future: https://github.com/NixOS/nixpkgs/pull/281390

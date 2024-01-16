@@ -1,68 +1,51 @@
 From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tests.nixpkgs-check-by-name: Minor Nix build refactor
-Date: Tue, 16 Jan 2024 20:35:09 +0000
-Message-ID: <281390.patch.91b754edff91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tests.nixpkgs-check-by-name: Test on the current Nixpkgs
+Date: Tue, 16 Jan 2024 20:35:10 +0000
+Message-ID: <281390.patch.3ebd239cd564@nixpkgs.nixlore.dev>
 In-Reply-To: <281390@nixpkgs.nixlore.dev>
 References: <281390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281390/commits/91b754edff9120b6dd868e61b2f50348f465a0d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281390/commits/3ebd239cd5645f679b45f7f843fc4cc67a281ea4
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This test actually fails right now
 ---
- pkgs/test/nixpkgs-check-by-name/default.nix | 32 +++++++++++----------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ pkgs/test/nixpkgs-check-by-name/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/pkgs/test/nixpkgs-check-by-name/default.nix b/pkgs/test/nixpkgs-check-by-name/default.nix
-index d2de2d960042..c6991820fff2 100644
+index c6991820fff2..f2a6473ad202 100644
 --- a/pkgs/test/nixpkgs-check-by-name/default.nix
 +++ b/pkgs/test/nixpkgs-check-by-name/default.nix
-@@ -10,6 +10,21 @@
+@@ -6,6 +6,7 @@
+   clippy,
+   mkShell,
+   makeWrapper,
++  runCommand,
+ }:
  let
    runtimeExprPath = ./src/eval.nix;
-   nixpkgsLibPath = ../../../lib;
+@@ -52,6 +53,19 @@ let
+         env.NIXPKGS_LIB_PATH = toString nixpkgsLibPath;
+         inputsFrom = [ package ];
+       };
 +
-+  # Needed to make Nix evaluation work inside nix builds
-+  initNix = ''
-+    export TEST_ROOT=$(pwd)/test-tmp
-+    export NIX_CONF_DIR=$TEST_ROOT/etc
-+    export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
-+    export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
-+    export NIX_STATE_DIR=$TEST_ROOT/var/nix
-+    export NIX_STORE_DIR=$TEST_ROOT/store
-+
-+    # Ensure that even if tests run in parallel, we don't get an error
-+    # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
-+    nix-store --init
-+  '';
-+
-   package =
-     rustPlatform.buildRustPackage {
-       name = "nixpkgs-check-by-name";
-@@ -22,21 +37,8 @@ let
-         makeWrapper
-       ];
-       env.NIX_CHECK_BY_NAME_EXPR_PATH = "${runtimeExprPath}";
--      # Needed to make Nix evaluation work inside the nix build
--      preCheck = ''
--        export TEST_ROOT=$(pwd)/test-tmp
--        export NIX_CONF_DIR=$TEST_ROOT/etc
--        export NIX_LOCALSTATE_DIR=$TEST_ROOT/var
--        export NIX_LOG_DIR=$TEST_ROOT/var/log/nix
--        export NIX_STATE_DIR=$TEST_ROOT/var/nix
--        export NIX_STORE_DIR=$TEST_ROOT/store
--
--        export NIXPKGS_LIB_PATH=${nixpkgsLibPath}
--
--        # Ensure that even if tests run in parallel, we don't get an error
--        # We'd run into https://github.com/NixOS/nix/issues/2706 unless the store is initialised first
--        nix-store --init
--      '';
-+      env.NIXPKGS_LIB_PATH = "${nixpkgsLibPath}";
-+      preCheck = initNix;
-       postCheck = ''
-         cargo fmt --check
-         cargo clippy -- -D warnings
++      # Tests the tool on the current Nixpkgs tree, this is a good sanity check
++      passthru.tests.nixpkgs = runCommand "test-nixpkgs-check-by-name" {
++        nativeBuildInputs = [
++          package
++          nix
++        ];
++        nixpkgsPath = lib.cleanSource ../../..;
++      } ''
++        ${initNix}
++        nixpkgs-check-by-name --base "$nixpkgsPath" "$nixpkgsPath"
++        touch $out
++      '';
+     };
+ in
+ package

@@ -1,53 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uchecker: init at 0.1.2
-Date: Tue, 16 Jan 2024 21:27:37 +0000
-Message-ID: <281401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uchecker: init at 0.1.2
+Date: Tue, 16 Jan 2024 21:27:38 +0000
+Message-ID: <281401.patch.4d1d4646186c@nixpkgs.nixlore.dev>
+In-Reply-To: <281401@nixpkgs.nixlore.dev>
+References: <281401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281401/commits/4d1d4646186c0314eb4e59faf12b4f35c609f765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 A simple tool to detect outdated shared libraries still linked to processes in memory
 
 https://github.com/cloudlinux/kcare-uchecker
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/uc/uchecker/package.nix | 49 ++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/uc/uchecker/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281401
-base-commit: ac1638d014fdb76df76d15a6deee8687635f34a8
+diff --git a/pkgs/by-name/uc/uchecker/package.nix b/pkgs/by-name/uc/uchecker/package.nix
+new file mode 100644
+index 000000000000..a4746a1e0dfd
+--- /dev/null
++++ b/pkgs/by-name/uc/uchecker/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, python3
++, fetchFromGitHub
++, fetchpatch
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "uchecker";
++  version = "0.1.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "cloudlinux";
++    repo = "kcare-uchecker";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-SST143oi0O9PcJbw4nxHwHNY6HkIGi1WMBzveUYVhJs=";
++  };
++
++  patches = [
++    # Switch to poetry-core, https://github.com/cloudlinux/kcare-uchecker/pull/52
++    (fetchpatch {
++      name = "switch-poetry-core.patch";
++      url = "https://github.com/cloudlinux/kcare-uchecker/commit/d7d5ab75efa6a355b3dd3190c1edbaba8110c885.patch";
++      hash = "sha256-YPPw6M7MGN8nguAvAwjmz0VEYm0RD98ZkoVIq9SP3sA=";
++    })
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "uchecker"
++  ];
++
++  meta = with lib; {
++    description = "A simple tool to detect outdated shared libraries";
++    homepage = "https://github.com/cloudlinux/kcare-uchecker";
++    changelog = "https://github.com/cloudlinux/kcare-uchecker/releases/tag/v${version}";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "uchecker";
++  };
++}

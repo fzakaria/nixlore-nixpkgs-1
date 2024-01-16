@@ -1,49 +1,57 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum: 4.4.6 -> 4.5.0
-Date: Tue, 16 Jan 2024 21:11:34 +0000
-Message-ID: <281398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] electrum: 4.4.6 -> 4.5.0
+Date: Tue, 16 Jan 2024 21:11:35 +0000
+Message-ID: <281398.patch.84f815170f67@nixpkgs.nixlore.dev>
+In-Reply-To: <281398@nixpkgs.nixlore.dev>
+References: <281398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281398/commits/84f815170f6761af5aacbf43c783fb226488fffa
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- version update - https://github.com/spesmilo/electrum/blob/master/RELEASE-NOTES
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/electrum/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281398
-base-commit: ac1638d014fdb76df76d15a6deee8687635f34a8
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index 65fb5c0171f0..be66116abaf7 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -12,7 +12,7 @@
+ }:
+ 
+ let
+-  version = "4.4.6";
++  version = "4.5.0";
+ 
+   libsecp256k1_name =
+     if stdenv.isLinux then "libsecp256k1.so.{v}"
+@@ -29,7 +29,7 @@ let
+     owner = "spesmilo";
+     repo = "electrum";
+     rev = version;
+-    sha256 = "sha256-nd435CgF0a6JOni/OXcxkciVCR1aQqzfGfDSg1gPQ8Q=";
++    sha256 = "sha256-IEKuHUlH+dg+8w+n7XV7hdDOPOFZ/lpUsIlYldwR44Y=";
+ 
+     postFetch = ''
+       mv $out ./all
+@@ -45,7 +45,7 @@ python3.pkgs.buildPythonApplication {
+ 
+   src = fetchurl {
+     url = "https://download.electrum.org/${version}/Electrum-${version}.tar.gz";
+-    sha256 = "sha256-BxxC1xVKToUjgBo4mEeK9Tdhbd/+doHcTTJsXDtaELg=";
++    sha256 = "sha256-s4FH8FtPg4wepU/5XI062dAN9fCYR1xJGwrxftCSKzw=";
+   };
+ 
+   postUnpack = ''
+@@ -73,6 +73,7 @@ python3.pkgs.buildPythonApplication {
+     requests
+     tlslite-ng
+     certifi
++    jsonpatch
+     # plugins
+     btchip-python
+     ledger-bitcoin

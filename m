@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioridwell: 2023.12.0 -> 2024.01.0
-Date: Tue, 16 Jan 2024 09:13:33 +0000
-Message-ID: <281285.c1893340654@nixpkgs.nixlore.dev>
-In-Reply-To: <281285@nixpkgs.nixlore.dev>
-References: <281285@nixpkgs.nixlore.dev>
+Subject: Re: plocate prints results twice with default configuration
+Date: Tue, 16 Jan 2024 09:14:42 +0000
+Message-ID: <281271.c1893342462@nixpkgs.nixlore.dev>
+In-Reply-To: <281271@nixpkgs.nixlore.dev>
+References: <281271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281285#issuecomment-1893340654
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281271#issuecomment-1893342462
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281285` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python311Packages.aioridwell
-- python311Packages.aioridwell.dist
+Sounds to me like an upstream issue. Can you write a mail to the upstream maintainer? https://git.sesse.net/?p=plocate;a=blob;f=README;h=2a8625aacbc31383cebf7a797b6a7876b15f3850;hb=HEAD#l40

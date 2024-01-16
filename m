@@ -1,22 +1,15 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalpel: init at 2.1
-Date: Tue, 16 Jan 2024 12:30:55 +0000
-Message-ID: <278750.c1893649833@nixpkgs.nixlore.dev>
-In-Reply-To: <278750@nixpkgs.nixlore.dev>
-References: <278750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome: don't include gnome-themes-extra by default
+Date: Tue, 16 Jan 2024 12:39:59 +0000
+Message-ID: <278941.c1893662901@nixpkgs.nixlore.dev>
+In-Reply-To: <278941@nixpkgs.nixlore.dev>
+References: <278941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278750#issuecomment-1893649833
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278941#issuecomment-1893662901
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> missed that the darwin build is failing. need to add `CXXFLAGS=-std=c++14 -Wno-error=reserved-user-defined-literal` but the `configureFlags` doesn't allow spaces, but the env var does so i guess back to
-> 
-> `env.CXXFLAGS = "-std=c++14 -Wno-error=reserved-user-defined-literal";`
-> 
-> which will build on x64 darwin. sorry about that.
-> x64 darwin build is failing
-
-@a-n-n-a-l-e-e No worries, should be good now. Thanks.
+Then that sounds like an insufficient heuristic in those programs. (I guess they detect if GTK theme ends with `-dark`.) The proper method would be checking the [x-d-p settings portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.Settings.html#description). Or if the portal is not available, they could try looking at [`gtk-application-prefer-dark-theme` setting](https://docs.gtk.org/gtk3/property.Settings.gtk-application-prefer-dark-theme.html) (make sure you have both of those [set properly](https://wiki.archlinux.org/title/GTK#Dark_theme_variant)).

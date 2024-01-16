@@ -1,27 +1,21 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdt-language-server: 1.26.0 -> 1.31.0, use upstream wrapper
-Date: Tue, 16 Jan 2024 18:30:43 +0000
-Message-ID: <279285.rc1453836325@nixpkgs.nixlore.dev>
-In-Reply-To: <279285.rc1452848561@nixpkgs.nixlore.dev>
-References: <279285@nixpkgs.nixlore.dev> <279285.rc1452848561@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 18:31:56 +0000
+Message-ID: <279285.c1894302826@nixpkgs.nixlore.dev>
+In-Reply-To: <279285@nixpkgs.nixlore.dev>
+References: <279285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#discussion_r1453836325
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279285#issuecomment-1894302826
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/language-servers/jdt-language-server/default.nix b/pkgs/development/tools/language-servers/jdt-language-server/default.nix
-> @@ -1,102 +1,56 @@
-> [...]
-> -  nativeBuildInputs = [
-> -    makeWrapper
-> -  ];
-> +  postPatch = ''
-> +    # We store the plugins, config, and features folder in different locations
-> +    # than in the original package.
-> +    substituteInPlace bin/jdtls.py \
-> +      --replace "jdtls_base_path = Path(__file__).parent.parent" "jdtls_base_path = Path(\"$out/share/java/jdtls/\")"
+> You could write a wrapper that converts `JAVA_OPTS` to `--jvm-arg`, and if that is the only incompatible change, then that would make it a seamless change for users.
 
-Ah right, thanks!
+I do want to balance how much we modify the script as well though, I'm not sure how much we want to modify things since that becomes extra burden for us. In the same vein, simply adding `jdk` to the end of `PATH` might be better than patching the wrapper, since its easier and more flexible for the user.
+
+Perhaps, it would be even better if we just kept the package as is, and just noted the breaking changes in the release notes, to keep the behavior of `jdtls` executable the same as upstream.
+
+PS, no idea why the action checks are failing..

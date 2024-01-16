@@ -1,21 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] formatjson5: init at 0.2.6
-Date: Tue, 16 Jan 2024 20:06:46 +0000
-Message-ID: <278690.r1824870976@nixpkgs.nixlore.dev>
-In-Reply-To: <278690@nixpkgs.nixlore.dev>
-References: <278690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
+Date: Tue, 16 Jan 2024 20:25:37 +0000
+Message-ID: <278784.rc1453986906@nixpkgs.nixlore.dev>
+In-Reply-To: <278784.rc1453925396@nixpkgs.nixlore.dev>
+References: <278784@nixpkgs.nixlore.dev> <278784.rc1453925396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278690#pullrequestreview-1824870976
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278784#discussion_r1453986906
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -36625,7 +36625,6 @@ with pkgs;
+>    xdg-desktop-portal-gtk = callPackage ../development/libraries/xdg-desktop-portal-gtk { };
+>  
+>    xdg-desktop-portal-hyprland = callPackage ../applications/window-managers/hyprwm/xdg-desktop-portal-hyprland {
+> -    stdenv = gcc13Stdenv;
 
-The CI issue is something global: https://github.com/NixOS/nixpkgs/pull/281363
-
-For the rest, this can be merged once the last darwin build succeed.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+no problem, reverted.

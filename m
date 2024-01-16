@@ -1,42 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.asn1tools: disable failing tests
-Date: Tue, 16 Jan 2024 11:49:36 +0000
-Message-ID: <281313.c1893587641@nixpkgs.nixlore.dev>
-In-Reply-To: <281313@nixpkgs.nixlore.dev>
-References: <281313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: 0.4.4 -> 1.5.0
+Date: Tue, 16 Jan 2024 11:51:10 +0000
+Message-ID: <281279.r1823152799@nixpkgs.nixlore.dev>
+In-Reply-To: <281279@nixpkgs.nixlore.dev>
+References: <281279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281313#issuecomment-1893587641
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281279#pullrequestreview-1823152799
+X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages failed to build:
-
-- crackmapexec
-- crackmapexec.dist
-- netexec
-- netexec.dist
-
-  17 packages built:
-
-- asn1editor
-- asn1editor.dist
-- echidna
-- python311Packages.aardwolf
-- python311Packages.aardwolf.dist
-- python311Packages.asn1tools
-- python311Packages.asn1tools.dist
-- python311Packages.eth-account
-- python311Packages.eth-account.dist
-- python311Packages.eth-keyfile
-- python311Packages.eth-keyfile.dist
-- python311Packages.eth-keys
-- python311Packages.eth-keys.dist
-- slither-analyzer (python311Packages.slither-analyzer)
-- slither-analyzer.dist (python311Packages.slither-analyzer.dist)
-- python311Packages.web3
-- python311Packages.web3.dist
+Changes look good to me so far. Let's wait and see what OfBorg has to say about it.

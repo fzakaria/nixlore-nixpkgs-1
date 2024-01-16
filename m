@@ -1,54 +1,52 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] clash-{nyanpasu,verge-rev}: init
-Date: Tue, 16 Jan 2024 16:42:28 +0000
-Message-ID: <281360@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixos/clash-verge: add cfg.package
+Date: Tue, 16 Jan 2024 16:42:29 +0000
+Message-ID: <281360.patch.0a5801395a69@nixpkgs.nixlore.dev>
+In-Reply-To: <281360@nixpkgs.nixlore.dev>
+References: <281360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360/commits/0a5801395a69ae214be3faf5fc67e2a866ea4117
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-clash-nyanpasu: init at 1.4.5
-clash-verge-rev: init at 1.5.4
-
-These are two clash-verge forks.
-
-My first two package in nixpkgs, please tell if anything need to be changed. :-)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/clash-verge.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281360
-base-commit: d40e866b1f98698d454dad8f592fe7616ff705a4
+diff --git a/nixos/modules/programs/clash-verge.nix b/nixos/modules/programs/clash-verge.nix
+index 57a1c0377edb..e1afafa7cadc 100644
+--- a/nixos/modules/programs/clash-verge.nix
++++ b/nixos/modules/programs/clash-verge.nix
+@@ -3,6 +3,7 @@
+ {
+   options.programs.clash-verge = {
+     enable = lib.mkEnableOption (lib.mdDoc "Clash Verge");
++    package = lib.mkPackageOption pkgs "clash-verge" {};
+     autoStart = lib.mkEnableOption (lib.mdDoc "Clash Verge auto launch");
+     tunMode = lib.mkEnableOption (lib.mdDoc "Clash Verge TUN mode");
+   };
+@@ -14,10 +15,10 @@
+     lib.mkIf cfg.enable {
+ 
+       environment.systemPackages = [
+-        pkgs.clash-verge
++        cfg.package
+         (lib.mkIf cfg.autoStart (pkgs.makeAutostartItem {
+           name = "clash-verge";
+-          package = pkgs.clash-verge;
++          package = cfg.package;
+         }))
+       ];
+ 
+@@ -25,7 +26,7 @@
+         owner = "root";
+         group = "root";
+         capabilities = "cap_net_bind_service,cap_net_admin=+ep";
+-        source = "${lib.getExe pkgs.clash-verge}";
++        source = "${lib.getExe cfg.package}";
+       };
+     };
+ 

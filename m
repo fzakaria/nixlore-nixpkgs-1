@@ -1,17 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 16 Jan 2024 14:47:29 +0000
-Message-ID: <273641.r1823641737@nixpkgs.nixlore.dev>
-In-Reply-To: <273641@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: Remove recursivePthLoader from Python wrapper
+Date: Tue, 16 Jan 2024 15:24:30 +0000
+Message-ID: <273673.r1823770153@nixpkgs.nixlore.dev>
+In-Reply-To: <273673@nixpkgs.nixlore.dev>
+References: <273673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#pullrequestreview-1823641737
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273673#pullrequestreview-1823770153
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

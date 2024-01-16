@@ -1,19 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pycuda: 2023.1 -> 2024.1
-Date: Tue, 16 Jan 2024 20:47:27 +0000
-Message-ID: <278544.r1824964157@nixpkgs.nixlore.dev>
-In-Reply-To: <278544@nixpkgs.nixlore.dev>
-References: <278544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] licensee: 9.16.0 -> 9.16.1
+Date: Tue, 16 Jan 2024 20:49:55 +0000
+Message-ID: <278241.merged.1705438195@nixpkgs.nixlore.dev>
+In-Reply-To: <278241@nixpkgs.nixlore.dev>
+References: <278241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278544#pullrequestreview-1824964157
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278241
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Simple version bump.
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Merged into master as 82f177603566265d6d37218e40110378e101f10c.

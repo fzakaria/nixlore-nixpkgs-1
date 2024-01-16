@@ -1,49 +1,85 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql-shell-innovation: 8.2.1 -> 8.3.0
-Date: Tue, 16 Jan 2024 12:13:23 +0000
-Message-ID: <281321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql-shell-innovation: 8.2.1 -> 8.3.0
+Date: Tue, 16 Jan 2024 12:13:24 +0000
+Message-ID: <281321.patch.67d15b0c0940@nixpkgs.nixlore.dev>
+In-Reply-To: <281321@nixpkgs.nixlore.dev>
+References: <281321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281321/commits/67d15b0c094055134fa0cf8023b3bfd335f3b320
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://dev.mysql.com/doc/relnotes/mysql-shell/8.3/en/news-8-3-0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/mysql-shell/innovation.nix | 12 +++++-------
+ pkgs/top-level/all-packages.nix                   |  1 -
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281321
-base-commit: 0a4f48c0cc4042545bb91f3add125f21be7c292f
+diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
+index 6104aadf0492..0755b2271c03 100644
+--- a/pkgs/development/tools/mysql-shell/innovation.nix
++++ b/pkgs/development/tools/mysql-shell/innovation.nix
+@@ -16,7 +16,6 @@
+ , libssh
+ , zstd
+ , lz4
+-, boost
+ , readline
+ , libtirpc
+ , rpcsvc-proto
+@@ -35,8 +34,8 @@
+ let
+   pythonDeps = with python3.pkgs; [ certifi paramiko pyyaml ];
+ 
+-  mysqlShellVersion = "8.2.1";
+-  mysqlServerVersion = "8.2.0";
++  mysqlShellVersion = "8.3.0";
++  mysqlServerVersion = "8.3.0";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql-shell-innovation";
+@@ -45,11 +44,11 @@ stdenv.mkDerivation (finalAttrs: {
+   srcs = [
+     (fetchurl {
+       url = "https://cdn.mysql.com//Downloads/MySQL-${lib.versions.majorMinor mysqlServerVersion}/mysql-${mysqlServerVersion}.tar.gz";
+-      hash = "sha256-itPj8cWuIVS+Y4rPVW6JgfcC0FKsxZV+d23xciwhGXk=";
++      hash = "sha256-HyFJWgt6grJKRT1S4hU6gUs8pwTsz5mXZtVFvOUvOG4=";
+     })
+     (fetchurl {
+       url = "https://cdn.mysql.com//Downloads/MySQL-Shell/mysql-shell-${finalAttrs.version}-src.tar.gz";
+-      hash = "sha256-m6WdFow28bxW52q+m8PniZCU/1Ej4secdPQi8GKlziE=";
++      hash = "sha256-O0j/gvS9fR/xp9plytjj249H7LY/+eyst1IsFpy318U=";
+     })
+   ];
+ 
+@@ -71,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.isDarwin [ cctools DarwinTools ];
+ 
+   buildInputs = [
+-    boost
+     curl
+     libedit
+     libssh
+@@ -98,7 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Build MySQL
+     echo "Building mysqlclient mysqlxclient"
+ 
+-    cmake -DWITH_BOOST=system -DWITH_SYSTEM_LIBS=ON -DWITH_ROUTER=OFF -DWITH_UNIT_TESTS=OFF \
++    cmake -DWITH_SYSTEM_LIBS=ON -DWITH_FIDO=system -DWITH_ROUTER=OFF -DWITH_UNIT_TESTS=OFF \
+       -DFORCE_UNSUPPORTED_COMPILER=1 -S ../mysql -B ../mysql/build
+ 
+     cmake --build ../mysql/build --parallel ''${NIX_BUILD_CORES:-1} --target mysqlclient mysqlxclient
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b34b0c865fcc..f75c587120dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1121,7 +1121,6 @@ with pkgs;
+     inherit (darwin) cctools DarwinTools;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
+     antlr = antlr4_10;
+-    boost = boost177; # Configure checks for specific version.
+     icu =  icu69;
+     protobuf = protobuf_21;
+   };

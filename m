@@ -1,31 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flet: fix out of the box experience
-Date: Tue, 16 Jan 2024 11:20:16 +0000
-Message-ID: <279936.c1893545868@nixpkgs.nixlore.dev>
-In-Reply-To: <279936@nixpkgs.nixlore.dev>
-References: <279936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.apfs: 0.3.5 -> 0.3.6
+Date: Tue, 16 Jan 2024 11:33:22 +0000
+Message-ID: <280040.c1893564671@nixpkgs.nixlore.dev>
+In-Reply-To: <280040@nixpkgs.nixlore.dev>
+References: <280040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#issuecomment-1893545868
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280040#issuecomment-1893564671
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages failed to build:
-
-- python311Packages.flet
-- python311Packages.flet.dist
-
-  8 packages built:
-
-- flet-client-flutter
-- flet-client-flutter.pubcache
-- python311Packages.flet-core
-- python311Packages.flet-core.dist
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python312Packages.flet-core
-- python312Packages.flet-core.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3282

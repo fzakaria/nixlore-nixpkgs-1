@@ -1,27 +1,28 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.impacket: enable tests
-Date: Tue, 16 Jan 2024 11:21:58 +0000
-Message-ID: <281309.c1893548196@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 11:22:02 +0000
+Message-ID: <281309.c1893548298@nixpkgs.nixlore.dev>
 In-Reply-To: <281309@nixpkgs.nixlore.dev>
 References: <281309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281309#issuecomment-1893548196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281309#issuecomment-1893548298
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281309` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 281309` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages failed to build:
+  5 packages failed to build:
 
 - crackmapexec
 - crackmapexec.dist
 - netexec
 - netexec.dist
+- social-engineer-toolkit
 
-  46 packages built:
+  43 packages built:
 
 - acltoolkit
 - acltoolkit.dist
@@ -51,8 +52,6 @@ Result of `nixpkgs-review pr 281309` run on aarch64-linux [1](https://github.com
 - python311Packages.lsassy.dist
 - python311Packages.masky
 - python311Packages.masky.dist
-- python311Packages.patator
-- python311Packages.patator.dist
 - python311Packages.pywerview
 - python311Packages.pywerview.dist
 - python312Packages.bloodhound-py
@@ -68,4 +67,3 @@ Result of `nixpkgs-review pr 281309` run on aarch64-linux [1](https://github.com
 - smbmap
 - smbmap.dist
 - smbscan
-- social-engineer-toolkit

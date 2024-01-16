@@ -1,18 +1,17 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepfilternet: init at 0.5.6
-Date: Tue, 16 Jan 2024 09:16:05 +0000
-Message-ID: <276460.c1893344641@nixpkgs.nixlore.dev>
-In-Reply-To: <276460@nixpkgs.nixlore.dev>
-References: <276460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: build minimal gdal version
+Date: Tue, 16 Jan 2024 09:22:06 +0000
+Message-ID: <276348.c1893354488@nixpkgs.nixlore.dev>
+In-Reply-To: <276348@nixpkgs.nixlore.dev>
+References: <276348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276460#issuecomment-1893344641
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276348#issuecomment-1893354488
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-easyeffects has an integration with DeepFilterNet based on the LADSPA plugin.
-Would be nice if the integration could be implemented in this PR as it should be pretty straightforward.
-The package probably only needs to be added to `buildInputs` like it was done for `rznnoise` & `speexdsp`:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/easyeffects/default.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/3

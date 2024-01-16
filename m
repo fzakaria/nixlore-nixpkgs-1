@@ -1,25 +1,53 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "PhilT" <PhilT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive: 2022-final -> 2023.202411
-Date: Tue, 16 Jan 2024 13:26:35 +0000
-Message-ID: <281054.rc1453426307@nixpkgs.nixlore.dev>
-In-Reply-To: <281054.rc1453420044@nixpkgs.nixlore.dev>
-References: <281054@nixpkgs.nixlore.dev> <281054.rc1453420044@nixpkgs.nixlore.dev>
+Subject: Re: gamemode is unable to change the processor scheduler
+Date: Tue, 16 Jan 2024 14:00:27 +0000
+Message-ID: <280976.c1893798880@nixpkgs.nixlore.dev>
+In-Reply-To: <280976@nixpkgs.nixlore.dev>
+References: <280976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281054#discussion_r1453426307
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280976#issuecomment-1893798880
+X-GitHub-Login: PhilT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -167,9 +174,8 @@ let
->      scheme-minimal = [ free gpl1Only gpl2 gpl2Plus knuth lgpl21 lppl1 lppl13c mit ofl publicDomain ];
->      scheme-small = [ asl20 cc-by-40 cc-by-sa-40 cc0 fdl13Only free gfl gpl1Only gpl2 gpl2Plus gpl3 gpl3Plus knuth
->        lgpl2 lgpl21 lppl1 lppl12 lppl13a lppl13c mit ofl publicDomain x11 ];
-> -    scheme-tetex = [ artistic1-cl8 asl20 bsd2 bsd3 cc-by-40 cc-by-sa-10 cc-by-sa-20 cc-by-sa-30 cc-by-sa-40 cc0
-> -      fdl13Only free gfl gpl1Only gpl2 gpl2Plus gpl3 gpl3Plus isc knuth lgpl2 lgpl21 lgpl3 lppl1 lppl12 lppl13a
-> -      lppl13c mit ofl publicDomain x11];
-> +    scheme-tetex = [ artistic1-cl8 asl20 bsd2 bsd3 cc-by-30 cc-by-40 cc-by-sa-10 cc-by-sa-20 cc-by-sa-30 cc-by-sa-40 cc0 fdl13Only free gfl gpl1Only
+This can also be verified with `gamemoded -t`:
 
-The correct list is printed out by `tests.texlive.licenses`.
+```
+: Loading config
+Loading config file [/nix/store/c9a9kpq0w0cq3j550iblb8r7jj3xpsrn-gamemode-1.8.1/share/gamemode/gamemode.ini]
+Loading config file [/etc/gamemode.ini]
+: Running tests
+
+:: Basic client tests
+:: Passed
+
+:: Dual client tests
+gamemode request succeeded and is active
+Quitting by request...
+:: Passed
+
+:: Gamemoderun and reaper thread tests
+...Waiting for child to quit...
+...Waiting for reaper thread (reaper_frequency set to 5 seconds)...
+:: Passed
+
+:: Supervisor tests
+:: Passed
+
+:: Feature tests
+::: Verifying CPU governor setting
+ERROR: Governor was not set to performance (was actually powersave)!
+::: Failed!
+::: Verifying Scripts
+::: Passed (no scripts configured to run)
+::: Verifying GPU Optimisations
+::: Passed (gpu optimisations not configured to run)
+::: Verifying renice
+::: Passed (no renice configured)
+::: Verifying ioprio
+::: Passed
+ERROR: :: Failed!
+: Tests Failed!
+```

@@ -1,43 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.aioridwell: 2023.12.0 -> 2024.01.0
-Date: Tue, 16 Jan 2024 08:40:12 +0000
-Message-ID: <281285.patch.c94d28727597@nixpkgs.nixlore.dev>
-In-Reply-To: <281285@nixpkgs.nixlore.dev>
-References: <281285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pyfritzhome: 0.6.9 -> 0.6.10
+Date: Tue, 16 Jan 2024 08:40:20 +0000
+Message-ID: <281286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281285/commits/c94d287275973297fed829784fad2fc9446e3abf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281286
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bachya/aioridwell/compare/refs/tags/2023.12.0...2024.01.0
+Diff: https://github.com/hthiery/python-fritzhome/compare/refs/tags/0.6.9...0.6.10
 
-Changelog: https://github.com/bachya/aioridwell/releases/tag/2024.01.0
+Changelog: https://github.com/hthiery/python-fritzhome/releases/tag/0.6.10
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/aioridwell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioridwell/default.nix b/pkgs/development/python-modules/aioridwell/default.nix
-index 63f14b199131..6598b42ed8bf 100644
---- a/pkgs/development/python-modules/aioridwell/default.nix
-+++ b/pkgs/development/python-modules/aioridwell/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioridwell";
--  version = "2023.12.0";
-+  version = "2024.01.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Lg5O9xwEEgGFIrQoS4r4EMmYDX3yAkcMwHNMHMhLapI=";
-+    hash = "sha256-B5k8uXDHq0U6fJVW8oy2sWUj5OIVGUfe9EtCjnIr3OE=";
-   };
- 
-   nativeBuildInputs = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281286
+base-commit: 64ada30bd5dd46b9142181b05ce18ba6889986c9

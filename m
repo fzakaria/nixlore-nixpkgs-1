@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sip: 6.8.0 -> 6.8.1
-Date: Tue, 16 Jan 2024 08:28:19 +0000
-Message-ID: <281180.c1893270066@nixpkgs.nixlore.dev>
-In-Reply-To: <281180@nixpkgs.nixlore.dev>
-References: <281180@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: komikku
+Date: Tue, 16 Jan 2024 08:33:04 +0000
+Message-ID: <281198.c1893276635@nixpkgs.nixlore.dev>
+In-Reply-To: <281198@nixpkgs.nixlore.dev>
+References: <281198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281180#issuecomment-1893270066
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281198#issuecomment-1893276635
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why not update to 6.8.2?
-
-@dotlambda , version 6.8.2 is not on PyPi (which is the source repo for this package).
+Seems to build now, I don't know what has changed since last night. Eitherway, closing.

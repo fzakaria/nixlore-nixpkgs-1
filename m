@@ -1,48 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifi-protect-backup: add aiolimiter
-Date: Tue, 16 Jan 2024 16:05:08 +0000
-Message-ID: <281353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifi-protect-backup: add aiolimiter
+Date: Tue, 16 Jan 2024 16:05:09 +0000
+Message-ID: <281353.patch.ecb201b99ee6@nixpkgs.nixlore.dev>
+In-Reply-To: <281353@nixpkgs.nixlore.dev>
+References: <281353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281353/commits/ecb201b99ee6ddac2869ea6e3a9e4d9e36105ec4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246494309)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/backup/unifi-protect-backup/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281353
-base-commit: b1ca453d65e164a8a05457c286742c78f333aba9
+diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
+index 8dacb4b4082a..1fdb8dabd3d4 100644
+--- a/pkgs/applications/backup/unifi-protect-backup/default.nix
++++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
+@@ -6,12 +6,11 @@
+ python3.pkgs.buildPythonApplication rec {
+   pname = "unifi-protect-backup";
+   version = "0.10.2";
+-
+-  format = "pyproject";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ep1cman";
+-    repo = pname;
++    repo = "unifi-protect-backup";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-EQCI7TkkOhDASMo5yKfAca/gB4ayyPOaDVK6WEaAIgc=";
+   };
+@@ -30,6 +29,7 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     aiocron
++    aiolimiter
+     aiorun
+     aiosqlite
+     apprise

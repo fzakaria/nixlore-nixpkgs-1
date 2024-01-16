@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "suhr" <suhr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: init at 0-unstable-2024-01-11
-Date: Tue, 16 Jan 2024 18:41:46 +0000
-Message-ID: <281025.r1824602972@nixpkgs.nixlore.dev>
-In-Reply-To: <281025@nixpkgs.nixlore.dev>
-References: <281025@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: reproc x86_64-linux
+Date: Tue, 16 Jan 2024 18:55:20 +0000
+Message-ID: <281051.c1894334652@nixpkgs.nixlore.dev>
+In-Reply-To: <281051@nixpkgs.nixlore.dev>
+References: <281051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281025#pullrequestreview-1824602972
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281051#issuecomment-1894334652
+X-GitHub-Login: suhr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from the below review items, this looks good!
+Wait, I did commit that package? Ah, it's a one of ZRythm deps.

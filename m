@@ -1,15 +1,27 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.orbax-checkpoint: init at 0.5.3
-Date: Mon, 15 Jan 2024 22:02:31 +0000
-Message-ID: <266467.r1822286830@nixpkgs.nixlore.dev>
-In-Reply-To: <266467@nixpkgs.nixlore.dev>
-References: <266467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-session: init at 0-unstable-2024-01-17
+Date: Tue, 16 Jan 2024 13:59:03 +0000
+Message-ID: <266339.rc1453466554@nixpkgs.nixlore.dev>
+In-Reply-To: <266339.rc1451746991@nixpkgs.nixlore.dev>
+References: <266339@nixpkgs.nixlore.dev> <266339.rc1451746991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#pullrequestreview-1822286830
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266339#discussion_r1453466554
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +  dbus,
+> +  rust,
+> +  stdenv,
+> +  xdg-desktop-portal-cosmic,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cosmic-session";
+> +  version = "0-unstable-2023-01-14";
+
+I would also assume `2024-01-12` instead of `2023` for the given commit.

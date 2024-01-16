@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tests.nixpkgs-check-by-name: Fix for aliases to packages in `pkgs/by-name` and better testing
-Date: Tue, 16 Jan 2024 20:59:52 +0000
-Message-ID: <281390.c1894503918@nixpkgs.nixlore.dev>
-In-Reply-To: <281390@nixpkgs.nixlore.dev>
-References: <281390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-by-name: Pin nixpkgs-check-by-name tool
+Date: Tue, 16 Jan 2024 20:59:53 +0000
+Message-ID: <281374.c1894503933@nixpkgs.nixlore.dev>
+In-Reply-To: <281374@nixpkgs.nixlore.dev>
+References: <281374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281390#issuecomment-1894503918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281374#issuecomment-1894503933
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

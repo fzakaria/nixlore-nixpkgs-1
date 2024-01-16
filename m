@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] Linux kernels 2024-01-12
-Date: Tue, 16 Jan 2024 14:37:35 +0000
-Message-ID: <280701.merged.1705415855@nixpkgs.nixlore.dev>
-In-Reply-To: <280701@nixpkgs.nixlore.dev>
-References: <280701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cook-cli: init at 0.7.1
+Date: Tue, 16 Jan 2024 14:46:44 +0000
+Message-ID: <280610.c1893894859@nixpkgs.nixlore.dev>
+In-Reply-To: <280610@nixpkgs.nixlore.dev>
+References: <280610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280701
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280610#issuecomment-1893894859
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a71bda335cbfebc8618efa9d92ec9841f0746236.
+Hi @Janik-Haag, thanks for the heads up.

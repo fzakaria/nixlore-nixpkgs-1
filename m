@@ -1,28 +1,31 @@
 From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: include file cosmic-greeter.toml in the package
-Date: Tue, 16 Jan 2024 18:30:27 +0000
-Message-ID: <280965.rc1453836030@nixpkgs.nixlore.dev>
-In-Reply-To: <280965.rc1451774938@nixpkgs.nixlore.dev>
-References: <280965@nixpkgs.nixlore.dev> <280965.rc1451774938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-protocols: init at 0-unstable-2024-01-11
+Date: Tue, 16 Jan 2024 18:39:42 +0000
+Message-ID: <281025.rc1453847190@nixpkgs.nixlore.dev>
+In-Reply-To: <281025.patch.a42d93aa85eb@nixpkgs.nixlore.dev>
+References: <281025@nixpkgs.nixlore.dev> <281025.patch.a42d93aa85eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280965#discussion_r1453836030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281025#discussion_r1453847190
 X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -48,6 +48,10 @@ rustPlatform.buildRustPackage rec {
->      "target/${rust.lib.toRustTargetSpecShort stdenv.hostPlatform}/release/cosmic-greeter"
->    ];
->  
-> +  postInstall = ''
-> +    install -m644 -D cosmic-greeter.toml $out/etc/greetd/cosmic-greeter.toml
+> diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = pname;
+> +    rev = "e65fa5e2bb47e51656221657049bd3f88ae9dae5";
+> +    hash = "sha256-vj7Wm1uJ5ULvGNEwKznNhujCZQiuntsWMyKQbIVaO/Q=";
+> +  };
+> +
+> +  makeFlags = [ "PREFIX=${placeholder "out"}" ];
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ wayland ];
 
-Yeah this would be much better done by our NixOS module (WIP at #267099), I don't think there's much value in shipping the upstream greetd toml file (or the upstream systemd service)
+```suggestion
+  nativeBuildInputs = [ wayland-scanner ];
+```
 
-> Only disadvantage with pinning is, that it obviously introduces the additional dependency cage.
-> (In case a different compositor than cage is used)
-
-I wouldn't worry too much about that, if upstream only supports `cage` then there's no reason to not introduce the dependency
+`pkg-config` seems unused and `wayland`/`wayland-scanner` are only used as native build inputs, not as host build inputs

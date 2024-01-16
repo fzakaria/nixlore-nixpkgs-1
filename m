@@ -1,17 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.45 -> 3.1.46
-Date: Tue, 16 Jan 2024 05:05:07 +0000
-Message-ID: <281078.r1822529519@nixpkgs.nixlore.dev>
-In-Reply-To: <281078@nixpkgs.nixlore.dev>
-References: <281078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.vyper: refactor
+Date: Tue, 16 Jan 2024 08:45:26 +0000
+Message-ID: <281088.merged.1705394726@nixpkgs.nixlore.dev>
+In-Reply-To: <281088@nixpkgs.nixlore.dev>
+References: <281088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281078#pullrequestreview-1822529519
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think you should correct the commit message, as it has the wrong version number of the update.  Otherwise, good to go. :+1:
+Merged into master as a053b64e3e7f0fe6b46972147dc4ad6215aba36f.

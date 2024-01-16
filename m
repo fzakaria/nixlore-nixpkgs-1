@@ -1,76 +1,53 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.msat: init at 0.9.1
-Date: Tue, 16 Jan 2024 05:49:24 +0000
-Message-ID: <281270.patch.58487cd12eec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] msat: init at 0.9.1
+Date: Tue, 16 Jan 2024 05:49:25 +0000
+Message-ID: <281270.patch.c68707817b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <281270@nixpkgs.nixlore.dev>
 References: <281270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281270/commits/58487cd12eec365c1493e7c68402542cc12b7326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281270/commits/c68707817b0a172a1801d25f34801723ec0895bc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ae7eda48425372b3eabff0ef819dfc540826de5e)
+(cherry picked from commit 21fa6037537816946986a5db1ed0e1214f94965c)
 ---
- .../ocaml-modules/msat/default.nix            | 36 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/msat/default.nix
+ pkgs/applications/science/logic/msat/default.nix | 13 +++++++++++++
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/applications/science/logic/msat/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/msat/default.nix b/pkgs/development/ocaml-modules/msat/default.nix
+diff --git a/pkgs/applications/science/logic/msat/default.nix b/pkgs/applications/science/logic/msat/default.nix
 new file mode 100644
-index 000000000000..d5893dc55e04
+index 000000000000..dc2b1a221199
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/msat/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, fetchFromGitHub, buildDunePackage
-+, iter
-+, containers
-+, mdx
-+}:
++++ b/pkgs/applications/science/logic/msat/default.nix
+@@ -0,0 +1,13 @@
++{ lib, ocamlPackages }:
 +
-+buildDunePackage rec {
-+  pname = "msat";
-+  version = "0.9.1";
++with ocamlPackages; buildDunePackage {
++  pname = "msat-bin";
 +
-+  src = fetchFromGitHub {
-+    owner = "Gbury";
-+    repo = "mSAT";
-+    rev = "v${version}";
-+    hash = "sha256-ER7ZUejW+Zy3l2HIoFDYbR8iaKMvLZWaeWrOAAYXjG4=";
-+  };
++  inherit (msat) version src;
 +
-+  propagatedBuildInputs = [
-+    iter
-+  ];
++  buildInputs = [ camlzip containers msat ];
 +
-+  postPatch = ''
-+    substituteInPlace dune --replace mdx ocaml-mdx
-+  '';
-+
-+  doCheck = true;
-+  checkInputs = [ containers ];
-+  nativeCheckInputs = [ mdx.bin ];
-+
-+  meta = {
-+    description = "A modular sat/smt solver with proof output.";
-+    homepage = "https://gbury.github.io/mSAT/";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.vbgl ];
++  meta = msat.meta // {
++    description = "SAT solver binary based on the msat library";
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 38edce4a3261..e36b9fe37455 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1171,6 +1171,8 @@ let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 647ebb550048..42b5b077265d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39706,6 +39706,8 @@ with pkgs;
  
-     mrmime = callPackage ../development/ocaml-modules/mrmime { };
+   monosat = callPackage ../applications/science/logic/monosat { };
  
-+    msat = callPackage ../development/ocaml-modules/msat { };
++  msat = callPackage ../applications/science/logic/msat { };
 +
-     mtime_1 =  callPackage ../development/ocaml-modules/mtime/1_x.nix { };
-     mtime =  callPackage ../development/ocaml-modules/mtime { };
+   nusmv = callPackage ../applications/science/logic/nusmv { };
  
+   nuXmv = callPackage ../applications/science/logic/nuXmv { };

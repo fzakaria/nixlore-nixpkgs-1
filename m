@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu: 5.0-19870 -> 5.0-20347
-Date: Tue, 16 Jan 2024 06:34:53 +0000
-Message-ID: <279439.rc1452980617@nixpkgs.nixlore.dev>
-In-Reply-To: <279439.patch.7d8120a72eef@nixpkgs.nixlore.dev>
-References: <279439@nixpkgs.nixlore.dev> <279439.patch.7d8120a72eef@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapserver: fix build with libxml2 2.12
+Date: Tue, 16 Jan 2024 09:22:00 +0000
+Message-ID: <279418.c1893354336@nixpkgs.nixlore.dev>
+In-Reply-To: <279418@nixpkgs.nixlore.dev>
+References: <279418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279439#discussion_r1452980617
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279418#issuecomment-1893354336
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/dolphin-emu/default.nix b/pkgs/applications/emulators/dolphin-emu/default.nix
-> @@ -57,21 +57,17 @@
-> [...]
-> +  version = "5.0-20347";
->  
->    src = fetchFromGitHub {
->      owner = "dolphin-emu";
->      repo = "dolphin";
-> -    rev = "032c77b462a220016f23c5079e71bb23e0ad2adf";
-> -    sha256 = "sha256-TgRattksYsMGcbfu4T5mCFO9BkkHRX0NswFxGwZWjEw=";
-> +    rev = "dc0814ae4622313d513468bdc377ee9c031de199";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-how do you match a version to a rev?
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/3

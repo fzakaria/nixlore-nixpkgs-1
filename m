@@ -1,19 +1,31 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] auto-multiple-choice: use absolute paths instead of "portable" strategy
-Date: Tue, 16 Jan 2024 13:53:13 +0000
-Message-ID: <281217.c1893786587@nixpkgs.nixlore.dev>
-In-Reply-To: <281217@nixpkgs.nixlore.dev>
-References: <281217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
+Date: Tue, 16 Jan 2024 13:56:58 +0000
+Message-ID: <281161.rc1453463945@nixpkgs.nixlore.dev>
+In-Reply-To: <281161.rc1452783857@nixpkgs.nixlore.dev>
+References: <281161@nixpkgs.nixlore.dev> <281161.rc1452783857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281217#issuecomment-1893786587
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#discussion_r1453463945
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW. I've just finished a full exam with AMC from this PR and everything worked as I'm used to. I used NixOS for that.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -264,6 +266,24 @@ rec {
+> [...]
+> +      #   dependencies, all the way up to the bootstrap binaries.
+> +      # drvPath was traditionally a DrvDeep dependency, which makes it unsuitable
+> +      # for many use cases, including usage from a well-behaved Nix CLI.
+> +      # - `nix build foo.drvPath` _should_ mean: realise all those 25+ GB!
+> +      # - `nix build foo.derivation` does not realise anything, because it only
+> +      #   needs to instantiate a normal `.drv` closure, and that already constitutes
+> +      #   a valid store path.
+> +      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
 
-I also did more testing on non-NixOS systems. Without this change, AMC does not run at all. With this PR, it runs (shows GUI). Unfortunately, some operations such as generation of PDFs with questions require AMC to be in $PATH. So running AMC via e.g. `nix run github:wentasah/nixpkgs/amc-fix-lib#auto-multiple-choice` is not sufficient. One needs to install AMC with `nix profile install` or similar. And then, there is still risk of mixing AMC from Nix with native distro's AMC. Another "problem" is that AMC from Nix still uses many things from outside of Nix (LaTeX, fonts) so determinism is not fully guaranteed.
+> confusing.
 
-Anyway, even thought the PR is not perfect, it makes AMC work definitely better than it was before.
+Maybe it's because we are late to define _package attribute set_, which should take the place of some of the usage of _derivation_.
+
+Good thing the Nix team decided to go ahead with [a definition of package attribute set](https://github.com/NixOS/nix/pull/9762/files) yesterday. It may take some time for that to seep through, until we have RFC 92 (dynamic derivations) or multi-derivation packages as a forcing function.

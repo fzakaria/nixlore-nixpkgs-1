@@ -1,29 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Tue, 16 Jan 2024 14:11:15 +0000
-Message-ID: <281161.rc1453483369@nixpkgs.nixlore.dev>
-In-Reply-To: <281161.rc1452783857@nixpkgs.nixlore.dev>
-References: <281161@nixpkgs.nixlore.dev> <281161.rc1452783857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wyoming: 1.4.0 -> 1.4.2
+Date: Tue, 16 Jan 2024 14:14:15 +0000
+Message-ID: <281247.r1823523927@nixpkgs.nixlore.dev>
+In-Reply-To: <281247@nixpkgs.nixlore.dev>
+References: <281247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#discussion_r1453483369
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281247#pullrequestreview-1823523927
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -264,6 +266,24 @@ rec {
-> [...]
-> +      #   dependencies, all the way up to the bootstrap binaries.
-> +      # drvPath was traditionally a DrvDeep dependency, which makes it unsuitable
-> +      # for many use cases, including usage from a well-behaved Nix CLI.
-> +      # - `nix build foo.drvPath` _should_ mean: realise all those 25+ GB!
-> +      # - `nix build foo.derivation` does not realise anything, because it only
-> +      #   needs to instantiate a normal `.drv` closure, and that already constitutes
-> +      #   a valid store path.
-> +      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
+Changes requested.
 
-`derivation.path` sounds better
+You still need to change the commit message to `python3Packages.wyoming: 1.4.0 -> 1.4.2` (see https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
 
-I guess "path" generally might've been a bit confusing, since it's not actually a _path value type_ being returned, but rather a path in a _string_. But I'm not sure if that distinction is important here.
+It seems that `wyoming-openwakeword` and `wyoming-faster-whisper` are broken because of dependency issues of the library (@mweinelt as you're maintainer of those, if you don't know already :) ), but they're already broken on `master`.

@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyfritzhome: 0.6.9 -> 0.6.10
-Date: Tue, 16 Jan 2024 14:36:30 +0000
-Message-ID: <281286.merged.1705415790@nixpkgs.nixlore.dev>
-In-Reply-To: <281286@nixpkgs.nixlore.dev>
-References: <281286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edusong: http -> https
+Date: Tue, 16 Jan 2024 14:36:32 +0000
+Message-ID: <281324.r1823603330@nixpkgs.nixlore.dev>
+In-Reply-To: <281324@nixpkgs.nixlore.dev>
+References: <281324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281286
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281324#pullrequestreview-1823603330
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f94fdc72c8406e1b3f33e8fcda14339825d235d.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

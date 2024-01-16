@@ -1,27 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/oauth2_proxy_nginx: allow placing the login page itself under a separate domain
-Date: Mon, 15 Jan 2024 22:10:19 +0000
-Message-ID: <273234.rc1452770311@nixpkgs.nixlore.dev>
-In-Reply-To: <273234.rc1452769765@nixpkgs.nixlore.dev>
-References: <273234@nixpkgs.nixlore.dev> <273234.rc1452769765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 18.26.1 -> 19.6.0
+Date: Tue, 16 Jan 2024 05:31:12 +0000
+Message-ID: <273191.c1893096189@nixpkgs.nixlore.dev>
+In-Reply-To: <273191@nixpkgs.nixlore.dev>
+References: <273191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273234#discussion_r1452770311
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273191#issuecomment-1893096189
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/oauth2_proxy_nginx.nix b/nixos/modules/services/security/oauth2_proxy_nginx.nix
-> @@ -13,6 +13,19 @@ in
-> [...]
-> +    domain = mkOption {
-> +      type = types.str;
-> +      default = lib.head cfg.virtualHosts;
-> +      defaultText = literalExpression "lib.head config.services.oauth2_proxy.nginx.virtualHosts";
-> +      description = lib.mdDoc ''
-> +        The domain under which the oauth2_proxy will be accesible and the path of cookies are set to.
-> +        If oauth2-proxy is configured with `cookie.domain` or multiple virtualHosts that are not on the same domain,
-> +        this setting must be set to ensure back-redirects are working properly.
-
-I think this description will benefit from `{option}` notation.
+side note, wow the maintenance toll of reproducibly downloading things. Is there not a bot to update hashes and then revert if it breaks a test and alert a maintainer? I was thinking I would try to update the hash but then I was linked to this pull so clearly it wouldnt be helpful if I did it now XD

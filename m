@@ -1,28 +1,32 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] check-by-name: Fix CI, update contributor docs, remove legacy script
-Date: Tue, 16 Jan 2024 22:41:25 +0000
-Message-ID: <281412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] check-by-name: Fix CI
+Date: Tue, 16 Jan 2024 22:41:26 +0000
+Message-ID: <281412.patch.50d57f623671@nixpkgs.nixlore.dev>
+In-Reply-To: <281412@nixpkgs.nixlore.dev>
+References: <281412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281412/commits/50d57f623671afd2ecd4180b928a4e44cbabe399
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fixes a CI problem I missed in https://github.com/NixOS/nixpkgs/pull/281407
-- Updates the contributor docs and some comments for the `pkgs/by-name` checks. This was missed in https://github.com/NixOS/nixpkgs/pull/281374
-- Removes a legacy script not necessary anymore after https://github.com/NixOS/nixpkgs/pull/281407
-
+Wasn't detected in https://github.com/NixOS/nixpkgs/pull/281407
 ---
+ .github/workflows/check-by-name.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281412
-base-commit: 0f6090448ac739cfa7ad70ca1e4c300e9a4e9e24
+diff --git a/.github/workflows/check-by-name.yml b/.github/workflows/check-by-name.yml
+index ca2a95a2198c..983b10e4cd40 100644
+--- a/.github/workflows/check-by-name.yml
++++ b/.github/workflows/check-by-name.yml
+@@ -94,7 +94,7 @@ jobs:
+       - name: Fetching the pinned tool
+         run: |
+           # Get the direct /nix/store path from the pin to avoid having to evaluate Nixpkgs
+-          toolPath=$(jq -r .ci-path pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json)
++          toolPath=$(jq -r '."ci-path"' pkgs/test/nixpkgs-check-by-name/scripts/pinned-tool.json)
+           # This asks the substituter for the path, which should be there because Hydra will have pre-built and pushed it
+           nix-store --realise "$toolPath" --add-root result
+       - name: Running nixpkgs-check-by-name

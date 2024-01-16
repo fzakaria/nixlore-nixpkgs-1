@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-gvm: 23.12.0 -> 24.1.0
-Date: Tue, 16 Jan 2024 09:41:04 +0000
-Message-ID: <280583.c1893385292@nixpkgs.nixlore.dev>
-In-Reply-To: <280583@nixpkgs.nixlore.dev>
-References: <280583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dogpile-cache: 1.2.2 -> 1.3.0
+Date: Tue, 16 Jan 2024 10:36:39 +0000
+Message-ID: <280879.r1823024647@nixpkgs.nixlore.dev>
+In-Reply-To: <280879@nixpkgs.nixlore.dev>
+References: <280879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280583#issuecomment-1893385292
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280879#pullrequestreview-1823024647
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280583` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- faraday-agent-dispatcher
-- faraday-agent-dispatcher.dist
-- gvm-tools (python311Packages.gvm-tools)
-- gvm-tools.dist (python311Packages.gvm-tools.dist)
-- python311Packages.python-gvm
-- python311Packages.python-gvm.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

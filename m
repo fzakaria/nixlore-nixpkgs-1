@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sephii" <sephii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pdal: enable unit and package tests
-Date: Tue, 16 Jan 2024 09:21:59 +0000
-Message-ID: <275416.c1893354315@nixpkgs.nixlore.dev>
-In-Reply-To: <275416@nixpkgs.nixlore.dev>
-References: <275416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wagtail: relax django-taggit dependency
+Date: Tue, 16 Jan 2024 10:00:03 +0000
+Message-ID: <275356.c1893417317@nixpkgs.nixlore.dev>
+In-Reply-To: <275356@nixpkgs.nixlore.dev>
+References: <275356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275416#issuecomment-1893354315
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275356#issuecomment-1893417317
+X-GitHub-Login: sephii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+The build works on this PR branch but is indeed broken on master because of https://github.com/NixOS/nixpkgs/pull/271586 . [The `willow` upgrade](https://github.com/NixOS/nixpkgs/pull/271586/commits/f970c06ca8106f9c2c006863f08a18ffc8c40a63) broke the `wagtail-localize` and `wagtail` packages. I’ve added a patch to relax the Willow dependency as well and rebased on master. The build should now pass.
 
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/3
+Note the dependency [was fixed upstream](https://github.com/wagtail/wagtail/blob/0ec50f0d82aa0dec469871bb28343fff26e6c67d/setup.py#L33) on the main branch so this patch can be removed when the next Wagtail version will be released.

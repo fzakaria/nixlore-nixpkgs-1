@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 23.3.1 -> 23.3.2
-Date: Tue, 16 Jan 2024 04:34:33 +0000
-Message-ID: <277570.c1893056954@nixpkgs.nixlore.dev>
-In-Reply-To: <277570@nixpkgs.nixlore.dev>
-References: <277570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vips: 8.15.0 -> 8.15.1
+Date: Tue, 16 Jan 2024 08:49:54 +0000
+Message-ID: <277810.c1893300758@nixpkgs.nixlore.dev>
+In-Reply-To: <277810@nixpkgs.nixlore.dev>
+References: <277810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277570#issuecomment-1893056954
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277810#issuecomment-1893300758
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, 23.3.3 is in `nixos-unstable` channel already.
+tested OK.

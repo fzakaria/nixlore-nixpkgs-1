@@ -1,19 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst-preview: 0.9.2 -> 0.10.5
-Date: Tue, 16 Jan 2024 08:49:07 +0000
-Message-ID: <281245.r1822791391@nixpkgs.nixlore.dev>
-In-Reply-To: <281245@nixpkgs.nixlore.dev>
-References: <281245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flipr-api: 1.5.0 -> 1.5.1
+Date: Tue, 16 Jan 2024 08:54:59 +0000
+Message-ID: <281287.c1893308690@nixpkgs.nixlore.dev>
+In-Reply-To: <281287@nixpkgs.nixlore.dev>
+References: <281287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281245#pullrequestreview-1822791391
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281287#issuecomment-1893308690
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 281287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hello,
+  5 packages built:
 
-Thanks for this massive update! I left some comments, let me know if this is clear enough.
+- home-assistant-component-tests.flipr
+- python311Packages.flipr-api
+- python311Packages.flipr-api.dist
+- python312Packages.flipr-api
+- python312Packages.flipr-api.dist

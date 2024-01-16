@@ -1,30 +1,38 @@
 From: "Janik H." <janik@aq0.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] CODEOWNERS: add janik to octodns
-Date: Tue, 16 Jan 2024 23:13:23 +0000
-Message-ID: <281417.patch.0dc128c6fc4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] octodns: remove wheel
+Date: Tue, 16 Jan 2024 23:13:24 +0000
+Message-ID: <281417.patch.92833041e3e4@nixpkgs.nixlore.dev>
 In-Reply-To: <281417@nixpkgs.nixlore.dev>
 References: <281417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281417/commits/0dc128c6fc4b0e222212bde385be05a030ee5c2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281417/commits/92833041e3e47448f075fd00eea66240729a3377
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/CODEOWNERS | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/networking/octodns/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 01fa32e397c3..d2d2bbc9ae7f 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -220,6 +220,7 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /nixos/modules/services/networking/ntp @thoughtpolice
+diff --git a/pkgs/tools/networking/octodns/default.nix b/pkgs/tools/networking/octodns/default.nix
+index 21b554aaf063..4eedbaa0dedd 100644
+--- a/pkgs/tools/networking/octodns/default.nix
++++ b/pkgs/tools/networking/octodns/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , pythonOlder
+ , setuptools
+-, wheel
+ , pytestCheckHook
+ , dnspython
+ , fqdn
+@@ -31,7 +30,6 @@ buildPythonPackage rec {
  
- # Network
-+/pkgs/tools/networking/octodns @Janik-Haag
- /pkgs/tools/networking/kea/default.nix @mweinelt
- /pkgs/tools/networking/babeld/default.nix @mweinelt
- /nixos/modules/services/networking/babeld.nix @mweinelt
+   nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
+   propagatedBuildInputs = [

@@ -1,27 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.extendDerivation: Add derivation attribute
-Date: Tue, 16 Jan 2024 14:30:14 +0000
-Message-ID: <281161.rc1453509179@nixpkgs.nixlore.dev>
-In-Reply-To: <281161.rc1452783857@nixpkgs.nixlore.dev>
-References: <281161@nixpkgs.nixlore.dev> <281161.rc1452783857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.1.60 -> 3.1.62
+Date: Tue, 16 Jan 2024 14:30:43 +0000
+Message-ID: <281333.c1893863759@nixpkgs.nixlore.dev>
+In-Reply-To: <281333@nixpkgs.nixlore.dev>
+References: <281333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281161#discussion_r1453509179
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281333#issuecomment-1893863759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -264,6 +266,24 @@ rec {
-> [...]
-> +      #   dependencies, all the way up to the bootstrap binaries.
-> +      # drvPath was traditionally a DrvDeep dependency, which makes it unsuitable
-> +      # for many use cases, including usage from a well-behaved Nix CLI.
-> +      # - `nix build foo.drvPath` _should_ mean: realise all those 25+ GB!
-> +      # - `nix build foo.derivation` does not realise anything, because it only
-> +      #   needs to instantiate a normal `.drv` closure, and that already constitutes
-> +      #   a valid store path.
-> +      derivation = assert condition; drv.derivation or (builtins.unsafeDiscardOutputDependency drv.drvPath);
+Result of `nixpkgs-review pr 281333` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This sounds pretty good to me!
+  2 packages built:
+
+- checkov
+- checkov.dist

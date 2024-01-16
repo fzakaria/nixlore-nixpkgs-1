@@ -1,32 +1,17 @@
-From: "solidsnakedev" <solidsnakedev@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bun: 1.0.21 -> 1.0.22
-Date: Tue, 16 Jan 2024 00:27:18 +0000
-Message-ID: <279993.c1892906080@nixpkgs.nixlore.dev>
-In-Reply-To: <279993@nixpkgs.nixlore.dev>
-References: <279993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Tue, 16 Jan 2024 00:37:14 +0000
+Message-ID: <279927.rc1452822355@nixpkgs.nixlore.dev>
+In-Reply-To: <279927.rc1452815287@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev> <279927.rc1452815287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279993#issuecomment-1892906080
-X-GitHub-Login: solidsnakedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#discussion_r1452822355
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any plans to support darwin?
-I'm currently having this issue 
-```
-𝝺 nix shell nixpkgs#bun
-error: builder for '/nix/store/bb4ks97gwwqb5g7jrg9as9jk5khrn6aa-bun-1.0.22.drv' failed with exit code 132;
-       last 10 log lines:
-       > source root is bun-darwin-x64
-       > setting SOURCE_DATE_EPOCH to timestamp 1704847338 of file bun-darwin-x64/bun
-       > Running phase: patchPhase
-       > Running phase: installPhase
-       > Running phase: fixupPhase
-       > checking for references to /private/tmp/nix-build-bun-1.0.22.drv-0/ in /nix/store/nllyk35z1dndlz287l8ccakqnqwfb1xv-bun-1.0.22...
-       > patching script interpreter paths in /nix/store/nllyk35z1dndlz287l8ccakqnqwfb1xv-bun-1.0.22
-       > rewriting symlink /nix/store/nllyk35z1dndlz287l8ccakqnqwfb1xv-bun-1.0.22/bin/bunx to be relative to /nix/store/nllyk35z1dndlz287l8ccakqnqwfb1xv-bun-1.0.22
-       > Running phase: postPatchelf
-       > /nix/store/9vw6bkrj94vyalq9ijbyira8gykya7kl-stdenv-darwin/setup: line 1568: 38160 Illegal instruction: 4  SHELL="bash" $out/bin/bun completions $completions_dir
-       For full logs, run 'nix log /nix/store/bb4ks97gwwqb5g7jrg9as9jk5khrn6aa-bun-1.0.22.drv'.
-```
+> diff --git a/pkgs/development/libraries/dlib/default.nix b/pkgs/development/libraries/dlib/default.nix
+
+Thanks for the quick response I'll have a look at the `cuda_cudart` tomorrow, sounds exactly like what I need! So far I don't think I've actually had any problems with cmake detecting CUDA once it's building in the correct env (it does do this strange thing where it cant find it, unsets the flag and then finds it again, I noticed a similar thing happens with opencv's cmake build, still works fine tho). I am more than happy to update to `FindCUDAToolkit.cmake` though if the other is deprecated.

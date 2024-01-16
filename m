@@ -1,62 +1,48 @@
-From: "Daniel Coonce" <1077480+coonce@users.noreply.github.com>
+From: "Airradda" <Airradda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nagios: use correct CGI cfg when web enabled
-Date: Tue, 16 Jan 2024 02:29:44 +0000
-Message-ID: <281255.patch.9c2682dfe856@nixpkgs.nixlore.dev>
-In-Reply-To: <281255@nixpkgs.nixlore.dev>
-References: <281255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: 0.4.4 -> 1.5.0
+Date: Tue, 16 Jan 2024 02:41:22 +0000
+Message-ID: <281256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281255/commits/9c2682dfe85680ce1fc493ba9a6221cd3ad0d068
-X-GitHub-Login: coonce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281256
+X-GitHub-Login: Airradda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix issue where main_config_file is set to null in nagios.cgi.conf if
-enableWebInterface = true and mainConfigFile is auto-generated. Also,
-enable php since the web root of nagios uses index.php.
----
- nixos/modules/services/monitoring/nagios.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+## Description of changes
+[Release 1.5.0 Changelog](https://github.com/Vencord/Vesktop/releases/tag/v1.5.0)
 
-diff --git a/nixos/modules/services/monitoring/nagios.nix b/nixos/modules/services/monitoring/nagios.nix
-index 07134b58b90e..8f9784bf24c6 100644
---- a/nixos/modules/services/monitoring/nagios.nix
-+++ b/nixos/modules/services/monitoring/nagios.nix
-@@ -57,7 +57,7 @@ let
-   # Plain configuration for the Nagios web-interface with no
-   # authentication.
-   nagiosCGICfgFile = pkgs.writeText "nagios.cgi.conf" ''
--    main_config_file=${cfg.mainConfigFile}
-+    main_config_file=${nagiosCfgFile}
-     use_authentication=0
-     url_html_path=${urlPath}
-   '';
-@@ -76,6 +76,7 @@ let
-     <Directory "${pkgs.nagios}/share">
-       Options None
-       Require all granted
-+      DirectoryIndex index.html index.php
-     </Directory>
-   '';
- 
-@@ -214,11 +215,14 @@ in
-       };
-     };
- 
--    services.httpd.virtualHosts = lib.optionalAttrs cfg.enableWebInterface {
--      ${cfg.virtualHost.hostName} = lib.mkMerge [
--        cfg.virtualHost
--        { extraConfig = extraHttpdConfig; }
--      ];
-+    services.httpd = lib.optionalAttrs cfg.enableWebInterface {
-+      enablePHP = true;
-+      virtualHosts = {
-+        ${cfg.virtualHost.hostName} = lib.mkMerge [
-+          cfg.virtualHost
-+          { extraConfig = extraHttpdConfig; }
-+        ];
-+      };
-     };
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281256
+base-commit: ac1638d014fdb76df76d15a6deee8687635f34a8

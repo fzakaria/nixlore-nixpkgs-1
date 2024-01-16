@@ -1,37 +1,49 @@
-From: =?utf-8?q?Barnab=C3=A9_BALP?= <contact@barnabebalp.fr>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fwknop: pull fix snprintf buffer length when using gpg
-Date: Tue, 16 Jan 2024 22:27:20 +0000
-Message-ID: <281409.patch.e5a4ac49b488@nixpkgs.nixlore.dev>
-In-Reply-To: <281409@nixpkgs.nixlore.dev>
-References: <281409@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_fwupd-efi:_1.3_=E2=86=92_1.4?=
+Date: Tue, 16 Jan 2024 22:33:50 +0000
+Message-ID: <281410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281409/commits/e5a4ac49b488e193555383b3b4d2cbd4c6ca9195
-X-GitHub-Login: bbalp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281410
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/fwknop/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/tools/security/fwknop/default.nix b/pkgs/tools/security/fwknop/default.nix
-index 6c4ce6507657..ced06d431f7b 100644
---- a/pkgs/tools/security/fwknop/default.nix
-+++ b/pkgs/tools/security/fwknop/default.nix
-@@ -33,6 +33,14 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/mrash/fwknop/commit/bee7958532338499e35c19e75937891c8113f7de.patch";
-       hash = "sha256-lrro5dSDR0Zz9aO3bV5vFFADNJjoDR9z6P5lFYWyLW8=";
-     })
-+
-+    # Pull patch pending upstream inclusion to fix snprintf buffer length when using gpg:
-+    #   https://github.com/mrash/fwknop/pull/359
-+    (fetchpatch {
-+      name = "gpg-snprintf.patch";
-+      url = "https://github.com/mrash/fwknop/commit/b246eeccc53d663640d763fe9f06baadf8c9883e.patch";
-+      sha256 = "sha256-Oca0A4lEbYX5ZwrhAAvSkxbjpKkzFDjQRVGto9YoUyA=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
+https://github.com/fwupd/fwupd-efi/releases/tag/1.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281410
+base-commit: 44e993f0c8231bf77cf3cf09e876c1f9c7c0bcd3

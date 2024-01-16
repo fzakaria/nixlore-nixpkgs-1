@@ -1,27 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "dietmarw" <dietmarw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at 0.12.4
-Date: Tue, 16 Jan 2024 07:11:17 +0000
-Message-ID: <280430.rc1453005969@nixpkgs.nixlore.dev>
-In-Reply-To: <280430.rc1451782388@nixpkgs.nixlore.dev>
-References: <280430@nixpkgs.nixlore.dev> <280430.rc1451782388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add dietmarw
+Date: Tue, 16 Jan 2024 07:27:16 +0000
+Message-ID: <280268.c1893195978@nixpkgs.nixlore.dev>
+In-Reply-To: <280268@nixpkgs.nixlore.dev>
+References: <280268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280430#discussion_r1453005969
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280268#issuecomment-1893195978
+X-GitHub-Login: dietmarw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/tftui/default.nix b/pkgs/applications/networking/cluster/tftui/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +, textual
-> +, enableUsageTracking ? false
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "tftui";
-> +  version = "0.12.4";
-> +  format = "pyproject";
-
-Thanks for the tip, fixed in 795f3e1cbaae
+I worked on packaging [bsync](https://github.com/dooblem/bsync) and was following a packing guide that advice on adding oneself to the maintainers list in order to use `lib.maintainer.<name>`.  So that is what I did. I can understand if this is not wanted by the project not to clutter up the list. So feel free to decline the PR.

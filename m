@@ -1,31 +1,19 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] release-small: drop kvm
-Date: Tue, 16 Jan 2024 21:18:33 +0000
-Message-ID: <281400.patch.7867ee394513@nixpkgs.nixlore.dev>
-In-Reply-To: <281400@nixpkgs.nixlore.dev>
-References: <281400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tilemaker: 2.4.0 -> 3.0.0
+Date: Tue, 16 Jan 2024 21:24:07 +0000
+Message-ID: <281395.c1894535212@nixpkgs.nixlore.dev>
+In-Reply-To: <281395@nixpkgs.nixlore.dev>
+References: <281395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281400/commits/7867ee394513055388418a253f60a8380118befa
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281395#issuecomment-1894535212
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the attribute does not exist
----
- pkgs/top-level/release-small.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 281395` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
-index 3141c5ebb250..30e0c188bb70 100644
---- a/pkgs/top-level/release-small.nix
-+++ b/pkgs/top-level/release-small.nix
-@@ -66,7 +66,6 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
-   idutils = all;
-   inetutils = linux;
-   iputils = linux;
--  kvm = linux;
-   qemu = linux;
-   qemu_kvm = linux;
-   lapack-reference = linux;
+  1 package built:
+
+- tilemaker

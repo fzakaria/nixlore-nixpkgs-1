@@ -1,54 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Tue, 16 Jan 2024 19:14:50 +0000
-Message-ID: <280039.rc1453892955@nixpkgs.nixlore.dev>
-In-Reply-To: <280039.rc1452951603@nixpkgs.nixlore.dev>
-References: <280039@nixpkgs.nixlore.dev> <280039.rc1452951603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.image-nvim: correct magick dependency
+Date: Tue, 16 Jan 2024 19:32:46 +0000
+Message-ID: <279564.c1894384923@nixpkgs.nixlore.dev>
+In-Reply-To: <279564@nixpkgs.nixlore.dev>
+References: <279564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#discussion_r1453892955
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279564#issuecomment-1894384923
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir $out
-> +    cp build/linux-x86_64/poptracker $out
-> +    cp -r assets $out/assets
+> However, this automatically created packages has never worked because it depends on luaPackages.magick which is broken (only luajitPackages.magick works).
 
-you might be able to patch it. grepping around the source i find.
-```c
-Assets::addSearchPath(os_pathcat(homePopTrackerPath, "assets"));
-```
-so can probably add a line somewhere in the source like:
-```c
-Assets::addSearchPath("@assets@");
-```
-then make a diff and copy it to the same directory as `package.nix` and name it `nix-assets.diff`
+this is the part I dont get. It should depend on whatever lua neovim is using, by default luajit. 
 
-then in package.nix add the patch to the patches array using substituteAll. something like.
-```nix
-{ lib
-, other stuff
-, substituteAll
-}:
-[...]
-  patches = [
-    (substituteAll {
-      src = ./nix-assets.diff;
-      assets = "${placeholder "out"}/assets"; # maybe use share/assets
-    })
-  ];
-```
-
-and maybe that works
-
-I did something similar in this PR: https://github.com/NixOS/nixpkgs/pull/276408/files
+Also if we dont test this, it's bound to happen again. The current fix makes no sense, we pull luajitPackages even when using lua5.3 ?

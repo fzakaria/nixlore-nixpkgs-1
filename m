@@ -1,19 +1,17 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assetfinder: init at v0.1.1
-Date: Tue, 16 Jan 2024 11:07:41 +0000
-Message-ID: <279165.r1823082488@nixpkgs.nixlore.dev>
-In-Reply-To: <279165@nixpkgs.nixlore.dev>
-References: <279165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keybase: 6.0.2 -> 6.2.4; keybase-gui: 6.0.2 -> 6.2.4; backport to 23.05
+Date: Tue, 16 Jan 2024 11:37:21 +0000
+Message-ID: <279435.c1893570400@nixpkgs.nixlore.dev>
+In-Reply-To: <279435@nixpkgs.nixlore.dev>
+References: <279435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279165#pullrequestreview-1823082488
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435#issuecomment-1893570400
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is ready for merge from my part.
 
-LGTM 👍🏻
-
-Reviewed-by: octodi <octodi@users.noreply.github.com>
+Regarding the darwin issue, is there a way to disable a package for a certain system? I don't currently have darwin machine to test and fix it.

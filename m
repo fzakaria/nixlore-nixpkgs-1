@@ -1,50 +1,62 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.splinter: 0.20.1 -> 0.21.0
-Date: Tue, 16 Jan 2024 04:33:20 +0000
-Message-ID: <281260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.splinter: 0.20.1 -> 0.21.0
+Date: Tue, 16 Jan 2024 04:33:21 +0000
+Message-ID: <281260.patch.812a5c14b953@nixpkgs.nixlore.dev>
+In-Reply-To: <281260@nixpkgs.nixlore.dev>
+References: <281260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281260/commits/812a5c14b953af5cc8336ea6748ec351e471b2e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/cobrateam/splinter/compare/refs/tags/0.20.1...0.21.0
 
 Changelog: https://splinter.readthedocs.io/en/stable/news/0.21.0.html
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/splinter/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281260
-base-commit: 8c6fb2212db222de46ff0d7e2eb786301e58fff9
+diff --git a/pkgs/development/python-modules/splinter/default.nix b/pkgs/development/python-modules/splinter/default.nix
+index 6b60d2f3ad2c..95ad23ec85c2 100644
+--- a/pkgs/development/python-modules/splinter/default.nix
++++ b/pkgs/development/python-modules/splinter/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, isPy27
++, pythonOlder
+ , fetchFromGitHub
+ , setuptools
+ , urllib3
+@@ -15,9 +15,9 @@
+ 
+ buildPythonPackage rec {
+   pname = "splinter";
+-  version = "0.20.1";
++  version = "0.21.0";
+ 
+-  disabled = isPy27;
++  disabled = pythonOlder "3.8";
+ 
+   pyproject = true;
+ 
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "cobrateam";
+     repo = "splinter";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6oHcHIkqOr0aFNfCNjZpm4zIYuz2ov9drfCxSdjAg7o=";
++    hash = "sha256-PGGql8yI1YosoUBAyDoI/8k7s4sVYnXEV7eow3GHH88=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -75,6 +75,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "splinter" ];
+ 
+   meta = with lib; {
++    changelog = "https://splinter.readthedocs.io/en/latest/news.html";
+     description = "Browser abstraction for web acceptance testing";
+     homepage = "https://github.com/cobrateam/splinter";
+     license = licenses.bsd3;

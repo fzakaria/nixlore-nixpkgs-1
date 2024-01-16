@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "coonce" <coonce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: add QtWayland and certifi
-Date: Tue, 16 Jan 2024 02:09:26 +0000
-Message-ID: <281200.c1892967616@nixpkgs.nixlore.dev>
-In-Reply-To: <281200@nixpkgs.nixlore.dev>
-References: <281200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nagios: use correct CGI cfg when web enabled
+Date: Tue, 16 Jan 2024 02:29:43 +0000
+Message-ID: <281255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281200#issuecomment-1892967616
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281255
+X-GitHub-Login: coonce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR is missing motivation for both changes. Why is QtWayland needed? Why is certifi needed?
+Fix issue where main_config_file is set to null in nagios.cgi.conf if `enableWebInterface = true` and mainConfigFile is auto-generated. Also, enable php since the web root of nagios uses index.php.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281255
+base-commit: b551f4c7d8d50b489660571ea45b5727fccb1bd0

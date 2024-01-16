@@ -1,27 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
-Date: Mon, 15 Jan 2024 23:46:02 +0000
-Message-ID: <278956.rc1452806080@nixpkgs.nixlore.dev>
-In-Reply-To: <278956.rc1449049636@nixpkgs.nixlore.dev>
-References: <278956@nixpkgs.nixlore.dev> <278956.rc1449049636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdg-desktop-portal-hyprland: 1.2.6 -> 1.3.1
+Date: Tue, 16 Jan 2024 03:56:17 +0000
+Message-ID: <278784.rc1452901585@nixpkgs.nixlore.dev>
+In-Reply-To: <278784.patch.b799c25fe850@nixpkgs.nixlore.dev>
+References: <278784@nixpkgs.nixlore.dev> <278784.patch.b799c25fe850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#discussion_r1452806080
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278784#discussion_r1452901585
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-> @@ -36,84 +48,216 @@ buildImage {
-> [...]
-> +`runAsRoot` _optional_
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5709,6 +5709,10 @@ with pkgs;
+>  
+>    hyprland-protocols = callPackage ../applications/window-managers/hyprwm/hyprland-protocols { };
+>  
+> +  hyprlang = callPackage ../by-name/hy/hyprlang/package.nix {
+> +    stdenv = gcc13Stdenv;
+> +  };
 > +
-> +: A bash script that will run as root inside a VM that contains the existing layers of the base image and the new generated layer (including the files from `copyToRoot`).
-> +  This can be seen as an equivalent of `RUN ...` in a `Dockerfile`.
-> +  A value of `null` means that this step in the image generation process will be skipped.
-> +
-> +  :::{.caution}
-> +  Using this attribute requires the `kvm` device to be available.
 
-The highlight in this case actually kind of makes sense, I didn't mind keeping it :)
+```suggestion
+```
+gcc13 is now the default

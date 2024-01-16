@@ -1,15 +1,31 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: build with openexr 3
-Date: Tue, 16 Jan 2024 11:03:58 +0000
-Message-ID: <279918.merged.1705403038@nixpkgs.nixlore.dev>
-In-Reply-To: <279918@nixpkgs.nixlore.dev>
-References: <279918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flet: fix out of the box experience
+Date: Tue, 16 Jan 2024 11:20:16 +0000
+Message-ID: <279936.c1893545868@nixpkgs.nixlore.dev>
+In-Reply-To: <279936@nixpkgs.nixlore.dev>
+References: <279936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279918
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#issuecomment-1893545868
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59ed7caeedcd5b775b3a09a3c421a103306bfe43.
+Result of `nixpkgs-review pr 279936` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.flet
+- python311Packages.flet.dist
+
+  8 packages built:
+
+- flet-client-flutter
+- flet-client-flutter.pubcache
+- python311Packages.flet-core
+- python311Packages.flet-core.dist
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python312Packages.flet-core
+- python312Packages.flet-core.dist

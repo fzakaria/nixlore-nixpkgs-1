@@ -1,16 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] edk2: apply patches for recently disclosed vulnerabilities
-Date: Tue, 16 Jan 2024 22:04:04 +0000
-Message-ID: <281405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edk2: apply patches for recently disclosed vulnerabilities
+Date: Tue, 16 Jan 2024 22:04:05 +0000
+Message-ID: <281405.patch.d221523a3e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <281405@nixpkgs.nixlore.dev>
+References: <281405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281405/commits/d221523a3e4a5b5ccaf469b6b092c6a926dbad55
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Apply patches for CVE-2023-45229, CVE-2023-45230, CVE-2023-45231, CVE-2023-45232, CVE-2023-45233, CVE-2023-45234, CVE-2023-45235 and
 CVE-2022-36764.
@@ -18,55 +18,39 @@ CVE-2022-36764.
 https://github.com/tianocore/edk2/security/advisories/GHSA-hc6x-cw6p-gj7h
 https://blog.quarkslab.com/pixiefail-nine-vulnerabilities-in-tianocores-edk-ii-ipv6-network-stack.html
 https://github.com/tianocore/edk2/security/advisories/GHSA-4hcq-p8q8-hj8j
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  13 packages built:
-
-- OVMF
-- OVMF.fd
-- OVMFFull
-- OVMFFull.fd
-- edk2
-- edk2-uefi-shell
-- incus
-- lxd
-- mkosi-full
-- mkosi-full.dist
-- mkosi-full.man
-- multipass
-- quickemu
-
 ---
+ pkgs/development/compilers/edk2/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281405
-base-commit: 44e993f0c8231bf77cf3cf09e876c1f9c7c0bcd3
+diff --git a/pkgs/development/compilers/edk2/default.nix b/pkgs/development/compilers/edk2/default.nix
+index 70afb8ba714b..15f2a50ef839 100644
+--- a/pkgs/development/compilers/edk2/default.nix
++++ b/pkgs/development/compilers/edk2/default.nix
+@@ -2,6 +2,7 @@
+ , clangStdenv
+ , fetchFromGitHub
+ , fetchpatch
++, fetchurl
+ , runCommand
+ , libuuid
+ , python3
+@@ -41,6 +42,19 @@ edk2 = stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/edk2/raw/08f2354cd280b4ce5a7888aa85cf520e042955c3/f/0021-Tweak-the-tools_def-to-support-cross-compiling.patch";
+       hash = "sha256-E1/fiFNVx0aB1kOej2DJ2DlBIs9tAAcxoedym2Zhjxw=";
+     })
++    (fetchurl { # Patch format does not play well with fetchpatch, it should be fine this is a static attachment in a ticket
++      name = "CVE-2023-45229_CVE-2023-45230_CVE-2023-45231_CVE-2023-45232_CVE-2023-45233_CVE-2023-45234_CVE-2023-45235.patch";
++      url = "https://bugzilla.tianocore.org/attachment.cgi?id=1457";
++      hash = "sha256-CF41lbjnXbq/6DxMW6q1qcLJ8WAs+U0Rjci+jRwJYYY=";
++    })
++    (fetchpatch {
++      name = "CVE-2022-36764.patch";
++      url = "https://bugzilla.tianocore.org/attachment.cgi?id=1436";
++      hash = "sha256-czku8DgElisDv6minI67nNt6BS+vH6txslZdqiGaQR4=";
++      excludes = [
++        "SecurityPkg/Test/SecurityPkgHostTest.dsc"
++      ];
++    })
+   ];
+ 
+   srcWithVendoring = fetchFromGitHub {

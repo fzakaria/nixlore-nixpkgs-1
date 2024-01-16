@@ -1,27 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.yaspin: fix build, minor cleanup, python311Packages.termcolor: update meta
-Date: Tue, 16 Jan 2024 20:20:01 +0000
-Message-ID: <281299.rc1453980246@nixpkgs.nixlore.dev>
-In-Reply-To: <281299.patch.88aa923563f2@nixpkgs.nixlore.dev>
-References: <281299@nixpkgs.nixlore.dev> <281299.patch.88aa923563f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 535.146.02 -> 535.154.05
+Date: Tue, 16 Jan 2024 20:20:17 +0000
+Message-ID: <281365.r1824890452@nixpkgs.nixlore.dev>
+In-Reply-To: <281365@nixpkgs.nixlore.dev>
+References: <281365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281299#discussion_r1453980246
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281365#pullrequestreview-1824890452
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yaspin/default.nix b/pkgs/development/python-modules/yaspin/default.nix
-> @@ -30,14 +31,16 @@ buildPythonPackage rec {
-> [...]
-> -    # https://github.com/pavdmyt/yaspin/pull/212
-> -    substituteInPlace pyproject.toml \
-> -      --replace 'termcolor-whl = "1.1.2"' 'termcolor = "*"'
-> -  '';
-> +  disabledTestPaths = [
-> +    # AssertionError: assert False
-> +    #  +  where False = <built-in method startswith of str object at 0x7ffff3f0b330>('\r\x1b')
-> +    #  +    where <built-in method startswith of str object at 0x7ffff3f0b330> = '\r/ '.startswith
+Approved.
 
-let's open an issue upstream and link to it in the comment here
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

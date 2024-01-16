@@ -1,49 +1,27 @@
-From: "ajs124" <git@ajs124.de>
+From: "aciceri" <aciceri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restic: 0.16.2 -> 0.16.3
-Date: Tue, 16 Jan 2024 09:02:59 +0000
-Message-ID: <281292.patch.0d61b9e01da8@nixpkgs.nixlore.dev>
-In-Reply-To: <281292@nixpkgs.nixlore.dev>
-References: <281292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curaengine: fix build with GCC 13
+Date: Tue, 16 Jan 2024 09:03:32 +0000
+Message-ID: <281140.rc1453119297@nixpkgs.nixlore.dev>
+In-Reply-To: <281140.rc1452807590@nixpkgs.nixlore.dev>
+References: <281140@nixpkgs.nixlore.dev> <281140.rc1452807590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281292/commits/0d61b9e01da8e48e0742537a34970af7fb108d7c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281140#discussion_r1453119297
+X-GitHub-Login: aciceri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://restic.net/blog/2024-01-14/restic-0.16.3-released/
-(cherry picked from commit d9693db39660f946da9fc2ecad11308101997a54)
----
- pkgs/tools/backup/restic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/curaengine/default.nix b/pkgs/applications/misc/curaengine/default.nix
+> @@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+>  
+>    cmakeFlags = [ "-DCURA_ENGINE_VERSION=${version}" ];
+>  
+> +  CXXFLAGS = [
+> +    # TODO missing import needed for GCC 13 already added upstream, remove in next release
+> +    "-include cstdint"
+> +  ];
+> +
 
-diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
-index 72220f17d26e..0fbfaa693aac 100644
---- a/pkgs/tools/backup/restic/default.nix
-+++ b/pkgs/tools/backup/restic/default.nix
-@@ -3,13 +3,13 @@
- 
- buildGoModule rec {
-   pname = "restic";
--  version = "0.16.2";
-+  version = "0.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "restic";
-     repo = "restic";
-     rev = "v${version}";
--    hash = "sha256-Qrbg8/f1ne+7c+mnUc/8CoZBjiGLohJXnu0cnc0pT4g=";
-+    hash = "sha256-nPOCncqdnwhmWrT11evBD4r5hpRb3DTdRej4zh4Q8lg=";
-   };
- 
-   patches = [
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     ./0001-Skip-testing-restore-with-permission-failure.patch
-   ];
- 
--  vendorHash = "sha256-Ctg6bln5kzGs7gDLo9zUpsbSybKOtHFuHvHG3cxCfac=";
-+  vendorHash = "sha256-stz76S2dwVlBuGW9R7+Uqs51Xsq7L/4pgTqUZnu7YCQ=";
- 
-   subPackages = [ "cmd/restic" ];
- 
+Didn't know about `env`, thanks!
+I reverted the branch to the previous commit, I also was torn between having a patch (more difficult to maintain) or import that library everywhere (easier to maintain but uglier). But better thinking about it in this case the import problem is already fixed in `master` upstream, so the first solution is not less maintainable.

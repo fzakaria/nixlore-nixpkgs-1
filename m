@@ -1,15 +1,21 @@
-From: "emilioziniades" <emilioziniades@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cook-cli: init at 0.7.1
-Date: Tue, 16 Jan 2024 14:46:44 +0000
-Message-ID: <280610.c1893894859@nixpkgs.nixlore.dev>
-In-Reply-To: <280610@nixpkgs.nixlore.dev>
-References: <280610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubo: cleanup
+Date: Tue, 16 Jan 2024 16:06:40 +0000
+Message-ID: <280924.r1823946888@nixpkgs.nixlore.dev>
+In-Reply-To: <280924@nixpkgs.nixlore.dev>
+References: <280924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280610#issuecomment-1893894859
-X-GitHub-Login: emilioziniades
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280924#pullrequestreview-1823946888
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Janik-Haag, thanks for the heads up.
+Approved.
+
+diff LGTM.
+
+Unrelated question: what's `WARNING: may cause severe network degradation` about?
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

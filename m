@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reaper: 7.07 -> 7.08
-Date: Tue, 16 Jan 2024 04:48:27 +0000
-Message-ID: <280390.merged.1705380507@nixpkgs.nixlore.dev>
-In-Reply-To: <280390@nixpkgs.nixlore.dev>
-References: <280390@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: mark source-based releases as broken if cudaSupport is false
+Date: Tue, 16 Jan 2024 05:28:33 +0000
+Message-ID: <280431.c1893094188@nixpkgs.nixlore.dev>
+In-Reply-To: <280431@nixpkgs.nixlore.dev>
+References: <280431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280390
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280431#issuecomment-1893094188
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54eff6da1b5d7020dd83522e3f689b1c72231ee5.
+Oh true! None in the cudaPackages namespace thankfully

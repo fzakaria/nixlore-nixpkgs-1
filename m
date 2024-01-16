@@ -1,27 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive: 2022-final -> 2023.202411
-Date: Tue, 16 Jan 2024 22:55:36 +0000
-Message-ID: <281054.rc1454172261@nixpkgs.nixlore.dev>
-In-Reply-To: <281054.rc1453417233@nixpkgs.nixlore.dev>
-References: <281054@nixpkgs.nixlore.dev> <281054.rc1453417233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yubikey-manager-qt: fix build
+Date: Tue, 16 Jan 2024 23:30:17 +0000
+Message-ID: <280995.c1894684634@nixpkgs.nixlore.dev>
+In-Reply-To: <280995@nixpkgs.nixlore.dev>
+References: <280995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281054#discussion_r1454172261
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280995#issuecomment-1894684634
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
-> @@ -309,46 +299,77 @@ chktex = stdenv.mkDerivation {
-> [...]
->    preConfigure = "cd texk/dvisvgm";
-> 
->    configureFlags = common.configureFlags
->      ++ [ "--with-system-kpathsea" ];
-> 
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash ];
-> +  buildInputs = [ core brotli ghostscript zlib freetype woff2 potrace xxHash mupdf ];
-
-Actually we need to revert to mupdf for now. We can follow up on staging to switch to headless.
+Found a solution to that and opened #281421 with it

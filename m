@@ -1,23 +1,32 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: default to port 0 for hosts other than lighthouse/relay
-Date: Tue, 16 Jan 2024 03:27:17 +0000
-Message-ID: <280836.rc1452890356@nixpkgs.nixlore.dev>
-In-Reply-To: <280836.rc1452306367@nixpkgs.nixlore.dev>
-References: <280836@nixpkgs.nixlore.dev> <280836.rc1452306367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.refery: init at 2.1.0 and maintainers: add rostan-t
+Date: Tue, 16 Jan 2024 04:20:40 +0000
+Message-ID: <280798.rc1452911598@nixpkgs.nixlore.dev>
+In-Reply-To: <280798.patch.d04bb2d74f72@nixpkgs.nixlore.dev>
+References: <280798@nixpkgs.nixlore.dev> <280798.patch.d04bb2d74f72@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280836#discussion_r1452890356
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280798#discussion_r1452911598
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -229,7 +252,7 @@ in
->  
->      # Open the chosen ports for UDP.
->      networking.firewall.allowedUDPPorts =
-> -      unique (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks);
-> +      unique (filter (port: port != null && port > 0) (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks));
+> diff --git a/pkgs/development/python-modules/refery/default.nix b/pkgs/development/python-modules/refery/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    sha256 = "daafdc841e2293db12dcf11bcc38605fbc347a774ee3af1cb23e60cd3a75f6a2";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry-core
+> +    pyyaml
+> +    colorama
+> +    junit-xml
 
-Other than this, tested and working on my own network!
+```
+    pyyaml
+    colorama
+    junit-xml
+```
+are you sure that those don't belong into propagatedBuildInputs ?

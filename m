@@ -1,15 +1,17 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] clash-{nyanpasu,verge-rev}: init
-Date: Tue, 16 Jan 2024 17:11:47 +0000
-Message-ID: <281360.c1894166979@nixpkgs.nixlore.dev>
-In-Reply-To: <281360@nixpkgs.nixlore.dev>
-References: <281360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chess-clock: init at 0.6.0
+Date: Tue, 16 Jan 2024 17:16:53 +0000
+Message-ID: <281340.c1894175728@nixpkgs.nixlore.dev>
+In-Reply-To: <281340@nixpkgs.nixlore.dev>
+References: <281340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360#issuecomment-1894166979
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281340#issuecomment-1894175728
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't test the module (yet), as it is 1 AM for me... will continue tomorrow.
+> @michaelgrahamevans Could you please update this PR to use the new by-name structure?
+
+Thanks @amaxine , that new structure looks nice. Do you know what went wrong with the failed check?

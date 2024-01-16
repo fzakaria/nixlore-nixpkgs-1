@@ -1,15 +1,15 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenGL driver failure on unstable after update
-Date: Tue, 16 Jan 2024 05:53:47 +0000
-Message-ID: <281009.c1893112535@nixpkgs.nixlore.dev>
-In-Reply-To: <281009@nixpkgs.nixlore.dev>
-References: <281009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs-lsp-booster: 0.1.1 -> 0.2.0
+Date: Tue, 16 Jan 2024 07:54:42 +0000
+Message-ID: <281036.c1893225398@nixpkgs.nixlore.dev>
+In-Reply-To: <281036@nixpkgs.nixlore.dev>
+References: <281036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281009#issuecomment-1893112535
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281036#issuecomment-1893225398
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am here because after loading & logging-in, Steam displays a black rectangle that does not respond to SIGTERM.
+Thank you for reviewing this PR @NickCao! I have been bedridden (still am) since last week and could barely use my computer since then. Hopefully I'll be back in a couple of days! :blush:

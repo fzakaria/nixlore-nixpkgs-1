@@ -1,81 +1,50 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.neo4j: refactor
-Date: Tue, 16 Jan 2024 10:38:27 +0000
-Message-ID: <281300.patch.34df71bf3477@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ad-miner: 0.6.0 -> 1.0.0
+Date: Tue, 16 Jan 2024 10:38:28 +0000
+Message-ID: <281300.patch.0838d4b8ad0a@nixpkgs.nixlore.dev>
 In-Reply-To: <281300@nixpkgs.nixlore.dev>
 References: <281300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281300/commits/34df71bf347784e1d99905b83fc302534ccd9def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281300/commits/0838d4b8ad0acc015a4ad0b43d7e31a416d007c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- skip dynamic versioning for now
----
- .../python-modules/neo4j/default.nix          | 31 ++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+Diff: https://github.com/Mazars-Tech/AD_Miner/compare/refs/tags/v0.6.0...v1.0.0
 
-diff --git a/pkgs/development/python-modules/neo4j/default.nix b/pkgs/development/python-modules/neo4j/default.nix
-index d79bf9587c53..5215da38339c 100644
---- a/pkgs/development/python-modules/neo4j/default.nix
-+++ b/pkgs/development/python-modules/neo4j/default.nix
-@@ -1,15 +1,19 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, numpy
-+, pandas
-+, pyarrow
- , pythonOlder
- , pytz
-+, setuptools
- , tomlkit
- }:
+Changelog: https://github.com/Mazars-Tech/AD_Miner/blob/1.0.0/CHANGELOG.md
+---
+ pkgs/by-name/ad/ad-miner/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ad/ad-miner/package.nix b/pkgs/by-name/ad/ad-miner/package.nix
+index d8134263c5f7..549704be72f6 100644
+--- a/pkgs/by-name/ad/ad-miner/package.nix
++++ b/pkgs/by-name/ad/ad-miner/package.nix
+@@ -5,18 +5,22 @@
  
- buildPythonPackage rec {
-   pname = "neo4j";
-   version = "5.16.0";
--  format = "setuptools";
-+  pyproject = true;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "ad-miner";
+-  version = "0.6.0";
++  version = "1.0.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -20,11 +24,36 @@ buildPythonPackage rec {
-     hash = "sha256-ly/R2ufd5gEkUyfajpeMQblTiKipC9HFtxkWkh16zLo=";
+   src = fetchFromGitHub {
+     owner = "Mazars-Tech";
+     repo = "AD_Miner";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Iwg00vAnCs9FbEAmB54vNDLmxyZeCtZMl/VEFoYeEcM=";
++    hash = "sha256-HM7PR1i7/L3MuUaTBPcDblflCH40NmEYSCTJUB06Fjg=";
    };
  
-+  postPatch = ''
-+    # The dynamic versioning adds a postfix (.dev0) to the version
-+    substituteInPlace pyproject.toml \
-+      --replace '"tomlkit ~= 0.11.6"' '"tomlkit >= 0.11.6"' \
-+      --replace 'dynamic = ["version", "readme"]' 'dynamic = ["readme"]' \
-+      --replace '#readme = "README.rst"' 'version = "${version}"'
-+  '';
++  # ALl requirements are pinned
++  pythonRelaxDeps = true;
 +
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     pytz
-     tomlkit
+   nativeBuildInputs = with python3.pkgs; [
+     poetry-core
++    pythonRelaxDepsHook
    ];
  
-+  passthru.optional-dependencies = {
-+    numpy = [
-+      numpy
-+    ];
-+    pandas = [
-+      numpy
-+      pandas
-+    ];
-+    pyarrow = [
-+      pyarrow
-+    ];
-+  };
-+
-   # Missing dependencies
-   doCheck = false;
- 
+   propagatedBuildInputs = with python3.pkgs; [

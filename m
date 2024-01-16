@@ -1,16 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: fix transitive dependencies
-Date: Tue, 16 Jan 2024 09:19:38 +0000
-Message-ID: <281213.c1893350666@nixpkgs.nixlore.dev>
-In-Reply-To: <281213@nixpkgs.nixlore.dev>
-References: <281213@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: necessity of `meta.mainProgram`
+Date: Tue, 16 Jan 2024 09:21:28 +0000
+Message-ID: <281276.c1893353578@nixpkgs.nixlore.dev>
+In-Reply-To: <281276@nixpkgs.nixlore.dev>
+References: <281276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281213#issuecomment-1893350666
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281276#issuecomment-1893353578
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@katexochen
-I believe this commit might be the source of the build failure for the `azure-cli` and a lots of other python modules/packages : https://github.com/NixOS/nixpkgs/commit/9490738be7b6a33844e4faf192f168bb755539e6 (source : https://github.com/NixOS/nixpkgs/issues/281164#issuecomment-1892754362)
+> (The inverse question would be, are packages required to set meta.mainProgram when the attribute name in Nixpkgs is the same as the main binary name? If so, this requirement should be clearly documented in the above README.)
+
+meta.mainProgram should be set explicitly when it makes sense. Since 23.11 accesssing `meta.mainProgram` raises a warning if it wasn't set explicitly.

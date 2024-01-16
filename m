@@ -1,27 +1,21 @@
-From: "CarlosCraveiro" <CarlosCraveiro@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 16 Jan 2024 03:29:02 +0000
-Message-ID: <273641.rc1452891013@nixpkgs.nixlore.dev>
-In-Reply-To: <273641.rc1452492261@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev> <273641.rc1452492261@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 11:14:26 +0000
+Message-ID: <273641.rc1453282658@nixpkgs.nixlore.dev>
+In-Reply-To: <273641.patch.4745b5edf3b7@nixpkgs.nixlore.dev>
+References: <273641@nixpkgs.nixlore.dev> <273641.patch.4745b5edf3b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1452891013
-X-GitHub-Login: CarlosCraveiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#discussion_r1453282658
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/simulide/package.nix b/pkgs/by-name/si/simulide/package.nix
+> diff --git a/pkgs/applications/science/electronics/simulide/default.nix b/pkgs/applications/science/electronics/simulide/default.nix
 > @@ -0,0 +1,79 @@
-> [...]
-> +      -e "s|^BUILD_DATE = .*$|BUILD_DATE = ??-??-??|"
-> +  '';
-> +
-> +  preConfigure = ''
-> +    cd build_XX
-> +  '';
-> +
-> +  nativeBuildInputs = with libsForQt5; [
+> +{ lib
+> +, stdenv
 
-Okay, it passed the checks, and the package still seems to work as it should!
+```suggestion
+```

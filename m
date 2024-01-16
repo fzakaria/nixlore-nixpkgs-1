@@ -1,15 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome.anjuta redirects to a gambling site
-Date: Tue, 16 Jan 2024 14:35:33 +0000
-Message-ID: <281336.c1893873593@nixpkgs.nixlore.dev>
-In-Reply-To: <281336@nixpkgs.nixlore.dev>
-References: <281336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudlist: 1.0.4 -> 1.0.6
+Date: Tue, 16 Jan 2024 14:35:58 +0000
+Message-ID: <281334.c1893874406@nixpkgs.nixlore.dev>
+In-Reply-To: <281334@nixpkgs.nixlore.dev>
+References: <281334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281336#issuecomment-1893873593
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281334#issuecomment-1893874406
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/gnome
+Result of `nixpkgs-review pr 281334` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cloudlist

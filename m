@@ -1,44 +1,48 @@
 From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] clash-verge-rev: init at 1.5.4
-Date: Tue, 16 Jan 2024 16:42:33 +0000
-Message-ID: <281360.patch.30d300e27b8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] clash-nyanpasu: init at 1.4.5
+Date: Tue, 16 Jan 2024 16:42:34 +0000
+Message-ID: <281360.patch.78c63804e94f@nixpkgs.nixlore.dev>
 In-Reply-To: <281360@nixpkgs.nixlore.dev>
 References: <281360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360/commits/30d300e27b8bc0699cfa2f367063b2714a68040a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281360/commits/78c63804e94ffbef63c070d0bd94990e70d85c9d
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cl/clash-verge-rev/package.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/cl/clash-verge-rev/package.nix
+ pkgs/by-name/cl/clash-nyanpasu/package.nix | 23 ++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clash-nyanpasu/package.nix
 
-diff --git a/pkgs/by-name/cl/clash-verge-rev/package.nix b/pkgs/by-name/cl/clash-verge-rev/package.nix
+diff --git a/pkgs/by-name/cl/clash-nyanpasu/package.nix b/pkgs/by-name/cl/clash-nyanpasu/package.nix
 new file mode 100644
-index 000000000000..d415428e7299
+index 000000000000..90da8892b094
 --- /dev/null
-+++ b/pkgs/by-name/cl/clash-verge-rev/package.nix
-@@ -0,0 +1,19 @@
++++ b/pkgs/by-name/cl/clash-nyanpasu/package.nix
+@@ -0,0 +1,23 @@
 +{ lib
 +, clash-verge
++, mihomo
 +, fetchurl
 +}:
 +
-+clash-verge.overrideAttrs (old: rec {
-+  pname = "clash-verge-rev";
-+  version = "1.5.4";
++(clash-verge.override {
++  clash-meta = mihomo;
++}).overrideAttrs (old: rec {
++  pname = "clash-nyanpasu";
++  version = "1.4.5";
 +
 +  src = fetchurl {
-+    url = "https://github.com/clash-verge-rev/clash-verge-rev/releases/download/v${version}/clash-verge_${version}_amd64.deb";
-+    hash = "sha256-UJYLfefgUASBmh0gyNmjsWdAadluKhwaXZL1wlVlbjU=";
++    url = "https://github.com/keiko233/clash-nyanpasu/releases/download/v${version}/clash-nyanpasu_${version}_amd64.deb";
++    hash = "sha256-cxaq7Rndf0ytEaqc7CGQix5SOAdsTOoTj1Jlhjr5wEA=";
 +  };
 +
 +  meta = old.meta // (with lib; {
-+    homepage = "https://github.com/clash-verge-rev/clash-verge-rev";
++    homepage = "https://github.com/keiko233/clash-nyanpasu";
 +    maintainers = with maintainers; [ Guanran928 ];
++    mainProgram = "clash-nyanpasu";
 +  });
 +})

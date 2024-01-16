@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Tue, 16 Jan 2024 00:32:42 +0000
-Message-ID: <275730.rc1452820845@nixpkgs.nixlore.dev>
-In-Reply-To: <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev> <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] flutter: Add update script and fix version
+Date: Tue, 16 Jan 2024 00:42:46 +0000
+Message-ID: <276050.r1822378379@nixpkgs.nixlore.dev>
+In-Reply-To: <276050@nixpkgs.nixlore.dev>
+References: <276050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1452820845
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276050#pullrequestreview-1822378379
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ctrld.nix b/nixos/modules/services/networking/ctrld.nix
+Approved.
 
-Please set `meta.maintainers`
+Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>

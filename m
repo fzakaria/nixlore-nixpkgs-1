@@ -1,48 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Tue, 16 Jan 2024 21:21:01 +0000
-Message-ID: <280039.rc1454053710@nixpkgs.nixlore.dev>
-In-Reply-To: <280039.rc1452951603@nixpkgs.nixlore.dev>
-References: <280039@nixpkgs.nixlore.dev> <280039.rc1452951603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
+Date: Tue, 16 Jan 2024 21:34:05 +0000
+Message-ID: <279852.rc1454070304@nixpkgs.nixlore.dev>
+In-Reply-To: <279852.rc1446236664@nixpkgs.nixlore.dev>
+References: <279852@nixpkgs.nixlore.dev> <279852.rc1446236664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#discussion_r1454053710
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#discussion_r1454070304
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
+> @@ -19,21 +20,38 @@
 > [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir $out
-> +    cp build/linux-x86_64/poptracker $out
-> +    cp -r assets $out/assets
+> -    hash = "sha256-Yq631LPpWal0hsEJS0dOtiox1295tYgUWJVIw+bsbnw=";
+> +    hash = "sha256-zb2ROcOZ9e4/h9OM/iSEO9VfgIYzLnZSBHVVi/ipLNM=";
+>    };
+>  
+> +  # FIXME: Remove next versioned tag
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "use-libexec-instead-of-lib.patch";
 
-hmm -- a couple of things. when running `result/bin/poptracker` it isn't finding the assets. to debug i added.
-```nix
-  postPatch = ''
-    grep nix/store src/poptracker.cpp
-    exit 1
-  '';
-```
-which shows
-```
-patching file src/poptracker.cpp
-    Assets::addSearchPath("/nix/store/f8g9rsi5man2cwrxd83l0ivgzvqvxgs8-assets-path.diff/share/assets");
-```
-so `placeholder "out"` is resolving for for the fixuped patch rather than for where poptracker will get stored. i recall seeing a way around this, but i can't remember exactly what the workaround is. will have to look around.
-
-second, these lines in `installPhase` need to be removed.
-```diff
--    mkdir $out
--   cp build/linux-x86_64/poptracker $out
--   cp -r assets $out/assets
-```
-
-not quite sure how nix-shell worked to get the assets, perhaps it added a $out to path as well as $out/bin
+No longer needed on 1.4.1.

@@ -1,19 +1,16 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Sporesirius" <Sporesirius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] default-gcc-version: 12 -> 13 if stdenv.isAarch64
-Date: Tue, 16 Jan 2024 09:18:40 +0000
-Message-ID: <272674.r1822866430@nixpkgs.nixlore.dev>
-In-Reply-To: <272674@nixpkgs.nixlore.dev>
-References: <272674@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
+Date: Tue, 16 Jan 2024 11:07:54 +0000
+Message-ID: <272991.c1893528212@nixpkgs.nixlore.dev>
+In-Reply-To: <272991@nixpkgs.nixlore.dev>
+References: <272991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272674#pullrequestreview-1822866430
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1893528212
+X-GitHub-Login: Sporesirius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Besides reptyr, I could not find any issues. Built my laptop with master + this applied
-
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+Hey @roastiek, can you review, pls.
+Is there anything that needs to be taken care of or can it be merged?

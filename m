@@ -1,40 +1,32 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Tue, 16 Jan 2024 05:58:07 +0000
-Message-ID: <280039.rc1452958127@nixpkgs.nixlore.dev>
-In-Reply-To: <280039.patch.33182b1d7316@nixpkgs.nixlore.dev>
-References: <280039@nixpkgs.nixlore.dev> <280039.patch.33182b1d7316@nixpkgs.nixlore.dev>
+Date: Tue, 16 Jan 2024 06:00:01 +0000
+Message-ID: <280039.r1822544011@nixpkgs.nixlore.dev>
+In-Reply-To: <280039@nixpkgs.nixlore.dev>
+References: <280039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#discussion_r1452958127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#pullrequestreview-1822544011
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/poptracker/package.nix b/pkgs/by-name/po/poptracker/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    SDL2
-> +    SDL2_ttf
-> +    SDL2_image
-> +    openssl
-> +    util-linux
-> +    makeWrapper
-> +  ];
-
-```suggestion
-  nativeBuildInputs = [
-    makeWrapper
-  ];
-  
-  buildInputs = [
-    SDL2
-    SDL2_ttf
-    SDL2_image
-    openssl
-    util-linux
-  ];
+build [fails](https://logs.ofborg.org/?key=nixos/nixpkgs.280039&attempt_id=f0790859-1ad5-4909-aee6-0eef881a2740) with
+```console
+error: hash mismatch in fixed-output derivation '/nix/store/9vpykanq6wfk079pfz46bv3phmmhsv70-source.drv':
+         specified: sha256-UqGEhs2AY9AKYrItmky3tcvXu/dXnnPwMXKwZ3klXcU=
+            got:    sha256-wP2d8cWNg80KUyw1xPQMriNRg3UyXgKaSoJ17U5vqCE=
 ```
-programs, hooks, which are used for the build go in nativeBuildInputs, things used by the build, like libraries to include / link to go in `buildInputs`
+
+made a few comments. when using the `finalAttrs` pattern you do not need to use `rec` but when reading attributes need to do so via `finalAttrs.attrib`.
+
+you do not need to define a buildPhase, as the default one will use make, see inline comments. you should add `VERSION=xxx` in the buildFlags array. see:
+https://github.com/black-sliver/PopTracker/blob/master/.github/workflows/release.yaml for how they invoke make.
+
+they also have tests. you should enable them. See
+https://nixos.org/manual/nixpkgs/stable/#ssec-check-phase and note `checkFlags` for passing options to make.
+
+for the install you could use their `make CONF=DIST` and then untar the tarball into $out, or don't and just do it manually as you're doing.
+
+add `enableParallelBuilding = true;` to speed things up.

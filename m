@@ -1,103 +1,110 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.pydash: 5.1.1 -> 7.0.6
-Date: Tue, 16 Jan 2024 16:15:37 +0000
-Message-ID: <281357.patch.a3f1cb07a102@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.sphinx-markdown-parser: refactor
+Date: Tue, 16 Jan 2024 16:15:38 +0000
+Message-ID: <281357.patch.1adf452ad707@nixpkgs.nixlore.dev>
 In-Reply-To: <281357@nixpkgs.nixlore.dev>
 References: <281357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281357/commits/a3f1cb07a1022e6d117d80bc69f9de7c83ec1da5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281357/commits/1adf452ad7073fc39dd4c75bdeffd69ad215f27e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dgilland/pydash/compare/refs/tags/v5.1.1...v7.0.6
-
-Changelog: https://github.com/dgilland/pydash/blob/v7.0.6/CHANGELOG.rst
 ---
- .../python-modules/pydash/default.nix         | 44 +++++++++++++------
- 1 file changed, 30 insertions(+), 14 deletions(-)
+ .../sphinx-markdown-parser/default.nix        | 57 ++++++++++++++-----
+ 1 file changed, 42 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydash/default.nix b/pkgs/development/python-modules/pydash/default.nix
-index 14e7ffdfcd6e..05ae5e165c27 100644
---- a/pkgs/development/python-modules/pydash/default.nix
-+++ b/pkgs/development/python-modules/pydash/default.nix
-@@ -1,47 +1,63 @@
+diff --git a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
+index dc9ab56ed3fc..b67667ca804d 100644
+--- a/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
++++ b/pkgs/development/python-modules/sphinx-markdown-parser/default.nix
+@@ -1,24 +1,27 @@
 -{ stdenv
 -, lib
 +{ lib
 +, stdenv
  , buildPythonPackage
++, commonmark
  , fetchFromGitHub
- , invoke
- , mock
- , pytestCheckHook
- , pythonOlder
+-, sphinx
+ , markdown
+-, commonmark
+-, recommonmark
+ , pydash
++, pytestCheckHook
++, pythonOlder
+ , pyyaml
++, recommonmark
 +, setuptools
- , sphinx-rtd-theme
-+, typing-extensions
++, sphinx
+ , unify
+ , yapf
+-, python
  }:
  
  buildPythonPackage rec {
-   pname = "pydash";
--  version = "5.1.1";
--  format = "pyproject";
-+  version = "7.0.6";
+   pname = "sphinx-markdown-parser";
+   version = "0.2.4";
+-  format = "setuptools";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.8";
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
+-  # PyPi release does not include requirements.txt
    src = fetchFromGitHub {
-     owner = "dgilland";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-VbuRzKwPMh5S4GZQYnh0sZOBi4LNFjMuol95tMC43b0=";
-+    repo = "pydash";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-zwtUdP2fFFE5X0SDkBDetAQbKnZ1v24DGdzN3fQLa0A=";
+     owner = "clayrisser";
+     repo = "sphinx-markdown-parser";
+@@ -28,20 +31,44 @@ buildPythonPackage rec {
+     sha256 = "0i0hhapmdmh83yx61lxi2h4bsmhnzddamz95844g2ghm132kw5mv";
    };
  
-+  postPatch = ''
-+    sed -i "/--cov/d" setup.cfg
-+    sed -i "/--no-cov/d" setup.cfg
-+  '';
-+
+-  propagatedBuildInputs = [ sphinx markdown commonmark pydash pyyaml unify yapf recommonmark ];
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    typing-extensions
++    commonmark
++    markdown
++    pydash
++    pyyaml
++    recommonmark
++    unify
++    yapf
 +  ];
 +
-   nativeCheckInputs = [
-     invoke
-     mock
--    sphinx-rtd-theme
-     pytestCheckHook
-+    sphinx-rtd-theme
-   ];
++  buildInputs = [
++    sphinx
++  ];
  
--  postPatch = ''
--    sed -i "/--cov/d" setup.cfg
--    sed -i "/--no-cov/d" setup.cfg
+-  # Avoids running broken tests in test_markdown.py
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest -v tests/test_basic.py tests/test_sphinx.py
 -  '';
--
-   pythonImportsCheck = [
-     "pydash"
-   ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
-+  disabledTestPaths = [
-+    # Disable mypy testing
-+    "tests/pytest_mypy_testing/"
+-  pythonImportsCheck = [ "sphinx_markdown_parser" ];
++  pythonImportsCheck = [
++    "sphinx_markdown_parser"
 +  ];
 +
++  disabledTests = [
++    # AssertionError
++    "test_heading"
++    "test_headings"
++    "test_integration"
++  ];
+ 
    meta = with lib; {
-     description = "Python utility libraries for doing stuff in a functional way";
-     homepage = "https://pydash.readthedocs.io";
-+    changelog = "https://github.com/dgilland/pydash/blob/v${version}/CHANGELOG.rst";
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
+     description = "Write markdown inside of docutils & sphinx projects";
+     homepage = "https://github.com/clayrisser/sphinx-markdown-parser";
      license = licenses.mit;
-     maintainers = with maintainers; [ ma27 ];
+     maintainers = with maintainers; [ FlorianFranzen ];
++    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
    };
+ }

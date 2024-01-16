@@ -1,15 +1,28 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2: apply patches for recently disclosed vulnerabilities
-Date: Tue, 16 Jan 2024 22:39:53 +0000
-Message-ID: <281405.c1894635765@nixpkgs.nixlore.dev>
-In-Reply-To: <281405@nixpkgs.nixlore.dev>
-References: <281405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] check-by-name: Fix CI, update contributor docs, remove legacy script
+Date: Tue, 16 Jan 2024 22:41:25 +0000
+Message-ID: <281412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281405#issuecomment-1894635765
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281412
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch for CVE-2022-36763 does not apply cleanly (it looks like it conflicts with the patch for the PixieFail vulns). Patch for CVE-2022-36765 attached to the ticket does not seem like the final version and is incorrectly formatted.
+## Description of changes
+
+- Fixes a CI problem I missed in https://github.com/NixOS/nixpkgs/pull/281407
+- Updates the contributor docs and some comments for the `pkgs/by-name` checks. This was missed in https://github.com/NixOS/nixpkgs/pull/281374
+- Removes a legacy script not necessary anymore after https://github.com/NixOS/nixpkgs/pull/281407
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281412
+base-commit: 0f6090448ac739cfa7ad70ca1e4c300e9a4e9e24

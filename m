@@ -1,42 +1,84 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "s1n7ax" <s1n7ax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripdrag: 0.4.5 -> 0.4.6
-Date: Tue, 16 Jan 2024 17:17:35 +0000
-Message-ID: <281363.patch.b585c11620e7@nixpkgs.nixlore.dev>
-In-Reply-To: <281363@nixpkgs.nixlore.dev>
-References: <281363@nixpkgs.nixlore.dev>
+Subject: Build failure: tensorflowWithCuda
+Date: Tue, 16 Jan 2024 17:21:07 +0000
+Message-ID: <281364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281363/commits/b585c11620e738517c110d69ed92073ea417408e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281364
+X-GitHub-Login: s1n7ax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ripdrag/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/misc/ripdrag/default.nix b/pkgs/tools/misc/ripdrag/default.nix
-index a3c27a48e981..fd9d5a8a3514 100644
---- a/pkgs/tools/misc/ripdrag/default.nix
-+++ b/pkgs/tools/misc/ripdrag/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ripdrag";
--  version = "0.4.5";
-+  version = "0.4.6";
- 
-   src = fetchFromGitHub {
-     owner = "nik012003";
-     repo = "ripdrag";
-     rev = "v${version}";
--    hash = "sha256-mU2S4DhS2KXO7uIMBhJvaTjLpkFCljyEVoPcq4b2jKc=";
-+    hash = "sha256-42sfSrwRlpaO4Dkw6m6wcKXef5yKZjw9MMoYNwIF6/o=";
-   };
- 
--  cargoHash = "sha256-PWFNLtEXIgZ0RheDS5j9/MMXgzFjgCJKMi/51Z2ta8I=";
-+  cargoHash = "sha256-mW334GTAUAUw8xs2Idpr2ThGyN1P0GbP/RjDqj5Ttr0=";
- 
-   nativeBuildInputs = [ pkg-config wrapGAppsHook4 ];
- 
+- Start a shell using following shell.nix
+```nix
+{ pkgs ? import <nixpkgs> { } }:
+let
+  cclib = "${pkgs.stdenv.cc.cc.lib}/lib:$LD_LIBRARY_PATH";
+  nvidialib = "${pkgs.linuxPackages.nvidiaPackages.stable}/lib";
+in pkgs.mkShell {
+  name = "cuda-env-shell";
+  buildInputs = with pkgs;
+    [
+      (python310.withPackages
+        (py-packages: with py-packages; [ pip setuptools tensorflowWithCuda ]))
+    ];
+  shellHook = ''
+    export LD_LIBRARY_PATH=${cclib}:${nvidialib}:$LD_LIBRARY_PATH
+  '';
+}
+```
+### Build log
+```text
+[22,932 / 34,788] Compiling llvm/lib/Transforms/Instrumentation/PGOInstrumentation.cpp; 12s local ... (32 actions, 31 running)
+[23,847 / 34,788] Compiling lib/Conversion/TritonGPUToLLVM/TritonGPUToLLVM.cpp; 18s local ... (32 actions, 31 running)
+[24,588 / 34,788] Compiling llvm/lib/Target/AMDGPU/MCTargetDesc/SIMCCodeEmitter.cpp; 43s local ... (32 actions, 31 running)
+[25,032 / 34,788] Compiling external/nccl_archive/src/collectives/device/sumpostdiv_u64_all_reduce.cu.cc; 167s local ... (32 actions running)
+[25,162 / 34,788] Compiling external/nccl_archive/src/collectives/device/max_f64_all_reduce.cu.cc; 312s local ... (32 actions running)
+[25,354 / 34,788] Compiling external/nccl_archive/src/collectives/device/premulsum_i8_all_reduce.cu.cc; 301s local ... (32 actions running)
+[25,556 / 34,788] Compiling external/nccl_archive/src/collectives/device/premulsum_f64_all_reduce.cu.cc; 426s local ... (32 actions, 31 running)
+/nix/store/j3p7mryd48zzfs1dmanvllg7n5di1y8m-stdenv-linux/setup: line 1603:  8351 Killed                  BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 USER=homeless-shelter bazel --batch --output_base="$bazelOut" --output_user_root="$bazelUserRoot" build --curses=no "${copts[@]}" "${host_copts[@]}" "${linkopts[@]}" "${host_linkopts[@]}" $bazelFlags --config=opt --jobs $NIX_BUILD_CORES //tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow
+error: builder for '/nix/store/5mq1vwkn0sqmp454j3wl2anx5yq1rl4k-tensorflow-gpu-2.13.0.drv' failed with exit code 137;
+       last 10 log lines:
+       > [21,815 / 34,788] Compiling tensorflow/compiler/xla/service/gpu/runtime/topk_kernel.cu.cc; 546s local ... (32 actions, 31 running)
+       > [22,364 / 34,788] Compiling tensorflow/compiler/xla/service/gpu/runtime/topk_kernel.cu.cc; 685s local ... (32 actions, 31 running)
+       > [22,932 / 34,788] Compiling llvm/lib/Transforms/Instrumentation/PGOInstrumentation.cpp; 12s local ... (32 actions, 31 running)
+       > [23,847 / 34,788] Compiling lib/Conversion/TritonGPUToLLVM/TritonGPUToLLVM.cpp; 18s local ... (32 actions, 31 running)
+       > [24,588 / 34,788] Compiling llvm/lib/Target/AMDGPU/MCTargetDesc/SIMCCodeEmitter.cpp; 43s local ... (32 actions, 31 running)
+       > [25,032 / 34,788] Compiling external/nccl_archive/src/collectives/device/sumpostdiv_u64_all_reduce.cu.cc; 167s local ... (32 actions running)
+       > [25,162 / 34,788] Compiling external/nccl_archive/src/collectives/device/max_f64_all_reduce.cu.cc; 312s local ... (32 actions running)
+       > [25,354 / 34,788] Compiling external/nccl_archive/src/collectives/device/premulsum_i8_all_reduce.cu.cc; 301s local ... (32 actions running)
+       > [25,556 / 34,788] Compiling external/nccl_archive/src/collectives/device/premulsum_f64_all_reduce.cu.cc; 426s local ... (32 actions, 31 running)
+       > /nix/store/j3p7mryd48zzfs1dmanvllg7n5di1y8m-stdenv-linux/setup: line 1603:  8351 Killed                  BAZEL_USE_CPP_ONLY_TOOLCHAIN=1 USER=homeless-shelter bazel --batch --output_base="$bazelOut" --output_user_root="$bazelUserRoot" build --curses=no "${copts[@]}" "${host_copts[@]}" "${linkopts[@]}" "${host_linkopts[@]}" $bazelFlags --config=opt --jobs $NIX_BUILD_CORES //tensorflow/tools/pip_package:build_pip_package //tensorflow/tools/lib_package:libtensorflow
+       For full logs, run 'nix-store -l /nix/store/5mq1vwkn0sqmp454j3wl2anx5yq1rl4k-tensorflow-gpu-2.13.0.drv'.
+error: 1 dependencies of derivation '/nix/store/wdrf60p10v7a6k3mm17gh54jyq8smxd2-python3.10-tensorflow-gpu-2.13.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fgc4xybm7mzirmbnlkjmq75iw47x808m-python3-3.10.13-env.drv' failed to build
+```
+### Additional context
+
+I'm on NixOS and using `23.11` channel
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.72, NixOS, 23.11 (Tapir), 23.11.2936.428544ae95ee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(s1n7ax): `"home-manager, nixos-23.11"`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281364

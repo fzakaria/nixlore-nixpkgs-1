@@ -1,15 +1,15 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jdt-language-server: move to `pkgs/by-name`, set `passthru.updateScript`
-Date: Tue, 16 Jan 2024 02:19:39 +0000
-Message-ID: <280251.c1892974121@nixpkgs.nixlore.dev>
-In-Reply-To: <280251@nixpkgs.nixlore.dev>
-References: <280251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add dietmarw
+Date: Tue, 16 Jan 2024 04:17:06 +0000
+Message-ID: <280268.c1893045899@nixpkgs.nixlore.dev>
+In-Reply-To: <280268@nixpkgs.nixlore.dev>
+References: <280268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280251#issuecomment-1892974121
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280268#issuecomment-1893045899
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! That makes sense to me. It should be merged after the other PR since it depends on it (due to "hash")
+Why do you want to be added to the maintainers list? Are you planning on packaging/maintaining something?

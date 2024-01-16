@@ -1,27 +1,25 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] writeShellApplication: Document and extend arguments
-Date: Mon, 15 Jan 2024 22:47:13 +0000
-Message-ID: <280592.rc1452784315@nixpkgs.nixlore.dev>
-In-Reply-To: <280592.rc1452760334@nixpkgs.nixlore.dev>
-References: <280592@nixpkgs.nixlore.dev> <280592.rc1452760334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bruno: fix darwin builds
+Date: Tue, 16 Jan 2024 00:15:38 +0000
+Message-ID: <280825.rc1452815551@nixpkgs.nixlore.dev>
+In-Reply-To: <280825.patch.529c8626618a@nixpkgs.nixlore.dev>
+References: <280825@nixpkgs.nixlore.dev> <280825.patch.529c8626618a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592#discussion_r1452784315
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280825#discussion_r1452815551
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-> @@ -363,16 +359,61 @@ rec {
-> [...]
-> -    , excludeShellChecks ? [ ]
-> -    , bashOptions ? [ "errexit" "nounset" "pipefail" ]
-> -    , ...
-> +    {
-> +      /* The name of the script to write.
-> +
-> +         Type: String
-> +       */
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -11603,6 +11603,12 @@
+>      githubId = 279868;
+>      name = "Matti Kariluoma";
+>    };
+> +  mattpolzin = {
+> +    email = "matt.polzin@gmail.com";
+> +    github = "mattpolzin";
+> +    githubId = 2075353;
 
-Yeah that could be done with `nixdoc`, just like with the `lib` docs.
+Checked that https://api.github.com/users/mattpolzin matches

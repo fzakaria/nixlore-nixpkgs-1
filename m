@@ -1,16 +1,15 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Tue, 16 Jan 2024 11:07:54 +0000
-Message-ID: <272991.c1893528212@nixpkgs.nixlore.dev>
-In-Reply-To: <272991@nixpkgs.nixlore.dev>
-References: <272991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] default-gcc-version: 12 -> 13 if stdenv.isAarch64
+Date: Tue, 16 Jan 2024 11:26:10 +0000
+Message-ID: <272674.merged.1705404370@nixpkgs.nixlore.dev>
+In-Reply-To: <272674@nixpkgs.nixlore.dev>
+References: <272674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1893528212
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272674
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @roastiek, can you review, pls.
-Is there anything that needs to be taken care of or can it be merged?
+Merged into staging as fcc077d447de6e99a5de7fc6d0e5fcbcacb596eb.

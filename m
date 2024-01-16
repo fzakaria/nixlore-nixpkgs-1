@@ -1,105 +1,51 @@
-From: "Adam Joseph" <adam@westernsemico.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ricochet-refresh: init at 3.0.18
-Date: Tue, 16 Jan 2024 08:18:18 +0000
-Message-ID: <281283.patch.203e617d657a@nixpkgs.nixlore.dev>
-In-Reply-To: <281283@nixpkgs.nixlore.dev>
-References: <281283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] prevo: adjust wrapper, loosen platforms
+Date: Tue, 16 Jan 2024 08:26:47 +0000
+Message-ID: <281284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281283/commits/203e617d657ae577faa3e19fd0f61b62662a2a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281284
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/by-name/ri/ricochet-refresh/package.nix | 79 ++++++++++++++++++++
- 1 file changed, 79 insertions(+)
- create mode 100644 pkgs/by-name/ri/ricochet-refresh/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
-new file mode 100644
-index 000000000000..c90c6aabbd92
---- /dev/null
-+++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
-@@ -0,0 +1,79 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, qt5
-+, openssl
-+, protobuf3_20  # https://github.com/blueprint-freespeech/ricochet-refresh/issues/178
-+, pkg-config
-+, cmake
-+}:
-+
-+let
-+  protobuf = protobuf3_20;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ricochet-refresh";
-+  version = "3.0.18";
-+
-+  src = fetchFromGitHub {
-+    owner = "blueprint-freespeech";
-+    repo = "ricochet-refresh";
-+    rev = "v${finalAttrs.version}-release";
-+    hash = "sha256-QN2cxcYWGoszPdrWv+4FoTGNjQViK/OwxbBC6uoDhfA=";
-+    fetchSubmodules = true;
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  strictDeps = true;
-+
-+  buildInputs = (with qt5; [
-+    qtbase
-+    qttools
-+    qtmultimedia
-+    qtquickcontrols2
-+    qtwayland
-+  ]) ++ [
-+    openssl
-+    protobuf
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  # https://github.com/blueprint-freespeech/ricochet-refresh/blob/main/BUILDING.md
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "MinSizeRel")
-+    (lib.cmakeBool "RICOCHET_REFRESH_INSTALL_DESKTOP" true)
-+    (lib.cmakeBool "USE_SUBMODULE_FMT" true)
-+  ];
-+
-+  meta = {
-+    description = "Secure chat without DNS or WebPKI";
-+    longDescription = ''
-+      Ricochet Refresh is a peer-to-peer messenger app that uses Tor
-+      to connect clients.
-+
-+      When you start Ricochet Refresh it creates a Tor hidden
-+      service on your computer.  The address of this hidden service
-+      is your anonymous identity on the Tor network and how others
-+      will be able to communicate with you.  When you start a chat
-+      with one of your contacts a Tor circuit is created between
-+      your machine and the your contact's machine.
-+
-+      The original Ricochet uses onion "v2" hashed-RSA addresses,
-+      which are no longer supported by the Tor network.  Ricochet
-+      Refresh upgrades the original Ricochet protocol to use the
-+      current onion "v3" ed25519 addresses.
-+    '';
-+    homepage = "https://www.ricochetrefresh.net/";
-+    downloadPage = "https://github.com/blueprint-freespeech/ricochet-refresh/releases";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.unix;
-+  };
-+})
+- add man to PATH
+- allow XDG_DATA_DIRS to be overriden at runtime
+- unset platform on data and link package, change linux to unix
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281284
+base-commit: ce19e23bc46e86818764f44df41d1d973132bfc9

@@ -1,33 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: embed paths for cross-compilation toolchains
-Date: Mon, 15 Jan 2024 22:34:06 +0000
-Message-ID: <274565.r1822310791@nixpkgs.nixlore.dev>
-In-Reply-To: <274565@nixpkgs.nixlore.dev>
-References: <274565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpich: optional pmix support
+Date: Tue, 16 Jan 2024 09:27:45 +0000
+Message-ID: <274804.c1893363612@nixpkgs.nixlore.dev>
+In-Reply-To: <274804@nixpkgs.nixlore.dev>
+References: <274804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274565#pullrequestreview-1822310791
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274804#issuecomment-1893363612
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 274565` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- himitsu-firefox
-
-  11 packages built:
-
-- hare
-- hare.man
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-json
-- hareThirdParty.hare-toml
-- haredo
-- haredo.man
-- himitsu
-- treecat
-- treecat.man
+@GrahamcOfBorg build mpich mpich-pmix
+@GrahamcOfBorg eval

@@ -1,63 +1,53 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yubikey-manager-qt: fix build
-Date: Tue, 16 Jan 2024 16:52:31 +0000
-Message-ID: <280995.r1824167344@nixpkgs.nixlore.dev>
-In-Reply-To: <280995@nixpkgs.nixlore.dev>
-References: <280995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnx: Fix build
+Date: Tue, 16 Jan 2024 17:22:11 +0000
+Message-ID: <281011.c1894183833@nixpkgs.nixlore.dev>
+In-Reply-To: <281011@nixpkgs.nixlore.dev>
+References: <281011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280995#pullrequestreview-1824167344
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281011#issuecomment-1894183833
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds, but it's a little busted. Clicking around with a Yubikey 5C NFC plugged in reveals these errors on the console while running the app.
+Apparently, fixing `onnxruntime` would be as easy as updating the package. This is due to https://github.com/NixOS/nixpkgs/commit/b12ff1db060a75a240c4189647d5b7e86ce853bf updating `pythonPackages.onnx` which seemingly removed whatever `all_tensor_types_with_bfloat` was.
+
+While naively updating onnxruntime does *build* fine, several tests fail. It seems like we need to wait for `onnxruntime` 1.17.0 for a definitive fix.
+
+Diff to update onnxruntime to 1.16.3:
+```diff
+diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
+index 7a8b8570f62c..27d48e0b8c53 100644
+--- a/pkgs/development/libraries/onnxruntime/default.nix
++++ b/pkgs/development/libraries/onnxruntime/default.nix
+@@ -33,8 +33,8 @@ let
+   eigen = fetchFromGitLab {
+     owner = "libeigen";
+     repo = "eigen";
+-    rev = "d10b27fe37736d2944630ecd7557cefa95cf87c9";
+-    sha256 = "sha256-Lmco0s9gIm9sIw7lCr5Iewye3RmrHEE4HLfyzRkQCm0=";
++    rev = "e7248b26a1ed53fa030c5c459f7ea095dfd276ac";
++    sha256 = "sha256-uQ1YYV3ojbMVfHdqjXRyUymRPjJZV3WHT36PTxPRius=";
+   };
+ 
+   mp11 = fetchFromGitHub {
+@@ -78,13 +78,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "onnxruntime";
+-  version = "1.15.1";
++  version = "1.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "onnxruntime";
+     rev = "v${version}";
+-    sha256 = "sha256-SnHo2sVACc++fog7Tg6f2LK/Sv/EskFzN7RZS7D113s=";
++    sha256 = "sha256-bTW9Pc3rvH+c8VIlDDEtAXyA3sajVyY5Aqr6+SxaMF4=";
+     fetchSubmodules = true;
+   };
+ 
 
 ```
-PC/SC not available. Smart card (CCID) protocols will not function.
-Unable to list devices for connection
-Traceback (most recent call last):
-  File "/nix/store/z9c8czmzhr9szzrybpjw7q8f7qc6dj27-python3.11-yubikey-manager-5.2.1/lib/python3.11/site-packages/ykman/device.py", line 291, in list_all_devices
-    for dev in _CONNECTION_LIST_MAPPING[connection_type]():
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/z9c8czmzhr9szzrybpjw7q8f7qc6dj27-python3.11-yubikey-manager-5.2.1/lib/python3.11/site-packages/ykman/device.py", line 71, in inner
-    return f()
-           ^^^
-  File "/nix/store/z9c8czmzhr9szzrybpjw7q8f7qc6dj27-python3.11-yubikey-manager-5.2.1/lib/python3.11/site-packages/ykman/device.py", line 89, in list_ccid_devices
-    return _list_ccid_devices()
-           ^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/z9c8czmzhr9szzrybpjw7q8f7qc6dj27-python3.11-yubikey-manager-5.2.1/lib/python3.11/site-packages/ykman/pcsc/__init__.py", line 169, in list_devices
-    for reader in list_readers():
-                  ^^^^^^^^^^^^^^
-  File "/nix/store/z9c8czmzhr9szzrybpjw7q8f7qc6dj27-python3.11-yubikey-manager-5.2.1/lib/python3.11/site-packages/ykman/pcsc/__init__.py", line 157, in list_readers
-    return System.readers()
-           ^^^^^^^^^^^^^^^^
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/System.py", line 41, in readers
-    return smartcard.reader.ReaderFactory.ReaderFactory.readers(groups)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/reader/ReaderFactory.py", line 58, in readers
-    zreaders += fm(groups)
-                ^^^^^^^^^^
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/pcsc/PCSCReader.py", line 111, in readers
-    hcontext = PCSCContext().getContext()
-               ^^^^^^^^^^^^^
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/pcsc/PCSCContext.py", line 56, in __init__
-    self.renewContext()
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/pcsc/PCSCContext.py", line 70, in renewContext
-    PCSCContext.instance = PCSCContext.__PCSCContextSingleton()
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/inmmcar8vffn1cr9axldgm87p5jflz19-python3.11-pyscard-2.0.7/lib/python3.11/site-packages/smartcard/pcsc/PCSCContext.py", line 40, in __init__
-    raise EstablishContextException(hresult)
-smartcard.pcsc.PCSCExceptions.EstablishContextException: Failed to establish context: Service not available. (0x8010001D)
-Failed to open device
-Traceback (most recent call last):
-  File "qrc:///py/yubikey.py", line 78, in wrapped
-    return f(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^
-  File "qrc:///py/yubikey.py", line 300, in refresh_piv
-    with self._open_device([SmartCardConnection]) as conn:
-TypeError: 'NoneType' object does not support the context manager protocol
-```
-
-Now, it used to be much more broken: `nix-build -A yubikey-manager-qt` failed in with `AttributeError: module 'OpenSSL.crypto' has no attribute 'load_pkcs12'`.

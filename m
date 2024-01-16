@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] linuxPackages.apfs: 0.3.5 -> 0.3.6
-Date: Tue, 16 Jan 2024 12:04:00 +0000
-Message-ID: <281317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.apfs: 0.3.5 -> 0.3.6
+Date: Tue, 16 Jan 2024 12:04:01 +0000
+Message-ID: <281317.patch.86ae77fae3da@nixpkgs.nixlore.dev>
+In-Reply-To: <281317@nixpkgs.nixlore.dev>
+References: <281317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281317/commits/86ae77fae3da96aef6b561acb40ff9e4096a3d00
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #280040.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.6
+(cherry picked from commit 9c7014841661dff7b882b78516bf97e099dfa8f2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281317
-base-commit: cfb3294e45b8c7d442a5c6f19f1337346d1bd0b8
+ pkgs/os-specific/linux/apfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+index 98487799aa8a..0c8d7cb989d4 100644
+--- a/pkgs/os-specific/linux/apfs/default.nix
++++ b/pkgs/os-specific/linux/apfs/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  tag = "0.3.5";
++  tag = "0.3.6";
+ in
+ stdenv.mkDerivation {
+   pname = "apfs";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+     owner = "linux-apfs";
+     repo = "linux-apfs-rw";
+     rev = "v${tag}";
+-    hash = "sha256-rKz9a4Z+tx63rhknQIl/zu/WIMjxxM0+NGyaxnzxLk4=";
++    hash = "sha256-k62PgUffBx6ZrWWLeX460adh/vv6XWxSmtEiwaWxiaU=";
+   };
+ 
+   hardeningDisable = [ "pic" ];

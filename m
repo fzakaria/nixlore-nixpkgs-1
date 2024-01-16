@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simulide: init at 0.4.15-SR10
-Date: Tue, 16 Jan 2024 15:44:17 +0000
-Message-ID: <273641.r1823841578@nixpkgs.nixlore.dev>
-In-Reply-To: <273641@nixpkgs.nixlore.dev>
-References: <273641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: Remove recursivePthLoader from Python wrapper
+Date: Tue, 16 Jan 2024 20:52:37 +0000
+Message-ID: <273673.c1894494971@nixpkgs.nixlore.dev>
+In-Reply-To: <273673@nixpkgs.nixlore.dev>
+References: <273673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273641#pullrequestreview-1823841578
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273673#issuecomment-1894494971
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM, waiting for ofborg.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Can you rebase this, please?

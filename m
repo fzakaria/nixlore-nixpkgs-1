@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [RFC 140 2a] `pkgs/by-name`: Enforce for new packages
-Date: Mon, 15 Jan 2024 22:10:18 +0000
-Message-ID: <275539.merged.1705356618@nixpkgs.nixlore.dev>
-In-Reply-To: <275539@nixpkgs.nixlore.dev>
-References: <275539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cruft: init at 2.15.0
+Date: Tue, 16 Jan 2024 03:36:01 +0000
+Message-ID: <275243.c1893021398@nixpkgs.nixlore.dev>
+In-Reply-To: <275243@nixpkgs.nixlore.dev>
+References: <275243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275539
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275243#issuecomment-1893021398
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f61d02708f282f224ee4254c558967689645c212.
+ping @aacebedo change looked good -- just needs to be moved to the [by-name](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name) and some minor nits and it will be ready to merge.

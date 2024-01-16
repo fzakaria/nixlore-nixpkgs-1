@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.postgis: build minimal gdal version
-Date: Tue, 16 Jan 2024 09:22:06 +0000
-Message-ID: <276348.c1893354488@nixpkgs.nixlore.dev>
-In-Reply-To: <276348@nixpkgs.nixlore.dev>
-References: <276348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/roundcube: update nginx configuration
+Date: Tue, 16 Jan 2024 19:19:49 +0000
+Message-ID: <276496.r1824718403@nixpkgs.nixlore.dev>
+In-Reply-To: <276496@nixpkgs.nixlore.dev>
+References: <276496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276348#issuecomment-1893354488
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276496#pullrequestreview-1824718403
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/3
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

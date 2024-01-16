@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "canguy247" <canguy247@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wyoming: 1.4.0 -> 1.4.2
-Date: Tue, 16 Jan 2024 16:55:32 +0000
-Message-ID: <281247.c1894138541@nixpkgs.nixlore.dev>
-In-Reply-To: <281247@nixpkgs.nixlore.dev>
-References: <281247@nixpkgs.nixlore.dev>
+Subject: Package request: XR Linux Driver
+Date: Tue, 16 Jan 2024 16:56:11 +0000
+Message-ID: <281362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281247#issuecomment-1894138541
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281362
+X-GitHub-Login: canguy247
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+**Project description**
 
-https://discourse.nixos.org/t/first-packaging-attempt/38298/14
+Breezy Desktop is a tool to allow both gaming and productivity in a virtual space using AR Glasses such as those from Viture or XReal.
+
+**Metadata**
+
+* homepage URL: https://github.com/wheaney/breezy-desktop
+* source URL: https://github.com/wheaney/breezy-desktop
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281362

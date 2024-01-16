@@ -1,54 +1,19 @@
-From: "Airradda" <git@airradda.com>
+From: "andersrh" <andersrh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vesktop: add text-to-speech
-Date: Tue, 16 Jan 2024 03:51:58 +0000
-Message-ID: <281258.patch.3eb1022a976d@nixpkgs.nixlore.dev>
-In-Reply-To: <281258@nixpkgs.nixlore.dev>
-References: <281258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum: add QtWayland and certifi
+Date: Tue, 16 Jan 2024 03:56:22 +0000
+Message-ID: <281200.c1893033399@nixpkgs.nixlore.dev>
+In-Reply-To: <281200@nixpkgs.nixlore.dev>
+References: <281200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281258/commits/3eb1022a976d569e73144bf1f9b6940d22bd2b0a
-X-GitHub-Login: Airradda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281200#issuecomment-1893033399
+X-GitHub-Login: andersrh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vesktop/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> The PR is missing motivation for both changes. Why is QtWayland needed? Why is certifi needed?
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 74f52e2c9278..33d9f5b9c599 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -17,6 +17,8 @@
- , moreutils
- , cacert
- , nodePackages
-+, speechd
-+, withTTS ? true
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vesktop";
-@@ -115,12 +117,12 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase =
-     let
-       # this is mainly required for venmic
--      libPath = lib.makeLibraryPath [
-+      libPath = lib.makeLibraryPath ([
-         libpulseaudio
-         libnotify
-         pipewire
-         gcc13Stdenv.cc.cc.lib
--      ];
-+      ] ++ lib.optional withTTS speechd);
-     in
-     ''
-       runHook preInstall
-@@ -138,6 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper ${electron}/bin/electron $out/bin/vencorddesktop \
-         --prefix LD_LIBRARY_PATH : ${libPath} \
-         --add-flags $out/opt/Vesktop/resources/app.asar \
-+        ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
- 
-       runHook postInstall
+QtWayland is added so that Electrum will work natively on Wayland. If you try to launch it on Wayland without QtWayland, you will get an error saying that QT couldn't find a module for Wayland.
+
+Certifi is added, because it's specified as a requirement for Electrum in their requirements.txt file here: https://github.com/spesmilo/electrum/blob/4.4.6/contrib/requirements/requirements.txt

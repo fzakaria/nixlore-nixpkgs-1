@@ -1,42 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.1.60 -> 3.1.62
-Date: Tue, 16 Jan 2024 14:25:27 +0000
-Message-ID: <281333.patch.c5974d0e1600@nixpkgs.nixlore.dev>
-In-Reply-To: <281333@nixpkgs.nixlore.dev>
-References: <281333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Linux kernels 2024-01-15
+Date: Tue, 16 Jan 2024 14:25:30 +0000
+Message-ID: <281208.c1893853457@nixpkgs.nixlore.dev>
+In-Reply-To: <281208@nixpkgs.nixlore.dev>
+References: <281208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281333/commits/c5974d0e1600c205678655e0df68a5bc9032ef62
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281208#issuecomment-1893853457
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.1.60...3.1.62
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.1.62
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 2809957a159e..cc0ac12774f3 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.1.60";
-+  version = "3.1.62";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-IJZPyl7HwAKhAhIyF2lv9nJ5P2BDp3K0ggJcwyLFOEs=";
-+    hash = "sha256-ZyvcfJbydZad2ID2aVGPuywLslPPkwq3K3OzoO/zW/w=";
-   };
- 
-   patches = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-281208-to-release-23.11 origin/release-23.11
+cd .worktree/backport-281208-to-release-23.11
+git switch --create backport-281208-to-release-23.11
+git cherry-pick -x afb5d5101f9e1e0c4d760863bb8ac47696375b8b 2c8a85697b23869e464af65d597c2a4a1bba08c1 22743d0cd0d430ad6354d59b25bd8e69dd32d844 ab371d76e828d3b86210c5abb8fbdd9836a6366b cf30b378a99de4363a9fdf18f7346c89d76a4ac9 ceb98379334dfe6cc6473eb20bf73dce5f7d6dde
+```

@@ -1,53 +1,83 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] msat: init at 0.9.1
-Date: Tue, 16 Jan 2024 05:49:25 +0000
-Message-ID: <281270.patch.c68707817b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <281270@nixpkgs.nixlore.dev>
-References: <281270@nixpkgs.nixlore.dev>
+Subject: plocate prints results twice with default configuration
+Date: Tue, 16 Jan 2024 05:54:52 +0000
+Message-ID: <281271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281270/commits/c68707817b0a172a1801d25f34801723ec0895bc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281271
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 21fa6037537816946986a5db1ed0e1214f94965c)
----
- pkgs/applications/science/logic/msat/default.nix | 13 +++++++++++++
- pkgs/top-level/all-packages.nix                  |  2 ++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/applications/science/logic/msat/default.nix
+### Describe the bug
+Using more-or-less the default configuration for `services.locate` (with `package = pkgs.plocate`), the list of results is printed twice whenever running `locate`.
 
-diff --git a/pkgs/applications/science/logic/msat/default.nix b/pkgs/applications/science/logic/msat/default.nix
-new file mode 100644
-index 000000000000..dc2b1a221199
---- /dev/null
-+++ b/pkgs/applications/science/logic/msat/default.nix
-@@ -0,0 +1,13 @@
-+{ lib, ocamlPackages }:
-+
-+with ocamlPackages; buildDunePackage {
-+  pname = "msat-bin";
-+
-+  inherit (msat) version src;
-+
-+  buildInputs = [ camlzip containers msat ];
-+
-+  meta = msat.meta // {
-+    description = "SAT solver binary based on the msat library";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 647ebb550048..42b5b077265d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39706,6 +39706,8 @@ with pkgs;
- 
-   monosat = callPackage ../applications/science/logic/monosat { };
- 
-+  msat = callPackage ../applications/science/logic/msat { };
-+
-   nusmv = callPackage ../applications/science/logic/nusmv { };
- 
-   nuXmv = callPackage ../applications/science/logic/nuXmv { };
+For example:
+
+```
+$ locate etc/shadow
+/etc/shadow
+/etc/shadow-
+/etc/shadow
+/etc/shadow-
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Enable the `locate` module like so:
+
+```
+  services.locate = {
+    enable = true;
+    package = pkgs.plocate;
+    localuser = null;
+    # prunePaths = options.services.locate.prunePaths.default ++ [ "/mnt/pool" ];
+  };
+```
+
+2. Run the `update-locatedb` job
+3. Run `locate PATTERN` with some file name that exists on the system
+
+### Expected behavior
+Matching files should each be printed once.
+
+### Additional context
+The issue is fixed if I unset the `LOCATE_PATH` environment variable.
+
+plocate deliberately reads from **both** `LOCATE_PATH` and the hard coded default path, even if they are the same:
+
+```cpp
+	if (dbpaths.empty()) {
+		// No -d given, so use our default. Note that this happens
+		// even if LOCATE_PATH exists, to match mlocate behavior.
+		dbpaths.push_back(DBFILE);
+	}
+```
+
+The comment claims that this is also the behavior of mlocate, but I do not have an mlocate database installed and haven't wanted to change my running system to use mlocate.
+
+It looks like `LOCATE_PATH` recently started being set in NixOS in #258575.
+
+### Notify maintainers
+
+@SuperSandro2000 @K900 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+aaron@nyc ~
+❯ nix shell 'nixpkgs#nix-info' -c nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 23.11 (Tapir), 23.11.20240113.428544a`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - channels(aaron): `""`
+ - nixpkgs: `not found`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281271

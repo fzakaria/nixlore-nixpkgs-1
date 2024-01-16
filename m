@@ -1,85 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.impacket: enable tests
-Date: Tue, 16 Jan 2024 11:06:05 +0000
-Message-ID: <281309.patch.eeadc6c0c1b1@nixpkgs.nixlore.dev>
-In-Reply-To: <281309@nixpkgs.nixlore.dev>
-References: <281309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.pyppeteer: refactor
+Date: Tue, 16 Jan 2024 11:07:43 +0000
+Message-ID: <281304.c1893527923@nixpkgs.nixlore.dev>
+In-Reply-To: <281304@nixpkgs.nixlore.dev>
+References: <281304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281309/commits/eeadc6c0c1b191a92c1ab3c0f830e3fba3d63e87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281304#issuecomment-1893527923
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/impacket/default.nix       | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 281304` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
-index 7c7542252601..ba387cd8d06c 100644
---- a/pkgs/development/python-modules/impacket/default.nix
-+++ b/pkgs/development/python-modules/impacket/default.nix
-@@ -4,19 +4,21 @@
- , dsinternals
- , fetchPypi
- , flask
-+, ldap3
- , ldapdomaindump
- , pyasn1
- , pycryptodomex
- , pyopenssl
- , pythonOlder
- , setuptools
-+, pytestCheckHook
- , six
- }:
- 
- buildPythonPackage rec {
-   pname = "impacket";
-   version = "0.11.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -25,25 +27,36 @@ buildPythonPackage rec {
-     hash = "sha256-7kA5tNKu3o9fZEeLxZ+qyGA2eWviTeqNwY8An7CQXko=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     charset-normalizer
-     dsinternals
-     flask
-+    ldap3
-     ldapdomaindump
-     pyasn1
-     pycryptodomex
-     pyopenssl
--    setuptools
-     six
-   ];
- 
--  # RecursionError: maximum recursion depth exceeded
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "impacket"
-   ];
- 
-+  disabledTestPaths = [
-+    # Skip all RPC related tests
-+    "tests/dcerpc/"
-+    "tests/SMB_RPC/"
-+  ];
-+
-   meta = with lib; {
-     description = "Network protocols Constructors and Dissectors";
-     homepage = "https://github.com/SecureAuthCorp/impacket";
+  3 packages failed to build:
+
+- tandoor-recipes
+- theharvester
+- theharvester.dist
+
+  2 packages built:
+
+- python311Packages.pyppeteer
+- python311Packages.pyppeteer.dist

@@ -1,15 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normcap: 0.4.4 -> 0.5.2
-Date: Tue, 16 Jan 2024 03:11:56 +0000
-Message-ID: <278448.c1893007121@nixpkgs.nixlore.dev>
-In-Reply-To: <278448@nixpkgs.nixlore.dev>
-References: <278448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Idris2: introduce `idris2Packages`, `idris2api`, and the `buildIdris` helper.
+Date: Tue, 16 Jan 2024 03:36:01 +0000
+Message-ID: <278391.merged.1705376161@nixpkgs.nixlore.dev>
+In-Reply-To: <278391@nixpkgs.nixlore.dev>
+References: <278391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278448#issuecomment-1893007121
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278391
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note 0.5.4 is latest release https://github.com/dynobo/normcap/blob/main/CHANGELOG#v054-2024-01-15
+Merged into master as 41b5285bef6f7ca7564411c7031482d326877522.

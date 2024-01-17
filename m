@@ -1,12 +1,12 @@
 From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvdb: build with openexr 3
-Date: Wed, 17 Jan 2024 08:07:41 +0000
-Message-ID: <279920.closed.1705478861@nixpkgs.nixlore.dev>
-In-Reply-To: <279920@nixpkgs.nixlore.dev>
-References: <279920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: build with openexr 3
+Date: Wed, 17 Jan 2024 08:07:51 +0000
+Message-ID: <279945.closed.1705478871@nixpkgs.nixlore.dev>
+In-Reply-To: <279945@nixpkgs.nixlore.dev>
+References: <279945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279945
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

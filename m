@@ -1,53 +1,17 @@
-From: "Yaya" <github@uwu.is>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.11.53 -> 1.11.54
-Date: Wed, 17 Jan 2024 04:13:39 +0000
-Message-ID: <281458.patch.6d8bbfe2e86c@nixpkgs.nixlore.dev>
-In-Reply-To: <281458@nixpkgs.nixlore.dev>
-References: <281458@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: trueseeing
+Date: Wed, 17 Jan 2024 04:15:05 +0000
+Message-ID: <281164.c1894909838@nixpkgs.nixlore.dev>
+In-Reply-To: <281164@nixpkgs.nixlore.dev>
+References: <281164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281458/commits/6d8bbfe2e86c18c2a22d90e7d02c4c4e0fe424a9
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281164#issuecomment-1894909838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.54
-https://github.com/element-hq/element-web/releases/tag/v1.11.54
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- pkgs/top-level/all-packages.nix                        |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> I did not try and reproduce the bug under NixOS.
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index a75cce34abe7..0d20072fc4b7 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.53";
-+  "version" = "1.11.54";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-+fqRK7Qatciyu5zSZQBOqzv029J9FAJSa/XdRPCnIXs=";
--    "desktopYarnHash" = "0w9hqiq1dwv6asl0bf5kvqjvm4nfpqvd0k4s0rd84fki5ysl3ijv";
--    "webSrcHash" = "sha256-1J0/LUT9IvJVrok/Hx/JMWQ5TXxH4+dShP44Sjv+q6U=";
--    "webYarnHash" = "01kl3qhiwrs018p9ddc97c6k9rgpqbxx6cikz1ld47rliqg4f444";
-+    "desktopSrcHash" = "sha256-lKqcFe73UoGExSK7GGLiknLiRcaP3mIwLzqWdwOKHvQ=";
-+    "desktopYarnHash" = "0v3j54a2ixik424za0iwj4sf60g934480jyp5lblhg7z8y5xqks8";
-+    "webSrcHash" = "sha256-4cAa1QjM3N0xFcwwgFtUMJ2hh9uYDn+BE8tcsIuU4U0=";
-+    "webYarnHash" = "13rbll0p4fmmmx3vqdyb5zlxy6zj6sbfklw5v73dacy0j8hzvz2i";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f228f7fb96e9..5d5acc2b2ea1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5234,7 +5234,7 @@ with pkgs;
- 
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_27;
-+    electron = electron_28;
-   };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+That shouldn't change whether or not a package builds.

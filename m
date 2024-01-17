@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-gvm: 23.12.0 -> 24.1.0
-Date: Wed, 17 Jan 2024 00:02:48 +0000
-Message-ID: <280583.merged.1705449768@nixpkgs.nixlore.dev>
-In-Reply-To: <280583@nixpkgs.nixlore.dev>
-References: <280583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-01-13
+Date: Wed, 17 Jan 2024 00:06:56 +0000
+Message-ID: <280781.merged.1705450016@nixpkgs.nixlore.dev>
+In-Reply-To: <280781@nixpkgs.nixlore.dev>
+References: <280781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280583
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280781
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba49328567da2af1826b8d16843a1a3efa78d862.
+Merged into master as cec578e2b429bf59855063760d668cae355adb6d.

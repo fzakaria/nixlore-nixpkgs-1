@@ -1,19 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Wed, 17 Jan 2024 15:57:24 +0000
-Message-ID: <272029.c1896105859@nixpkgs.nixlore.dev>
-In-Reply-To: <272029@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunvox: 2.1c -> 2.1.1c
+Date: Wed, 17 Jan 2024 19:13:03 +0000
+Message-ID: <271789.rc1456345663@nixpkgs.nixlore.dev>
+In-Reply-To: <271789.rc1455904925@nixpkgs.nixlore.dev>
+References: <271789@nixpkgs.nixlore.dev> <271789.rc1455904925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1896105859
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271789#discussion_r1456345663
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did this go to staging? I can see the rebuild count according to ofborg is _rather_ high, but rebuilding my own machine with it makes almost 0 rebuilds (so it doesn't affect linux_headers for example).
+> diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
+> @@ -13,11 +13,14 @@ let
+> [...]
+> +  version = "2.1.1c";
+>  
+>    src = fetchurl {
+> -    url = "https://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip";
+> -    sha256 = "sha256-yPVcbtlAVbO9uMsFlfZ51T408hA1VPJAI+R+Jdjcyjw=";
+> +    urls = [
+> +      "https://www.warmplace.ru/soft/sunvox/sunvox-${version}.zip"
+> +      "https://web.archive.org/web/20231204012052/https://www.warmplace.ru/soft/sunvox/sunvox-2.1.1c.zip"
 
-I think you answered yourself :P — the ofborg count is usually the thing we use for decisionmaking. The fact that it's faster to rebuild is a good thing but requires proving it before sending this to master and increase infra people work, I'd say. 
-
-Is there any reason that waiting for staging is problematic on this one?
+That also true.. I am not sure. What about just using the web.archive.org link? Would that be better?

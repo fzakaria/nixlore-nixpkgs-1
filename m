@@ -1,24 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "willjr" <willjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytensor: 2.18.5 -> 2.18.6
-Date: Wed, 17 Jan 2024 21:36:02 +0000
-Message-ID: <280508.c1896863590@nixpkgs.nixlore.dev>
-In-Reply-To: <280508@nixpkgs.nixlore.dev>
-References: <280508@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: facetimehd
+Date: Wed, 17 Jan 2024 22:27:48 +0000
+Message-ID: <280306.c1897152395@nixpkgs.nixlore.dev>
+In-Reply-To: <280306@nixpkgs.nixlore.dev>
+References: <280306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280508#issuecomment-1896863590
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-1897152395
+X-GitHub-Login: willjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Does this mean that the issue is upstream (specifically, the driver code hasn't updated the include accordingly)?
 
-  6 packages built:
+Well, upstream hasn't had a commit in ~3yr?
+- https://github.com/patjak/facetimehd
 
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
+It's also worth noting that on my (old) MBP, the camera seems to work fine without the facetimehd driver — YMMV, and I'm not 100% certain whether the quality is worse with the built-in driver.
+
+It even seems like [the Linux Hardware DB](https://linux-hardware.org/?id=usb:05ac-8510) shows it may be directly supported by the kernel these days, too?

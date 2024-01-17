@@ -1,35 +1,35 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "Cloudef" <Cloudef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] antlr4_13: 4.13.0->4.13.2
-Date: Wed, 17 Jan 2024 07:26:53 +0000
-Message-ID: <281477.patch.692825b539b5@nixpkgs.nixlore.dev>
-In-Reply-To: <281477@nixpkgs.nixlore.dev>
-References: <281477@nixpkgs.nixlore.dev>
+Subject: libuvc produces weird pkgconfig
+Date: Wed, 17 Jan 2024 07:32:30 +0000
+Message-ID: <281478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281477/commits/692825b539b55e6047ce1ba5144e4c55a3ced5b0
-X-GitHub-Login: kouyk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281478
+X-GitHub-Login: Cloudef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/antlr/4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
-index 3fb43061df3c..4b9d14670fd4 100644
---- a/pkgs/development/tools/parsing/antlr/4.nix
-+++ b/pkgs/development/tools/parsing/antlr/4.nix
-@@ -120,9 +120,9 @@ let
- 
- in {
-   antlr4_13 = (mkAntlr {
--    version = "4.13.0";
--    sourceSha256 = "sha256-s1yAdScMYg1wFpYNsBAtpifIhQsnSAgJg7JjPDx+htc=";
--    jarSha256 = "sha256-vG9KvA0iWidXASbFFAJWnwAKje2jSHtw52QoQOVw5KY=";
-+    version = "4.13.2";
-+    sourceSha256 = "sha256-DxxRL+FQFA+x0RudIXtLhewseU50aScHKSCDX7DE9bY=";
-+    jarSha256 = "sha256-6uLfoRmmQydERnKv9j6ew1ogGA3FuAkLemq4USXfTXY=";
-     extraCppCmakeFlags = [
-       # Generate CMake config files, which are not installed by default.
-       "-DANTLR4_INSTALL=ON"
+libuvc seems to repeat its store path
+
+### Steps To Reproduce
+
+```
+cat /nix/store/9x3jma2kw3wzcvw21pbygl9yfg0fl5gh-libuvc-unstable-2020-11-29/lib/pkgconfig/libuvc.pc
+libdir=/nix/store/9x3jma2kw3wzcvw21pbygl9yfg0fl5gh-libuvc-unstable-2020-11-29//nix/store/9x3jma2kw3wzcvw21pbygl9yfg0fl5gh-libuvc-unstable-2020-11-29/lib
+includedir=/nix/store/9x3jma2kw3wzcvw21pbygl9yfg0fl5gh-libuvc-unstable-2020-11-29//nix/store/9x3jma2kw3wzcvw21pbygl9yfg0fl5gh-libuvc-unstable-2020-11-29/include
+
+Name: libuvc
+Description: A cross-platform library for USB video devices
+URL: https://github.com/libuvc/libuvc
+Version: 0.0.6
+Libs: -L${libdir} -luvc
+Libs.private: -lusb-1.0
+Cflags: -I${includedir}
+Requires: libusb-1.0
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281478

@@ -1,27 +1,23 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/switch-to-configuration: add sysinit-reactivation.target
-Date: Wed, 17 Jan 2024 22:05:11 +0000
-Message-ID: <271067.rc1456543628@nixpkgs.nixlore.dev>
-In-Reply-To: <271067.patch.e6b66f08a532@nixpkgs.nixlore.dev>
-References: <271067@nixpkgs.nixlore.dev> <271067.patch.e6b66f08a532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] en-croissant: init at 0.9.2
+Date: Wed, 17 Jan 2024 22:31:07 +0000
+Message-ID: <271493.rc1456570601@nixpkgs.nixlore.dev>
+In-Reply-To: <271493.rc1455835536@nixpkgs.nixlore.dev>
+References: <271493@nixpkgs.nixlore.dev> <271493.rc1455835536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271067#discussion_r1456543628
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271493#discussion_r1456570601
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-> @@ -150,6 +150,39 @@ in
-> [...]
-> +    # switch-to-configuration.
-> +    #
-> +    # This needs to be a separate unit because it does not execute
-> +    # systemd-tmpfiles with `--boot` as that is supposed to only be executed
-> +    # once at boot time.
-> +    #
-> +    # Keep this aligned with the upstream `systemd-tmpfiles-setup.service` unit.
-> +    systemd.services."systemd-tmpfiles-resetup" = {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37738,6 +37738,8 @@ with pkgs;
+>  
+>    EmptyEpsilon = callPackage ../games/empty-epsilon { };
+>  
+> +  en-croissant = callPackage ../by-name/en/en-croissant/package.nix { };
+> +
 
-Needs a `description`.
+correct, this is not needed

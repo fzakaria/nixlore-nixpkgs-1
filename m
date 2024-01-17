@@ -1,38 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.21.3 -> 1.21.4
-Date: Wed, 17 Jan 2024 22:11:16 +0000
-Message-ID: <281640.patch.8eb549b96678@nixpkgs.nixlore.dev>
-In-Reply-To: <281640@nixpkgs.nixlore.dev>
-References: <281640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unFTP: init at 0.14.5
+Date: Wed, 17 Jan 2024 22:13:25 +0000
+Message-ID: <281588.rc1456550865@nixpkgs.nixlore.dev>
+In-Reply-To: <281588.patch.eb88b0b31dda@nixpkgs.nixlore.dev>
+References: <281588@nixpkgs.nixlore.dev> <281588.patch.eb88b0b31dda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281640/commits/8eb549b96678c97afcc3740ca5afa70f5e935989
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281588#discussion_r1456550865
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.21.4
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/unftp/default.nix b/pkgs/servers/unftp/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +, linux-pam
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, buildFeatures ? [ "gnu" ]
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "unFTP";
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index 124e3eff217a..66f2f4e82ef3 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -20,12 +20,12 @@
- 
- buildGoModule rec {
-   pname = "gitea";
--  version = "1.21.3";
-+  version = "1.21.4";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://dl.gitea.com/gitea/${version}/gitea-src-${version}.tar.gz";
--    hash = "sha256-tJC9p7++lb3lD0yYR4qAtFOTRBQK2SkNCD6Tk+g9M78=";
-+    hash = "sha256-bkRI2m7aHrQH5wQbm4MoygrF5da7j4i8Qd/aoMJbhS0=";
-   };
- 
-   vendorHash = null;
+```suggestion
+  pname = "unftp";
+```
+
+`pname` must not contain uppercase letters.

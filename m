@@ -1,41 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python311Packages.claripy: 9.2.96 -> 9.2.97
-Date: Wed, 17 Jan 2024 00:24:36 +0000
-Message-ID: <281429.patch.51a3f306e495@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python311Packages.angr: 9.2.96 -> 9.2.97
+Date: Wed, 17 Jan 2024 00:24:37 +0000
+Message-ID: <281429.patch.4a755e8f7ffa@nixpkgs.nixlore.dev>
 In-Reply-To: <281429@nixpkgs.nixlore.dev>
 References: <281429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281429/commits/51a3f306e4959c7f9e714d35fb0ae4410411f470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281429/commits/4a755e8f7ffa1a4473adabe89a3f8bc6544233bb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/angr/claripy/compare/refs/tags/v9.2.96...v9.2.97
+Diff: https://github.com/angr/angr/compare/refs/tags/v9.2.96...v9.2.97
 ---
- pkgs/development/python-modules/claripy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/angr/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claripy/default.nix b/pkgs/development/python-modules/claripy/default.nix
-index b9526b9faa7c..5f0cec61b1ed 100644
---- a/pkgs/development/python-modules/claripy/default.nix
-+++ b/pkgs/development/python-modules/claripy/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index a0c24ddc4376..688c988fb2f1 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -25,7 +25,6 @@
+ , pythonRelaxDepsHook
+ , pyvex
+ , rich
+-, sqlalchemy
+ , rpyc
+ , setuptools
+ , sortedcontainers
+@@ -37,7 +36,7 @@
  
  buildPythonPackage rec {
-   pname = "claripy";
+   pname = "angr";
 -  version = "9.2.96";
 +  version = "9.2.97";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
+@@ -46,7 +45,7 @@ buildPythonPackage rec {
      owner = "angr";
-     repo = "claripy";
+     repo = "angr";
      rev = "refs/tags/v${version}";
--    hash = "sha256-rXJzJCyhsScFW1L/mVARciGDlOOBCFT69VBivjV6oig=";
-+    hash = "sha256-ZSDG1KmVi0kZX4WmrYIyd5+zRR/rjrugm8UjFlI5pfU=";
+-    hash = "sha256-eyXjmU/K8zv5nxrt+oKkyxS00tHOYrkbTc2X9esTSSA=";
++    hash = "sha256-eJkxflAQFI/sEL4JMlMe+kClnaVSxtoOrPg8HQpH78g=";
    };
  
-   # z3 does not provide a dist-info, so python-runtime-deps-check will fail
+   pythonRelaxDeps = [

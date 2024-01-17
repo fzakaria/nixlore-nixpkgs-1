@@ -1,30 +1,17 @@
-From: "Kamila Borowska" <kamila@borowska.pw>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove xfix matrix handle
-Date: Wed, 17 Jan 2024 08:18:43 +0000
-Message-ID: <281485.patch.dc2e527441ec@nixpkgs.nixlore.dev>
-In-Reply-To: <281485@nixpkgs.nixlore.dev>
-References: <281485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pyosmium: fix build
+Date: Wed, 17 Jan 2024 08:19:17 +0000
+Message-ID: <281389.r1826725415@nixpkgs.nixlore.dev>
+In-Reply-To: <281389@nixpkgs.nixlore.dev>
+References: <281389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281485/commits/dc2e527441ec3452e4a0bd32585b42d37f1cca96
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281389#pullrequestreview-1826725415
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 92202c369f29..b7a782966ad3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -20301,7 +20301,6 @@
-   };
-   xfix = {
-     email = "kamila@borowska.pw";
--    matrix = "@xfix:matrix.org";
-     github = "KamilaBorowska";
-     githubId = 1297598;
-     name = "Kamila Borowska";
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

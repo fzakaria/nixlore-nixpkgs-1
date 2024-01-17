@@ -1,17 +1,27 @@
-From: "nitrocode" <nitrocode@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.16.0 -> 1.53.0
-Date: Wed, 17 Jan 2024 15:51:14 +0000
-Message-ID: <280139.c1896093895@nixpkgs.nixlore.dev>
-In-Reply-To: <280139@nixpkgs.nixlore.dev>
-References: <280139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfft: init at 1.0.8-alpha; pnfft: init at 1.0.7-alpha
+Date: Wed, 17 Jan 2024 16:02:13 +0000
+Message-ID: <280309.rc1455944216@nixpkgs.nixlore.dev>
+In-Reply-To: <280309.rc1455170705@nixpkgs.nixlore.dev>
+References: <280309@nixpkgs.nixlore.dev> <280309.rc1455170705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280139#issuecomment-1896093895
-X-GitHub-Login: nitrocode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280309#discussion_r1455944216
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @JTarasovic and @fpletz !
+> diff --git a/pkgs/by-name/pn/pnfft/package.nix b/pkgs/by-name/pn/pnfft/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    libtool
+> +  ];
+> +
+> +  preConfigure = ''
+> +    export FCFLAGS="-I${lib.getDev fftw'}/include -I${lib.getDev pfft'}/include"
 
-cc: @aknysh @osterman @dudymas
+The compiler wrapper for gfortran should add the `-I` options automatically from the packages in `buildInputs`. I am not sure why this does not work in this case.

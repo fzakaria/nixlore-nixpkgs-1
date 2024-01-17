@@ -1,57 +1,31 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsMusl.jdk8
-Date: Wed, 17 Jan 2024 20:07:55 +0000
-Message-ID: <281618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unFTP: init at 0.14.5
+Date: Wed, 17 Jan 2024 20:09:30 +0000
+Message-ID: <281588.rc1456420153@nixpkgs.nixlore.dev>
+In-Reply-To: <281588.patch.eb88b0b31dda@nixpkgs.nixlore.dev>
+References: <281588@nixpkgs.nixlore.dev> <281588.patch.eb88b0b31dda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281588#discussion_r1456420153
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/servers/unftp/default.nix b/pkgs/servers/unftp/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "unFTP";
+> +  version = "0.14.5";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bolcom";
+> +    repo = pname;
 
-1. nix build .#pkgsMusl.jdk8
+pname and repo are not considered the same and can cause issues down the path.
 
-Note: `openexr` error is already fixed in staging. [0b9653816fd556a127b0b9600f7f67cf34de40e5](https://github.com/NixOS/nixpkgs/commit/b4ac0c8d9863b80b5fa7086c7be30a975e0ff4fa) is cherry-picked.
-
-### Build log
-
+```suggestion
+    repo = "unFTP";
 ```
-/build/source/hotspot/src/share/vm/utilities/globalDefinitions_gcc.hpp:238:39:
- error: ‘isnanf’ was not declared in this scope; did you mean ‘isnan’?
-  238 | inline int g_isnan(float  f) { return isnanf(f); }
-```
-Log file: [pkgsMusl.openjdk.txt](https://github.com/NixOS/nixpkgs/files/13968245/pkgsMusl.openjdk.txt)
-
-
-### Additional context
-
-No failure in:
-* pkgs.jdk
-* pkgs.jdk8
-* pkgs.jdk11
-* pkgs.jdk17
-* pkgs.jdk20
-* pkgs.jdk21
-* pkgsMusl.jdk
-* pkgsMusl.jdk11
-* pkgsMusl.jdk17
-* pkgsMusl.jdk20
-* pkgsMusl.jdk21
-* pkgsMusl.openjdk8-bootstrap
-
-So it is something specific to `pkgsMusl.jdk8`.
-
-### Notify maintainers
-
-@edwtjo
-
-
-## Reference
-
-* PR making `pkgsMusl.jdk8` broken for musl: https://github.com/NixOS/nixpkgs/pull/281621
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281618

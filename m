@@ -1,27 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uemacs: init at 4.0-unstable-2018-07-19
-Date: Tue, 16 Jan 2024 23:41:09 +0000
-Message-ID: <280151.rc1454208258@nixpkgs.nixlore.dev>
-In-Reply-To: <280151.rc1448134551@nixpkgs.nixlore.dev>
-References: <280151@nixpkgs.nixlore.dev> <280151.rc1448134551@nixpkgs.nixlore.dev>
+Subject: Re: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
+Date: Wed, 17 Jan 2024 00:44:22 +0000
+Message-ID: <280539.c1894749409@nixpkgs.nixlore.dev>
+In-Reply-To: <280539@nixpkgs.nixlore.dev>
+References: <280539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280151#discussion_r1454208258
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539#issuecomment-1894749409
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ue/uemacs/package.nix b/pkgs/by-name/ue/uemacs/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    mkdir -p $out/{bin,share}
-> +    make install
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Linus Torvalds's random version of microemacs with my private modificatons";
-> +    homepage = "https://git.kernel.org/pub/scm/editors/uemacs/uemacs.git/about/";
-> +    license = licenses.free;
+I can't reproduce the problem on either https://github.com/NixOS/nixpkgs/commit/2b4e2bf1883f00eb1217f1d7eff29916e93bc014 or https://github.com/NixOS/nixpkgs/commit/abde03c6b3d19be0a69c57e5a1f475b03a09dd71. (AFACT the derivation doesn't change between those commits.)
 
-Changed to `unfree` since all non-commercial licenses in `lib.licences` (eg creative commons ones) set `free` to `false`.
+Maybe try a hard reload of your browser?

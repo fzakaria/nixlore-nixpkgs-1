@@ -1,38 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freedv: 1.9.6 -> 1.9.7.1
-Date: Wed, 17 Jan 2024 16:06:06 +0000
-Message-ID: <281582.patch.60bc7a5d0108@nixpkgs.nixlore.dev>
-In-Reply-To: <281582@nixpkgs.nixlore.dev>
-References: <281582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] oha: 1.0.0 -> 1.1.0
+Date: Wed, 17 Jan 2024 16:09:28 +0000
+Message-ID: <281583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281582/commits/60bc7a5d0108e1c04b3ac7da2bde8691401a56c5
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281583
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/freedv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #281460.
 
-diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
-index 245e29fdb58a..062245224747 100644
---- a/pkgs/applications/radio/freedv/default.nix
-+++ b/pkgs/applications/radio/freedv/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "freedv";
--  version = "1.9.6";
-+  version = "1.9.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "drowe67";
-     repo = "freedv-gui";
-     rev = "v${version}";
--    hash = "sha256-2TqlBlbMhBqe8WqoyYLJ9B82sAy3MdoaYvvk+XB5CdQ=";
-+    hash = "sha256-cjqemWCjZr/1EOjUTsF4y03tvjQqquBLXxU0DG8OIFU=";
-   };
- 
-   postPatch = lib.optionalString stdenv.isDarwin ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281583
+base-commit: e64e1e95e3b072cfd7d7f502bea4654234d7f118

@@ -1,45 +1,109 @@
 From: "Malo Bourgon" <mbourgon@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.tokentrim: unstable-2023-09-07 -> 0.1.13
-Date: Wed, 17 Jan 2024 20:46:10 +0000
-Message-ID: <281627.patch.45b34474978c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] open-interpreter: 0.1.11 -> 0.2.0
+Date: Wed, 17 Jan 2024 20:46:11 +0000
+Message-ID: <281627.patch.7f5dd771e582@nixpkgs.nixlore.dev>
 In-Reply-To: <281627@nixpkgs.nixlore.dev>
 References: <281627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281627/commits/45b34474978c64a29795e0200f7150385531088c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281627/commits/7f5dd771e582bfac76af797356b77d808e5e97ae
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/tokentrim/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/tools/llm/open-interpreter/default.nix | 55 ++++++++++++---------
+ 1 file changed, 33 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokentrim/default.nix b/pkgs/development/python-modules/tokentrim/default.nix
-index c830d29b8a94..9588fadd6cb5 100644
---- a/pkgs/development/python-modules/tokentrim/default.nix
-+++ b/pkgs/development/python-modules/tokentrim/default.nix
-@@ -5,16 +5,16 @@
- , tiktoken
+diff --git a/pkgs/tools/llm/open-interpreter/default.nix b/pkgs/tools/llm/open-interpreter/default.nix
+index b8624fdc4831..ced3141006fc 100644
+--- a/pkgs/tools/llm/open-interpreter/default.nix
++++ b/pkgs/tools/llm/open-interpreter/default.nix
+@@ -1,53 +1,64 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, semgrep
  }:
- 
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "tokentrim";
--  version = "unstable-2023-09-07";
+-let
+-  version = "0.1.11";
+-in
+-python3.pkgs.buildPythonApplication {
++
++python3.pkgs.buildPythonApplication rec {
+   pname = "open-interpreter";
 -  format = "pyproject";
-+  version = "0.1.13";
+-  inherit version;
++  version = "0.2.0";
 +  pyproject = true;
++
++  disabled = python3.pkgs.pythonOlder "3.9";
  
    src = fetchFromGitHub {
      owner = "KillianLucas";
--    repo = "tokentrim";
--    rev = "e98ad3a2ca0e321a7347f76c30be584175495139";
--    hash = "sha256-95xitHnbFFaj0xPuLMWvIvuJzoCO3VSd592X1RI9h3A=";
+-    repo = "open-interpreter";
 +    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-zr2SLT3MBuMD98g9fdS0mLuijcssRQ/S3+tCq2Cw1/4=";
+     rev = "v${version}";
+-    hash = "sha256-viUMGUBy5UNWag6P8tXE4TcJIx53Q/tASNV3bmCCK0g=";
++    hash = "sha256-XeJ6cADtyXtqoTXwYJu+i9d3NYbJCLpYOeZYmdImtwI=";
    };
  
++  # Remove unused dependency
++  postPatch = ''
++    substituteInPlace pyproject.toml --replace 'git-python = "^1.0.3"' ""
++  '';
++
++  pythonRelaxDeps = [
++    "tiktoken"
++  ];
++
    nativeBuildInputs = [
+     python3.pkgs.poetry-core
++    python3.pkgs.pythonRelaxDepsHook
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     appdirs
+     astor
+-    gitpython
+-    huggingface-hub
+     inquirer
+-    jinja2
+     litellm
+-    openai
+-    # pyreadline3 # this is a windows deps
+-    python-dotenv
+     pyyaml
+     rich
+     six
+     tiktoken
+-    tokenizers
+     tokentrim
+     wget
+-    yaspin
+-  ] ++ [
+-    semgrep
++    psutil
++    html2image
++    ipykernel
++    jupyter-client
++    matplotlib
++    toml
++    posthog
++    openai
++
++    # Not explicitly in pyproject.toml but required due to use of `pkgs_resources`
++    setuptools
+   ];
+ 
+-  # the import check phase fails trying to do a network request to openai
+-  # because of litellm
+-  # pythonImportsCheck = [ "interpreter" ];
++  pythonImportsCheck = [ "interpreter" ];
++
++  # Most tests required network access
++  doCheck = false;
+ 
+   meta = with lib; {
+     description = "OpenAI's Code Interpreter in your terminal, running locally";

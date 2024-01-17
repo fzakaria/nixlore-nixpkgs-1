@@ -1,49 +1,49 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] garage_0_9: 0.9.0 -> 0.9.1
-Date: Wed, 17 Jan 2024 16:01:24 +0000
-Message-ID: <281580.patch.b60e89865ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <281580@nixpkgs.nixlore.dev>
-References: <281580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ldtk: 1.5.2 -> 1.5.3
+Date: Wed, 17 Jan 2024 16:03:33 +0000
+Message-ID: <281581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281580/commits/b60e89865ec29f5c6ff4d83a88b78c080225581e
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.9.1
----
- pkgs/tools/filesystems/garage/default.nix | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 0ba3cc7090cd..dc675f17b281 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -90,20 +90,13 @@ rec {
- 
-   garage_0_8 = garage_0_8_5;
- 
--  garage_0_9_0 = (generic {
--    version = "0.9.0";
--    sha256 = "sha256-Bw7ohMAfnbkhl43k8KxYu2OJd5689PqDS0vAcgU09W8=";
--    cargoSha256 = "sha256-JqCt/8p24suQMRzEyTE2OkbzZCGUDLuGq32kCq3eZ7o=";
--  }).overrideAttrs (oldAttrs: {
--    patches = oldAttrs.patches or [ ] ++ [
--      (fetchpatch {
--        url = "https://git.deuxfleurs.fr/Deuxfleurs/garage/commit/c7f5dcd953ff1fdfa002a8bccfb43eafcc6fddd4.patch";
--        sha256 = "sha256-q7E6gtPjnj5O/K837LMP6LPEFcgdkifxRFrYzBuqkk0=";
--      })
--    ];
-+  garage_0_9_1 = (generic {
-+    version = "0.9.1";
-+    sha256 = "sha256-AXLaifVmZU4j5D/wKn/0TzhjHZBzZW1+tMyhsAo2eBU=";
-+    cargoSha256 = "sha256-4/+OsM73TroBB1TGqare2xASO5KhqVyNkkss0Y0JZXg=";
-   });
- 
--  garage_0_9 = garage_0_9_0;
-+  garage_0_9 = garage_0_9_1;
- 
-   garage = garage_0_9;
- }
+https://github.com/deepnight/ldtk/releases/tag/v1.5.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281581
+base-commit: 390e6ed05de6d5bee230072602bf6c5c96e8bfa7

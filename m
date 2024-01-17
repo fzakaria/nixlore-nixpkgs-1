@@ -1,31 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torchmetrics: 1.3.0 -> 1.3.0.post
-Date: Wed, 17 Jan 2024 21:08:23 +0000
-Message-ID: <281630.c1896710560@nixpkgs.nixlore.dev>
-In-Reply-To: <281630@nixpkgs.nixlore.dev>
-References: <281630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] opencv4: support 10 <= cuda < 12
+Date: Wed, 17 Jan 2024 21:09:44 +0000
+Message-ID: <281616.rc1456488571@nixpkgs.nixlore.dev>
+In-Reply-To: <281616.patch.27a6e79a712d@nixpkgs.nixlore.dev>
+References: <281616@nixpkgs.nixlore.dev> <281616.patch.27a6e79a712d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281630#issuecomment-1896710560
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281616#discussion_r1456488571
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281630` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
 
-  6 packages marked as broken and skipped:
-
-- piper-train
-- piper-train.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.treex
-- python311Packages.treex.dist
-
-  4 packages built:
-
-- python311Packages.pytorch-lightning
-- python311Packages.pytorch-lightning.dist
-- python311Packages.torchmetrics
-- python311Packages.torchmetrics.dist
+Oh, this is news to me. Is `nix build -f . --argstr system aarch64-linux --arg config '{ cudaCapabilities = [ "6.2" ]; cudaEnableForwardCompat = false; cudaSupport = true; allowUnfree = true; }' -L opencv4` broken? I just tried and I saw there's compat driver for `6.2`, but we could disable it

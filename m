@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oha: 1.0.0 -> 1.1.0
-Date: Wed, 17 Jan 2024 15:41:01 +0000
-Message-ID: <281460.merged.1705506061@nixpkgs.nixlore.dev>
-In-Reply-To: <281460@nixpkgs.nixlore.dev>
-References: <281460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5, qt6: use versioned QML import paths in wrappers
+Date: Wed, 17 Jan 2024 15:41:13 +0000
+Message-ID: <281486.c1896074848@nixpkgs.nixlore.dev>
+In-Reply-To: <281486@nixpkgs.nixlore.dev>
+References: <281486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281460
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281486#issuecomment-1896074848
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0387d376391a340c1a3c6b75634b487f527d20.
+Qt sorts the paths internally, and in multiple places, so it's ... weird. I'm not really sure if there's a good way to reorder them.

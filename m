@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.10.4 -> 2.12.1, fix build
-Date: Wed, 17 Jan 2024 03:46:24 +0000
-Message-ID: <281328.r1826420652@nixpkgs.nixlore.dev>
-In-Reply-To: <281328@nixpkgs.nixlore.dev>
-References: <281328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] likwid: init at 5.3.0
+Date: Wed, 17 Jan 2024 03:57:07 +0000
+Message-ID: <281452.c1894897731@nixpkgs.nixlore.dev>
+In-Reply-To: <281452@nixpkgs.nixlore.dev>
+References: <281452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281328#pullrequestreview-1826420652
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281452#issuecomment-1894897731
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2.12.0 is out
+@GrahamcOfBorg build likwid

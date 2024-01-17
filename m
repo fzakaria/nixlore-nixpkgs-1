@@ -1,19 +1,20 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vesktop: add text-to-speech
-Date: Wed, 17 Jan 2024 09:59:47 +0000
-Message-ID: <281258.r1826918087@nixpkgs.nixlore.dev>
-In-Reply-To: <281258@nixpkgs.nixlore.dev>
-References: <281258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] websploit: refactor and move to pkgs/by-name
+Date: Wed, 17 Jan 2024 10:06:15 +0000
+Message-ID: <281494.c1895484278@nixpkgs.nixlore.dev>
+In-Reply-To: <281494@nixpkgs.nixlore.dev>
+References: <281494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281258#pullrequestreview-1826918087
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281494#issuecomment-1895484278
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 281494` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Inb4 NixOS module for vesktop that tweaks these overrides... :3
+  2 packages built:
 
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+- websploit
+- websploit.dist

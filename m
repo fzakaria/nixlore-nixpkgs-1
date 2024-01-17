@@ -1,61 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Logseq 0.10.3 does not launch
-Date: Wed, 17 Jan 2024 11:54:10 +0000
-Message-ID: <281531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Wed, 17 Jan 2024 11:54:49 +0000
+Message-ID: <281490.rc1455367019@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281531
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455367019
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Logseq does not open. 
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+>  * `meta.license` must be set and match the upstream license.
+>    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+>    * If in doubt, try to contact the upstream developers for clarification.
+> -* `meta.mainProgram` must be set when appropriate.
+> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open Logseq
-
-### Expected behavior
-Logseq opens.
-
-### Additional context
-It is worth mentioning this is on Hyprland with Nvidia's proprietary drivers as that has been a problematic combination for Electron packages in the past (though most seem to work as of now).
-
-Running Logseq from a shell outputs `(rsapi) init loggers` and nothing else. 
-
-Logseq's log file content: 
-```
-[2024-01-17 12:16:03.476] [info] Logseq App(0.10.3) Starting... 
-[2024-01-17 12:16:03.479] [info] restore proxy settings {:type "system"}
-[2024-01-17 12:16:03.480] [info] set proxy to {:type "system"}
-[2024-01-17 12:16:05.107] [debug] :electron.handler/watch-dir {:path "/home/kama/.logseq/config"}
-[2024-01-17 12:16:12.649] [info] open-url {:url "/nix/store/k5v3kbyvlcz2n3pr2vam9hfxhbqp9m72-logseq-0.10.3/share/logseq/resources/app"}
-[2024-01-17 12:16:12.649] [info] upon opening non-url {:error #object[TypeError TypeError [ERR_INVALID_URL]: Invalid URL]}
-[2024-01-17 12:22:04.995] [info] open-url {:url "/nix/store/k5v3kbyvlcz2n3pr2vam9hfxhbqp9m72-logseq-0.10.3/share/logseq/resources/app"}
-[2024-01-17 12:22:04.996] [info] upon opening non-url {:error #object[TypeError TypeError [ERR_INVALID_URL]: Invalid URL]}
-[2024-01-17 12:22:59.572] [info] open-url {:url "/nix/store/k5v3kbyvlcz2n3pr2vam9hfxhbqp9m72-logseq-0.10.3/share/logseq/resources/app"}
-[2024-01-17 12:22:59.573] [info] upon opening non-url {:error #object[TypeError TypeError [ERR_INVALID_URL]: Invalid URL]}
-[2024-01-17 12:28:03.370] [info] open-url {:url "/nix/store/k5v3kbyvlcz2n3pr2vam9hfxhbqp9m72-logseq-0.10.3/share/logseq/resources/app"}
-[2024-01-17 12:28:03.370] [info] upon opening non-url {:error #object[TypeError TypeError [ERR_INVALID_URL]: Invalid URL]}
-[2024-01-17 12:28:07.308] [info] open-url {:url "/nix/store/k5v3kbyvlcz2n3pr2vam9hfxhbqp9m72-logseq-0.10.3/share/logseq/resources/app"}
-[2024-01-17 12:28:07.308] [info] upon opening non-url {:error #object[TypeError TypeError [ERR_INVALID_URL]: Invalid URL]}
-```
-
-### Notify maintainers
-@kilianar
-
-### Metadata
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.2`
- - nixpkgs: `/nix/store/11zbgb8j7wnnccbbjcq0q556h28g7p4r-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281531
+What about `e2fsprogs`, `xfsprogs` or `dosfstools`?

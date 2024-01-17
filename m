@@ -1,27 +1,19 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pfft: init at 1.0.8-alpha; pnfft: init at 1.0.7-alpha
-Date: Wed, 17 Jan 2024 16:07:12 +0000
-Message-ID: <280309.rc1455956574@nixpkgs.nixlore.dev>
-In-Reply-To: <280309.rc1455170705@nixpkgs.nixlore.dev>
-References: <280309@nixpkgs.nixlore.dev> <280309.rc1455170705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] dotnet-sdk_6: 6.0.417 -> 6.0.418, dotnet-sdk_7: 7.0.404 -> 7.0.405, dotnet-sdk_8: 8.0.100 -> 8.0.101
+Date: Wed, 17 Jan 2024 16:16:25 +0000
+Message-ID: <280314.r1827675292@nixpkgs.nixlore.dev>
+In-Reply-To: <280314@nixpkgs.nixlore.dev>
+References: <280314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280309#discussion_r1455956574
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280314#pullrequestreview-1827675292
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pn/pnfft/package.nix b/pkgs/by-name/pn/pnfft/package.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake
-> +    libtool
-> +  ];
-> +
-> +  preConfigure = ''
-> +    export FCFLAGS="-I${lib.getDev fftw'}/include -I${lib.getDev pfft'}/include"
+Approved.
 
-Maybe because it uses `mpif90` instead of `gfortran`? I'm only guessing.
+I guess that was cargo culted from the upstream pipeline. No strong feelings about because ArchiSteamFarm continues to works like a charm
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

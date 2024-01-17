@@ -1,27 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solana-validator: 1.10 -> 1.16
-Date: Wed, 17 Jan 2024 08:54:53 +0000
-Message-ID: <280118.c1895361102@nixpkgs.nixlore.dev>
-In-Reply-To: <280118@nixpkgs.nixlore.dev>
-References: <280118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfft: init at 1.0.8-alpha; pnfft: init at 1.0.7-alpha
+Date: Wed, 17 Jan 2024 10:18:29 +0000
+Message-ID: <280309.rc1455166189@nixpkgs.nixlore.dev>
+In-Reply-To: <280309.patch.1bb7e6e5d30c@nixpkgs.nixlore.dev>
+References: <280309@nixpkgs.nixlore.dev> <280309.patch.1bb7e6e5d30c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280118#issuecomment-1895361102
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280309#discussion_r1455166189
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280118` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/pn/pnfft/package.nix b/pkgs/by-name/pn/pnfft/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  '';
+> +
+> +  configureFlags = [
+> +    "--enable-threads"
+> +    "--enable-portable-binary"
+> +  ] ++ lib.optional (precision != "double") "--enable-${precision}";
+> +
+> +  buildInputs = [ gsl ] ++ lib.optionals stdenv.cc.isClang [ llvmPackages.openmp ];
 
-  1 package built:
-
-- solana-validator
-
----
-
-Result of `nixpkgs-review pr 280118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- solana-validator
+```suggestion
+  buildInputs = [ gsl ] ++ lib.optional stdenv.cc.isClang llvmPackages.openmp;
+```

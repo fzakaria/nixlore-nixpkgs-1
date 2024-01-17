@@ -1,19 +1,15 @@
-From: "robsmith11" <robsmith11@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sweet Home 3D not starting
-Date: Mon, 15 Jan 2024 06:36:02 +0000
-Message-ID: <270010.c1891389828@nixpkgs.nixlore.dev>
-In-Reply-To: <270010@nixpkgs.nixlore.dev>
-References: <270010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Wed, 17 Jan 2024 01:03:22 +0000
+Message-ID: <269639.c1894765835@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270010#issuecomment-1891389828
-X-GitHub-Login: robsmith11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1894765835
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention, to avoid getting terrible performance (< 1 fps), I also had to set
-```JAVA_TOOL_OPTIONS="-Dcom.eteks.sweethome3d.j3d.useOffScreen3DView=true"```
-Not sure if it's needed for others.  Maybe related to my using Wayland/Sway.
-
-I also have to use `_JAVA_AWT_WM_NONREPARENTING=1` to get the window displayed properly, but that's a common issue for most Java apps and tiling windowing managers.
+@ConnorBaker I want to merge this as soon as ofborg allows. The nsight_systems fix is super ugly and I'm content with that.

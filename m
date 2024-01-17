@@ -1,49 +1,49 @@
-From: "James Earl Douglas" <james@earldouglas.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala-cli: 1.1.1 -> 1.1.2
-Date: Wed, 17 Jan 2024 14:15:48 +0000
-Message-ID: <281556.patch.ea0b6d9f7d5d@nixpkgs.nixlore.dev>
-In-Reply-To: <281556@nixpkgs.nixlore.dev>
-References: <281556@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsMusl.java-service-wrapper
+Date: Wed, 17 Jan 2024 14:18:38 +0000
+Message-ID: <281557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281556/commits/ea0b6d9f7d5d74ba66a26867aa3d6ddc2e1984de
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281557
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/build-managers/scala-cli/sources.json        | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Errors as:
+> logger.c:81:12: fatal error: gnu/libc-version.h: No such file or directory
 
-diff --git a/pkgs/development/tools/build-managers/scala-cli/sources.json b/pkgs/development/tools/build-managers/scala-cli/sources.json
-index 20718c2c909f..fa1f690317c5 100644
---- a/pkgs/development/tools/build-managers/scala-cli/sources.json
-+++ b/pkgs/development/tools/build-managers/scala-cli/sources.json
-@@ -1,21 +1,21 @@
- {
--  "version": "1.1.1",
-+  "version": "1.1.2",
-   "assets": {
-     "aarch64-darwin": {
-       "asset": "scala-cli-aarch64-apple-darwin.gz",
--      "sha256": "1sxfwdgqzhxxhgj0kid10iay4sqq9ajndnncxl7jhh2ib59bavj2"
-+      "sha256": "1m5ac0pkp68k446xd8p21hc8caaahpyd3vm5pn1i1cc176f6fm8b"
-     },
-     "aarch64-linux": {
-       "asset": "scala-cli-aarch64-pc-linux.gz",
--      "sha256": "1z3xvyjs69iy0y59q2bwpa6blslhc1wdgwrm8xsfd0x8y0dg8kq2"
-+      "sha256": "1aqw8xmim7rmh8h98h10dlhm0hzl9bs89a51mbd3d99yxa5dq4z0"
-     },
-     "x86_64-darwin": {
-       "asset": "scala-cli-x86_64-apple-darwin.gz",
--      "sha256": "05xincadr0y5kly8j058pn41wa6qmqcf6p62s45h881y3ydghxch"
-+      "sha256": "06473l04z3nfadi72klk3aw4i39qkyzl3qp7kb1ysn5wx58ci51w"
-     },
-     "x86_64-linux": {
-       "asset": "scala-cli-x86_64-pc-linux.gz",
--      "sha256": "0knjkkyw7libqdzw770whrbwdcyr5qabnjw7ayps0k4kql43cyns"
-+      "sha256": "1khdzv0s9l6wcb47hnv96prvzgzwcw0db34j6525bdgakj62fhf3"
-     }
-   }
- }
+### Steps To Reproduce
+
+1. nix build .#pkgsMusl.java-service-wrapper
+
+### Build log
+```
+compile-c-unix:
+    [mkdir] Created dir: /build/wrapper_3.5.54_src/bin
+    [mkdir] Created dir: /build/wrapper_3.5.54_src/test
+     [echo] Build native components using 'make' and Makefile: Makefile-linux-x86-64.make
+     [exec] if test ! -d .deps; then mkdir .deps; fi
+     [exec] gcc -O3 -fPIC -Wall --pedantic -DLINUX -D_FORTIFY_SOURCE=2 -DJSW64 -D_FILE_OFFSET_BITS=64 -fpic -D_GNU_SOURCE -DUNICODE -D_UNICODE -Wl,-z,relro,-z,now -pthread wrapper.c wrapperinfo.c wrappereventloop.c wrapper_unix.c property.c logger.c logger_file.c wrapper_file.c wrapper_i18n.c wrapper_hashmap.c wrapper_ulimit.c wrapper_encoding.c wrapper_jvminfo.c -lm -o ../../bin/wrapper
+     [exec] logger.c:81:12: fatal error: gnu/libc-version.h: No such file or directory
+     [exec]    81 |   #include <gnu/libc-version.h>
+     [exec]       |            ^~~~~~~~~~~~~~~~~~~~
+     [exec] compilation terminated.
+     [exec] make: *** [Makefile-linux-x86-64.make:41: wrapper] Error 1
+
+BUILD FAILED
+/build/wrapper_3.5.54_src/build.xml:799: exec returned: 2
+```
+Log file: [java-service-wrapper-3.5.54.txt](https://github.com/NixOS/nixpkgs/files/13964335/java-service-wrapper-3.5.54.txt)
+
+### Additional context
+
+* https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/java-service-wrapper/default.nix
+* https://sourceforge.net/p/wrapper/code/HEAD/tree/
+
+### Notify maintainers
+
+@suhr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281557

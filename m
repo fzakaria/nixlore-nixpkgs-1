@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "kquote03" <kquote03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] In-kernel Rust on Linux (Optional) (2nd Attempt)
-Date: Wed, 17 Jan 2024 10:11:32 +0000
-Message-ID: <272029.c1895493132@nixpkgs.nixlore.dev>
-In-Reply-To: <272029@nixpkgs.nixlore.dev>
-References: <272029@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire Microphone detected but no Sound recieved
+Date: Wed, 17 Jan 2024 10:36:10 +0000
+Message-ID: <271847.c1895533566@nixpkgs.nixlore.dev>
+In-Reply-To: <271847@nixpkgs.nixlore.dev>
+References: <271847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272029#issuecomment-1895493132
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1895533566
+X-GitHub-Login: kquote03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did this go to staging? I can see the rebuild count according to ofborg is _rather_ high, but rebuilding my own machine with it makes almost 0 rebuilds (so it doesn't affect linux_headers for example).
+I also had to delete `~/.config/systemd/` as my pipewire and wireplumber service files were for some odd reason 0 bytes

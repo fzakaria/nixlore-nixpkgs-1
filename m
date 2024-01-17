@@ -1,22 +1,30 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] diffoscope: fix on aarch64-darwin
-Date: Wed, 17 Jan 2024 21:46:10 +0000
-Message-ID: <281218.c1896924347@nixpkgs.nixlore.dev>
-In-Reply-To: <281218@nixpkgs.nixlore.dev>
-References: <281218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpp: init at 10.0.29
+Date: Wed, 17 Jan 2024 21:49:17 +0000
+Message-ID: <281320.rc1456524313@nixpkgs.nixlore.dev>
+In-Reply-To: <281320.patch.57db427b6d89@nixpkgs.nixlore.dev>
+References: <281320@nixpkgs.nixlore.dev> <281320.patch.57db427b6d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281218#issuecomment-1896924347
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320#discussion_r1456524313
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have pushed a commit to Simply Disable The Broken Tests.
+> diff --git a/pkgs/by-name/dp/dpp/package.nix b/pkgs/by-name/dp/dpp/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      an incredibly small memory footprint, even when caching large amounts of data.
+> +      This package contains version ${finalAttrs.version} of the DPP library.
+> +    '';
+> +    homepage = "https://github.com/brainboxdotcc/DPP";
+> +    changelog = "https://github.com/brainboxdotcc/DPP/releases/tag/${finalAttrs.src.rev}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ xbz ];
+> +    platforms = [ "x86_64-linux" ];
 
-Diagnosis:
-- `test_libmix_differences` possibly a consequence of us having different bintools
-- `test_item_rdb` definitely not our fault, seems to be broken due to rdata version differences or something of the sort
-- `test_trim_stderr_in_command` probably caused by /dev/stderr being weird in the sandbox or something like that, definitely straight up our fault.
-
-I have written a bug report to file upstream and will do so when I get a Debian salsa account. *sighs at antispam*
+```suggestion
+    platforms = lib.platforms.linux;
+```
+should be fine

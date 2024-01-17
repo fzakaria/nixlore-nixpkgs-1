@@ -1,52 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] python312Packages.json-schema-for-humans: relax dataclasses-json
-Date: Wed, 17 Jan 2024 11:59:19 +0000
-Message-ID: <281532.patch.0247cfb75a21@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] python311Packages.dataprep-ml: relax pydantic
+Date: Wed, 17 Jan 2024 11:59:20 +0000
+Message-ID: <281532.patch.cb1d8fd1f5df@nixpkgs.nixlore.dev>
 In-Reply-To: <281532@nixpkgs.nixlore.dev>
 References: <281532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532/commits/0247cfb75a215cdd13c676be6053f7c49e331f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532/commits/cb1d8fd1f5df1307c7f968d61466df6302917d63
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/json-schema-for-humans/default.nix  | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ .../python-modules/dataprep-ml/default.nix    | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/json-schema-for-humans/default.nix b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-index dfbe2d7d638e..3fa36c938fda 100644
---- a/pkgs/development/python-modules/json-schema-for-humans/default.nix
-+++ b/pkgs/development/python-modules/json-schema-for-humans/default.nix
-@@ -11,6 +11,7 @@
- , pygments
- , pytestCheckHook
- , pythonOlder
+diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
+index 6af89e238ccd..00a25158bc87 100644
+--- a/pkgs/development/python-modules/dataprep-ml/default.nix
++++ b/pkgs/development/python-modules/dataprep-ml/default.nix
+@@ -1,24 +1,28 @@
+ { lib
+ , buildPythonPackage
++, colorlog
++, dataclasses-json
+ , fetchPypi
+-, pythonOlder
+-, poetry-core
++, nltk-data
+ , numpy
+ , pandas
++, poetry-core
++, pydantic
+ , pydateinfer
+ , python-dateutil
++, pythonOlder
 +, pythonRelaxDepsHook
- , pytz
- , pyyaml
- , requests
-@@ -19,19 +20,24 @@
+ , scipy
+-, type-infer
+-, dataclasses-json
+-, colorlog
+-, pydantic
+-, nltk-data
+ , symlinkJoin
++, type-infer
+ }:
+ let
+   testNltkData = symlinkJoin {
+     name = "nltk-test-data";
+-    paths = [ nltk-data.punkt nltk-data.stopwords ];
++    paths = [
++      nltk-data.punkt
++      nltk-data.stopwords
++    ];
+   };
+ in
  buildPythonPackage rec {
-   pname = "json-schema-for-humans";
-   version = "0.46";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "coveooss";
--    repo = pname;
-+    repo = "json-schema-for-humans";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-wTO+d0O3SKT2jJ2zNubT2q76PdJ7+kT9RBEw5MMH1yg=";
+@@ -35,20 +39,25 @@ buildPythonPackage rec {
+     hash = "sha256-BtnRmj5JtgNdCFowgNdpIZn5vUdw8QYCWneHfDgC4/c=";
    };
  
 +  pythonRelaxDeps = [
-+    "dataclasses-json"
++    "pydantic"
 +  ];
 +
    nativeBuildInputs = [
@@ -55,3 +71,18 @@ index dfbe2d7d638e..3fa36c938fda 100644
    ];
  
    propagatedBuildInputs = [
++    colorlog
++    dataclasses-json
+     numpy
+     pandas
++    pydantic
+     pydateinfer
+     python-dateutil
+     scipy
+     type-infer
+-    dataclasses-json
+-    colorlog
+-    pydantic
+   ];
+ 
+   # PyPI tarball has no tests

@@ -1,51 +1,64 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.xml2: fix build
-Date: Wed, 17 Jan 2024 19:48:54 +0000
-Message-ID: <281614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.xml2: fix build
+Date: Wed, 17 Jan 2024 19:48:55 +0000
+Message-ID: <281614.patch.86e4ddb2e43e@nixpkgs.nixlore.dev>
+In-Reply-To: <281614@nixpkgs.nixlore.dev>
+References: <281614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281614/commits/86e4ddb2e43ee1cdae3657526f073c16cf4805ba
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a quick fix for `rPackages.xml2`, which was left broken after a `libxml2` update.
-
-I could have used `substituteInPlace` but that can silently fail.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/r-modules/default.nix        |  1 +
+ pkgs/development/r-modules/patches/xml2.patch | 26 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/r-modules/patches/xml2.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281614
-base-commit: a5845db50b44e4cb5867babf1110d3dbe4f65687
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 0f766eac54ec..a671b3e1e9bb 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -955,6 +955,7 @@ let
+     });
+ 
+     xml2 = old.xml2.overrideAttrs (attrs: {
++      patches = [ ./patches/xml2.patch ];
+       preConfigure = ''
+         export LIBXML_INCDIR=${pkgs.libxml2.dev}/include/libxml2
+         patchShebangs configure
+diff --git a/pkgs/development/r-modules/patches/xml2.patch b/pkgs/development/r-modules/patches/xml2.patch
+new file mode 100644
+index 000000000000..79ee1998f068
+--- /dev/null
++++ b/pkgs/development/r-modules/patches/xml2.patch
+@@ -0,0 +1,26 @@
++diff --git a/src/xml2_init.cpp b/src/xml2_init.cpp
++index b89c64a..146d802 100644
++--- a/src/xml2_init.cpp
+++++ b/src/xml2_init.cpp
++@@ -10,7 +10,7 @@
++ #include <string>
++ #include "xml2_utils.h"
++ 
++-void handleStructuredError(void* userData, xmlError* error) {
+++void handleStructuredError(void* userData, const xmlError* error) {
++ 
++   BEGIN_CPP
++   std::string message = std::string(error->message);
++diff --git a/src/xml2_schema.cpp b/src/xml2_schema.cpp
++index 345ca50..60b4463 100644
++--- a/src/xml2_schema.cpp
+++++ b/src/xml2_schema.cpp
++@@ -9,7 +9,7 @@
++ #include "xml2_types.h"
++ #include "xml2_utils.h"
++ 
++-void handleSchemaError(void* userData, xmlError* error) {
+++void handleSchemaError(void* userData, const xmlError* error) {
++   std::vector<std::string> * vec = (std::vector<std::string> *) userData;
++   std::string message = std::string(error->message);
++   message.resize(message.size() - 1);

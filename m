@@ -1,52 +1,37 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 09:11:30 +0000
-Message-ID: <281490@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Wed, 17 Jan 2024 09:11:31 +0000
+Message-ID: <281490.patch.6e5e33968095@nixpkgs.nixlore.dev>
+In-Reply-To: <281490@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490/commits/6e5e33968095fe401acac237f316b6b9ad7968fa
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Current guidelines on setting `meta.mainProgram` are ambiguous and allow for bad practices.
-This seeks to address both.
-
-Fixes #281276.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/README.md | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281490
-base-commit: f8e2ebd66d097614d51a56a755450d4ae1632df1
+diff --git a/pkgs/README.md b/pkgs/README.md
+index f614f1f72976..2b7069ee7403 100644
+--- a/pkgs/README.md
++++ b/pkgs/README.md
+@@ -384,7 +384,13 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+ * `meta.license` must be set and match the upstream license.
+   * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+   * If in doubt, try to contact the upstream developers for clarification.
+-* `meta.mainProgram` must be set when appropriate.
++* `meta.mainProgram` must be set to the name of the executable which facilitates the primary function or purpose of the package, if there is such an executable in `$bin/bin/` (or `$out/bin/`, if there is no `"bin"` output).
++  * Packages that only have a single executable in the applicable directory above should set `meta.mainProgram`. For example, the package `ripgrep` only has a single executable `rg` under `$out/bin/`, so `ripgrep.meta.mainProgram` is set to `"rg"`.
++  * Packages like `polkit_gnome` that have no executables in the applicable directory should not set `meta.mainProgram`.
++  * Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
++  * Packages which are not primarily used for a single executable do not need to set `meta.mainProgram`.
++  * Always prefer using a hardcoded string (don't use `pname`, for example).
++  * When in doubt, ask for reviewer input.
+ * `meta.maintainers` must be set for new packages.
+ 
+ See the Nixpkgs manual for more details on [standard meta-attributes](https://nixos.org/nixpkgs/manual/#sec-standard-meta-attributes).

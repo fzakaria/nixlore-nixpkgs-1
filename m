@@ -1,18 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "isiko" <isiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
-Date: Wed, 17 Jan 2024 12:52:59 +0000
-Message-ID: <271976.c1895751321@nixpkgs.nixlore.dev>
-In-Reply-To: <271976@nixpkgs.nixlore.dev>
-References: <271976@nixpkgs.nixlore.dev>
+Subject: Re: Pipewire Microphone detected but no Sound recieved
+Date: Wed, 17 Jan 2024 13:42:23 +0000
+Message-ID: <271847.c1895839511@nixpkgs.nixlore.dev>
+In-Reply-To: <271847@nixpkgs.nixlore.dev>
+References: <271847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976#issuecomment-1895751321
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1895839511
+X-GitHub-Login: isiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added added a few test cases so that the `includeStorePaths` tests exercise both code paths.
-This can be merged when ofborg agrees.
+> I also had to delete `~/.config/systemd/` as my pipewire and wireplumber service files were for some odd reason 0 bytes
 
-@ofborg test docker-tools
+That might have fixed it for me, at least my internal mic now gives me sounds. I'm currently not home, but will update when I get home and can test with my USB Mic.

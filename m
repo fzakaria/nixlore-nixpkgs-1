@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.unique-log-filter: init at 0.1.0
-Date: Wed, 17 Jan 2024 17:31:11 +0000
-Message-ID: <281492.merged.1705512671@nixpkgs.nixlore.dev>
-In-Reply-To: <281492@nixpkgs.nixlore.dev>
-References: <281492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: add new dependencies for bundled enterprise modules
+Date: Wed, 17 Jan 2024 17:42:23 +0000
+Message-ID: <281440.r1827844128@nixpkgs.nixlore.dev>
+In-Reply-To: <281440@nixpkgs.nixlore.dev>
+References: <281440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281492
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281440#pullrequestreview-1827844128
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6df8ae38e5c292a0e6480e1e9aea51423df9bdc.
+Approved.
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>

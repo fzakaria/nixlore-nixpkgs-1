@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flirc: 3.24.3 -> 3.27.10
-Date: Wed, 17 Jan 2024 20:33:13 +0000
-Message-ID: <280069.c1896645102@nixpkgs.nixlore.dev>
-In-Reply-To: <280069@nixpkgs.nixlore.dev>
-References: <280069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_junction:_1.6_=E2=86=92_1.7?=
+Date: Wed, 17 Jan 2024 20:34:05 +0000
+Message-ID: <280358.r1828136562@nixpkgs.nixlore.dev>
+In-Reply-To: <280358@nixpkgs.nixlore.dev>
+References: <280358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280069#issuecomment-1896645102
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280358#pullrequestreview-1828136562
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280069` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- flirc
+Reviewed-by: michaelgrahamevans <michaelgrahamevans@users.noreply.github.com>

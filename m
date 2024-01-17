@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] netbox_3_6: 3.6.6 -> 3.6.9
-Date: Wed, 17 Jan 2024 20:40:08 +0000
-Message-ID: <280366.merged.1705524008@nixpkgs.nixlore.dev>
-In-Reply-To: <280366@nixpkgs.nixlore.dev>
-References: <280366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] triton: 7.16.0 -> 7.17.0
+Date: Wed, 17 Jan 2024 21:01:27 +0000
+Message-ID: <280547.merged.1705525287@nixpkgs.nixlore.dev>
+In-Reply-To: <280547@nixpkgs.nixlore.dev>
+References: <280547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280366
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280547
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as ad9669c74e7ef4f6a13040851fef9aa05f8ceb7b.
+Merged into master as 68bdbb1cf1c376610614a63caab2a019ad51f618.

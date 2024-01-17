@@ -1,25 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] xivlauncher: 1.0.6 -> 1.0.7
-Date: Wed, 17 Jan 2024 18:45:10 +0000
-Message-ID: <281575.r1827959971@nixpkgs.nixlore.dev>
-In-Reply-To: <281575@nixpkgs.nixlore.dev>
-References: <281575@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
+Date: Wed, 17 Jan 2024 18:46:45 +0000
+Message-ID: <281596.c1896434780@nixpkgs.nixlore.dev>
+In-Reply-To: <281596@nixpkgs.nixlore.dev>
+References: <281596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281575#pullrequestreview-1827959971
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596#issuecomment-1896434780
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 281575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xivlauncher
-
-(note that I don't have a 23.11 machine handy, so can't verify that it runs)
-
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+`pkgsCross.mingwW64.pkgsStatic.stdenv.targetPlatform.config` is `"x86_64-w64-windows-gnu"` for some reason, unlike `pkgsCross.mingwW64.stdenv.targetPlatform.config` which is `"x86_64-w64-mingw32"` as expected.

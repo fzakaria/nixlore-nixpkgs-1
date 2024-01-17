@@ -1,19 +1,24 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] wamr: 1.3.0 -> 1.3.1
-Date: Wed, 17 Jan 2024 20:50:56 +0000
-Message-ID: <281561.c1896666838@nixpkgs.nixlore.dev>
-In-Reply-To: <281561@nixpkgs.nixlore.dev>
-References: <281561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-interpreter: 0.1.11 -> 0.2.0
+Date: Wed, 17 Jan 2024 20:52:41 +0000
+Message-ID: <281627.c1896668940@nixpkgs.nixlore.dev>
+In-Reply-To: <281627@nixpkgs.nixlore.dev>
+References: <281627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281561#issuecomment-1896666838
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281627#issuecomment-1896668940
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281561` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 281627` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  6 packages built:
 
-- wamr
+- open-interpreter (python311Packages.open-interpreter)
+- open-interpreter.dist (python311Packages.open-interpreter.dist)
+- python311Packages.tokentrim
+- python311Packages.tokentrim.dist
+- python312Packages.tokentrim
+- python312Packages.tokentrim.dist

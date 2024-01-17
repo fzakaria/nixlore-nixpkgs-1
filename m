@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Wed, 17 Jan 2024 23:32:48 +0000
-Message-ID: <281650.c1897458070@nixpkgs.nixlore.dev>
-In-Reply-To: <281650@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rimgo: 1.2.1 -> 1.2.3
+Date: Wed, 17 Jan 2024 23:35:50 +0000
+Message-ID: <281651.c1897471104@nixpkgs.nixlore.dev>
+In-Reply-To: <281651@nixpkgs.nixlore.dev>
+References: <281651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#issuecomment-1897458070
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281651#issuecomment-1897471104
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 281651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3291
+  1 package built:
+
+- rimgo

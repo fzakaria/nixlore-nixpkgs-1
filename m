@@ -1,59 +1,27 @@
-From: "ryane" <ryane@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: discount on aarch64-darwin
-Date: Wed, 17 Jan 2024 11:52:14 +0000
-Message-ID: <281530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Wed, 17 Jan 2024 11:52:27 +0000
+Message-ID: <281490.rc1455362047@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.patch.6e5e33968095@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.patch.6e5e33968095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281530
-X-GitHub-Login: ryane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455362047
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+>  * `meta.license` must be set and match the upstream license.
+>    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+>    * If in doubt, try to contact the upstream developers for clarification.
+> -* `meta.mainProgram` must be set when appropriate.
+> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
 
-Steps to reproduce the behavior:
-1. `nix run nixpkgs#discount` on aarch64-darwin
+"there is any main executable"
 
-### Build log
+@yu-re-ka @infinisil @Atemu  would we agree that main executable for coreutils is `"coreutils"`, imagemagic is `"magick"` busybox is `"busybox"` ?
 
-```
-error: builder for '/nix/store/25mf9akcx9hsi8wf3gnh0nxqcibyn102-discount-2.2.7b.drv' failed with exit code 2;
-       last 10 log lines:
-       >                                             ^
-       > 1 error generated.
-       > generate.c:629:1: warning: a function definition without a prototype is deprecated in all versions of C and is not supported in C2x [-Wdeprecated-non-prototype]
-       > p_or_nothing(p)
-       > ^
-       > clang -Wno-implicit-int -I. -g -fPIC -c -o css.o css.c
-       > make: *** [Makefile:127: main.o] Error 1
-       > make: *** Waiting for unfinished jobs....
-       > 8 warnings generated.
-       > 1 warning generated.
-       For full logs, run 'nix log /nix/store/25mf9akcx9hsi8wf3gnh0nxqcibyn102-discount-2.2.7b.drv'.
-```
-
-### Additional context
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/dllvbhgw5f584ficlqvqkpb0mjnf4v0s-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/281530
+anything that doesn't fit this ?

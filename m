@@ -1,35 +1,57 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] opencv4: support 10 <= cuda < 12
-Date: Wed, 17 Jan 2024 20:06:16 +0000
-Message-ID: <281616.c1896605689@nixpkgs.nixlore.dev>
-In-Reply-To: <281616@nixpkgs.nixlore.dev>
-References: <281616@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsMusl.jdk8
+Date: Wed, 17 Jan 2024 20:07:55 +0000
+Message-ID: <281618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281616#issuecomment-1896605689
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281618
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current build fails with the following errors:
+### Steps To Reproduce
+
+1. nix build .#pkgsMusl.jdk8
+
+Note: `openexr` error is already fixed in staging. [0b9653816fd556a127b0b9600f7f67cf34de40e5](https://github.com/NixOS/nixpkgs/commit/b4ac0c8d9863b80b5fa7086c7be30a975e0ff4fa) is cherry-picked.
+
+### Build log
+
 ```
-$ nix-build -E 'with import ./. { config.cudaSupport = true; config.allowUnfree = true; }; opencv4.override({ enableCuda = true; cudaPackages = cudaPackages_10_0;  })'
-...
-/nix/store/68qbq5jzwljpl0w6i1qj2l66k129l0ii-glibc-2.38-27-dev/include/linux/types.h:12:27: error: expected initializer before '__s128'
- typedef __signed__ __int128 __s128 __attribute__((aligned(16)));
-                            ^~~~~~
- ...
- CMake Error at opencv_test_cudev_generated_test_arithm_func.cu.o.Release.cmake:280 (message):
-  Error generating file
-  /build/source/build/modules/cudev/test/CMakeFiles/opencv_test_cudev.dir//./opencv_test_cudev_generated_test_arithm_func.cu.o
-
-
-make[2]: *** [modules/cudev/test/CMakeFiles/opencv_test_cudev.dir/build.make:77: modules/cudev/test/CMakeFiles/opencv_test_cudev.dir/opencv_test_cudev_generated_test_arithm_func.cu.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:3765: modules/cudev/test/CMakeFiles/opencv_test_cudev.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
+/build/source/hotspot/src/share/vm/utilities/globalDefinitions_gcc.hpp:238:39:
+ error: ‘isnanf’ was not declared in this scope; did you mean ‘isnan’?
+  238 | inline int g_isnan(float  f) { return isnanf(f); }
 ```
+Log file: [pkgsMusl.openjdk.txt](https://github.com/NixOS/nixpkgs/files/13968245/pkgsMusl.openjdk.txt)
 
-AFAICT, this is an issue with the underying C compiler not able to support these libc type extensions. `nvcc` seems to support this, but gcc 8.5 (which is available in cuda10 packages) does not.
 
-The odd part is that 22.11 allows for this scenario.
+### Additional context
+
+No failure in:
+* pkgs.jdk
+* pkgs.jdk8
+* pkgs.jdk11
+* pkgs.jdk17
+* pkgs.jdk20
+* pkgs.jdk21
+* pkgsMusl.jdk
+* pkgsMusl.jdk11
+* pkgsMusl.jdk17
+* pkgsMusl.jdk20
+* pkgsMusl.jdk21
+* pkgsMusl.openjdk8-bootstrap
+
+So it is something specific to `pkgsMusl.jdk8`.
+
+### Notify maintainers
+
+@edwtjo
+
+
+## Reference
+
+* PR making `pkgsMusl.jdk8` broken for musl: https://github.com/NixOS/nixpkgs/pull/281621
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281618

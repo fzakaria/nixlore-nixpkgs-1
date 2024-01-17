@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grmon: init at 0.1
-Date: Wed, 17 Jan 2024 19:12:15 +0000
-Message-ID: <273494.merged.1705518735@nixpkgs.nixlore.dev>
-In-Reply-To: <273494@nixpkgs.nixlore.dev>
-References: <273494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] houdini: 19.5.569 -> 20.0.506
+Date: Wed, 17 Jan 2024 21:13:39 +0000
+Message-ID: <273242.c1896738868@nixpkgs.nixlore.dev>
+In-Reply-To: <273242@nixpkgs.nixlore.dev>
+References: <273242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273494
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273242#issuecomment-1896738868
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9504a31fcd22ec75016efed8e8abe73fc0a4f065.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3289

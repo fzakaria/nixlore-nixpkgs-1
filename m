@@ -1,53 +1,63 @@
-From: "Enoz" <Enoz@users.noreply.github.com>
+From: "Enoz" <adudek013@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add WowUp-CF AppImage package [2.10.0]
-Date: Wed, 17 Jan 2024 21:20:24 +0000
-Message-ID: <281635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add WowUp-CF AppImage package
+Date: Wed, 17 Jan 2024 21:20:25 +0000
+Message-ID: <281635.patch.5f87552ec7fd@nixpkgs.nixlore.dev>
+In-Reply-To: <281635@nixpkgs.nixlore.dev>
+References: <281635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281635/commits/5f87552ec7fd2e4e294c537ed8af0a764f90870c
 X-GitHub-Login: Enoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the WowUp-CF AppImage application as a package. This is an addon manager for World of Warcraft.
-
-https://wowup.io/
-https://github.com/WowUp/WowUp.CF
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/tools/games/wowup-cf/default.nix | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/tools/games/wowup-cf/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281635
-base-commit: 8282fe9c6faa1599a7e509c0a38d2b45b46ff8af
+diff --git a/pkgs/tools/games/wowup-cf/default.nix b/pkgs/tools/games/wowup-cf/default.nix
+new file mode 100644
+index 000000000000..bf30a2194b6a
+--- /dev/null
++++ b/pkgs/tools/games/wowup-cf/default.nix
+@@ -0,0 +1,38 @@
++{ lib, appimageTools, fetchurl }:
++
++let
++  version = "2.10.0";
++  pname = "wowup-cf";
++  name = "${pname}-${version}";
++
++  src = fetchurl {
++    url = "https://github.com/WowUp/WowUp.CF/releases/download/v${version}/WowUp-CF-${version}.AppImage";
++    hash = "sha256-u8rziod2RVSCaqSBgShqFeVrRo9MvHr7cCujSAYpULM=";
++  };
++
++  appimageContents = appimageTools.extractType1 { inherit name src; };
++in appimageTools.wrapType1 {
++  inherit name src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${name} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++    cp -r ${appimageContents}/usr/share/icons $out/share
++  '';
++
++  meta = with lib; {
++    description = "World of Warcraft addon updater with CurseForge support";
++    longDescription = ''
++    WowUp is the community centered World of Warcraft addon updater. We attempt to bring the addon community together in an easy to use updater application. We have an ever growing list of supported features.
++    '';
++    homepage = "https://wowup.io/";
++    downloadPage = "https://wowup.io/";
++    license = licenses.unfree;
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ enoz ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
++

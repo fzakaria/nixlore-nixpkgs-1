@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] netexec: fix packaging
-Date: Wed, 17 Jan 2024 22:27:05 +0000
-Message-ID: <279879.c1897149045@nixpkgs.nixlore.dev>
-In-Reply-To: <279879@nixpkgs.nixlore.dev>
-References: <279879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuleap-cli: init at 1.0.0
+Date: Wed, 17 Jan 2024 22:47:52 +0000
+Message-ID: <279794.c1897249821@nixpkgs.nixlore.dev>
+In-Reply-To: <279794@nixpkgs.nixlore.dev>
+References: <279794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279879#issuecomment-1897149045
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279794#issuecomment-1897249821
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python312Packages.dploot
-- python312Packages.dploot.dist
-
-  4 packages built:
-
-- netexec
-- netexec.dist
-- python311Packages.dploot
-- python311Packages.dploot.dist
+I'm going to merge this, it is pretty much self contained and it has been reviewed.

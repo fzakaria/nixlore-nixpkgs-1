@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tree-wide: build with openexr 3
-Date: Wed, 17 Jan 2024 09:40:02 +0000
-Message-ID: <279949.c1895437961@nixpkgs.nixlore.dev>
-In-Reply-To: <279949@nixpkgs.nixlore.dev>
-References: <279949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.colorful: 0.5.5 -> 0.5.6
+Date: Wed, 17 Jan 2024 10:36:28 +0000
+Message-ID: <279627.c1895534107@nixpkgs.nixlore.dev>
+In-Reply-To: <279627@nixpkgs.nixlore.dev>
+References: <279627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279949#issuecomment-1895437961
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279627#issuecomment-1895534107
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits please review :)
+@GrahamcOfBorg eval

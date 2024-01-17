@@ -1,19 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "octodi" <octodi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: fix transitive dependencies
-Date: Wed, 17 Jan 2024 09:50:07 +0000
-Message-ID: <281213.r1826897886@nixpkgs.nixlore.dev>
-In-Reply-To: <281213@nixpkgs.nixlore.dev>
-References: <281213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruteforce-salted-openssl: init at 1.4.2
+Date: Wed, 17 Jan 2024 09:51:13 +0000
+Message-ID: <281308.c1895456417@nixpkgs.nixlore.dev>
+In-Reply-To: <281308@nixpkgs.nixlore.dev>
+References: <281308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281213#pullrequestreview-1826897886
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281308#issuecomment-1895456417
+X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Can you please squash the commits?
+> 
+> This PR should only contains one commit: `bruteforce-salted-openssl: init at 1.4.2`
 
-Builds and launches properly on ` x86_64-linux`
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+I had already

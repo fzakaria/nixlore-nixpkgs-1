@@ -1,17 +1,15 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "willjr" <willjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uemacs: init at 4.0-unstable-2018-07-19
-Date: Wed, 17 Jan 2024 02:43:43 +0000
-Message-ID: <280151.r1826381983@nixpkgs.nixlore.dev>
-In-Reply-To: <280151@nixpkgs.nixlore.dev>
-References: <280151@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: facetimehd
+Date: Wed, 17 Jan 2024 04:59:14 +0000
+Message-ID: <280306.c1894943344@nixpkgs.nixlore.dev>
+In-Reply-To: <280306@nixpkgs.nixlore.dev>
+References: <280306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280151#pullrequestreview-1826381983
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-1894943344
+X-GitHub-Login: willjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Janik-Haag <Janik-Haag@users.noreply.github.com>
+I did a shallow dig around, and it seems like that the `media/videobuf-dma-sg.h` file it's complaining about is no longer in kernel 6.7

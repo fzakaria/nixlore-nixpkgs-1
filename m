@@ -1,15 +1,20 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: azure-cli
-Date: Wed, 17 Jan 2024 13:37:13 +0000
-Message-ID: <281545.c1895830495@nixpkgs.nixlore.dev>
-In-Reply-To: <281545@nixpkgs.nixlore.dev>
-References: <281545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lagrange-tui: 1.17.5 -> 1.17.6
+Date: Wed, 17 Jan 2024 13:38:46 +0000
+Message-ID: <281541.c1895833289@nixpkgs.nixlore.dev>
+In-Reply-To: <281541@nixpkgs.nixlore.dev>
+References: <281541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281545#issuecomment-1895830495
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281541#issuecomment-1895833289
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're aware of the issue and working on fix #281213 it will be soon merged hopefully and 2.56.0 is failing to pass some tests, we're also investigating and aware (see #281183)
+Result of `nixpkgs-review pr 281541` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- lagrange
+- lagrange-tui

@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: 1.28.4 -> 1.28.5
-Date: Wed, 17 Jan 2024 11:47:27 +0000
-Message-ID: <281526.c1895645163@nixpkgs.nixlore.dev>
-In-Reply-To: <281526@nixpkgs.nixlore.dev>
-References: <281526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: 1.0.2 -> 1.1.1
+Date: Wed, 17 Jan 2024 11:47:45 +0000
+Message-ID: <281383.merged.1705492065@nixpkgs.nixlore.dev>
+In-Reply-To: <281383@nixpkgs.nixlore.dev>
+References: <281383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281526#issuecomment-1895645163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281383
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tfsec
+Merged into master as 89e146650116e8a99e6029b3290ed48904c821a9.

@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-icons: add unstableGitUpdater
-Date: Tue, 16 Jan 2024 18:21:14 +0000
-Message-ID: <270932.merged.1705429274@nixpkgs.nixlore.dev>
-In-Reply-To: <270932@nixpkgs.nixlore.dev>
-References: <270932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
+Date: Wed, 17 Jan 2024 20:01:01 +0000
+Message-ID: <270691.c1896596934@nixpkgs.nixlore.dev>
+In-Reply-To: <270691@nixpkgs.nixlore.dev>
+References: <270691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270932
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1896596934
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a87ae04c119722a335576889010b360c7599eed.
+@AndersonTorres the PR is finally merged! You can procede with the update.

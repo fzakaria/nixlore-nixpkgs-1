@@ -1,15 +1,22 @@
-From: "kquote03" <kquote03@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pipewire Microphone detected but no Sound recieved
-Date: Wed, 17 Jan 2024 10:36:10 +0000
-Message-ID: <271847.c1895533566@nixpkgs.nixlore.dev>
-In-Reply-To: <271847@nixpkgs.nixlore.dev>
-References: <271847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dockerTools: fix includeStorePaths when enableFakechroot
+Date: Wed, 17 Jan 2024 12:42:48 +0000
+Message-ID: <271976.rc1455467155@nixpkgs.nixlore.dev>
+In-Reply-To: <271976.rc1415792820@nixpkgs.nixlore.dev>
+References: <271976@nixpkgs.nixlore.dev> <271976.rc1415792820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271847#issuecomment-1895533566
-X-GitHub-Login: kquote03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271976#discussion_r1455467155
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also had to delete `~/.config/systemd/` as my pipewire and wireplumber service files were for some odd reason 0 bytes
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -922,6 +922,7 @@ rec {
+>                    --sort name \
+>                    --exclude=./proc \
+>                    --exclude=./sys \
+> +                  --exclude=.${builtins.storeDir} \
+
+The test fails and succeeds as it should now :+1:

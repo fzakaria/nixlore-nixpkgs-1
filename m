@@ -1,28 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdm: 2.10.4 -> 2.12.1, fix build
-Date: Wed, 17 Jan 2024 07:01:29 +0000
-Message-ID: <281328.rc1454756856@nixpkgs.nixlore.dev>
-In-Reply-To: <281328.rc1454498519@nixpkgs.nixlore.dev>
-References: <281328@nixpkgs.nixlore.dev> <281328.rc1454498519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst-preview: 0.9.2 -> 0.10.5
+Date: Wed, 17 Jan 2024 07:03:39 +0000
+Message-ID: <281245.r1826606409@nixpkgs.nixlore.dev>
+In-Reply-To: <281245@nixpkgs.nixlore.dev>
+References: <281245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281328#discussion_r1454756856
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281245#pullrequestreview-1826606409
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dep-logic/default.nix b/pkgs/development/python-modules/dep-logic/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    owner = "pdm-project";
-> +    repo = "dep-logic";
-> +    rev = version;
-> +    hash = "sha256-AFiCNzHlo3BADqbjRBruA80cfM6Ytdb+gReEg5hUmro=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pdm-backend ];
-> +
+Approved.
 
-About the `packaging` dependency:
-it seemed to build OK without it somehow and then I forgot to add it. Should just every package listed as a dependency always be included?
+Reviewed-by: drupol <drupol@users.noreply.github.com>

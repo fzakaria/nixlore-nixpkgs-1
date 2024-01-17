@@ -1,34 +1,19 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_xanmod_latest: 6.6.9 -> 6.6.10
-Date: Wed, 17 Jan 2024 00:07:28 +0000
-Message-ID: <281428.patch.131e632075f4@nixpkgs.nixlore.dev>
-In-Reply-To: <281428@nixpkgs.nixlore.dev>
-References: <281428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: Add CUDA support
+Date: Wed, 17 Jan 2024 00:10:13 +0000
+Message-ID: <281329.c1894717663@nixpkgs.nixlore.dev>
+In-Reply-To: <281329@nixpkgs.nixlore.dev>
+References: <281329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281428/commits/131e632075f4c2690bc65c32c05d4ffc786083f4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281329#issuecomment-1894717663
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1c6483b6a6482224471a9c1277a8291e7873375d)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 281329` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index d3d9dd6958b2..bf163701f331 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.6.9";
--    hash = "sha256-ugcmPGnOHRfkNu15v0hX56TPt9LN4B73yzwByaKvLUQ=";
-+    version = "6.6.10";
-+    hash = "sha256-5BymQhVWMHg4zlQIPxf40JQI9iSWQqTZfbDd6+G3RsQ=";
-     variant = "main";
-   };
- 
+  1 package built:
+
+- openai-whisper-cpp

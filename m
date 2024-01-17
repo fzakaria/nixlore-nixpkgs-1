@@ -1,19 +1,24 @@
-From: "willjr" <willjr@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: facetimehd
-Date: Wed, 17 Jan 2024 05:05:42 +0000
-Message-ID: <280306.c1894948471@nixpkgs.nixlore.dev>
-In-Reply-To: <280306@nixpkgs.nixlore.dev>
-References: <280306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-validator: 1.10 -> 1.16
+Date: Wed, 17 Jan 2024 05:06:48 +0000
+Message-ID: <280118.rc1454594160@nixpkgs.nixlore.dev>
+In-Reply-To: <280118.rc1452919712@nixpkgs.nixlore.dev>
+References: <280118@nixpkgs.nixlore.dev> <280118.rc1452919712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-1894948471
-X-GitHub-Login: willjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280118#discussion_r1454594160
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I did a shallow dig around, and it seems like that the `media/videobuf-dma-sg.h` file it's complaining about is no longer in kernel 6.7
+> diff --git a/pkgs/applications/blockchains/solana-validator/default.nix b/pkgs/applications/blockchains/solana-validator/default.nix
+> @@ -56,8 +60,15 @@ rustPlatform.buildRustPackage rec {
+>      inherit hash;
+>    };
+>  
+> -  # partly inspired by https://github.com/obsidiansystems/solana-bridges/blob/develop/default.nix#L29
+> -  inherit cargoHash;
+> +  patches = [ ./rustc-1.7x.patch ];
 
-In fact, if I'm reading it right, it may have moved here?
-
-- https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/drivers/media/common/videobuf2/videobuf2-dma-sg.c?h=v6.7
+if fetchpatch seems to be doing the wrong thing, it might be because the hash is stale. if you modify includes, you also need to reset the hash otherwise you'll get stale data.

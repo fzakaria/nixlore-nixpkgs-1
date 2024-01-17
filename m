@@ -1,12 +1,12 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 11:12:34 +0000
-Message-ID: <281490.rc1455279817@nixpkgs.nixlore.dev>
-In-Reply-To: <281490.rc1455256506@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev> <281490.rc1455256506@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 11:13:18 +0000
+Message-ID: <281490.rc1455281303@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.rc1455207666@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.rc1455207666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455279817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455281303
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -* `meta.mainProgram` must be set when appropriate.
 > +* `meta.mainProgram` must be set when there is any main binary for the package in `$out/bin`. Do not set this to `pname`; use a hardcoded string.
 
-I agree, thanks for catching.
+What examples do you have in mind? Apparently `coreutils` isn't the best counterexample based on the linked issue.

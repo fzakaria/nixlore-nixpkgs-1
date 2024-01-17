@@ -1,22 +1,57 @@
-From: "xbz-24" <xbz-24@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dpp: init at 10.0.29
-Date: Wed, 17 Jan 2024 04:45:32 +0000
-Message-ID: <281320.rc1454575648@nixpkgs.nixlore.dev>
-In-Reply-To: <281320.rc1454543051@nixpkgs.nixlore.dev>
-References: <281320@nixpkgs.nixlore.dev> <281320.rc1454543051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.icalevents: relax deps
+Date: Wed, 17 Jan 2024 04:55:06 +0000
+Message-ID: <281463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320#discussion_r1454575648
-X-GitHub-Login: xbz-24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281463
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -624,6 +624,8 @@ with pkgs;
->  
->    domine = callPackage ../tools/misc/domine { };
->  
-> +  dpp = callPackage ../by-name/dp/dpp/package.nix { };
+## Description of changes
 
-removed now
+The package currently fails to build with:
+```
+Checking runtime dependencies for icalevents-0.1.27-py3-none-any.whl
+  - datetime<5.0,>=4.3 not satisfied by version 5.4
+  - httplib2<0.21.0,>=0.20.4 not satisfied by version 0.22.0
+  - icalendar==4.0.9 not satisfied by version 5.0.10
+  - pytz<2022.0,>=2021.3 not satisfied by version 2023.3.post1
+```
+This change relaxes those dependencies. Related: https://github.com/jazzband/icalevents/issues/123
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281463
+base-commit: 757637581797f148c50977b6127147c5d298f9e9

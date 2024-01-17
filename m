@@ -1,44 +1,49 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deal-solver: fix issue with pyton-runtime-deps-check
-Date: Wed, 17 Jan 2024 15:55:38 +0000
-Message-ID: <281578.patch.d005dacb1a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <281578@nixpkgs.nixlore.dev>
-References: <281578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python311Packages.cypari2: fix build
+Date: Wed, 17 Jan 2024 15:59:46 +0000
+Message-ID: <281579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281578/commits/d005dacb1a4d47543e190d007b877c357164bd7e
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281579
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/development/python-modules/deal-solver/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/deal-solver/default.nix b/pkgs/development/python-modules/deal-solver/default.nix
-index 28eee72a99d2..c47d5d1c92b4 100644
---- a/pkgs/development/python-modules/deal-solver/default.nix
-+++ b/pkgs/development/python-modules/deal-solver/default.nix
-@@ -7,6 +7,7 @@
- , astroid
- , pytestCheckHook
- , hypothesis
-+, pythonRelaxDepsHook
- }:
- 
- buildPythonPackage rec {
-@@ -25,8 +26,12 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     flit-core
-+    pythonRelaxDepsHook
-   ];
- 
-+  # z3 does not provide a dist-info, so python-runtime-deps-check will fail
-+  pythonRemoveDeps = [ "z3-solver" ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace "\"--cov=deal_solver\"," "" \
+Unfortunately requires downgrading the Cython version for `cysignals` and `fpylll`. Sage tests still fail after this, but Sage builds. I am not sure if this is worth merging. I will upgrade Sage as soon as possible to fix the test issues.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281579
+base-commit: 222a5e0be574ad2d1b885f63278c42686eb3748d

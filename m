@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 11:54:49 +0000
-Message-ID: <281490.rc1455367019@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 11:59:04 +0000
+Message-ID: <281490.rc1455375979@nixpkgs.nixlore.dev>
 In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
 References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455367019
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455375979
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -* `meta.mainProgram` must be set when appropriate.
 > +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
 
-What about `e2fsprogs`, `xfsprogs` or `dosfstools`?
+@yu-re-ka those are perfect examples
+
+I think for me at least they obviously don't pass "there is any main executable"
+
+what do we do about coreutils, imagemagick, busybox?

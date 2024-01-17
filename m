@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.12 -> 1.13
-Date: Wed, 17 Jan 2024 10:42:25 +0000
-Message-ID: <281259.merged.1705488145@nixpkgs.nixlore.dev>
-In-Reply-To: <281259@nixpkgs.nixlore.dev>
-References: <281259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livebook: 0.12.0 -> 0.12.1
+Date: Wed, 17 Jan 2024 10:42:58 +0000
+Message-ID: <281280.merged.1705488178@nixpkgs.nixlore.dev>
+In-Reply-To: <281280@nixpkgs.nixlore.dev>
+References: <281280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281280
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f579e6eb1206964a188a7e07831252f9f3cd98d.
+Merged into master as 84f95e5a14d186da589ee54956f98a4f3fcfa294.

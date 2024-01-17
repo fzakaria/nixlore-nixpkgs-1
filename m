@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] likwid: init at 5.3.0
-Date: Wed, 17 Jan 2024 03:57:07 +0000
-Message-ID: <281452.c1894897731@nixpkgs.nixlore.dev>
-In-Reply-To: <281452@nixpkgs.nixlore.dev>
-References: <281452@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodePackages.graphite-cli:_1.0.9_=E2=86=92_1.1.?= =?utf-8?q?2?=
+Date: Wed, 17 Jan 2024 03:57:09 +0000
+Message-ID: <281251.c1894897762@nixpkgs.nixlore.dev>
+In-Reply-To: <281251@nixpkgs.nixlore.dev>
+References: <281251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281452#issuecomment-1894897731
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281251#issuecomment-1894897762
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build likwid
+> As requested, this pr uses the version 1.1.1 (beta) as upsite of 1.0.14 (latest stable), please let me know if this is a issue
+
+According to https://www.npmjs.com/package/@withgraphite/graphite-cli?activeTab=versions, at least 1.1.2 is marked stable.

@@ -1,115 +1,53 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] forge-sparks: init at 0.2.0
-Date: Wed, 17 Jan 2024 15:08:48 +0000
-Message-ID: <281571.patch.1f3db69386a3@nixpkgs.nixlore.dev>
-In-Reply-To: <281571@nixpkgs.nixlore.dev>
-References: <281571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] garage_0_8: 0.8.4 -> 0.8.5, garage_0_9: 0.9.0 -> 0.9.1
+Date: Wed, 17 Jan 2024 15:22:28 +0000
+Message-ID: <281572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281571/commits/1f3db69386a3987934d8f24441d3a7cf3f6de91f
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281572
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/forge-sparks/package.nix      | 70 +++++++++++++++++++
- .../forge-sparks/remove-xdpgtk4-import.patch  | 12 ++++
- 2 files changed, 82 insertions(+)
- create mode 100644 pkgs/by-name/fo/forge-sparks/package.nix
- create mode 100644 pkgs/by-name/fo/forge-sparks/remove-xdpgtk4-import.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/fo/forge-sparks/package.nix b/pkgs/by-name/fo/forge-sparks/package.nix
-new file mode 100644
-index 000000000000..5a1601004706
---- /dev/null
-+++ b/pkgs/by-name/fo/forge-sparks/package.nix
-@@ -0,0 +1,70 @@
-+{ lib
-+, blueprint-compiler
-+, desktop-file-utils
-+, fetchFromGitHub
-+, gjs
-+, glib
-+, glib-networking
-+, gtk4
-+, libadwaita
-+, libportal
-+, libsecret
-+, libsoup_3
-+, meson
-+, ninja
-+, pkg-config
-+, stdenv
-+, wrapGAppsHook4
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "forge-sparks";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rafaelmardojai";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-kUvUAJLCqIQpjm8RzAZaHVkdDCD9uKSQz9cYN60xS+4=";
-+    fetchSubmodules = true;
-+  };
-+
-+  patches = [
-+    # XdpGtk4 is imported but not used so we remove it to avoid the dependence on libportal-gtk4
-+    ./remove-xdpgtk4-import.patch
-+  ];
-+
-+  postPatch = ''
-+    patchShebangs troll/gjspack/bin/gjspack
-+  '';
-+
-+  nativeBuildInputs = [
-+    blueprint-compiler
-+    desktop-file-utils
-+    gjs
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    glib-networking
-+    gtk4
-+    libadwaita
-+    libportal
-+    libsecret
-+    libsoup_3
-+  ];
-+
-+  meta = with lib; {
-+    description = "Get Git forges notifications";
-+    homepage = "https://github.com/rafaelmardojai/forge-sparks";
-+    changelog = "https://github.com/rafaelmardojai/forge-sparks/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-+    mainProgram = "forge-sparks";
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/fo/forge-sparks/remove-xdpgtk4-import.patch b/pkgs/by-name/fo/forge-sparks/remove-xdpgtk4-import.patch
-new file mode 100644
-index 000000000000..402e4543bbd6
---- /dev/null
-+++ b/pkgs/by-name/fo/forge-sparks/remove-xdpgtk4-import.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/util.js b/src/util.js
-+index d37e42f..9e57ad5 100644
-+--- a/src/util.js
-++++ b/src/util.js
-+@@ -4,7 +4,6 @@ import Gio from 'gi://Gio';
-+ import GLib from 'gi://GLib';
-+ import Soup from 'gi://Soup';
-+ import Xdp from 'gi://Xdp';
-+-import XdpGtk4 from 'gi://XdpGtk4';
-+ import { gettext as _, ngettext } from 'gettext';
-+ 
-+ const Format = imports.format;
+https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.8.5
+https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v0.9.1
+
+- garage_0_8: 0.8.4 -> 0.8.5
+- garage_0_9: 0.9.0 -> 0.9.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281572
+base-commit: 65c4bd6b29cf24af32c556c300196c26021f3b0f

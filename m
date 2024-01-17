@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pg8000: 1.30.3 -> 1.30.4
-Date: Wed, 17 Jan 2024 18:57:44 +0000
-Message-ID: <281603.patch.ab4635572449@nixpkgs.nixlore.dev>
-In-Reply-To: <281603@nixpkgs.nixlore.dev>
-References: <281603@nixpkgs.nixlore.dev>
+Subject: rustup should add gcroots for installed toolchains
+Date: Wed, 17 Jan 2024 18:58:12 +0000
+Message-ID: <281604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281603/commits/ab4635572449ceca45945ddb23683a19ed485aff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281604
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tlocke/pg8000#release-notes
----
- pkgs/development/python-modules/pg8000/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pg8000/default.nix b/pkgs/development/python-modules/pg8000/default.nix
-index 12144a0bb8d2..24a250cb59ce 100644
---- a/pkgs/development/python-modules/pg8000/default.nix
-+++ b/pkgs/development/python-modules/pg8000/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pg8000";
--  version = "1.30.3";
-+  version = "1.30.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Tnx1dHpDpJwVYj+SWDu24dAj6ubq8sLh5t5Nf7f6QE8=";
-+    hash = "sha256-L6aWT/9ZGl4Hb6bdIaMXx03iyqpSmRux+LPY7y5W0XI=";
-   };
- 
-   nativeBuildInputs = [
+~I am not sure if this is a nixos bug or a rustup bug.~ Toolchains installed by rustup has their dynamic linker set to the `ld.so` referenced from the rustup derivation. 
+
+This means when rustup is updated, if the newer version references a newer `ld.so`, all currently installed toolchains will stop working.
+
+Installed rust toolchains need to be gcroots to prevent this. 
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. install a rustup toolchain
+2. update rustup
+3. `nix store gc`
+4. existing toolchains broken
+
+### Expected behavior
+
+installed toolchains continue to work.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.10-zen1, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(user): `"nixgl, nixpkgs"`
+ - nixpkgs: `/nix/store/11zbgb8j7wnnccbbjcq0q556h28g7p4r-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281604

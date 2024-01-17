@@ -1,49 +1,49 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsMusl.java-service-wrapper
-Date: Wed, 17 Jan 2024 14:18:38 +0000
-Message-ID: <281557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.xarray-einstats: 0.6.0 -> 0.7.0, support updated xarray
+Date: Wed, 17 Jan 2024 14:21:28 +0000
+Message-ID: <281558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281557
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281558
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Errors as:
-> logger.c:81:12: fatal error: gnu/libc-version.h: No such file or directory
+https://github.com/arviz-devs/xarray-einstats/issues/57
 
-### Steps To Reproduce
+## Description of changes
 
-1. nix build .#pkgsMusl.java-service-wrapper
+## Things done
 
-### Build log
-```
-compile-c-unix:
-    [mkdir] Created dir: /build/wrapper_3.5.54_src/bin
-    [mkdir] Created dir: /build/wrapper_3.5.54_src/test
-     [echo] Build native components using 'make' and Makefile: Makefile-linux-x86-64.make
-     [exec] if test ! -d .deps; then mkdir .deps; fi
-     [exec] gcc -O3 -fPIC -Wall --pedantic -DLINUX -D_FORTIFY_SOURCE=2 -DJSW64 -D_FILE_OFFSET_BITS=64 -fpic -D_GNU_SOURCE -DUNICODE -D_UNICODE -Wl,-z,relro,-z,now -pthread wrapper.c wrapperinfo.c wrappereventloop.c wrapper_unix.c property.c logger.c logger_file.c wrapper_file.c wrapper_i18n.c wrapper_hashmap.c wrapper_ulimit.c wrapper_encoding.c wrapper_jvminfo.c -lm -o ../../bin/wrapper
-     [exec] logger.c:81:12: fatal error: gnu/libc-version.h: No such file or directory
-     [exec]    81 |   #include <gnu/libc-version.h>
-     [exec]       |            ^~~~~~~~~~~~~~~~~~~~
-     [exec] compilation terminated.
-     [exec] make: *** [Makefile-linux-x86-64.make:41: wrapper] Error 1
-
-BUILD FAILED
-/build/wrapper_3.5.54_src/build.xml:799: exec returned: 2
-```
-Log file: [java-service-wrapper-3.5.54.txt](https://github.com/NixOS/nixpkgs/files/13964335/java-service-wrapper-3.5.54.txt)
-
-### Additional context
-
-* https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/java-service-wrapper/default.nix
-* https://sourceforge.net/p/wrapper/code/HEAD/tree/
-
-### Notify maintainers
-
-@suhr
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281557
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281558
+base-commit: 35ef7edaeafa8eb7b7d3fee43fde60d25b356b7e

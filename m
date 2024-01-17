@@ -1,36 +1,32 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: 18.2.0 -> 18.2.1
-Date: Wed, 17 Jan 2024 06:52:41 +0000
-Message-ID: <281474.patch.39ccdca5180e@nixpkgs.nixlore.dev>
-In-Reply-To: <281474@nixpkgs.nixlore.dev>
-References: <281474@nixpkgs.nixlore.dev>
+Subject: Package request: plane
+Date: Wed, 17 Jan 2024 06:58:47 +0000
+Message-ID: <281475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281474/commits/39ccdca5180e5a472d64077f4d9cb439f123a4e1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281475
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.ceph.com/en/latest/releases/reef/#v18-2-1-reef
----
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index fa87a6abfe75..fa312c8fb356 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -278,10 +278,10 @@ let
-   ]);
-   inherit (ceph-python-env.python) sitePackages;
- 
--  version = "18.2.0";
-+  version = "18.2.1";
-   src = fetchurl {
-     url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
--    hash = "sha256:0k9nl6xi5brva51rr14m7ig27mmmd7vrpchcmqc40q3c2khn6ns9";
-+    hash = "sha256-gHWwNHf0KtI7Hv0MwaCqP6A3YR/AWakfUZTktRyddko=";
-   };
- in rec {
-   ceph = stdenv.mkDerivation {
+Plane is a simple, extensible, open source project and product management tool. It allows users to start with a basic task tracking tool and gradually adopt various project management frameworks like Agile, Waterfall, and many more.
+
+**Metadata**
+
+* homepage URL: https://plane.so/
+* source URL: https://github.com/makeplane/plane
+* license: GNU Affero General Public License v3.0
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281475

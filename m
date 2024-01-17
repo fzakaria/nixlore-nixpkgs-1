@@ -1,26 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Golang: add support for the `gcflags` attribute
-Date: Wed, 17 Jan 2024 14:53:12 +0000
-Message-ID: <277609.c1895975372@nixpkgs.nixlore.dev>
-In-Reply-To: <277609@nixpkgs.nixlore.dev>
-References: <277609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frei0r: 1.8.0 -> 2.3.1
+Date: Wed, 17 Jan 2024 15:49:39 +0000
+Message-ID: <277934.c1896090896@nixpkgs.nixlore.dev>
+In-Reply-To: <277934@nixpkgs.nixlore.dev>
+References: <277934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277609#issuecomment-1895975372
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277934#issuecomment-1896090896
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could `GOFLAGS` be used instead here?
+> Oh, building a revision already in master just doesn't work because "nothing to build".
 
-```nix
-GOFLAGS = [
-    "-gcflags='all=-N -l'"
-];
-```
-should have the same effect, shouldn't it?
+this is expected when trying an unmodified build on master. If you want to try to trigger a rebuild, i do things like, create a branch, add an empty `preBuild = " ";` validate that that will trigger a build using `nix-build`, commit and then try nixpkgs-review.
 
----
-
-_On the general matter:_ I'm a fan of using the Go "-s -w" flags for stripping, but I agree that this shouldn't be done on the package level. Maybe we could move it into the builder, set it by default and remove it when `dontStrip = true` is set? I've recently added some filtering to ldflags (https://github.com/NixOS/nixpkgs/pull/276685), I think handling of stripping could be done in a similar way. I can also help with this change if wanted. :)
+if you're looking for build failures you can just start here: https://malob.github.io/nix-review-tools-reports/
+then select the branch and the more recent runs. the broken builds likely are a result of a merge in from staging-next which updated lots of things, python312 and stricter dependency checking for python modules, gcc13 default for x64 linux -- so there is a bunch of packages that are broken that weren't a few weeks ago.

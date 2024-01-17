@@ -1,51 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.torchmetrics: 1.3.0 -> 1.3.0.post
-Date: Wed, 17 Jan 2024 20:59:13 +0000
-Message-ID: <281630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.torchmetrics: 1.3.0 -> 1.3.0.post
+Date: Wed, 17 Jan 2024 20:59:14 +0000
+Message-ID: <281630.patch.10a93fa134c1@nixpkgs.nixlore.dev>
+In-Reply-To: <281630@nixpkgs.nixlore.dev>
+References: <281630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281630/commits/10a93fa134c11e105e7f96aaf43e5200508ca8a2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Minor update. Allows us to get rid of the patch.
-
-cc @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.3.0.post
 ---
+ ...illegal-name-from-extra-dependencies.patch | 24 -------------------
+ .../python-modules/torchmetrics/default.nix   | 11 ++-------
+ 2 files changed, 2 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/torchmetrics/0001-remove-illegal-name-from-extra-dependencies.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281630
-base-commit: a64d9bf4fd139ceda4b4ab2a2d01ee175a6946f1
+diff --git a/pkgs/development/python-modules/torchmetrics/0001-remove-illegal-name-from-extra-dependencies.patch b/pkgs/development/python-modules/torchmetrics/0001-remove-illegal-name-from-extra-dependencies.patch
+deleted file mode 100644
+index b11a2c93637d..000000000000
+--- a/pkgs/development/python-modules/torchmetrics/0001-remove-illegal-name-from-extra-dependencies.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-From 3ae04e8b9be879cf25fb5b51a48c8a1263a4844d Mon Sep 17 00:00:00 2001
+-From: Gaetan Lepage <gaetan@glepage.com>
+-Date: Mon, 15 Jan 2024 10:05:40 +0100
+-Subject: [PATCH] remove-illegal-name-from-extra-dependencies
+-
+----
+- setup.py | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/setup.py b/setup.py
+-index 968c32d6..c98ee9f8 100755
+---- a/setup.py
+-+++ b/setup.py
+-@@ -190,6 +190,7 @@ def _prepare_extras(skip_pattern: str = "^_", skip_files: Tuple[str] = ("base.tx
+-     # create an 'all' keyword that install all possible dependencies
+-     extras_req["all"] = list(chain([pkgs for k, pkgs in extras_req.items() if k not in ("_test", "_tests")]))
+-     extras_req["dev"] = extras_req["all"] + extras_req["_tests"]
+-+    extras_req.pop("_tests")
+-     return extras_req
+- 
+- 
+--- 
+-2.42.0
+-
+diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+index 26ff5f37882e..5361e6bc49a3 100644
+--- a/pkgs/development/python-modules/torchmetrics/default.nix
++++ b/pkgs/development/python-modules/torchmetrics/default.nix
+@@ -20,7 +20,7 @@
+ 
+ let
+   pname = "torchmetrics";
+-  version = "1.3.0";
++  version = "1.3.0.post";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -32,16 +32,9 @@ buildPythonPackage {
+     owner = "Lightning-AI";
+     repo = "torchmetrics";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-xDUT9GSOn6ZNDFRsFws3NLxBsILKDHPKeEANwM8NXj8=";
++    hash = "sha256-InwXOeQ/u7sdq/+gjm0CSCiuB/9YXP+rPVbvOSH16Dk=";
+   };
+ 
+-  patches = [
+-    # The extra dependencies dictionary contains an illegally named entry '_tests'.
+-    # The build fails because of this.
+-    # Issue has been opened upstream: https://github.com/Lightning-AI/torchmetrics/issues/2305
+-    ./0001-remove-illegal-name-from-extra-dependencies.patch
+-  ];
+-
+   propagatedBuildInputs = [
+     numpy
+     lightning-utilities

@@ -1,15 +1,24 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_limesurvey:_6.1.2+230606_=E2=86=92_6.4.1+240108?=
-Date: Wed, 17 Jan 2024 10:15:33 +0000
-Message-ID: <281496.c1895499731@nixpkgs.nixlore.dev>
-In-Reply-To: <281496@nixpkgs.nixlore.dev>
-References: <281496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai-whisper-cpp: Add CUDA support
+Date: Wed, 17 Jan 2024 10:17:53 +0000
+Message-ID: <281329.rc1455165188@nixpkgs.nixlore.dev>
+In-Reply-To: <281329.patch.8056651a28b8@nixpkgs.nixlore.dev>
+References: <281329@nixpkgs.nixlore.dev> <281329.patch.8056651a28b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281496#issuecomment-1895499731
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281329#discussion_r1455165188
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #280012
+> diff --git a/pkgs/tools/audio/openai-whisper-cpp/default.nix b/pkgs/tools/audio/openai-whisper-cpp/default.nix
+> @@ -9,16 +9,26 @@
+>  , CoreML
+>  , CoreVideo
+>  , MetalKit
+> +
+> +, config
+
+```suggestion
+```

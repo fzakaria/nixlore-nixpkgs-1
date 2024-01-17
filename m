@@ -1,27 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntpd-rs: 0.3.7 -> 1.1.0, add module & test
-Date: Wed, 17 Jan 2024 14:09:03 +0000
-Message-ID: <264593.rc1455660117@nixpkgs.nixlore.dev>
-In-Reply-To: <264593.rc1455454566@nixpkgs.nixlore.dev>
-References: <264593@nixpkgs.nixlore.dev> <264593.rc1455454566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pdfrw2: init at 0.5.0
+Date: Wed, 17 Jan 2024 22:51:32 +0000
+Message-ID: <264615.c1897267720@nixpkgs.nixlore.dev>
+In-Reply-To: <264615@nixpkgs.nixlore.dev>
+References: <264615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264593#discussion_r1455660117
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264615#issuecomment-1897267720
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +
-> +    systemd.services.ntp-rs-metrics = lib.mkIf cfg.metrics.enable {
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        User = "";
-> +        Group = "";
-> +        DynamicUser = true;
-> +        ExecStart = [ "" "${lib.makeBinPath [ cfg.package ]}/bin/ntp-metrics-exporter --config=${configFile}" ];
-
-Thanks, unfortunately wasn't the only issue with the metrics service. Opened #281555.
+Please amend the second commit into the first one, otherwise I think it's ready

@@ -1,65 +1,65 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.aiormq: 6.7.6 -> 6.8.0
-Date: Wed, 17 Jan 2024 03:06:38 +0000
-Message-ID: <281448.patch.21f9f8ba93f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.aio-pika: 9.3.1 -> 9.4.0
+Date: Wed, 17 Jan 2024 03:06:39 +0000
+Message-ID: <281448.patch.d961020165de@nixpkgs.nixlore.dev>
 In-Reply-To: <281448@nixpkgs.nixlore.dev>
 References: <281448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281448/commits/21f9f8ba93f9e46c1bf8ed3722bf9f07e0b1d3f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281448/commits/d961020165dea083afa7a2e57be94132523db30d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mosquito/aiormq/compare/72c44f55313fc14e2a760a45a09831237b64c48d...6.8.0
+Diff: https://github.com/mosquito/aio-pika/compare/refs/tags/9.3.1...9.4.0
 
-Changelog: https://github.com/mosquito/aiormq/releases/tag/6.8.0
+Changelog: https://github.com/mosquito/aio-pika/blob/9.4.0/CHANGELOG.md
 ---
- .../python-modules/aiormq/default.nix           | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/aio-pika/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
-index 14c0d0f7b513..214ffc714ee6 100644
---- a/pkgs/development/python-modules/aiormq/default.nix
-+++ b/pkgs/development/python-modules/aiormq/default.nix
-@@ -3,6 +3,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pythonOlder
-+, pythonRelaxDepsHook
+diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
+index 574d386b95de..65f15fa639d5 100644
+--- a/pkgs/development/python-modules/aio-pika/default.nix
++++ b/pkgs/development/python-modules/aio-pika/default.nix
+@@ -7,36 +7,31 @@
+ , poetry-core
  , pytestCheckHook
- , pamqp
+ , pythonOlder
+-, setuptools
+ , shortuuid
+-, typing-extensions
  , yarl
-@@ -11,21 +12,25 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "aiormq";
--  version = "6.7.6";
--  format = "pyproject";
-+  version = "6.8.0";
-+  pyproject = true;
+   pname = "aio-pika";
+-  version = "9.3.1";
++  version = "9.4.0";
+   pyproject = true;
  
 -  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "mosquito";
-     repo = "aiormq";
--    # https://github.com/mosquito/aiormq/issues/189
--    rev = "72c44f55313fc14e2a760a45a09831237b64c48d";
--    hash = "sha256-IIlna8aQY6bIA7OZHthfvMFFWnf3DDRBP1uiFCD7+Do=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-XD1g4JXQJlJyXuZbo4hYW7cwQhy8+p4/inwNw2WOD9Y=";
+     repo = "aio-pika";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-RbDiJvbFNuXIqFvevLpk5sy5WDinwaWwSqa+XI6Dljo=";
++    hash = "sha256-EntV/CBvT4II4nxsVe3KjNA4EPV7Oc6h2G0fX0fHKTU=";
    };
  
    nativeBuildInputs = [
+-    setuptools
      poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "pamqp"
    ];
  
    propagatedBuildInputs = [
+     aiormq
+     yarl
+-  ] ++ lib.optionals (pythonOlder "3.8") [
+-    typing-extensions
+   ];
+ 
+   nativeCheckInputs = [

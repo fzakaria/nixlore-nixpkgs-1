@@ -1,18 +1,15 @@
-From: "andersrh" <andersrh@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyside6-essentials: init at 6.7.0
-Date: Wed, 17 Jan 2024 08:43:28 +0000
-Message-ID: <269569.c1895342506@nixpkgs.nixlore.dev>
-In-Reply-To: <269569@nixpkgs.nixlore.dev>
-References: <269569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cudaPackages: bump the default 11 -> 12
+Date: Wed, 17 Jan 2024 15:19:35 +0000
+Message-ID: <269639.c1896029761@nixpkgs.nixlore.dev>
+In-Reply-To: <269639@nixpkgs.nixlore.dev>
+References: <269639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269569#issuecomment-1895342506
-X-GitHub-Login: andersrh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269639#issuecomment-1896029761
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to successfully build package and use it on my machine.
-It'd be great if it would get merged.
-
-I really needed this for a Python-QT project. Thank you for making this available.
+Added a commit to address @samuela's notes so the checks are gone, but ofborg has passed previously: https://github.com/NixOS/nixpkgs/pull/269639/checks?check_run_id=20566378248

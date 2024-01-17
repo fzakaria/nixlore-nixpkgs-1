@@ -1,70 +1,65 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] python311Packages.marshmallow-polyfield: refactor
-Date: Wed, 17 Jan 2024 11:59:13 +0000
-Message-ID: <281532.patch.edf111a2f22f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] python311Packages.token-bucket: add patch to replace imp
+Date: Wed, 17 Jan 2024 11:59:14 +0000
+Message-ID: <281532.patch.75f193f9e840@nixpkgs.nixlore.dev>
 In-Reply-To: <281532@nixpkgs.nixlore.dev>
 References: <281532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532/commits/edf111a2f22ff6200a0de67e08759791dcbbc83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532/commits/75f193f9e840f0b8664588ce5bb87311ff91b04b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../marshmallow-polyfield/default.nix         | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ .../python-modules/token-bucket/default.nix     | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow-polyfield/default.nix b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
-index 24d117eb322e..81eed71d3016 100644
---- a/pkgs/development/python-modules/marshmallow-polyfield/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
-@@ -4,22 +4,32 @@
- , marshmallow
- , pythonOlder
+diff --git a/pkgs/development/python-modules/token-bucket/default.nix b/pkgs/development/python-modules/token-bucket/default.nix
+index 497d10d84fe8..0805ee9dea39 100644
+--- a/pkgs/development/python-modules/token-bucket/default.nix
++++ b/pkgs/development/python-modules/token-bucket/default.nix
+@@ -2,14 +2,16 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
  , pytestCheckHook
+ , pythonOlder
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "marshmallow-polyfield";
-   version = "5.10";
+   pname = "token-bucket";
+   version = "0.3.0";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "Bachmann1234";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "marshmallow-polyfield";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-oF5LBuDK4kqsAcKwidju+wFjigjy4CNbJ6bfWpGO1yQ=";
+@@ -20,11 +22,24 @@ buildPythonPackage rec {
+     hash = "sha256-dazqJRpC8FUHOhgKFzDnIl5CT2L74J2o2Hsm0IQf4Cg=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.cfg \
-+      --replace "--cov=marshmallow_polyfield" ""
-+  '';
++  patches = [
++    # Replace imp with importlib, https://github.com/falconry/token-bucket/pull/24
++    (fetchpatch {
++      name = "remove-imp.patch";
++      url = "https://github.com/falconry/token-bucket/commit/10a3c9f4de00f4933349f66b4c72b6c96db6e766.patch";
++      hash = "sha256-Hk5+i3xzeA3F1kXRaRarWT9mff2lT2WNmTfTZvYzGYI=";
++    })
++  ];
 +
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace "'pytest-runner'" ""
+   '';
+ 
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   propagatedBuildInputs = [
-     marshmallow
-   ];
-@@ -28,11 +38,6 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
      pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov=marshmallow_polyfield" ""
--  '';
--
-   pythonImportsCheck = [
-     "marshmallow"
    ];

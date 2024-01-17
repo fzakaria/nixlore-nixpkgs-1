@@ -1,15 +1,24 @@
-From: "v-kat" <v-kat@users.noreply.github.com>
+From: "tcheneau" <tcheneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_netlify-cli_12.2.4_=E2=86=92_17.10.1?=
-Date: Wed, 17 Jan 2024 22:27:47 +0000
-Message-ID: <273812.c1897152317@nixpkgs.nixlore.dev>
-In-Reply-To: <273812@nixpkgs.nixlore.dev>
-References: <273812@nixpkgs.nixlore.dev>
+Subject: Re: nixos.matrix-appservice-irc: systemd hardening breaks ExecStartPre script
+Date: Wed, 17 Jan 2024 22:38:47 +0000
+Message-ID: <273929.c1897206997@nixpkgs.nixlore.dev>
+In-Reply-To: <273929@nixpkgs.nixlore.dev>
+References: <273929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273812#issuecomment-1897152317
-X-GitHub-Login: v-kat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273929#issuecomment-1897206997
+X-GitHub-Login: tcheneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anyone you could hand off maintenance to? The other PR seems stalled
+Thank you @ntninja.
+
+I applied the following workaround in the meantime (sharing it because the following syntax was a bit foreign to me before):
+```nix
+  systemd.services.matrix-appservice-irc.serviceConfig = {
+      SystemCallFilter= [ "@system-service @pkey"
+                          "~@privileged @resources"
+                          "@chown" ];
+  };
+```

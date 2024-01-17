@@ -1,49 +1,36 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jringer@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] opencv4: support 10 <= cuda < 12
-Date: Wed, 17 Jan 2024 19:57:28 +0000
-Message-ID: <281616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cudaPackages: getPackages init
+Date: Wed, 17 Jan 2024 19:57:29 +0000
+Message-ID: <281616.patch.4f4ec1b8303f@nixpkgs.nixlore.dev>
+In-Reply-To: <281616@nixpkgs.nixlore.dev>
+References: <281616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281616/commits/4f4ec1b8303fad4a5ded21dcb398f3ce23563bc3
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-opencv4 builds fine for cuda12. However, there's platforms like Nvidia's TX2 which only support cuda 10 or cuda 11. It would be nice to be able to support these scenarios.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/cuda-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281616
-base-commit: 5776198f66e7594da134dc7a19d987ddf3573629
+diff --git a/pkgs/top-level/cuda-packages.nix b/pkgs/top-level/cuda-packages.nix
+index f20a36152203..5b7ee878e794 100644
+--- a/pkgs/top-level/cuda-packages.nix
++++ b/pkgs/top-level/cuda-packages.nix
+@@ -51,6 +51,13 @@ let
+         cudaOlder = strings.versionOlder cudaVersion;
+         cudaAtLeast = strings.versionAtLeast cudaVersion;
+ 
++        # Allow for cuda packages to attempt to grab packages if they exist.
++        # This is useful when using old Cuda package sets which may not have certain packages available.
++        # For example:
++        # cudaPackages_10_0.getPackages [ "cuda_cudart" ] -> [ ]
++        # cudaPackages_12_0.getPackages [ "cuda_cudart" ] -> [ <drv:...> ]
++        getPackages = attrs: lib.attrValues (lib.filterAttrs (name: _: builtins.elem name attrs) final);
++
+         # Maintain a reference to the final cudaPackages.
+         # Without this, if we use `final.callPackage` and a package accepts `cudaPackages` as an argument,
+         # it's provided with `cudaPackages` from the top-level scope, which is not what we want. We want to

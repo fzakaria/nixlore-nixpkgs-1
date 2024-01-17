@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.sphinx-multitoc-numbering: refactor
-Date: Wed, 17 Jan 2024 00:06:05 +0000
-Message-ID: <281343.rc1454232308@nixpkgs.nixlore.dev>
-In-Reply-To: <281343.rc1454022269@nixpkgs.nixlore.dev>
-References: <281343@nixpkgs.nixlore.dev> <281343.rc1454022269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] linux_xanmod, linux_xanmod_latest: 2024-01-13
+Date: Wed, 17 Jan 2024 00:07:26 +0000
+Message-ID: <281428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281343#discussion_r1454232308
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281428
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-multitoc-numbering/default.nix b/pkgs/development/python-modules/sphinx-multitoc-numbering/default.nix
-> @@ -2,25 +2,38 @@
-> [...]
->  
-> -  propagatedBuildInputs = [ sphinx ];
-> +  nativeBuildInputs = [
-> +    setuptools
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    sphinx
+Bot-based backport to `release-23.11`, triggered by a label in #280781.
 
-I'm not sure if it's already done but it would make sense to go the same route.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281428
+base-commit: 5756d3054ff7ea3e1e197c4f58bb9dc82a3c9ba8

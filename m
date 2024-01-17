@@ -1,27 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ntpd-rs: fix metrics service
-Date: Wed, 17 Jan 2024 14:50:04 +0000
-Message-ID: <281555.rc1455765472@nixpkgs.nixlore.dev>
-In-Reply-To: <281555.rc1455682671@nixpkgs.nixlore.dev>
-References: <281555@nixpkgs.nixlore.dev> <281555.rc1455682671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.21.3 -> 1.21.4
+Date: Wed, 17 Jan 2024 14:56:22 +0000
+Message-ID: <281543.c1895981913@nixpkgs.nixlore.dev>
+In-Reply-To: <281543@nixpkgs.nixlore.dev>
+References: <281543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281555#discussion_r1455765472
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281543#issuecomment-1895981913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/ntp/ntpd-rs.nix b/nixos/modules/services/networking/ntp/ntpd-rs.nix
-> @@ -74,13 +74,13 @@ in
-> [...]
-> +    systemd.services.ntpd-rs-metrics = lib.mkIf cfg.metrics.enable {
->        wantedBy = [ "multi-user.target" ];
->        serviceConfig = {
->          User = "";
->          Group = "";
->          DynamicUser = true;
-> -        ExecStart = [ "" "${lib.makeBinPath [ cfg.package ]}/bin/ntp-metrics-exporter --config=${configFile}" ];
-> +        ExecStart = [ "" "${lib.makeBinPath [ cfg.package ]}/ntp-metrics-exporter --config=${configFile}" ];
-
-> Also I want to prioritize high quality reviews with explanations over quantity. I think I got already tied less to attention to details (which was a problem for people before).
+The corresponding PR that fixed it is https://github.com/go-gitea/gitea/pull/28765 and the bug got introduced in https://github.com/go-gitea/gitea/commit/18de83b2a3fc120922096b7348d6375094ae1532#diff-a13c89f8dad46c17e7d8e0200b1716954e4bb6436bf447ce159be7297992368bR1023 which is part of 1.20. So we would need a minor version bump for stable as there is no update to 1.20. Also there are other security fixes which likely didn't get backported, either.

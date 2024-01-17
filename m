@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] systemd: 254.6 -> 255.2
-Date: Wed, 17 Jan 2024 16:15:33 +0000
-Message-ID: <265951.c1896141515@nixpkgs.nixlore.dev>
-In-Reply-To: <265951@nixpkgs.nixlore.dev>
-References: <265951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make `setBuildTargets` work in more cases
+Date: Wed, 17 Jan 2024 17:50:38 +0000
+Message-ID: <265925.c1896305435@nixpkgs.nixlore.dev>
+In-Reply-To: <265925@nixpkgs.nixlore.dev>
+References: <265925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265951#issuecomment-1896141515
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265925#issuecomment-1896305435
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once CI is green, I will merge.
+I have a better function. I think this should be two functions now. I am going to add `justOneStaticExecutable`, which can and should disable tests

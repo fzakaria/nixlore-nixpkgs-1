@@ -1,18 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] tree-wide: build with openexr 3
-Date: Wed, 17 Jan 2024 14:07:57 +0000
-Message-ID: <279949.c1895885649@nixpkgs.nixlore.dev>
-In-Reply-To: <279949@nixpkgs.nixlore.dev>
-References: <279949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flet: fix out of the box experience
+Date: Wed, 17 Jan 2024 19:06:31 +0000
+Message-ID: <279936.c1896462257@nixpkgs.nixlore.dev>
+In-Reply-To: <279936@nixpkgs.nixlore.dev>
+References: <279936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279949#issuecomment-1895885649
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279936#issuecomment-1896462257
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason why you switch to openexr_3 in the derivations instead of passing that in as the openexr attribute?
-
-
-Good point, I had no specific reason except being lately used to working on pkgs/by-name/. I changed this to pass the version in all-packages.nix
+How can I fix this ofborg issue?

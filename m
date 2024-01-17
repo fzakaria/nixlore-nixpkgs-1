@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5, qt6: use versioned QML import paths in wrappers
-Date: Wed, 17 Jan 2024 09:30:26 +0000
-Message-ID: <281486.c1895422222@nixpkgs.nixlore.dev>
-In-Reply-To: <281486@nixpkgs.nixlore.dev>
-References: <281486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.96 -> 9.2.97
+Date: Wed, 17 Jan 2024 09:34:15 +0000
+Message-ID: <281429.c1895428634@nixpkgs.nixlore.dev>
+In-Reply-To: <281429@nixpkgs.nixlore.dev>
+References: <281429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281486#issuecomment-1895422222
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281429#issuecomment-1895428634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The existing variables still work, these are added on top. We may have to migrate some NixOS things though...
+Depends on #245527

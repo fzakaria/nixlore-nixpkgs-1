@@ -1,49 +1,77 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Vulkan 1.3.275
-Date: Wed, 17 Jan 2024 17:41:33 +0000
-Message-ID: <281591@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] vulkan-volk: init at 1.3.275.0
+Date: Wed, 17 Jan 2024 17:41:34 +0000
+Message-ID: <281591.patch.0a5933400ea2@nixpkgs.nixlore.dev>
+In-Reply-To: <281591@nixpkgs.nixlore.dev>
+References: <281591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281591/commits/0a5933400ea215833ef7e2564610b42e21ebfeb6
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New SDK release.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/vulkan-headers/update.sh        |  1 +
+ .../libraries/vulkan-volk/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 3 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/libraries/vulkan-volk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281591
-base-commit: 4fe3cac67d64ca3d61841c94f3d541aa536e7348
+diff --git a/pkgs/development/libraries/vulkan-headers/update.sh b/pkgs/development/libraries/vulkan-headers/update.sh
+index da4e42ded84a..dd3fac2ee4dd 100755
+--- a/pkgs/development/libraries/vulkan-headers/update.sh
++++ b/pkgs/development/libraries/vulkan-headers/update.sh
+@@ -11,6 +11,7 @@ SDK_PACKAGES=(
+     "vulkan-tools-lunarg"
+     "vulkan-extension-layer"
+     "vulkan-utility-libraries"
++    "vulkan-volk"
+     "spirv-headers"
+     "spirv-cross"
+     "spirv-tools"
+diff --git a/pkgs/development/libraries/vulkan-volk/default.nix b/pkgs/development/libraries/vulkan-volk/default.nix
+new file mode 100644
+index 000000000000..1164fd2921e2
+--- /dev/null
++++ b/pkgs/development/libraries/vulkan-volk/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv, fetchFromGitHub, cmake, vulkan-headers }:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "volk";
++  version = "1.3.275.0";
++
++  src = fetchFromGitHub {
++    owner = "zeux";
++    repo = "volk";
++    rev = "vulkan-sdk-${finalAttrs.version}";
++    hash = "sha256-uTjLgJMGN8nOVhVIl/GNhO2jXe9ebhc9vzAwCDwfuf4=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ vulkan-headers ];
++
++  cmakeFlags = ["-DVOLK_INSTALL=1"];
++
++  meta = with lib; {
++    description = " Meta loader for Vulkan API";
++    homepage = "https://github.com/zeux/volk";
++    platforms = platforms.all;
++    license = licenses.mit;
++    maintainers = with maintainers; [ k900 ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 13561c4ebe2a..c639a09f5964 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25529,6 +25529,7 @@ with pkgs;
+   vulkan-tools-lunarg = callPackage ../tools/graphics/vulkan-tools-lunarg { };
+   vulkan-utility-libraries = callPackage ../development/libraries/vulkan-utility-libraries { };
+   vulkan-validation-layers = callPackage ../development/tools/vulkan-validation-layers { };
++  vulkan-volk = callPackage ../development/libraries/vulkan-volk { };
+ 
+   vxl = callPackage ../development/libraries/vxl { };
+ 

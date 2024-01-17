@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _0xproto: init at 1.300
-Date: Tue, 16 Jan 2024 18:23:24 +0000
-Message-ID: <263351.merged.1705429404@nixpkgs.nixlore.dev>
-In-Reply-To: <263351@nixpkgs.nixlore.dev>
-References: <263351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rojo: 7.2.1 -> 7.4.0
+Date: Wed, 17 Jan 2024 00:07:58 +0000
+Message-ID: <263485.c1894715682@nixpkgs.nixlore.dev>
+In-Reply-To: <263485@nixpkgs.nixlore.dev>
+References: <263485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263351
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263485#issuecomment-1894715682
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c884430ab9188dc36b6eb263740eba1466ec9985.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3284

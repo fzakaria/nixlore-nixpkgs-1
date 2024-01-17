@@ -1,17 +1,45 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.jdk8: mark broken for musl
-Date: Wed, 17 Jan 2024 20:24:18 +0000
-Message-ID: <281621.c1896633906@nixpkgs.nixlore.dev>
-In-Reply-To: <281621@nixpkgs.nixlore.dev>
-References: <281621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.7.1 -> 1.9.0
+Date: Wed, 17 Jan 2024 20:26:49 +0000
+Message-ID: <281620.c1896637046@nixpkgs.nixlore.dev>
+In-Reply-To: <281620@nixpkgs.nixlore.dev>
+References: <281620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281621#issuecomment-1896633906
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281620#issuecomment-1896637046
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what is going on with CI:
+Result of `nixpkgs-review pr 281620` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-![image](https://github.com/NixOS/nixpkgs/assets/5861043/40b09ef1-9875-44e0-9e48-36f9e174baed)
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  8 packages failed to build:
+
+- checkov
+- checkov.dist
+- llm (python311Packages.llm)
+- llm.dist (python311Packages.llm.dist)
+- open-interpreter
+- open-interpreter.dist
+- shell-genie
+- shell-genie.dist
+
+  11 packages built:
+
+- chatblade
+- chatblade.dist
+- imaginer
+- openai (python311Packages.openai)
+- openai.dist (python311Packages.openai.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.litellm
+- python311Packages.litellm.dist

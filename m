@@ -1,21 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Wed, 17 Jan 2024 18:51:46 +0000
-Message-ID: <281576.rc1456310488@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lorem: init at 1.3
+Date: Wed, 17 Jan 2024 18:52:25 +0000
+Message-ID: <281569.r1827963219@nixpkgs.nixlore.dev>
+In-Reply-To: <281569@nixpkgs.nixlore.dev>
+References: <281569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1456310488
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281569#pullrequestreview-1827963219
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -48,7 +48,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->  
->      # TODO: Replace with autoAddDriverRunpath
->      # once https://github.com/NixOS/nixpkgs/pull/275241 has been merged
+Approved.
 
-Don't forget to remove this (now outdated) TODO :)
+Runs fine on x86_64-linux.
+
+Reviewed-by: liff <liff@users.noreply.github.com>

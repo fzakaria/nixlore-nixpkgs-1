@@ -1,36 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb: add new dependencies for bundled enterprise modules
-Date: Wed, 17 Jan 2024 16:36:06 +0000
-Message-ID: <281440.c1896181719@nixpkgs.nixlore.dev>
-In-Reply-To: <281440@nixpkgs.nixlore.dev>
-References: <281440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trueseeing: fix build
+Date: Wed, 17 Jan 2024 16:36:12 +0000
+Message-ID: <281455.rc1456027967@nixpkgs.nixlore.dev>
+In-Reply-To: <281455.rc1455500497@nixpkgs.nixlore.dev>
+References: <281455@nixpkgs.nixlore.dev> <281455.rc1455500497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281440#issuecomment-1896181719
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281455#discussion_r1456027967
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't believe this failure is a result of these changes.
-> 
-> `nix log /nix/store/nlv9px9m8vlhd0d3ckbrkzfp3yncx80v-mongodb-6.0.12.drv`
-> 
-> ```
-> In file included from src/mongo/db/query/analyze_regex.cpp:34:
-> src/mongo/util/ctype.h:75:15: error: found ‘:’ in nested-name-specifier, expected ‘::’
->    75 | enum ClassBit : uint16_t {
->       |               ^
->       |               ::
-> src/mongo/util/ctype.h:75:6: error: ‘ClassBit’ has not been declared
->    75 | enum ClassBit : uint16_t {
->       |      ^~~~~~~~
-> src/mongo/util/ctype.h:75:26: error: expected unqualified-id before ‘{’ token
->    75 | enum ClassBit : uint16_t {
->       |                          ^
-> src/mongo/util/ctype.h:91:11: error: ‘uint16_t’ does not name a type
->    91 | constexpr uint16_t calculateClassBits(unsigned char c) {
->       |           ^~~~~~~~
-> ```
+> diff --git a/pkgs/tools/security/trueseeing/default.nix b/pkgs/tools/security/trueseeing/default.nix
+> @@ -15,22 +15,20 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>    propagatedBuildInputs = with python3.pkgs; [
+>      attrs
+> -    ipython
+>      jinja2
+>      lxml
+>      pypubsub
+>      pyyaml
+> +    termcolor
 
-Agree, it also fails on master branch.
+We should probably open an issue upstream to let them know that they should bump the termcolor dependency, could you take care of it ?

@@ -1,12 +1,12 @@
 From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 11:01:26 +0000
-Message-ID: <281490.rc1455256506@nixpkgs.nixlore.dev>
-In-Reply-To: <281490.patch.6e5e33968095@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev> <281490.patch.6e5e33968095@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 11:03:03 +0000
+Message-ID: <281490.rc1455259880@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.rc1455256506@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.rc1455256506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455256506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455259880
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,5 @@ Content-Transfer-Encoding: 8bit
 > -* `meta.mainProgram` must be set when appropriate.
 > +* `meta.mainProgram` must be set when there is any main binary for the package in `$out/bin`. Do not set this to `pname`; use a hardcoded string.
 
-s/binary/executable ?
+also I would emphasize the actual insctruction rather than the counterexemple, ie: 
+`use a hardcoded string (e.g., Do not set this to `pname`)` rather than `Do not set this to `pname`; use a hardcoded string`

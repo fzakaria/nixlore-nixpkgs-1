@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] formatjson5: init at 0.2.6
-Date: Wed, 17 Jan 2024 07:54:16 +0000
-Message-ID: <278690.c1895274594@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 07:54:19 +0000
+Message-ID: <278690.merged.1705478059@nixpkgs.nixlore.dev>
 In-Reply-To: <278690@nixpkgs.nixlore.dev>
 References: <278690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278690#issuecomment-1895274594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278690
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merging this, waiting more than 10 hours for a simple build is simply not sustainable.
+Merged into master as 6df0478ed1004d0ebc764011add8a7622b69d413.

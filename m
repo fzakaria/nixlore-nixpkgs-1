@@ -1,27 +1,50 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "CryoMyst" <CryoMyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 13:10:12 +0000
-Message-ID: <281490.rc1455523833@nixpkgs.nixlore.dev>
-In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
+Subject: Build failure: azure-cli
+Date: Wed, 17 Jan 2024 13:10:24 +0000
+Message-ID: <281545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455523833
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281545
+X-GitHub-Login: CryoMyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
->  * `meta.license` must be set and match the upstream license.
->    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
->    * If in doubt, try to contact the upstream developers for clarification.
-> -* `meta.mainProgram` must be set when appropriate.
-> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
+### Steps To Reproduce
 
-@kirillrdy 
+Steps to reproduce the behavior:
+1. build *azure-cli* against unstable or master
+`nix build --expr '(import (builtins.getFlake "github:nixos/nixpkgs/e862ac6b5ca280d3e41db71467f129839e47ee45") { system = "x86_64-linux"; }).azure-cli'`
 
-Perhaps it could be worded a little something like this:
+### Build log
 
-> In case you are unsure whether there should be a `meta.mainProgram` or which program it should be, it can be helpful to reach out to reviewers in your PR. If there is a split opinion on the specific program with common use-cases on either side, there should probably be no `meta.mainProgram`.
+https://gist.github.com/CryoMyst/63c121d42ac865809e950d90c1410384
+
+### Additional context
+
+### Notify maintainers
+
+@AkechiShiro @jonringer
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.8, NixOS, 24.05 (Uakari), 24.05.20240113.9b19f5e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281545

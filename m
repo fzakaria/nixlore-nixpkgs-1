@@ -1,44 +1,17 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron_26: 26.6.5 -> 26.6.6
-Date: Wed, 17 Jan 2024 13:11:12 +0000
-Message-ID: <281546.patch.3527aef71b46@nixpkgs.nixlore.dev>
-In-Reply-To: <281546@nixpkgs.nixlore.dev>
-References: <281546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Wed, 17 Jan 2024 13:21:35 +0000
+Message-ID: <281490.r1827285199@nixpkgs.nixlore.dev>
+In-Reply-To: <281490@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281546/commits/3527aef71b465e6c419cc058f995e651da11ab6b
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#pullrequestreview-1827285199
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index bb1a62dab99e..909e83468d65 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1787,10 +1787,10 @@
-         "deps": {
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-KTvbe8reOTqzqXoPHBQY24mxvUSokGh8JlxCJTdNxbc=",
-+                "hash": "sha256-Y9SiwDHCkHi+s5zYWPtFPhxjpCQMrpZP+IBi/xYZFVo=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v26.6.5"
-+                "rev": "v26.6.6"
-             },
-             "src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2609,7 +2609,7 @@
-                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
-             }
-         },
--        "version": "26.6.5",
-+        "version": "26.6.6",
-         "modules": "116",
-         "chrome": "116.0.5845.228",
-         "node": "18.16.1",
+Reviewed-by: itslychee <itslychee@users.noreply.github.com>

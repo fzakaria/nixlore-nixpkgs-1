@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.angr: 9.2.96 -> 9.2.97
-Date: Wed, 17 Jan 2024 09:34:15 +0000
-Message-ID: <281429.c1895428634@nixpkgs.nixlore.dev>
-In-Reply-To: <281429@nixpkgs.nixlore.dev>
-References: <281429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tests.nixpkgs-check-by-name: Fix for aliases to packages in `pkgs/by-name` and better testing
+Date: Wed, 17 Jan 2024 09:37:42 +0000
+Message-ID: <281390.merged.1705484262@nixpkgs.nixlore.dev>
+In-Reply-To: <281390@nixpkgs.nixlore.dev>
+References: <281390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281429#issuecomment-1895428634
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281390
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on #245527
+Merged into master as a48d8eafc6bc99800f0599027f0d3b12e3d41e34.

@@ -1,19 +1,20 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-23.11] envfs: stability backports
-Date: Wed, 17 Jan 2024 21:31:59 +0000
-Message-ID: <281615.r1828226117@nixpkgs.nixlore.dev>
-In-Reply-To: <281615@nixpkgs.nixlore.dev>
-References: <281615@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdeltachat
+Date: Wed, 17 Jan 2024 21:38:41 +0000
+Message-ID: <281617.c1896878547@nixpkgs.nixlore.dev>
+In-Reply-To: <281617@nixpkgs.nixlore.dev>
+References: <281617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281615#pullrequestreview-1828226117
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281617#issuecomment-1896878547
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> fyi i hadn't tried this package before, so not sure if the issue is recent.
 
-Should probably keep the change in `meta.description` in a separate commit. LGTM otherwise.
+It's been like this for a while.
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+Maybe @link2xt can help?
+Applying https://git.sr.ht/~link2xt/kdeltachat/commit/ee1bdd3d25e73b1aa1bef2d4eb09a387dbd047f1 doesn't fix it.

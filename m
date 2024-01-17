@@ -1,16 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wamr: 1.3.0 -> 1.3.1
-Date: Wed, 17 Jan 2024 14:33:56 +0000
-Message-ID: <280502.c1895937273@nixpkgs.nixlore.dev>
-In-Reply-To: <280502@nixpkgs.nixlore.dev>
-References: <280502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solana-validator: 1.10 -> 1.16
+Date: Wed, 17 Jan 2024 14:44:31 +0000
+Message-ID: <280118.rc1455751420@nixpkgs.nixlore.dev>
+In-Reply-To: <280118.patch.5c5c0fba212f@nixpkgs.nixlore.dev>
+References: <280118@nixpkgs.nixlore.dev> <280118.patch.5c5c0fba212f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280502#issuecomment-1895937273
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280118#discussion_r1455751420
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #281561
+> diff --git a/pkgs/applications/blockchains/solana-validator/default.nix b/pkgs/applications/blockchains/solana-validator/default.nix
+> @@ -44,6 +47,8 @@ let
+>    version = pinData.version;
+>    hash = pinData.hash;
+>    cargoHash = pinData.cargoHash;
+
+Unused bind

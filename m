@@ -1,65 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "xbz-24" <xbz-24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.aio-pika: 9.3.1 -> 9.4.0
-Date: Wed, 17 Jan 2024 03:06:39 +0000
-Message-ID: <281448.patch.d961020165de@nixpkgs.nixlore.dev>
-In-Reply-To: <281448@nixpkgs.nixlore.dev>
-References: <281448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpp: init at 10.0.29
+Date: Wed, 17 Jan 2024 03:07:09 +0000
+Message-ID: <281320.rc1454447167@nixpkgs.nixlore.dev>
+In-Reply-To: <281320.rc1453678647@nixpkgs.nixlore.dev>
+References: <281320@nixpkgs.nixlore.dev> <281320.rc1453678647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281448/commits/d961020165dea083afa7a2e57be94132523db30d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320#discussion_r1454447167
+X-GitHub-Login: xbz-24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mosquito/aio-pika/compare/refs/tags/9.3.1...9.4.0
+> diff --git a/pkgs/development/libraries/dpp/default.nix b/pkgs/development/libraries/dpp/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    "-DOPENSSL_LIBRARIES=${openssl.out}/lib"
+> +    "-DOPENSSL_CRYPTO_LIBRARY=${openssl.out}/lib/libcrypto${libExt}"
+> +    "-DOPENSSL_SSL_LIBRARY=${openssl.out}/lib/libssl${libExt}"
+> +    "-DOPENSSL_INCLUDE_DIR=${openssl.dev}/include"
+> +  ];
+> +
+> +  meta = {
+> +    description = "D++ Discord C++ Library";
 
-Changelog: https://github.com/mosquito/aio-pika/blob/9.4.0/CHANGELOG.md
----
- pkgs/development/python-modules/aio-pika/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
-index 574d386b95de..65f15fa639d5 100644
---- a/pkgs/development/python-modules/aio-pika/default.nix
-+++ b/pkgs/development/python-modules/aio-pika/default.nix
-@@ -7,36 +7,31 @@
- , poetry-core
- , pytestCheckHook
- , pythonOlder
--, setuptools
- , shortuuid
--, typing-extensions
- , yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "aio-pika";
--  version = "9.3.1";
-+  version = "9.4.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "mosquito";
-     repo = "aio-pika";
-     rev = "refs/tags/${version}";
--    hash = "sha256-RbDiJvbFNuXIqFvevLpk5sy5WDinwaWwSqa+XI6Dljo=";
-+    hash = "sha256-EntV/CBvT4II4nxsVe3KjNA4EPV7Oc6h2G0fX0fHKTU=";
-   };
- 
-   nativeBuildInputs = [
--    setuptools
-     poetry-core
-   ];
- 
-   propagatedBuildInputs = [
-     aiormq
-     yarl
--  ] ++ lib.optionals (pythonOlder "3.8") [
--    typing-extensions
-   ];
- 
-   nativeCheckInputs = [
+I made it one sentence now

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.19 -> 1.34.20
-Date: Wed, 17 Jan 2024 11:21:01 +0000
-Message-ID: <281509.c1895606946@nixpkgs.nixlore.dev>
-In-Reply-To: <281509@nixpkgs.nixlore.dev>
-References: <281509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.19 -> 1.34.20
+Date: Wed, 17 Jan 2024 11:21:09 +0000
+Message-ID: <281508.c1895607097@nixpkgs.nixlore.dev>
+In-Reply-To: <281508@nixpkgs.nixlore.dev>
+References: <281508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281509#issuecomment-1895606946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281508#issuecomment-1895607097
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

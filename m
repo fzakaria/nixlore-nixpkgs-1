@@ -1,38 +1,32 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] visidata: 3.0.1 -> 3.0.2
-Date: Wed, 17 Jan 2024 07:35:26 +0000
-Message-ID: <281480.patch.da119d0dc5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <281480@nixpkgs.nixlore.dev>
-References: <281480@nixpkgs.nixlore.dev>
+Subject: Access to files (not directory) on zfs through samba stopped working after upgrade to 23.11
+Date: Wed, 17 Jan 2024 07:50:54 +0000
+Message-ID: <281481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281480/commits/da119d0dc5ed2cd7ce3823e9666b5950ece1c9dd
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281481
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/visidata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Access to files (not directory) on zfs through samba stopped working after upgrade to 23.11. Access to directories still work and I can ls them but without adding `wide links` I cannot ls specific file. Even with `wide links` the 'not permitted' error is returned.
 
-diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-index 8d0e9236181a..2e7189dc484b 100644
---- a/pkgs/applications/misc/visidata/default.nix
-+++ b/pkgs/applications/misc/visidata/default.nix
-@@ -45,13 +45,13 @@
- }:
- buildPythonApplication rec {
-   pname = "visidata";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "saulpw";
-     repo = "visidata";
-     rev = "v${version}";
--    hash = "sha256-3/ACuUPj0XjbWuA8/iQQAMhLYAv5Lc/5AyyKmqjhBmc=";
-+    hash = "sha256-gplrkrFTIP6TLvk1YazD5roDzsPvDtOXLlTOmTio52s=";
-   };
- 
-   propagatedBuildInputs = [
+I can access file by direct path (which is also mounted).
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Create zfs volume
+2. Make symlink in it
+3. Export it via samba
+
+### Expected behavior
+I can access files via symlinks
+
+### Notify maintainers
+
+@aneeshusa @amarshall @adamcstephens
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281481

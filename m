@@ -1,17 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "xbz-24" <xbz-24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nodePackages.graphite-cli:_1.0.9_=E2=86=92_1.1.?= =?utf-8?q?2?=
-Date: Wed, 17 Jan 2024 03:57:09 +0000
-Message-ID: <281251.c1894897762@nixpkgs.nixlore.dev>
-In-Reply-To: <281251@nixpkgs.nixlore.dev>
-References: <281251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpp: init at 10.0.29
+Date: Wed, 17 Jan 2024 03:57:35 +0000
+Message-ID: <281320.rc1454518115@nixpkgs.nixlore.dev>
+In-Reply-To: <281320.rc1454483644@nixpkgs.nixlore.dev>
+References: <281320@nixpkgs.nixlore.dev> <281320.rc1454483644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281251#issuecomment-1894897762
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320#discussion_r1454518115
+X-GitHub-Login: xbz-24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As requested, this pr uses the version 1.1.1 (beta) as upsite of 1.0.14 (latest stable), please let me know if this is a issue
+> diff --git a/pkgs/by-name/dp/dpp/package.nix b/pkgs/by-name/dp/dpp/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    pkg-config
+> +  ];
+> +
+> +  cmakeFlags = let
+> +      libExt = stdenv.hostPlatform.extensions.sharedLibrary;
+> +   in [
+> +    "-DOPENSSL_CRYPTO_LIBRARY=${openssl.out}/lib/libcrypto${libExt}"
+> +    "-DOPENSSL_SSL_LIBRARY=${openssl.out}/lib/libssl${libExt}"
 
-According to https://www.npmjs.com/package/@withgraphite/graphite-cli?activeTab=versions, at least 1.1.2 is marked stable.
+for darwin this path expects a .dylib for x86_64 a .so
+should I remove it?
+I also tried it in darwin but I think more testing is required ( worked fine in my m1 mac )

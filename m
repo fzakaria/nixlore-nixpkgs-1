@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] md4c: 0.4.8 -> 0.5.0
-Date: Wed, 17 Jan 2024 14:33:40 +0000
-Message-ID: <281560.patch.c3abecec50fa@nixpkgs.nixlore.dev>
-In-Reply-To: <281560@nixpkgs.nixlore.dev>
-References: <281560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wamr: 1.3.0 -> 1.3.1
+Date: Wed, 17 Jan 2024 14:33:54 +0000
+Message-ID: <281561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281560/commits/c3abecec50fa42d50eab35ce1e4a8cd843ab736b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281561
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/md4c/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #280502.
 
-diff --git a/pkgs/development/libraries/md4c/default.nix b/pkgs/development/libraries/md4c/default.nix
-index 6504d99af3e9..25ecb2193786 100644
---- a/pkgs/development/libraries/md4c/default.nix
-+++ b/pkgs/development/libraries/md4c/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "md4c";
--  version = "0.4.8";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "mity";
-     repo = pname;
-     rev = "release-${version}";
--    hash = "sha256-+LObAD5JB8Vb4Rt4hTo1Z4ispxzfFkkXA2sw6TKB7Yo=";
-+    hash = "sha256-YPM1jdKy3i81hc66wMlGweiSzqBgaHwzkQP/o2RvDnI=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281561
+base-commit: 123b528b1115dc4b132498e16a327e433c32ac60

@@ -1,15 +1,15 @@
-From: "acelinkio" <acelinkio@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kubernetes-helm defaults to kubeVersion v1.20.0
-Date: Wed, 17 Jan 2024 16:51:37 +0000
-Message-ID: <277657.c1896208878@nixpkgs.nixlore.dev>
-In-Reply-To: <277657@nixpkgs.nixlore.dev>
-References: <277657@nixpkgs.nixlore.dev>
+Subject: Re: Package request: fritz_exporter
+Date: Wed, 17 Jan 2024 17:50:16 +0000
+Message-ID: <277828.closed.1705513816@nixpkgs.nixlore.dev>
+In-Reply-To: <277828@nixpkgs.nixlore.dev>
+References: <277828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277657#issuecomment-1896208878
-X-GitHub-Login: acelinkio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277828
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not sure how to add in script execution either.  As a low tech eventual solution, opened a pull request to resolve the issue upstream.
+Closed.

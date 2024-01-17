@@ -1,51 +1,76 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk4: 4.12.4 -> 4.13.5
-Date: Wed, 17 Jan 2024 19:07:45 +0000
-Message-ID: <281607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk4: 4.12.4 -> 4.13.5
+Date: Wed, 17 Jan 2024 19:07:46 +0000
+Message-ID: <281607.patch.0bad9bc020c9@nixpkgs.nixlore.dev>
+In-Reply-To: <281607@nixpkgs.nixlore.dev>
+References: <281607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281607/commits/0bad9bc020c9032e507918c4289882073666046b
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Vulkan is now enabled by default on Linux. Distributions are encouraged to enable this: https://thisweek.gnome.org/posts/2024/01/twig-130/#gtk
-
-Not sure if darwin builds since I can't test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gtk/4.x.nix | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281607
-base-commit: 38896dff59d59ee4e2c527b13afce4cff72c0a7f
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 2d14823accf4..b04a4cc831aa 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -17,7 +17,6 @@
+ , glib
+ , cairo
+ , pango
+-, pandoc
+ , gdk-pixbuf
+ , gobject-introspection
+ , fribidi
+@@ -39,10 +38,11 @@
+ , waylandSupport ? stdenv.isLinux
+ , libGL
+ # experimental and can cause crashes in inspector
+-, vulkanSupport ? false
++, vulkanSupport ? stdenv.isLinux
+ , shaderc
+ , vulkan-loader
+ , vulkan-headers
++, libdrm
+ , wayland
+ , wayland-protocols
+ , wayland-scanner
+@@ -68,7 +68,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "gtk4";
+-  version = "4.12.4";
++  version = "4.13.5";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputBin = "dev";
+@@ -80,14 +80,9 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+-    sha256 = "umfGSY5Vmfko7a+54IoyCt+qUKsvDab8arIlL8LVdSA=";
++    hash = "sha256-SpUiWBX/bs/P6beQXro4+E9TthzskJpJDPKeIntB5Bg=";
+   };
+ 
+-  patches = [
+-    # https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1501059486
+-    ./patches/4.0-fix-darwin-build.patch
+-  ];
+-
+   depsBuildBuild = [
+     pkg-config
+   ];
+@@ -120,6 +115,7 @@ stdenv.mkDerivation rec {
+     isocodes
+   ] ++ lib.optionals vulkanSupport [
+     vulkan-headers
++    libdrm
+   ] ++ [
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-bad

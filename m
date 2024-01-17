@@ -1,65 +1,59 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromaprint: build with ffmpeg_6
-Date: Wed, 17 Jan 2024 18:40:17 +0000
-Message-ID: <281595.patch.8d77fbd9b628@nixpkgs.nixlore.dev>
-In-Reply-To: <281595@nixpkgs.nixlore.dev>
-References: <281595@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
+Date: Wed, 17 Jan 2024 18:43:31 +0000
+Message-ID: <281596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281595/commits/8d77fbd9b628491866fcf94e3521d7e473644aaf
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/chromaprint/default.nix         | 30 +++++++++++++++++--
- 1 file changed, 27 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
-index 413692439a54..061284b0e537 100644
---- a/pkgs/development/libraries/chromaprint/default.nix
-+++ b/pkgs/development/libraries/chromaprint/default.nix
-@@ -1,4 +1,12 @@
--{ lib, stdenv, fetchurl, cmake, boost, ffmpeg_4, darwin, zlib }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, fetchpatch
-+, cmake
-+, ffmpeg_6
-+, darwin
-+, zlib
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "chromaprint";
-@@ -9,10 +17,26 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-oarY+juLGLeNN1Wzdn+v+au2ckLgG0eOyaZOGQ8zXhw=";
-   };
- 
-+  patches = [
-+    # Use FFmpeg 5.x
-+    # https://github.com/acoustid/chromaprint/pull/120
-+    (fetchpatch {
-+      url = "https://github.com/acoustid/chromaprint/commit/8ccad6937177b1b92e40ab8f4447ea27bac009a7.patch";
-+      hash = "sha256-yO2iWmU9s2p0uJfwIdmk3jZ5HXBIQZ/NyOqG+Y5EHdg=";
-+      excludes = [ "package/build.sh" ];
-+    })
-+    # ffmpeg5 fix for issue #122
-+    # https://github.com/acoustid/chromaprint/pull/125
-+    (fetchpatch {
-+      url = "https://github.com/acoustid/chromaprint/commit/aa67c95b9e486884a6d3ee8b0c91207d8c2b0551.patch";
-+      hash = "sha256-dLY8FBzBqJehAofE924ayZK0HA/aKiuFhEFxL7dg6rY=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ ffmpeg_4 ] ++ lib.optionals stdenv.isDarwin
--    (with darwin.apple_sdk.frameworks; [Accelerate CoreGraphics CoreVideo zlib]);
-+  buildInputs = [ ffmpeg_6 ] ++ lib.optionals stdenv.isDarwin
-+    (with darwin.apple_sdk.frameworks; [ Accelerate CoreGraphics CoreVideo zlib ]);
- 
-   cmakeFlags = [ "-DBUILD_EXAMPLES=ON" "-DBUILD_TOOLS=ON" ];
- 
+Steps to reproduce the behavior:
+1. build *pkgsCross.mingwW64.pkgsStatic.stdenv*
+
+### Build log
+
+```
+error: builder for '/nix/store/v1ycfkiivjszsl8qagsw2v86r81amwxs-mingw-w64-static-x86_64-w64-windows-gnu-10.0.0-headers.drv' failed with exit code 1;
+       last 10 log lines:
+       > checking for x86_64-w64-windows-gnu-strip... no
+       > checking for strip... no
+       > checking for a race-free mkdir -p... /nix/store/khndnv11g1rmzhzymm1s5dw7l2ld45bc-coreutils-9.4/bin/mkdir -p
+       > checking for gawk... gawk
+       > checking whether make sets $(MAKE)... yes
+       > checking whether make supports nested variables... yes
+       > checking whether to enable maintainer-specific portions of Makefiles... no
+       > checking build system type... x86_64-unknown-linux-gnu
+       > checking host system type... Invalid configuration 'x86_64-w64-windows-gnu': Kernel 'windows' not known to work with OS 'gnu'.
+       > configure: error: /nix/store/9vafkkic27k7m4934fpawl6yip3a6k4h-bash-5.2-p21/bin/bash ./build-aux/config.sub x86_64-w64-windows-gnu failed
+```
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.10-zen1, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(user): `"nixgl, nixpkgs"`
+ - nixpkgs: `/nix/store/11zbgb8j7wnnccbbjcq0q556h28g7p4r-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281596

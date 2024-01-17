@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espflash: init at 2.1.0
-Date: Wed, 17 Jan 2024 14:34:17 +0000
-Message-ID: <275490.merged.1705502057@nixpkgs.nixlore.dev>
-In-Reply-To: <275490@nixpkgs.nixlore.dev>
-References: <275490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.{idea,pycharm}-community-src: 2023.2.2 -> 2023.3.2
+Date: Wed, 17 Jan 2024 19:52:05 +0000
+Message-ID: <275418.merged.1705521125@nixpkgs.nixlore.dev>
+In-Reply-To: <275418@nixpkgs.nixlore.dev>
+References: <275418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275418
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6340d6b574cbb13662a2394c796138a350678642.
+Merged into master as 5776198f66e7594da134dc7a19d987ddf3573629.

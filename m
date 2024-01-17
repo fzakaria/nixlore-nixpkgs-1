@@ -1,30 +1,22 @@
-From: "K900" <me@0upti.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ksmbd-tools: install systemd unit
-Date: Wed, 17 Jan 2024 11:32:49 +0000
-Message-ID: <281523.patch.aa4baefc6300@nixpkgs.nixlore.dev>
-In-Reply-To: <281523@nixpkgs.nixlore.dev>
-References: <281523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.getjump: 2.4.1 -> 2.4.2
+Date: Wed, 17 Jan 2024 11:34:33 +0000
+Message-ID: <281502.c1895626620@nixpkgs.nixlore.dev>
+In-Reply-To: <281502@nixpkgs.nixlore.dev>
+References: <281502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281523/commits/aa4baefc630013c1f3f69a4ae7f876e84f00c946
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281502#issuecomment-1895626620
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ksmbd-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 281502` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/ksmbd-tools/default.nix b/pkgs/os-specific/linux/ksmbd-tools/default.nix
-index edb9ce3fb8b7..dd429b295990 100644
---- a/pkgs/os-specific/linux/ksmbd-tools/default.nix
-+++ b/pkgs/os-specific/linux/ksmbd-tools/default.nix
-@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
-   patches = [ ./0001-skip-installing-example-configuration.patch ];
-   mesonFlags = [
-     "-Drundir=/run"
-+    "-Dsystemdsystemunitdir=lib/systemd/system"
-     "--sysconfdir /etc"
-   ];
- 
+  4 packages built:
+
+- python311Packages.getjump
+- python311Packages.getjump.dist
+- python312Packages.getjump
+- python312Packages.getjump.dist

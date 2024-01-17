@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Wed, 17 Jan 2024 00:28:18 +0000
-Message-ID: <276866.rc1454253418@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 01:20:23 +0000
+Message-ID: <276866.rc1454303518@nixpkgs.nixlore.dev>
 In-Reply-To: <276866.rc1453668344@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev> <276866.rc1453668344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1454253418
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1454303518
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              User = mkIf (job.user != null) job.user;
 > +              Group = mkIf (job.group != null) job.group;
 
-Can't this create problems when no `bupstash` user really exists and then we have different users with the same same and different uids
+With a dynamic user it will only set the pretty name. In case a static user with that name exists, DynamicUser= will be disabled automatically. At least that is how I understand it.

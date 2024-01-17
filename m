@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xq: 0.2.44 -> 0.2.45
-Date: Wed, 17 Jan 2024 15:31:30 +0000
-Message-ID: <281430.merged.1705505490@nixpkgs.nixlore.dev>
-In-Reply-To: <281430@nixpkgs.nixlore.dev>
-References: <281430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5, qt6: use versioned QML import paths in wrappers
+Date: Wed, 17 Jan 2024 15:32:24 +0000
+Message-ID: <281486.c1896056653@nixpkgs.nixlore.dev>
+In-Reply-To: <281486@nixpkgs.nixlore.dev>
+References: <281486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281430
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281486#issuecomment-1896056653
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f36047a5a4b5631f75210859abac7f97ba1ba7a7.
+We could in theory do that, but that requires way more invasive changes on the Qt side of things, and there's still the question of how to handle unversioned paths should they exist.

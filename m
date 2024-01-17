@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oni2: remove
-Date: Tue, 16 Jan 2024 09:17:01 +0000
-Message-ID: <269322.merged.1705396621@nixpkgs.nixlore.dev>
-In-Reply-To: <269322@nixpkgs.nixlore.dev>
-References: <269322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pycaption: Re-enable tests
+Date: Wed, 17 Jan 2024 02:37:23 +0000
+Message-ID: <269079.c1894842455@nixpkgs.nixlore.dev>
+In-Reply-To: <269079@nixpkgs.nixlore.dev>
+References: <269079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269322
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269079#issuecomment-1894842455
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38b8bdba7b7e77f66ab212bd308605964901615.
+included in https://github.com/NixOS/nixpkgs/pull/279960

@@ -1,19 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dupeguru: 4.1.1 -> 4.3.1
-Date: Wed, 17 Jan 2024 20:29:32 +0000
-Message-ID: <281381.c1896640481@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 20:30:45 +0000
+Message-ID: <281381.c1896641959@nixpkgs.nixlore.dev>
 In-Reply-To: <281381@nixpkgs.nixlore.dev>
 References: <281381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281381#issuecomment-1896640481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281381#issuecomment-1896641959
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dupeguru
+The recent staging merge broke a lot of Python stuff :O

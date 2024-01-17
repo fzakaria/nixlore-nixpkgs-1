@@ -1,17 +1,28 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added postgres user password option
-Date: Wed, 17 Jan 2024 19:41:13 +0000
-Message-ID: <274837.c1896541240@nixpkgs.nixlore.dev>
-In-Reply-To: <274837@nixpkgs.nixlore.dev>
-References: <274837@nixpkgs.nixlore.dev>
+Date: Wed, 17 Jan 2024 20:27:26 +0000
+Message-ID: <274837.rc1456442127@nixpkgs.nixlore.dev>
+In-Reply-To: <274837.patch.70b5a8725cc5@nixpkgs.nixlore.dev>
+References: <274837@nixpkgs.nixlore.dev> <274837.patch.70b5a8725cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274837#issuecomment-1896541240
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274837#discussion_r1456442127
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I'm concerned, the diff looks good. A test would've been nice to ensure it's working properly, and so it doesn't suddenly break in the future.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -597,12 +605,24 @@ in
+> [...]
+> +
+> +                  ensureUserPasswords = lib.optionalString (user.ensurePasswordFile != null) ''
+> +                    $PSQL -tA <<'EOF'
+> +                      DO $$
+> +                      DECLARE password TEXT;
+> +                      BEGIN
+> +                        password := trim(both from replace(pg_read_file('${user.ensurePasswordFile}'), E'\n', '''));
+> +                        EXECUTE format('ALTER ROLE ${user.name} WITH PASSWORD '''%s''';', password);
 
-That being said, I've seen there's been a lot of fuzz around the different postgres `ensure*` options lately, so I'd like some input from other people involved. Would you mind having a look at this? @RaitoBezarius @Ma27
+Will this appear in some kind of query log in some cases?
+Also, this won't work if the password contains quotes, correct?

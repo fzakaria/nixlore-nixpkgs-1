@@ -1,45 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.openai: 1.7.1 -> 1.9.0
-Date: Wed, 17 Jan 2024 20:26:49 +0000
-Message-ID: <281620.c1896637046@nixpkgs.nixlore.dev>
-In-Reply-To: <281620@nixpkgs.nixlore.dev>
-References: <281620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: add mingw32 support
+Date: Wed, 17 Jan 2024 20:27:33 +0000
+Message-ID: <281590.c1896637943@nixpkgs.nixlore.dev>
+In-Reply-To: <281590@nixpkgs.nixlore.dev>
+References: <281590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281620#issuecomment-1896637046
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281590#issuecomment-1896637943
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281620` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+LGTM.
 
-  2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  8 packages failed to build:
-
-- checkov
-- checkov.dist
-- llm (python311Packages.llm)
-- llm.dist (python311Packages.llm.dist)
-- open-interpreter
-- open-interpreter.dist
-- shell-genie
-- shell-genie.dist
-
-  11 packages built:
-
-- chatblade
-- chatblade.dist
-- imaginer
-- openai (python311Packages.openai)
-- openai.dist (python311Packages.openai.dist)
-- pentestgpt
-- pentestgpt.dist
-- python311Packages.guidance
-- python311Packages.guidance.dist
-- python311Packages.litellm
-- python311Packages.litellm.dist
+I wonder why `mesonEmulatorHook` doesn't work, though. Probably Wine doesn't work without X server?

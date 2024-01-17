@@ -1,19 +1,52 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "earldouglas" <earldouglas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] treewide: install upstream AppStream metainfo (Rust packages)
-Date: Sat, 12 Dec 2026 14:58:59 +0000
-Message-ID: <574150.c7653736881@nixpkgs.nixlore.dev>
-In-Reply-To: <574150@nixpkgs.nixlore.dev>
-References: <574150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala-cli: 1.1.1 -> 1.1.2
+Date: Wed, 17 Jan 2024 14:15:47 +0000
+Message-ID: <281556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/574150#issuecomment-7653736881
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281556
+X-GitHub-Login: earldouglas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---------- Report for 'x86_64-linux' ---------
-49 packages built:
-affine amdgpu_top boilr boxbuddy cc-switch cosmic-ext-applet-sysinfo cosmic-ext-applet-weather deadlock-mod-manager deadlock-mod-manager-cef devpod-desktop emerald-legacy-launcher emerald-legacy-launcher-unwrapped evil-helix fluux-messenger frame-media-converter gale gossip halloy helix helix-unwrapped hyprquickframe intiface-central ivyterm lact lapce lockbook-desktop mediaharbor music-assistant-desktop neothesia noriskclient-launcher noriskclient-launcher-unwrapped oculante oku overlayed pandora-launcher pandora-launcher-unwrapped rapidraw rclone-ui rio rustdesk-flutter satty sone spotifast steelix surfer system76-keyboard-configurator tangara-companion zed-editor zed-editor-fhs
+## Description of changes
 
-(ssh timed out, so i'm copy-pasting the report)
+Update scala-cli from [1.1.1] to [1.1.2].
+
+[1.1.1]: https://github.com/VirtusLab/scala-cli/releases/tag/v1.1.1
+[1.1.2]: https://github.com/VirtusLab/scala-cli/releases/tag/v1.1.2
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281556
+base-commit: cf4f7e0bb519e054af27157f8dce6e27466b0798

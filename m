@@ -1,15 +1,284 @@
-From: "AndreiSva" <AndreiSva@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/flatpak: pass system icons and fonts
-Date: Wed, 17 Jan 2024 18:40:44 +0000
-Message-ID: <262462.c1896426659@nixpkgs.nixlore.dev>
-In-Reply-To: <262462@nixpkgs.nixlore.dev>
-References: <262462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shaderc: 2022.4 -> 2023.8
+Date: Wed, 17 Jan 2024 21:37:41 +0000
+Message-ID: <262415.c1896872981@nixpkgs.nixlore.dev>
+In-Reply-To: <262415@nixpkgs.nixlore.dev>
+References: <262415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262462#issuecomment-1896426659
-X-GitHub-Login: AndreiSva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262415#issuecomment-1896872981
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-what is blocking this pr?
+Result of `nixpkgs-review pr 262415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  19 packages marked as broken and skipped:
+
+- feishin
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.shazamio
+- python311Packages.shazamio.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python312Packages.aigpy
+- python312Packages.aigpy.dist
+- rocmPackages.llvm.flang
+- rocmPackages.llvm.flang.doc
+- rocmPackages.llvm.flang.info
+- rocmPackages.llvm.flang.man
+- rocmPackages_5.llvm.flang
+- rocmPackages_5.llvm.flang.doc
+- rocmPackages_5.llvm.flang.info
+- rocmPackages_5.llvm.flang.man
+- shaq
+- shaq.dist
+
+  30 packages failed to build:
+
+- corrscope
+- corrscope.dist
+- ffmpeg_4-full
+- ffmpeg_4-full.bin
+- ffmpeg_4-full.data
+- ffmpeg_4-full.dev
+- ffmpeg_4-full.doc
+- ffmpeg_4-full.lib
+- ffmpeg_4-full.man
+- ffsubsync
+- ffsubsync.dist
+- hydrus
+- hydrus.doc
+- manim
+- manim.dist
+- mov-cli
+- mov-cli.dist
+- obs-studio-plugins.obs-backgroundremoval
+- python311Packages.fairseq
+- python311Packages.fairseq.dist
+- python311Packages.moderngl-window
+- python311Packages.moderngl-window.dist
+- python312Packages.auditok
+- python312Packages.auditok.dist
+- python312Packages.moderngl-window
+- python312Packages.moderngl-window.dist
+- python312Packages.pydub
+- python312Packages.pydub.dist
+- python312Packages.pytmx
+- python312Packages.pytmx.dist
+
+  209 packages built:
+
+- MIDIVisualizer
+- adl
+- ani-cli
+- anilibria-winmaclinux
+- anime-downloader
+- anime-downloader.dist
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- arcan
+- arcan-all-wrapped
+- arcan-wrapped
+- audiobookshelf
+- cat9-wrapped
+- celluloid
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- deepin.dde-gsettings-schemas
+- deepin.deepin-movie-reborn
+- deepin.deepin-movie-reborn.dev
+- deepin.deepin-music
+- deepin.deepin-voice-note
+- dmlive
+- dra-cla
+- durden-wrapped
+- eaglemode
+- emulationstation
+- escrotum
+- escrotum.dist
+- escrotum.man
+- ff2mpv
+- ff2mpv-go
+- ffcast
+- ffmpeg-full (ffmpeg_6-full)
+- ffmpeg-full.bin (ffmpeg_6-full.bin)
+- ffmpeg-full.data (ffmpeg_6-full.data)
+- ffmpeg-full.dev (ffmpeg_6-full.dev)
+- ffmpeg-full.doc (ffmpeg_6-full.doc)
+- ffmpeg-full.lib (ffmpeg_6-full.lib)
+- ffmpeg-full.man (ffmpeg_6-full.man)
+- ffmpeg_5-full
+- ffmpeg_5-full.bin
+- ffmpeg_5-full.data
+- ffmpeg_5-full.dev
+- ffmpeg_5-full.doc
+- ffmpeg_5-full.lib
+- ffmpeg_5-full.man
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- handbrake
+- haruna
+- hypnotix
+- imagination
+- invidtui
+- jellyfin
+- jellyfin-ffmpeg
+- jellyfin-ffmpeg.bin
+- jellyfin-ffmpeg.data
+- jellyfin-ffmpeg.dev
+- jellyfin-ffmpeg.doc
+- jellyfin-ffmpeg.lib
+- jellyfin-ffmpeg.man
+- jellyfin-media-player
+- jellyfin-mpv-shim
+- jellyfin-mpv-shim.dist
+- jftui
+- kaffeine
+- klipperscreen
+- kphotoalbum
+- libplacebo
+- libsForQt5.elisa (plasma5Packages.elisa)
+- libsForQt5.elisa.dev (plasma5Packages.elisa.dev)
+- libsForQt5.kdenlive (plasma5Packages.kdenlive)
+- libsForQt5.phonon-backend-vlc (plasma5Packages.phonon-backend-vlc)
+- libsForQt5.plasmatube (plasma5Packages.plasmatube)
+- soundkonverter (libsForQt5.soundkonverter)
+- libsForQt5.tokodon (plasma5Packages.tokodon)
+- libvlc
+- linux-wallpaperengine
+- liquidsoap
+- megaglest
+- memento
+- minitube
+- mnemosyne
+- mnemosyne.dist
+- mpc-qt
+- mpv
+- mpv-unwrapped
+- mpv-unwrapped.dev
+- mpv-unwrapped.man
+- mpvScripts.inhibit-gnome
+- mpvScripts.mpris
+- mpvpaper
+- obs-studio
+- obs-studio-plugins.advanced-scene-switcher
+- obs-studio-plugins.droidcam-obs
+- obs-studio-plugins.input-overlay
+- obs-studio-plugins.looking-glass-obs
+- obs-studio-plugins.obs-3d-effect
+- obs-studio-plugins.obs-command-source
+- obs-studio-plugins.obs-freeze-filter
+- obs-studio-plugins.obs-gradient-source
+- obs-studio-plugins.obs-gstreamer
+- obs-studio-plugins.obs-hyperion
+- obs-studio-plugins.obs-livesplit-one
+- obs-studio-plugins.obs-move-transition
+- obs-studio-plugins.obs-multi-rtmp
+- obs-studio-plugins.obs-mute-filter
+- obs-studio-plugins.obs-nvfbc
+- obs-studio-plugins.obs-pipewire-audio-capture
+- obs-studio-plugins.obs-replay-source
+- obs-studio-plugins.obs-rgb-levels-filter
+- obs-studio-plugins.obs-scale-to-sound
+- obs-studio-plugins.obs-shaderfilter
+- obs-studio-plugins.obs-source-clone
+- obs-studio-plugins.obs-source-record
+- obs-studio-plugins.obs-source-switcher
+- obs-studio-plugins.obs-teleport
+- obs-studio-plugins.obs-text-pthread
+- obs-studio-plugins.obs-transition-table
+- obs-studio-plugins.obs-tuna
+- obs-studio-plugins.obs-vaapi
+- obs-studio-plugins.obs-vertical-canvas
+- obs-studio-plugins.obs-vintage-filter
+- obs-studio-plugins.obs-vkcapture
+- obs-studio-plugins.obs-websocket
+- obs-studio-plugins.waveform
+- obs-studio-plugins.wlrobs
+- peek
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- pipeworld-wrapped
+- plex-media-player
+- plex-mpv-shim
+- plex-mpv-shim.dist
+- printrun
+- printrun.dist
+- prio-wrapped
+- pympress
+- pympress.dist
+- python311Packages.aigpy
+- python311Packages.aigpy.dist
+- python311Packages.auditok
+- python311Packages.auditok.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python311Packages.pydub
+- python311Packages.pydub.dist
+- python311Packages.pyglet
+- python311Packages.pyglet.dist
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- python311Packages.pytmx
+- python311Packages.pytmx.dist
+- python311Packages.speechbrain
+- python311Packages.speechbrain.dist
+- python311Packages.torchaudio
+- python311Packages.torchaudio.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.pyglet
+- python312Packages.pyglet.dist
+- python312Packages.python-vlc
+- python312Packages.python-vlc.dist
+- qimgv
+- radioboat
+- reaper
+- restream
+- rocmPackages.llvm.mlir (rocmPackages_5.llvm.mlir)
+- rofi-screenshot
+- shaderc
+- shaderc.bin
+- shaderc.dev
+- shaderc.lib
+- shaderc.static
+- somafm-cli
+- strawberry
+- stremio
+- sublime-music
+- sublime-music.dist
+- subtitleedit
+- superTuxKart
+- supersonic
+- supersonic-wayland
+- tidal-dl
+- tidal-dl.dist
+- tomato-c
+- tone
+- vlc
+- vokoscreen
+- warzone2100
+- wtwitch
+- xarcan
+- youtube-tui
+- ytfzf
+- ytui-music
+
+Failed packages are failing on master or 1 commit before this PR so they are unrelated.

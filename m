@@ -1,17 +1,27 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.mitmproxy: fix build, minor cleanups
-Date: Wed, 17 Jan 2024 15:27:37 +0000
-Message-ID: <281297.r1827566978@nixpkgs.nixlore.dev>
-In-Reply-To: <281297@nixpkgs.nixlore.dev>
-References: <281297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dpp: init at 10.0.29
+Date: Wed, 17 Jan 2024 15:28:39 +0000
+Message-ID: <281320.rc1455860069@nixpkgs.nixlore.dev>
+In-Reply-To: <281320.patch.57db427b6d89@nixpkgs.nixlore.dev>
+References: <281320@nixpkgs.nixlore.dev> <281320.patch.57db427b6d89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281297#pullrequestreview-1827566978
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281320#discussion_r1455860069
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/dp/dpp/package.nix b/pkgs/by-name/dp/dpp/package.nix
+> @@ -0,0 +1,42 @@
+> +{ stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, libopus
+> +, openssl
+> +, zlib
+> +, libsodium
+> +, gcc
 
-Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>
+```suggestion
+```

@@ -1,49 +1,47 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] antlr4.runtime.cpp: fix paths in generated cmakefile
-Date: Wed, 17 Jan 2024 07:26:50 +0000
-Message-ID: <281477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] antlr4.runtime.cpp: fix paths in generated cmakefile
+Date: Wed, 17 Jan 2024 07:26:51 +0000
+Message-ID: <281477.patch.156f62147ef0@nixpkgs.nixlore.dev>
+In-Reply-To: <281477@nixpkgs.nixlore.dev>
+References: <281477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281477/commits/156f62147ef02063c86f72dda85df875c596d4c9
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the paths in the generated `-dev/lib/cmake/antlr4-runtime/antlr4-runtime-config.cmake` file to ensure proper linkage for the multiple outputs. The results of `nixpkgs-review` shows that everything works except `mysql-workbench` which has been failing on `master` branch.
+The cmakefile for runtime config makes references to the binary outputs
+but due to the package producing multiple outputs which separates the
+library from includes, the path to the library directory is broken.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The library path has been corrected and the header path is also fixed
+to avoid unnecessary hardcoding.
 ---
+ pkgs/development/tools/parsing/antlr/4.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281477
-base-commit: a61cd8ff1b45f760bdf142914d517e0ccd31ffed
+diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
+index f575110b87fd..6075dd5ced66 100644
+--- a/pkgs/development/tools/parsing/antlr/4.nix
++++ b/pkgs/development/tools/parsing/antlr/4.nix
+@@ -96,6 +96,18 @@ let
+ 
+         cmakeFlags = extraCppCmakeFlags;
+ 
++        # Fix CMake paths caused by multiple outputs
++        preFixup = lib.optionalString
++          # v4.9 has a bug where the files are not installed
++          (builtins.compareVersions version "4.10" != -1
++          || builtins.compareVersions version "4.9" == -1)
++          ''
++            subdir="antlr4${lib.optionalString (builtins.compareVersions version "4.8" != 0) "-runtime"}"
++            substituteInPlace $out/lib/cmake/$subdir/antlr4-runtime-config.cmake \
++              --replace $dev/include/antlr4-runtime $\{PACKAGE_PREFIX_DIR}/include/antlr4-runtime \
++              --replace $\{PACKAGE_PREFIX_DIR}/lib $out/lib
++          '';
++
+         meta = with lib; {
+           description = "C++ target for ANTLR 4";
+           homepage = "https://www.antlr.org/";

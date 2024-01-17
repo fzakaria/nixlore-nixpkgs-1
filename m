@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-by-name: Fix CI, update contributor docs, remove legacy script
-Date: Wed, 17 Jan 2024 20:28:58 +0000
-Message-ID: <281412.merged.1705523338@nixpkgs.nixlore.dev>
-In-Reply-To: <281412@nixpkgs.nixlore.dev>
-References: <281412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupeguru: 4.1.1 -> 4.3.1
+Date: Wed, 17 Jan 2024 20:29:32 +0000
+Message-ID: <281381.c1896640481@nixpkgs.nixlore.dev>
+In-Reply-To: <281381@nixpkgs.nixlore.dev>
+References: <281381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281412
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281381#issuecomment-1896640481
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cb065db34b2a1cfed444fe7fa038326d02385e7.
+Result of `nixpkgs-review pr 281381` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dupeguru

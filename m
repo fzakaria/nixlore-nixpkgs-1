@@ -1,15 +1,32 @@
-From: "pongo1231" <pongo1231@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] distrobox: 1.5.0.2 -> 1.6.0.1
-Date: Sun, 14 Jan 2024 19:41:23 +0000
-Message-ID: <268800.c1891052083@nixpkgs.nixlore.dev>
-In-Reply-To: <268800@nixpkgs.nixlore.dev>
-References: <268800@nixpkgs.nixlore.dev>
+Subject: Re: when starting minecraft through prismlauncher screen flickers after loading screen
+Date: Wed, 17 Jan 2024 00:33:09 +0000
+Message-ID: <269017.c1894738813@nixpkgs.nixlore.dev>
+In-Reply-To: <269017@nixpkgs.nixlore.dev>
+References: <269017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268800#issuecomment-1891052083
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269017#issuecomment-1894738813
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaced `finalAttrs.pname` with `"distrobox"` for the repo name as per [this suggestion](https://github.com/NixOS/nixpkgs/pull/275684#discussion_r1433346616) from the other PR.
+@TheBunnyMan123
+
+I had glibc issues too that was caused by java being set to a nix store path, for example `/nix/store/q6g0d4ay38ydn99z2n5249fma8267ym3-openjdk-19.0.2+7/lib/openjdk/bin/java` which I assume causes issues after a system update.
+To fix this, make sure your java (Prism Launcher -> Settings -> Java -> java path OR instance -> Edit -> Settings -> Java installation) is set to `java`  and you have the correct version of java installed.
+For running old and new minecraft versions, I make symlinks to java 8 and 21 using Nix, and just put `java-8` or `java-21` to the java field for each instance:
+```nix
+environment.sessionVariables.PATH = [
+  "$HOME/.local/bin"
+];
+
+home-manager.users.<user> = {
+  home.file = with lib; with pkgs; {
+    ".local/bin/java-8".source = getExe' jdk8 "java";
+    ".local/bin/java-21".source = getExe' jdk21 "java";
+  };
+}
+```
+The flickering black screen is most likely a graphics driver issue, have you installed them correctly? [Nvidia](https://nixos.wiki/wiki/Nvidia) needs some extra tweeking.

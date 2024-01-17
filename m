@@ -1,20 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-cli: 0.34.2 -> 0.35.1
-Date: Tue, 16 Jan 2024 23:35:32 +0000
-Message-ID: <278473.c1894689020@nixpkgs.nixlore.dev>
-In-Reply-To: <278473@nixpkgs.nixlore.dev>
-References: <278473@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_keybase/kbfs/keybase-gui_6.2.3_=E2=86=92_6.?= =?utf-8?q?2.4?=
+Date: Wed, 17 Jan 2024 08:21:15 +0000
+Message-ID: <278277.c1895309912@nixpkgs.nixlore.dev>
+In-Reply-To: <278277@nixpkgs.nixlore.dev>
+References: <278277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278473#issuecomment-1894689020
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278277#issuecomment-1895309912
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 278473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- arduino-ci
-- arduino-cli
+@seanparsons Yeah, we haven't fully figured the kbfs issue yet. If you can, please try any of the linked PRs with `PrivateTmp = true;` and see if it helps?

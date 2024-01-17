@@ -1,27 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 17 Jan 2024 11:29:15 +0000
-Message-ID: <281490.rc1455314490@nixpkgs.nixlore.dev>
-In-Reply-To: <281490.rc1455207666@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev> <281490.rc1455207666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.homematicip: 1.0.16 -> 1.1.0
+Date: Wed, 17 Jan 2024 11:30:12 +0000
+Message-ID: <281515.c1895620335@nixpkgs.nixlore.dev>
+In-Reply-To: <281515@nixpkgs.nixlore.dev>
+References: <281515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1455314490
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281515#issuecomment-1895620335
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
->  * `meta.license` must be set and match the upstream license.
->    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
->    * If in doubt, try to contact the upstream developers for clarification.
-> -* `meta.mainProgram` must be set when appropriate.
-> +* `meta.mainProgram` must be set when there is any main binary for the package in `$out/bin`. Do not set this to `pname`; use a hardcoded string.
+Result of `nixpkgs-review pr 281515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-did my reply in linked issue made `coreutils` invalid counterexample ?
+  3 packages built:
 
-coreutils has bin/coreutils, maybe it's good to have mainProgram to point to it. One other package I thought of is imagemagick, and it has `bin/magic` thats essentially same as `bin/coreutils` ( it's a proxy to execute other tools )
-
-can people think of other examples ?
+- home-assistant-component-tests.homematicip_cloud
+- python311Packages.homematicip
+- python311Packages.homematicip.dist

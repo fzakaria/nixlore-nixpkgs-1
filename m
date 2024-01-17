@@ -1,38 +1,15 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: 3.8.2 -> 3.8.3
-Date: Wed, 17 Jan 2024 06:26:01 +0000
-Message-ID: <281471.patch.1a9b407e593c@nixpkgs.nixlore.dev>
-In-Reply-To: <281471@nixpkgs.nixlore.dev>
-References: <281471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutemaze: 1.3.2 -> 1.3.3
+Date: Wed, 17 Jan 2024 06:26:02 +0000
+Message-ID: <281379.merged.1705472762@nixpkgs.nixlore.dev>
+In-Reply-To: <281379@nixpkgs.nixlore.dev>
+References: <281379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281471/commits/1a9b407e593cddb112ba772578dfc2298c8a4983
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281379
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-0553 and CVE-2024-0567
-https://lists.gnupg.org/pipermail/gnutls-help/2024-January/004841.html
----
- pkgs/development/libraries/gnutls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index bbbdf19a1909..b8c95653e366 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -35,11 +35,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "gnutls";
--  version = "3.8.2";
-+  version = "3.8.3";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
--    hash = "sha256-52XlAW/6m53SQ+NjoEYNV3B0RE7iSRJn2y6WycKt73c=";
-+    hash = "sha256-90/FlUsn1Oxt+7Ed6ph4iLWxJCiaNwOvytoO5SD0Fz4=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+Merged into master as d832e73eb898e078bf21fc983a906c33d00bd99a.

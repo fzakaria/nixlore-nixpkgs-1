@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `pdm`
-Date: Wed, 17 Jan 2024 15:41:50 +0000
-Message-ID: <281289.closed.1705506110@nixpkgs.nixlore.dev>
-In-Reply-To: <281289@nixpkgs.nixlore.dev>
-References: <281289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komikku: 1.33.0 -> 1.35.0
+Date: Wed, 17 Jan 2024 15:43:13 +0000
+Message-ID: <281431.r1827602221@nixpkgs.nixlore.dev>
+In-Reply-To: <281431@nixpkgs.nixlore.dev>
+References: <281431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281289
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281431#pullrequestreview-1827602221
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

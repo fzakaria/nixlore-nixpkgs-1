@@ -1,25 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioccheck: fix build
-Date: Wed, 17 Jan 2024 21:42:33 +0000
-Message-ID: <281457.rc1456518002@nixpkgs.nixlore.dev>
-In-Reply-To: <281457.rc1456483718@nixpkgs.nixlore.dev>
-References: <281457@nixpkgs.nixlore.dev> <281457.rc1456483718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] diffoscope: fix on aarch64-darwin
+Date: Wed, 17 Jan 2024 21:46:10 +0000
+Message-ID: <281218.c1896924347@nixpkgs.nixlore.dev>
+In-Reply-To: <281218@nixpkgs.nixlore.dev>
+References: <281218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281457#discussion_r1456518002
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281218#issuecomment-1896924347
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ioccheck/default.nix b/pkgs/tools/security/ioccheck/default.nix
-> @@ -49,6 +46,15 @@ buildPythonApplication rec {
->  
->    nativeBuildInputs = with py.pkgs; [
->      poetry-core
-> +    pythonRelaxDepsHook
-> +  ];
-> +
-> +  pythonRelaxDeps = [
+I have pushed a commit to Simply Disable The Broken Tests.
 
-They were also relaxed before, just in `postPatch`. I'm only adding pyfiglet which previously caused the build to fail.
+Diagnosis:
+- `test_libmix_differences` possibly a consequence of us having different bintools
+- `test_item_rdb` definitely not our fault, seems to be broken due to rdata version differences or something of the sort
+- `test_trim_stderr_in_command` probably caused by /dev/stderr being weird in the sandbox or something like that, definitely straight up our fault.
+
+I have written a bug report to file upstream and will do so when I get a Debian salsa account. *sighs at antispam*

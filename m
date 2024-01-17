@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powersupply: init at 0.9.0
-Date: Wed, 17 Jan 2024 12:05:14 +0000
-Message-ID: <280476.c1895672680@nixpkgs.nixlore.dev>
-In-Reply-To: <280476@nixpkgs.nixlore.dev>
-References: <280476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deepin: move distribution.info back to deepin-desktop-base
+Date: Wed, 17 Jan 2024 14:24:46 +0000
+Message-ID: <280549.r1827422211@nixpkgs.nixlore.dev>
+In-Reply-To: <280549@nixpkgs.nixlore.dev>
+References: <280549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280476#issuecomment-1895672680
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280549#pullrequestreview-1827422211
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3285
+Reviewed-by: wegank <wegank@users.noreply.github.com>

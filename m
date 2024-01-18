@@ -1,42 +1,15 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx5: 5.1.6 -> 5.1.7
-Date: Thu, 18 Jan 2024 11:20:14 +0000
-Message-ID: <281749.c1898288962@nixpkgs.nixlore.dev>
-In-Reply-To: <281749@nixpkgs.nixlore.dev>
-References: <281749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: enable vulkan in small variant
+Date: Thu, 18 Jan 2024 11:20:28 +0000
+Message-ID: <281753.c1898289327@nixpkgs.nixlore.dev>
+In-Reply-To: <281753@nixpkgs.nixlore.dev>
+References: <281753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281749#issuecomment-1898288962
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281753#issuecomment-1898289327
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages built:
-
-- fcitx5
-- fcitx5-anthy
-- fcitx5-bamboo
-- fcitx5-chewing
-- fcitx5-chinese-addons
-- fcitx5-configtool
-- fcitx5-gtk
-- fcitx5-gtk.dev
-- fcitx5-hangul
-- fcitx5-lua
-- fcitx5-m17n
-- fcitx5-mozc
-- fcitx5-openbangla-keyboard
-- fcitx5-rime
-- fcitx5-skk
-- fcitx5-skk-qt
-- fcitx5-table-extra
-- fcitx5-table-other
-- fcitx5-unikey
-- fcitx5-with-addons
-- libime
-- libsForQt5.fcitx5-qt
-- mlterm
-- mlterm-wayland
+This is based on master/nixos-unstable (c3e128f3c0ecc1fb04aef9f72b3dcc2f6cecf370).

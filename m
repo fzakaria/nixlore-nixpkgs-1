@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jasp-desktop: 0.18.2 -> 0.18.3
-Date: Thu, 18 Jan 2024 00:46:52 +0000
-Message-ID: <281033.c1897566915@nixpkgs.nixlore.dev>
-In-Reply-To: <281033@nixpkgs.nixlore.dev>
-References: <281033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: 2.13.6 -> 2.13.7
+Date: Thu, 18 Jan 2024 01:18:16 +0000
+Message-ID: <280996.merged.1705540696@nixpkgs.nixlore.dev>
+In-Reply-To: <280996@nixpkgs.nixlore.dev>
+References: <280996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281033#issuecomment-1897566915
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280996
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like BSTS was bumped today, can you try just overriding with the new 0.9.10 tarball? Or just change the `cran-packages.nix` file.
+Merged into staging as b0206e4c4f96bfcf3795b12d153ab6b480b6b4fc.

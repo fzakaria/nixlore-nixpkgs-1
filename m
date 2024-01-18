@@ -1,19 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
-Date: Thu, 18 Jan 2024 22:28:07 +0000
-Message-ID: <281812.rc1458041960@nixpkgs.nixlore.dev>
-In-Reply-To: <281812.rc1458017593@nixpkgs.nixlore.dev>
-References: <281812@nixpkgs.nixlore.dev> <281812.rc1458017593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
+Date: Thu, 18 Jan 2024 22:28:44 +0000
+Message-ID: <281858.c1899320832@nixpkgs.nixlore.dev>
+In-Reply-To: <281858@nixpkgs.nixlore.dev>
+References: <281858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1458041960
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899320832
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+Related: https://lists.ceph.io/hyperkitty/list/ceph-users@ceph.io/thread/FB7XE6WYDK3EBJYPABSPX5B2LEILWWJA/
 
-oh sounds good.
-Ok I've added a shared mode for now, just in case they are unresponsive at ollama.
-the shared mode is disabled by default.
+But the "just upgrade" advice is not useful; on Ceph 18.2.1 (#281474) the same issue happens.

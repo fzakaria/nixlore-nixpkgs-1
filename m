@@ -1,109 +1,31 @@
 From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/suwayomi-server: add nixos tests
-Date: Thu, 18 Jan 2024 21:13:48 +0000
-Message-ID: <281871.patch.279057b7791a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/suwayomi-server: add release note
+Date: Thu, 18 Jan 2024 21:13:49 +0000
+Message-ID: <281871.patch.d32bb1112910@nixpkgs.nixlore.dev>
 In-Reply-To: <281871@nixpkgs.nixlore.dev>
 References: <281871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871/commits/279057b7791a051f520ff0e78aab001333bb1626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871/commits/d32bb1112910e08ed4f0b56550ba16fc3208f8f5
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix                   |  1 +
- nixos/tests/suwayomi-server.nix             | 46 +++++++++++++++++++++
- pkgs/by-name/su/suwayomi-server/package.nix |  6 +++
- 3 files changed, 53 insertions(+)
- create mode 100644 nixos/tests/suwayomi-server.nix
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 25ee587e8f7a..936d5381bbcd 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -808,6 +808,7 @@ in {
-   stunnel = handleTest ./stunnel.nix {};
-   sudo = handleTest ./sudo.nix {};
-   sudo-rs = handleTest ./sudo-rs.nix {};
-+  suwayomi-server = handleTest ./suwayomi-server.nix {};
-   swap-file-btrfs = handleTest ./swap-file-btrfs.nix {};
-   swap-partition = handleTest ./swap-partition.nix {};
-   swap-random-encryption = handleTest ./swap-random-encryption.nix {};
-diff --git a/nixos/tests/suwayomi-server.nix b/nixos/tests/suwayomi-server.nix
-new file mode 100644
-index 000000000000..36072028380b
---- /dev/null
-+++ b/nixos/tests/suwayomi-server.nix
-@@ -0,0 +1,46 @@
-+{ system ? builtins.currentSystem
-+, pkgs
-+, lib ? pkgs.lib
-+}:
-+let
-+  inherit (import ../lib/testing-python.nix { inherit system pkgs; }) makeTest;
-+  inherit (lib) recursiveUpdate;
-+
-+  baseTestConfig = {
-+    meta.maintainers = with lib.maintainers; [ ratcornu ];
-+    nodes.machine = { pkgs, ... }: {
-+      services.suwayomi-server = {
-+        enable = true;
-+        settings.server.port = 1234;
-+      };
-+    };
-+    testScript = ''
-+      machine.wait_for_unit("suwayomi-server.service")
-+      machine.wait_for_open_port(1234)
-+      machine.succeed("curl --fail http://localhost:1234/")
-+    '';
-+  };
-+in
-+
-+{
-+  without-auth = makeTest (recursiveUpdate baseTestConfig {
-+    name = "suwayomi-server-without-auth";
-+  });
-+
-+  with-auth = makeTest (recursiveUpdate baseTestConfig {
-+    name = "suwayomi-server-with-auth";
-+
-+    nodes.machine = { pkgs, ... }: {
-+      services.suwayomi-server = {
-+        enable = true;
-+
-+        settings.server = {
-+          port = 1234;
-+          basicAuthEnabled = true;
-+          basicAuthUsername = "alice";
-+          basicAuthPasswordFile = pkgs.writeText "snakeoil-pass.txt" "pass";
-+        };
-+      };
-+    };
-+  });
-+}
-diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
-index b49e55b4b011..01b6df8dafdf 100644
---- a/pkgs/by-name/su/suwayomi-server/package.nix
-+++ b/pkgs/by-name/su/suwayomi-server/package.nix
-@@ -3,6 +3,7 @@
- , fetchurl
- , makeWrapper
- , jdk17_headless
-+, nixosTests
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 9e8ef49783ca..db4c10266f4c 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -37,6 +37,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ - [Anki Sync Server](https://docs.ankiweb.net/sync-server.html), the official sync server built into recent versions of Anki. Available as [services.anki-sync-server](#opt-services.anki-sync-server.enable).
+ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been marked deprecated and will be dropped after 24.05 due to lack of maintenance of the anki-sync-server softwares.
  
- let
-@@ -34,6 +35,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
- 
-+  passthru.tests = {
-+    suwayomi-server-with-auth = nixosTests.suwayomi-server.with-auth;
-+    suwayomi-server-without-auth = nixosTests.suwayomi-server.without-auth;
-+  };
++- [Suwayomi Server](https://github.com/Suwayomi/Suwayomi-Server), a free and open source manga reader server that runs extensions built for [Tachiyomi](https://tachiyomi.org). Available as [services.suwayomi-server](#opt-services.suwayomi-server.enable).
 +
-   meta = with lib; {
-     description = "A free and open source manga reader server that runs extensions built for Tachiyomi.";
-     longDescription = ''
+ - [ping_exporter](https://github.com/czerwonk/ping_exporter), a Prometheus exporter for ICMP echo requests. Available as [services.prometheus.exporters.ping](#opt-services.prometheus.exporters.ping.enable).
+ 
+ - [Clevis](https://github.com/latchset/clevis), a pluggable framework for automated decryption, used to unlock encrypted devices in initrd. Available as [boot.initrd.clevis.enable](#opt-boot.initrd.clevis.enable).

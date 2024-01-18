@@ -1,31 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
-Date: Thu, 18 Jan 2024 22:25:50 +0000
-Message-ID: <281871.rc1458040219@nixpkgs.nixlore.dev>
-In-Reply-To: <281871@nixpkgs.nixlore.dev>
-References: <281871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradioMinimal: 3.10.9.1 -> 3.10.9.2
+Date: Thu, 18 Jan 2024 22:26:11 +0000
+Message-ID: <281795.merged.1705616771@nixpkgs.nixlore.dev>
+In-Reply-To: <281795@nixpkgs.nixlore.dev>
+References: <281795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#discussion_r1458040219
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281795
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/tachidesk-server.md b/nixos/modules/services/web-apps/tachidesk-server.md
-> @@ -0,0 +1,108 @@
-> [...]
-> +    enable = true;
-> +
-> +    dataDir = "/var/lib/tachidesk"; # Default is "/var/lib/tachidesk-server"
-> +    openFirewall = true;
-> +
-> +    config = {
-> +      port = 4567;
-> +    };
-
-```suggestion
-    settings = {
-      server.port = 4567;
-    };
-```
+Merged into master as c0228dd81a3c33336487a87c927763c433348a9d.

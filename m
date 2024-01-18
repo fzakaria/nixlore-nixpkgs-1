@@ -1,118 +1,55 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netbox module won't evaluate in recent nixos-unstable
-Date: Thu, 18 Jan 2024 04:40:06 +0000
-Message-ID: <281680@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cage: document the default working directory
+Date: Thu, 18 Jan 2024 04:50:27 +0000
+Message-ID: <281681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281680
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281681
+X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The NixOS tests for netbox are failing to evaluate:
-```
-in job ‘nixos.tests.netbox_3_6.x86_64-linux’:
-error:
-       … while evaluating a branch condition
+This PR only affects documentation.
 
-         at /nix/store/wcidiyklj0nrljlz5m3qlkvhv8f2ddv8-source/nixos/release-combined.nix:17:28:
+Most apps do not expect to be run from the system's root directory `/`. This PR notifies users that the default working directory is `/`, and provides an example for how to change that.
 
-           16|
-           17|   removeMaintainers = set: if builtins.isAttrs set
-             |                            ^
-           18|     then if (set.type or "") == "derivation"
+The motivation behind this PR is to avoid issues like  https://github.com/NixOS/nixpkgs/issues/229235#issuecomment-1891060190 and https://github.com/NixOS/nixpkgs/issues/229235#issuecomment-1897512848. The reason users need to be aware is to mitigate errors that are difficult to diagnose, as they may (a) not be immediately attributable to the working directory being the cause and (b) may only happen at certain events during runtime.
 
-       … while calling the 'isAttrs' builtin
+PS. I think I've correctly escaped the quotes on lines 40 & 43?
 
-         at /nix/store/wcidiyklj0nrljlz5m3qlkvhv8f2ddv8-source/nixos/release-combined.nix:17:31:
+## Things done
 
-           16|
-           17|   removeMaintainers = set: if builtins.isAttrs set
-             |                               ^
-           18|     then if (set.type or "") == "derivation"
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: function 'anonymous lambda' called with unexpected argument 'plugins'
-
-       at /nix/store/wcidiyklj0nrljlz5m3qlkvhv8f2ddv8-source/pkgs/servers/web-apps/netbox/default.nix:1:1:
-
-            1| { lib, nixosTests, callPackage, }:
-             | ^
-            2| let
-```
-It seems like the module tries to override the package to pass in the plugins that are configured in the module, but for some reason it's overriding the function in [pkgs/servers/web-apps/netbox/default.nix](https://github.com/NixOS/nixpkgs/blob/9831d022bb4fb5da3f4bb63edba8951cbaad212e/pkgs/servers/web-apps/netbox/default.nix) instead of the one in [pkgs/servers/web-apps/netbox/generic.nix](https://github.com/NixOS/nixpkgs/blob/9831d022bb4fb5da3f4bb63edba8951cbaad212e/pkgs/servers/web-apps/netbox/generic.nix). The former doesn't have a plugins argument, so that causes this error.
-
-You can also replicate this in `nix repl`:
-```
-
-nix-repl> :lf nixpkgs                                
-Added 15 variables.
-
-nix-repl> pkgs = legacyPackages.x86_64-linux         
-
-nix-repl> pkgs.netbox_3_6.override { plugins = []; } 
-error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
-
-         at «string»:1:1:
-
-            1| pkgs.netbox_3_6.override { plugins = []; }
-             | ^
-
-       … while calling a functor (an attribute set with a '__functor' attribute)
-
-         at /nix/store/7ddzmp96d5m8j4fmh057akxi6fml7jm7-source/lib/customisation.nix:104:43:
-
-          103|       # Re-call the function but with different arguments
-          104|       overrideArgs = mirrorArgs (newArgs: makeOverridable f (overrideWith newArgs));
-             |                                           ^
-          105|       # Change the result of the function call by applying g to it
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: function 'anonymous lambda' called with unexpected argument 'plugins'
-
-       at /nix/store/7ddzmp96d5m8j4fmh057akxi6fml7jm7-source/pkgs/servers/web-apps/netbox/default.nix:1:1:
-
-            1| { lib, nixosTests, callPackage, }:
-             | ^
-            2| let
-```
-I don't really know what changed to cause this to happen, as it doesn't seem like it should.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `services.netbox.enable = true;`
-
-### Expected behavior
-
-The system configuration should evaluate.
-
-### Notify maintainers
-
-@minijackson @RaitoBezarius @n0emis
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/g16z4fs1mrbkxc4x6wm8xbrh13nc7aw4-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281680
+GitHub: https://github.com/NixOS/nixpkgs/pull/281681
+base-commit: 745e7d375797ad052ffafe14f9d50487e60ced9a

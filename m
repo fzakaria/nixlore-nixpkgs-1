@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyosohotwaterapi: init at 1.1.4
-Date: Thu, 18 Jan 2024 14:28:59 +0000
-Message-ID: <281790.c1898586732@nixpkgs.nixlore.dev>
-In-Reply-To: <281790@nixpkgs.nixlore.dev>
-References: <281790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usql: 0.17.4 -> 0.17.5
+Date: Thu, 18 Jan 2024 14:29:09 +0000
+Message-ID: <281686.r1829815605@nixpkgs.nixlore.dev>
+In-Reply-To: <281686@nixpkgs.nixlore.dev>
+References: <281686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281790#issuecomment-1898586732
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281686#pullrequestreview-1829815605
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281790` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python311Packages.pyosohotwaterapi
-- python311Packages.pyosohotwaterapi.dist
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

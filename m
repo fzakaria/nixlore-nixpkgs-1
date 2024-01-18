@@ -1,65 +1,37 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python311Packages.boto3: 1.33.6 -> 1.34.21
-Date: Thu, 18 Jan 2024 15:02:36 +0000
-Message-ID: <281799.patch.af7e8e66dd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] awscli: 1.31.6 -> 1.32.21
+Date: Thu, 18 Jan 2024 15:02:37 +0000
+Message-ID: <281799.patch.8edfb2c5c7f0@nixpkgs.nixlore.dev>
 In-Reply-To: <281799@nixpkgs.nixlore.dev>
 References: <281799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/af7e8e66dd9501a6656d00a6bff0352ccc0f880e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/8edfb2c5c7f062fc433420ecfd81b7f2226b8579
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/boto/boto3/compare/1.33.6...1.34.21
+https://github.com/aws/aws-cli/compare/1.31.6...1.32.21
 ---
- pkgs/development/python-modules/boto3/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/awscli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
-index 717bb264283f..3a48019b2e99 100644
---- a/pkgs/development/python-modules/boto3/default.nix
-+++ b/pkgs/development/python-modules/boto3/default.nix
-@@ -1,29 +1,39 @@
- { lib
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
- , botocore
- , jmespath
- , s3transfer
-+, pythonRelaxDepsHook
- , setuptools
- , pytestCheckHook
- }:
+diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
+index 73c86278df70..94b4f8ff82d8 100644
+--- a/pkgs/tools/admin/awscli/default.nix
++++ b/pkgs/tools/admin/awscli/default.nix
+@@ -10,11 +10,11 @@
  
- buildPythonPackage rec {
-   pname = "boto3";
--  version = "1.33.6"; # N.B: if you change this, change botocore and awscli to a matching version
-+  version = "1.34.21"; # N.B: if you change this, change botocore and awscli to a matching version
-   format = "pyproject";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "awscli";
+-  version = "1.31.6"; # N.B: if you change this, change botocore and boto3 to a matching version too
++  version = "1.32.21"; # N.B: if you change this, change botocore and boto3 to a matching version too
  
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "boto";
-     repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-oOrUVBh1sbaOibU8A+bGZ4z7IEiE4gjHwZ+8889Hv60=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-PINiNkP2vopPgc9bH0x7mifeUt7gdXi3/i2Ye96RANg=";
++    hash = "sha256-euz3pcTKCPjgP7mKVoOf/62JPp0rRevbcYf/RfZTNd0=";
    };
  
-   nativeBuildInputs = [
-+    pythonRelaxDepsHook
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [
-+    "botocore"
-+    "s3transfer"
-+  ];
-+
-   propagatedBuildInputs = [
-     botocore
-     jmespath
+   propagatedBuildInputs = with python3.pkgs; [

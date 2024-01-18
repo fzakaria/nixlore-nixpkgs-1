@@ -1,27 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Thu, 18 Jan 2024 14:50:42 +0000
-Message-ID: <281576.rc1457552881@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457510209@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457510209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=5F1password-gui-beta:_8.10.24-6_=E2=86=92_8.10?= =?utf-8?q?.24-35?=
+Date: Thu, 18 Jan 2024 14:50:59 +0000
+Message-ID: <281646.r1829866343@nixpkgs.nixlore.dev>
+In-Reply-To: <281646@nixpkgs.nixlore.dev>
+References: <281646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457552881
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281646#pullrequestreview-1829866343
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
-> @@ -0,0 +1,62 @@
-> [...]
-> +  find "${outputPaths[@]}" -type f -print0  | while IFS= read -rd "" f; do
-> +    if ! isELF "$f"; then
-> +      continue
-> +    elif elfHasDynamicSection "$f"; then
-> +      # patchelf returns an error on statically linked ELF files, and in
-> +      # practice fixing actions all involve patchelf
-> +      echo "autoFixElfFiles: using $fixAction to fix $f"
-> +      $fixAction "$f"
+Approved.
 
-Yes, `fixAction` could be multiple arguments so we need to allow splitting.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

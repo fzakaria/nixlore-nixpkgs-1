@@ -1,27 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-mode: Add option to compile with plist support
-Date: Thu, 18 Jan 2024 23:02:48 +0000
-Message-ID: <281707.c1899355772@nixpkgs.nixlore.dev>
-In-Reply-To: <281707@nixpkgs.nixlore.dev>
-References: <281707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixops_plugged: attrset of nixops builds, with varying plugin sets included
+Date: Thu, 18 Jan 2024 23:04:09 +0000
+Message-ID: <281883.c1899357020@nixpkgs.nixlore.dev>
+In-Reply-To: <281883@nixpkgs.nixlore.dev>
+References: <281883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281707#issuecomment-1899355772
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281883#issuecomment-1899357020
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems a bit complicated to me to add a `withPlists` option to just set an environment variable at **build time**.  Its gain does not justify the complexity.
+> I have mixed feelings about this, because NixOps isn't subject to a lot of change. Did a plugin break?
 
-Without this change, users who want to use plist can do this:
-```nix
-lsp-mode.overrideAttrs (old: { LSP_USE_PLISTS = true; }
-```
+The dependency pins in the forest of plugins are vulnerable to the constant flow of Python dependency changes.
 
-With this change, users do this instead:
-```nix
-lsp-mode.override { withPlists = true; }
-```
-
-In both cases, they have to set `lsp-use-plists` at **rumtime**.
+In this case, `hetznercloud` is the problem, at a minimum -- I've no idea what breaks further, if that's fixed.

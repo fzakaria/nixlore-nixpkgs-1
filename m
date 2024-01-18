@@ -1,17 +1,15 @@
-From: "clf-cklf" <clf-cklf@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tftui: init at 0.12.4
-Date: Thu, 18 Jan 2024 11:09:29 +0000
-Message-ID: <280430.r1829432646@nixpkgs.nixlore.dev>
-In-Reply-To: <280430@nixpkgs.nixlore.dev>
-References: <280430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snakemake: 8.0.1 -> 8.2.1
+Date: Thu, 18 Jan 2024 12:19:01 +0000
+Message-ID: <280332.merged.1705580341@nixpkgs.nixlore.dev>
+In-Reply-To: <280332@nixpkgs.nixlore.dev>
+References: <280332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280430#pullrequestreview-1829432646
-X-GitHub-Login: clf-cklf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280332
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: clf-cklf <clf-cklf@users.noreply.github.com>
+Merged into master as ff0b012df767081b61798c97def0ba3c701c95ea.

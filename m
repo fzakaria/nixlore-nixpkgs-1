@@ -1,65 +1,66 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 120.0.6099.216 -> 120.0.6099.224
-Date: Thu, 18 Jan 2024 01:09:17 +0000
-Message-ID: <281613.r1828517123@nixpkgs.nixlore.dev>
-In-Reply-To: <281613@nixpkgs.nixlore.dev>
-References: <281613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Support Web builds in buildFlutterApplication
+Date: Thu, 18 Jan 2024 01:10:12 +0000
+Message-ID: <281662.c1897589254@nixpkgs.nixlore.dev>
+In-Reply-To: <281662@nixpkgs.nixlore.dev>
+References: <281662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281613#pullrequestreview-1828517123
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281662#issuecomment-1897589254
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Initially wanted to wait and keep this together with `ungoogled-chromium`, which is why I didn't immediately create a PR (after the tarball was made available).
-
-But this is fine.
-Thanks for your contribution!
-
-PS: Are you planning to do a few of the next (maybe not the upcoming major) bumps as well? Chromium needs more maintainers in nixpkgs :)
-
-Result of `nixpkgs-review pr 281613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 281662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 
-- python312Packages.pytest-playwright
-- python312Packages.pytest-playwright.dist
+- python312Packages.nbdev
+- python312Packages.nbdev.dist
 
   2 packages failed to build:
 
-- sharedown
-- sitespeed-io
+- discourse
+- discourseAllPlugins
 
-  15 packages built:
+  38 packages built:
 
-- aws-azure-login
-- chromium
-- chromium.sandbox
-- fast-cli
-- google-chrome
-- mermaid-cli
-- mermaid-filter
-- netflix
-- percollate
-- playwright-test
-- puppeteer-cli
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- vhs
-- wayback
-
----
-```bash
-# git describe --abbrev=40
-24.05-pre-21169-ga64d9bf4fd139ceda4b4ab2a2d01ee175a6946f1
-# nix-build -A stable nixos/tests/chromium.nix
-/nix/store/hnjdb4vl1zcwm1dfp2rhlpxp7c592cby-vm-test-run-chromium-stable
-```
-I also did some very brief manual testing.
-
-Just waiting for ofborg eval to succeed before merging.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- dart-sass
+- dart-sass.pubcache
+- domine
+- domine.pubcache
+- expidus.file-manager
+- expidus.file-manager.debug
+- expidus.file-manager.pubcache
+- firmware-updater
+- firmware-updater.debug
+- firmware-updater.pubcache
+- fluffychat
+- fluffychat-web
+- fluffychat-web.pubcache
+- fluffychat.debug
+- fluffychat.pubcache
+- flutter
+- flutter313
+- hover
+- intiface-central
+- intiface-central.debug
+- intiface-central.pubcache
+- localsend
+- localsend.debug
+- localsend.pubcache
+- protoc-gen-dart
+- protoc-gen-dart.pubcache
+- python311Packages.nbdev
+- python311Packages.nbdev.dist
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- shopware-cli
+- yubioath-flutter
+- yubioath-flutter.debug
+- yubioath-flutter.pubcache

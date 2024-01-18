@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
-Date: Thu, 18 Jan 2024 21:55:45 +0000
-Message-ID: <281812.rc1458017593@nixpkgs.nixlore.dev>
-In-Reply-To: <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
-References: <281812@nixpkgs.nixlore.dev> <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.argilla: 1.21.0 -> 1.22.0
+Date: Thu, 18 Jan 2024 21:56:36 +0000
+Message-ID: <281854.merged.1705614996@nixpkgs.nixlore.dev>
+In-Reply-To: <281854@nixpkgs.nixlore.dev>
+References: <281854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1458017593
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281854
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-
-https://github.com/ggerganov/llama.cpp/blob/9b6ea4263ab45e02ff905bf7a29dc143ca1facc3/CMakeLists.txt#L784C5-L789 `lib.cmakeBool "BUILD_SHARED_LIBS" true` I reckon
+Merged into master as c980ca60582336e36450e888745a946286aae060.

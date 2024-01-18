@@ -1,47 +1,96 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Mailman updates
-Date: Thu, 18 Jan 2024 17:24:51 +0000
-Message-ID: <281823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] mailmanPackages.hyperkitty: remove obsolete patches
+Date: Thu, 18 Jan 2024 17:24:52 +0000
+Message-ID: <281823.patch.3c75be131e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <281823@nixpkgs.nixlore.dev>
+References: <281823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281823/commits/3c75be131e0b2c27b2acde2488d162110e17f660
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The test failure only happened with Python 3.10.  We use 3.11 by
+default, and there's not really any reason to change it, so I don't
+think we need to keep that patch around.
 ---
+ ...ble-broken-test_help_output-testcase.patch | 36 -------------------
+ pkgs/servers/mail/mailman/hyperkitty.nix      |  6 +---
+ 2 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/servers/mail/mailman/0001-Disable-broken-test_help_output-testcase.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281823
-base-commit: 0b93e26d98bc316f9a9b178e0feeb692754a1e34
+diff --git a/pkgs/servers/mail/mailman/0001-Disable-broken-test_help_output-testcase.patch b/pkgs/servers/mail/mailman/0001-Disable-broken-test_help_output-testcase.patch
+deleted file mode 100644
+index 3b6094bd02f0..000000000000
+--- a/pkgs/servers/mail/mailman/0001-Disable-broken-test_help_output-testcase.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-From 1a914beafe2b00770213fa4d146ffad9d897dc0c Mon Sep 17 00:00:00 2001
+-From: Maximilian Bosch <maximilian@mbosch.me>
+-Date: Sat, 12 Aug 2023 12:27:25 +0200
+-Subject: [PATCH] Disable broken `test_help_output` testcase
+-
+-The assertion fails, but checking for the exact whereabouts of helptext
+-doesn't bring too much value anyways, so it seems OK to just skip the
+-test.
+----
+- .../tests/commands/test_attachments_to_file.py      | 13 -------------
+- 1 file changed, 13 deletions(-)
+-
+-diff --git a/hyperkitty/tests/commands/test_attachments_to_file.py b/hyperkitty/tests/commands/test_attachments_to_file.py
+-index b3e61f3a..8db7c4b2 100644
+---- a/hyperkitty/tests/commands/test_attachments_to_file.py
+-+++ b/hyperkitty/tests/commands/test_attachments_to_file.py
+-@@ -83,16 +83,3 @@ class CommandTestCase(TestCase):
+-             self.assertEqual(fp.getvalue(), """\
+- 2 attachments moved.
+- """)
+--
+--    def test_help_output(self):
+--        with io.StringIO() as fp, redirect_stdout(fp):
+--            with suppress(SystemExit):
+--                call_command('attachments_to_file', '--help')
+--
+--            output_value = fp.getvalue()
+--            assert (
+--                "HYPERKITTY_ATTACHMENT_FOLDER" in output_value
+--                and "-c CHUNK_SIZE" in output_value
+--                and "-c CHUNK_SIZE, --chunk-size CHUNK_SIZE" in output_value
+--                and "-v {0,1}, --verbosity {0,1}" in output_value
+--            )
+--- 
+-2.40.1
+-
+diff --git a/pkgs/servers/mail/mailman/hyperkitty.nix b/pkgs/servers/mail/mailman/hyperkitty.nix
+index d52964f3a1a2..27e207337252 100644
+--- a/pkgs/servers/mail/mailman/hyperkitty.nix
++++ b/pkgs/servers/mail/mailman/hyperkitty.nix
+@@ -10,7 +10,7 @@ with python3.pkgs;
+ buildPythonPackage rec {
+   pname = "HyperKitty";
+   version = "1.3.7";
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -18,7 +18,6 @@ buildPythonPackage rec {
+   };
+ 
+   patches = [
+-    ./0001-Disable-broken-test_help_output-testcase.patch
+     (fetchpatch {
+       url = "https://gitlab.com/mailman/hyperkitty/-/commit/5bb394662882bfc73c3e877458da44343aa06922.patch";
+       hash = "sha256-9vcY6nu3txDftH6aYpdh9qSrLzZceGjVFxuD1Ux18gw=";
+@@ -28,9 +27,6 @@ buildPythonPackage rec {
+   postPatch = ''
+     # isort is a development dependency
+     sed -i '/isort/d' setup.py
+-    # Fix mistune imports for mistune >= 2.0.0
+-    # https://gitlab.com/mailman/hyperkitty/-/merge_requests/379
+-    sed -i 's/mistune.scanner/mistune.util/' hyperkitty/lib/renderer.py
+   '';
+ 
+   propagatedBuildInputs = [

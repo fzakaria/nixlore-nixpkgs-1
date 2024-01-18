@@ -1,19 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: 0.15.0 -> 0.16.0
-Date: Thu, 18 Jan 2024 12:30:29 +0000
-Message-ID: <279521.r1829572051@nixpkgs.nixlore.dev>
-In-Reply-To: <279521@nixpkgs.nixlore.dev>
-References: <279521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: add lib to repl to make debugging even easier
+Date: Thu, 18 Jan 2024 14:20:50 +0000
+Message-ID: <279170.c1898570903@nixpkgs.nixlore.dev>
+In-Reply-To: <279170@nixpkgs.nixlore.dev>
+References: <279170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279521#pullrequestreview-1829572051
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170#issuecomment-1898570903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks! I would have probably taken a long time to do the same changes.
 
-Hi @NickCao, please help us merge this PR, thanks!
-
-Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
+@ofborg build nixos-rebuild nixos-rebuild.passthru.tests

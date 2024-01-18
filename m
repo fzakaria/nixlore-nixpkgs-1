@@ -1,42 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "umlx5h" <umlx5h21@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atmos: 1.53.0 -> 1.54.0
-Date: Thu, 18 Jan 2024 07:22:17 +0000
-Message-ID: <281706.patch.9578fdbba177@nixpkgs.nixlore.dev>
-In-Reply-To: <281706@nixpkgs.nixlore.dev>
-References: <281706@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gtrash: init at 0.0.5
+Date: Thu, 18 Jan 2024 07:22:18 +0000
+Message-ID: <281705.patch.a20f6f4acb69@nixpkgs.nixlore.dev>
+In-Reply-To: <281705@nixpkgs.nixlore.dev>
+References: <281705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281706/commits/9578fdbba1773562fce43e2bfaf9428c88097b12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281705/commits/a20f6f4acb6926d6f46125c9d989837f9c848bbb
+X-GitHub-Login: umlx5h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/atmos/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gt/gtrash/package.nix | 51 ++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/gt/gtrash/package.nix
 
-diff --git a/pkgs/applications/networking/cluster/atmos/default.nix b/pkgs/applications/networking/cluster/atmos/default.nix
-index 39ed3f93bb77..433a983eb02c 100644
---- a/pkgs/applications/networking/cluster/atmos/default.nix
-+++ b/pkgs/applications/networking/cluster/atmos/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "atmos";
--  version = "1.53.0";
-+  version = "1.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2T5LCtycTBnJntcKQoJqNwTczWR8bC1SBAqjMN+3Qd4=";
-+    sha256 = "sha256-WGOuFqkrX3/5RINdsegTSxJ28W4iEMPuLVrCjtmCkTw=";
-   };
- 
--  vendorHash = "sha256-piK9IVwGAidDhBNAEnu9hD7Ng67ZKxZMcNqgOXLCkq0=";
-+  vendorHash = "sha256-kR13BVbjgQoEjb2xwH8LkxLeMp30h6mbWum9RbzzSGE=";
- 
-   ldflags = [ "-s" "-w" "-X github.com/cloudposse/atmos/cmd.Version=v${version}" ];
- 
+diff --git a/pkgs/by-name/gt/gtrash/package.nix b/pkgs/by-name/gt/gtrash/package.nix
+new file mode 100644
+index 000000000000..aee737aa83df
+--- /dev/null
++++ b/pkgs/by-name/gt/gtrash/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "gtrash";
++  version = "0.0.5";
++
++  src = fetchFromGitHub {
++    owner = "umlx5h";
++    repo = "gtrash";
++    rev = "v${version}";
++    hash = "sha256-5+wcrU2mx/ZawMCSCU4xddMlMVpoIW/Duv7XqUVIDoo=";
++  };
++
++  vendorHash = "sha256-iWNuPxetYH9xJpf3WMoA5c50kII9DUpWvhTVSE1kSk0=";
++
++  subPackages = [ "." ];
++
++  # disabled because it is required to run on docker.
++  doCheck = false;
++
++  CGO_ENABLED = 0;
++  GOFLAGS = [ "-trimpath" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.version=${version}"
++    "-X main.builtBy=nixpkgs"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd gtrash \
++      --bash <($out/bin/gtrash completion bash) \
++      --fish <($out/bin/gtrash completion fish) \
++      --zsh <($out/bin/gtrash completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A Trash CLI manager written in Go";
++    homepage = "https://github.com/umlx5h/gtrash";
++    changelog = "https://github.com/umlx5h/gtrash/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ umlx5h ];
++    mainProgram = "gtrash";
++  };
++}

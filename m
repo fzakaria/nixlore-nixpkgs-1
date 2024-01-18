@@ -1,19 +1,25 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
-Date: Thu, 18 Jan 2024 09:37:30 +0000
-Message-ID: <280539.c1898122049@nixpkgs.nixlore.dev>
-In-Reply-To: <280539@nixpkgs.nixlore.dev>
-References: <280539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Thu, 18 Jan 2024 09:38:26 +0000
+Message-ID: <280062.rc1457175514@nixpkgs.nixlore.dev>
+In-Reply-To: <280062.rc1449450780@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev> <280062.rc1449450780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539#issuecomment-1898122049
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1457175514
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried firefox and chromium (the latter of which I've never used before on this machine so it's an empty profile) and they both have the same effect. I can also make the effect reliably appear/go away by switching between the problematic commit (39bd27fd2e71dbcf87efdb675500496fa3cd2633) and ts parent (8d17fb2bc6a105ddf06b4e20b0ff6829f4bf8863).
+> diff --git a/pkgs/by-name/pr/proj-data/tests.nix b/pkgs/by-name/pr/proj-data/tests.nix
+> @@ -0,0 +1,21 @@
+> +{ runCommand, proj, proj-data }:
+> +
+> +let
+> +  inherit (proj-data) pname;
+> +in
+> +runCommand "${pname}-tests" { meta.timeout = 60; }
+> +  ''
 
-The difference between the two commits you pointed at is nil- I was sharing those commits as ones I had tested to rule out the possibility it was working for you on (an unnamed) master commit at the time of your testing.
-
-To clarify what works for you, if you open a notebook with this version (39bd27fd2e71dbcf87efdb675500496fa3cd2633), and create a cell, you can use the j/k and up/down arrows to move between cells? What browser are you using?
+Good point, done.

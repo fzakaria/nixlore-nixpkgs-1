@@ -1,49 +1,49 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] chromium: 120.0.6099.216 -> 120.0.6099.224
-Date: Thu, 18 Jan 2024 21:42:22 +0000
-Message-ID: <281667.r1830603481@nixpkgs.nixlore.dev>
-In-Reply-To: <281667@nixpkgs.nixlore.dev>
-References: <281667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] vscode-extensions: various bumps
+Date: Thu, 18 Jan 2024 21:42:48 +0000
+Message-ID: <281882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281667#pullrequestreview-1830603481
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281882
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+These are the latest versions working with VSCode 1.85.
 
-Result of `nixpkgs-review pr 281667` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  19 packages built:
+## Things done
 
-- aws-azure-login
-- chromium
-- chromium.sandbox
-- fast-cli
-- google-chrome
-- mermaid-cli
-- mermaid-filter
-- netflix
-- percollate
-- playwright-test
-- puppeteer-cli
-- python310Packages.pytest-playwright
-- python310Packages.pytest-playwright.dist
-- python311Packages.pytest-playwright
-- python311Packages.pytest-playwright.dist
-- sharedown
-- sitespeed-io
-- vhs
-- wayback
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-```bash
-# git describe --abbrev=40
-23.11-2079-gb0092228a011d1fa5c667dd98d02e7afb0ef3626
-# nix-build -A stable nixos/tests/chromium.nix
-/nix/store/siik5n0sxplvj5c3qvx61yf2ws7irvvr-vm-test-run-chromium-stable
-```
 
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281882
+base-commit: 0d9f8df9f4a57b0f2b60b1bfdad5f152fe9a5826

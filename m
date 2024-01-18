@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus, lxd: ensure lxd->incus migration is supported and tested
-Date: Thu, 18 Jan 2024 13:01:24 +0000
-Message-ID: <278753.merged.1705582884@nixpkgs.nixlore.dev>
-In-Reply-To: <278753@nixpkgs.nixlore.dev>
-References: <278753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update content on dockerTools.buildImage and follow doc conventions
+Date: Thu, 18 Jan 2024 15:18:34 +0000
+Message-ID: <278956.r1829933436@nixpkgs.nixlore.dev>
+In-Reply-To: <278956@nixpkgs.nixlore.dev>
+References: <278956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278753
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278956#pullrequestreview-1829933436
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 887d3f54c6fb60ff0a715a001672e285209a06dd.
+Approved.
+
+Looked at it together in the docs team meeting, looking good to me. If there's any other things to improve, this can be done with follow-up PRs. Nice work!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

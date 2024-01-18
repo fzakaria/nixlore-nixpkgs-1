@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fsharp: update vscode and cli tools
-Date: Thu, 18 Jan 2024 19:52:20 +0000
-Message-ID: <281807.merged.1705607540@nixpkgs.nixlore.dev>
-In-Reply-To: <281807@nixpkgs.nixlore.dev>
-References: <281807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
+Date: Thu, 18 Jan 2024 19:54:56 +0000
+Message-ID: <281605.rc1457916973@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.rc1457692220@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.rc1457692220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281807
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1457916973
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc0799f36e71f55cc6f3b640ce6751d9a9cda269.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -85,23 +85,23 @@
+>  , withV4l2M2m ? withV4l2
+>  , withVaapi ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # Vaapi hardware acceleration
+>  , withVdpau ? withSmallDeps # Vdpau hardware acceleration
+> -, withVidStab ? withFullDeps # Video stabilization
+> -, withVmaf ? withFullDeps && withGPLv3 && !stdenv.isAarch64 # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+> -, withVoAmrwbenc ? withFullDeps # AMR-WB encoder
+> +, withVidStab ? withFullDeps && withGPL # Video stabilization
+
+ffmpeg has it under gpl and looking at theire source it also says gpl https://github.com/georgmartius/vid.stab/blob/master/LICENSE

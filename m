@@ -1,15 +1,24 @@
-From: "freyacodes" <freyacodes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Thu, 18 Jan 2024 16:31:55 +0000
-Message-ID: <280039.c1898820383@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 17:43:10 +0000
+Message-ID: <280039.r1830252241@nixpkgs.nixlore.dev>
 In-Reply-To: <280039@nixpkgs.nixlore.dev>
 References: <280039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#issuecomment-1898820383
-X-GitHub-Login: freyacodes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#pullrequestreview-1830252241
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have fixed the patch and cleaned up unnecessary code. I decided to remove the test for now because I think that it doesn't add anything meaningful.
+Approved.
+
+LGTM
+Result of `nixpkgs-review pr 280039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- poptracker
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

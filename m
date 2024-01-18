@@ -1,44 +1,25 @@
-From: "utkarshgupta137" <utkarshgupta137@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.2.536.0 -> 1.2.553.0
-Date: Thu, 18 Jan 2024 12:30:29 +0000
-Message-ID: <280379.c1898392006@nixpkgs.nixlore.dev>
-In-Reply-To: <280379@nixpkgs.nixlore.dev>
-References: <280379@nixpkgs.nixlore.dev>
+Subject: Re: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
+Date: Thu, 18 Jan 2024 12:32:04 +0000
+Message-ID: <280539.c1898394370@nixpkgs.nixlore.dev>
+In-Reply-To: <280539@nixpkgs.nixlore.dev>
+References: <280539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280379#issuecomment-1898392006
-X-GitHub-Login: utkarshgupta137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539#issuecomment-1898394370
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing on aarch64-darwin it seems:
-```
-Running phase: checkPhase
---- FAIL: TestOpenCloseWebSocketChannel (0.00s)
-    websocketchannel_test.go:151: Starting test: TestOpenCloseWebSocketChannel
-panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted [recovered]
-        panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
+On https://github.com/NixOS/nixpkgs/commit/39bd27fd2e71dbcf87efdb675500496fa3cd2633: `a/b` works for me. `j/k` and up/down arrows do not work.
 
-goroutine 27 [running]:
-testing.tRunner.func1.2({0x10326bc60, 0x14000118b40})
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/testing/testing.go:1545 +0x1c4
-testing.tRunner.func1()
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/testing/testing.go:1548 +0x360
-panic({0x10326bc60?, 0x14000118b40?})
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/runtime/panic.go:914 +0x218
-net/http/httptest.newLocalListener()
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/net/http/httptest/server.go:71 +0xdc
-net/http/httptest.NewUnstartedServer(...)
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/net/http/httptest/server.go:119
-net/http/httptest.NewServer({0x1032e0428?, 0x1032de008})
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/net/http/httptest/server.go:106 +0x2c
-github.com/aws/session-manager-plugin/src/communicator.TestOpenCloseWebSocketChannel(0x140001a41a0)
-        /private/tmp/nix-build-ssm-session-manager-plugin-1.2.553.0.drv-4/go/src/github.com/aws/session-manager-plugin/src/communicator/websocketchannel_test.go:152 +0x64
-testing.tRunner(0x140001a41a0, 0x1032ddf48)
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/testing/testing.go:1595 +0xe8
-created by testing.(*T).Run in goroutine 1
-        /nix/store/z6p2j8shdwi74kbm86jwdh03vxq91l0q-go-1.21.5/share/go/src/testing/testing.go:1648 +0x33c
-FAIL    github.com/aws/session-manager-plugin/src/communicator  0.263s
-FAIL
-```
+I notice that the version of `pythonPackages.notebook` at the problematic commit is `7.0.3`. The release notes for `7.0.3` indicate that they bumped its `jupyterlab` dependencies to `~4.0.5`, as you can see e.g. here:
+
+https://github.com/jupyter/notebook/blob/v7.0.3/app/package.json#L27-L99
+
+So, I'd surmise the following:
+
+* Jupyter Notebook wasn't expecting to be run with `jupyterlab` version `4.0.9`, which is the version the problematic commit bumps it to.
+* This is a semver mistake on the Jupyter team's part, as 4.0.9 should be compatible but causes a regression here. (As a reminder partially to myself, `~4.0.5` means "any version like `4.0.x`," i.e. patch bumps only.)
+* This is not a Nix packaging issue, as we followed semver. Although perhaps we could avoid such issues in the future if we didn't bump dependencies like `jupyterlab` too far ahead like this.

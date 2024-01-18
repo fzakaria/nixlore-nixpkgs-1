@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
-Date: Thu, 18 Jan 2024 19:54:56 +0000
-Message-ID: <281605.rc1457916973@nixpkgs.nixlore.dev>
-In-Reply-To: <281605.rc1457692220@nixpkgs.nixlore.dev>
-References: <281605@nixpkgs.nixlore.dev> <281605.rc1457692220@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 19:55:34 +0000
+Message-ID: <281605.rc1457917670@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.rc1457693058@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.rc1457693058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1457916973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1457917670
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -, withVmaf ? withFullDeps && withGPLv3 && !stdenv.isAarch64 # Netflix's VMAF (Video Multi-Method Assessment Fusion)
 > -, withVoAmrwbenc ? withFullDeps # AMR-WB encoder
 > +, withVidStab ? withFullDeps && withGPL # Video stabilization
+> +, withVmaf ? withFullDeps && !stdenv.isAarch64 # Netflix's VMAF (Video Multi-Method Assessment Fusion)
 
-ffmpeg has it under gpl and looking at theire source it also says gpl https://github.com/georgmartius/vid.stab/blob/master/LICENSE
+Noted will rebase when that gets merged

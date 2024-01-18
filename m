@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.reolink-aio: 0.8.6 -> 0.8.7
-Date: Thu, 18 Jan 2024 11:02:58 +0000
-Message-ID: <281601.merged.1705575778@nixpkgs.nixlore.dev>
-In-Reply-To: <281601@nixpkgs.nixlore.dev>
-References: <281601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.16 -> 0.5.18
+Date: Thu, 18 Jan 2024 11:03:15 +0000
+Message-ID: <281598.merged.1705575795@nixpkgs.nixlore.dev>
+In-Reply-To: <281598@nixpkgs.nixlore.dev>
+References: <281598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281598
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6da3e36a9978a031db7e0b525753f97408842ae0.
+Merged into master as 1ac2841d7a3f06e9b953329eb9bdcdd09b2b625e.

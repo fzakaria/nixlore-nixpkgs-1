@@ -1,40 +1,37 @@
-From: "Tom Siewert" <tom@siewert.io>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nixos/gitlab: fix database config when no passwordfile is defined
-Date: Thu, 18 Jan 2024 01:06:38 +0000
-Message-ID: <281664.patch.5cc3960f3b80@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] firefox-unwrapped: 121.0 -> 121.0.1
+Date: Thu, 18 Jan 2024 01:06:39 +0000
+Message-ID: <281664.patch.aff01f218c79@nixpkgs.nixlore.dev>
 In-Reply-To: <281664@nixpkgs.nixlore.dev>
 References: <281664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/5cc3960f3b80a5e984bd5b29900e92ccf6b99218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/aff01f218c79a335d6c289fe3884efe3cdaf8631
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In commit 41ca9c1, the database config got an additional config entry
-for a separate CI database connection [1]. Unfortunately, the main connection
-must always be the first entry. The fix for this was only applied when
-databasePasswordFile has been set.
-
-This commit fixes the order of the config for deployments without a databasePasswordFile.
-
-[1] https://docs.gitlab.com/ee/update/deprecations.html#single-database-connection-is-deprecated
-
-(cherry picked from commit de1ecbb67e39fa531a4fd728529506c4bcdd8806)
+https://www.mozilla.org/en-US/firefox/121.0.1/releasenotes/
+(cherry picked from commit fe5ba7eb1e2765c78d552392d1af3f28635f6835)
 ---
- nixos/modules/services/misc/gitlab.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 32c3c858433c..954defbcc4dd 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -1383,6 +1383,7 @@ in {
-               ''
-               else ''
-                 jq <${pkgs.writeText "database.yml" (builtins.toJSON databaseConfig)} \
-+                   '${if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.9" then ".production.main as $main | del(.production.main) | .production |= {main: $main} + ." else ""}' \
-                    >'${cfg.statePath}/config/database.yml'
-               ''
-             }
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 81aaf519453a..4972d29fe40d 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,10 +3,10 @@
+ {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "121.0";
++    version = "121.0.1";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "52e9e21ce825c4e58f09fd2c7347f1ac4efbca47e119136a712f0d4ee80c769ef80a43bad74a4c88cd377f804f5780b07f7af5b779f3fb5d244fa095e6b3b18a";
++      sha512 = "7810850a922cb4a274ced6556e14256d3ff518a96f10a0f86d1f8e40daa0a8b1a5cfcc9cbf1391029d920944e94a9149951ee107a0e718a294954bb50b6ced2e";
+     };
+ 
+     extraPatches = [

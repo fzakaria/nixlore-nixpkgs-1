@@ -1,140 +1,50 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] dotnet-sdk_6: 6.0.417 -> 6.0.418, dotnet-sdk_7: 7.0.404 -> 7.0.405, dotnet-sdk_8: 8.0.100 -> 8.0.101
-Date: Thu, 18 Jan 2024 11:35:26 +0000
-Message-ID: <281717.c1898311440@nixpkgs.nixlore.dev>
-In-Reply-To: <281717@nixpkgs.nixlore.dev>
-References: <281717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-compose: 2.24.0 -> 2.24.2
+Date: Thu, 18 Jan 2024 11:37:29 +0000
+Message-ID: <281759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281717#issuecomment-1898311440
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281759
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281717` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 
-  1 package failed to build:
+## Description of changes
+Diff: https://github.com/docker/compose/compare/v2.24.0...v2.24.2
 
-- jackett
+## Things done
 
-  114 packages built:
-
-- ArchiSteamFarm
-- BeatSaberModManager
-- alttpr-opentracker
-- audiobookshelf
-- avalonia-ilspy
-- bililiverecorder
-- boogie (dotnetPackages.Boogie)
-- btcpayserver
-- btcpayserver-altcoins
-- csharp-ls
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore (dotnet-aspnetcore_6 ,dotnetCorePackages.aspnetcore_6_0)
-- dotnet-aspnetcore_7 (dotnetCorePackages.aspnetcore_7_0)
-- dotnet-aspnetcore_8 (dotnetCorePackages.aspnetcore_8_0)
-- dotnet-runtime (dotnet-runtime_6 ,dotnetCorePackages.runtime_6_0)
-- dotnet-runtime_7 (dotnetCorePackages.runtime_7_0)
-- dotnet-runtime_8 (dotnetCorePackages.runtime_8_0)
-- dotnet-sdk (dotnet-sdk_6 ,dotnetCorePackages.sdk_6_0)
-- dotnet-sdk_7 (dotnetCorePackages.sdk_7_0)
-- dotnet-sdk_8 (dotnetCorePackages.sdk_8_0)
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- git-credential-manager
-- github-runner
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jellyfin
-- jetbrains.rider
-- kavita
-- libation
-- lidarr
-- marksman
-- mqttmultimeter
-- msbuild
-- nbxplorer
-- netcoredbg
-- networkminer
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pbm
-- pinta
-- pocket-updater-utility
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- python310Packages.clr-loader
-- python310Packages.clr-loader.dist
-- python310Packages.fastai
-- python310Packages.fastai.dist
-- python310Packages.pythonnet
-- python310Packages.pythonnet.dist
-- python310Packages.spacy
-- python310Packages.spacy-lookups-data
-- python310Packages.spacy-lookups-data.dist
-- python310Packages.spacy-transformers
-- python310Packages.spacy-transformers.dist
-- python310Packages.spacy.dist
-- python310Packages.textacy
-- python310Packages.textacy.dist
-- python310Packages.textnets
-- python310Packages.textnets.dist
-- python310Packages.weasel
-- python310Packages.weasel.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- radarr
-- readarr
-- roslyn
-- ryujinx
-- scarab
-- slskd
-- space-station-14-launcher
-- tone
-- vintagestory
-- wasabibackend
-- xivlauncher
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-I can't successfully build `jackett` on release-23.11 on my machine either so I assume this is just flakiness/impure.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281759
+base-commit: df318b860bdcecf0d2fed6443eb2f4f87ee10865

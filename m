@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuleap-cli: init at 1.0.0
-Date: Wed, 17 Jan 2024 22:47:57 +0000
-Message-ID: <279794.merged.1705531677@nixpkgs.nixlore.dev>
-In-Reply-To: <279794@nixpkgs.nixlore.dev>
-References: <279794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-25 -> 7.1.1-26
+Date: Thu, 18 Jan 2024 01:56:00 +0000
+Message-ID: <279687.c1897638888@nixpkgs.nixlore.dev>
+In-Reply-To: <279687@nixpkgs.nixlore.dev>
+References: <279687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279794
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279687#issuecomment-1897638888
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301f4bfbd7c7d5a7cec710f91506c6eda4d32f94.
+I'll merge anyway, those failures can be fixed in staging-next.

@@ -1,40 +1,43 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Enable enforcement of `pkgs/by-name` for new packages (by updating the pinned version)
-Date: Thu, 18 Jan 2024 17:54:27 +0000
-Message-ID: <281835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixpkgs-check-by-name/scripts: Use local Nixpkgs for dependencies
+Date: Thu, 18 Jan 2024 17:54:28 +0000
+Message-ID: <281835.patch.0259a8b94d2a@nixpkgs.nixlore.dev>
+In-Reply-To: <281835@nixpkgs.nixlore.dev>
+References: <281835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281835/commits/0259a8b94d2ae450b59f3ef99151c1c25de81629
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Context
-
-This is the final follow-up to https://github.com/NixOS/nixpkgs/pull/275539, which has much more context. At the time of that PR, the changes were supposed to be automatically used in the next channel update, but after discovering a problem (https://github.com/NixOS/nixpkgs/pull/281390), I quickly changed how this works in https://github.com/NixOS/nixpkgs/pull/281374: Now one needs to manually update the pinned version of the tooling before it ends up getting used in CI.
-
-## Description of changes
-
-This is the first PR that updates the pinned tooling. This is done by running `update-pinned-tool.sh`.
-
-Immediately following the merge of this PR, all CI runs against `master` will start to enforce `pkgs/by-name` for new packages.
-
-Note that CI will test the new tooling right inside this PR itself as well, so if CI is green, this should be good to merge.
-
-## Things done
-- Confirmed that CI for this very PR uses the new tooling and succeeds
-  - https://github.com/NixOS/nixpkgs/actions/runs/7574031596/job/20627512813?pr=281835
-- Checked that PRs adding new packages not to `pkgs/by-name` fail:
-  - https://github.com/tweag/nixpkgs/pull/82
-
+Especially needed because NIX_PATH is set to something custom in the
+nix-shell of nixpkgs-check-by-name
 ---
+ pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh          | 2 +-
+ pkgs/test/nixpkgs-check-by-name/scripts/update-pinned-tool.sh | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281835
-base-commit: 3df632c2fba47c5d477f498b02add5c7aa2126f3
+diff --git a/pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh b/pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh
+index 46cbd5e858e2..1dd52293cc7e 100755
+--- a/pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh
++++ b/pkgs/test/nixpkgs-check-by-name/scripts/run-local.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p jq
++#!nix-shell -i bash -p jq -I nixpkgs=../../../..
+ 
+ set -o pipefail -o errexit -o nounset
+ 
+diff --git a/pkgs/test/nixpkgs-check-by-name/scripts/update-pinned-tool.sh b/pkgs/test/nixpkgs-check-by-name/scripts/update-pinned-tool.sh
+index dbc6e91df08a..b2bc629e8660 100755
+--- a/pkgs/test/nixpkgs-check-by-name/scripts/update-pinned-tool.sh
++++ b/pkgs/test/nixpkgs-check-by-name/scripts/update-pinned-tool.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p jq
++#!nix-shell -i bash -p jq -I nixpkgs=../../../..
+ 
+ set -o pipefail -o errexit -o nounset
+ 

@@ -1,15 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "bmanuel" <bmanuel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gwe: add reactivex dependency
-Date: Thu, 18 Jan 2024 23:07:09 +0000
-Message-ID: <281215.merged.1705619229@nixpkgs.nixlore.dev>
-In-Reply-To: <281215@nixpkgs.nixlore.dev>
-References: <281215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kanata: add support for darwin platforms
+Date: Thu, 18 Jan 2024 23:12:47 +0000
+Message-ID: <281437.rc1458071852@nixpkgs.nixlore.dev>
+In-Reply-To: <281437.rc1458053619@nixpkgs.nixlore.dev>
+References: <281437@nixpkgs.nixlore.dev> <281437.rc1458053619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281215
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281437#discussion_r1458071852
+X-GitHub-Login: bmanuel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e68f8bdc9a8fa513acc12ab8f8d1f8ce023fae8.
+> diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+> @@ -28,7 +37,7 @@ rustPlatform.buildRustPackage rec {
+>      homepage = "https://github.com/jtroo/kanata";
+>      license = licenses.lgpl3Only;
+>      maintainers = with maintainers; [ linj ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.all;
+
+I intended to only add darwin support since I don't have any way to test that windows can actually build the package. I am happy to leave `platforms.all`, but I don't want to increase the support burden if it will be completely untested.

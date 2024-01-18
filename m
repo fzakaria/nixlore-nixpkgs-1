@@ -1,17 +1,17 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "dae: 0.4.0 -> 0.5.0"
-Date: Thu, 18 Jan 2024 10:20:02 +0000
-Message-ID: <281740.r1829342076@nixpkgs.nixlore.dev>
-In-Reply-To: <281740@nixpkgs.nixlore.dev>
-References: <281740@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg: enable vulkan video by default
+Date: Thu, 18 Jan 2024 10:20:51 +0000
+Message-ID: <281631.c1898195432@nixpkgs.nixlore.dev>
+In-Reply-To: <281631@nixpkgs.nixlore.dev>
+References: <281631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281740#pullrequestreview-1829342076
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281631#issuecomment-1898195432
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Same error for all.
 
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+Then I am not sure about what's causing it, that's the exact same error I receive when using ffmpeg 6.1 instead of ffmpeg-full 6.1.

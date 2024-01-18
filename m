@@ -1,38 +1,29 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python310Packages.matplotlib: remove oldest-supported-numpy
-Date: Thu, 18 Jan 2024 17:38:05 +0000
-Message-ID: <281828.patch.0d9a06c96eec@nixpkgs.nixlore.dev>
-In-Reply-To: <281828@nixpkgs.nixlore.dev>
-References: <281828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fsharp: update vscode and cli tools
+Date: Thu, 18 Jan 2024 17:38:06 +0000
+Message-ID: <281807.rc1457783699@nixpkgs.nixlore.dev>
+In-Reply-To: <281807.patch.5cfa0492b757@nixpkgs.nixlore.dev>
+References: <281807@nixpkgs.nixlore.dev> <281807.patch.5cfa0492b757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/0d9a06c96eec03d1ec02be02409636ade1f0fa14
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281807#discussion_r1457783699
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matplotlib/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
+> @@ -5,13 +5,13 @@ let
+> [...]
+> +  version = "0.69.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "fsharp";
+>      repo = "FsAutoComplete";
+>      rev = "v${version}";
+> -    sha256 = "sha256-wAPTJXD2CxZQA2EG4rQCM9v3dIu6hn3q23K7Vv9wkAk=";
+> +    sha256 = "sha256-o0aR4yRzRb3y8vARuhP7JnBQ72XBX0whfpC51b2cqF0=";
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 6070b32575c0..ac47a507ba29 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -9,7 +9,6 @@
- # https://github.com/matplotlib/matplotlib/blob/main/doc/devel/dependencies.rst
- # build-system
- , certifi
--, oldest-supported-numpy
- , pkg-config
- , pybind11
- , setuptools
-@@ -114,7 +113,6 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     certifi
-     numpy
--    oldest-supported-numpy # TODO remove after updating to 3.8.0
-     pkg-config
-     pybind11
-     setuptools
+```suggestion
+    hash = "sha256-o0aR4yRzRb3y8vARuhP7JnBQ72XBX0whfpC51b2cqF0=";
+```

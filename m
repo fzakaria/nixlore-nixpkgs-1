@@ -1,15 +1,17 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave: add gtk4
-Date: Thu, 18 Jan 2024 07:21:55 +0000
-Message-ID: <277391.c1897934816@nixpkgs.nixlore.dev>
-In-Reply-To: <277391@nixpkgs.nixlore.dev>
-References: <277391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lite-xl: 2.1.1 -> 2.1.3
+Date: Thu, 18 Jan 2024 09:31:03 +0000
+Message-ID: <277493.c1898111797@nixpkgs.nixlore.dev>
+In-Reply-To: <277493@nixpkgs.nixlore.dev>
+References: <277493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277391#issuecomment-1897934816
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277493#issuecomment-1898111797
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with merging the PR as is, since it is adding a new feature that is needed by some users.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3292

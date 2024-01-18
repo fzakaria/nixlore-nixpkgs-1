@@ -1,24 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Thu, 18 Jan 2024 17:43:10 +0000
-Message-ID: <280039.r1830252241@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 17:46:59 +0000
+Message-ID: <280039.merged.1705600019@nixpkgs.nixlore.dev>
 In-Reply-To: <280039@nixpkgs.nixlore.dev>
 References: <280039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039#pullrequestreview-1830252241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-Result of `nixpkgs-review pr 280039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- poptracker
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 3df632c2fba47c5d477f498b02add5c7aa2126f3.

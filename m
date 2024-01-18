@@ -1,31 +1,40 @@
-From: "Airradda" <git@airradda.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: enable text-to-speech by default
-Date: Thu, 18 Jan 2024 17:51:35 +0000
-Message-ID: <281834.patch.0eae86b744f2@nixpkgs.nixlore.dev>
-In-Reply-To: <281834@nixpkgs.nixlore.dev>
-References: <281834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Enable enforcement of `pkgs/by-name` for new packages (by updating the pinned version)
+Date: Thu, 18 Jan 2024 17:54:27 +0000
+Message-ID: <281835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281834/commits/0eae86b744f274a19f99d2ced5a0500153b1a0f0
-X-GitHub-Login: Airradda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281835
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/linux.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Context
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/linux.nix b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-index ce94764ed9b1..1d7a64b892a0 100644
---- a/pkgs/applications/networking/instant-messengers/discord/linux.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/linux.nix
-@@ -11,7 +11,7 @@
- , branch
- , withOpenASAR ? false, openasar
- , withVencord ? false, vencord
--, withTTS ? false }:
-+, withTTS ? true }:
- 
- let
-   disableBreakingUpdates = runCommand "disable-breaking-updates.py"
+This is the final follow-up to https://github.com/NixOS/nixpkgs/pull/275539, which has much more context. At the time of that PR, the changes were supposed to be automatically used in the next channel update, but after discovering a problem (https://github.com/NixOS/nixpkgs/pull/281390), I quickly changed how this works in https://github.com/NixOS/nixpkgs/pull/281374: Now one needs to manually update the pinned version of the tooling before it ends up getting used in CI.
+
+## Description of changes
+
+This is the first PR that updates the pinned tooling. This is done by running `update-pinned-tool.sh`.
+
+Immediately following the merge of this PR, all CI runs against `master` will start to enforce `pkgs/by-name` for new packages.
+
+Note that CI will test the new tooling right inside this PR itself as well, so if CI is green, this should be good to merge.
+
+## Things done
+- Confirmed that CI for this very PR uses the new tooling and succeeds
+  - https://github.com/NixOS/nixpkgs/actions/runs/7574031596/job/20627512813?pr=281835
+- Checked that PRs adding new packages not to `pkgs/by-name` fail:
+  - https://github.com/tweag/nixpkgs/pull/82
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281835
+base-commit: 3df632c2fba47c5d477f498b02add5c7aa2126f3

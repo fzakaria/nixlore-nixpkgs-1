@@ -1,20 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] release-small: drop grub (grub1) and kvm
-Date: Thu, 18 Jan 2024 18:11:35 +0000
-Message-ID: <281837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] release-small: drop grub (grub1)
+Date: Thu, 18 Jan 2024 18:11:36 +0000
+Message-ID: <281837.patch.dcd3d2dbeac4@nixpkgs.nixlore.dev>
+In-Reply-To: <281837@nixpkgs.nixlore.dev>
+References: <281837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281837/commits/dcd3d2dbeac471138b67cf9f1996d4b4df7a5f1c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #281400.
+grub1 was removed after not being maintained upstream for a decade
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b48ce9aaebbe987316ab5a87eb7d13b1ce157635)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281837
-base-commit: 8ae7c0e4333357288dc0ce3b6ae2c1685bf11fe0
+ pkgs/top-level/release-small.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
+index a8ef5bc49667..3141c5ebb250 100644
+--- a/pkgs/top-level/release-small.nix
++++ b/pkgs/top-level/release-small.nix
+@@ -54,7 +54,6 @@ with import ./release-lib.nix { inherit supportedSystems nixpkgsArgs; };
+   gnused = all;
+   gnutar = all;
+   gnutls = linux;
+-  grub = linux;
+   grub2 = linux;
+   guile = linux;  # tests fail on Cygwin
+   gzip = all;

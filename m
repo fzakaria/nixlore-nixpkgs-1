@@ -1,49 +1,69 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fahclient: 8.1.18 -> 8.3.1
-Date: Thu, 18 Jan 2024 17:39:56 +0000
-Message-ID: <281830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fahclient: 8.1.18 -> 8.3.1
+Date: Thu, 18 Jan 2024 17:39:57 +0000
+Message-ID: <281830.patch.e655eb33b2e8@nixpkgs.nixlore.dev>
+In-Reply-To: <281830@nixpkgs.nixlore.dev>
+References: <281830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281830/commits/e655eb33b2e83aebf39b30535e8990e45e27588b
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-fixes https://github.com/NixOS/nixpkgs/issues/281698
-
 ---
+ .../science/misc/foldingathome/client.nix      | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281830
-base-commit: 37c764638b12415096dd361d878fd409d8dac599
+diff --git a/pkgs/applications/science/misc/foldingathome/client.nix b/pkgs/applications/science/misc/foldingathome/client.nix
+index f61fe5b01857..2a1fa25f2c37 100644
+--- a/pkgs/applications/science/misc/foldingathome/client.nix
++++ b/pkgs/applications/science/misc/foldingathome/client.nix
+@@ -8,13 +8,13 @@
+ , extraPkgs ? [ ]
+ }:
+ let
+-  version = "8.1.18";
++  version = "8.3.1";
+ 
+   cbangSrc = fetchFromGitHub {
+     owner = "cauldrondevelopmentllc";
+     repo = "cbang";
+     rev = "bastet-v${version}";
+-    hash = "sha256-G0rknVmZiyC4sRTOowFjf7EQ5peGf+HLPPcLWXXFlX4=";
++    hash = "sha256-cuyfJG5aDJ6e2SllxwKTViG0j8FWHvjcTaaBBtkgEdU=";
+   };
+ 
+   fah-client = stdenv.mkDerivation {
+@@ -25,7 +25,7 @@ let
+       owner = "FoldingAtHome";
+       repo = "fah-client-bastet";
+       rev = "v${version}";
+-      hash = "sha256-IgT/5NqCwN8N8OObjtASuT4IRb2EN4bdixxUdjiyddI=";
++      hash = "sha256-Ztc2im4Xmk8f6GotGRgA5zDkcyQFnodUvroJVl+ApT4=";
+     };
+ 
+     nativeBuildInputs = [ scons ];
+@@ -45,14 +45,16 @@ let
+     installPhase = ''
+       runHook preInstall
+ 
+-      mkdir -p $out/{bin,share/applications,share/feh-client}
++      mkdir -p $out/{bin,share/feh-client}
+ 
+       cp fah-client $out/bin/fah-client
+ 
+-      cp install/lin/fah-client.desktop $out/share/applications/
+-      cp -r images $out/share/feh-client/
+-
+-      sed -e "s|Icon=.*|Icon=$out/share/feh-client/images/fahlogo.png|g" -i $out/share/applications/fah-client.desktop
++      mkdir -p $out/share/applications
++      cp install/lin/fah-client.desktop.in $out/share/applications/fah-client.desktop
++      sed \
++        -e "s|Icon=.*|Icon=$out/share/feh-client/images/fahlogo.png|g" \
++        -e "s|%(PACKAGE_URL)s|https://github.com/FoldingAtHome/fah-client-bastet|g" \
++        -i $out/share/applications/fah-client.desktop
+ 
+       runHook postInstall
+     '';

@@ -1,27 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trueseeing: fix build
-Date: Thu, 18 Jan 2024 18:15:15 +0000
-Message-ID: <281455.rc1457821660@nixpkgs.nixlore.dev>
-In-Reply-To: <281455.rc1455500497@nixpkgs.nixlore.dev>
-References: <281455@nixpkgs.nixlore.dev> <281455.rc1455500497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] feh: 3.10.1 -> 3.10.2
+Date: Thu, 18 Jan 2024 18:16:06 +0000
+Message-ID: <281433.r1830306031@nixpkgs.nixlore.dev>
+In-Reply-To: <281433@nixpkgs.nixlore.dev>
+References: <281433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281455#discussion_r1457821660
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281433#pullrequestreview-1830306031
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/trueseeing/default.nix b/pkgs/tools/security/trueseeing/default.nix
-> @@ -15,22 +15,20 @@ python3.pkgs.buildPythonApplication rec {
-> [...]
->    propagatedBuildInputs = with python3.pkgs; [
->      attrs
-> -    ipython
->      jinja2
->      lxml
->      pypubsub
->      pyyaml
-> +    termcolor
+Approved.
 
-I will ask for a new release then, if that's possible, if not then, we'll leave it as that.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

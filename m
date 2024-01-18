@@ -1,32 +1,15 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/vaultwarden: add example value for backupDir
-Date: Thu, 18 Jan 2024 01:05:49 +0000
-Message-ID: <281664.patch.8f1bd4691b1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] Merge pull request #279643 from NixOS/backport-279614-to-release-23.11
+Date: Thu, 18 Jan 2024 01:05:50 +0000
+Message-ID: <281664.patch.12736b8e0a90@nixpkgs.nixlore.dev>
 In-Reply-To: <281664@nixpkgs.nixlore.dev>
 References: <281664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/8f1bd4691b1a251df1c5157afcf01fddf9dfe773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/12736b8e0a90e5f69051007d8a244137577885f4
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 4f70c901dc13c1b066e04ce9d3a02ee52fe83dda)
----
- nixos/modules/services/security/vaultwarden/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
-index 1531b79c4479..6c4a4df6b66d 100644
---- a/nixos/modules/services/security/vaultwarden/default.nix
-+++ b/nixos/modules/services/security/vaultwarden/default.nix
-@@ -55,6 +55,7 @@ in {
-       description = lib.mdDoc ''
-         The directory under which vaultwarden will backup its persistent data.
-       '';
-+      example = "/var/backup/vaultwarden";
-     };
- 
-     config = mkOption {
+[nixlore: commit 12736b8e0a90e5f69051007d8a244137577885f4 is a merge and has no patch of its own.]

@@ -1,17 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: clean-up post `stdenvAdapters.useLibsFrom: init`
-Date: Thu, 18 Jan 2024 14:38:42 +0000
-Message-ID: <281750.rc1457536062@nixpkgs.nixlore.dev>
-In-Reply-To: <281750.patch.e515cf0d08a7@nixpkgs.nixlore.dev>
-References: <281750@nixpkgs.nixlore.dev> <281750.patch.e515cf0d08a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] garage_0_8: 0.8.4 -> 0.8.5, garage_0_9: 0.9.0 -> 0.9.1
+Date: Thu, 18 Jan 2024 14:39:11 +0000
+Message-ID: <281572.r1829838875@nixpkgs.nixlore.dev>
+In-Reply-To: <281572@nixpkgs.nixlore.dev>
+References: <281572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281750#discussion_r1457536062
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281572#pullrequestreview-1829838875
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+Approved.
 
-The question regarding https://github.com/NixOS/nixpkgs/blob/2589d8b825ce9d2e4456b038b18bc4ea780d1ad3/pkgs/stdenv/adapters.nix#L244-L246 is "do cc-wrappers compose"? In the current form, `useLibsFrom pkgs.stdenv pkgsStatic.gcc11Stdenv` is going to discard all of the flags related to static linkage I'm pretty sure
+LGTM, merging in two days.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

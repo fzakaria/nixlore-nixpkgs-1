@@ -1,25 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Thu, 18 Jan 2024 05:22:41 +0000
-Message-ID: <281490.rc1456913332@nixpkgs.nixlore.dev>
-In-Reply-To: <281490.rc1456765692@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev> <281490.rc1456765692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.119 -> 2.4.120
+Date: Thu, 18 Jan 2024 06:03:36 +0000
+Message-ID: <281224.merged.1705557816@nixpkgs.nixlore.dev>
+In-Reply-To: <281224@nixpkgs.nixlore.dev>
+References: <281224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1456913332
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281224
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -384,7 +384,9 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
->  * `meta.license` must be set and match the upstream license.
->    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
->    * If in doubt, try to contact the upstream developers for clarification.
-> -* `meta.mainProgram` must be set when appropriate.
-> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`.
-> +  * Packages like `e2fsprogs` that have multiple executables, none of which can be considered the main program, should not set `meta.mainProgram`.
-> +  * Always use a hardcoded string (don't use `pname`, for example).
-
-Looks good, thanks!
+Merged into staging as 6121ba4db52d5d582bcd9bb7609349d69220f74d.

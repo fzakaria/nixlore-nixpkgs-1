@@ -1,43 +1,41 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python311Packages.cfn-lint: 0.83.3 -> 0.84.0
-Date: Thu, 18 Jan 2024 15:02:34 +0000
-Message-ID: <281799.patch.092085c8640c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python311Packages.aiobotocore: 2.8.0 -> 2.9.1
+Date: Thu, 18 Jan 2024 15:02:35 +0000
+Message-ID: <281799.patch.4f68e9b144ad@nixpkgs.nixlore.dev>
 In-Reply-To: <281799@nixpkgs.nixlore.dev>
 References: <281799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/092085c8640c7a0de6d4a09809d641b59e7129cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/4f68e9b144adadf2e8537ec86b4d96788a61f849
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws-cloudformation/cfn-lint/compare/v0.83.3...v0.84.0
+https://github.com/aio-libs/aiobotocore/compare/2.8.0...2.9.1
 ---
- pkgs/development/python-modules/cfn-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index 98f8208335e9..c98715f9ab02 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -20,16 +20,16 @@
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index 006bd358d7c2..9b8609c435af 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "0.83.3";
-+  version = "0.84.0";
+   pname = "aiobotocore";
+-  version = "2.8.0";
++  version = "2.9.1";
    format = "setuptools";
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = "cfn-lint";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0NHD8P+lKsrsEX/ypUS5dIwHOLudQcqkH8zG5RxANxE=";
-+    hash = "sha256-N1bMJdPgl3Ohe4MhmFB5KH2FK4Vp2jB0RUscLFDvi2k=";
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-mVG3dCz9DnExteUFhvTGjZu81E0KbrObP3OX0w/OVzU=";
++    hash = "sha256-cODdmP/O24fNIugzl4AYdf3g4Gzwx3JseYKbZKgEPbc=";
    };
  
-   propagatedBuildInputs = [
+   # Relax version constraints: aiobotocore works with newer botocore versions

@@ -1,60 +1,51 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: add html files
-Date: Thu, 18 Jan 2024 18:54:44 +0000
-Message-ID: <281844.patch.2ba745fc9bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <281844@nixpkgs.nixlore.dev>
-References: <281844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/moonraker: don't warn about harmless update_manager settings
+Date: Thu, 18 Jan 2024 18:55:49 +0000
+Message-ID: <281845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281844/commits/2ba745fc9bb93d706239e5f247b899a800662e6f
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281845
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/syncthing/default.nix            | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+The only setting we care to warn about is `enable_system_updates`,
+there's no reason to issue warnings when folks set, for example,
+`enable_auto_refresh`.
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 99d2f65bf14c..3b795004c1b8 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -7,6 +7,7 @@
- , fetchFromGitHub
- , nixosTests
- , autoSignDarwinBinariesHook
-+, brotli
- }:
- 
- let
-@@ -24,7 +25,9 @@ let
- 
-       vendorHash = "sha256-xVSSFFTqU7jww8YTeXKfa3096c2FmEgkcXvuqFHb12E=";
- 
--      nativeBuildInputs = lib.optionals stdenv.isDarwin [
-+      outputs = [ "out" "data" ];
-+
-+      nativeBuildInputs = [ brotli ] ++ lib.optionals stdenv.isDarwin [
-         # Recent versions of macOS seem to require binaries to be signed when
-         # run from Launch Agents/Daemons, even on x86 devices where it has a
-         # more lax code signing policy compared to Apple Silicon. So just sign
-@@ -52,6 +55,18 @@ let
-       installPhase = ''
-         runHook preInstall
-         install -Dm755 ${target} $out/bin/${target}
-+        mkdir -p $data/share/syncthing/html
-+        cp -r ./gui/default/{assets,syncthing,vendor,index.html,modal.html} $data/share/syncthing/html
-+        mkdir -p $data/share/syncthing/html/theme-assets/{black,dark,light}/assets/css
-+        cp ./gui/black/assets/css/theme.css $data/share/syncthing/html/theme-assets/black/assets/css
-+        cp ./gui/dark/assets/css/theme.css $data/share/syncthing/html/theme-assets/dark/assets/css
-+        cp ./gui/light/assets/css/theme.css $data/share/syncthing/html/theme-assets/light/assets/css
-+        # Remove execute permissions
-+        find -L $data/share/syncthing/html -type f ! -perm 4440 -print0 | xargs -0 -r chmod 444
-+        # Create static gzip and brotli files
-+        find -L $data/share/syncthing/html -type f -regextype posix-extended -iregex '.*\.(css|eot|html|js|json|svg|ttf)' \
-+          -exec gzip --best --keep --force {} ';' \
-+          -exec brotli --best --keep --no-copy-stat {} ';'
-         runHook postInstall
-       '';
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281845
+base-commit: e7e340913b8126da9188829e020b451dd2c5c981

@@ -1,58 +1,81 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] obs-studio-plugins.obs-ndi: Fix build
-Date: Thu, 18 Jan 2024 11:59:09 +0000
-Message-ID: <281763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Update patch
+Date: Thu, 18 Jan 2024 11:59:10 +0000
+Message-ID: <281763.patch.7d52d4d6aca4@nixpkgs.nixlore.dev>
+In-Reply-To: <281763@nixpkgs.nixlore.dev>
+References: <281763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281763/commits/7d52d4d6aca48c94a396164e1c3e3678f2be9333
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The package `obs-studio-plugins.obs-ndi` is currently broken as there have been major changes upstream and I forgot to update the patch when updating the package.
-
-This build is on top of https://github.com/NixOS/nixpkgs/pull/272073 which is not merged yet.
-
-To test this I did:
-
-- merge https://github.com/NixOS/nixpkgs/pull/272073 into a local branch
-- merge this PR into the branch
-- Build obs with: `nix-build --expr 'with import ./. {}; wrapOBS { plugins = [ obs-studio-plugins.obs-ndi ]; }'`
-- Ran obs with plugin and added a source
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../obs-studio/plugins/obs-ndi/default.nix    |  6 ++--
+ .../plugins/obs-ndi/hardcode-ndi-path.patch   | 31 +++++++++----------
+ 2 files changed, 17 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281763
-base-commit: c0733e0dc69c142423e067cd5b09940f261a2e14
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
+index 2b1349aad0c3..458cbe2d93ce 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/obs-ndi/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "Palakis";
+     repo = "obs-ndi";
+-    rev = "dummy-tag-${version}";
++    rev = version;
+     sha256 = "sha256-ugAMSTXbbIZ61oWvoggVJ5kZEgp/waEcWt89AISrSdE=";
+   };
+ 
+@@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    # Add path (variable added in hardcode-ndi-path.patch)
+-    sed -i -e s,@NDI@,${ndi},g src/obs-ndi.cpp
++    # Add path (variable added in hardcode-ndi-path.patch
++    sed -i -e s,@NDI@,${ndi},g src/plugin-main.cpp
+ 
+     # Replace bundled NDI SDK with the upstream version
+     # (This fixes soname issues)
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-ndi/hardcode-ndi-path.patch b/pkgs/applications/video/obs-studio/plugins/obs-ndi/hardcode-ndi-path.patch
+index 03b54473bb8b..519b246b5aac 100644
+--- a/pkgs/applications/video/obs-studio/plugins/obs-ndi/hardcode-ndi-path.patch
++++ b/pkgs/applications/video/obs-studio/plugins/obs-ndi/hardcode-ndi-path.patch
+@@ -1,19 +1,16 @@
+-diff --git a/src/obs-ndi.cpp b/src/obs-ndi.cpp
+-index 1a8aeb3..9a36ea9 100644
+---- a/src/obs-ndi.cpp
+-+++ b/src/obs-ndi.cpp
+-@@ -132,13 +132,7 @@ const NDIlib_v5 *load_ndilib()
+- 	const char *redistFolder = std::getenv(NDILIB_REDIST_FOLDER);
+- 	if (redistFolder)
+- 		libraryLocations.push_back(redistFolder);
++diff --git a/src/plugin-main.cpp b/src/plugin-main.cpp
++index 0d94add..617af73 100644
++--- a/src/plugin-main.cpp
+++++ b/src/plugin-main.cpp
++@@ -244,10 +244,7 @@ const NDIlib_v4 *load_ndilib()
++ 	if (!path.isEmpty()) {
++ 		locations << path;
++ 	}
+ -#if defined(__linux__) || defined(__APPLE__)
+--	libraryLocations.push_back("/usr/lib");
+--	libraryLocations.push_back("/usr/lib64");
+--	libraryLocations.push_back("/usr/lib/x86_64-linux-gnu");
+--	libraryLocations.push_back("/usr/local/lib");
+--	libraryLocations.push_back("/usr/local/lib64");
++-	locations << "/usr/lib";
++-	locations << "/usr/local/lib";
+ -#endif
+-+	libraryLocations.push_back("@NDI@/lib");
+- 
+- 	for (std::string path : libraryLocations) {
+- 		blog(LOG_DEBUG, "[load_ndilib] Trying library path: '%s'", path.c_str());
+++	locations << "@NDI@/lib"
++ 	for (QString location : locations) {
++ 		path = QDir::cleanPath(
++ 			QDir(location).absoluteFilePath(NDILIB_LIBRARY_NAME));

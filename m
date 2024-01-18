@@ -1,24 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos-rebuild: add lib to repl to make debugging even easier
-Date: Thu, 18 Jan 2024 14:40:47 +0000
-Message-ID: <279170.c1898608578@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 14:59:05 +0000
+Message-ID: <279170.c1898642352@nixpkgs.nixlore.dev>
 In-Reply-To: <279170@nixpkgs.nixlore.dev>
 References: <279170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170#issuecomment-1898608578
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170#issuecomment-1898642352
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vm tests seem to fail :/
+Looks like it's on the edge of fitting within the allocated size. It passed on arm.
 
-```
-error processing entry /build/root/nix/store/sz011gslhakpyd8jykijq15hqyrwfav7-rustc-1.75.0-doc, aborting
-error processing entry /build/root/nix/store, aborting
-error processing entry /build/root/nix, aborting
-[   78.089026] reboot: Restarting system
-ERROR: cptofs failed. diskSize might be too small for closure.
-error: builder for '/nix/store/wl87n285zf8mn7d00v2pg49xhczvvvjz-nixos-disk-image.drv' failed with exit code 1;
-```
+The build does pull in all of its dependencies, to make sure it can build a fresh configuration in Nix in the VM, so that might explain a large need.
+Might be worth checking that the NixOS runtime closure is kinda ok, but other than that we should just increase the disk allocation.

@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poptracker: init at 0.25.7
-Date: Thu, 18 Jan 2024 17:46:59 +0000
-Message-ID: <280039.merged.1705600019@nixpkgs.nixlore.dev>
-In-Reply-To: <280039@nixpkgs.nixlore.dev>
-References: <280039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-for-go: init at `unstable-2023-09-06`
+Date: Thu, 18 Jan 2024 18:01:00 +0000
+Message-ID: <279800.r1830282622@nixpkgs.nixlore.dev>
+In-Reply-To: <279800@nixpkgs.nixlore.dev>
+References: <279800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280039
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279800#pullrequestreview-1830282622
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3df632c2fba47c5d477f498b02add5c7aa2126f3.
+Approved.
+
+Reviewed-by: malt3 <malt3@users.noreply.github.com>

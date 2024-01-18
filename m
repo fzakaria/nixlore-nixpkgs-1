@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Michael Brunner" <michaelbrunn3r@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] oreo-cursors-plus: init at unstable-2023-06-05
-Date: Thu, 18 Jan 2024 18:26:44 +0000
-Message-ID: <281838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add michaelBrunner
+Date: Thu, 18 Jan 2024 18:26:45 +0000
+Message-ID: <281838.patch.89f8d38897f2@nixpkgs.nixlore.dev>
+In-Reply-To: <281838@nixpkgs.nixlore.dev>
+References: <281838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281838/commits/89f8d38897f27faedb1d2034a7013bc595b37c3f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #258995.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a06b7a48f0db58748e6efdfc816d89618557bfe7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281838
-base-commit: 8ae7c0e4333357288dc0ce3b6ae2c1685bf11fe0
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 82f292d7ccc2..2bc69632b25d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11734,6 +11734,12 @@
+     github = "michaelBelsanti";
+     githubId = 62124625;
+   };
++  michaelBrunner = {
++    email = "michael.brunn3r@gmail.com";
++    name = "Michael Brunner";
++    github = "MichaelBrunn3r";
++    githubId = 19626539;
++  };
+   michaelCTS = {
+     email = "michael.vogel@cts.co";
+     name = "Michael Vogel";

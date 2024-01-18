@@ -1,74 +1,17 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 1848->1892; add static build mode
-Date: Thu, 18 Jan 2024 16:19:00 +0000
-Message-ID: <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
+Date: Thu, 18 Jan 2024 16:21:59 +0000
+Message-ID: <281812.c1898803109@nixpkgs.nixlore.dev>
 In-Reply-To: <281812@nixpkgs.nixlore.dev>
 References: <281812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812/commits/aaa2d4b7387c3965d2a8c9060257a51ef13da163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#issuecomment-1898803109
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 379673740aee..637fbc3435cc 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -19,6 +19,8 @@
- , openblas
- , pkg-config
- , metalSupport ? stdenv.isDarwin && stdenv.isAarch64 && !openclSupport
-+, patchelf
-+, static ? true # if false will build the shared objects as well
- }:
- 
- let
-@@ -29,13 +31,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "1848";
-+  version = "1892";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-KuomiKU9c06Ux/ZcqctFdPQykGtjDzArN+tElPJVQ60=";
-+    hash = "sha256-FNyl8bR0rg6cixcqidqzk9rG62+CI/0BNvzHuUkBq1E=";
-   };
- 
-   postPatch = ''
-@@ -105,15 +107,26 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals blasSupport [
-     "-DLLAMA_BLAS=ON"
-     "-DLLAMA_BLAS_VENDOR=OpenBLAS"
-+  ]
-+  ++ lib.optionals (!static) [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-   ];
- 
-   installPhase = ''
-     runHook preInstall
- 
-     mkdir -p $out/bin
-+    ${lib.optionalString (!static) ''
-+      mkdir $out/lib
-+      cp libggml_shared.so $out/lib
-+      cp libllama.so $out/lib
-+    ''}
- 
-     for f in bin/*; do
-       test -x "$f" || continue
-+      ${lib.optionalString (!static) ''
-+        ${patchelf}/bin/patchelf "$f" --set-rpath "$out/lib"
-+      ''}
-       cp "$f" $out/bin/llama-cpp-"$(basename "$f")"
-     done
- 
+@SomeoneSerge just in case you have time / an idea about how to include the .so files in the final build.
+here is where ollama relies on .so files
+https://github.com/jmorganca/ollama/blob/main/llm/payload_linux.go#L7

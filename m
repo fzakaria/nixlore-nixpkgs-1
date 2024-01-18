@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
-Date: Thu, 18 Jan 2024 22:05:01 +0000
-Message-ID: <281858.c1899295722@nixpkgs.nixlore.dev>
-In-Reply-To: <281858@nixpkgs.nixlore.dev>
-References: <281858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
+Date: Thu, 18 Jan 2024 22:10:45 +0000
+Message-ID: <281812.rc1458029290@nixpkgs.nixlore.dev>
+In-Reply-To: <281812.rc1458017593@nixpkgs.nixlore.dev>
+References: <281812@nixpkgs.nixlore.dev> <281812.rc1458017593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899295722
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1458029290
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that this will help connect in conveniently if the `networking = ...` is commented out; but of course the test requires that networking setup.
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+
+Also, this really looks like something they better not be doing. Usually, pkg-config is a decent compromise. Opinion: we should add .pc exports in llama.cpp upstream (ping me if you open a PR), and we should open a pr to ollama, switching from go:embed to the pkg-config stuff so they don't hard-code any paths

@@ -1,25 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Thu, 18 Jan 2024 14:43:14 +0000
-Message-ID: <281576.rc1457542377@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457452376@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457452376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-mode: Add option to compile with plist support
+Date: Thu, 18 Jan 2024 14:45:05 +0000
+Message-ID: <281707.r1829852615@nixpkgs.nixlore.dev>
+In-Reply-To: <281707@nixpkgs.nixlore.dev>
+References: <281707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457542377
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281707#pullrequestreview-1829852615
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-> @@ -45,10 +45,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
->  
->    nativeBuildInputs = [ cmake ] ++ lib.optionals blasSupport [ pkg-config ] ++ lib.optionals cudaSupport [
->      cudaPackages.cuda_nvcc
-> -
-> -    # TODO: Replace with autoAddDriverRunpath
-> -    # once https://github.com/NixOS/nixpkgs/pull/275241 has been merged
-> -    cudaPackages.autoAddOpenGLRunpathHook
-
-My bad!
+Could we just always set `LSP_USE_PLISTS` for simplicity?  Are there any disadvantages?

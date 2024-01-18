@@ -1,17 +1,38 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Thu, 18 Jan 2024 20:40:13 +0000
-Message-ID: <281576.rc1457955472@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.pyrdfa3: remove imp, python311Packages.extruct: 0.13.0 -> 0.16.0, python312Packages.mf2py: 1.1.3 -> 2.0.1
+Date: Thu, 18 Jan 2024 20:40:47 +0000
+Message-ID: <281730.c1899172855@nixpkgs.nixlore.dev>
+In-Reply-To: <281730@nixpkgs.nixlore.dev>
+References: <281730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457955472
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281730#issuecomment-1899172855
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+Result of `nixpkgs-review pr 281730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(screaming like a seagull)
+  1 package failed to build:
+
+- tandoor-recipes
+
+  16 packages built:
+
+- python311Packages.extruct
+- python311Packages.extruct.dist
+- python311Packages.mf2py
+- python311Packages.mf2py.dist
+- python311Packages.pyrdfa3
+- python311Packages.pyrdfa3.dist
+- python311Packages.recipe-scrapers
+- python311Packages.recipe-scrapers.dist
+- python312Packages.extruct
+- python312Packages.extruct.dist
+- python312Packages.mf2py
+- python312Packages.mf2py.dist
+- python312Packages.pyrdfa3
+- python312Packages.pyrdfa3.dist
+- python312Packages.recipe-scrapers
+- python312Packages.recipe-scrapers.dist

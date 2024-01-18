@@ -1,43 +1,39 @@
-From: "emilylange" <git@emilylange.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] chromium: 120.0.6099.199 -> 120.0.6099.216
-Date: Thu, 18 Jan 2024 01:06:26 +0000
-Message-ID: <281664.patch.c50404ae7bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] ft2-clone: 1.74 -> 1.75
+Date: Thu, 18 Jan 2024 01:06:27 +0000
+Message-ID: <281664.patch.3dc440faeee9@nixpkgs.nixlore.dev>
 In-Reply-To: <281664@nixpkgs.nixlore.dev>
 References: <281664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/c50404ae7bff83606968c548884aca5497df7f44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/3dc440faeee9e889fe2d1b4d25ad0f430d449356
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/01/stable-channel-update-for-desktop_9.html
-
-This update includes 1 security fix.
-
-CVEs:
-CVE-2024-0333
-
-(cherry picked from commit 5d239aacd9d6ea3117bc236d17faf3c3a75f14fe)
+(cherry picked from commit 4c387d8345e43c6a006f5a74faea542c1a80cbab)
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/ft2-clone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index b42880020653..0f848d77c678 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
-         version = "2023-10-23";
-       };
-     };
--    hash = "sha256-lT1CCwYj0hT4tCJb689mZwNecUsEwcfn2Ot8r9LBT+M=";
--    hash_deb_amd64 = "sha256-4BWLn0+gYNWG4DsolbY6WlTvXWl7tZIZrnqXlrGUGjQ=";
--    version = "120.0.6099.199";
-+    hash = "sha256-yqk0bh68onWqML20Q8eDsTT9o+eKtta7kS9HL74do6Q=";
-+    hash_deb_amd64 = "sha256-MxIyOXssQ1Ke5WZbBbB4FpDec+rn46m8+PbMdmxaQCA=";
-+    version = "120.0.6099.216";
+diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
+index 895b39bb9cc2..d299148e6ade 100644
+--- a/pkgs/applications/audio/ft2-clone/default.nix
++++ b/pkgs/applications/audio/ft2-clone/default.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ft2-clone";
+-  version = "1.74";
++  version = "1.75";
+ 
+   src = fetchFromGitHub {
+     owner = "8bitbubsy";
+     repo = "ft2-clone";
+     rev = "v${version}";
+-    hash = "sha256-plr5vmtYL0adeocY4/3hRI2RQ7lDkLvBbQPq2Jw6MvU=";
++    hash = "sha256-K+RUsRr19fc0E9VhZWIawxkGXCTwqXl3a13pRiRxDPg=";
    };
-   ungoogled-chromium = {
-     deps = {
+ 
+   nativeBuildInputs = [ cmake ];

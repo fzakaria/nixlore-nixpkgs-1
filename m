@@ -1,15 +1,24 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.74.0 -> 0.74.1
-Date: Thu, 18 Jan 2024 11:12:19 +0000
-Message-ID: <281712.merged.1705576339@nixpkgs.nixlore.dev>
-In-Reply-To: <281712@nixpkgs.nixlore.dev>
-References: <281712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
+Date: Thu, 18 Jan 2024 11:12:43 +0000
+Message-ID: <281657.rc1457293379@nixpkgs.nixlore.dev>
+In-Reply-To: <281657.rc1456982068@nixpkgs.nixlore.dev>
+References: <281657@nixpkgs.nixlore.dev> <281657.rc1456982068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281712
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657#discussion_r1457293379
+X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9b062e6fa5cc3c435699e18d03445679d99d5f.
+> diff --git a/pkgs/games/mudlet/darwin-AppKit.patch b/pkgs/games/mudlet/darwin-AppKit.patch
+> @@ -0,0 +1,14 @@
+> +diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+> +index 5b82401..2706722 100644
+> +--- a/src/CMakeLists.txt
+> ++++ b/src/CMakeLists.txt
+> +@@ -528,6 +528,8 @@ if(APPLE)
+> +     target_link_libraries(mudlet cocoa-qt-glue "-framework AppKit")
+
+Sure, I can do it, but thanks anyways!

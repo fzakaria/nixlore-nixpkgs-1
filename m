@@ -1,17 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg: enable vulkan video by default
-Date: Thu, 18 Jan 2024 10:08:42 +0000
-Message-ID: <281631.c1898173672@nixpkgs.nixlore.dev>
-In-Reply-To: <281631@nixpkgs.nixlore.dev>
-References: <281631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn: adding missing mainProgram value
+Date: Thu, 18 Jan 2024 10:10:57 +0000
+Message-ID: <281736.r1829322220@nixpkgs.nixlore.dev>
+In-Reply-To: <281736@nixpkgs.nixlore.dev>
+References: <281736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281631#issuecomment-1898173672
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281736#pullrequestreview-1829322220
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As suspected, this happens on h.264 too.
+Approved.
 
-Do you have multiple GPUs in your system except the amd one perhaps? This chooses the first one arbitrarily.
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

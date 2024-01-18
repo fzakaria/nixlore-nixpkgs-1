@@ -1,29 +1,98 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Subject: [PATCH 047/100] gcc13: add patch for PR110280
 Date: Thu, 18 Jan 2024 17:38:33 +0000
-Message-ID: <281576.rc1457784228@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
+Message-ID: <281828.patch.b384f04673bf@nixpkgs.nixlore.dev>
+In-Reply-To: <281828@nixpkgs.nixlore.dev>
+References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457784228
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/b384f04673bf7c75ba628855d7b6c773e6d08024
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+---
+ .../gcc/patches/13/ICE-PR110280.patch         | 60 +++++++++++++++++++
+ .../compilers/gcc/patches/default.nix         |  1 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/patches/13/ICE-PR110280.patch
 
-I think I'm not sure to understand what you are talking about when with the "new concept introduced by this PR"?
-
-My approach is the following: those two setup hooks have bash (and thus logic) code in common. Code duplication is bad, as shown already by Daniel's patch that needed to touch both files, so let's factor out the commonalities. Basically I just want a helper function and a way to "import" it. `addDriverPath` sounds exactly the same: it's a helper function used in other hooks. So I mostly copied what `addDriverPath` does, that is to add a new setup hook that just provides a helper functionality, here `autoFixElfFiles`, because that sounded rather simple.
-
-There might be a better way to do that. Maybe I can just source the other file from the setup hooks, without having to add this new setup hook just to provide a bash function?
-
-But, although I'm not a Nixpkgs expert, I must admit I find the idea of adding a kind of custom phase (although I reckon it's not an actual new phase) and relying on a global variable's name to know what actions to perform sounds more complicated and more like "spooky action at a distance".  Also I imagine there would be ordering constraints, as you would need to make sure that `autoFixElfsHooks` has been populated when the hook finally run.
-
-That being said, I totally understand the familiarity argument.
-
-I think passing commands to other commands isn't uncommon in bash (that's what we do with `postFixupHooks` in the end, we just stuck it in a global array, and the implementation pops it, but at some point it just runs a string stored there as a command - I find using a function instead, when everything can be done locally, simpler.
-
-What do you think? I don't feel strongly either way, but sometimes the Nixpkgs way just feels a bit...overcomplicated and harder to follow :sweat_smile:
+diff --git a/pkgs/development/compilers/gcc/patches/13/ICE-PR110280.patch b/pkgs/development/compilers/gcc/patches/13/ICE-PR110280.patch
+new file mode 100644
+index 000000000000..7338b3dd1ede
+--- /dev/null
++++ b/pkgs/development/compilers/gcc/patches/13/ICE-PR110280.patch
+@@ -0,0 +1,60 @@
++From f4029de35fb1b293a4fd586574b1b4b73ddf7880 Mon Sep 17 00:00:00 2001
++From: Prathamesh Kulkarni <prathamesh.kulkarni@linaro.org>
++Date: Wed, 26 Jul 2023 22:36:26 +0530
++Subject: [PATCH] [aarch64/match.pd] Fix ICE observed in PR110280.
++
++gcc/ChangeLog:
++	PR tree-optimization/110280
++	* match.pd (vec_perm_expr(v, v, mask) -> v): Explicitly build vector
++	using build_vector_from_val with the element of input operand, and
++	mask's type if operand and mask's types don't match.
++
++gcc/testsuite/ChangeLog:
++	PR tree-optimization/110280
++	* gcc.target/aarch64/sve/pr110280.c: New test.
++
++(cherry picked from commit 85d8e0d8d5342ec8b4e6a54e22741c30b33c6f04)
++---
++ gcc/match.pd                                    |  9 ++++++++-
++ gcc/testsuite/gcc.target/aarch64/sve/pr110280.c | 12 ++++++++++++
++ 2 files changed, 20 insertions(+), 1 deletion(-)
++ create mode 100644 gcc/testsuite/gcc.target/aarch64/sve/pr110280.c
++
++diff --git a/gcc/match.pd b/gcc/match.pd
++index 9118244825054..c3bb4fbc0a7a2 100644
++--- a/gcc/match.pd
+++++ b/gcc/match.pd
++@@ -8292,7 +8292,14 @@ and,
++ 
++ (simplify
++  (vec_perm vec_same_elem_p@0 @0 @1)
++- @0)
+++ (if (types_match (type, TREE_TYPE (@0)))
+++  @0
+++  (with
+++   {
+++     tree elem = uniform_vector_p (@0);
+++   }
+++   (if (elem)
+++    { build_vector_from_val (type, elem); }))))
++ 
++ /* Push VEC_PERM earlier if that may help FMA perception (PR101895).  */
++ (simplify
++diff --git a/gcc/testsuite/gcc.target/aarch64/sve/pr110280.c b/gcc/testsuite/gcc.target/aarch64/sve/pr110280.c
++new file mode 100644
++index 0000000000000..d3279f383629f
++--- /dev/null
+++++ b/gcc/testsuite/gcc.target/aarch64/sve/pr110280.c
++@@ -0,0 +1,12 @@
+++/* { dg-do compile } */
+++/* { dg-options "-O3 -fdump-tree-optimized" } */
+++
+++#include "arm_sve.h"
+++
+++svuint32_t l()
+++{
+++  _Alignas(16) const unsigned int lanes[4] = {0, 0, 0, 0};
+++  return svld1rq_u32(svptrue_b8(), lanes);
+++}
+++
+++/* { dg-final { scan-tree-dump-not "VEC_PERM_EXPR" "optimized" } } */
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 55636b8ab51c..9cb2f701df57 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -74,6 +74,7 @@ in
+ ++ optional langFortran (if atLeast12 then ./gcc-12-gfortran-driving.patch else ./gfortran-driving.patch)
+ ++ optional atLeast7 ./ppc-musl.patch
+ ++ optional is12 ./12/lambda-ICE-PR109241.patch # backport ICE fix on ccache code
++++ optional is13 ./13/ICE-PR110280.patch # backport ICE fix on const_unop
+ ++ optional (atLeast9 && langD) ./libphobos.patch
+ 
+ 

@@ -1,160 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-01-18
-Date: Thu, 18 Jan 2024 17:44:13 +0000
-Message-ID: <281828.c1898938982@nixpkgs.nixlore.dev>
-In-Reply-To: <281828@nixpkgs.nixlore.dev>
-References: <281828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gphotos-sync: 3.1.2 -> 3.2.1
+Date: Thu, 18 Jan 2024 17:47:51 +0000
+Message-ID: <281833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828#issuecomment-1898938982
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281833
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Log without merges, for posterity:
+## Things done
 
-```
-0c3d9f28c622 cc-wrapper: drop no-longer-necessary hack [Adam Joseph]
-1cf2d7357c61 gcc: fix c++ headers when same triplet cross compiling [Adam Joseph]
-3eb5040f0c7c (mine/vulkan-bumps, vulkan-bumps) spirv-tools: 1.3.268.0 -> 1.3.275.0 [K900]
-77037208859c spirv-cross: 1.3.268.0 -> 1.3.275.0 [K900]
-b52d8522e53d spirv-headers: 1.3.268.0 -> 1.3.275.0 [K900]
-8023641f15d1 vulkan-utility-libraries: 1.3.268 -> 1.3.275.0 [K900]
-5cb62285ca98 vulkan-extension-layer: 1.3.268.0 -> 1.3.275.0 [K900]
-0afd1dcf3e3a vulkan-tools-lunarg: 1.3.268.0 -> 1.3.275.0 [K900]
-9346cae32019 vulkan-tools: 1.3.268.0 -> 1.3.275.0 [K900]
-7e0afaf597cd vulkan-validation-layers: 1.3.268.0 -> 1.3.275.0 [K900]
-ca785c26a93a vulkan-loader: 1.3.268.0 -> 1.3.275.0 [K900]
-0dec9ac7772b vulkan-headers: 1.3.268.0 -> 1.3.275.0 [K900]
-2a8f51face14 glslang: 13.1.1 -> 14.0.0 [K900]
-0a5933400ea2 vulkan-volk: init at 1.3.275.0 [K900]
-748378a3ec83 systemd: 254.6 -> 255.2 [nikstur]
-329de0f51e69 systemd: remove unused bindings [nikstur]
-b7420a771c46 qrencode: move test into passthru [nikstur]
-aa1078442af2 readline: 8.2p7 -> 8.2p10 [Sergei Trofimovich]
-ee7012951002 qt5, qt6: use versioned QML import paths in wrappers [K900]
-1a9b407e593c gnutls: 3.8.2 -> 3.8.3 [Vladimír Čunát]
-7abc6d260be6 nixos/doc: add missing anchor for Linux Rust [Alyssa Ross]
-cbb7b09bad82 neovim-unwrapped: enable structuredAttrs [Matthieu Coudron]
-c4be1f71a512 neovim-unwrapped: use finalAttrs [Matthieu Coudron]
-74385d58d557 libdrm: 2.4.119 -> 2.4.120 [Sergei Trofimovich]
-0a599528c7d9 pam: re-enable `pam_lastlog` module [Sergei Trofimovich]
-9de711cf62e9 makeFontsConf: add impureFontDirectories argument [Matthieu Coudron]
-ffe149b1c41b buildRubyGem: only use major minor in name (#229469) [GitHub]
-5cd9b0a6ba85 redis: fix oom-score-adj test due to no permission [Sandro Jäckel]
-4c1b74bac771 stdenv: substituteStream: escape echoed pattern in --replace mismatch warning [Peder Bergebakken Sundt]
-e07a2fab7f06 stdenv: substituteStream: deprecate --replace in favor of --replace-{fail,warn,quiet} [Peder Bergebakken Sundt]
-15fe8361be36 lttng-ust: 2.13.6 -> 2.13.7 [Sergei Trofimovich]
-4edb91cc2f59 python3Packages.fonttools: remove interpolatable feature from tests [Sandro Jäckel]
-bf6e25382e5e python311Packages.pythran: 0.14.0 -> 0.15.0 [Doron Behar]
-62abc91b9fa2 autoconf: 2.71 -> 2.72 [Sergei Trofimovich]
-7684034cd99d firebird: pin to `autoconf-2.71` [Sergei Trofimovich]
-24f0289b18ed python3Packages.awslambdaric: pin to `autoconf-2.71` [Sergei Trofimovich]
-63973dee0a2f autoconf271, autoreconfHook271: hold back a version [Sergei Trofimovich]
-c806c71ce050 maturin: 1.3.0 -> 1.4.0 [happysalada]
-4143d9ab9bc6 kde/frameworks: 5.113 -> 5.114 [K900]
-2f66478faa83 enchant: fix build with `strictDeps = true;` [éclairevoyant]
-ac17462172cf bundler: 2.5.3 -> 2.5.4 [Mario Rodas]
-8ed53ddbb5b0 ruby.rubygems: 3.5.3 -> 3.5.4 [Mario Rodas]
-810cef75ba11 llvmPackages_*.clangUseLLVM: add libunwind to lib search path [SharzyL]
-b384f04673bf gcc13: add patch for PR110280 [Weijia Wang]
-f19268c4063d default-gcc-version: 12 -> 13 if !stdenv.isDarwin [Weijia Wang]
-ec2016dda402 doc: explain how to enable Rust support in the Linux kernel [Alyssa Ross]
-d1f33201effb nixos/tests/kernel-rust: init [Alyssa Ross]
-5fca7feab9b1 rust-out-of-tree-module: init [Alyssa Ross]
-8a5f6594daa3 linux_latest: optionally build Linux 6.7 and onwards with rust support [Alyssa Ross]
-6362ce27a81b mercurial: 6.6.1 -> 6.6.2 [pacien]
-2ec46240ae10 llvmPackages_{15,16,17,git}.libcxx: fix darwin link flags (#278945) [GitHub]
-c2cf4f3d9e28 rav1e: 0.7.0 -> 0.7.1 [Sergei Trofimovich]
-182459799640 pipewire: 1.0.0 -> 1.0.1 [R. Ryantm]
-fea57dc5b572 nodejs_20: 20.10.0 -> 20.11.0 [Mario Rodas]
-08e61ec0c320 redis: 7.2.3 -> 7.2.4 [Thomas Gerbet]
-d178ca8b13eb libxslt: enable parallel building [Alyssa Ross]
-da0100beaf68 dbus: enable debug info [Alyssa Ross]
-eba8931d4c2c python310Packages.matplotlib: comments fixes [Dmitry Kalinkin]
-e68cf14d27fb python310Packages.matplotlib: enable_lto explicitly [Dmitry Kalinkin]
-0d9a06c96eec python310Packages.matplotlib: remove oldest-supported-numpy [Dmitry Kalinkin]
-a04b6ba924b3 python310Packages.matplotlib: cleanup duplicate MPLSETUPCFG content [Dmitry Kalinkin]
-ba653c4def9f libzip: backport patch for pkgconfig file [Henri Menke]
-e3613515f13e mesa: 23.3.2 -> 23.3.3 [K900]
-674a5019a494 desktopToDarwinBundle: use imagemagick_light [Robert Schütz]
-e062c9d93c04 python311Packages.img2pdf: use mupdf-headless [Robert Schütz]
-20c11b364d4e python311Packages.pikepdf: use mupdf-headless [Robert Schütz]
-98237a67c733 mupdf-headless: init at 1.23.6 [Robert Schütz]
-556394dec069 mpg123: 1.32.3 -> 1.32.4 [Sergei Trofimovich]
-1e8bba4d5dad libjxl: build with openexr 3 (#279947) [GitHub]
-a0b4b85bfaf0 llvm: Avoid cross compiling if the build platform can execute host binaries [Sameer Rahmani]
-5bd22370b9a3 Reapply "python311Packages.sphinxcontrib-apidoc: don't propagate pbr" [K900]
-0c56aff1f27d python311Packages.jinja2: refactor [Martin Weinelt]
-221464d5df7e python311Packages.jinja2: 3.1.2 -> 3.1.3 [Martin Weinelt]
-803ba5276526 libunwind: 1.6.2 -> 1.7.2 [Jiajie Chen]
-adaab58ad0dc vimPlugins.vim-go: add revive, cleanup todos [Paul Meyer]
-ec45311ab3ed ycmd: remove gocode support [Paul Meyer]
-ff4dd0e56292 vimPlugins.vim-go: remove gocode from binPath [Paul Meyer]
-f683663dd2c6 gocode: remove [Paul Meyer]
-e05a981d057a xxd: reduce closure size by splitting it into it's own output [Sandro Jäckel]
-1332fa0d74e3 go: 1.21.5 -> 1.21.6 Changelog: https://go.dev/doc/devel/release#go1.21 [Harsh Thakur]
-ca6da7a5571b vim: delete commented code [Sandro Jäckel]
-cdd62b2f565e python311Packages.ocrmypdf: 15.4.4 -> 16.0.4 [Robert Schütz]
-18436b654650 python311Packages.pikepdf: 8.9.0 -> 8.11.2 [Robert Schütz]
-751a9553243b imagemagick: 7.1.1-25 -> 7.1.1-26 [Robert Schütz]
-3f4ed1565b0f gperftools: Add runtime perl dependency [Russell O'Connor]
-bfb2d0dfae75 inetutils: 2.4 -> 2.5 [Martin Weinelt]
-b0c8d214bb3c python311Packages.pyrfc3339: rename from pyRFC3339 [Felix Buehler]
-9cb36140078d gcc: prevent runtime references via __FILE__ but in a reversible manner [Guillaume Girol]
-699fa56eb040 python3Packages.pycryptodome: 3.19.0 -> 3.19.1 [Robert Scott]
-06289384cf53 python311Packages.pycurl: disable failing test [Martin Weinelt]
-8ad3e398b727 pixman: 0.42.2 -> 0.43.0 [Sergei Trofimovich]
-b4ac0c8d9863 openexr: 2.5.8 -> 2.5.10 (#278994) [GitHub]
-188392f19e0c hwdata: 0.377-2 -> 0.378 [Sergei Trofimovich]
-4b1990d18f8b vim: 9.0.2116 -> 9.1.0004 [R. Ryantm]
-503f06151fb8 meson: 1.3.0 -> 1.3.1 [Alyssa Ross]
-b5eb6663413b folly: split outputs to reduce closure sizes [Jonathan Ringer]
-cdca96d5069b modemmanager: 1.20.6 -> 1.22.0 [Maxine Aubrey]
-f9f1dc58bd72 libqmi: 1.32.4 -> 1.34.0 [Maxine Aubrey]
-0d8901c01fff libmbim: 1.28.4 -> 1.30.0 [Maxine Aubrey]
-af69d4ac9603 bluez: 5.70 -> 5.71 [Anderson Torres]
-95a4f83dbbdd bluez: refactor [Anderson Torres]
-3e06702eb492 iana-etc: 20230316 -> 20231227 [Jörg Thalheim]
-27e46a6f43a8 bluez: migrate to by-name [Anderson Torres]
-e9affccd5dc4 catch2_3: 3.5.0 -> 3.5.1 [Lin Xianyi]
-7a5da4fc0bc2 pixman: enable parallel building [Alyssa Ross]
-121750d851e9 aws-c-auth: 0.7.7 -> 0.7.10 [Sergei Trofimovich]
-3a1b8034c4fa lvm2: 2.03.22 -> 2.03.23 [ajs124]
-5ae439867ea3 libxmlb: 0.3.14 -> 0.3.15 [R. Ryantm]
-507113361f8c fontconfig: 2.14.2 → 2.15.0 [Alyssa Ross]
-ad89162ccf41 python311Packages.python-memcached: 1.60 -> 1.61 [Robert Schütz]
-32339b669b72 rsync: fix missing ipv6 support [Emery Hemingway]
-0ff6a0bdaed9 ffmpeg_6: make patch unconditional [Randy Eckenrode]
-38d5ab182bfa rav1e: 0.6.6 -> 0.7.0 [R. Ryantm]
-09bd661b59aa zxing-cpp: 2.1.0 -> 2.2.1 [R. Ryantm]
-925a03e1b36a python311Packages.pymemcache: add python-memcached test dependency [Robert Schütz]
-ea00c860cfe8 python311Packages.python-memcached: 1.59 -> 1.60 [Robert Schütz]
-6d432900e2ab curl: add websocket support [ajs124]
-77d6ba8a4cf5 treewide: remove explicit `-buildid=` from buildGoModules invocations [Paul Meyer]
-891a6348766f buildGoModule: always set `-buildid=` as ldflag [Paul Meyer]
-42fc5919f1b4 python311Packages.cython_3: 3.0.6 -> 3.0.7 [Robert Schütz]
-71be5a01183b python311Packages.rapidfuzz: 3.5.2 -> 3.6.0 [Robert Schütz]
-72b7ebcdfcba rapidfuzz-cpp: 2.2.3 -> 3.0.0 [Robert Schütz]
-0569a9280356 doxygen: 1.9.8 -> 1.10.0 [ivan770]
-7a366773e0f0 lapack-reference: 3.11 -> 3.12.0 [Markus Kowalewski]
-80e66e3c4482 editline: pull `autoconf-2.72` fix pending upstream inclusion [Sergei Trofimovich]
-d55de3115855 libraw: 0.21.1 -> 0.21.2 [Sergei Trofimovich]
-061702528519 zulu: drop version from pname [Weijia Wang]
-c9b63b03a1e6 libcap_ng: 0.8.3 -> 0.8.4 [R. Ryantm]
-f4e7e4a19bb2 ffmpeg_5: use libplacebo_5 [rhododendrox]
-3fb17d290c93 vlc: use libplacebo_5 [rhododendrox]
-e2c74eb96df0 libplacebo_5: init at 5.264.1 [rhododendrox]
-2fecacbe0bbd libplacebo: 5.264.1 -> 6.338.1 [rhododendrox]
-701410a98791 catch2_3: 3.4.0 -> 3.5.0 [Robert Schütz]
-7be9f0f52630 curl: 8.4.0 -> 8.5.0 [R. Ryantm]
-8d8f355ba1ef groff: Update site.tmac to fix glyph usage errors [Alexis Hildebrandt]
-ee736a3dc985 gd: disable fontconfig when built without Xorg [Sandro Jäckel]
-c1b98c1879b1 pam: 1.5.2 -> 1.5.3 [Sergei Trofimovich]
-84ef5ebe4d6e gnupg: 2.4.1 -> 2.4.3 [IogaMaster]
-27769500ea54 m17n_lib: 1.8.2 -> 1.8.4 [R. Ryantm]
-b8f8c9b41399 gnupg: revert defaults to openpgp in 2.4 branch [Vincent Breitmoser]
-2128a2f3fd73 libcamera: 0.0.5 -> 0.1.0 [Jonathan Davies]
-caeb16f2c35a srt: 1.5.2 -> 1.5.3 [R. Ryantm]
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281833
+base-commit: 3df632c2fba47c5d477f498b02add5c7aa2126f3

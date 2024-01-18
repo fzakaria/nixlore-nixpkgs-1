@@ -1,24 +1,51 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pokon548" <pokon548@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
-Date: Thu, 18 Jan 2024 09:50:04 +0000
-Message-ID: <281657.rc1457190664@nixpkgs.nixlore.dev>
-In-Reply-To: <281657.rc1456982068@nixpkgs.nixlore.dev>
-References: <281657@nixpkgs.nixlore.dev> <281657.rc1456982068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "dae: 0.4.0 -> 0.5.0"
+Date: Thu, 18 Jan 2024 09:52:49 +0000
+Message-ID: <281740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657#discussion_r1457190664
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281740
+X-GitHub-Login: pokon548
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mudlet/darwin-AppKit.patch b/pkgs/games/mudlet/darwin-AppKit.patch
-> @@ -0,0 +1,14 @@
-> +diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-> +index 5b82401..2706722 100644
-> +--- a/src/CMakeLists.txt
-> ++++ b/src/CMakeLists.txt
-> +@@ -528,6 +528,8 @@ if(APPLE)
-> +     target_link_libraries(mudlet cocoa-qt-glue "-framework AppKit")
+## Description of changes
+According to upstream release page: https://github.com/daeuniverse/dae/releases/, the latest release is now reverted to `v0.4.0`.
+Also, it has been reported that external dns resolver is broken on `v0.5.0`, which cause significant usability issue. See https://github.com/daeuniverse/dae/issues/412.
 
-Would you like to file a PR upstream dropping the conditions on `USE_UPDATER`? I can do it for you later this afternoon if you wish.
+I suggest that we should temporarily roll `dae` back to `v0.4.0` before upstream publish new major release.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281740
+base-commit: 7ca09481d882942a905fb439ddcd239403a60b6e

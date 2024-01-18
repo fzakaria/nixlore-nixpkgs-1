@@ -1,16 +1,17 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "jgoux" <jgoux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fahclient
-Date: Thu, 18 Jan 2024 07:07:31 +0000
-Message-ID: <281698.c1897920529@nixpkgs.nixlore.dev>
-In-Reply-To: <281698@nixpkgs.nixlore.dev>
-References: <281698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.16.7 -> 0.16.10
+Date: Thu, 18 Jan 2024 07:08:34 +0000
+Message-ID: <281700.r1829000623@nixpkgs.nixlore.dev>
+In-Reply-To: <281700@nixpkgs.nixlore.dev>
+References: <281700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281698#issuecomment-1897920529
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281700#pullrequestreview-1829000623
+X-GitHub-Login: jgoux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi!
-I suggest you edit the title of the issue, naming the actual package.
+Approved.
+
+Reviewed-by: jgoux <jgoux@users.noreply.github.com>

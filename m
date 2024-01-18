@@ -1,29 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cage: document the default working directory
-Date: Thu, 18 Jan 2024 09:48:55 +0000
-Message-ID: <281681.rc1457189084@nixpkgs.nixlore.dev>
-In-Reply-To: <281681.patch.00bcf40e60c2@nixpkgs.nixlore.dev>
-References: <281681@nixpkgs.nixlore.dev> <281681.patch.00bcf40e60c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
+Date: Thu, 18 Jan 2024 09:50:04 +0000
+Message-ID: <281657.rc1457190664@nixpkgs.nixlore.dev>
+In-Reply-To: <281657.rc1456982068@nixpkgs.nixlore.dev>
+References: <281657@nixpkgs.nixlore.dev> <281657.rc1456982068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281681#discussion_r1457189084
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657#discussion_r1457190664
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
-> @@ -36,8 +36,18 @@ in {
->      type = types.path;
->      default = "${pkgs.xterm}/bin/xterm";
->      defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
-> +    example = literalExpression ''
-> +      pkgs.writeShellScript "cage-program" \'\'
-> +        cd /home/${user}
-> +        exec ${pkgs.xterm}/bin/xterm
+> diff --git a/pkgs/games/mudlet/darwin-AppKit.patch b/pkgs/games/mudlet/darwin-AppKit.patch
+> @@ -0,0 +1,14 @@
+> +diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+> +index 5b82401..2706722 100644
+> +--- a/src/CMakeLists.txt
+> ++++ b/src/CMakeLists.txt
+> +@@ -528,6 +528,8 @@ if(APPLE)
+> +     target_link_libraries(mudlet cocoa-qt-glue "-framework AppKit")
 
-I think this also needs to be escaped, otherwise it is shown as `exec /nix/store/.../bin/xterm`.
-
-```suggestion
-        exec ``${pkgs.xterm}/bin/xterm
-```
+Would you like to file a PR upstream dropping the conditions on `USE_UPDATER`? I can do it for you later this afternoon if you wish.

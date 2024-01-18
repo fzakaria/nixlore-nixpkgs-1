@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update buildRustPackage documentation
-Date: Thu, 18 Jan 2024 16:29:55 +0000
-Message-ID: <275935.c1898816921@nixpkgs.nixlore.dev>
-In-Reply-To: <275935@nixpkgs.nixlore.dev>
-References: <275935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: enable-libstdcxx-time in stdcxx
+Date: Thu, 18 Jan 2024 22:40:26 +0000
+Message-ID: <275716.c1899334151@nixpkgs.nixlore.dev>
+In-Reply-To: <275716@nixpkgs.nixlore.dev>
+References: <275716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275935#issuecomment-1898816921
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275716#issuecomment-1899334151
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Thanks @trofi!
 
-https://discourse.nixos.org/t/2024-01-18-documentation-team-meeting-notes-105/38475/1
+Also, for future reference: `--enable-libstdcxx-time` fails if `!(stdenv.buildPlatform.canExecute stdenv.hostPlatform)`:
+
+```
+checking for clock_gettime... configure: error: Link tests are not allowed after GCC_NO_EXECUTABLES.
+```

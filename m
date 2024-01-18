@@ -1,85 +1,47 @@
-From: "Yisrael Dov Lebow" <lebow@lebowtech.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fennel-ls: init at 0.1.0
-Date: Wed, 17 Jan 2024 23:58:32 +0000
-Message-ID: <281653.patch.8c746b5ba9de@nixpkgs.nixlore.dev>
-In-Reply-To: <281653@nixpkgs.nixlore.dev>
-References: <281653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/portunus: restart on failure
+Date: Thu, 18 Jan 2024 00:01:48 +0000
+Message-ID: <281654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653/commits/8c746b5ba9dea4dc599fbae98ba699d92560024f
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fennel-ls: init at 0.1.0
+## Description of changes
 
-add fennel-ls package
+## Things done
 
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
-
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
-
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
-
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
-
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-Update pkgs/development/tools/language-servers/fennel-ls/default.nix
-
-Co-authored-by: h7x4 <h7x4@nani.wtf>
-
-fixes from code review
-
-switch to 'by-name'
 ---
- pkgs/by-name/fe/fennel-ls/package.nix | 29 +++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/fe/fennel-ls/package.nix
 
-diff --git a/pkgs/by-name/fe/fennel-ls/package.nix b/pkgs/by-name/fe/fennel-ls/package.nix
-new file mode 100644
-index 000000000000..bb23ed3f5a9f
---- /dev/null
-+++ b/pkgs/by-name/fe/fennel-ls/package.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, stdenv
-+, fetchFromSourcehut
-+, lua
-+, luaPackages
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "fennel-ls";
-+  version = "0.1.0";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~xerool";
-+    repo = "fennel-ls";
-+    rev = finalAttrs.version;
-+    hash = "sha256-RW3WFJGwascD4YnnrAm/2LFnVigzgtfzVubLMDW9J5s=";
-+  };
-+  buildInputs = [ lua luaPackages.fennel ];
-+  makeFlags = [ "PREFIX=$(out)" ];
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "A language server for intelligent editing of the Fennel Programming Language";
-+    homepage = "https://git.sr.ht/~xerool/fennel-ls/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ yisraeldov ];
-+    platforms = lua.meta.platforms;
-+    mainProgram = "fennel-ls";
-+  };
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281654
+base-commit: 6d20002d9630a63e5ff2b11bd6617f0daf98e256

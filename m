@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripgrep-all: 1.0.0-alpha.5 -> 0.10.6
-Date: Thu, 18 Jan 2024 21:00:22 +0000
-Message-ID: <281462.merged.1705611622@nixpkgs.nixlore.dev>
-In-Reply-To: <281462@nixpkgs.nixlore.dev>
-References: <281462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.autoAddCudaCompatRunpathHook: Correctly inherit platforms from cuda_compat
+Date: Thu, 18 Jan 2024 21:04:09 +0000
+Message-ID: <281461.r1830553228@nixpkgs.nixlore.dev>
+In-Reply-To: <281461@nixpkgs.nixlore.dev>
+References: <281461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281462
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281461#pullrequestreview-1830553228
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eff46760afaead2df1e0cd17348a6a04ed2c3b65.
+Approved.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>

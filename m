@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] castxml: 0.6.2 -> 0.6.3
-Date: Thu, 18 Jan 2024 03:04:53 +0000
-Message-ID: <281673.patch.1588ecdbccd5@nixpkgs.nixlore.dev>
-In-Reply-To: <281673@nixpkgs.nixlore.dev>
-References: <281673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] garage_0_8: 0.8.4 -> 0.8.5, garage_0_9: 0.9.0 -> 0.9.1
+Date: Thu, 18 Jan 2024 03:07:29 +0000
+Message-ID: <281572.c1897701768@nixpkgs.nixlore.dev>
+In-Reply-To: <281572@nixpkgs.nixlore.dev>
+References: <281572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281673/commits/1588ecdbccd5d3adab59009c52b6ae6a958b59af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281572#issuecomment-1897701768
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/castxml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I marked 0.8 as broken on Darwin. If someone desired they could dig up all the patches and get them to apply, but I'd prefer to encourage people to upgrade instead.
 
-diff --git a/pkgs/development/tools/castxml/default.nix b/pkgs/development/tools/castxml/default.nix
-index 9bfe91677a2e..34abd88623be 100644
---- a/pkgs/development/tools/castxml/default.nix
-+++ b/pkgs/development/tools/castxml/default.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "castxml";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "CastXML";
-     repo = "CastXML";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x27koa0q+rDqPmfHMf7v7KTx3bfDgqS/FkPAX5auqaw=";
-+    hash = "sha256-g/BgKkU8Me6EacDm+KFAsKq5++v/b+Par0x7lzBzHw8=";
-   };
- 
-   nativeBuildInputs = [
+Result of `nixpkgs-review pr 281572` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- garage_0_8 (garage_0_8_5)
+
+  1 package built:
+
+- garage (garage_0_9 ,garage_0_9_1)
+
+-----
+
+Result of `nixpkgs-review pr 281572` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- garage_0_8 (garage_0_8_5)
+
+  1 package built:
+
+- garage (garage_0_9 ,garage_0_9_1)
+
+-----
+
+Result of `nixpkgs-review pr 281572` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- garage (garage_0_9 ,garage_0_9_1)
+- garage_0_8 (garage_0_8_5)
+
+-----
+
+Result of `nixpkgs-review pr 281572` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- garage (garage_0_9 ,garage_0_9_1)
+- garage_0_8 (garage_0_8_5)

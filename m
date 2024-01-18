@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdrm: 2.4.119 -> 2.4.120
-Date: Thu, 18 Jan 2024 06:03:36 +0000
-Message-ID: <281224.merged.1705557816@nixpkgs.nixlore.dev>
-In-Reply-To: <281224@nixpkgs.nixlore.dev>
-References: <281224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.2.2 -> 7.3.0
+Date: Thu, 18 Jan 2024 06:34:20 +0000
+Message-ID: <281342.merged.1705559660@nixpkgs.nixlore.dev>
+In-Reply-To: <281342@nixpkgs.nixlore.dev>
+References: <281342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281224
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281342
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6121ba4db52d5d582bcd9bb7609349d69220f74d.
+Merged into master as e52ba80bf42b8e8795bd716fe8172dfe2c69177b.

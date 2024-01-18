@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkNugetSource: Remove meta.licenses attribute
-Date: Thu, 18 Jan 2024 08:22:38 +0000
-Message-ID: <278242.merged.1705566158@nixpkgs.nixlore.dev>
-In-Reply-To: <278242@nixpkgs.nixlore.dev>
-References: <278242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtas: init at 1.4.5
+Date: Thu, 18 Jan 2024 09:06:34 +0000
+Message-ID: <278372.merged.1705568794@nixpkgs.nixlore.dev>
+In-Reply-To: <278372@nixpkgs.nixlore.dev>
+References: <278372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278372
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0fb3f62d04be2d827bbe21135d97ff49c47a0e4.
+Merged into master as ff2ab9a7430240372b8fc43deac29ae39da51393.

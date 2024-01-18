@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
-Date: Thu, 18 Jan 2024 16:22:47 +0000
-Message-ID: <281605.rc1457691269@nixpkgs.nixlore.dev>
-In-Reply-To: <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
-References: <281605@nixpkgs.nixlore.dev> <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] surrealdb: skip flaky test
+Date: Thu, 18 Jan 2024 16:23:12 +0000
+Message-ID: <281791.c1898805195@nixpkgs.nixlore.dev>
+In-Reply-To: <281791@nixpkgs.nixlore.dev>
+References: <281791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1457691269
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281791#issuecomment-1898805195
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -71,7 +71,7 @@
->  , withPulse ? withSmallDeps && !stdenv.isDarwin # Pulseaudio input support
->  , withRav1e ? withFullDeps # AV1 encoder (focused on speed and safety)
->  , withRtmp ? false # RTMP[E] support
-> -, withSamba ? withFullDeps && !stdenv.isDarwin # Samba protocol
-> +, withSamba ? withFullDeps && !stdenv.isDarwin && withGPL && withVersion3 # Samba protocol
-
-I think I might prefer a `withGPLv3` alias for this.
+I'm not going to wait on merging this, since this only disables a test and I've got a nixpkgs review that ran.

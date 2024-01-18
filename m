@@ -1,41 +1,65 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python311Packages.aiobotocore: 2.8.0 -> 2.9.1
-Date: Thu, 18 Jan 2024 15:02:35 +0000
-Message-ID: <281799.patch.4f68e9b144ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python311Packages.boto3: 1.33.6 -> 1.34.21
+Date: Thu, 18 Jan 2024 15:02:36 +0000
+Message-ID: <281799.patch.af7e8e66dd95@nixpkgs.nixlore.dev>
 In-Reply-To: <281799@nixpkgs.nixlore.dev>
 References: <281799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/4f68e9b144adadf2e8537ec86b4d96788a61f849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799/commits/af7e8e66dd9501a6656d00a6bff0352ccc0f880e
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/aiobotocore/compare/2.8.0...2.9.1
+https://github.com/boto/boto3/compare/1.33.6...1.34.21
 ---
- pkgs/development/python-modules/aiobotocore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/boto3/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
-index 006bd358d7c2..9b8609c435af 100644
---- a/pkgs/development/python-modules/aiobotocore/default.nix
-+++ b/pkgs/development/python-modules/aiobotocore/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/boto3/default.nix b/pkgs/development/python-modules/boto3/default.nix
+index 717bb264283f..3a48019b2e99 100644
+--- a/pkgs/development/python-modules/boto3/default.nix
++++ b/pkgs/development/python-modules/boto3/default.nix
+@@ -1,29 +1,39 @@
+ { lib
+ , buildPythonPackage
++, pythonOlder
+ , fetchFromGitHub
+ , botocore
+ , jmespath
+ , s3transfer
++, pythonRelaxDepsHook
+ , setuptools
+ , pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "aiobotocore";
--  version = "2.8.0";
-+  version = "2.9.1";
-   format = "setuptools";
+   pname = "boto3";
+-  version = "1.33.6"; # N.B: if you change this, change botocore and awscli to a matching version
++  version = "1.34.21"; # N.B: if you change this, change botocore and awscli to a matching version
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "boto";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-mVG3dCz9DnExteUFhvTGjZu81E0KbrObP3OX0w/OVzU=";
-+    hash = "sha256-cODdmP/O24fNIugzl4AYdf3g4Gzwx3JseYKbZKgEPbc=";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-oOrUVBh1sbaOibU8A+bGZ4z7IEiE4gjHwZ+8889Hv60=";
    };
  
-   # Relax version constraints: aiobotocore works with newer botocore versions
+   nativeBuildInputs = [
++    pythonRelaxDepsHook
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    "botocore"
++    "s3transfer"
++  ];
++
+   propagatedBuildInputs = [
+     botocore
+     jmespath

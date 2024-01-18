@@ -1,29 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ephemeralpg: 3.1 -> 3.3, fix for nixos-update's runner
-Date: Thu, 18 Jan 2024 08:53:59 +0000
-Message-ID: <281728.rc1457117516@nixpkgs.nixlore.dev>
-In-Reply-To: <281728.patch.a4694f4fa83a@nixpkgs.nixlore.dev>
-References: <281728@nixpkgs.nixlore.dev> <281728.patch.a4694f4fa83a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add asaph
+Date: Thu, 18 Jan 2024 08:56:01 +0000
+Message-ID: <281623.c1898053671@nixpkgs.nixlore.dev>
+In-Reply-To: <281623@nixpkgs.nixlore.dev>
+References: <281623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281728#discussion_r1457117516
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281623#issuecomment-1898053671
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/ephemeralpg/default.nix b/pkgs/development/tools/database/ephemeralpg/default.nix
-> @@ -1,10 +1,10 @@
-> [...]
->    pname = "ephemeralpg";
-> -  version = "3.1";
-> +  version = "3.3";
->    src = fetchurl {
-> -    url = "http://ephemeralpg.org/code/${pname}-${version}.tar.gz";
-> -    sha256 = "1ap22ki8yz6agd0qybcjgs4b9izw1rwwcgpxn3jah2ccfyax34s6";
-> +    url = "https://eradman.com/ephemeralpg/code/${pname}-${version}.tar.gz";
-> +    sha256 = "02mf0zw7lmb8c9d3fvjb17zikgdi36aaa53h8m17q9kh59yjnm55";
+Hello @asaph96, welcome to nixpkgs!
 
-```suggestion
-    hash = "sha256-pVQrfSpwJnxCRXAUpZQZsb0Z/wlLbjdaYmhVevgHrgo=";
-```
+Usually, we're trying to avoid adding new maintainers to the maintainer list before they are marked as maintainers of a package or a module. This is in order to avoid having lots of package-less maintainers in this list. There are also PRs every now and then that cleans the maintainer-list by removing inactive maintainers and removing package/module-less maintainers from the list.
+
+It's quite common to add yourself as maintainer on the first package you create. [You can probably find lots of examples of that here](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+is%3Aclosed+label%3A%2212.+first-time+contribution%22+init). Alternatively, if there are some packages that you care strongly for, you could add yourself to the list and then mark yourself as maintainer for those.

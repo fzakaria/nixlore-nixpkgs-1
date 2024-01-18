@@ -1,27 +1,19 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "pwaller" <pwaller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
-Date: Thu, 18 Jan 2024 09:36:23 +0000
-Message-ID: <280062.rc1457173109@nixpkgs.nixlore.dev>
-In-Reply-To: <280062.rc1449449636@nixpkgs.nixlore.dev>
-References: <280062@nixpkgs.nixlore.dev> <280062.rc1449449636@nixpkgs.nixlore.dev>
+Subject: Re: [jupyter-notebook] regression: command mode keyboard shortcuts broke with jupyterlab-4.0.7
+Date: Thu, 18 Jan 2024 09:37:30 +0000
+Message-ID: <280539.c1898122049@nixpkgs.nixlore.dev>
+In-Reply-To: <280539@nixpkgs.nixlore.dev>
+References: <280539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1457173109
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280539#issuecomment-1898122049
+X-GitHub-Login: pwaller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/proj-data/package.nix b/pkgs/by-name/pr/proj-data/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.tests =
-> +    let
-> +      # build custom package containing `nz_linz` grids
-> +      projDataWithGrid = finalAttrs.finalPackage.overrideAttrs (_: {
-> +        postInstall = "cp nz_linz/* $out/";
+I have tried firefox and chromium (the latter of which I've never used before on this machine so it's an empty profile) and they both have the same effect. I can also make the effect reliably appear/go away by switching between the problematic commit (39bd27fd2e71dbcf87efdb675500496fa3cd2633) and ts parent (8d17fb2bc6a105ddf06b4e20b0ff6829f4bf8863).
 
-Yes, I would like to, but `finalPackage` doesn't support `override` (it supports only `overrideAttrs`). Any suggestions are welcome.
+The difference between the two commits you pointed at is nil- I was sharing those commits as ones I had tested to rule out the possibility it was working for you on (an unnamed) master commit at the time of your testing.
+
+To clarify what works for you, if you open a notebook with this version (39bd27fd2e71dbcf87efdb675500496fa3cd2633), and create a cell, you can use the j/k and up/down arrows to move between cells? What browser are you using?

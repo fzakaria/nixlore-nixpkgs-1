@@ -1,39 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdeltachat: unstable-2023-01-31 -> unstable-2024-01-14
-Date: Thu, 18 Jan 2024 00:55:10 +0000
-Message-ID: <281663.patch.31f655654334@nixpkgs.nixlore.dev>
-In-Reply-To: <281663@nixpkgs.nixlore.dev>
-References: <281663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fennel-ls: init at 0.1.0
+Date: Thu, 18 Jan 2024 00:58:06 +0000
+Message-ID: <281653.rc1456688273@nixpkgs.nixlore.dev>
+In-Reply-To: <281653.rc1456674066@nixpkgs.nixlore.dev>
+References: <281653@nixpkgs.nixlore.dev> <281653.rc1456674066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281663/commits/31f65565433484d9ec64da448fed47cb0fac9f76
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653#discussion_r1456688273
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/kdeltachat/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/tools/language-servers/fennel-ls/default.nix b/pkgs/development/tools/language-servers/fennel-ls/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  pname = "fennel-ls";
+> +  version = "0.1.0";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.sr.ht/~xerool/fennel-ls/";
+> +    rev = version;
+> +    sha256 = "sha256-RW3WFJGwascD4YnnrAm/2LFnVigzgtfzVubLMDW9J5s=";
+> +  };
 
-diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-index 06a1d98762f8..30d1ee2dcda8 100644
---- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
-@@ -14,13 +14,13 @@
- 
- mkDerivation rec {
-   pname = "kdeltachat";
--  version = "unstable-2023-01-31";
-+  version = "unstable-2024-01-14";
- 
-   src = fetchFromSourcehut {
-     owner = "~link2xt";
-     repo = "kdeltachat";
--    rev = "0c9370cfe41ae7f99b4fceced896f66fb4e9195c";
--    hash = "sha256-6KSzsPs8tSzVOxGUWj/AvSJihrSwamZgUNGvjnmNnag=";
-+    rev = "d61a01c2d6d5bdcc9ca500b466ed42689b2bd5c6";
-+    hash = "sha256-KmL3ODXPi1c8C5z2ySHg0vA5Vg/dZumDZTbpxkzf7A4=";
-   };
- 
-   nativeBuildInputs = [
+Thanks for the suggestions, what is the difference here ?

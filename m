@@ -1,53 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] evolution-ews: 3.50.1 -> 3.50.2
-Date: Thu, 18 Jan 2024 01:06:44 +0000
-Message-ID: <281664.patch.b0e33a752b1e@nixpkgs.nixlore.dev>
-In-Reply-To: <281664@nixpkgs.nixlore.dev>
-References: <281664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 120.0.6099.216 -> 120.0.6099.224
+Date: Thu, 18 Jan 2024 01:09:17 +0000
+Message-ID: <281613.r1828517123@nixpkgs.nixlore.dev>
+In-Reply-To: <281613@nixpkgs.nixlore.dev>
+References: <281613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/b0e33a752b1e2741094fddd26e8448d174d573e4
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281613#pullrequestreview-1828517123
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45041e4a8ec66e2fc67d0aa7452d4e3fb7e24f1e)
----
- .../mailreaders/evolution/evolution-ews/default.nix           | 4 ++--
- .../evolution/evolution-ews/hardcode-gsettings.patch          | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index b7948a9df97d..792a785317f8 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.50.1";
-+  version = "3.50.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "577S3Z/AhFf3W6ufiWJV8w/TTHu8nIqV74fi4pEqCa0=";
-+    sha256 = "gYgjez2TGnOrire1c5/0Pqoky8mtjnK4I5KZ9pizHmY=";
-   };
- 
-   patches = [
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-index aa1b1bcb89db..55fcb25f1551 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/EWS/calendar/e-cal-backend-ews-utils.c b/src/EWS/calendar/e-cal-backend-ews-utils.c
--index 653a8fb..ad80283 100644
-+index b7c65ae..b334198 100644
- --- a/src/EWS/calendar/e-cal-backend-ews-utils.c
- +++ b/src/EWS/calendar/e-cal-backend-ews-utils.c
--@@ -2406,7 +2406,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-+@@ -2425,7 +2425,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-  		if (schema) {
-  			GSettings *settings;
-  
+Initially wanted to wait and keep this together with `ungoogled-chromium`, which is why I didn't immediately create a PR (after the tarball was made available).
+
+But this is fine.
+Thanks for your contribution!
+
+PS: Are you planning to do a few of the next (maybe not the upcoming major) bumps as well? Chromium needs more maintainers in nixpkgs :)
+
+Result of `nixpkgs-review pr 281613` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+
+  2 packages failed to build:
+
+- sharedown
+- sitespeed-io
+
+  15 packages built:
+
+- aws-azure-login
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- vhs
+- wayback
+
+---
+```bash
+# git describe --abbrev=40
+24.05-pre-21169-ga64d9bf4fd139ceda4b4ab2a2d01ee175a6946f1
+# nix-build -A stable nixos/tests/chromium.nix
+/nix/store/hnjdb4vl1zcwm1dfp2rhlpxp7c592cby-vm-test-run-chromium-stable
+```
+I also did some very brief manual testing.
+
+Just waiting for ofborg eval to succeed before merging.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

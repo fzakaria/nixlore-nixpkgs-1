@@ -1,15 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geist-mono: init at 1.1.0
-Date: Thu, 18 Jan 2024 14:17:42 +0000
-Message-ID: <277161.c1898565064@nixpkgs.nixlore.dev>
-In-Reply-To: <277161@nixpkgs.nixlore.dev>
-References: <277161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transifex-client: remove as deprecated
+Date: Thu, 18 Jan 2024 14:19:25 +0000
+Message-ID: <277409.rc1457508583@nixpkgs.nixlore.dev>
+In-Reply-To: <277409.rc1442821275@nixpkgs.nixlore.dev>
+References: <277409@nixpkgs.nixlore.dev> <277409.rc1442821275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277161#issuecomment-1898565064
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277409#discussion_r1457508583
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this possibly overlaps with #264285. Maybe you could take a trip over to that PR and discuss a resolution / co-maintenance with the author?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -954,6 +954,7 @@ mapAliases ({
+>    tokodon = plasma5Packages.tokodon;
+>    tor-browser-bundle-bin = tor-browser; # Added 2023-09-23
+>    transfig = fig2dev; # Added 2022-02-15
+> +  transifex-client = transifex-cli; # Added 2023-12-29
+
+Thanks for clearing up

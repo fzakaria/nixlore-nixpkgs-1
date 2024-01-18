@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-whiskermenu-plugin: 2.8.2 -> 2.8.3
-Date: Thu, 18 Jan 2024 13:04:00 +0000
-Message-ID: <281552.merged.1705583040@nixpkgs.nixlore.dev>
-In-Reply-To: <281552@nixpkgs.nixlore.dev>
-References: <281552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Thu, 18 Jan 2024 13:06:33 +0000
+Message-ID: <281490.rc1457414753@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281552
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1457414753
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6665829642a8a4b69554d6b1a6414b67fd54e64.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+>  * `meta.license` must be set and match the upstream license.
+>    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+>    * If in doubt, try to contact the upstream developers for clarification.
+> -* `meta.mainProgram` must be set when appropriate.
+> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
+
+@teto whats wrong with nix run nixpkgs#coretuils running $out/bin/coretuills it was already designed as proxy ?

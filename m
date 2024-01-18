@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Thu, 18 Jan 2024 13:10:38 +0000
-Message-ID: <281490.rc1457419372@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 13:10:46 +0000
+Message-ID: <281490.rc1457419532@nixpkgs.nixlore.dev>
 In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
 References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1457419372
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1457419532
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -* `meta.mainProgram` must be set when appropriate.
 > +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
 
-Let's keep this on topic. @Atemu do you have any specific feedback remaining?
+coreutils is a wrong example then, I was thinking of packages that shouldn't have a mainProgram. Right now if you dont have a `mainProgram`, this feels like an error instead of being a deliberate choice.

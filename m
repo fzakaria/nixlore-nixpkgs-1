@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: 0.2.25 -> 0.2.28
-Date: Thu, 18 Jan 2024 16:07:04 +0000
-Message-ID: <281810.patch.dc9beec8aa45@nixpkgs.nixlore.dev>
-In-Reply-To: <281810@nixpkgs.nixlore.dev>
-References: <281810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages: fix multiplex builder isSupported check
+Date: Thu, 18 Jan 2024 16:08:21 +0000
+Message-ID: <281806.c1898778360@nixpkgs.nixlore.dev>
+In-Reply-To: <281806@nixpkgs.nixlore.dev>
+References: <281806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281810/commits/dc9beec8aa45b6653dd38efe7b4d4d41283fe89c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281806#issuecomment-1898778360
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index b32080683949..903022c6f876 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.25";
-+  version = "0.2.28";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-jIOJr0saR+k++bPlYsf9LzWCJEDC/DHb6KjRonhAImA=";
-+    hash = "sha256-DZKl3FRgBzrgKDl/eVOFRW2jZXT8ul+ZgZbBxZcmgss=";
-   };
- 
--  cargoHash = "sha256-kp6bZQjmI4enJvxOX8L0c3ZlqohZn6uKYnjrrxd/Hjg=";
-+  cargoHash = "sha256-QaRqrd4wHuMfAYy/vqkwdoWB1BDGx0YyjvFNqjSOM2I=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Result of `nixpkgs-review pr 281806` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

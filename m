@@ -1,17 +1,16 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/etcd: fixes etcd failing to start at boot and add openFirewall option
-Date: Thu, 18 Jan 2024 10:39:06 +0000
-Message-ID: <279268.r1829377596@nixpkgs.nixlore.dev>
-In-Reply-To: <279268@nixpkgs.nixlore.dev>
-References: <279268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycryptodome: 3.19.0 -> 3.19.1
+Date: Thu, 18 Jan 2024 11:22:15 +0000
+Message-ID: <279249.c1898292129@nixpkgs.nixlore.dev>
+In-Reply-To: <279249@nixpkgs.nixlore.dev>
+References: <279249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279268#pullrequestreview-1829377596
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279249#issuecomment-1898292129
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
+Changelog says nothing else but this CVE fix:
+https://www.pycryptodome.org/src/changelog#december-2023

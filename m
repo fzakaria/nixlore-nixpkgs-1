@@ -1,15 +1,15 @@
-From: "jpds" <jpds@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcamera:_0.1.0_=E2=86=92_0.2.0?=
-Date: Thu, 18 Jan 2024 14:56:37 +0000
-Message-ID: <281755.c1898637626@nixpkgs.nixlore.dev>
-In-Reply-To: <281755@nixpkgs.nixlore.dev>
-References: <281755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dooit: relax tzlocal version constraint
+Date: Thu, 18 Jan 2024 14:58:04 +0000
+Message-ID: <281634.merged.1705589884@nixpkgs.nixlore.dev>
+In-Reply-To: <281634@nixpkgs.nixlore.dev>
+References: <281634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281755#issuecomment-1898637626
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281634
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pipewire
+Merged into master as 3498ca649e1b360e8e13545f689c5c29b201cacd.

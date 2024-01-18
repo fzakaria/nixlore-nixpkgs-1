@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "crschnick" <crschnick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rimgo: 1.2.1 -> 1.2.3
-Date: Thu, 18 Jan 2024 14:48:24 +0000
-Message-ID: <281651.merged.1705589304@nixpkgs.nixlore.dev>
-In-Reply-To: <281651@nixpkgs.nixlore.dev>
-References: <281651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpipe: 1.7.13 -> 1.7.14
+Date: Thu, 18 Jan 2024 14:49:28 +0000
+Message-ID: <281779.r1829862907@nixpkgs.nixlore.dev>
+In-Reply-To: <281779@nixpkgs.nixlore.dev>
+References: <281779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281651
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281779#pullrequestreview-1829862907
+X-GitHub-Login: crschnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 314dfbf47356f3132278d7c1df292388a119297d.
+Approved.
+
+Reviewed-by: crschnick <crschnick@users.noreply.github.com>

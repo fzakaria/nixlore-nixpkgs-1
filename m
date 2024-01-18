@@ -1,51 +1,105 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pyosohotwaterapi: init at 1.1.4
-Date: Thu, 18 Jan 2024 14:24:06 +0000
-Message-ID: <281790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pyosohotwaterapi: init at 1.1.4
+Date: Thu, 18 Jan 2024 14:24:07 +0000
+Message-ID: <281790.patch.677873bbaa31@nixpkgs.nixlore.dev>
+In-Reply-To: <281790@nixpkgs.nixlore.dev>
+References: <281790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281790/commits/677873bbaa31d036be46a858cd45ed3675ce3c44
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Module for using the OSO Hotwater API
 
 https://github.com/osohotwateriot/apyosohotwaterapi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pyosohotwaterapi/default.nix              | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyosohotwaterapi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281790
-base-commit: 09f9f1fe1a12bbd7ead80d1390d517e83f0bb5e2
+diff --git a/pkgs/development/python-modules/pyosohotwaterapi/default.nix b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
+new file mode 100644
+index 000000000000..bd2b10976a07
+--- /dev/null
++++ b/pkgs/development/python-modules/pyosohotwaterapi/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, aiohttp
++, buildPythonPackage
++, fetchFromGitHub
++, loguru
++, numpy
++, pythonOlder
++, setuptools
++, unasync
++, urllib3
++}:
++
++buildPythonPackage rec {
++  pname = "pyosohotwaterapi";
++  version = "1.1.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "osohotwateriot";
++    repo = "apyosohotwaterapi";
++    rev = "refs/tags/${version}";
++    hash = "sha256-7FLGmmndrFqSl4oC8QFIYNlFJPr+xbiZG5ZRt4vx8+s=";
++  };
++
++  postPatch = ''
++    # https://github.com/osohotwateriot/apyosohotwaterapi/pull/3
++    substituteInPlace requirements.txt \
++      --replace "pre-commit" ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    unasync
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    loguru
++    numpy
++    urllib3
++  ];
++
++  preBuild = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "apyosoenergyapi"
++  ];
++
++  meta = with lib; {
++    description = "Module for using the OSO Hotwater API";
++    homepage = "https://github.com/osohotwateriot/apyosohotwaterapi";
++    changelog = "https://github.com/osohotwateriot/apyosohotwaterapi/releases/tag/${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 314fd3f8ff8f..3ff5dde0e10d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10928,6 +10928,8 @@ self: super: with self; {
+     inherit (pkgs) lz4;
+   };
+ 
++  pyosohotwaterapi = callPackage ../development/python-modules/pyosohotwaterapi { };
++
+   pyotgw = callPackage ../development/python-modules/pyotgw { };
+ 
+   pyotp = callPackage ../development/python-modules/pyotp { };

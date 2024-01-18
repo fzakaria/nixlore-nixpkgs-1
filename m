@@ -1,15 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendary-gl: add main program
-Date: Thu, 18 Jan 2024 04:56:58 +0000
-Message-ID: <281658.merged.1705553818@nixpkgs.nixlore.dev>
-In-Reply-To: <281658@nixpkgs.nixlore.dev>
-References: <281658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gh: 2.39.1 -> 2.39.2
+Date: Thu, 18 Jan 2024 05:04:13 +0000
+Message-ID: <281682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281658
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281682
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61b17611ce9ea93ad03387513e88d96cdc613331.
+Bot-based backport to `release-23.11`, triggered by a label in #270490.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281682
+base-commit: 3d7dbcfb56a1cff0729280da3f1185044628975b

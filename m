@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aeacus: init at 2.1.1
-Date: Thu, 18 Jan 2024 07:26:14 +0000
-Message-ID: <281396.c1897939212@nixpkgs.nixlore.dev>
-In-Reply-To: <281396@nixpkgs.nixlore.dev>
-References: <281396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easycrypt: 2023.09 -> 2024.01
+Date: Thu, 18 Jan 2024 07:47:12 +0000
+Message-ID: <281468.merged.1705564032@nixpkgs.nixlore.dev>
+In-Reply-To: <281468@nixpkgs.nixlore.dev>
+References: <281468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281396#issuecomment-1897939212
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281468
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281396` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aeacus
+Merged into master as ba3295cbef44e1ceb26768178654f93a1ed470ad.

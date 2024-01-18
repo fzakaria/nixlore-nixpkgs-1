@@ -1,17 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
-Date: Thu, 18 Jan 2024 16:21:59 +0000
-Message-ID: <281812.c1898803109@nixpkgs.nixlore.dev>
-In-Reply-To: <281812@nixpkgs.nixlore.dev>
-References: <281812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
+Date: Thu, 18 Jan 2024 16:22:47 +0000
+Message-ID: <281605.rc1457691269@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#issuecomment-1898803109
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1457691269
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge just in case you have time / an idea about how to include the .so files in the final build.
-here is where ollama relies on .so files
-https://github.com/jmorganca/ollama/blob/main/llm/payload_linux.go#L7
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -71,7 +71,7 @@
+>  , withPulse ? withSmallDeps && !stdenv.isDarwin # Pulseaudio input support
+>  , withRav1e ? withFullDeps # AV1 encoder (focused on speed and safety)
+>  , withRtmp ? false # RTMP[E] support
+> -, withSamba ? withFullDeps && !stdenv.isDarwin # Samba protocol
+> +, withSamba ? withFullDeps && !stdenv.isDarwin && withGPL && withVersion3 # Samba protocol
+
+I think I might prefer a `withGPLv3` alias for this.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feh: 3.10.1 -> 3.10.2
-Date: Thu, 18 Jan 2024 18:16:11 +0000
-Message-ID: <281433.merged.1705601771@nixpkgs.nixlore.dev>
-In-Reply-To: <281433@nixpkgs.nixlore.dev>
-References: <281433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.53 -> 1.11.54
+Date: Thu, 18 Jan 2024 18:25:04 +0000
+Message-ID: <281458.c1898996722@nixpkgs.nixlore.dev>
+In-Reply-To: <281458@nixpkgs.nixlore.dev>
+References: <281458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281433
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281458#issuecomment-1898996722
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7d0d9d87374b7f786018c74abc24299290894c6.
+Element 1.11.54 works with neither [Dendrite](https://github.com/matrix-org/dendrite/issues/3304) nor [Conduit](https://gitlab.com/famedly/conduit/-/issues/417), should this be reverted?

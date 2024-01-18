@@ -1,49 +1,91 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
-Date: Thu, 18 Jan 2024 23:18:14 +0000
-Message-ID: <281904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ttyd: add test & use systemd LoadCredential
+Date: Thu, 18 Jan 2024 23:18:15 +0000
+Message-ID: <281904.patch.c34493d7c0a1@nixpkgs.nixlore.dev>
+In-Reply-To: <281904@nixpkgs.nixlore.dev>
+References: <281904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904/commits/c34493d7c0a1edbcc028d34941f0807b5255f338
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #156400
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-servers/ttyd.nix |  3 ++-
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/web-servers/ttyd.nix            | 19 +++++++++++++++++++
+ pkgs/servers/ttyd/default.nix               |  4 ++++
+ 4 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/web-servers/ttyd.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281904
-base-commit: 78ec5258bce311bfc5b0695406fd53e345b59720
+diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+index 3b1d87ccb483..e545869ca432 100644
+--- a/nixos/modules/services/web-servers/ttyd.nix
++++ b/nixos/modules/services/web-servers/ttyd.nix
+@@ -180,10 +180,11 @@ in
+         # Runs login which needs to be run as root
+         # login: Cannot possibly work without effective root
+         User = "root";
++        LoadCredential = lib.optionalString (cfg.passwordFile != null) "TTYD_PASSWORD_FILE:${cfg.passwordFile}";
+       };
+ 
+       script = if cfg.passwordFile != null then ''
+-        PASSWORD=$(cat ${escapeShellArg cfg.passwordFile})
++        PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/TTYD_PASSWORD_FILE")
+         ${pkgs.ttyd}/bin/ttyd ${lib.escapeShellArgs args} \
+           --credential ${escapeShellArg cfg.username}:"$PASSWORD" \
+           ${pkgs.shadow}/bin/login
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 63e957eace88..7a2d560d3bc9 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -902,6 +902,7 @@ in {
+   trilium-server = handleTestOn ["x86_64-linux"] ./trilium-server.nix {};
+   tsja = handleTest ./tsja.nix {};
+   tsm-client-gui = handleTest ./tsm-client-gui.nix {};
++  ttyd = handleTest ./web-servers/ttyd.nix {};
+   txredisapi = handleTest ./txredisapi.nix {};
+   tuptime = handleTest ./tuptime.nix {};
+   turbovnc-headless-server = handleTest ./turbovnc-headless-server.nix {};
+diff --git a/nixos/tests/web-servers/ttyd.nix b/nixos/tests/web-servers/ttyd.nix
+new file mode 100644
+index 000000000000..d161673684b3
+--- /dev/null
++++ b/nixos/tests/web-servers/ttyd.nix
+@@ -0,0 +1,19 @@
++import ../make-test-python.nix ({ lib, pkgs, ... }: {
++  name = "ttyd";
++  meta.maintainers = with lib.maintainers; [ stunkymonkey ];
++
++  nodes.machine = { pkgs, ... }: {
++    services.ttyd = {
++      enable = true;
++      username = "foo";
++      passwordFile = pkgs.writeText "password" "bar";
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("ttyd.service")
++    machine.wait_for_open_port(7681)
++    response = machine.succeed("curl -vvv -u foo:bar -s -H 'Host: ttyd' http://127.0.0.1:7681/")
++    assert '<title>ttyd - Terminal</title>' in response, "Page didn't load successfully"
++  '';
++})
+diff --git a/pkgs/servers/ttyd/default.nix b/pkgs/servers/ttyd/default.nix
+index 9741a23f9851..68731b6f717d 100644
+--- a/pkgs/servers/ttyd/default.nix
++++ b/pkgs/servers/ttyd/default.nix
+@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "man" ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) ttyd;
++  };
++
+   meta = {
+     description = "Share your terminal over the web";
+     homepage    = "https://github.com/tsl0922/ttyd";

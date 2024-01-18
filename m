@@ -1,16 +1,27 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
-Date: Thu, 18 Jan 2024 23:05:11 +0000
-Message-ID: <281871.c1899357982@nixpkgs.nixlore.dev>
-In-Reply-To: <281871@nixpkgs.nixlore.dev>
-References: <281871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixops_plugged: attrset of nixops builds, with varying plugin sets included
+Date: Thu, 18 Jan 2024 23:05:22 +0000
+Message-ID: <281883.rc1458066902@nixpkgs.nixlore.dev>
+In-Reply-To: <281883.rc1458047361@nixpkgs.nixlore.dev>
+References: <281883@nixpkgs.nixlore.dev> <281883.rc1458047361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#issuecomment-1899357982
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281883#discussion_r1458066902
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I saw that there were errors, but I didn"t have time to fix this. Now it's okay, I can finish.
-For the indentation, I use `nixpkgs-fmt`, I can change if you like
+> diff --git a/pkgs/applications/networking/cluster/nixops/default.nix b/pkgs/applications/networking/cluster/nixops/default.nix
+> @@ -43,14 +43,26 @@ let
+> [...]
+> +in lib.mapAttrs
+> +  (name: plugnames: withPlugins (ps: map (k: builtins.getAttr k ps) plugnames) )
+> +  {
+> +    minimal      = [];
+> +    aws          = [ "nixops-aws" ];
+> +    digitalocean = [ "nixops-digitalocean" ];
+> +    gce          = [ "nixops-gce" ];
+> +    hercules-ci  = [ "nixops-hercules-ci" ];
+
+Note that it's still fully available in `nixops_unstable`, via `nixops_plugged.full`.

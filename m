@@ -1,54 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] python311Packages.pyhanko-certvalidator: 0.26.2 -> 0.26.3
-Date: Thu, 18 Jan 2024 08:18:40 +0000
-Message-ID: <281721.patch.eb06ac10ab30@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] python312Packages.openpyxl: refactor
+Date: Thu, 18 Jan 2024 08:18:41 +0000
+Message-ID: <281721.patch.e9bcc61136ee@nixpkgs.nixlore.dev>
 In-Reply-To: <281721@nixpkgs.nixlore.dev>
 References: <281721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/eb06ac10ab306beee6f53555d09e32338ded7e19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/e9bcc61136ee0105a9e9fbba6b3c8f0ca9e6b620
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MatthiasValvekens/certvalidator/compare/refs/tags/v0.26.2...v0.26.3
-
-Changelog: https://github.com/MatthiasValvekens/certvalidator/blob/v0.26.3/changelog.md
 ---
- .../python-modules/pyhanko-certvalidator/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/openpyxl/default.nix       | 49 ++++++++++---------
+ 1 file changed, 27 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-index 8d3037baa454..e55936a8e41c 100644
---- a/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-+++ b/pkgs/development/python-modules/pyhanko-certvalidator/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/openpyxl/default.nix b/pkgs/development/python-modules/openpyxl/default.nix
+index 82af53c55119..c0fc2ba78ec1 100644
+--- a/pkgs/development/python-modules/openpyxl/default.nix
++++ b/pkgs/development/python-modules/openpyxl/default.nix
+@@ -1,22 +1,19 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitLab
+-, pythonOlder
+-
+-# dependencies
+ , et-xmlfile
+-
+-# tests
++, fetchFromGitLab
+ , lxml
+ , pandas
+ , pillow
+ , pytestCheckHook
++, pythonOlder
++, setuptools
+ }:
  
  buildPythonPackage rec {
-   pname = "pyhanko-certvalidator";
--  version = "0.26.2";
-+  version = "0.26.3";
-   pyproject = true;
+   pname = "openpyxl";
+   version = "3.1.2";
+-  format = "setuptools";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "MatthiasValvekens";
-     repo = "certvalidator";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yGFaRpAOTbuVfY5UefC1sdJS4FFkgkIZnHHG35p3n3E=";
-+    hash = "sha256-uUmsWiN182g+kxrCny7UNLDHdAdqKk64w6vnjmGBNjM=";
+ 
+@@ -24,10 +21,14 @@ buildPythonPackage rec {
+     domain = "foss.heptapod.net";
+     owner = "openpyxl";
+     repo = "openpyxl";
+-    rev = version;
++    rev = "refs/tags/${version}";
+     hash = "sha256-SWRbjA83AOLrfe6on2CSb64pH5EWXkfyYcTqWJNBEP0=";
    };
  
-   postPatch = ''
-@@ -68,8 +68,8 @@ buildPythonPackage rec {
-     "test_revocation_mode_hard_aiohttp_autofetch"
-     # The path could not be validated because no revocation information could be found for intermediate certificate 1
-     "test_revocation_mode_hard"
--    # certificate expired 2022-09-17
--    "test_revocation_mode_soft"
-+    # ValueError: Hash algorithm not known for ed448
-+    "test_ed"
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     et-xmlfile
+   ];
+@@ -40,20 +41,24 @@ buildPythonPackage rec {
+   ];
+ 
+   pytestFlagsArray = [
+-    # broken since lxml 2.12; https://foss.heptapod.net/openpyxl/openpyxl/-/issues/2116
+-    "--deselect=openpyxl/chart/tests/test_reader.py::test_read"
+-    "--deselect=openpyxl/comments/tests/test_comment_reader.py::test_read_comments"
+-    "--deselect=openpyxl/drawing/tests/test_spreadsheet_drawing.py::TestSpreadsheetDrawing::test_ignore_external_blip"
+-    "--deselect=openpyxl/packaging/tests/test_manifest.py::TestManifest::test_from_xml"
+-    "--deselect=openpyxl/packaging/tests/test_manifest.py::TestManifest::test_filenames"
+-    "--deselect=openpyxl/packaging/tests/test_manifest.py::TestManifest::test_exts"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_from_complex"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_merge_named_styles"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_unprotected_cell"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_none_values"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_rgb_colors"
+-    "--deselect=openpyxl/styles/tests/test_stylesheet.py::TestStylesheet::test_named_styles"
+-    "--deselect=openpyxl/workbook/external_link/tests/test_external.py::test_read_ole_link"
++    "-W"
++    "ignore::DeprecationWarning"
++  ];
++  disabledTests = [
++    # Tests broken since lxml 2.12; https://foss.heptapod.net/openpyxl/openpyxl/-/issues/2116
++    "test_read"
++    "test_read_comments"
++    "test_ignore_external_blip"
++    "test_from_xml"
++    "test_filenames"
++    "test_exts"
++    "test_from_complex"
++    "test_merge_named_styles"
++    "test_unprotected_cell"
++    "test_none_values"
++    "test_rgb_colors"
++    "test_named_styles"
++    "test_read_ole_link"
    ];
  
    pythonImportsCheck = [

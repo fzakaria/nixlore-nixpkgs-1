@@ -1,17 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mesa-nvk
-Date: Thu, 18 Jan 2024 21:36:29 +0000
-Message-ID: <280326.c1899240139@nixpkgs.nixlore.dev>
-In-Reply-To: <280326@nixpkgs.nixlore.dev>
-References: <280326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Thu, 18 Jan 2024 21:38:59 +0000
+Message-ID: <280062.rc1458004097@nixpkgs.nixlore.dev>
+In-Reply-To: <280062.rc1449439411@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev> <280062.rc1449439411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280326#issuecomment-1899240139
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#discussion_r1458004097
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @getchoo quick question are you able to get gsp working on nvk
+> diff --git a/pkgs/by-name/pr/proj-data/package.nix b/pkgs/by-name/pr/proj-data/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +    runHook preInstall
+> +    shopt -s extglob
+> +
+> +    mkdir -p $out
+> +    cp README.DATA $out/README-PROJ-DATA.md
+> +
+> +    for grid in ${builtins.toString gridPackages}; do
+> +      if [ ! -d $grid ]; then
 
-given that we are using 6.7, i would assume so. i don't know of any way to definitively check this though - and i'm not sure there is a way currently, given the lack of response in the upstream issue. i haven't done any performance benchmarks either, so we'll probably need to go down that route to see if this is working as expected
+Sounds good. In that case I'd recommend changing the check to `if ! [[ -d "$grid" ]]` - it won't produce a syntax error if anyone includes an empty grid package by accident.

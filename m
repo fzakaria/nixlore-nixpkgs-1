@@ -1,25 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim: relax version constraints
-Date: Thu, 18 Jan 2024 03:39:50 +0000
-Message-ID: <281677.r1828688581@nixpkgs.nixlore.dev>
-In-Reply-To: <281677@nixpkgs.nixlore.dev>
-References: <281677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ldtk: 1.5.2 -> 1.5.3
+Date: Thu, 18 Jan 2024 03:41:40 +0000
+Message-ID: <281581.merged.1705549300@nixpkgs.nixlore.dev>
+In-Reply-To: <281581@nixpkgs.nixlore.dev>
+References: <281581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281677#pullrequestreview-1828688581
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-Result of `nixpkgs-review pr 281677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- manim
-- manim.dist
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Merged into master as 9831d022bb4fb5da3f4bb63edba8951cbaad212e.

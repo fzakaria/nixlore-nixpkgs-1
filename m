@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.tatsu: 5.10.6 -> 5.11.3
-Date: Thu, 18 Jan 2024 20:56:34 +0000
-Message-ID: <281842.r1830542358@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 20:56:48 +0000
+Message-ID: <281842.merged.1705611408@nixpkgs.nixlore.dev>
 In-Reply-To: <281842@nixpkgs.nixlore.dev>
 References: <281842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281842#pullrequestreview-1830542358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281842
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 01aa93a8d1421f90732e066879c94ec7f92611b9.

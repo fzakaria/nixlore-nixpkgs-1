@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.colorful: 0.5.5 -> 0.5.6
-Date: Thu, 18 Jan 2024 11:05:03 +0000
-Message-ID: <279627.merged.1705575903@nixpkgs.nixlore.dev>
-In-Reply-To: <279627@nixpkgs.nixlore.dev>
-References: <279627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rrdtool: do not autoreconf, split outputs, add tests and metadata
+Date: Thu, 18 Jan 2024 11:41:37 +0000
+Message-ID: <279865.rc1457323347@nixpkgs.nixlore.dev>
+In-Reply-To: <279865.patch.a2331383aa6e@nixpkgs.nixlore.dev>
+References: <279865@nixpkgs.nixlore.dev> <279865.patch.a2331383aa6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279627
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279865#discussion_r1457323347
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aea421e37fb490c0d4870e5e46ed3cfcc3d65b1a.
+> diff --git a/pkgs/by-name/rr/rrdtool/package.nix b/pkgs/by-name/rr/rrdtool/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  pname = "rrdtool";
+> +  version = "1.8.0";
+> +  outputs = [ "out" "dev" "doc" ];
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/oetiker/rrdtool-1.x/releases/download/v${version}/rrdtool-${version}.tar.gz";
+> +    hash = "sha256-vTdhQTfXqNxSM1lkjrKoFjGjT9kagu1VgZFqUsCEM/Q=";
+> +  };
+
+Prefer fetchFromGitHub over fetchurl.

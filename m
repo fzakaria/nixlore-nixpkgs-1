@@ -1,91 +1,73 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] python311Packages.blocksat-cli: 0.4.6 -> 2.4.6
-Date: Thu, 18 Jan 2024 08:18:46 +0000
-Message-ID: <281721.patch.75e293d679ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] zulip-term: override urwid
+Date: Thu, 18 Jan 2024 08:18:47 +0000
+Message-ID: <281721.patch.7de3a1428337@nixpkgs.nixlore.dev>
 In-Reply-To: <281721@nixpkgs.nixlore.dev>
 References: <281721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/75e293d679ed7b8d96cc3f06ccf4979d16d507d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/7de3a142833704f2e63f0e005889f54dbcea0c01
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Blockstream/satellite/compare/refs/tags/v0.4.6...v2.4.6
-
-Changelog: https://github.com/Blockstream/satellite/releases/tag/v2.4.6
 ---
- .../python-modules/blocksat-cli/default.nix   | 32 +++++++------------
- 1 file changed, 12 insertions(+), 20 deletions(-)
+ .../instant-messengers/zulip-term/default.nix | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blocksat-cli/default.nix b/pkgs/development/python-modules/blocksat-cli/default.nix
-index 5ee25097d534..18437efceb4b 100644
---- a/pkgs/development/python-modules/blocksat-cli/default.nix
-+++ b/pkgs/development/python-modules/blocksat-cli/default.nix
-@@ -1,28 +1,30 @@
- { lib
- , buildPythonPackage
- , distro
--, fetchPypi
-+, fetchFromGitHub
-+, pyasyncore
- , pysnmp
- , pytestCheckHook
- , python-gnupg
-+, pythonAtLeast
- , pythonOlder
- , qrcode
- , requests
- , setuptools
--, sseclient-py
--, zfec
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+index 683c1069b394..092cb3299990 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+@@ -5,7 +5,27 @@
+ , libnotify
  }:
  
- buildPythonPackage rec {
-   pname = "blocksat-cli";
--  version = "0.4.6";
-+  version = "2.4.6";
+-python3.pkgs.buildPythonApplication rec {
++let
++  py = python3.override {
++    packageOverrides = self: super: {
++
++      # Requires "urwid~=2.1.2", otherwise some tests are failing
++      urwid = super.urwid.overridePythonAttrs (oldAttrs: rec {
++        version = "2.1.2";
++        src = fetchFromGitHub {
++          owner = "urwid";
++          repo = "urwid";
++          rev = "refs/tags/${version}";
++          hash = "sha256-oPb2h/+gaqkZTXIiESjExMfBNnOzDvoMkXvkZ/+KVwo=";
++        };
++        doCheck = false;
++      });
++    };
++  };
++in
++with py.pkgs;
++
++buildPythonApplication rec {
+   pname = "zulip-term";
+   version = "0.7.0";
    pyproject = true;
+@@ -21,7 +41,11 @@ python3.pkgs.buildPythonApplication rec {
+     ./pytest-executable-name.patch
+   ];
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-uANAMNoAC4HUoUuR5ldxoiy+LLzZVpKosU5JttXLnqg=";
-+  src = fetchFromGitHub {
-+    owner = "Blockstream";
-+    repo = "satellite";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-1gz2lAS/AHeY54AaVXGeofLC68KjAP7POsIaBL3v2EY=";
+-  propagatedBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = with py.pkgs; [
++    setuptools
++  ];
++
++  propagatedBuildInputs = with py.pkgs; [
+     beautifulsoup4
+     lxml
+     pygments
+@@ -50,7 +74,7 @@ python3.pkgs.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Zulip's official terminal client";
+     homepage = "https://github.com/zulip/zulip-terminal";
+-    changelog = "https://github.com/zulip/zulip-terminal/releases/tag/0.7.0";
++    changelog = "https://github.com/zulip/zulip-terminal/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ dotlambda ];
    };
- 
-   nativeBuildInputs = [
-@@ -35,24 +37,14 @@ buildPythonPackage rec {
-     python-gnupg
-     qrcode
-     requests
--    sseclient-py
--    zfec
-+  ] ++ lib.optionals (pythonAtLeast "3.12") [
-+    pyasyncore
-   ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
- 
--  disabledTestPaths = [
--    # disable tests which require being connected to the satellite
--    "blocksatcli/test_satip.py"
--    "blocksatcli/api/test_listen.py"
--    "blocksatcli/api/test_msg.py"
--    "blocksatcli/api/test_net.py"
--    # disable tests which require being online
--    "blocksatcli/api/test_order.py"
--  ];
--
-   disabledTests = [
-     "test_monitor_get_stats"
-     "test_monitor_update_with_reporting_enabled"

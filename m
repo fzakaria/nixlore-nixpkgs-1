@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ante: 2022-08-22 -> 2023-12-18
-Date: Thu, 18 Jan 2024 11:06:19 +0000
-Message-ID: <280670.merged.1705575979@nixpkgs.nixlore.dev>
-In-Reply-To: <280670@nixpkgs.nixlore.dev>
-References: <280670@nixpkgs.nixlore.dev>
+Subject: Re: Hedgedoc hardening regresses Sqlite backend
+Date: Thu, 18 Jan 2024 13:42:32 +0000
+Message-ID: <280588.c1898504807@nixpkgs.nixlore.dev>
+In-Reply-To: <280588@nixpkgs.nixlore.dev>
+References: <280588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280670
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280588#issuecomment-1898504807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as effa824ef3c9ce334a58804b459c70ff4ba7029d.
+Can you please provide a patch after you figured out what's wrong here? I do not really have the time to look into this in detail :/

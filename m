@@ -1,15 +1,23 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lunar-client: 3.1.3 -> 3.2.1, cleaner packaging
-Date: Thu, 18 Jan 2024 10:13:18 +0000
-Message-ID: <278137.c1898182111@nixpkgs.nixlore.dev>
-In-Reply-To: <278137@nixpkgs.nixlore.dev>
-References: <278137@nixpkgs.nixlore.dev>
+Subject: Re: Consider renaming `backblaze-b2`'s executable to `b2`
+Date: Thu, 18 Jan 2024 13:37:07 +0000
+Message-ID: <278098.c1898495526@nixpkgs.nixlore.dev>
+In-Reply-To: <278098@nixpkgs.nixlore.dev>
+References: <278098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278137#issuecomment-1898182111
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278098#issuecomment-1898495526
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 could you please re-review and possibly merge? I've tried asking on Discourse and Matrix but got no response 🙁
+@hrdinka dunno when but I can try. If the maintainer wants to tackle the verbose help part of my issue, I would be grateful too, ie:
+```
+usages:
+  /nix/store/4mn5fgz266jk46mfd09kybfzi8dra3v8-backblaze-b2-3.15.0/bin/backblaze-b2 authorize-account
+  [-h] [applicationKeyId] [applicationKey]
+  /nix/store/4mn5fgz266jk46mfd09kybfzi8dra3v8-backblaze-b2-3.15.0/bin/backblaze-b2 cancel-all-unfinished-large-files
+  [-h] bucketName
+  /nix/store/4mn5fgz266jk46mfd09kybfzi8dra3v8-backblaze-b2-3.15.0/bin/backblaze-b2 cancel-large-file
+```

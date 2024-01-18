@@ -1,35 +1,93 @@
 From: "Adam Jedrzejewski" <adamjedrzejewski@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add adamjedrzejewski
-Date: Thu, 18 Jan 2024 13:36:51 +0000
-Message-ID: <281781.patch.abcd668d2efa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rotki: init at 1.31.2
+Date: Thu, 18 Jan 2024 13:36:52 +0000
+Message-ID: <281781.patch.ea417f8d9b92@nixpkgs.nixlore.dev>
 In-Reply-To: <281781@nixpkgs.nixlore.dev>
 References: <281781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281781/commits/abcd668d2efa92588d136e866be5bb26c8c0e14a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281781/commits/ea417f8d9b9221699094166a5adce13c52b3e899
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ro/rotki/package.nix | 68 +++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rotki/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6090ee5c7515..c1716676fbe4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -401,6 +401,12 @@
-     githubId = 2071575;
-     name = "Adam C. Stephens";
-   };
-+  adamjedrzejewski = {
-+    email = "adamjedrzejewski@icloud.com";
-+    github = "adamjedrzejewski";
-+    githubId = 59581316;
-+    name = "Adam Jedrzejewski";
+diff --git a/pkgs/by-name/ro/rotki/package.nix b/pkgs/by-name/ro/rotki/package.nix
+new file mode 100644
+index 000000000000..50035143cbff
+--- /dev/null
++++ b/pkgs/by-name/ro/rotki/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, stdenv
++, fetchurl
++, appimageTools
++, libsecret
++, libxshmfence
++, undmg
++}:
++let
++  # special thanks to FlorianFranzen
++  pname = "rotki";
++  version = "1.31.2";
++
++  src = {
++    x86_64-linux = fetchurl {
++      url = "https://github.com/rotki/rotki/releases/download/v${version}/rotki-linux_x86_64-v${version}.AppImage";
++      hash = "sha256-4BMNYsqyr8/yFFoU5zY2ttf4wN4hJc6fF9fpuXIcbQ0=";
++    };
++    aarch64-darwin = fetchurl {
++      url = "https://github.com/rotki/rotki/releases/download/v${version}/rotki-darwin_arm64-v${version}.dmg";
++      hash = "sha256-R/HG/Nf99clnLOW53mEncxU+sXHlAjXI8Qy2A+Ie/w4=";
++    };
++  }.${stdenv.system} or (throw "${pname} ${version}: unsupported system ${stdenv.system}");
++
++  meta = with lib; {
++    homepage = "https://www.rotki.com/";
++    downloadPage = "https://rotki.com/download";
++    description = "The portfolio manager that protects your privacy.";
++    longDescription = ''
++      Rotki is an open source portfolio tracker, accounting and analytics tool that protects your privacy.
++    '';
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ adamjedrzejewski ];
++    platforms = [ "x86_64-linux" "aarch64-darwin" ];
++    mainProgram = pname;
 +  };
-   adamlwgriffiths = {
-     email = "adam.lw.griffiths@gmail.com";
-     github = "adamlwgriffiths";
++
++  appimageContents = appimageTools.extract { inherit pname src version; };
++in
++if stdenv.isLinux
++then appimageTools.wrapType2 {
++  inherit pname src meta version;
++
++  extraPkgs = pkgs: [
++    libsecret
++    libxshmfence
++  ];
++
++  extraInstallCommands = ''
++    mv $out/bin/{${pname}-${version},${pname}}
++    install -Dm644 ${appimageContents}/rotki.desktop -t $out/share/applications
++    install -Dm644 ${appimageContents}/rotki.png -t $out/share/icons/hicolor/256x256/apps
++    substituteInPlace $out/share/applications/rotki.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++}
++else stdenv.mkDerivation {
++    inherit pname version src meta;
++
++    nativeBuildInputs = [ undmg ];
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      mkdir -p $out/Applications
++      cp -r *.app $out/Applications
++    '';
++}

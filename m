@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Thu, 18 Jan 2024 22:42:37 +0000
-Message-ID: <270727.rc1458052771@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 22:54:15 +0000
+Message-ID: <270727.rc1458059915@nixpkgs.nixlore.dev>
 In-Reply-To: <270727.rc1458046188@nixpkgs.nixlore.dev>
 References: <270727@nixpkgs.nixlore.dev> <270727.rc1458046188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1458052771
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1458059915
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    users.users.normalo = {
 > +      isNormalUser = true;
 
-Do you mean their differentiation between system users and normal users? In the systemd universe "normal" users are only those managed by homed. "system" users are those that get an entry in /etc/passwd and friends. So I'd say NixOS only ever had "system" users from the systemd perspective.
+ah thanks
+
+for some reason in my mind i thought this was tied to id ranges... must have got my wires crossed

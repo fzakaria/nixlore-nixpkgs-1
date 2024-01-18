@@ -1,19 +1,20 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: fix transitive dependencies
-Date: Thu, 18 Jan 2024 11:19:14 +0000
-Message-ID: <281213.c1898287479@nixpkgs.nixlore.dev>
-In-Reply-To: <281213@nixpkgs.nixlore.dev>
-References: <281213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioccheck: fix build
+Date: Thu, 18 Jan 2024 11:22:40 +0000
+Message-ID: <281457.c1898292781@nixpkgs.nixlore.dev>
+In-Reply-To: <281457@nixpkgs.nixlore.dev>
+References: <281457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281213#issuecomment-1898287479
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281457#issuecomment-1898292781
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Have you tested building @katexochen ? You have not run into this error with `msrestazure` [#281213 (comment)](https://github.com/NixOS/nixpkgs/pull/281213#issuecomment-1897064404) ?
-> 
-> Will do thorough check by tonight/review, hopefully we'll merge tonight as well, so master gets the fix.
+Result of `nixpkgs-review pr 281457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes, builds fine locally and seems to also build in CI. The error you posted seems to be about `python3.11-azure-mgmt-kusto` which wasn't touched in this PR.
+  2 packages built:
+
+- ioccheck
+- ioccheck.dist

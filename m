@@ -1,20 +1,55 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Airradda" <git@airradda.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] vesktop: add text-to-speech
-Date: Thu, 18 Jan 2024 20:50:54 +0000
-Message-ID: <281866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: add text-to-speech
+Date: Thu, 18 Jan 2024 20:50:55 +0000
+Message-ID: <281866.patch.1b3ea29fc331@nixpkgs.nixlore.dev>
+In-Reply-To: <281866@nixpkgs.nixlore.dev>
+References: <281866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866/commits/1b3ea29fc3313d0ce78aa51be4b70a13618bc749
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #281258.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 3eb1022a976d569e73144bf1f9b6940d22bd2b0a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281866
-base-commit: 4a5d7d658c01d53a433749257b2abc116f6e2ebd
+ pkgs/by-name/ve/vesktop/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index 74f52e2c9278..33d9f5b9c599 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -17,6 +17,8 @@
+ , moreutils
+ , cacert
+ , nodePackages
++, speechd
++, withTTS ? true
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vesktop";
+@@ -115,12 +117,12 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase =
+     let
+       # this is mainly required for venmic
+-      libPath = lib.makeLibraryPath [
++      libPath = lib.makeLibraryPath ([
+         libpulseaudio
+         libnotify
+         pipewire
+         gcc13Stdenv.cc.cc.lib
+-      ];
++      ] ++ lib.optional withTTS speechd);
+     in
+     ''
+       runHook preInstall
+@@ -138,6 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
+       makeWrapper ${electron}/bin/electron $out/bin/vencorddesktop \
+         --prefix LD_LIBRARY_PATH : ${libPath} \
+         --add-flags $out/opt/Vesktop/resources/app.asar \
++        ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+ 
+       runHook postInstall

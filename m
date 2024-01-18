@@ -1,64 +1,30 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frogmouth: add missing `xdg` dependency
-Date: Thu, 18 Jan 2024 20:23:10 +0000
-Message-ID: <281861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frogmouth: add missing `xdg` dependency
+Date: Thu, 18 Jan 2024 20:23:11 +0000
+Message-ID: <281861.patch.7b0b0116b63e@nixpkgs.nixlore.dev>
+In-Reply-To: <281861@nixpkgs.nixlore.dev>
+References: <281861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281861/commits/7b0b0116b63eb0373ace8674ee48f9da5c6e5008
 X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`frogmouth` is missing its `xdg` dependency, which breaks its build.
-
-See Hydra build: https://hydra.nixos.org/build/246124305
-Hydra log: https://hydra.nixos.org/build/246124305/nixlog/2
-
-Relevant log excerpt:
-```
-OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for frogmouth-0.9.1-py3-none-any.whl
-  - xdg not installed
-```
-## Things done
-
-Added `xdg` python package as a build input.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/frogmouth/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281861
-base-commit: 377dcbdb1186c3bebbac5837f69aaff6e04ee582
+diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
+index 9ec9134c661e..3fb99f32aa17 100644
+--- a/pkgs/tools/text/frogmouth/default.nix
++++ b/pkgs/tools/text/frogmouth/default.nix
+@@ -32,6 +32,7 @@ python3.pkgs.buildPythonApplication rec {
+     textual
+     typing-extensions
+     xdg-base-dirs
++    xdg
+   ];
+ 
+   pythonRelaxDeps = [

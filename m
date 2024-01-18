@@ -1,41 +1,38 @@
 From: "Mikael Fangel" <34864484+MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] lbry: 0.53.8 -> 0.53.9
-Date: Thu, 18 Jan 2024 01:06:36 +0000
-Message-ID: <281664.patch.1743b172bdd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] session-desktop: 1.11.4 -> 1.11.5
+Date: Thu, 18 Jan 2024 01:06:37 +0000
+Message-ID: <281664.patch.424b85007397@nixpkgs.nixlore.dev>
 In-Reply-To: <281664@nixpkgs.nixlore.dev>
 References: <281664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/1743b172bdd6d3eef9f740bae7ebb32281af54a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281664/commits/424b8500739702ab3011dbdeee18e36602c59ca6
 X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6fa94e6a50041c8e0e637fa4ef7eaa34af5965ae)
+(cherry picked from commit fe79c14d6a7ecda1f00c298be97c5845ed760a6e)
 ---
- pkgs/applications/video/lbry/default.nix | 4 ++--
+ .../networking/instant-messengers/session-desktop/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
-index cadd38523ca1..b7c03850c951 100644
---- a/pkgs/applications/video/lbry/default.nix
-+++ b/pkgs/applications/video/lbry/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+index 214551cf237c..9b2dc1e62ef3 100644
+--- a/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/session-desktop/default.nix
+@@ -8,12 +8,12 @@
+ }:
  
  let
-   pname = "lbry-desktop";
--  version = "0.53.8";
-+  version = "0.53.9";
- in appimageTools.wrapAppImage rec {
-   name = "${pname}-${version}";
+-  version = "1.11.4";
++  version = "1.11.5";
+   pname = "session-desktop";
  
-@@ -12,7 +12,7 @@ in appimageTools.wrapAppImage rec {
-     src = fetchurl {
-       url = "https://github.com/lbryio/lbry-desktop/releases/download/v${version}/LBRY_${version}.AppImage";
-       # Gotten from latest-linux.yml
--      hash = "sha512-WZB2pMzSuWGPj6uad+rIECOhuWEOxi0hVUQifOrhUrKj4SnBDws+oy7V2+NpDGkzbG+Kf3IO8rcWBD4wfFoo2Q==";
-+      hash = "sha256-FkqIazE4eIEobYRBstXfPWh6MTCaNcCLk14yDGC4rRk=";
-     };
+   src = fetchurl {
+     url = "https://github.com/oxen-io/session-desktop/releases/download/v${version}/session-desktop-linux-x86_64-${version}.AppImage";
+-    hash = "sha256-fSa113BYpTZ4jvxroQsoslAkWfQr4/ROkgVOFyiVsKQ=";
++    hash = "sha256-Sma8e3A1tf7JmnlS4mbtlF98Ow5aRPqw+aUoitzCjmk=";
    };
- 
+   appimage = appimageTools.wrapType2 {
+     inherit version pname src;

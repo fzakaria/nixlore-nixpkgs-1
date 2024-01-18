@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.plyvel: 1.5.0 -> 1.5.1
-Date: Thu, 18 Jan 2024 14:20:19 +0000
-Message-ID: <281788.patch.fc0c676cac73@nixpkgs.nixlore.dev>
-In-Reply-To: <281788@nixpkgs.nixlore.dev>
-References: <281788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Thu, 18 Jan 2024 14:20:31 +0000
+Message-ID: <281576.rc1457510209@nixpkgs.nixlore.dev>
+In-Reply-To: <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev> <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281788/commits/fc0c676cac739e3eff8b81e349650fa17eb9c4c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457510209
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plyvel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+> @@ -0,0 +1,62 @@
+> [...]
+> +  find "${outputPaths[@]}" -type f -print0  | while IFS= read -rd "" f; do
+> +    if ! isELF "$f"; then
+> +      continue
+> +    elif elfHasDynamicSection "$f"; then
+> +      # patchelf returns an error on statically linked ELF files, and in
+> +      # practice fixing actions all involve patchelf
+> +      echo "autoFixElfFiles: using $fixAction to fix $f"
+> +      $fixAction "$f"
 
-diff --git a/pkgs/development/python-modules/plyvel/default.nix b/pkgs/development/python-modules/plyvel/default.nix
-index d8293f85a9bc..794585c54b80 100644
---- a/pkgs/development/python-modules/plyvel/default.nix
-+++ b/pkgs/development/python-modules/plyvel/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "plyvel";
--  version = "1.5.0";
-+  version = "1.5.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zZGOCzFpCrzT0gKodCyvlRqy/hVz3nr3HDhFaEf5ICs=";
-+    hash = "sha256-PK9gCeT8JPv4cS0/XvPaflZJXCakiN8hYSGPw05GAZw=";
-   };
- 
-   buildInputs = [ pkgs.leveldb ] ++ lib.optional isPy3k pytest;
+Do we allow splitting in `$fixAction` on purpose here?

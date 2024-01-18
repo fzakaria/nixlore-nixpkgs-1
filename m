@@ -1,21 +1,52 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.mingwW64.pkgsStatic.stdenv
-Date: Thu, 18 Jan 2024 05:43:00 +0000
-Message-ID: <281596.c1897837144@nixpkgs.nixlore.dev>
-In-Reply-To: <281596@nixpkgs.nixlore.dev>
-References: <281596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Thu, 18 Jan 2024 05:43:10 +0000
+Message-ID: <281576.c1897837257@nixpkgs.nixlore.dev>
+In-Reply-To: <281576@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281596#issuecomment-1897837144
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#issuecomment-1897837257
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/2fba629f59f3de8cf773ad5fcac782e62a934faa/pkgs/top-level/stage.nix#L265-L278
+For what it's worth, I was able to build and run [`nix-cuda-test`](https://github.com/ConnorBaker/nix-cuda-test).
+```console
+$ cat ~/.config/nixpkgs/config.nix 
+{
+  allowUnfree = true;
+  allowBroken = false;
+  cudaSupport = true;
+  cudaCapabilities = ["8.9"];
+  cudaForwardCompat = false;
+}
+$ nom build --impure github:connorbaker/nix-cuda-test#nix-cuda-test --override-input nixpkgs github:nixos/nixpkgs/2580c4182e1af070b7fa7720e1b4f6ed407ba286
+... ignoring build logs
+$ ./result/bin/nix-cuda-test
+Seed set to 42
+Using bfloat16 Automatic Mixed Precision (AMP)
+GPU available: True (cuda), used: True
+TPU available: False, using: 0 TPU cores
+IPU available: False, using: 0 IPUs
+HPU available: False, using: 0 HPUs
+Missing logger folder: /home/connorbaker/lightning_logs
+Downloading https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz to data/cifar-10-python.tar.gz
+100%|███████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 170498071/170498071 [00:01<00:00, 89975099.50it/s]
+Extracting data/cifar-10-python.tar.gz to data
+Files already downloaded and verified
+LOCAL_RANK: 0 - CUDA_VISIBLE_DEVICES: [0]
 
-The Windows case doesn't seem to be covered here, since for MinGW-w64, `config` doesn't use the result from `lib.systems.parse.tripleFromSystem pkgsCross.mingwW64.stdenv.hostPlatform.parsed`, which is `"x86_64-w64-windows-gnu"`. Instead, we have
-
-https://github.com/NixOS/nixpkgs/blob/cefcf19e1c6d4255b2aede5535d04064f6917e9b/lib/systems/examples.nix#L311-L316
-
-So I guess `stdenv.hostPlatform.{config,libc}` should be passed to `crossSystem` conditionally.
+  | Name      | Type             | Params
+-----------------------------------------------
+0 | criterion | CrossEntropyLoss | 0     
+1 | model     | ViT              | 86.3 M
+-----------------------------------------------
+86.3 M    Trainable params
+0         Non-trainable params
+86.3 M    Total params
+345.317   Total estimated model params size (MB)
+Epoch 9: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 781/781 [01:28<00:00,  8.80it/s, v_num=0, train_loss=2.350, val_loss=2.330]`Trainer.fit` stopped: `max_epochs=10` reached.                                                                                                                                                                                                                                                                                                                                                                                                                                                     
+Epoch 9: 100%|█████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 781/781 [01:30<00:00,  8.64it/s, v_num=0, train_loss=2.350, val_loss=2.330]
+```

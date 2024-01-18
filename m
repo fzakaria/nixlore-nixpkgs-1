@@ -1,23 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: fix build for riscv32
-Date: Thu, 18 Jan 2024 08:02:04 +0000
-Message-ID: <274225.c1897980857@nixpkgs.nixlore.dev>
-In-Reply-To: <274225@nixpkgs.nixlore.dev>
-References: <274225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: allow disk image build with `nix.enable=false;`
+Date: Thu, 18 Jan 2024 09:46:04 +0000
+Message-ID: <274248.c1898135750@nixpkgs.nixlore.dev>
+In-Reply-To: <274248@nixpkgs.nixlore.dev>
+References: <274248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274225#issuecomment-1897980857
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274248#issuecomment-1898135750
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @amjoseph-nixpkgs would it be possible to have platform patterns for compilers? If that were possible, we could use availableOn here, rather than having to duplicate the check.
+This is my commit message, I can see this in my PR:
+```
+Disk image build failure with nix.enable=false;
 
-Hrm, isn't the choice of compiler a property of `stdenv` rather than of `hostPlatform`?
+Building a NixOS disk image results in an error when compiled without Nix tooling,
+as indicated by the use of the option `nix.enable = false;`. Disabling Nix tools through
+this option not only deactivates general Nix tools but also deletes NixOS installer tools.
+Consequently, an error is encountered in the `nixos/lib/make-disk-image.nix` file due to
+the absence of the `nixos-install` component.
 
-I do think we should move the availability checking away from the platform objects and towards stdenv, in order to deal with situations like "`isRiscV -> isClang`" as well as "only if buildPlatform.canExecute hostPlatform".
+To address this issue, it is worth noting the availability of the `system.disableInstallerTools`
+option, which serves the purpose of disabling installer tools specifically. Therefore, adjusting
+the configuration by using `nix.enable = false;` should not interfere with the presence of NixOS
+installation tools, as this can be managed separately through `system.disableInstallerTools`.
 
-Someday I will try to resurrect
+nixos installer: remove nix tooling dependency from nixos config
 
-- https://github.com/NixOS/nixpkgs/pull/245322
+Signed-off-by: Ganga Ram <Ganga.Ram@tii.ae>
+```

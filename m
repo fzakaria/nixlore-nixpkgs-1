@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.jupytext: 1.16.0 -> 1.16.1
-Date: Thu, 18 Jan 2024 21:02:19 +0000
-Message-ID: <281765.merged.1705611739@nixpkgs.nixlore.dev>
-In-Reply-To: <281765@nixpkgs.nixlore.dev>
-References: <281765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpdevil: 1.10.2 -> 1.11.0
+Date: Thu, 18 Jan 2024 21:03:01 +0000
+Message-ID: <281862.r1830551703@nixpkgs.nixlore.dev>
+In-Reply-To: <281862@nixpkgs.nixlore.dev>
+References: <281862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281765
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281862#pullrequestreview-1830551703
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d1c527e586ac6a3fe9950fc4e6933ae290c2a8.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

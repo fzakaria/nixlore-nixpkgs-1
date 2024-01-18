@@ -1,49 +1,47 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Kosyrev Serge" <kosyrev.serge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] luksroot: add a boot.initrd.luks.devices.DEV.cryptsetupOpenExtraArgs option passthrough
-Date: Thu, 18 Jan 2024 21:40:38 +0000
-Message-ID: <281880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luksroot: add a boot.initrd.luks.devices.DEV.cryptsetupOpenExtraArgs option passthrough
+Date: Thu, 18 Jan 2024 21:40:39 +0000
+Message-ID: <281880.patch.57d0c8bb5270@nixpkgs.nixlore.dev>
+In-Reply-To: <281880@nixpkgs.nixlore.dev>
+References: <281880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281880/commits/57d0c8bb5270d1d644018023daa1b56164236810
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows arbitrary options to be passed to the `cryptsetup luksOpen` invocation during the luksroot activation bootup phase.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/luksroot.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281880
-base-commit: 0d9f8df9f4a57b0f2b60b1bfdad5f152fe9a5826
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 221e90b6f38f..901b5c8e0dd2 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -148,7 +148,8 @@ let
+     csopen = "cryptsetup luksOpen ${dev.device} ${dev.name}"
+            + optionalString dev.allowDiscards " --allow-discards"
+            + optionalString dev.bypassWorkqueues " --perf-no_read_workqueue --perf-no_write_workqueue"
+-           + optionalString (dev.header != null) " --header=${dev.header}";
++           + optionalString (dev.header != null) " --header=${dev.header}"
++           + optionalString (dev.cryptsetupOpenExtraArgs != []) " ${builtins.concatStringsSep " " dev.cryptsetupOpenExtraArgs}";
+     cschange = "cryptsetup luksChangeKey ${dev.device} ${optionalString (dev.header != null) "--header=${dev.header}"}";
+     fido2luksCredentials = dev.fido2.credentials ++ optional (dev.fido2.credential != null) dev.fido2.credential;
+   in ''
+@@ -708,6 +709,14 @@ in
+             '';
+           };
+ 
++          cryptsetupOpenExtraArgs = mkOption {
++            default = [];
++            type = types.listOf types.str;
++            description = lib.mdDoc ''
++              Generic passthrough for the cryptsetup luksOpen command options.
++            '';
++          };
++
+           fallbackToPassword = mkOption {
+             default = false;
+             type = types.bool;

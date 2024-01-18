@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: unstable-2023-12-03 -> unstable-2024-01-12
-Date: Thu, 18 Jan 2024 21:01:49 +0000
-Message-ID: <281863.merged.1705611709@nixpkgs.nixlore.dev>
-In-Reply-To: <281863@nixpkgs.nixlore.dev>
-References: <281863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupytext: 1.16.0 -> 1.16.1
+Date: Thu, 18 Jan 2024 21:02:13 +0000
+Message-ID: <281765.r1830550495@nixpkgs.nixlore.dev>
+In-Reply-To: <281765@nixpkgs.nixlore.dev>
+References: <281765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281863
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281765#pullrequestreview-1830550495
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2a4f61ea8d56c4d1235c53f58c7fc467a827066.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

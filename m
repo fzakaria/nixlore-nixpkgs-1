@@ -1,18 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] simulide: add generic builder for other versions
-Date: Thu, 18 Jan 2024 14:50:07 +0000
-Message-ID: <281649.r1829864336@nixpkgs.nixlore.dev>
-In-Reply-To: <281649@nixpkgs.nixlore.dev>
-References: <281649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Thu, 18 Jan 2024 14:50:42 +0000
+Message-ID: <281576.rc1457552881@nixpkgs.nixlore.dev>
+In-Reply-To: <281576.rc1457510209@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev> <281576.rc1457510209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281649#pullrequestreview-1829864336
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457552881
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split the changes into individual commits.
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+> @@ -0,0 +1,62 @@
+> [...]
+> +  find "${outputPaths[@]}" -type f -print0  | while IFS= read -rd "" f; do
+> +    if ! isELF "$f"; then
+> +      continue
+> +    elif elfHasDynamicSection "$f"; then
+> +      # patchelf returns an error on statically linked ELF files, and in
+> +      # practice fixing actions all involve patchelf
+> +      echo "autoFixElfFiles: using $fixAction to fix $f"
+> +      $fixAction "$f"
 
-1. add the generic builder and convert the existing version
-2. one commit for each new version
+Yes, `fixAction` could be multiple arguments so we need to allow splitting.

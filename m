@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-ndi: Fix build
-Date: Thu, 18 Jan 2024 14:31:00 +0000
-Message-ID: <281763.merged.1705588260@nixpkgs.nixlore.dev>
-In-Reply-To: <281763@nixpkgs.nixlore.dev>
-References: <281763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyosohotwaterapi: init at 1.1.4
+Date: Thu, 18 Jan 2024 14:32:11 +0000
+Message-ID: <281790.c1898592472@nixpkgs.nixlore.dev>
+In-Reply-To: <281790@nixpkgs.nixlore.dev>
+References: <281790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281763
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281790#issuecomment-1898592472
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e7515d1d58c85ec2fde37d7d0650e8844ba0816.
+Result of `nixpkgs-review pr 281790` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python311Packages.pyosohotwaterapi
+- python311Packages.pyosohotwaterapi.dist

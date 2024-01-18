@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jasp-desktop: 0.18.2 -> 0.18.3
-Date: Wed, 17 Jan 2024 23:43:07 +0000
-Message-ID: <281033.c1897490621@nixpkgs.nixlore.dev>
-In-Reply-To: <281033@nixpkgs.nixlore.dev>
-References: <281033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-protocols: init at 0-unstable-2024-01-11
+Date: Thu, 18 Jan 2024 00:05:02 +0000
+Message-ID: <281025.merged.1705536302@nixpkgs.nixlore.dev>
+In-Reply-To: <281025@nixpkgs.nixlore.dev>
+References: <281025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281033#issuecomment-1897490621
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281025
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the CRAN bump `rPackages.bsts` doesn't build. I cannot fix it ATM.
-Probably relevant: https://github.com/steve-the-bayesian/BOOM/issues/76
+Merged into master as 921fb3319c2a296fc65048272d22f3db889d7292.

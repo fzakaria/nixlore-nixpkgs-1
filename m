@@ -1,21 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keybase: 6.0.2 -> 6.2.4; keybase-gui: 6.0.2 -> 6.2.4; backport to 23.05
-Date: Thu, 18 Jan 2024 18:03:37 +0000
-Message-ID: <279435.r1830286648@nixpkgs.nixlore.dev>
-In-Reply-To: <279435@nixpkgs.nixlore.dev>
-References: <279435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: 2023-12-14 -> 2.2.1
+Date: Thu, 18 Jan 2024 18:17:54 +0000
+Message-ID: <279186.r1830308746@nixpkgs.nixlore.dev>
+In-Reply-To: <279186@nixpkgs.nixlore.dev>
+References: <279186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435#pullrequestreview-1830286648
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279186#pullrequestreview-1830308746
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good to me, waiting for ofborg. 
-
-Thanks for handling all the backports! 🙌🏼
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+How about moving the update script out of the nix file ?

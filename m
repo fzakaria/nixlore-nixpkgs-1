@@ -1,49 +1,30 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "Kosyrev Serge" <kosyrev.serge@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixops: update the PrettyTable package pin to accomodate the currently available version
-Date: Thu, 18 Jan 2024 21:38:44 +0000
-Message-ID: <281879@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixops: update the PrettyTable package pin to accomodate the currently available version
+Date: Thu, 18 Jan 2024 21:38:45 +0000
+Message-ID: <281879.patch.2d21bedcd8c3@nixpkgs.nixlore.dev>
+In-Reply-To: <281879@nixpkgs.nixlore.dev>
+References: <281879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879/commits/2d21bedcd8c3c56e5961f53c60b30b9fe72861e6
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This allows a plugin-less `nixops_unstable` to be built on `master`.  Tested with a SSH target.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/nixops/unwrapped.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/281879
-base-commit: 0d9f8df9f4a57b0f2b60b1bfdad5f152fe9a5826
+diff --git a/pkgs/applications/networking/cluster/nixops/unwrapped.nix b/pkgs/applications/networking/cluster/nixops/unwrapped.nix
+index e8cb998b52c7..de38fa5e6510 100644
+--- a/pkgs/applications/networking/cluster/nixops/unwrapped.nix
++++ b/pkgs/applications/networking/cluster/nixops/unwrapped.nix
+@@ -25,6 +25,7 @@ buildPythonApplication rec {
+ 
+   postPatch = ''
+     substituteInPlace nixops/args.py --replace "@version@" "${version}-pre-${lib.substring 0 7 src.rev or "dirty"}"
++    substituteInPlace pyproject.toml --replace 'PrettyTable = "^0.7.2"' 'PrettyTable = "^3"'
+   '';
+ 
+   nativeBuildInputs = [

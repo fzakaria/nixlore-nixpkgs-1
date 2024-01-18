@@ -1,35 +1,44 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] stdenv: substituteStream: escape echoed pattern in --replace mismatch warning
-Date: Thu, 18 Jan 2024 17:39:21 +0000
-Message-ID: <281828.patch.4c1b74bac771@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] redis: fix oom-score-adj test due to no permission
+Date: Thu, 18 Jan 2024 17:39:22 +0000
+Message-ID: <281828.patch.5cd9b0a6ba85@nixpkgs.nixlore.dev>
 In-Reply-To: <281828@nixpkgs.nixlore.dev>
 References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/4c1b74bac7712f825e7682d39e8f010bbc50cd08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/5cd9b0a6ba85d41061779de6b11d0d079cda0804
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/nosql/redis/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index aa519cce4be8..efb233312b57 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -852,10 +852,10 @@ substituteStream() {
-                     if [ "${!var}" == "$savedvar" ]; then
-                         if [ -z "$is_required" ]; then
-                             if [ -z "$is_quiet" ]; then
--                                echo "substituteStream(): WARNING: pattern '$pattern' doesn't match anything in $description" >&2
-+                                printf "substituteStream(): WARNING: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             fi
-                         else
--                            echo "substituteStream(): ERROR: pattern '$pattern' doesn't match anything in $description" >&2
-+                            printf "substituteStream(): ERROR: pattern %q doesn't match anything in %s\n" "$pattern" "$description" >&2
-                             return 1
-                         fi
-                     fi
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index c3ac0ebbf969..796490a1ffd1 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, lua, jemalloc, pkg-config, nixosTests
++{ lib, stdenv, fetchurl, fetchpatch, lua, jemalloc, pkg-config, nixosTests
+ , tcl, which, ps, getconf
+ , withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+ # dependency ordering is broken at the moment when building with openssl
+@@ -19,7 +19,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-PisZbW603bnnQwiL/CkVzLtC1A9aij7djLaccW7DS+c=";
+   };
+ 
+-  patches = lib.optionals useSystemJemalloc [
++  patches = [
++    # fixes: make test [exception]: Executing test client: permission denied
++    # https://github.com/redis/redis/issues/12792
++    (fetchpatch {
++      url = "https://github.com/redis/redis/pull/12887.diff";
++      hash = "sha256-VZEMShW7Ckn5hLJHffQvE94Uly41WZW1bwvxny+Y3W8=";
++    })
++  ] ++ lib.optionals useSystemJemalloc [
+     # use system jemalloc
+     (fetchurl {
+       url = "https://gitlab.archlinux.org/archlinux/packaging/packages/redis/-/raw/102cc861713c796756abd541bf341a4512eb06e6/redis-5.0-use-system-jemalloc.patch";

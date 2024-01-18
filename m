@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.6.22 -> 1.6.23
-Date: Thu, 18 Jan 2024 14:30:23 +0000
-Message-ID: <281643.merged.1705588223@nixpkgs.nixlore.dev>
-In-Reply-To: <281643@nixpkgs.nixlore.dev>
-References: <281643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio-plugins.obs-ndi: Fix build
+Date: Thu, 18 Jan 2024 14:31:00 +0000
+Message-ID: <281763.merged.1705588260@nixpkgs.nixlore.dev>
+In-Reply-To: <281763@nixpkgs.nixlore.dev>
+References: <281763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281643
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281763
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eb78b17874fc9b75cb448fb53b2cb3205ad7426.
+Merged into master as 2e7515d1d58c85ec2fde37d7d0650e8844ba0816.

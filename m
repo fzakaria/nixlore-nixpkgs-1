@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Thu, 18 Jan 2024 14:15:41 +0000
-Message-ID: <281576.rc1457503122@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 14:16:45 +0000
+Message-ID: <281576.rc1457504637@nixpkgs.nixlore.dev>
 In-Reply-To: <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
 References: <281576@nixpkgs.nixlore.dev> <281576.patch.63746cac08fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457503122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1457504637
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
 > @@ -0,0 +1,62 @@
 > [...]
-> +echo "Sourcing cuda/fix-elf-files.sh"
 > +
-> +# Returns the exit code of patchelf --print-rpath.
-> +# A return code of 0 (success) means the ELF file has a dynamic section, while
-> +# a non-zero return code means the ELF file is statically linked (or is not an
-> +# ELF file).
-> +elfHasDynamicSection() {
-> +  local libPath
+> +# Run a fix action on all dynamically linked ELF files in the outputs.
+> +autoFixElfFiles() {
+> +  local fixAction
+> +  local outputPaths
+> +
+> +  if [[ $# -eq 0 ]]; then
+> +    echo "autoFixElfFiles: no fix action provided"
 
-`="$1"; shift 1` I guess
+`> &2` maybe

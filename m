@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.jupytext: 1.16.0 -> 1.16.1
-Date: Thu, 18 Jan 2024 21:02:13 +0000
-Message-ID: <281765.r1830550495@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 21:02:19 +0000
+Message-ID: <281765.merged.1705611739@nixpkgs.nixlore.dev>
 In-Reply-To: <281765@nixpkgs.nixlore.dev>
 References: <281765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281765#pullrequestreview-1830550495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 16d1c527e586ac6a3fe9950fc4e6933ae290c2a8.

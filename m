@@ -1,23 +1,19 @@
-From: "yisraeldov" <yisraeldov@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2023-12-20
-Date: Thu, 18 Jan 2024 09:30:17 +0000
-Message-ID: <275620.c1898110578@nixpkgs.nixlore.dev>
-In-Reply-To: <275620@nixpkgs.nixlore.dev>
-References: <275620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cudaPackages.backendStdenv.cc: gccForLibs
+Date: Thu, 18 Jan 2024 09:58:18 +0000
+Message-ID: <275947.c1898156014@nixpkgs.nixlore.dev>
+In-Reply-To: <275947@nixpkgs.nixlore.dev>
+References: <275947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275620#issuecomment-1898110578
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275947#issuecomment-1898156014
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed: #281732
-> 
-> Please test.
+> I don't think you should have done so for the changes to cc-wrapper, especially with junk like `TODO:` ... cc-wrapper is a high-traffic area, and it's a lot of work to keep it from becoming more of a mess than it already is. 
 
-Works #:+1: 
+Noted. I had explained my cost/benefit assessment above. I'm happy to put some time into cleaning up at least the mess I have introduced before it reaches any release.
 
-Thank you. 
-
-@K900 you are a scholar and a gentleman
+And thanks for the feedback!

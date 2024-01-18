@@ -1,113 +1,129 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg: enable vulkan video by default
-Date: Thu, 18 Jan 2024 10:15:35 +0000
-Message-ID: <281631.c1898185795@nixpkgs.nixlore.dev>
-In-Reply-To: <281631@nixpkgs.nixlore.dev>
-References: <281631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.setuptools-gettext: 0.1.7 -> 0.1.11
+Date: Thu, 18 Jan 2024 10:15:52 +0000
+Message-ID: <281745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281631#issuecomment-1898185795
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281745
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> $ vulkaninfo --summary
-> WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Failed to CreateInstance in ICD 0.  Skipping ICD.
-> WARNING: [Loader Message] Code 0 : terminator_CreateInstance: Failed to CreateInstance in ICD 5.  Skipping ICD.
-> ==========
-> VULKANINFO
-> ==========
-> 
-> Vulkan Instance Version: 1.3.268
-> 
-> 
-> Instance Extensions: count = 23
-> -------------------------------
-> VK_EXT_acquire_drm_display             : extension revision 1
-> VK_EXT_acquire_xlib_display            : extension revision 1
-> VK_EXT_debug_report                    : extension revision 10
-> VK_EXT_debug_utils                     : extension revision 2
-> VK_EXT_direct_mode_display             : extension revision 1
-> VK_EXT_display_surface_counter         : extension revision 1
-> VK_EXT_surface_maintenance1            : extension revision 1
-> VK_EXT_swapchain_colorspace            : extension revision 4
-> VK_KHR_device_group_creation           : extension revision 1
-> VK_KHR_display                         : extension revision 23
-> VK_KHR_external_fence_capabilities     : extension revision 1
-> VK_KHR_external_memory_capabilities    : extension revision 1
-> VK_KHR_external_semaphore_capabilities : extension revision 1
-> VK_KHR_get_display_properties2         : extension revision 1
-> VK_KHR_get_physical_device_properties2 : extension revision 2
-> VK_KHR_get_surface_capabilities2       : extension revision 1
-> VK_KHR_portability_enumeration         : extension revision 1
-> VK_KHR_surface                         : extension revision 25
-> VK_KHR_surface_protected_capabilities  : extension revision 1
-> VK_KHR_wayland_surface                 : extension revision 6
-> VK_KHR_xcb_surface                     : extension revision 6
-> VK_KHR_xlib_surface                    : extension revision 6
-> VK_LUNARG_direct_driver_loading        : extension revision 1
-> 
-> Instance Layers: count = 15
-> ---------------------------
-> VK_LAYER_INTEL_nullhw               INTEL NULL HW                 1.1.73   version 1
-> VK_LAYER_MANGOAPP_overlay           Mangoapp Layer                1.3.0    version 1
-> VK_LAYER_MANGOAPP_overlay           Mangoapp Layer                1.3.0    version 1
-> VK_LAYER_MANGOHUD_overlay_32_x86    Vulkan Hud Overlay            1.3.0    version 1
-> VK_LAYER_MANGOHUD_overlay_64_x86_64 Vulkan Hud Overlay            1.3.0    version 1
-> VK_LAYER_MESA_device_select         Linux device selection layer  1.3.211  version 1
-> VK_LAYER_MESA_overlay               Mesa Overlay layer            1.3.211  version 1
-> VK_LAYER_OBS_vkcapture_32           OBS Linux game capture        1.3.268  version 1
-> VK_LAYER_OBS_vkcapture_64           OBS Linux game capture        1.3.268  version 1
-> VK_LAYER_TORKEL104_libstrangle      Libstrangle framerate limiter 1.1.125  version 1
-> VK_LAYER_TORKEL104_libstrangle      Libstrangle framerate limiter 1.1.125  version 1
-> VK_LAYER_VALVE_steam_fossilize_32   Steam Pipeline Caching Layer  1.3.207  version 1
-> VK_LAYER_VALVE_steam_fossilize_64   Steam Pipeline Caching Layer  1.3.207  version 1
-> VK_LAYER_VALVE_steam_overlay_32     Steam Overlay Layer           1.3.207  version 1
-> VK_LAYER_VALVE_steam_overlay_64     Steam Overlay Layer           1.3.207  version 1
-> 
-> Devices:
-> ========
-> GPU0:
->         apiVersion         = 1.3.267
->         driverVersion      = 23.3.3
->         vendorID           = 0x1002
->         deviceID           = 0x73bf
->         deviceType         = PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
->         deviceName         = AMD Radeon RX 6800 XT (RADV NAVI21)
->         driverID           = DRIVER_ID_MESA_RADV
->         driverName         = radv
->         driverInfo         = Mesa 23.3.3
->         conformanceVersion = 1.3.0.0
->         deviceUUID         = 00000000-0300-0000-0000-000000000000
->         driverUUID         = 414d442d-4d45-5341-2d44-525600000000
-> GPU1:
->         apiVersion         = 1.3.267
->         driverVersion      = 23.3.3
->         vendorID           = 0x1002
->         deviceID           = 0x164e
->         deviceType         = PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU
->         deviceName         = AMD Radeon Graphics (RADV RAPHAEL_MENDOCINO)
->         driverID           = DRIVER_ID_MESA_RADV
->         driverName         = radv
->         driverInfo         = Mesa 23.3.3
->         conformanceVersion = 1.3.0.0
->         deviceUUID         = 00000000-1100-0000-0000-000000000000
->         driverUUID         = 414d442d-4d45-5341-2d44-525600000000
-> GPU2:
->         apiVersion         = 1.3.267
->         driverVersion      = 0.0.1
->         vendorID           = 0x10005
->         deviceID           = 0x0000
->         deviceType         = PHYSICAL_DEVICE_TYPE_CPU
->         deviceName         = llvmpipe (LLVM 16.0.6, 256 bits)
->         driverID           = DRIVER_ID_MESA_LLVMPIPE
->         driverName         = llvmpipe
->         driverInfo         = Mesa 23.3.3 (LLVM 16.0.6)
->         conformanceVersion = 1.3.1.1
->         deviceUUID         = 6d657361-3233-2e33-2e33-000000000000
->         driverUUID         = 6c6c766d-7069-7065-5555-494400000000
-> ```
+Automatic update generated by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update) tools. This update was made based on information from passthru.updateScript.
 
-Perhaps try with "vulkan=vk:1" or "vulkan=vk:2".
+meta.description for python311Packages.setuptools-gettext is: setuptools plugin for building mo files
+
+meta.homepage for python311Packages.setuptools-gettext is: https://github.com/breezy-team/setuptools-gettext
+
+meta.changelog for python311Packages.setuptools-gettext is: https://github.com/breezy-team/setuptools-gettext/releases/tag/v0.1.8
+
+###### Updates performed
+- Ran passthru.UpdateScript
+
+###### To inspect upstream changes
+
+###### Impact
+
+**Checks done**
+
+---
+
+- built on NixOS
+- The tests defined in `passthru.tests`, if any, passed
+- found 0.1.8 with grep in /nix/store/c00hm64ml4bj8dvs6iiqr2v20j8k1z9z-python3.11-setuptools-gettext-0.1.8
+- found 0.1.8 in filename of file in /nix/store/c00hm64ml4bj8dvs6iiqr2v20j8k1z9z-python3.11-setuptools-gettext-0.1.8
+
+---
+
+**Rebuild report** (if merged into master) (click to expand)
+```
+17 total rebuild path(s)
+
+17 package rebuild(s)
+
+First fifty rebuilds by attrpath
+breezy
+cabal2nix
+dep2nix
+devpi-client
+flatpak-builder
+haskellPackages.cabal2nix-unstable
+hydra_unstable
+luarocks-packages-updater
+nix-prefetch-bzr
+nix-prefetch-scripts
+nix-update-source
+python311Packages.breezy
+python311Packages.check-manifest
+python311Packages.setuptools-gettext
+python312Packages.setuptools-gettext
+silver-platter
+vcstool
+```
+**Instructions to test this update** (click to expand)
+---
+
+Either **download from Cachix**:
+```
+nix-store -r /nix/store/c00hm64ml4bj8dvs6iiqr2v20j8k1z9z-python3.11-setuptools-gettext-0.1.8 \
+  --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
+  --option trusted-public-keys '
+  nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  '
+```
+(The Cachix cache is only trusted for this store-path realization.)
+For the Cachix download to work, your user must be in the `trusted-users` list or you can use `sudo` since root is effectively trusted.
+
+Or, **build yourself**:
+```
+nix-build -A python311Packages.setuptools-gettext https://github.com/r-ryantm/nixpkgs/archive/f5db2b15e2a462cff39ac17349c0a0caecd7ffa4.tar.gz
+```
+Or:
+```
+nix build github:r-ryantm/nixpkgs/f5db2b15e2a462cff39ac17349c0a0caecd7ffa4#python311Packages.setuptools-gettext
+```
+After you've downloaded or built it, look at the files and if there are any, run the binaries:
+```
+ls -la /nix/store/c00hm64ml4bj8dvs6iiqr2v20j8k1z9z-python3.11-setuptools-gettext-0.1.8
+ls -la /nix/store/c00hm64ml4bj8dvs6iiqr2v20j8k1z9z-python3.11-setuptools-gettext-0.1.8/bin
+```
+---
+
+### Pre-merge build results
+
+We have automatically built all packages that will get rebuilt due to
+this change.
+
+This gives evidence on whether the upgrade will break dependent packages.
+Note sometimes packages show up as _failed to build_ independent of the
+change, simply because they are already broken on the target branch.
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built:
+
+- breezy (python311Packages.breezy)
+- cabal2nix
+- dep2nix
+- devpi-client
+- flatpak-builder
+- hydra_unstable
+- luarocks-packages-updater
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- python311Packages.check-manifest
+- python311Packages.setuptools-gettext
+- python312Packages.setuptools-gettext
+- silver-platter
+- vcstool
+
+---
+
+###### Maintainer pings
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281745
+base-commit: df2f1a85106a52596eaf152dfcd9225bf674dcf2

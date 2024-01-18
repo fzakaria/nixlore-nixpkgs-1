@@ -1,19 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ffmpeg_4-full
-Date: Thu, 18 Jan 2024 09:55:42 +0000
-Message-ID: <281415.c1898151765@nixpkgs.nixlore.dev>
-In-Reply-To: <281415@nixpkgs.nixlore.dev>
-References: <281415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
+Date: Thu, 18 Jan 2024 09:58:28 +0000
+Message-ID: <281490.rc1457201470@nixpkgs.nixlore.dev>
+In-Reply-To: <281490.rc1455362047@nixpkgs.nixlore.dev>
+References: <281490@nixpkgs.nixlore.dev> <281490.rc1455362047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281415#issuecomment-1898151765
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#discussion_r1457201470
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is due to the VMAF update by @marsam in https://github.com/NixOS/nixpkgs/pull/274973.
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -384,7 +384,7 @@ All versions of a package _must_ be included in `all-packages.nix` to make sure
+>  * `meta.license` must be set and match the upstream license.
+>    * If there is no upstream license, `meta.license` should default to `lib.licenses.unfree`.
+>    * If in doubt, try to contact the upstream developers for clarification.
+> -* `meta.mainProgram` must be set when appropriate.
+> +* `meta.mainProgram` must be set when there is any main executable for the package in `$bin/bin` or `$out/bin`. Always use a hardcoded string (don't use `pname`, for example).
 
-Not a big issue though since ffmpeg_4 is kinda legacy at this point; I think we should simply disable vmaf support for it.
-
-What's your use-case btw?
+@Atemu thank you for your input.I am ok with this PR as it is.

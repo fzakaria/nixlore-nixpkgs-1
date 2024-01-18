@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.6.6 -> 1.7.0
-Date: Thu, 18 Jan 2024 13:48:57 +0000
-Message-ID: <281668.merged.1705585737@nixpkgs.nixlore.dev>
-In-Reply-To: <281668@nixpkgs.nixlore.dev>
-References: <281668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ocenaudio: fix desktop file
+Date: Thu, 18 Jan 2024 13:52:07 +0000
+Message-ID: <281783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281668
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281783
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d455db44d201c0b989903ee731fce44c9b9602.
+Bot-based backport to `release-23.11`, triggered by a label in #281535.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281783
+base-commit: 3d7dbcfb56a1cff0729280da3f1185044628975b

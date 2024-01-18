@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] autoconf: 2.71 -> 2.72
-Date: Thu, 18 Jan 2024 01:17:35 +0000
-Message-ID: <276343.merged.1705540655@nixpkgs.nixlore.dev>
-In-Reply-To: <276343@nixpkgs.nixlore.dev>
-References: <276343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pyload: init module
+Date: Thu, 18 Jan 2024 18:55:30 +0000
+Message-ID: <276547.c1899038065@nixpkgs.nixlore.dev>
+In-Reply-To: <276547@nixpkgs.nixlore.dev>
+References: <276547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276343
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#issuecomment-1899038065
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2776ecd7a70fbf9ff322a363e18f29ef13c09ab6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3294

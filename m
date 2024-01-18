@@ -1,92 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python311Packages.extruct: 0.13.0 -> 0.16.0
-Date: Thu, 18 Jan 2024 08:43:24 +0000
-Message-ID: <281730.patch.50836b2e63cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.mf2py: 1.1.3 -> 2.0.1
+Date: Thu, 18 Jan 2024 08:43:25 +0000
+Message-ID: <281730.patch.537481f28417@nixpkgs.nixlore.dev>
 In-Reply-To: <281730@nixpkgs.nixlore.dev>
 References: <281730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281730/commits/50836b2e63cd8ae29e711495ece76890aadeefe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281730/commits/537481f284179a7495e9a2b2bbcebb1c5c13d778
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scrapinghub/extruct/compare/refs/tags/v0.13.0...v0.16.0
+Diff: https://github.com/microformats/mf2py/compare/refs/tags/v1.1.3...v2.0.1
 
-Changelog: https://github.com/scrapinghub/extruct/blob/v0.16.0/HISTORY.rst
+Changelog: https://github.com/microformats/mf2py/blob/v2.0.1/CHANGELOG.md
 ---
- .../python-modules/extruct/default.nix        | 30 ++++++++++---------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+ .../python-modules/mf2py/default.nix          | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/extruct/default.nix b/pkgs/development/python-modules/extruct/default.nix
-index c2156965d08b..38996222378d 100644
---- a/pkgs/development/python-modules/extruct/default.nix
-+++ b/pkgs/development/python-modules/extruct/default.nix
-@@ -1,38 +1,37 @@
+diff --git a/pkgs/development/python-modules/mf2py/default.nix b/pkgs/development/python-modules/mf2py/default.nix
+index cd72dc7d40b9..ce50d3662f46 100644
+--- a/pkgs/development/python-modules/mf2py/default.nix
++++ b/pkgs/development/python-modules/mf2py/default.nix
+@@ -1,26 +1,34 @@
  { lib
++, beautifulsoup4
  , buildPythonPackage
  , fetchFromGitHub
--, pythonRelaxDepsHook
- , html-text
- , jstyleson
+-, beautifulsoup4
+ , html5lib
+-, requests
  , lxml
- , mf2py
-+, mock
- , pyrdfa3
+ , mock
+-, nose
++, poetry-core
 +, pytestCheckHook
 +, pythonOlder
-+, pythonRelaxDepsHook
- , rdflib
-+, setuptools
- , six
- , w3lib
--, pytestCheckHook
--, mock
++, requests
  }:
  
  buildPythonPackage rec {
-   pname = "extruct";
--  version = "0.13.0";
+   pname = "mf2py";
+-  version = "1.1.3";
 -  format = "setuptools";
-+  version = "0.16.0";
++  version = "2.0.1";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "scrapinghub";
-     repo = "extruct";
--    rev = "v${version}";
--    hash = "sha256-hf6b/tZLggHzgFmZ6aldZIBd17Ni7vCTIIzhNlyjvxw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-6lAb17EoR0FKyIOb9hk1jcpmPtZ7vClfuCrDZ83XBeg=";
+     owner = "microformats";
+     repo = "mf2py";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Ya8DND1Dqbygbf1hjIGMlPwyc/MYIWIj+KnWB6Bqu1k=";
++    hash = "sha256-mhJ+s1rtXEJ6DqVmiyWNEK+3cdDLpR63Q4QGmD9wVio=";
    };
  
-   nativeBuildInputs = [
--    pythonRelaxDepsHook
--  ];
--
--  # rdflib-jsonld functionality is part of rdblib from version 6 onwards
--  pythonRemoveDeps = [
--    "rdflib-jsonld"
-+    setuptools
-   ];
- 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
    propagatedBuildInputs = [
-@@ -51,11 +50,14 @@ buildPythonPackage rec {
-     pytestCheckHook
+     beautifulsoup4
+     html5lib
+@@ -30,14 +38,17 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     lxml
+     mock
+-    nose
++    pytestCheckHook
    ];
  
--  pythonImportsCheck = [ "extruct" ];
+-  pythonImportsCheck = [ "mf2py" ];
 +  pythonImportsCheck = [
-+    "extruct"
++    "mf2py"
 +  ];
  
    meta = with lib; {
-     description = "Extract embedded metadata from HTML markup";
-     homepage = "https://github.com/scrapinghub/extruct";
-+    changelog = "https://github.com/scrapinghub/extruct/blob/v${version}/HISTORY.rst";
-     license = licenses.bsd3;
+     description = "Microformats2 parser written in Python";
+     homepage = "https://microformats.org/wiki/mf2py";
++    changelog = "https://github.com/microformats/mf2py/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
      maintainers = with maintainers; [ ambroisie ];
    };

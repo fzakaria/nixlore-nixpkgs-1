@@ -1,20 +1,27 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "Gnuxie" <Gnuxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-screenrec: unstable-2023-09-17 -> 0.1.3
-Date: Thu, 18 Jan 2024 09:54:50 +0000
-Message-ID: <273965.c1898150218@nixpkgs.nixlore.dev>
-In-Reply-To: <273965@nixpkgs.nixlore.dev>
-References: <273965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
+Date: Thu, 18 Jan 2024 13:41:34 +0000
+Message-ID: <274052.rc1457458212@nixpkgs.nixlore.dev>
+In-Reply-To: <274052.rc1441231731@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev> <274052.rc1441231731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273965#issuecomment-1898150218
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1457458212
+X-GitHub-Login: Gnuxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OS: NixOS 24.05.20240113.9b19f5e (Uakari)
-WM: Sway 1.8.1
+> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
+> @@ -0,0 +1,250 @@
+> [...]
+> +    generators.toYAML { } (filterAttrs (_: v: v != null)
+> +      (fold recursiveUpdate { } [ yamlConfig cfg.settings ])));
+> +
+> +  # these config files will be merged one after the other to build the final config
+> +  configFiles = [
+> +    "${pkgs.draupnir}/share/draupnir/config/default.yaml"
+> +    moduleConfigFile
+> +  ];
 
-Works fine on desktop, same error with @Janik-Haag on laptop.
-@Janik-Haag, Are you perhaps using some patches that could change the behaviour of Sway?
-I have DisplayLink patches on my laptop and I suspect that to be the cause.
+It does have default values, don't do this please.

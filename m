@@ -1,32 +1,36 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nickel: 1.3.0 -> 1.4.0
+Subject: [PATCH 0/8] Support Web builds in buildFlutterApplication
 Date: Thu, 18 Jan 2024 00:41:19 +0000
-Message-ID: <281661@nixpkgs.nixlore.dev>
+Message-ID: <281662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281661
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281662
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-https://github.com/tweag/nickel/releases/tag/1.4.0
+This PR refactors `buildFlutterApplication` in a modular fashion, allowing it to be more easily extended to support building for other platforms. Web has been implemented, and Android could be done in the future.
 
-Updates `nickel` & `nls` to the latest version 1.4.0.
+FluffyChat has had Web support added as well.
+
+This PR also brings back the `debug` output for Linux builds, which was accidentally removed at some point.
+
+Closes #254830.
 
 ## Things done
 
 - Built on platform(s)
   - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
   - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
+- [x] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -41,11 +45,13 @@ Updates `nickel` & `nls` to the latest version 1.4.0.
 
 ---
 
+@NixOS/flutter
+
 Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/281661
+GitHub: https://github.com/NixOS/nixpkgs/pull/281662
 base-commit: e19e51fd6e9ddbe38cb5b50db42a8de2262b9989

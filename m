@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.5.0 -> 2.6.0
-Date: Thu, 18 Jan 2024 08:32:15 +0000
-Message-ID: <281727.patch.837325e9624a@nixpkgs.nixlore.dev>
-In-Reply-To: <281727@nixpkgs.nixlore.dev>
-References: <281727@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkgs.test.sanity: add pkgsCross.alpha-unknown-linux-gnu.stdenv
+Date: Thu, 18 Jan 2024 08:32:16 +0000
+Message-ID: <281726.patch.7ffa2ac7fab2@nixpkgs.nixlore.dev>
+In-Reply-To: <281726@nixpkgs.nixlore.dev>
+References: <281726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281727/commits/837325e9624a9f98c4ae915b6ab030a06c068149
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281726/commits/7ffa2ac7fab2bbe3eb2118cabee91c5f3feda8c5
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fastfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Test case to confirm that the fix in
 
-diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-index 3b0bdf4476db..a180784b498a 100644
---- a/pkgs/tools/misc/fastfetch/default.nix
-+++ b/pkgs/tools/misc/fastfetch/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.5.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-W/6Ye7IJi46SKPY9gnvHNRYwTwxGCJ6oY3KVPzcFvNM=";
-+    hash = "sha256-cjNVN/2N/CiItsysZFJNL0mqXL6B86BihjDJ7IwD1a4=";
-   };
- 
-   nativeBuildInputs = [
+  https://github.com/NixOS/nixpkgs/pull/275631
+
+remains fixed.
+---
+ pkgs/test/cross/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/test/cross/default.nix b/pkgs/test/cross/default.nix
+index b4da2de5c5b8..a9c4d09b6675 100644
+--- a/pkgs/test/cross/default.nix
++++ b/pkgs/test/cross/default.nix
+@@ -135,6 +135,7 @@ let
+     pkgs.pkgsLLVM.stdenv
+     pkgs.pkgsStatic.bash
+     #pkgs.pkgsCross.gnu64_simplekernel.bash   # https://github.com/NixOS/nixpkgs/issues/264989
++    pkgs.pkgsCross.alpha-unknown-linux-gnu.stdenv
+     pkgs.pkgsCross.arm-embedded.stdenv
+     pkgs.pkgsCross.sheevaplug.stdenv  # for armv5tel
+     pkgs.pkgsCross.raspberryPi.stdenv  # for armv6l

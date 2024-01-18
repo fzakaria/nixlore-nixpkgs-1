@@ -1,29 +1,33 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fsharp: update vscode and cli tools
+Subject: [PATCH 020/100] python310Packages.matplotlib: enable_lto explicitly
 Date: Thu, 18 Jan 2024 17:38:06 +0000
-Message-ID: <281807.rc1457783699@nixpkgs.nixlore.dev>
-In-Reply-To: <281807.patch.5cfa0492b757@nixpkgs.nixlore.dev>
-References: <281807@nixpkgs.nixlore.dev> <281807.patch.5cfa0492b757@nixpkgs.nixlore.dev>
+Message-ID: <281828.patch.e68cf14d27fb@nixpkgs.nixlore.dev>
+In-Reply-To: <281828@nixpkgs.nixlore.dev>
+References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281807#discussion_r1457783699
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/e68cf14d27fbebf87656762c02ab980b19d7796b
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/fsautocomplete/default.nix b/pkgs/development/tools/fsautocomplete/default.nix
-> @@ -5,13 +5,13 @@ let
-> [...]
-> +  version = "0.69.0";
->  
->    src = fetchFromGitHub {
->      owner = "fsharp";
->      repo = "FsAutoComplete";
->      rev = "v${version}";
-> -    sha256 = "sha256-wAPTJXD2CxZQA2EG4rQCM9v3dIu6hn3q23K7Vv9wkAk=";
-> +    sha256 = "sha256-o0aR4yRzRb3y8vARuhP7JnBQ72XBX0whfpC51b2cqF0=";
+---
+ pkgs/development/python-modules/matplotlib/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-```suggestion
-    hash = "sha256-o0aR4yRzRb3y8vARuhP7JnBQ72XBX0whfpC51b2cqF0=";
-```
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index ac47a507ba29..bad385ee3ad9 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -175,9 +175,8 @@ buildPythonPackage rec {
+     libs = {
+       system_freetype = true;
+       system_qhull = true;
+-    } // lib.optionalAttrs stdenv.isDarwin {
+       # LTO not working in darwin stdenv, see #19312
+-      enable_lto = false;
++      enable_lto = !stdenv.isDarwin;
+     };
+   };
+ 

@@ -1,16 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "majewsky" <majewsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unison-ucm: 0.5.12 -> 0.5.13
-Date: Wed, 17 Jan 2024 14:34:48 +0000
-Message-ID: <279024.c1895939361@nixpkgs.nixlore.dev>
-In-Reply-To: <279024@nixpkgs.nixlore.dev>
-References: <279024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/portunus: add seedSettings option
+Date: Thu, 18 Jan 2024 09:56:47 +0000
+Message-ID: <279050.rc1457199318@nixpkgs.nixlore.dev>
+In-Reply-To: <279050.patch.fd199bdc5b31@nixpkgs.nixlore.dev>
+References: <279050@nixpkgs.nixlore.dev> <279050.patch.fd199bdc5b31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279024#issuecomment-1895939361
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279050#discussion_r1457199318
+X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #281562
+> diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
+> @@ -37,6 +37,15 @@ in
+>        '';
+>      };
+>  
+> +    seedSettings = lib.mkOption {
+> +      type = with lib.types; nullOr (attrsOf (listOf (attrsOf anything)));
+> +      default = null;
+> +      description = lib.mdDoc ''
+> +        Seed settings for users and grousp.
+
+```suggestion
+        Seed settings for users and groups.
+```

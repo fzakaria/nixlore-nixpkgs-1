@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] advcpmv: new package
-Date: Wed, 17 Jan 2024 12:57:29 +0000
-Message-ID: <272535.c1895759352@nixpkgs.nixlore.dev>
+Date: Thu, 18 Jan 2024 00:00:09 +0000
+Message-ID: <272535.merged.1705536009@nixpkgs.nixlore.dev>
 In-Reply-To: <272535@nixpkgs.nixlore.dev>
 References: <272535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535#issuecomment-1895759352
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272535
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, since I removed everything besides cp and mv, it is reasonable to remove that infopage too.
+Merged into master as 6d20002d9630a63e5ff2b11bd6617f0daf98e256.

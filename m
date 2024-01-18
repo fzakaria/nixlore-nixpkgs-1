@@ -1,37 +1,42 @@
-From: "Jonathan Davies" <jpds@protonmail.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pipewire: Added upstream patch for libcamera 0.2.0 changes.
-Date: Thu, 18 Jan 2024 11:19:50 +0000
-Message-ID: <281755.patch.fdc01914573c@nixpkgs.nixlore.dev>
-In-Reply-To: <281755@nixpkgs.nixlore.dev>
-References: <281755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5: 5.1.6 -> 5.1.7
+Date: Thu, 18 Jan 2024 11:20:14 +0000
+Message-ID: <281749.c1898288962@nixpkgs.nixlore.dev>
+In-Reply-To: <281749@nixpkgs.nixlore.dev>
+References: <281749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281755/commits/fdc01914573cab5d476e4cc3dd4df1fcf13b8403
-X-GitHub-Login: jpds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281749#issuecomment-1898288962
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Result of `nixpkgs-review pr 281749` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 0d1e3b03a09a..fffed9b3f79c 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -105,6 +105,14 @@ let
-       ./0060-libjack-path.patch
-       # Move installed tests into their own output.
-       ./0070-installed-tests-path.patch
-+
-+      # Remove for release post 1.0.1:
-+      (fetchpatch {
-+        # https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/1750
-+        name = "pipewire-spa-libcamera-use-cameraconfiguration-orientation-pr1750.patch";
-+        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/1750.patch ";
-+        hash = "sha256-Ugg913KZDKELnYLwpDEgYh92YPxccw61l6kAJulBbIA=";
-+      })
-     ];
- 
-     strictDeps = true;
+  24 packages built:
+
+- fcitx5
+- fcitx5-anthy
+- fcitx5-bamboo
+- fcitx5-chewing
+- fcitx5-chinese-addons
+- fcitx5-configtool
+- fcitx5-gtk
+- fcitx5-gtk.dev
+- fcitx5-hangul
+- fcitx5-lua
+- fcitx5-m17n
+- fcitx5-mozc
+- fcitx5-openbangla-keyboard
+- fcitx5-rime
+- fcitx5-skk
+- fcitx5-skk-qt
+- fcitx5-table-extra
+- fcitx5-table-other
+- fcitx5-unikey
+- fcitx5-with-addons
+- libime
+- libsForQt5.fcitx5-qt
+- mlterm
+- mlterm-wayland

@@ -1,17 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vesktop: add text-to-speech
-Date: Thu, 18 Jan 2024 21:29:06 +0000
-Message-ID: <281866.r1830586445@nixpkgs.nixlore.dev>
-In-Reply-To: <281866@nixpkgs.nixlore.dev>
-References: <281866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vesktop: 0.4.4 -> 1.5.0
+Date: Thu, 18 Jan 2024 21:30:47 +0000
+Message-ID: <281669.r1830588661@nixpkgs.nixlore.dev>
+In-Reply-To: <281669@nixpkgs.nixlore.dev>
+References: <281669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866#pullrequestreview-1830586445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281669#pullrequestreview-1830588661
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+though not a *majorly* breaking release, this would still require all users on 23.11 to log back into discord again. i don't think this meets the backport criteria

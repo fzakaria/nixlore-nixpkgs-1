@@ -1,27 +1,23 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/portunus: restart on failure
-Date: Thu, 18 Jan 2024 09:53:45 +0000
-Message-ID: <281654.rc1457195331@nixpkgs.nixlore.dev>
-In-Reply-To: <281654.patch.5897d4eb0dae@nixpkgs.nixlore.dev>
-References: <281654@nixpkgs.nixlore.dev> <281654.patch.5897d4eb0dae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs.test.sanity: add pkgsCross.alpha-unknown-linux-gnu.stdenv
+Date: Thu, 18 Jan 2024 09:54:23 +0000
+Message-ID: <281726.rc1457196167@nixpkgs.nixlore.dev>
+In-Reply-To: <281726.patch.b1671b2ef365@nixpkgs.nixlore.dev>
+References: <281726@nixpkgs.nixlore.dev> <281726.patch.b1671b2ef365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281654#discussion_r1457195331
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281726#discussion_r1457196167
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/portunus.nix b/nixos/modules/services/misc/portunus.nix
-> @@ -230,7 +230,10 @@ in
->          description = "Self-contained authentication service";
->          wantedBy = [ "multi-user.target" ];
->          after = [ "network.target" ];
-> -        serviceConfig.ExecStart = "${cfg.package.out}/bin/portunus-orchestrator";
-> +        serviceConfig = {
-> +          ExecStart = "${cfg.package.out}/bin/portunus-orchestrator";
+> diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+> @@ -25,6 +25,7 @@ let
+>      "javascript-ghcjs"
+>  
+>      # Linux
+> +    "alpha-linux"
+>      "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux"
 
-Could you make a new commit for this change?
-```suggestion
-          ExecStart = "${cfg.package}/bin/portunus-orchestrator";
-```
+Can you keep this wrapped?

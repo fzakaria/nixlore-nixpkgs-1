@@ -1,31 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
-Date: Thu, 18 Jan 2024 23:34:47 +0000
-Message-ID: <281871.rc1458084838@nixpkgs.nixlore.dev>
-In-Reply-To: <281871.patch.4133bb1bb082@nixpkgs.nixlore.dev>
-References: <281871@nixpkgs.nixlore.dev> <281871.patch.4133bb1bb082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Thu, 18 Jan 2024 23:36:17 +0000
+Message-ID: <281905.c1899386848@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#discussion_r1458084838
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1899386848
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/suwayomi-server.md b/nixos/modules/services/web-apps/suwayomi-server.md
-> @@ -0,0 +1,108 @@
-> [...]
-> +By default, the module will execute Suwayomi-Server backend and web UI:
-> +
-> +```nix
-> +{ ... }:
-> +
-> +{
-> +  services.suwayomi-server = {
-> +    enable = true
+Do we want to act on
 
-I think this might be the reason why it's currently failing?
-
-```suggestion
-    enable = true;
-```
+"The new WoW64 mode is not yet enabled by default. It can be enabled by passing the `--enable-archs=i386,x86_64` option to configure. This is expected to work for most applications, but there are still some limitations, in particular:
+* Lack of support for 16-bit code.
+* Reduced OpenGL performance and lack of ARB_buffer_storage extension"
+support.

@@ -1,47 +1,30 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python310Packages.matplotlib: comments fixes
-Date: Thu, 18 Jan 2024 17:38:07 +0000
-Message-ID: <281828.patch.eba8931d4c2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] dbus: enable debug info
+Date: Thu, 18 Jan 2024 17:38:08 +0000
+Message-ID: <281828.patch.da0100beaf68@nixpkgs.nixlore.dev>
 In-Reply-To: <281828@nixpkgs.nixlore.dev>
 References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/eba8931d4c2cbe5b87c457a9e41eae8940ba62ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/da0100beaf6885dc0d68712927cbe18d818381c2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The link to the build docs is outdated, and it doesn't have an updated
-direct alternative. While I tried to enable at least some of the tests,
-I encountered https://github.com/NixOS/nixpkgs/issues/255262 which is
-now linked in a comment.
 ---
- pkgs/development/python-modules/matplotlib/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/dbus/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index bad385ee3ad9..8fb5c7c292cf 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -6,7 +6,6 @@
- , isPyPy
- , pythonOlder
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index a809eda31c0d..cb5fe9e4fbd3 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -43,6 +43,7 @@ stdenv.mkDerivation rec {
+   '';
  
--# https://github.com/matplotlib/matplotlib/blob/main/doc/devel/dependencies.rst
- # build-system
- , certifi
- , pkg-config
-@@ -182,8 +181,10 @@ buildPythonPackage rec {
+   outputs = [ "out" "dev" "lib" "doc" "man" ];
++  separateDebugInfo = true;
  
-   env.MPLSETUPCFG = writeText "mplsetup.cfg" (lib.generators.toINI {} passthru.config);
- 
--  # Matplotlib needs to be built against a specific version of freetype in
--  # order for all of the tests to pass.
-+  # Encountering a ModuleNotFoundError, as describved and investigated at:
-+  # https://github.com/NixOS/nixpkgs/issues/255262 . It could be that some of
-+  # which may fail due to a freetype version that doesn't match the freetype
-+  # version used by upstream.
-   doCheck = false;
- 
-   meta = with lib; {
+   strictDeps = true;
+   nativeBuildInputs = [

@@ -1,27 +1,17 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
-Date: Thu, 18 Jan 2024 23:25:32 +0000
-Message-ID: <281871.rc1458079819@nixpkgs.nixlore.dev>
-In-Reply-To: <281871.rc1458044376@nixpkgs.nixlore.dev>
-References: <281871@nixpkgs.nixlore.dev> <281871.rc1458044376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
+Date: Thu, 18 Jan 2024 23:28:55 +0000
+Message-ID: <281904.c1899380232@nixpkgs.nixlore.dev>
+In-Reply-To: <281904@nixpkgs.nixlore.dev>
+References: <281904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#discussion_r1458079819
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904#issuecomment-1899380232
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tachidesk-server/package.nix b/pkgs/by-name/ta/tachidesk-server/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +
-> +stdenvNoCC.mkDerivation (finalAttrs: {
-> +  pname = "tachidesk-server";
-> +  version = "0.7.0";
-> +  revision = 1197;
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/Suwayomi/Tachidesk-Server/releases/download/v${finalAttrs.version}/Tachidesk-Server-v${finalAttrs.version}-r${toString finalAttrs.revision}.jar";
+just 10 min later, I am wonder if this is helping in any way.
 
-I change the name tachidesk to suwayomi everywhere but the executable main that hasn't changed since no new release has been published
+I am too tired right now, will look at it tomorrow.

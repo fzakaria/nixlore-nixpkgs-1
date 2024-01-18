@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Thu, 18 Jan 2024 23:57:13 +0000
-Message-ID: <281905.c1899404565@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
+Date: Thu, 18 Jan 2024 23:58:02 +0000
+Message-ID: <281881.c1899405206@nixpkgs.nixlore.dev>
+In-Reply-To: <281881@nixpkgs.nixlore.dev>
+References: <281881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1899404565
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#issuecomment-1899405206
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The new WoW64 mode is not yet enabled by default.
+Ah, sorry I should've been a bit more clear. Do you mind redoing the message to say `xfs_undelete: init at unstable-2023-04-12`?
 
-we can make it an option ?
+Not sure if the `init` keyword is strictly necessary (although it is certainly a convention people use), but I think the version should at least match up with the one specified in the package.

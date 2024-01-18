@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stm32cubemx: wrap with FHSEnv
-Date: Thu, 18 Jan 2024 10:14:32 +0000
-Message-ID: <280833.merged.1705572872@nixpkgs.nixlore.dev>
-In-Reply-To: <280833@nixpkgs.nixlore.dev>
-References: <280833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ante: 2022-08-22 -> 2023-12-18
+Date: Thu, 18 Jan 2024 11:06:19 +0000
+Message-ID: <280670.merged.1705575979@nixpkgs.nixlore.dev>
+In-Reply-To: <280670@nixpkgs.nixlore.dev>
+References: <280670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280833
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280670
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4a70f57adfc99ce5c527e93fc43ec017c0c10e9.
+Merged into master as effa824ef3c9ce334a58804b459c70ff4ba7029d.

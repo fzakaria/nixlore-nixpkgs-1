@@ -1,31 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] desktopToDarwinBundle: use imagemagick_light
-Date: Thu, 18 Jan 2024 17:37:58 +0000
-Message-ID: <281828.patch.674a5019a494@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] mesa: 23.3.2 -> 23.3.3
+Date: Thu, 18 Jan 2024 17:37:59 +0000
+Message-ID: <281828.patch.e3613515f13e@nixpkgs.nixlore.dev>
 In-Reply-To: <281828@nixpkgs.nixlore.dev>
 References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/674a5019a494cf67c615ad250b0209ba15013375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/e3613515f13e680a7258c792b1bdb3ee9d6a5b30
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6fffc03c5e46..a88ac5936cf2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1425,7 +1425,7 @@ with pkgs;
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 28656a5b78a6..cb9d19c30c84 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -85,8 +85,8 @@
+ */
  
-   desktopToDarwinBundle = makeSetupHook {
-     name = "desktop-to-darwin-bundle-hook";
--    propagatedBuildInputs = [ writeDarwinBundle librsvg imagemagick python3Packages.icnsutil ];
-+    propagatedBuildInputs = [ writeDarwinBundle librsvg imagemagick_light python3Packages.icnsutil ];
-   } ../build-support/setup-hooks/desktop-to-darwin-bundle.sh;
+ let
+-  version = "23.3.2";
+-  hash = "sha256-PPy4H6FvicVqvjhV0mN9OW7k4DhJtlkACmuOX1fmmtw=";
++  version = "23.3.3";
++  hash = "sha256-UYMHwAV/o87otY33i+Qx1N9ar6ftxg0JJ4stegqA87Q=";
  
-   keepBuildTree = makeSetupHook {
+   # Release calendar: https://www.mesa3d.org/release-calendar.html
+   # Release frequency: https://www.mesa3d.org/releasing.html#schedule

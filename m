@@ -1,16 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glauth: init at 2.3.0
-Date: Thu, 18 Jan 2024 13:38:54 +0000
-Message-ID: <265471.c1898498373@nixpkgs.nixlore.dev>
-In-Reply-To: <265471@nixpkgs.nixlore.dev>
-References: <265471@nixpkgs.nixlore.dev>
+Subject: Re: Tracking package regressions with electron 25
+Date: Thu, 18 Jan 2024 14:33:34 +0000
+Message-ID: <265125.c1898595032@nixpkgs.nixlore.dev>
+In-Reply-To: <265125@nixpkgs.nixlore.dev>
+References: <265125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265471#issuecomment-1898498373
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265125#issuecomment-1898595032
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be happy to! :+1:
-Feel free to add me, as I cannot edit your branch/PR.
+Feishin has been updated to electron 27 [upstream](https://github.com/jeffvli/feishin/issues/383).

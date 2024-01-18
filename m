@@ -1,40 +1,32 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "dkjn28" <dkjn28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.smtcoq.cvc4: fix build by building CLN in the same stdenv
-Date: Thu, 18 Jan 2024 05:29:38 +0000
-Message-ID: <281684.patch.726ea7d7f72a@nixpkgs.nixlore.dev>
-In-Reply-To: <281684@nixpkgs.nixlore.dev>
-References: <281684@nixpkgs.nixlore.dev>
+Subject: Package request: Blockstream Green Wallet (Liquid Network)
+Date: Thu, 18 Jan 2024 05:30:43 +0000
+Message-ID: <281685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281684/commits/726ea7d7f72a876335e08386bcd159934a2ded4b
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281685
+X-GitHub-Login: dkjn28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/smtcoq/cvc4.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/coq-modules/smtcoq/cvc4.nix b/pkgs/development/coq-modules/smtcoq/cvc4.nix
-index 5b555cc8fc08..220c24a2b830 100644
---- a/pkgs/development/coq-modules/smtcoq/cvc4.nix
-+++ b/pkgs/development/coq-modules/smtcoq/cvc4.nix
-@@ -3,6 +3,8 @@
- , python3
- }:
- 
-+let cln' = cln.override { gccStdenv = stdenv; }; in
-+
- stdenv.mkDerivation rec {
-   pname = "cvc4";
-   version = "1.6";
-@@ -15,7 +17,7 @@ stdenv.mkDerivation rec {
-   # Build fails with GNUmake 4.4
-   nativeBuildInputs = [ autoreconfHook gnumake42 pkg-config ];
-   buildInputs = [ gmp swig libantlr3c boost python3 ]
--    ++ lib.optionals stdenv.isLinux [ cln ];
-+    ++ lib.optionals stdenv.isLinux [ cln' ];
- 
-   configureFlags = [
-     "--enable-language-bindings=c"
+Blockstream Green Wallet is an advanced, user-friendly Bitcoin and Liquid Network wallet. It offers enhanced security through a multisignature setup, allowing users to maintain control over their funds. The wallet supports a variety of features including Liquid assets, Confidential Transactions, and other advanced Bitcoin and Liquid functionalities.
+
+**Metadata**
+
+* homepage URL: https://blockstream.com/green/
+* source URL: https://github.com/Blockstream/green_qt
+* license: GPL-3.0
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/281685

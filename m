@@ -1,17 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
-Date: Thu, 18 Jan 2024 23:37:37 +0000
-Message-ID: <281881.c1899387962@nixpkgs.nixlore.dev>
-In-Reply-To: <281881@nixpkgs.nixlore.dev>
-References: <281881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Thu, 18 Jan 2024 23:39:05 +0000
+Message-ID: <281905.c1899389159@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#issuecomment-1899387962
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1899389159
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you mind squashing all changes into a single commit: `xfs_undelete: init at unstable-2023-04-12`?
+> Do we want to act on
+> 
+> "The new WoW64 mode is not yet enabled by default. It can be enabled by passing the `--enable-archs=i386,x86_64` option to configure. This is expected to work for most applications, but there are still some limitations, in particular:
+> 
+>     * Lack of support for 16-bit code.
+> 
+>     * Reduced OpenGL performance and lack of ARB_buffer_storage extension"
+>       support.
 
-Elsewise, I think all is good
+In my opinion, yes, it seems worth the tradeoffs.

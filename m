@@ -1,20 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.argilla: 1.21.0 -> 1.22.0
-Date: Thu, 18 Jan 2024 20:49:04 +0000
-Message-ID: <281854.c1899182471@nixpkgs.nixlore.dev>
-In-Reply-To: <281854@nixpkgs.nixlore.dev>
-References: <281854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] vesktop: add text-to-speech
+Date: Thu, 18 Jan 2024 20:50:54 +0000
+Message-ID: <281866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281854#issuecomment-1899182471
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #281258.
 
-  2 packages built:
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.argilla
-- python311Packages.argilla.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281866
+base-commit: 4a5d7d658c01d53a433749257b2abc116f6e2ebd

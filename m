@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-bsblan: 0.5.16 -> 0.5.18
-Date: Thu, 18 Jan 2024 11:03:15 +0000
-Message-ID: <281598.merged.1705575795@nixpkgs.nixlore.dev>
-In-Reply-To: <281598@nixpkgs.nixlore.dev>
-References: <281598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "python3Packages.rasterio: 1.3.9 -> 4"
+Date: Thu, 18 Jan 2024 11:04:16 +0000
+Message-ID: <281747.c1898264845@nixpkgs.nixlore.dev>
+In-Reply-To: <281747@nixpkgs.nixlore.dev>
+References: <281747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281598
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281747#issuecomment-1898264845
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ac2841d7a3f06e9b953329eb9bdcdd09b2b625e.
+> I confirm running
+> 
+> ```
+> $ ./maintainers/scripts/update-python-libraries pkgs/development/python-modules/rasterio/default.nix
+> 
+> INFO:root:Updating packages...
+> INFO:root:Path /home/imincik/Projects/nix/nixpkgs/code/pkgs/development/python-modules/rasterio/default.nix: updated rasterio from 1.3.9 to 4
+> INFO:root:Finished updating packages.
+> INFO:root:1 package(s) updated
+> ```
+> 
+> caused the change.
+> 
+> I don't want to add `passthru.skipBulkUpdate = true` to all packages which I maintain. I would be happier if such bulk changes would be properly reviewed by package maintainers. I haven't seen any review notification for this.
+
+thats very good point, maybe we can fix updater to prevent upgrades to tag that has earlier created date ?

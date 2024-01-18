@@ -1,59 +1,114 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python311Packages.lxmf: 0.3.8 -> 0.3.9
-Date: Thu, 18 Jan 2024 08:18:35 +0000
-Message-ID: <281721.patch.57fc0902d192@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python312Packages.urwid: 2.2.3 -> 2.4.3
+Date: Thu, 18 Jan 2024 08:18:36 +0000
+Message-ID: <281721.patch.5d49eb0352b6@nixpkgs.nixlore.dev>
 In-Reply-To: <281721@nixpkgs.nixlore.dev>
 References: <281721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/57fc0902d192387d5b89adc5870abd39a39dbec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721/commits/5d49eb0352b634e13441e694d50ae8b9d951adc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/markqvist/lxmf/compare/refs/tags/0.3.8...0.3.9
+Diff: https://github.com/urwid/urwid/compare/refs/tags/2.2.3...2.4.3
 
-Changelog: https://github.com/markqvist/LXMF/releases/tag/0.3.9
+Changelog: https://github.com/urwid/urwid/releases/tag/2.4.3
 ---
- pkgs/development/python-modules/lxmf/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ .../python-modules/urwid/default.nix          | 53 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index 6081f17c2727..a9bdff4e46df 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -1,14 +1,15 @@
+diff --git a/pkgs/development/python-modules/urwid/default.nix b/pkgs/development/python-modules/urwid/default.nix
+index 66a8d830cc2d..cf42463c19b2 100644
+--- a/pkgs/development/python-modules/urwid/default.nix
++++ b/pkgs/development/python-modules/urwid/default.nix
+@@ -1,26 +1,32 @@
  { lib
  , buildPythonPackage
++, exceptiongroup
  , fetchFromGitHub
--, rns
- , pythonOlder
-+, rns
+-
+-# build-system
+-, setuptools
+-, setuptools-scm
+-
+-# tests
+ , glibcLocales
++, pygobject3
++, pyserial
+ , pytestCheckHook
++, pythonOlder
++, pyzmq
 +, setuptools
++, setuptools-scm
++, tornado
++, trio
++, twisted
  }:
  
  buildPythonPackage rec {
-   pname = "lxmf";
--  version = "0.3.8";
--  format = "setuptools";
-+  version = "0.3.9";
+   pname = "urwid";
+-  version = "2.2.3";
+-  format = "pyproject";
++  version = "2.4.3";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -16,9 +17,13 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "lxmf";
+   src = fetchFromGitHub {
+     owner = "urwid";
+     repo = "urwid";
      rev = "refs/tags/${version}";
--    hash = "sha256-tse2Hgu50KfxWLBkzyV4VpDj2YHgxIc5izgvwJAJ/7k=";
-+    hash = "sha256-nZDcSVHR8IKlGBa5ljd3MmgzUPvG7Hv76WRfXxMsndY=";
+-    hash = "sha256-oPb2h/+gaqkZTXIiESjExMfBNnOzDvoMkXvkZ/+KVwo=";
++    hash = "sha256-raDsUZaXBC4s/48KNH8Thrpm8Bq8wj9+Rahk+LkxcDo=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     rns
+   postPatch = ''
+@@ -32,10 +38,35 @@ buildPythonPackage rec {
+     setuptools-scm
    ];
+ 
++  passthru.optional-dependencies = {
++    glib = [
++      pygobject3
++    ];
++    tornado = [
++      tornado
++    ];
++    trio = [
++      exceptiongroup
++      trio
++    ];
++    twisted = [
++      twisted
++    ];
++    zmq = [
++      pyzmq
++    ];
++    serial = [
++      pyserial
++    ];
++    lcd = [
++      pyserial
++    ];
++  };
++
+   nativeCheckInputs = [
+     glibcLocales
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   env.LC_ALL = "en_US.UTF8";
+ 
+@@ -53,8 +84,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/urwid/urwid/releases/tag/${version}";
+     description = "A full-featured console (xterm et al.) user interface library";
++    changelog = "https://github.com/urwid/urwid/releases/tag/${version}";
+     downloadPage = "https://github.com/urwid/urwid";
+     homepage = "https://urwid.org/";
+     license = licenses.lgpl21Plus;

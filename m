@@ -1,32 +1,39 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] libxslt: enable parallel building
-Date: Thu, 18 Jan 2024 17:38:09 +0000
-Message-ID: <281828.patch.d178ca8b13eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] redis: 7.2.3 -> 7.2.4
+Date: Thu, 18 Jan 2024 17:38:10 +0000
+Message-ID: <281828.patch.08e61ec0c320@nixpkgs.nixlore.dev>
 In-Reply-To: <281828@nixpkgs.nixlore.dev>
 References: <281828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/d178ca8b13ebc6bd971133c4df495d73a8cfe63a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281828/commits/08e61ec0c320c10ede227766e4a3dc0fdcef7517
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested at -j64.
----
- pkgs/development/libraries/libxslt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Fixes CVE-2023-41056.
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index dbca7f7fc2b7..95ecbbc44dee 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -60,6 +60,8 @@ stdenv.mkDerivation rec {
-     "--without-crypto"
-   ];
+https://github.com/redis/redis/releases/tag/7.2.4
+---
+ pkgs/servers/nosql/redis/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
+index c3ac0ebbf969..8fd23ae186c4 100644
+--- a/pkgs/servers/nosql/redis/default.nix
++++ b/pkgs/servers/nosql/redis/default.nix
+@@ -12,11 +12,11 @@
  
-+  enableParallelBuilding = true;
-+
-   postFixup = ''
-     moveToOutput bin/xslt-config "$dev"
-     moveToOutput lib/xsltConf.sh "$dev"
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "redis";
+-  version = "7.2.3";
++  version = "7.2.4";
+ 
+   src = fetchurl {
+     url = "https://download.redis.io/releases/redis-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-PisZbW603bnnQwiL/CkVzLtC1A9aij7djLaccW7DS+c=";
++    hash = "sha256-jRBMJqFUsp/WfWVotPN1ISISrUHgwsqj1mSA5429O1k=";
+   };
+ 
+   patches = lib.optionals useSystemJemalloc [

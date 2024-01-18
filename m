@@ -1,17 +1,17 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cosmic Terminal uses software rendering as opposied to GPU rendering
-Date: Thu, 18 Jan 2024 20:39:16 +0000
-Message-ID: <281423.c1899171015@nixpkgs.nixlore.dev>
-In-Reply-To: <281423@nixpkgs.nixlore.dev>
-References: <281423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vesktop: add text-to-speech
+Date: Thu, 18 Jan 2024 20:44:30 +0000
+Message-ID: <281258.r1830525639@nixpkgs.nixlore.dev>
+In-Reply-To: <281258@nixpkgs.nixlore.dev>
+References: <281258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281423#issuecomment-1899171015
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281258#pullrequestreview-1830525639
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Screenshot of course :)
+Approved.
 
-![Screenshot from 2024-01-18 13-38-43](https://github.com/NixOS/nixpkgs/assets/4884946/ec17c6cd-2c8a-4f0a-9fac-fc290187ef13)
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "malt3" <malt3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libdecor:_0.1.1_=E2=86=92_0.2.2?=
-Date: Thu, 18 Jan 2024 17:57:06 +0000
-Message-ID: <281413.merged.1705600626@nixpkgs.nixlore.dev>
-In-Reply-To: <281413@nixpkgs.nixlore.dev>
-References: <281413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] uplosi: 0.1.2 -> 0.1.3, add shell completion
+Date: Thu, 18 Jan 2024 18:00:32 +0000
+Message-ID: <281139.c1898962680@nixpkgs.nixlore.dev>
+In-Reply-To: <281139@nixpkgs.nixlore.dev>
+References: <281139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281413
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281139#issuecomment-1898962680
+X-GitHub-Login: malt3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4cbd0026d1c5dceabf717399cedbeaf70cfdbf24.
+Result of `nixpkgs-review pr 281139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- uplosi

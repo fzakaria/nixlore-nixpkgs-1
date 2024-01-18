@@ -1,21 +1,33 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
-Date: Thu, 18 Jan 2024 23:09:13 +0000
-Message-ID: <281858.c1899361864@nixpkgs.nixlore.dev>
-In-Reply-To: <281858@nixpkgs.nixlore.dev>
-References: <281858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
+Date: Thu, 18 Jan 2024 23:13:27 +0000
+Message-ID: <281814.rc1458072212@nixpkgs.nixlore.dev>
+In-Reply-To: <281814@nixpkgs.nixlore.dev>
+References: <281814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899361864
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#discussion_r1458072212
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We likely want to merge this anyway, because it fixes the build of Ceph and packages that depend on it.
+> diff --git a/pkgs/applications/networking/sync/bsync/default.nix b/pkgs/applications/networking/sync/bsync/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash   = "sha256-k25MjLis0/dp1TTS4aFeJZq/c0T01LmNcWtC+dw/kKY=";
+> +  };
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp bsync $out/bin
+> +    chmod +x $out/bin/bsync
+> +  '';
 
----
-
-But the tests still fail because the Python versions recently upgraded in nixpkgs `master` introduce this issue.
-
-Maybe we can add back some older Python libraries that Ceph can use until this is fixed?
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    install -Dm555 bsync -t $out/bin
+    runHook postInstall
+  '';
+```

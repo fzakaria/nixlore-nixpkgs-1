@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: 1.2.536.0 -> 1.2.553.0
-Date: Thu, 18 Jan 2024 14:28:12 +0000
-Message-ID: <280379.c1898585370@nixpkgs.nixlore.dev>
-In-Reply-To: <280379@nixpkgs.nixlore.dev>
-References: <280379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytedee-async: 0.2.10 -> 0.2.11
+Date: Thu, 18 Jan 2024 14:31:35 +0000
+Message-ID: <280245.c1898591428@nixpkgs.nixlore.dev>
+In-Reply-To: <280245@nixpkgs.nixlore.dev>
+References: <280245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280379#issuecomment-1898585370
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280245#issuecomment-1898591428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we need `__darwinAllowLocalNetworking = true;`
+`tqdm` doesn't support Python 3.12 yet.

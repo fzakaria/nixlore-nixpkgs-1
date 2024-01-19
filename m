@@ -1,27 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Fri, 19 Jan 2024 18:27:12 +0000
-Message-ID: <281650.rc1459505169@nixpkgs.nixlore.dev>
-In-Reply-To: <281650.patch.40aee16dce1b@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev> <281650.patch.40aee16dce1b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 18:28:55 +0000
+Message-ID: <281905.c1900904052@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1459505169
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900904052
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    (nerdfonts.override { fonts = [ "NerdFontsSymbolsOnly" ]; })
-> +    coreutils
-> +    noto-fonts-color-emoji
-> +    gnome.gnome-keyring
-> +    libsecret
-> +    openvpn
-> +    gzip
-> +    killall
+> no compile step or anything needed
 
-Do all of these packages need to be propagated? I don't think whatever package depending on this package would need these binaries
+It does need a few extra dependencies, though, which here are added only if the supportFlag `waylandSupport` is true.
+Looking at the code, it is enabled only with `wine-wayland`, which is an old fork of Wine. This means that it's disabled on regular Wine (`full` supportFlags don't enable it).
+
+(Thinking about it, is there any point on still having `wine-wayland`?)

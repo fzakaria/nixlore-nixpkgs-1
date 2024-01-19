@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] govc: 0.34.1 -> 0.34.2
-Date: Fri, 19 Jan 2024 02:26:27 +0000
-Message-ID: <281934.patch.e4e1973b0573@nixpkgs.nixlore.dev>
-In-Reply-To: <281934@nixpkgs.nixlore.dev>
-References: <281934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
+Date: Fri, 19 Jan 2024 02:27:52 +0000
+Message-ID: <281812.rc1458203835@nixpkgs.nixlore.dev>
+In-Reply-To: <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
+References: <281812@nixpkgs.nixlore.dev> <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281934/commits/e4e1973b0573003d5f315ccd52e09786b14dbd73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1458203835
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/govc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -105,15 +111,26 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+> [...]
+>    ];
+>  
+>    installPhase = ''
+>      runHook preInstall
+>  
+>      mkdir -p $out/bin
+> +    mkdir $out/lib
+> +    ${lib.optionalString (!static) ''
 
-diff --git a/pkgs/tools/virtualization/govc/default.nix b/pkgs/tools/virtualization/govc/default.nix
-index 9c9fb8f2c8fb..e3fd16538e4d 100644
---- a/pkgs/tools/virtualization/govc/default.nix
-+++ b/pkgs/tools/virtualization/govc/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "govc";
--  version = "0.34.1";
-+  version = "0.34.2";
- 
-   subPackages = [ "govc" ];
- 
-@@ -10,7 +10,7 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "vmware";
-     repo = "govmomi";
--    sha256 = "sha256-c31omDUjd5VywvYNLTjk5FQlqNRnFPLJ0eVEJLdF6N0=";
-+    sha256 = "sha256-UrGHuzUZvXWZRy4VJ1HlMBs2C8MuaUYhM6dlYIoG7vE=";
-   };
- 
-   vendorHash = "sha256-1Y2Q2Ep3aqhUCSWey+sD4m7CgVEjlPt6ri3OKV8eERU=";
+```suggestion
+    ${lib.optionalString (!static) ''
+      mkdir $out/lib
+```
+
+Otherwise it's just an empty directory for no reason.

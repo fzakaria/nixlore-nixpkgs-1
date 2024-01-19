@@ -1,27 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Support Web builds in buildFlutterApplication
-Date: Fri, 19 Jan 2024 00:25:08 +0000
-Message-ID: <281662.rc1458133657@nixpkgs.nixlore.dev>
-In-Reply-To: <281662.patch.64f9fa0d2c0a@nixpkgs.nixlore.dev>
-References: <281662@nixpkgs.nixlore.dev> <281662.patch.64f9fa0d2c0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
+Date: Fri, 19 Jan 2024 00:26:16 +0000
+Message-ID: <281871.c1899434812@nixpkgs.nixlore.dev>
+In-Reply-To: <281871@nixpkgs.nixlore.dev>
+References: <281871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281662#discussion_r1458133657
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#issuecomment-1899434812
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-> @@ -59,15 +78,21 @@ flutter313.buildFlutterApplication rec {
-> [...]
-> -    sourceProvenance = [ sourceTypes.fromSource ];
-> -  };
-> -}
-> +} // lib.optionalAttrs (targetFlutterPlatform == "web") {
-> +  prePatch =
-> +    # https://github.com/krille-chan/fluffychat/blob/v1.17.1/scripts/prepare-web.sh
-> +    let
-> +      # Use Olm 1.3.2, the oldest version, for FluffyChat 1.14.1 which depends on olm_flutter 1.2.0.
+Sounds good. I'll wait until ofborg has finished the eval, and maybe have it run the nixos tests afterwards, but as far as I'm concerned this is ready for merge.
 
-could fluffychat be updated in this pr aswell? latest is v1.17.1 https://github.com/krille-chan/fluffychat/releases/tag/v1.17.1
+Real good work! Especially impressive considering it's your first contribution :smile: Thanks for sticking around through a long review process.
+
+Feel free to ping me in 24 hours, if it's not merged by then.

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] naev: 0.11.0 -> 0.11.2
-Date: Fri, 19 Jan 2024 03:21:14 +0000
-Message-ID: <281943.patch.ce4ca0187c36@nixpkgs.nixlore.dev>
-In-Reply-To: <281943@nixpkgs.nixlore.dev>
-References: <281943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flake8-bugbear: 23.12.2 -> 24.1.17
+Date: Fri, 19 Jan 2024 03:26:11 +0000
+Message-ID: <281913.c1899630843@nixpkgs.nixlore.dev>
+In-Reply-To: <281913@nixpkgs.nixlore.dev>
+References: <281913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281943/commits/ce4ca0187c36387307f8a4901369b790847795e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281913#issuecomment-1899630843
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/naev/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 281913` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/naev/default.nix b/pkgs/games/naev/default.nix
-index fae719b736f5..bdfbfe4d7f2b 100644
---- a/pkgs/games/naev/default.nix
-+++ b/pkgs/games/naev/default.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "naev";
--  version = "0.11.0";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "naev";
-     repo = "naev";
-     rev = "v${version}";
--    sha256 = "sha256-JTXZzxjfnD3OKZq1wms9bPwIBXyu9FuZB6hvH7HwvRI=";
-+    sha256 = "sha256-G6FsZnRWNTFjsIpQsxYcZhlyjhMUaalNlmLpYGQar0E=";
-     fetchSubmodules = true;
-   };
- 
+  2 packages built:
+
+- python311Packages.flake8-bugbear
+- python311Packages.flake8-bugbear.dist

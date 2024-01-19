@@ -1,24 +1,15 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxotron: fix build due to deprecated C stdint import in vendored dependency
-Date: Fri, 19 Jan 2024 16:59:40 +0000
-Message-ID: <281918.rc1459350990@nixpkgs.nixlore.dev>
-In-Reply-To: <281918.rc1458884242@nixpkgs.nixlore.dev>
-References: <281918@nixpkgs.nixlore.dev> <281918.rc1458884242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.357 -> 2.0.358
+Date: Fri, 19 Jan 2024 17:03:16 +0000
+Message-ID: <281564.merged.1705683796@nixpkgs.nixlore.dev>
+In-Reply-To: <281564@nixpkgs.nixlore.dev>
+References: <281564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281918#discussion_r1459350990
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281564
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
-> @@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-s1eWZMVitVSP7nJJ5wXvnV8uI6yto7LmvlvocOwVAxw=";
->    };
->  
-> +  patches = [
-> +    ./switch-FBX-to-cpp11-stdint.patch
-
-@OPNA2608 Thank you for digging those up.
-I've rebased your suggestion into my original commit and force-pushed the result. I hope that's the correct way to apply this patch?
+Merged into master as 156d23e183fa53b04b45597ee33840627e4df374.

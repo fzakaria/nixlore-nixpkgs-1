@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsForQt5.kcolorpicker: 0.2.0 -> 0.3.0
-Date: Fri, 19 Jan 2024 11:14:50 +0000
-Message-ID: <282026.patch.5050a0a767ef@nixpkgs.nixlore.dev>
-In-Reply-To: <282026@nixpkgs.nixlore.dev>
-References: <282026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundler: 2.5.4 -> 2.5.5
+Date: Fri, 19 Jan 2024 11:16:17 +0000
+Message-ID: <281945.merged.1705662977@nixpkgs.nixlore.dev>
+In-Reply-To: <281945@nixpkgs.nixlore.dev>
+References: <281945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282026/commits/5050a0a767efb2c1ed6c74e8337e9c18582402e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281945
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kcolorpicker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/kcolorpicker/default.nix b/pkgs/development/libraries/kcolorpicker/default.nix
-index 4647d65882cd..036586403b49 100644
---- a/pkgs/development/libraries/kcolorpicker/default.nix
-+++ b/pkgs/development/libraries/kcolorpicker/default.nix
-@@ -2,13 +2,13 @@
- 
- mkDerivation rec {
-   pname = "kcolorpicker";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ksnip";
-     repo = "kColorPicker";
-     rev = "v${version}";
--    sha256 = "sha256-ahmMj/yzQiRP9oJwDuhJGxe849kxNsoGFDZ2CGQNhKs=";
-+    sha256 = "sha256-gkjlIiLB3/074EEFrQUa0djvVt/C44O3afqqNis64P0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into staging-next as 1fea4d70658b9b1ff831981b01f753741d932a35.

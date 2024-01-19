@@ -1,79 +1,146 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pyarrow-hotfix: init at 0.6
-Date: Fri, 19 Jan 2024 17:20:46 +0000
-Message-ID: <282100.patch.2967f4c6a0c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.pins: init at 0.8.4
+Date: Fri, 19 Jan 2024 17:20:47 +0000
+Message-ID: <282100.patch.7a613dd4891f@nixpkgs.nixlore.dev>
 In-Reply-To: <282100@nixpkgs.nixlore.dev>
 References: <282100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282100/commits/2967f4c6a0c88f7f5397ad5190823880f28e9c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282100/commits/7a613dd4891f146104be7261a2450f7349767d8a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hotfix for the PyArrow security vulnerability CVE-2023-47248
+Module to publishes data, models and other Python objects
 
-https://github.com/pitrou/pyarrow-hotfix
+https://github.com/rstudio/pins-python
 ---
- .../python-modules/pyarrow-hotfix/default.nix | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyarrow-hotfix/default.nix
+ .../python-modules/pins/default.nix           | 104 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 106 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pins/default.nix
 
-diff --git a/pkgs/development/python-modules/pyarrow-hotfix/default.nix b/pkgs/development/python-modules/pyarrow-hotfix/default.nix
+diff --git a/pkgs/development/python-modules/pins/default.nix b/pkgs/development/python-modules/pins/default.nix
 new file mode 100644
-index 000000000000..38a8dc4b6ea8
+index 000000000000..3d02d7b03728
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyarrow-hotfix/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/pins/default.nix
+@@ -0,0 +1,104 @@
 +{ lib
++, adlfs
++, appdirs
 +, buildPythonPackage
++, fastparquet
 +, fetchFromGitHub
-+, hatchling
++, fsspec
++, gcsfs
++, humanize
++, importlib-metadata
++, importlib-resources
++, jinja2
++, joblib
++, pandas
++, pyarrow
++, pytest-cases
++, pytest-parallel
++, pytestCheckHook
 +, pythonOlder
++, pyyaml
++, requests
++, s3fs
++, setuptools
++, setuptools-scm
++, xxhash
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyarrow-hotfix";
-+  version = "0.6";
++  pname = "pins";
++  version = "0.8.4";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "pitrou";
-+    repo = "pyarrow-hotfix";
++    owner = "rstudio";
++    repo = "pins-python";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-LlSbxIxvouzvlP6PB8J8fJaxWoRbxz4wTs7Gb5LbM4A=";
++    hash = "sha256-rNIjHwFELHoxDxC/T5vPzHA6Ifjz01rJpTK6kjUxOIM=";
 +  };
 +
 +  nativeBuildInputs = [
-+    hatchling
++    setuptools
++    setuptools-scm
 +  ];
 +
++  propagatedBuildInputs = [
++    appdirs
++    fsspec
++    humanize
++    importlib-metadata
++    importlib-resources
++    jinja2
++    joblib
++    pandas
++    pyyaml
++    requests
++    xxhash
++  ];
++
++  passthru.optional-dependencies = {
++    aws = [
++      s3fs
++    ];
++    azure = [
++      adlfs
++    ];
++    gcs = [
++      gcsfs
++    ];
++  };
++
++  nativeCheckInputs = [
++    fastparquet
++    pyarrow
++    pytest-cases
++    pytest-parallel
++    pytestCheckHook
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
 +  pythonImportsCheck = [
-+    "pyarrow_hotfix"
++    "pins"
++  ];
++
++  pytestFlagsArray = [
++    "pins/tests/"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "pins/tests/test_boards.py"
++    "pins/tests/test_compat.py"
++    "pins/tests/test_constructors.py"
++    "pins/tests/test_rsconnect_api.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Hotfix for the PyArrow security vulnerability CVE-2023-47248";
-+    homepage = "https://github.com/pitrou/pyarrow-hotfix";
-+    changelog = "https://github.com/pitrou/pyarrow-hotfix/releases/tag/v${version}";
-+    license = licenses.asl20;
++    description = "Module to publishes data, models and other Python objects";
++    homepage = "https://github.com/rstudio/pins-python";
++    changelog = "https://github.com/rstudio/pins-python/releases/tag/v${version}";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cbbe4a9074f1..f96469dc1c39 100644
+index f96469dc1c39..4b02f09439e7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10060,6 +10060,8 @@ self: super: with self; {
-     inherit (pkgs) arrow-cpp cmake;
-   };
+@@ -9174,6 +9174,8 @@ self: super: with self; {
  
-+  pyarrow-hotfix = callPackage ../development/python-modules/pyarrow-hotfix { };
+   ping3 = callPackage ../development/python-modules/ping3 { };
+ 
++  pins = callPackage ../development/python-modules/pins { };
 +
-   pyasn = callPackage ../development/python-modules/pyasn { };
+   pg8000 = callPackage ../development/python-modules/pg8000 { };
  
-   pyasn1 = callPackage ../development/python-modules/pyasn1 { };
+   pgcli = callPackage ../development/python-modules/pgcli { };

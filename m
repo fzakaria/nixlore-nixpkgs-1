@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2024.1.1 -> 2024.1.1b, add meta.changelog
-Date: Fri, 19 Jan 2024 14:23:16 +0000
-Message-ID: <282052.r1832821826@nixpkgs.nixlore.dev>
-In-Reply-To: <282052@nixpkgs.nixlore.dev>
-References: <282052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k9s: 0.31.5 -> 0.31.7
+Date: Fri, 19 Jan 2024 14:24:10 +0000
+Message-ID: <281794.r1832824579@nixpkgs.nixlore.dev>
+In-Reply-To: <281794@nixpkgs.nixlore.dev>
+References: <281794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282052#pullrequestreview-1832821826
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281794#pullrequestreview-1832824579
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's go back to `ln -s`.
+Approved.
+
+LGTM, was surprised to end up with 0.31.7 until I saw the updated commit :)
+
+Reviewed-by: devusb <devusb@users.noreply.github.com>

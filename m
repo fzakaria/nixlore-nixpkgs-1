@@ -1,15 +1,15 @@
-From: "wackbyte" <wackbyte@users.noreply.github.com>
+From: "Jackaed" <Jackaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lune: 0.7.11 -> 0.8.0
-Date: Fri, 19 Jan 2024 12:49:08 +0000
-Message-ID: <281019.c1900357036@nixpkgs.nixlore.dev>
-In-Reply-To: <281019@nixpkgs.nixlore.dev>
-References: <281019@nixpkgs.nixlore.dev>
+Subject: Re: OpenGL driver failure on unstable after update
+Date: Fri, 19 Jan 2024 13:59:19 +0000
+Message-ID: <281009.c1900473461@nixpkgs.nixlore.dev>
+In-Reply-To: <281009@nixpkgs.nixlore.dev>
+References: <281009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281019#issuecomment-1900357036
-X-GitHub-Login: wackbyte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281009#issuecomment-1900473461
+X-GitHub-Login: Jackaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the Darwin builds are still failing?
+Note to self, when messing with broken drivers, keep your system version and home-manager version the same.

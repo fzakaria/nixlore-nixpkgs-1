@@ -1,23 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.5.0 -> 0.7.2
-Date: Fri, 19 Jan 2024 00:14:55 +0000
-Message-ID: <281911.r1830808535@nixpkgs.nixlore.dev>
-In-Reply-To: <281911@nixpkgs.nixlore.dev>
-References: <281911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
+Date: Fri, 19 Jan 2024 00:15:51 +0000
+Message-ID: <281871.rc1458122726@nixpkgs.nixlore.dev>
+In-Reply-To: <281871.rc1458113646@nixpkgs.nixlore.dev>
+References: <281871@nixpkgs.nixlore.dev> <281871.rc1458113646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281911#pullrequestreview-1830808535
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#discussion_r1458122726
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/suwayomi-server.nix b/nixos/modules/services/web-apps/suwayomi-server.nix
+> @@ -0,0 +1,254 @@
+> [...]
+> +        description = "Suwayomi Daemon user";
+> +        isSystemUser = true;
+> +      };
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.dataDir}/.local/share/Tachidesk' 0700 ${cfg.user} ${cfg.group} - -"
+> +    ];
 
-lgtm. Please consider adding yourself to maintainers for the package given that you work on this upstream, so that you will receive pings if something goes awry or there are updates :)
-
-In the next release, consider adding `passthru.updateScript = nix-update-script { };`, which will make the `r-ryantm` bot submit update PRs automatically and ping you with them. Currently there is a bug in nix-update which makes it catch prerelease versions, but I have a PR pending to fix that, and after that's merged, it's worth setting up auto-update on this package by adding that line. https://github.com/Mic92/nix-update/pull/221
-
-Edit: for more info on the auto update infrastructure see this manual section: https://nixos.org/manual/nixpkgs/unstable/#var-passthru-updateScript
-
-Reviewed-by: lf- <lf-@users.noreply.github.com>
+With pleasure ^^

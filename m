@@ -1,21 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Fri, 19 Jan 2024 18:57:35 +0000
-Message-ID: <276376.r1833486263@nixpkgs.nixlore.dev>
-In-Reply-To: <276376@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Libmpdclient updates
+Date: Fri, 19 Jan 2024 21:06:21 +0000
+Message-ID: <276068.c1901115301@nixpkgs.nixlore.dev>
+In-Reply-To: <276068@nixpkgs.nixlore.dev>
+References: <276068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#pullrequestreview-1833486263
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276068#issuecomment-1901115301
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 276068` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hi !
+  27 packages built:
 
-Thanks for your contribution.
+- ario
+- ashuffle
+- clerk
+- gjay
+- gmpc
+- libmpdclient
+- mpc-cli
+- mpd
+- mpd-notification
+- mpd-small
+- mpd-small.doc
+- mpd-touch-screen-gui
+- mpd.doc
+- mpd.man
+- mpdas
+- mpdcron
+- mpdscribble
+- mympd
+- ncmpc
+- ncmpcpp
+- polybarFull
+- sfwbar
+- vimpc
+- waybar
+- yambar
+- yambar.man
+- ympd
 
-I've left some comments, let me know if this is clear enough.
+LGTM
+
+protip: write `closes #275968` in the OP and leave the other PR open or maybe put it on draft

@@ -1,8 +1,8 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Elisp updates
-Date: Fri, 19 Jan 2024 22:41:02 +0000
-Message-ID: <280829.closed.1705704062@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 22:41:50 +0000
+Message-ID: <280829.reopened.1705704110@nixpkgs.nixlore.dev>
 In-Reply-To: <280829@nixpkgs.nixlore.dev>
 References: <280829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

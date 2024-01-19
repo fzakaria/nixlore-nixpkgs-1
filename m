@@ -1,17 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yutto: 2.0.0b32 -> 2.0.0b33
-Date: Fri, 19 Jan 2024 11:56:40 +0000
-Message-ID: <281860.r1832306891@nixpkgs.nixlore.dev>
-In-Reply-To: <281860@nixpkgs.nixlore.dev>
-References: <281860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 11:59:04 +0000
+Message-ID: <281905.c1900285754@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281860#pullrequestreview-1832306891
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900285754
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> https://bugs.winehq.org/show_bug.cgi?id=55604 so we may need to modify the patch if we want to keep it @nyanbinary
 
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+small typo in username, @nyabinary is the correct one

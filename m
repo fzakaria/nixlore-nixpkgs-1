@@ -1,87 +1,49 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switcheroo: init at 2.0.1
-Date: Fri, 19 Jan 2024 14:43:40 +0000
-Message-ID: <282067.patch.7d0fd7c12a20@nixpkgs.nixlore.dev>
-In-Reply-To: <282067@nixpkgs.nixlore.dev>
-References: <282067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.google-cloud-tasks: 2.15.0 -> 2.15.1
+Date: Fri, 19 Jan 2024 14:45:37 +0000
+Message-ID: <282068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282067/commits/7d0fd7c12a2085548f8df3d4ecc4c29c64474e24
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282068
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/switcheroo/package.nix | 62 ++++++++++++++++++++++++++
- 1 file changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/sw/switcheroo/package.nix
+Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-tasks-v2.15.1/packages/google-cloud-tasks/CHANGELOG.md
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-new file mode 100644
-index 000000000000..4c41d6739824
---- /dev/null
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -0,0 +1,62 @@
-+{ lib
-+, blueprint-compiler
-+, cargo
-+, desktop-file-utils
-+, fetchFromGitLab
-+, glib
-+, gtk4
-+, libadwaita
-+, meson
-+, ninja
-+, pkg-config
-+, rustPlatform
-+, rustc
-+, stdenv
-+, wrapGAppsHook4
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "switcheroo";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "adhami3310";
-+    repo = "Switcheroo";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-3JlI0Co3yuD6fKaKlmz1Vg0epXABO+7cRvm6/PgbGUE=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    src = finalAttrs.src;
-+    name = "switcheroo-${finalAttrs.version}";
-+    hash = "sha256-wC57VTJGiN2hDL2Z9fFw5H9c3Txqh30AHfR9o2DbcSk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    blueprint-compiler
-+    cargo
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    libadwaita
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
-+    description = "An app for converting images between different formats";
-+    homepage = "https://gitlab.com/adhami3310/Switcheroo";
-+    license = licenses.gpl3Plus;
-+    mainProgram = "switcheroo";
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-+    platforms = platforms.linux;
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282068
+base-commit: 8ea1b898be379f6630ac4f4e4fa7f755291212b7

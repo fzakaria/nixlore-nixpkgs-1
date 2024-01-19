@@ -1,45 +1,15 @@
-From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.castor: 0.10.0 -> 0.11.1
-Date: Fri, 19 Jan 2024 07:41:29 +0000
-Message-ID: <281993.patch.f17bb90abf06@nixpkgs.nixlore.dev>
-In-Reply-To: <281993@nixpkgs.nixlore.dev>
-References: <281993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vscode-extensions: various bumps
+Date: Fri, 19 Jan 2024 07:41:33 +0000
+Message-ID: <281882.merged.1705650093@nixpkgs.nixlore.dev>
+In-Reply-To: <281882@nixpkgs.nixlore.dev>
+References: <281882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281993/commits/f17bb90abf062e9e1ca6c407c4baf1fda23102b1
-X-GitHub-Login: gaelreyrol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281882
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jolicode/castor/compare/v0.10.0...v0.11.1
-
-Changelog: https://github.com/jolicode/castor/blob/v0.11.1/CHANGELOG.md
----
- pkgs/development/php-packages/castor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-index 25ce4df5403f..70d07c1b8c70 100644
---- a/pkgs/development/php-packages/castor/default.nix
-+++ b/pkgs/development/php-packages/castor/default.nix
-@@ -8,16 +8,16 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "castor";
--  version = "0.10.0";
-+  version = "0.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "jolicode";
-     repo = "castor";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/pUo3Lure5N6vsh8o8cQDqlWj8vgOC0ctenO/93K3zQ=";
-+    hash = "sha256-FqFCKvhOEtDERNRLB3613geEiNDOlQuLeCa5uVvoMdM=";
-   };
- 
--  vendorHash = "sha256-l/paOQmJs8/7YN/XsY6wklojLE3z3GIV3jrgZvyQp/8=";
-+  vendorHash = "sha256-+ORwa3+tkVJ9KU+9URg+1lyHoL1swxg6DG5ex8HjigE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Merged into master as b956688fd10ea185762356ff5f5c7bec935b20de.

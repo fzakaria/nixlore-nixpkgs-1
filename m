@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tui-journal: 0.6.0 -> 0.8.1
-Date: Fri, 19 Jan 2024 04:06:26 +0000
-Message-ID: <281951.patch.68643bd6d1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tui-journal: fix typo
+Date: Fri, 19 Jan 2024 04:06:27 +0000
+Message-ID: <281951.patch.c35f02f0539e@nixpkgs.nixlore.dev>
 In-Reply-To: <281951@nixpkgs.nixlore.dev>
 References: <281951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281951/commits/68643bd6d1d013aaea7c6e0e7236352e6d75a175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281951/commits/c35f02f0539e1d4dea8132de2a2a0f1f757f3439
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/tui-journal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/tui-journal/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/misc/tui-journal/default.nix b/pkgs/applications/misc/tui-journal/default.nix
-index 9eb97da95ffa..9460690fbcfb 100644
+index 9460690fbcfb..633351e46e22 100644
 --- a/pkgs/applications/misc/tui-journal/default.nix
 +++ b/pkgs/applications/misc/tui-journal/default.nix
-@@ -11,16 +11,16 @@
+@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "tui-journal";
--  version = "0.6.0";
-+  version = "0.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "AmmarAbouZor";
-     repo = "tui-journal";
-     rev = "v${version}";
--    hash = "sha256-0qedRXjuISJst6cZ7rwz/4a935XsBMSzGN8JrzBKjeQ=";
-+    hash = "sha256-1cCtWhWOzCezi29oQsa0L1LTIb87ITaJk0teDP2xV78=";
-   };
- 
--  cargoHash = "sha256-d79NTaW0zs8g62EKqiphWEdgYEnLeRk4NFog0rivr3s=";
-+  cargoHash = "sha256-uWxzJONzRDeZVuilpEj4KprF3PtjRhJk8C9zjs5yCvg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   meta = with lib; {
+-    description = "Your journal app if you live in a terminl";
++    description = "Your journal app if you live in a terminal";
+     homepage = "https://github.com/AmmarAbouZor/tui-journal";
+     changelog = "https://github.com/AmmarAbouZor/tui-journal/blob/${src.rev}/CHANGELOG.ron";
+     license = licenses.mit;

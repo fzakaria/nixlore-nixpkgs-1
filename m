@@ -1,15 +1,15 @@
-From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After update to 23.11 audio input exhibits weird behaviour
-Date: Fri, 19 Jan 2024 15:36:06 +0000
-Message-ID: <275431.c1900641644@nixpkgs.nixlore.dev>
-In-Reply-To: <275431@nixpkgs.nixlore.dev>
-References: <275431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] chrysalis: move to `pkgs/by-name`, set `passthru.updateScript`, 0.13.2 -> 0.13.3
+Date: Fri, 19 Jan 2024 20:45:31 +0000
+Message-ID: <275543.c1901090765@nixpkgs.nixlore.dev>
+In-Reply-To: <275543@nixpkgs.nixlore.dev>
+References: <275543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275431#issuecomment-1900641644
-X-GitHub-Login: Mastermindaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275543#issuecomment-1901090765
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the progress with this bug? Is it enough that there is a workaround to close it or should we notify the maintainers so that they can implement or coordinate a fix for upgrading to 23.11 in the future?
+@nshalman let me know if you'd like to be added to maintainers as well, since I don't think the current maintainer is responsive.

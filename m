@@ -1,31 +1,19 @@
-From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] molden: disable parallel building
-Date: Fri, 19 Jan 2024 16:19:20 +0000
-Message-ID: <282089.patch.d17de8a1f110@nixpkgs.nixlore.dev>
-In-Reply-To: <282089@nixpkgs.nixlore.dev>
-References: <282089@nixpkgs.nixlore.dev>
+Subject: Re: Broken behaviour with fetchpatch extraPrefix parameter
+Date: Fri, 19 Jan 2024 16:21:12 +0000
+Message-ID: <282088.c1900712661@nixpkgs.nixlore.dev>
+In-Reply-To: <282088@nixpkgs.nixlore.dev>
+References: <282088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282089/commits/d17de8a1f1100e3d121ac5ca699f0ef849c9599e
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282088#issuecomment-1900712661
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/molden/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> `extraPrefix` prepends a prefix to all paths; you're looking for `relative`.
 
-diff --git a/pkgs/applications/science/chemistry/molden/default.nix b/pkgs/applications/science/chemistry/molden/default.nix
-index fc5c18e4ccdf..7a15ef9363b5 100644
---- a/pkgs/applications/science/chemistry/molden/default.nix
-+++ b/pkgs/applications/science/chemistry/molden/default.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-      mkdir -p $out/bin
-   '';
- 
--  enableParallelBuilding = true;
-+  enableParallelBuilding = false;
- 
-   meta = with lib; {
-      description = "Display and manipulate molecular structures";
+How can I setup a patch to patch files inside some folder?
+
+In this case the patch is rooted at the folder I am passing in extraPrefix.

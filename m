@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Fri, 19 Jan 2024 23:36:49 +0000
-Message-ID: <281650.rc1460004183@nixpkgs.nixlore.dev>
-In-Reply-To: <281650.patch.40aee16dce1b@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev> <281650.patch.40aee16dce1b@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 23:49:51 +0000
+Message-ID: <281650.rc1460018523@nixpkgs.nixlore.dev>
+In-Reply-To: <281650.rc1460004183@nixpkgs.nixlore.dev>
+References: <281650@nixpkgs.nixlore.dev> <281650.rc1460004183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460004183
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460018523
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ./types.patch
 > +    ./utils.patch
 
-I think we should give those patches a bit more descriptive name or add a commit message to them. Right now it isn't really obvious what they are doing. Also would upstream maybe accept feature flags for those instead?
+All the patches have only one purpose: remove the prompt change of the shell, because in NixOS usually the shell config is declarative and the related .bashrc, .zshrc and config.fish are read-only so the program cannot edit them as occurs in different Linux systems. Maybe we can just add a single comment on top of `patches` with a small description. Something like `Patches to disable prompt change of the shell when a target machine is run due to Nix declarative nature`. UP: added a comment.

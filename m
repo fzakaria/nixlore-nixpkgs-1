@@ -1,19 +1,32 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.1.33 -> 0.1.36
-Date: Fri, 19 Jan 2024 18:36:46 +0000
-Message-ID: <282009.c1900915889@nixpkgs.nixlore.dev>
-In-Reply-To: <282009@nixpkgs.nixlore.dev>
-References: <282009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
+Date: Fri, 19 Jan 2024 18:39:03 +0000
+Message-ID: <281650.rc1459531015@nixpkgs.nixlore.dev>
+In-Reply-To: <281650.rc1459505169@nixpkgs.nixlore.dev>
+References: <281650@nixpkgs.nixlore.dev> <281650.rc1459505169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282009#issuecomment-1900915889
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1459531015
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282009` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    (nerdfonts.override { fonts = [ "NerdFontsSymbolsOnly" ]; })
+> +    coreutils
+> +    noto-fonts-color-emoji
+> +    gnome.gnome-keyring
+> +    libsecret
+> +    openvpn
+> +    gzip
+> +    killall
 
-  1 package built:
-
-- github-copilot-cli
+If `propagatedBuildInputs` allows to generate binaries of these dependencies, their binaries are all used except for gnome-keyring. I will move it to `buildInputs`. The other ones are needed due to:
+* coreutils for **base64** binary
+* libsecret for **secret-tool** binary
+* openvpn for **openvpn** binary
+* gzip for **gunzip** binary
+* killall for **killall** binary

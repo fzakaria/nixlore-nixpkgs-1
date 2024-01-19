@@ -1,23 +1,158 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsjail: fix build
-Date: Fri, 19 Jan 2024 16:03:54 +0000
-Message-ID: <282063.c1900685925@nixpkgs.nixlore.dev>
-In-Reply-To: <282063@nixpkgs.nixlore.dev>
-References: <282063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.grpc-google-iam-v1: 0.12.7 -> 0.13.0
+Date: Fri, 19 Jan 2024 16:04:54 +0000
+Message-ID: <282075.c1900687563@nixpkgs.nixlore.dev>
+In-Reply-To: <282075@nixpkgs.nixlore.dev>
+References: <282075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282063#issuecomment-1900685925
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075#issuecomment-1900687563
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282063` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 282075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  29 packages failed to build:
 
-- windmill
+- browsr
+- browsr.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- tandoor-recipes
+- tts
+- tts.dist
 
-  1 package built:
+  108 packages built:
 
-- nsjail
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- mycli
+- mycli.dist
+- python311Packages.cloudpathlib
+- python311Packages.cloudpathlib.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.google-cloud-appengine-logging
+- python311Packages.google-cloud-appengine-logging.dist
+- python311Packages.google-cloud-artifact-registry
+- python311Packages.google-cloud-artifact-registry.dist
+- python311Packages.google-cloud-asset
+- python311Packages.google-cloud-asset.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-logging
+- python311Packages.google-cloud-bigquery-logging.dist
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.google-cloud-bigtable
+- python311Packages.google-cloud-bigtable.dist
+- python311Packages.google-cloud-datacatalog
+- python311Packages.google-cloud-datacatalog.dist
+- python311Packages.google-cloud-dataproc
+- python311Packages.google-cloud-dataproc.dist
+- python311Packages.google-cloud-error-reporting
+- python311Packages.google-cloud-error-reporting.dist
+- python311Packages.google-cloud-iam-logging
+- python311Packages.google-cloud-iam-logging.dist
+- python311Packages.google-cloud-iot
+- python311Packages.google-cloud-iot.dist
+- python311Packages.google-cloud-kms
+- python311Packages.google-cloud-kms.dist
+- python311Packages.google-cloud-logging
+- python311Packages.google-cloud-logging.dist
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-cloud-resource-manager
+- python311Packages.google-cloud-resource-manager.dist
+- python311Packages.google-cloud-secret-manager
+- python311Packages.google-cloud-secret-manager.dist
+- python311Packages.google-cloud-securitycenter
+- python311Packages.google-cloud-securitycenter.dist
+- python311Packages.google-cloud-spanner
+- python311Packages.google-cloud-spanner.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.google-cloud-tasks
+- python311Packages.google-cloud-tasks.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
+- python311Packages.grpc-google-iam-v1
+- python311Packages.grpc-google-iam-v1.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.natasha
+- python311Packages.natasha.dist
+- python311Packages.navec
+- python311Packages.navec.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slovnet
+- python311Packages.slovnet.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- python312Packages.grpc-google-iam-v1
+- python312Packages.grpc-google-iam-v1.dist
+- snakemake
+- snakemake.dist
+- wal_e
+- wal_e.dist

@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beets: fix broken aarch64 build due to missing plugin test
-Date: Fri, 19 Jan 2024 12:23:41 +0000
-Message-ID: <277032.c1900322870@nixpkgs.nixlore.dev>
-In-Reply-To: <277032@nixpkgs.nixlore.dev>
-References: <277032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bupstash: init module
+Date: Fri, 19 Jan 2024 15:26:10 +0000
+Message-ID: <276866.rc1459198906@nixpkgs.nixlore.dev>
+In-Reply-To: <276866.rc1454020938@nixpkgs.nixlore.dev>
+References: <276866@nixpkgs.nixlore.dev> <276866.rc1454020938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277032#issuecomment-1900322870
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1459198906
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for this taking so long...
+> diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
+> @@ -0,0 +1,378 @@
+> [...]
+> +in
+> +{
+> +  meta.maintainers = [ lib.maintainers.thubrecht ];
+> +
+> +  options.services.bupstash = {
+> +    package = mkPackageOption pkgs "bupstash" { };
+> +
+> +    server = {
 
-Regarding my proposal for changing `pluginOverrides` API, I reached the conclusion after reading more thoroughly the beets' expression, that the current design is not so bad, but the unstable flavor needs maintenance that may be conditioned on the version. Some fixes for the unstable version are available in https://github.com/NixOS/nixpkgs/pull/282042 .
+I renamed it to `repositories` and used inspiration from the borgbackup module to setup authorized keys for the repos

@@ -1,45 +1,54 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "ShaddyDC" <shaddythefirst@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_017/100]_inkscape:_1.3_=E2=86=92_1.3.1?=
-Date: Fri, 19 Jan 2024 00:09:45 +0000
-Message-ID: <281912.patch.20fd38001f3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] osl: fix build, 1.12.13.0 -> 1.12.14.0
+Date: Fri, 19 Jan 2024 00:09:46 +0000
+Message-ID: <281912.patch.e93a828d4c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <281912@nixpkgs.nixlore.dev>
 References: <281912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/20fd38001f3a2763f3682ef4e8fe0a925728b3f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/e93a828d4c2c0d27e99c220b49383771c581c5b4
 X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://inkscape.org/news/2023/11/18/big-small-release-inkscape-131-is-out/
-https://media.inkscape.org/media/doc/release_notes/1.3.1/Inkscape_1.3.1.html
-https://gitlab.com/inkscape/inkscape/-/compare/INKSCAPE_1_3...INKSCAPE_1_3_1
-https://gitlab.com/inkscape/extensions/-/compare/b4b9cbbb9fbd66a3789bd0cf2b67dce154f8203f...e014a9958a5bccdb377275bee0271c4c4b05e60c
-https://gitlab.com/inkscape/lib2geom/-/compare/18fc32f9972dfaee597055b3226c5b7ef3bfbb4c...cf523857e48c87f9f6a09217bdf935fff457823d
-
-No build changes; lib2geom submodule, picking the patches in parent commit.
-
-(cherry picked from commit 1975237b43acf3a6e0de6b4e4c2bba44878179a5)
+(cherry picked from commit 96e3dd4aa1de9011e9fff57eddb38517a85e71e8)
 ---
- pkgs/applications/graphics/inkscape/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/osl/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix            | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
-index 85b067d9fb29..6350cec90e95 100644
---- a/pkgs/applications/graphics/inkscape/default.nix
-+++ b/pkgs/applications/graphics/inkscape/default.nix
-@@ -67,11 +67,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "inkscape";
--  version = "1.3";
-+  version = "1.3.1";
+diff --git a/pkgs/development/compilers/osl/default.nix b/pkgs/development/compilers/osl/default.nix
+index 090cedb424b9..281568487837 100644
+--- a/pkgs/development/compilers/osl/default.nix
++++ b/pkgs/development/compilers/osl/default.nix
+@@ -24,13 +24,13 @@ let
  
-   src = fetchurl {
-     url = "https://inkscape.org/release/inkscape-${version}/source/archive/xz/dl/inkscape-${version}.tar.xz";
--    sha256 = "sha256-v08oawJeAWm4lIzBTVGZqbTCBNdhyJTEtISWVx7HYwc=";
-+    sha256 = "sha256-Qh4ANf5bOwVKCGXcgjW+P55uLepUGQ2Sa4gKTOBbANg=";
+ in stdenv.mkDerivation rec {
+   pname = "openshadinglanguage";
+-  version = "1.12.13.0";
++  version = "1.12.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "AcademySoftwareFoundation";
+     repo = "OpenShadingLanguage";
+     rev = "v${version}";
+-    hash = "sha256-EVV7YHovWwbRju+uv8IK2wpcpoK1ndZ8yNRHzU8LUuE=";
++    hash = "sha256-x8t7uC4q29MkTCIS1rK0ICw78u5zZG+/zyhwttLOBr4=";
    };
  
-   # Inkscape hits the ARGMAX when linking on macOS. It appears to be
+   cmakeFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c36194338933..0cee0aeb055a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11764,6 +11764,9 @@ with pkgs;
+ 
+   osl = libsForQt5.callPackage ../development/compilers/osl {
+     boost = boost179;
++    libclang = llvmPackages_15.libclang;
++    clang = clang_15;
++    llvm = llvm_15;
+   };
+ 
+   osqp = callPackage ../development/libraries/science/math/osqp { };

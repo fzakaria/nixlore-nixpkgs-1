@@ -1,37 +1,123 @@
 From: "LDprg" <lukas_4dr@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] maintainers: add ldprg
-Date: Fri, 19 Jan 2024 00:10:07 +0000
-Message-ID: <281912.patch.af110be8d18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] preload: init at 0.6.4
+Date: Fri, 19 Jan 2024 00:10:08 +0000
+Message-ID: <281912.patch.77edc9d8bf5e@nixpkgs.nixlore.dev>
 In-Reply-To: <281912@nixpkgs.nixlore.dev>
 References: <281912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/af110be8d18db23a5eff3bb2972989ee5530aabc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/77edc9d8bf5e878e7caae7bb857524aaf4c7137f
 X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2c820c18931612b91e1a2d218bcdc5d0112ad917)
+(cherry picked from commit a08e49d5d252284c1feb9dfe27865e33cbb946cf)
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ ...-prevent-building-to-var-directories.patch | 54 +++++++++++++++++++
+ pkgs/by-name/pr/preload/package.nix           | 34 ++++++++++++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
+ create mode 100644 pkgs/by-name/pr/preload/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 24c4b6d1ba51..ff5721e55b36 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10064,6 +10064,13 @@
-     githubId = 2472678;
-     name = "Lucas Desgouilles";
-   };
-+  ldprg = {
-+    email = "lukas_4dr@gmx.at";
-+    matrix = "@ldprg:matrix.org";
-+    github = "LDprg";
-+    githubId = 71488985;
-+    name = "LDprg";
+diff --git a/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch b/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
+new file mode 100644
+index 000000000000..7538a387c944
+--- /dev/null
++++ b/pkgs/by-name/pr/preload/0001-prevent-building-to-var-directories.patch
+@@ -0,0 +1,54 @@
++diff --git a/Makefile.in b/Makefile.in
++index e4072e4..4a6b069 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -327,23 +327,9 @@ installcheck-initdSCRIPTS: $(initd_SCRIPTS)
++ 	    else echo "$$f does not support $$opt" 1>&2; bad=1; fi; \
++ 	  done; \
++ 	done; rm -f c$${pid}_.???; exit $$bad
++-install-logDATA: $(log_DATA)
++-	@$(NORMAL_INSTALL)
++-	test -z "$(logdir)" || $(MKDIR_P) "$(DESTDIR)$(logdir)"
++-	@list='$(log_DATA)'; for p in $$list; do \
++-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
++-	  f=$(am__strip_dir) \
++-	  echo " $(logDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(logdir)/$$f'"; \
++-	  $(logDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(logdir)/$$f"; \
++-	done
+++install-logDATA: 
++ 
++ uninstall-logDATA:
++-	@$(NORMAL_UNINSTALL)
++-	@list='$(log_DATA)'; for p in $$list; do \
++-	  f=$(am__strip_dir) \
++-	  echo " rm -f '$(DESTDIR)$(logdir)/$$f'"; \
++-	  rm -f "$(DESTDIR)$(logdir)/$$f"; \
++-	done
++ install-logrotateDATA: $(logrotate_DATA)
++ 	@$(NORMAL_INSTALL)
++ 	test -z "$(logrotatedir)" || $(MKDIR_P) "$(DESTDIR)$(logrotatedir)"
++@@ -361,23 +347,9 @@ uninstall-logrotateDATA:
++ 	  echo " rm -f '$(DESTDIR)$(logrotatedir)/$$f'"; \
++ 	  rm -f "$(DESTDIR)$(logrotatedir)/$$f"; \
++ 	done
++-install-pkglocalstateDATA: $(pkglocalstate_DATA)
++-	@$(NORMAL_INSTALL)
++-	test -z "$(pkglocalstatedir)" || $(MKDIR_P) "$(DESTDIR)$(pkglocalstatedir)"
++-	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
++-	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
++-	  f=$(am__strip_dir) \
++-	  echo " $(pkglocalstateDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
++-	  $(pkglocalstateDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
++-	done
+++install-pkglocalstateDATA: 
++ 
++ uninstall-pkglocalstateDATA:
++-	@$(NORMAL_UNINSTALL)
++-	@list='$(pkglocalstate_DATA)'; for p in $$list; do \
++-	  f=$(am__strip_dir) \
++-	  echo " rm -f '$(DESTDIR)$(pkglocalstatedir)/$$f'"; \
++-	  rm -f "$(DESTDIR)$(pkglocalstatedir)/$$f"; \
++-	done
++ install-sysconfigDATA: $(sysconfig_DATA)
++ 	@$(NORMAL_INSTALL)
++ 	test -z "$(sysconfigdir)" || $(MKDIR_P) "$(DESTDIR)$(sysconfigdir)"
+\ No newline at end of file
+diff --git a/pkgs/by-name/pr/preload/package.nix b/pkgs/by-name/pr/preload/package.nix
+new file mode 100644
+index 000000000000..2240fa5a2cdb
+--- /dev/null
++++ b/pkgs/by-name/pr/preload/package.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, fetchzip, autoconf, automake, pkg-config, glib }:
++
++stdenv.mkDerivation rec {
++  pname = "preload";
++  version = "0.6.4";
++
++  src = fetchzip {
++    url = "mirror://sourceforge/preload/preload-${version}.tar.gz";
++    hash = "sha256-vAIaSwvbUFyTl6DflFhuSaMuX9jPVBah+Nl6c/fUbAM=";
 +  };
-   league = {
-     email = "league@contrapunctus.net";
-     github = "league";
++
++  patches = [
++    # Prevents creation of /var directories on build
++    ./0001-prevent-building-to-var-directories.patch
++  ];
++
++  nativeBuildInputs = [ autoconf automake pkg-config ];
++  buildInputs = [ glib ];
++
++  configureFlags = [ "--localstatedir=/var" ];
++
++  postInstall = ''
++    make sysconfigdir=$out/etc/conf.d install
++  '';
++
++  meta = with lib; {
++    description = "Makes applications run faster by prefetching binaries and shared objects";
++    homepage = "https://sourceforge.net/projects/preload";
++    license = licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    mainProgram = "preload";
++    maintainers = with maintainers; [ ldprg ];
++  };
++}

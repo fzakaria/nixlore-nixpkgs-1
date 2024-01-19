@@ -1,79 +1,92 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.grpc-google-iam-v1: enable tests
-Date: Fri, 19 Jan 2024 15:09:20 +0000
-Message-ID: <282075.patch.3319f720c730@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.dbt-semantic-interfaces: 0.4.2 -> 0.4.3
+Date: Fri, 19 Jan 2024 15:09:21 +0000
+Message-ID: <282075.patch.1ca2ea973af2@nixpkgs.nixlore.dev>
 In-Reply-To: <282075@nixpkgs.nixlore.dev>
 References: <282075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075/commits/3319f720c7302ab0464f05432c0fc543d7aca84c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075/commits/1ca2ea973af213fb91f7d1d6e41c87b6b6d0e20d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grpc-google-iam-v1/default.nix            | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+Diff: https://github.com/dbt-labs/dbt-semantic-interfaces/compare/refs/tags/v0.4.2...0.4.3
 
-diff --git a/pkgs/development/python-modules/grpc-google-iam-v1/default.nix b/pkgs/development/python-modules/grpc-google-iam-v1/default.nix
-index fa910fdd72c9..98f550a047f6 100644
---- a/pkgs/development/python-modules/grpc-google-iam-v1/default.nix
-+++ b/pkgs/development/python-modules/grpc-google-iam-v1/default.nix
-@@ -1,9 +1,10 @@
+Changelog: https://github.com/dbt-labs/dbt-semantic-interfaces/releases/tag/v0.4.3
+---
+ .../dbt-semantic-interfaces/default.nix       | 27 ++++++++++---------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
+index 6dc4c6155adf..f569f24757a2 100644
+--- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
++++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
+@@ -1,33 +1,40 @@
  { lib
  , buildPythonPackage
--, fetchPypi
--, setuptools
--, grpcio
+-, fetchFromGitHub
+-, pytestCheckHook
+ , click
+ , dateutils
++, dbt-postgres
 +, fetchFromGitHub
- , googleapis-common-protos
-+, grpcio
+ , hatchling
++, hypothesis
+ , importlib-metadata
+ , jinja2
+ , jsonschema
+ , more-itertools
+ , pydantic
 +, pytestCheckHook
-+, setuptools
++, pythonOlder
+ , pyyaml
+ , typing-extensions
+-, hypothesis
+-, dbt-postgres
  }:
  
  buildPythonPackage rec {
-@@ -11,9 +12,11 @@ buildPythonPackage rec {
-   version = "0.13.0";
+   pname = "dbt-semantic-interfaces";
+-  version = "0.4.2";
++  version = "0.4.3";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-+tMYYIueCTJY+/ElKRgPQA0cREU2mKM1CcxuzwBbKU4=";
-+  src = fetchFromGitHub {
-+    owner = "googleapis";
-+    repo = "python-grpc-google-iam-v1";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-pmwHDzOaXrgqXZiaxIn01CtiAG+XRBGr8BgzbG/F1uw=";
++  disabled = pythonOlder "3.8";
++
+   src = fetchFromGitHub {
+     owner = "dbt-labs";
+-    repo = pname;
++    repo = "dbt-semantic-interfaces";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Q3aKUyXB+HzPCpwbJ66zDv92n04Gb0w7ivWfga3UX3s=";
++    hash = "sha256-mYAOAi0Qb89zp4o7vRdR7fw7vrlXt1TFVqGR09QcRSA=";
    };
  
-   nativeBuildInputs = [
-@@ -25,17 +28,24 @@ buildPythonPackage rec {
-     googleapis-common-protos
-   ];
- 
--  # no tests run
--  doCheck = false;
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "google.iam"
-     "google.iam.v1"
-   ];
- 
-+  pytestFlagsArray = [
-+    "-W"
-+    "ignore::DeprecationWarning"
++  nativeBuildInputs = [
++    hatchling
 +  ];
 +
-   meta = with lib; {
-     description = "GRPC library for the google-iam-v1 service";
--    homepage = "https://github.com/googleapis/googleapis";
-+    homepage = "https://github.com/googleapis/python-grpc-google-iam-v1";
-+    changelog = "https://github.com/googleapis/python-grpc-google-iam-v1/releases/tag/v${version}";
+   propagatedBuildInputs = [
+     click
+     dateutils
+@@ -40,10 +47,6 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  nativeBuildInputs = [
+-    hatchling
+-  ];
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     hypothesis
+@@ -59,7 +62,5 @@ buildPythonPackage rec {
+     homepage = "https://github.com/dbt-labs/dbt-semantic-interfaces";
      license = licenses.asl20;
-     maintainers = with maintainers; [ ];
+     maintainers = with maintainers; [ pbsds ];
+-    # https://github.com/dbt-labs/dbt-semantic-interfaces/issues/134
+-    broken = versionAtLeast pydantic.version "2";
    };
+ }

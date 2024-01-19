@@ -1,92 +1,93 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.dbt-semantic-interfaces: 0.4.2 -> 0.4.3
-Date: Fri, 19 Jan 2024 15:09:21 +0000
-Message-ID: <282075.patch.1ca2ea973af2@nixpkgs.nixlore.dev>
-In-Reply-To: <282075@nixpkgs.nixlore.dev>
-References: <282075@nixpkgs.nixlore.dev>
+Subject: Don't add paths to XDG_DATA_DIRS before /run/current-system/sw/share
+Date: Fri, 19 Jan 2024 15:12:58 +0000
+Message-ID: <282076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075/commits/1ca2ea973af213fb91f7d1d6e41c87b6b6d0e20d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282076
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dbt-labs/dbt-semantic-interfaces/compare/refs/tags/v0.4.2...0.4.3
+## Actual Behavior
+```python
+In [1]: from platformdirs import site_data_dir
+In [2]: site_data_dir()
+'/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share'
+```
+```sh
+❯ perl -p -e's/:/\n/g' <<< $XDG_DATA_DIRS
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share
+/nix/store/gfp30ph6l28vz62ggcl7j2b5sp22j1hy-gsettings-desktop-schemas-45.0/share/gsettings-schemas/gsettings-desktop-schemas-45.0
+/nix/store/8yicinmsnqmlkgvmzh468bi0bsap0fix-gtk+3-3.24.39/share/gsettings-schemas/gtk+3-3.24.39
+/nix/store/srry3z6y26hvdr46v13sl0i20n9nkvic-libgnomekbd-3.28.1/share/gsettings-schemas/libgnomekbd-3.28.1
+/nix/store/fv3hq3i74vqx20lni9lzr84h4qnvys3v-colord-1.4.6/share/gsettings-schemas/colord-1.4.6
+/nix/store/yjjcyrvm46j7q7z50fnl1wnrbh86fkid-libgweather-4.4.0/share/gsettings-schemas/libgweather-4.4.0
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share/gsettings-schemas/gnome-settings-daemon-45.1
+/run/current-system/sw/share
+/nix/store/46g6vlqrxd80v4mz7hlvvhibbhyym8v9-gnome-mimeapps/share
+/nix/store/s2z7sf8vs420i0l8c45brgpmv49kh38q-desktops/share
+/home/wzy/.nix-profile/share
+/nix/profile/share
+/home/wzy/.local/state/nix/profile/share
+/etc/profiles/per-user/wzy/share
+/nix/var/nix/profiles/default/share
+/run/current-system/sw/share
+/nix/store/xfb4mv7zabj9wwfqy21yxmvkxbnnvrbz-gnome-shell-45.3/share/gsettings-schemas/gnome-shell-45.3
+/nix/store/q5bflv6km2d30f3hsz63ggmn7plyql7l-gnome-shell-extensions-45.2/share/gsettings-schemas/gnome-shell-extensions-45.2
+/nix/store/wcfb9jx6v9dj2k625qd0ki0n33jbrbjr-gnome-session-45.0/share
+/nix/store/gfp30ph6l28vz62ggcl7j2b5sp22j1hy-gsettings-desktop-schemas-45.0/share/gsettings-schemas/gsettings-desktop-schemas-45.0
+/nix/store/8yicinmsnqmlkgvmzh468bi0bsap0fix-gtk+3-3.24.39/share/gsettings-schemas/gtk+3-3.24.39
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share/gsettings-schemas/gnome-settings-daemon-45.1
+/nix/store/wcfb9jx6v9dj2k625qd0ki0n33jbrbjr-gnome-session-45.0/share/gsettings-schemas/gnome-session-45.0
+/nix/store/xfb4mv7zabj9wwfqy21yxmvkxbnnvrbz-gnome-shell-45.3/share
+```
+## Expected Behavior
+```python
+In [1]: from platformdirs import site_data_dir
+In [2]: site_data_dir()
+'/run/current-system/sw/share'
+```
+```sh
+❯ perl -p -e's/:/\n/g' <<< $XDG_DATA_DIRS
+/run/current-system/sw/share
+/nix/store/46g6vlqrxd80v4mz7hlvvhibbhyym8v9-gnome-mimeapps/share
+/nix/store/s2z7sf8vs420i0l8c45brgpmv49kh38q-desktops/share
+/home/wzy/.nix-profile/share
+/nix/profile/share
+/home/wzy/.local/state/nix/profile/share
+/etc/profiles/per-user/wzy/share
+/nix/var/nix/profiles/default/share
+/run/current-system/sw/share
+/nix/store/xfb4mv7zabj9wwfqy21yxmvkxbnnvrbz-gnome-shell-45.3/share/gsettings-schemas/gnome-shell-45.3
+/nix/store/q5bflv6km2d30f3hsz63ggmn7plyql7l-gnome-shell-extensions-45.2/share/gsettings-schemas/gnome-shell-extensions-45.2
+/nix/store/wcfb9jx6v9dj2k625qd0ki0n33jbrbjr-gnome-session-45.0/share
+/nix/store/gfp30ph6l28vz62ggcl7j2b5sp22j1hy-gsettings-desktop-schemas-45.0/share/gsettings-schemas/gsettings-desktop-schemas-45.0
+/nix/store/8yicinmsnqmlkgvmzh468bi0bsap0fix-gtk+3-3.24.39/share/gsettings-schemas/gtk+3-3.24.39
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share/gsettings-schemas/gnome-settings-daemon-45.1
+/nix/store/wcfb9jx6v9dj2k625qd0ki0n33jbrbjr-gnome-session-45.0/share/gsettings-schemas/gnome-session-45.0
+/nix/store/xfb4mv7zabj9wwfqy21yxmvkxbnnvrbz-gnome-shell-45.3/share
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share
+/nix/store/gfp30ph6l28vz62ggcl7j2b5sp22j1hy-gsettings-desktop-schemas-45.0/share/gsettings-schemas/gsettings-desktop-schemas-45.0
+/nix/store/8yicinmsnqmlkgvmzh468bi0bsap0fix-gtk+3-3.24.39/share/gsettings-schemas/gtk+3-3.24.39
+/nix/store/srry3z6y26hvdr46v13sl0i20n9nkvic-libgnomekbd-3.28.1/share/gsettings-schemas/libgnomekbd-3.28.1
+/nix/store/fv3hq3i74vqx20lni9lzr84h4qnvys3v-colord-1.4.6/share/gsettings-schemas/colord-1.4.6
+/nix/store/yjjcyrvm46j7q7z50fnl1wnrbh86fkid-libgweather-4.4.0/share/gsettings-schemas/libgweather-4.4.0
+/nix/store/0d8y8z780dpn9lnn3gw6bmyax1hf5x9f-gnome-settings-daemon-45.1/share/gsettings-schemas/gnome-settings-daemon-45.1
+```
+## Technical details
 
-Changelog: https://github.com/dbt-labs/dbt-semantic-interfaces/releases/tag/v0.4.3
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05pre572380.842d9d80cfd4`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.18.1`
+- channels(wzy): `"json-c-0.16, librime-1.8.5"`
+- channels(root): `"nixos"`
+- nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- .../dbt-semantic-interfaces/default.nix       | 27 ++++++++++---------
- 1 file changed, 14 insertions(+), 13 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-index 6dc4c6155adf..f569f24757a2 100644
---- a/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-+++ b/pkgs/development/python-modules/dbt-semantic-interfaces/default.nix
-@@ -1,33 +1,40 @@
- { lib
- , buildPythonPackage
--, fetchFromGitHub
--, pytestCheckHook
- , click
- , dateutils
-+, dbt-postgres
-+, fetchFromGitHub
- , hatchling
-+, hypothesis
- , importlib-metadata
- , jinja2
- , jsonschema
- , more-itertools
- , pydantic
-+, pytestCheckHook
-+, pythonOlder
- , pyyaml
- , typing-extensions
--, hypothesis
--, dbt-postgres
- }:
- 
- buildPythonPackage rec {
-   pname = "dbt-semantic-interfaces";
--  version = "0.4.2";
-+  version = "0.4.3";
-   pyproject = true;
- 
-+  disabled = pythonOlder "3.8";
-+
-   src = fetchFromGitHub {
-     owner = "dbt-labs";
--    repo = pname;
-+    repo = "dbt-semantic-interfaces";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Q3aKUyXB+HzPCpwbJ66zDv92n04Gb0w7ivWfga3UX3s=";
-+    hash = "sha256-mYAOAi0Qb89zp4o7vRdR7fw7vrlXt1TFVqGR09QcRSA=";
-   };
- 
-+  nativeBuildInputs = [
-+    hatchling
-+  ];
-+
-   propagatedBuildInputs = [
-     click
-     dateutils
-@@ -40,10 +47,6 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  nativeBuildInputs = [
--    hatchling
--  ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     hypothesis
-@@ -59,7 +62,5 @@ buildPythonPackage rec {
-     homepage = "https://github.com/dbt-labs/dbt-semantic-interfaces";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ pbsds ];
--    # https://github.com/dbt-labs/dbt-semantic-interfaces/issues/134
--    broken = versionAtLeast pydantic.version "2";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/282076

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "proux01" <proux01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anywidget: 0.8.0 -> 0.8.1
-Date: Fri, 19 Jan 2024 11:31:29 +0000
-Message-ID: <281873.merged.1705663889@nixpkgs.nixlore.dev>
-In-Reply-To: <281873@nixpkgs.nixlore.dev>
-References: <281873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add Coqeal 2.0.1 and algebra-tactics 1.2.3
+Date: Fri, 19 Jan 2024 11:34:02 +0000
+Message-ID: <282008.c1900245787@nixpkgs.nixlore.dev>
+In-Reply-To: <282008@nixpkgs.nixlore.dev>
+References: <282008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281873
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282008#issuecomment-1900245787
+X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cd4feaa84d263c4b1c422b9a8a25574f3fa765a.
+Thanks

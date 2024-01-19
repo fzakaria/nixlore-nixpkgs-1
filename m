@@ -1,15 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Fri, 19 Jan 2024 14:25:08 +0000
-Message-ID: <277633.merged.1705674308@nixpkgs.nixlore.dev>
-In-Reply-To: <277633@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tailwindcss-colors-nvim: init at 2021-12-24
+Date: Fri, 19 Jan 2024 16:21:25 +0000
+Message-ID: <277632.merged.1705681285@nixpkgs.nixlore.dev>
+In-Reply-To: <277632@nixpkgs.nixlore.dev>
+References: <277632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277632
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 066151e0de86260d87852c096ded2cd55af49bcf.
+Merged into master as 716c2bc96ae57cedec031b5e569dc8acaaec2e06.

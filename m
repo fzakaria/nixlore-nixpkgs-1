@@ -1,17 +1,15 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-cli: 0.34.2 -> 0.35.1
-Date: Fri, 19 Jan 2024 12:05:43 +0000
-Message-ID: <278473.r1832334127@nixpkgs.nixlore.dev>
-In-Reply-To: <278473@nixpkgs.nixlore.dev>
-References: <278473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: 0.3.25 -> 0.3.26
+Date: Fri, 19 Jan 2024 12:11:14 +0000
+Message-ID: <278429.c1900304806@nixpkgs.nixlore.dev>
+In-Reply-To: <278429@nixpkgs.nixlore.dev>
+References: <278429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278473#pullrequestreview-1832334127
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278429#issuecomment-1900304806
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nagy <nagy@users.noreply.github.com>
+Thanks for ccing me. I am mostly worrying that scipy will continue to cross compile. Hence, I spawned on my office machine a `nix build -Lf. pkgsCross.armv7l-hf-multiplatform.python3.pkgs.scipy` on this branch. I'll notify you on Saturday or Sunday how did it go.

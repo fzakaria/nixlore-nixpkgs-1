@@ -1,77 +1,49 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegraph: init at 0.1.8
-Date: Fri, 19 Jan 2024 14:47:50 +0000
-Message-ID: <282069.patch.74528b8bf9c5@nixpkgs.nixlore.dev>
-In-Reply-To: <282069@nixpkgs.nixlore.dev>
-References: <282069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paper-clip: init at 4.0
+Date: Fri, 19 Jan 2024 14:50:49 +0000
+Message-ID: <282070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282069/commits/74528b8bf9c58d4ffefd92b00207a92b22d6510e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282070
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/telegraph/package.nix | 52 +++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/te/telegraph/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/te/telegraph/package.nix b/pkgs/by-name/te/telegraph/package.nix
-new file mode 100644
-index 000000000000..332c09884c65
---- /dev/null
-+++ b/pkgs/by-name/te/telegraph/package.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, desktop-file-utils
-+, fetchFromGitHub
-+, gobject-introspection
-+, gtk4
-+, libadwaita
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, stdenv
-+, wrapGAppsHook4
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "telegraph";
-+  version = "0.1.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "fkinoshita";
-+    repo = "Telegraph";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-m36YHIo1PaDunnC12feSAbwwG1+E7s90fzOKskHtIag=";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    gobject-introspection
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    gtk4
-+    libadwaita
-+    (python3.withPackages (ps: with ps; [
-+      pygobject3
-+    ]))
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/fkinoshita/Telegraph/releases/v${finalAttrs.version}";
-+    description = "Write and decode Morse";
-+    homepage = "https://github.com/fkinoshita/Telegraph";
-+    license = licenses.gpl3Only;
-+    mainProgram = "telegraph";
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-+    platforms = platforms.linux;
-+  };
-+})
+Adds [Paper Clip](https://apps.gnome.org/PdfMetadataEditor/), a GNOME Circle app for editing PDF metadata.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282070
+base-commit: aec709aab7d0d9a6e9be99d438356d812f683004

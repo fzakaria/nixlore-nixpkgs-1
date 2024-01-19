@@ -1,45 +1,83 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] slurm: fix to be able to work with pmix split outputs
-Date: Fri, 19 Jan 2024 11:59:15 +0000
-Message-ID: <282034.patch.a20f3db99526@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pmix: split output -> out, dev
+Date: Fri, 19 Jan 2024 11:59:16 +0000
+Message-ID: <282034.patch.67646d04331e@nixpkgs.nixlore.dev>
 In-Reply-To: <282034@nixpkgs.nixlore.dev>
 References: <282034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034/commits/a20f3db99526f44703fdf22518db0a524f5e0aea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034/commits/67646d04331ed41831a5c7dcc06fb823a00cc4ce
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+This reduces the run time closure from 334 MB to 37.8 MB,
+mainly by removing gcc from the closure:
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 6e2b2e62d3b6..08fdbcebb016 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -37,6 +37,13 @@ stdenv.mkDerivation rec {
-   prePatch = ''
-     substituteInPlace src/common/env.c \
-         --replace "/bin/echo" "${coreutils}/bin/echo"
+nix path-info -hS
+/nix/store/jddsvgvf0ayj5x1df9yaa74lhaz6sjz2-pmix-5.0.1     4.1M  334.2M
+/nix/store/n6p56psvwpj419f6cjbdlyiri1mv498f-pmix-5.0.1     2.7M   37.8M
+---
+ pkgs/development/libraries/pmix/default.nix | 29 ++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
+index f5fb65f7989b..78605179f710 100644
+--- a/pkgs/development/libraries/pmix/default.nix
++++ b/pkgs/development/libraries/pmix/default.nix
+@@ -1,5 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, perl, autoconf, automake
+-, libtool, python3, flex, libevent, hwloc, munge, zlib, pandoc, gitMinimal
++, removeReferencesTo, libtool, python3, flex, libevent
++, targetPackages, makeWrapper
++, hwloc, munge, zlib, pandoc, gitMinimal
+ } :
+ 
+ stdenv.mkDerivation rec {
+@@ -14,6 +16,8 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
++  outputs = [ "out" "dev" ];
 +
-+    # Autoconf does not support split packages for pmix (libs and headers).
-+    # Fix the path to the pmix libraries, so dlopen can find it.
-+    substituteInPlace src/plugins/mpi/pmix/mpi_pmix.c \
-+        --replace 'xstrfmtcat(full_path, "%s/", PMIXP_LIBPATH)' \
-+                  'xstrfmtcat(full_path, "${lib.getLib pmix}/lib/")'
+   postPatch = ''
+     patchShebangs ./autogen.pl
+     patchShebangs ./config
+@@ -28,6 +32,8 @@ stdenv.mkDerivation rec {
+     flex
+     gitMinimal
+     python3
++    removeReferencesTo
++    makeWrapper
+   ];
+ 
+   buildInputs = [ libevent hwloc munge zlib ];
+@@ -46,6 +52,27 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     find $out/lib/ -name "*.la" -exec rm -f \{} \;
 +
-   '' + (lib.optionalString enableX11 ''
-     substituteInPlace src/common/x11_util.c \
-         --replace '"/usr/bin/xauth"' '"${xorg.xauth}/bin/xauth"'
-@@ -68,7 +75,7 @@ stdenv.mkDerivation rec {
-       "--with-yaml=${lib.getDev libyaml}"
-       "--with-ofed=${lib.getDev rdma-core}"
-       "--sysconfdir=/etc/slurm"
--      "--with-pmix=${pmix}"
-+      "--with-pmix=${lib.getDev pmix}"
-       "--with-bpf=${libbpf}"
-       "--without-rpath" # Required for configure to pick up the right dlopen path
-     ] ++ (optional enableGtk2  "--disable-gtktest")
++    moveToOutput "bin/pmix_info" "''${!outputDev}"
++    moveToOutput "bin/pmixcc" "''${!outputDev}"
++    moveToOutput "share/pmix/pmixcc-wrapper-data.txt" "''${!outputDev}"
++
++    # The path to the pmixcc-wrapper-data.txt is hard coded and
++    # points to $out instead of dev. Use wrapper to fix paths.
++    wrapProgram $dev/bin/pmixcc \
++      --set PMIX_INCLUDEDIR $dev/include \
++      --set PMIX_PKGDATADIR $dev/share/pmix
++  '';
++
++  postFixup = ''
++    # The build info (parameters to ./configure) are hardcoded
++    # into the library. This clears all references to $dev/include.
++    remove-references-to -t $dev $(readlink -f $out/lib/libpmix.so)
++
++    # Pin the compiler to the current version in a cross compiler friendly way.
++    # Same pattern as for openmpi (see https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059427).
++    sed -i 's:compiler=.*:compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc:' \
++      $dev/share/pmix/pmixcc-wrapper-data.txt
+   '';
+ 
+   enableParallelBuilding = true;

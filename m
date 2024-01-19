@@ -1,194 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fusuma: 3.1.0 -> 3.3.1
-Date: Fri, 19 Jan 2024 14:32:23 +0000
-Message-ID: <282066.patch.b6ce4fd1a809@nixpkgs.nixlore.dev>
-In-Reply-To: <282066@nixpkgs.nixlore.dev>
-References: <282066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] switcheroo: init at 2.0.1
+Date: Fri, 19 Jan 2024 14:43:39 +0000
+Message-ID: <282067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282066/commits/b6ce4fd1a8091b5b2a2e92520c0d11dd487ad7ba
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282067
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1ccdf7c36905a785ba4451973928801cf0a02789)
----
- pkgs/tools/inputmethods/fusuma/Gemfile      |  6 ++--
- pkgs/tools/inputmethods/fusuma/Gemfile.lock | 25 +++++++--------
- pkgs/tools/inputmethods/fusuma/gemset.nix   | 35 +++++++--------------
- 3 files changed, 27 insertions(+), 39 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile b/pkgs/tools/inputmethods/fusuma/Gemfile
-index deeb92357964..7cee961df4a0 100644
---- a/pkgs/tools/inputmethods/fusuma/Gemfile
-+++ b/pkgs/tools/inputmethods/fusuma/Gemfile
-@@ -1,13 +1,15 @@
- source 'https://rubygems.org'
--gem "fusuma"
-+gem "fusuma", ">=3.0.0"
- gem "fusuma-plugin-appmatcher"
- gem "fusuma-plugin-keypress"
- gem "fusuma-plugin-sendkey"
--gem "fusuma-plugin-tap"
- gem "fusuma-plugin-wmctrl"
- 
- # I've not activated the following plugins for the reasons given below.
- 
-+# tap has been archived by upstream
-+# gem "fusuma-plugin-tap"
-+
- # touchscreen needs specific h/w support I don't have access to, so I can't confirm
- # if it's problem free.  A quick check didn't reveal any problems.
- #gem "fusuma-plugin-touchscreen"
-diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-index e6055e890d47..283d4c3fa5e1 100644
---- a/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-+++ b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
-@@ -1,35 +1,32 @@
- GEM
-   remote: https://rubygems.org/
-   specs:
--    fusuma (3.1.0)
--    fusuma-plugin-appmatcher (0.6.0)
--      fusuma (~> 3.0)
-+    fusuma (3.3.1)
-+    fusuma-plugin-appmatcher (0.6.1)
-+      fusuma (>= 3.0)
-       rexml
-       ruby-dbus
--    fusuma-plugin-keypress (0.8.0)
--      fusuma (~> 2.0)
-+    fusuma-plugin-keypress (0.9.0)
-+      fusuma (>= 3.1)
-     fusuma-plugin-sendkey (0.10.1)
--      fusuma (~> 3.1)
-+      fusuma (>= 3.1)
-       revdev
--    fusuma-plugin-tap (0.4.2)
--      fusuma (~> 2.0)
-     fusuma-plugin-wmctrl (1.3.1)
--      fusuma (~> 3.1)
-+      fusuma (>= 3.1)
-     revdev (0.2.1)
--    rexml (3.2.5)
--    ruby-dbus (0.19.0)
-+    rexml (3.2.6)
-+    ruby-dbus (0.23.1)
-       rexml
- 
- PLATFORMS
-   ruby
- 
- DEPENDENCIES
--  fusuma
-+  fusuma (>= 3.0.0)
-   fusuma-plugin-appmatcher
-   fusuma-plugin-keypress
-   fusuma-plugin-sendkey
--  fusuma-plugin-tap
-   fusuma-plugin-wmctrl
- 
- BUNDLED WITH
--   2.4.6
-+   2.4.22
-diff --git a/pkgs/tools/inputmethods/fusuma/gemset.nix b/pkgs/tools/inputmethods/fusuma/gemset.nix
-index a118e56687d4..47d5f6215995 100644
---- a/pkgs/tools/inputmethods/fusuma/gemset.nix
-+++ b/pkgs/tools/inputmethods/fusuma/gemset.nix
-@@ -4,10 +4,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "163an1yv8lasbdmdjsj2a4byq1rljg7vf5z86ip33xpb9l133xmm";
-+      sha256 = "13pbvmkjriq6myynv4gfismiqa9y7bfbvvrfcv25670l4zyiakhm";
-       type = "gem";
-     };
--    version = "3.1.0";
-+    version = "3.3.1";
-   };
-   fusuma-plugin-appmatcher = {
-     dependencies = ["fusuma" "rexml" "ruby-dbus"];
-@@ -15,10 +15,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "28e8c59d5984a5723510f19868c37c363bec93e51f6cb7a573170cf7f5b9189f";
-+      sha256 = "1qkir4a657znq0fnx91lik7bw5kyq54jwhiy2zrlplln78xs5yai";
-       type = "gem";
-     };
--    version = "0.6.0";
-+    version = "0.6.1";
-   };
-   fusuma-plugin-keypress = {
-     dependencies = ["fusuma"];
-@@ -26,10 +26,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "045c1820d909307abb1d232c0cf26bbd88eafa0453004124c07b15fff5d680de";
-+      sha256 = "0as95haqa943i740xs7czcaibb8lvy4gn6kr8nbldq20nly64bih";
-       type = "gem";
-     };
--    version = "0.8.0";
-+    version = "0.9.0";
-   };
-   fusuma-plugin-sendkey = {
-     dependencies = ["fusuma" "revdev"];
-@@ -37,29 +37,18 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "f792fec194b611d5d79b93b6694876292c43bee55635d9422f885b6509eeb765";
-+      sha256 = "0rdpxq4nanw85x1djdanwnz46b19fr46kdlkkgbxa4dnjk0zx4pp";
-       type = "gem";
-     };
-     version = "0.10.1";
-   };
--  fusuma-plugin-tap = {
--    dependencies = ["fusuma"];
--    groups = ["default"];
--    platforms = [];
--    source = {
--      remotes = ["https://rubygems.org"];
--      sha256 = "0jlw08iw20fpykjglzj4c2fy3z13zsnmi63zbfpn0gmvs05869ys";
--      type = "gem";
--    };
--    version = "0.4.2";
--  };
-   fusuma-plugin-wmctrl = {
-     dependencies = ["fusuma"];
-     groups = ["default"];
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "067939b2d8b99cf8fce43be40341cda3de3371596a8a4fb24eb13ca84c0bffe5";
-+      sha256 = "1rgz1d6ahg5i9sr4z2kab5qk7pm3rm0h7r1vwkygi75rv2r3jy86";
-       type = "gem";
-     };
-     version = "1.3.1";
-@@ -79,10 +68,10 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
-+      sha256 = "05i8518ay14kjbma550mv0jm8a6di8yp5phzrd8rj44z9qnrlrp0";
-       type = "gem";
-     };
--    version = "3.2.5";
-+    version = "3.2.6";
-   };
-   ruby-dbus = {
-     dependencies = ["rexml"];
-@@ -90,9 +79,9 @@
-     platforms = [];
-     source = {
-       remotes = ["https://rubygems.org"];
--      sha256 = "18zbsr03drpx7mknm927i2kz5b49s0lwmrbmsdknfa674z0xy6sm";
-+      sha256 = "0hf9y5lbi1xcadc2fw87wlif75s1359c2wwlvvd0gag7cq5dm0pm";
-       type = "gem";
-     };
--    version = "0.19.0";
-+    version = "0.23.1";
-   };
- }
+Adds [Switcheroo](https://apps.gnome.org/Converter/), a GNOME Circle app for converting images between different formats.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282067
+base-commit: 43e4d9e2eb5124b9b4920e0ed6372d5c66c66670

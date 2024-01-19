@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyaml: 23.9.7 -> 23.12.0
-Date: Fri, 19 Jan 2024 11:51:04 +0000
-Message-ID: <282032.patch.717933051c9c@nixpkgs.nixlore.dev>
-In-Reply-To: <282032@nixpkgs.nixlore.dev>
-References: <282032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: fix build due to deprecated C stdint import in vendored dependency
+Date: Fri, 19 Jan 2024 11:55:18 +0000
+Message-ID: <281918.rc1458884242@nixpkgs.nixlore.dev>
+In-Reply-To: <281918.patch.5ff0ef514f4a@nixpkgs.nixlore.dev>
+References: <281918@nixpkgs.nixlore.dev> <281918.patch.5ff0ef514f4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282032/commits/717933051c9cf8b8f862e743b7e9f75fca32991b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281918#discussion_r1458884242
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyaml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
+> @@ -35,6 +35,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-s1eWZMVitVSP7nJJ5wXvnV8uI6yto7LmvlvocOwVAxw=";
+>    };
+>  
+> +  patches = [
+> +    ./switch-FBX-to-cpp11-stdint.patch
 
-diff --git a/pkgs/development/python-modules/pyaml/default.nix b/pkgs/development/python-modules/pyaml/default.nix
-index 70c660e0daad..825568da73a8 100644
---- a/pkgs/development/python-modules/pyaml/default.nix
-+++ b/pkgs/development/python-modules/pyaml/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pyaml";
--  version = "23.9.7";
-+  version = "23.12.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-WB6k6Z8OMIhkQH4EwDxgkkGu+joV37qJZNp2RLrzshc=";
-+    hash = "sha256-zm9kjv37GzpVefjO2wT6zw+h6PZIRrY5MJtYW7MitOU=";
-   };
- 
-   nativeBuildInputs = [
+Instead of vendoring a patch, we should fetch it from assimp. Darwin seems to require at least one more patch as well.
+
+```suggestion
+    (fetchpatch {
+      name = "0001-assimp-Include-cstdint-for-std-uint32_t.patch";
+      url = "https://github.com/assimp/assimp/commit/108e3192a201635e49e99a91ff2044e1851a2953.patch";
+      stripLen = 1;
+      extraPrefix = "externals/assimp/";
+      hash = "sha256-rk0EFmgeZVwvx3NJOOob5Jwj9/J+eOtuAzfwp88o+J4=";
+    })
+    (fetchpatch {
+      name = "0002-assimp-Disable-diagnostic-for-LogStream-comparator.patch";
+      url = "https://github.com/assimp/assimp/commit/58cae73401602a7ea8aaf61682a6215b8cdd25c3.patch";
+      stripLen = 1;
+      extraPrefix = "externals/assimp/";
+      hash = "sha256-/jWv2G116wUaMi+F0SzRk1wgKu9nfJsWYTXYS2U76wE=";
+    })
+```

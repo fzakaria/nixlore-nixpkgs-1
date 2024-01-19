@@ -1,46 +1,37 @@
-From: =?utf-8?q?Jakob_Sch=C3=B6ttl?= <jschoett@gmail.com>
+From: "LDprg" <lukas_4dr@gmx.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/dolibarr: add package option
-Date: Fri, 19 Jan 2024 00:10:06 +0000
-Message-ID: <281912.patch.238aed0b2b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] maintainers: add ldprg
+Date: Fri, 19 Jan 2024 00:10:07 +0000
+Message-ID: <281912.patch.af110be8d18d@nixpkgs.nixlore.dev>
 In-Reply-To: <281912@nixpkgs.nixlore.dev>
 References: <281912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/238aed0b2b49e8bd55d050df891f8d98c9bf47ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/af110be8d18db23a5eff3bb2972989ee5530aabc
 X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow users to easily use a different dolibarr version, e.g. version 18
-(currently in unstable) instead of 16.
-
-(cherry picked from commit 7a363cef5fde13b484019ef342dbdd91c30b3200)
+(cherry picked from commit 2c820c18931612b91e1a2d218bcdc5d0112ad917)
 ---
- nixos/modules/services/web-apps/dolibarr.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
-index 453229c130c2..aa95a3c4199f 100644
---- a/nixos/modules/services/web-apps/dolibarr.nix
-+++ b/nixos/modules/services/web-apps/dolibarr.nix
-@@ -1,8 +1,8 @@
- { config, pkgs, lib, ... }:
- let
--  inherit (lib) any boolToString concatStringsSep isBool isString mapAttrsToList mkDefault mkEnableOption mkIf mkMerge mkOption optionalAttrs types;
-+  inherit (lib) any boolToString concatStringsSep isBool isString mapAttrsToList mkDefault mkEnableOption mkIf mkMerge mkOption optionalAttrs types mkPackageOptionMD;
- 
--  package = pkgs.dolibarr.override { inherit (cfg) stateDir; };
-+  package = cfg.package.override { inherit (cfg) stateDir; };
- 
-   cfg = config.services.dolibarr;
-   vhostCfg = lib.optionalAttrs (cfg.nginx != null) config.services.nginx.virtualHosts."${cfg.domain}";
-@@ -50,6 +50,8 @@ in
-   options.services.dolibarr = {
-     enable = mkEnableOption (lib.mdDoc "dolibarr");
- 
-+    package = mkPackageOptionMD pkgs "dolibarr" { };
-+
-     domain = mkOption {
-       type = types.str;
-       default = "localhost";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 24c4b6d1ba51..ff5721e55b36 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10064,6 +10064,13 @@
+     githubId = 2472678;
+     name = "Lucas Desgouilles";
+   };
++  ldprg = {
++    email = "lukas_4dr@gmx.at";
++    matrix = "@ldprg:matrix.org";
++    github = "LDprg";
++    githubId = 71488985;
++    name = "LDprg";
++  };
+   league = {
+     email = "league@contrapunctus.net";
+     github = "league";

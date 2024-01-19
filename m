@@ -1,30 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
-Date: Fri, 19 Jan 2024 08:27:37 +0000
-Message-ID: <281814.rc1458567567@nixpkgs.nixlore.dev>
-In-Reply-To: <281814.patch.81d9d36ea917@nixpkgs.nixlore.dev>
-References: <281814@nixpkgs.nixlore.dev> <281814.patch.81d9d36ea917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "top-level: use callPackages where inheriting packages"
+Date: Fri, 19 Jan 2024 08:28:31 +0000
+Message-ID: <281932.c1899968072@nixpkgs.nixlore.dev>
+In-Reply-To: <281932@nixpkgs.nixlore.dev>
+References: <281932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#discussion_r1458567567
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281932#issuecomment-1899968072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bsync/package.nix b/pkgs/by-name/bs/bsync/package.nix
-> @@ -0,0 +1,31 @@
-> +{ lib
-> +, fetchFromGitHub
-> +, stdenv
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "bsync";
-> +  version = "20231221-25f7773";
+Why did you revert everything? Someone already dug up which packages would need this removed and which don't and where my oversight was im the initial change.
 
-I think unstable versions are usually done in this format. You'll have to redo the commit message as well
+Also one hour is not enough time to react. I would have created a fix for this now which wouldn't have broken other uses.
 
-```suggestion
-  version = "unstable-2023-12-21";
-```
+Now I must create a PR with everything except the Citrix, netbox and plik or otherwise my config won't evaluate and I cannot fix it in my config....
+
+> Do you have more details about the use case for callPackages? Maybe there's a way both use cases can be supported.
+
+I think it always needs to be used when callPackage isn't used in an attrSet and is is inherited. After I found the third package which didn't use this correct, I just converted all of them at once in the knowledge that it would just work and that ofborg would complain if it wouldn't.

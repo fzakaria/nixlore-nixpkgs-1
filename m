@@ -1,60 +1,19 @@
-From: "leo248" <leonhardabt@gmail.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add leo248
-Date: Fri, 19 Jan 2024 12:27:11 +0000
-Message-ID: <282044.patch.790bdc27c7b9@nixpkgs.nixlore.dev>
-In-Reply-To: <282044@nixpkgs.nixlore.dev>
-References: <282044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.kcolorpicker: 0.2.0 -> 0.3.0
+Date: Fri, 19 Jan 2024 12:27:56 +0000
+Message-ID: <282026.r1832398720@nixpkgs.nixlore.dev>
+In-Reply-To: <282026@nixpkgs.nixlore.dev>
+References: <282026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044/commits/790bdc27c7b9d94904ff8b858b3f5965c5ff87ed
-X-GitHub-Login: leo248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282026#pullrequestreview-1832398720
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/de/deskreen/package.nix
+Changes requested.
 
-Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+gwenview doesn't build, even with kImageAnnotator updated to 0.7.0: https://github.com/FliegendeWurst/nixpkgs/commit/40a627df4bf17711423f7090dda9f8111110cba3
 
-	modified:   maintainers/maintainer-list.nix
----
- maintainers/maintainer-list.nix      | 8 ++++++++
- pkgs/by-name/de/deskreen/package.nix | 9 +++++----
- 2 files changed, 13 insertions(+), 4 deletions(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ab9e817ada6..79100a87d55d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10451,6 +10451,14 @@
-     githubId = 31388299;
-     name = "Leonardo Eugênio";
-   };
-+  leo248 = {
-+    github ="leo248";
-+    githubId = 95365184;
-+    keys = [{
-+      fingerprint = "81E3 418D C1A2 9687 2C4D  96DC BB1A 818F F295 26D2";
-+    }];
-+    name = "leo248";
-+  };
-   leo60228 = {
-     email = "leo@60228.dev";
-     matrix = "@leo60228:matrix.org";
-diff --git a/pkgs/by-name/de/deskreen/package.nix b/pkgs/by-name/de/deskreen/package.nix
-index 7cff6ded560d..746f813f2ea0 100644
---- a/pkgs/by-name/de/deskreen/package.nix
-+++ b/pkgs/by-name/de/deskreen/package.nix
-@@ -1,7 +1,8 @@
--{ lib,
--  fetchurl,
--  appimageTools,
--  stdenvNoCC }:
-+{ lib
-+, stdenvNoCC
-+, fetchurl
-+, appimageTools
-+}:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "deskreen";
+PR should not be merged as is. Let's wait for Gwenview to update.

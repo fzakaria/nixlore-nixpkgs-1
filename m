@@ -1,289 +1,53 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] manticoresearch: 6.2.0 -> 6.2.12
-Date: Fri, 19 Jan 2024 08:03:06 +0000
-Message-ID: <281996.patch.8ef7c0b86ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <281996@nixpkgs.nixlore.dev>
-References: <281996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vesktop: add disable update checking patch
+Date: Fri, 19 Jan 2024 08:05:37 +0000
+Message-ID: <281997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281996/commits/8ef7c0b86ad76d531c97209d2f0b9e49a3450352
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281997
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/manticoresearch/package.nix   | 127 ++++++++++++++++++
- .../search/manticoresearch/default.nix        | 115 ----------------
- pkgs/top-level/all-packages.nix               |   2 -
- 3 files changed, 127 insertions(+), 117 deletions(-)
- create mode 100644 pkgs/by-name/ma/manticoresearch/package.nix
- delete mode 100644 pkgs/servers/search/manticoresearch/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ma/manticoresearch/package.nix b/pkgs/by-name/ma/manticoresearch/package.nix
-new file mode 100644
-index 000000000000..cf9cf4e59655
---- /dev/null
-+++ b/pkgs/by-name/ma/manticoresearch/package.nix
-@@ -0,0 +1,127 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, bison
-+, cmake
-+, flex
-+, pkg-config
-+, boost
-+, icu
-+, libstemmer
-+, mariadb-connector-c
-+, re2
-+, nlohmann_json
-+, testers
-+, manticoresearch
-+}:
-+
-+let
-+  columnar = stdenv.mkDerivation (finalAttrs: {
-+    pname = "columnar";
-+    version = "c21-s10"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's cmake/GetColumnar.cmake
-+    src = fetchFromGitHub {
-+      owner = "manticoresoftware";
-+      repo = "columnar";
-+      rev = finalAttrs.version;
-+      hash = "sha256-TGFGFfoyHnPSr2U/9dpqFLUN3Dt2jDQrTF/xxDY4pdE=";
-+    };
-+    nativeBuildInputs = [ cmake ];
-+    cmakeFlags = [ "-DAPI_ONLY=ON" ];
-+    meta = {
-+      description = "A column-oriented storage and secondary indexing library";
-+      homepage = "https://github.com/manticoresoftware/columnar/";
-+      license = lib.licenses.asl20;
-+      platforms = lib.platforms.all;
-+    };
-+  });
-+  uni-algo = stdenv.mkDerivation (finalAttrs: {
-+    pname = "uni-algo";
-+    version = "0.7.2";
-+    src = fetchFromGitHub {
-+      owner = "manticoresoftware";
-+      repo = "uni-algo";
-+      rev = "v${finalAttrs.version}";
-+      hash = "sha256-+V9w4UJ+3KsyZUYht6OEzms60mBHd8FewVc7f21Z9ww=";
-+    };
-+    nativeBuildInputs = [ cmake ];
-+    meta = {
-+      description = "Unicode Algorithms Implementation for C/C++";
-+      homepage = "https://github.com/manticoresoftware/uni-algo";
-+      license = lib.licenses.mit;
-+      platforms = lib.platforms.all;
-+    };
-+  });
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "manticoresearch";
-+  version = "6.2.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "manticoresoftware";
-+    repo = "manticoresearch";
-+    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-UD/r7rlJ5mR3wg4doKT/nTwTWzlulngUjOPNEjmykB8=";
-+  };
-+
-+  nativeBuildInputs = [
-+    bison
-+    cmake
-+    flex
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    columnar
-+    icu.dev
-+    libstemmer
-+    mariadb-connector-c
-+    nlohmann_json
-+    uni-algo
-+    re2
-+  ];
-+
-+  postPatch = ''
-+    sed -i 's/set ( Boost_USE_STATIC_LIBS ON )/set ( Boost_USE_STATIC_LIBS OFF )/' src/CMakeLists.txt
-+
-+    # supply our own packages rather than letting manticore download dependencies during build
-+    sed -i 's/^with_get/with_menu/' CMakeLists.txt
-+    sed -i 's/get_dep \( nlohmann_json .* \)/find_package(nlohmann_json)/' CMakeLists.txt
-+    sed -i 's/get_dep \( uni-algo .* \)/find_package(uni-algo)/' CMakeLists.txt
-+  '';
-+
-+  cmakeFlags = [
-+    "-DWITH_GALERA=0"
-+    "-DWITH_MYSQL=1"
-+    "-DMYSQL_INCLUDE_DIR=${mariadb-connector-c.dev}/include/mariadb"
-+    "-DMYSQL_LIB=${mariadb-connector-c.out}/lib/mariadb/libmysqlclient.a"
-+    "-DCONFDIR=${placeholder "out"}/etc"
-+    "-DLOGDIR=/var/lib/manticoresearch/log"
-+    "-DRUNDIR=/var/run/manticoresearch"
-+  ];
-+
-+  postFixup = ''
-+    mkdir -p $out/lib/systemd/system
-+    cp ${finalAttrs.src}/dist/deb/manticore.service.in $out/lib/systemd/system/manticore.service
-+    substituteInPlace $out/lib/systemd/system/manticore.service \
-+      --replace "@CMAKE_INSTALL_FULL_RUNSTATEDIR@" "/var/lib/manticore" \
-+      --replace "@CMAKE_INSTALL_FULL_BINDIR@" "$out/bin" \
-+      --replace "@CMAKE_INSTALL_FULL_SYSCONFDIR@" "$out/etc"
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    inherit (finalAttrs) version;
-+    package = manticoresearch;
-+    command = "searchd --version";
-+  };
-+
-+  meta = with lib; {
-+    description = "Easy to use open source fast database for search";
-+    homepage = "https://manticoresearch.com";
-+    changelog = "https://github.com/manticoresoftware/manticoresearch/releases/tag/${finalAttrs.version}";
-+    license = licenses.gpl2;
-+    mainProgram = "searchd";
-+    maintainers = [ maintainers.jdelStrother ];
-+    platforms = platforms.all;
-+  };
-+})
-diff --git a/pkgs/servers/search/manticoresearch/default.nix b/pkgs/servers/search/manticoresearch/default.nix
-deleted file mode 100644
-index d7fe93a214b1..000000000000
---- a/pkgs/servers/search/manticoresearch/default.nix
-+++ /dev/null
-@@ -1,115 +0,0 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, bison
--, cmake
--, flex
--, pkg-config
--, boost
--, icu
--, libstemmer
--, mariadb-connector-c
--, re2
--, nlohmann_json
--, testers
--, manticoresearch
--}:
--
--let
--  columnar = stdenv.mkDerivation (finalAttrs: {
--    pname = "columnar";
--    version = "c21-s10"; # see NEED_COLUMNAR_API/NEED_SECONDARY_API in Manticore's cmake/GetColumnar.cmake
--    src = fetchFromGitHub {
--      owner = "manticoresoftware";
--      repo = "columnar";
--      rev = finalAttrs.version;
--      hash = "sha256-TGFGFfoyHnPSr2U/9dpqFLUN3Dt2jDQrTF/xxDY4pdE=";
--    };
--    nativeBuildInputs = [ cmake ];
--    cmakeFlags = [ "-DAPI_ONLY=ON" ];
--    meta = {
--      description = "A column-oriented storage and secondary indexing library";
--      homepage = "https://github.com/manticoresoftware/columnar/";
--      license = lib.licenses.asl20;
--      platforms = lib.platforms.all;
--    };
--  });
--  uni-algo = stdenv.mkDerivation (finalAttrs: {
--    pname = "uni-algo";
--    version = "0.7.2";
--    src = fetchFromGitHub {
--      owner = "manticoresoftware";
--      repo = "uni-algo";
--      rev = "v${finalAttrs.version}";
--      hash = "sha256-+V9w4UJ+3KsyZUYht6OEzms60mBHd8FewVc7f21Z9ww=";
--    };
--    nativeBuildInputs = [ cmake ];
--    meta = {
--      description = "Unicode Algorithms Implementation for C/C++";
--      homepage = "https://github.com/manticoresoftware/uni-algo";
--      license = lib.licenses.mit;
--      platforms = lib.platforms.all;
--    };
--  });
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "manticoresearch";
--  version = "6.2.0";
--
--  src = fetchFromGitHub {
--    owner = "manticoresoftware";
--    repo = "manticoresearch";
--    rev = finalAttrs.version;
--    hash = "sha256-KmBIQa5C71Y/1oa3XiPfmb941QDU2rWo7Bl5QlAo+yA=";
--  };
--
--  nativeBuildInputs = [
--    bison
--    cmake
--    flex
--    pkg-config
--  ];
--
--  buildInputs = [
--    boost
--    columnar
--    icu.dev
--    libstemmer
--    mariadb-connector-c
--    nlohmann_json
--    uni-algo
--    re2
--  ];
--
--  postPatch = ''
--    sed -i 's/set ( Boost_USE_STATIC_LIBS ON )/set ( Boost_USE_STATIC_LIBS OFF )/' src/CMakeLists.txt
--
--    # supply our own packages rather than letting manticore download dependencies during build
--    sed -i 's/^with_get/with_menu/' CMakeLists.txt
--    sed -i 's/get_dep \( nlohmann_json .* \)/find_package(nlohmann_json)/' CMakeLists.txt
--    sed -i 's/get_dep \( uni-algo .* \)/find_package(uni-algo)/' CMakeLists.txt
--  '';
--
--  cmakeFlags = [
--    "-DWITH_GALERA=0"
--    "-DWITH_MYSQL=1"
--    "-DMYSQL_INCLUDE_DIR=${mariadb-connector-c.dev}/include/mariadb"
--    "-DMYSQL_LIB=${mariadb-connector-c.out}/lib/mariadb/libmysqlclient.a"
--  ];
--
--  passthru.tests.version = testers.testVersion {
--    inherit (finalAttrs) version;
--    package = manticoresearch;
--    command = "searchd --version";
--  };
--
--  meta = {
--    description = "Easy to use open source fast database for search";
--    homepage = "https://manticoresearch.com";
--    changelog = "https://github.com/manticoresoftware/manticoresearch/releases/tag/${finalAttrs.version}";
--    license = lib.licenses.gpl2;
--    mainProgram = "searchd";
--    maintainers = [ lib.maintainers.jdelStrother ];
--    platforms = lib.platforms.all;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 487409b9396e..2ee0abde9bc1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23859,8 +23859,6 @@ with pkgs;
-     };
-   };
- 
--  manticoresearch = callPackage ../servers/search/manticoresearch { };
--
-   marisa = callPackage ../development/libraries/marisa { };
- 
-   mathgl = callPackage ../development/libraries/mathgl { };
+As discussed in [#281669](https://github.com/NixOS/nixpkgs/pull/281669#issuecomment-1899451746), it might be more beneficial to disable the update checker and prevent the users from being annoyed to update to a version that's not yet built in Nixpkgs.
+
+A builtin option for disabling the update checker does exist, however it's buried very deeply within Vesktop settings and normal users may not ever be aware of its existence — better to do it in Nixpkgs itself
+
+May conflict with #279983! Whichever PR gets merged first will have to be updated to accommodate the other
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281997
+base-commit: b956688fd10ea185762356ff5f5c7bec935b20de

@@ -1,15 +1,21 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Fri, 19 Jan 2024 06:19:23 +0000
-Message-ID: <281905.c1899831241@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: enable text-to-speech by default
+Date: Fri, 19 Jan 2024 06:23:00 +0000
+Message-ID: <281834.r1831649385@nixpkgs.nixlore.dev>
+In-Reply-To: <281834@nixpkgs.nixlore.dev>
+References: <281834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1899831241
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281834#pullrequestreview-1831649385
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right,  so we don't need to do anything 😄
+Approved.
+
+Agreed with Scrumplex, this really should have been on by default considering it's an accessibility feature. Thanks for the PR.
+
+Hopefully there aren't too many packages in Nixpkgs that similarly have accessibility features disabled by default, considering how hard it is to learn how to enable them.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>

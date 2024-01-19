@@ -1,20 +1,33 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Fri, 19 Jan 2024 18:28:55 +0000
-Message-ID: <281905.c1900904052@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
+Date: Fri, 19 Jan 2024 18:31:30 +0000
+Message-ID: <281650.rc1459517499@nixpkgs.nixlore.dev>
+In-Reply-To: <281650.rc1459494699@nixpkgs.nixlore.dev>
+References: <281650@nixpkgs.nixlore.dev> <281650.rc1459494699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900904052
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1459517499
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no compile step or anything needed
+> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +      --replace "arg(\"killall\")" "arg(\"${killall}/bin/killall\")"
+> +    cat src/vpn.rs
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Play Hack The Box directly on your system";
+> +    homepage = "https://github.com/D3vil0p3r/htb-toolkit";
+> +    license = licenses.gpl3Plus;
 
-It does need a few extra dependencies, though, which here are added only if the supportFlag `waylandSupport` is true.
-Looking at the code, it is enabled only with `wine-wayland`, which is an old fork of Wine. This means that it's disabled on regular Wine (`full` supportFlags don't enable it).
-
-(Thinking about it, is there any point on still having `wine-wayland`?)
+It should be `gpl3Plus`:
+```
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+```

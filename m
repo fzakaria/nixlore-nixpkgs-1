@@ -1,44 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crc: 2.30.0 -> 2.31.0
-Date: Fri, 19 Jan 2024 18:34:53 +0000
-Message-ID: <282116.patch.21606ab71e74@nixpkgs.nixlore.dev>
-In-Reply-To: <282116@nixpkgs.nixlore.dev>
-References: <282116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dwm-status: don't disable upower
+Date: Fri, 19 Jan 2024 18:42:56 +0000
+Message-ID: <282117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282116/commits/21606ab71e74d9b9c54b99eace7b3e9a6ab96813
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282117
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-index 575517752c46..95759d073d7c 100644
---- a/pkgs/by-name/cr/crc/package.nix
-+++ b/pkgs/by-name/cr/crc/package.nix
-@@ -7,16 +7,16 @@
- }:
- 
- let
--  openShiftVersion = "4.14.3";
-+  openShiftVersion = "4.14.7";
-   okdVersion = "4.14.0-0.okd-2023-12-01-225814";
--  microshiftVersion = "4.14.3";
-+  microshiftVersion = "4.14.7";
-   podmanVersion = "4.4.4";
-   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
--  gitCommit = "b6532a3c38f2c81143153fed022bc4ebf3f2f508";
--  gitHash = "sha256-LH1vjWVzSeSswnMibn4YVjV2glauQGDXP+6i9kGzzU4=";
-+  gitCommit = "6d23b6aa727bdefe4b5d1a77b2f9da7cec477a3e";
-+  gitHash = "sha256-NeCARhDmqIukBpnf6fkI0FTE4D9FUaWjBd7eG29eu9A=";
- in
- buildGoModule rec {
--  version = "2.30.0";
-+  version = "2.31.0";
-   pname = "crc";
- 
-   src = fetchFromGitHub {
+Previously if the user enables this module but doesn't use the battery feature, the user can't enable upower (at least without lib.mkForce).
+
+Minimal config to reproduce the issue this PR solves:
+```nix
+services.upower.enable = true;
+services.dwm-status.enable = true;
+services.dwm-status.order = [ ];
+```
+```
+error: The option `services.upower.enable' has conflicting definition values:
+- In `/nix/store/fz9xjls44cx9aqh16cw2j9li5jpzn8ky-source/system.nix': true
+- In `/nix/store/wcidiyklj0nrljlz5m3qlkvhv8f2ddv8-source/nixos/modules/services/misc/dwm-status.nix': false
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282117
+base-commit: 9a85a7d28f50dfb71e37ef9ddaf2975a0917077d

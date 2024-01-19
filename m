@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-kasa: 0.5.4 -> 0.6.0
-Date: Fri, 19 Jan 2024 15:20:39 +0000
-Message-ID: <281987.c1900613753@nixpkgs.nixlore.dev>
-In-Reply-To: <281987@nixpkgs.nixlore.dev>
-References: <281987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 15:20:41 +0000
+Message-ID: <281905.c1900613830@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281987#issuecomment-1900613753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900613830
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Yeah the patches need to be updated for Wine 9.0 for Vinegar. (The patch is *required* for Roblox to run properly which is why we need it in the first place, to clarify.)

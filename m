@@ -1,47 +1,77 @@
-From: "leo248" <leo248@users.noreply.github.com>
+From: "leo248" <leonhardabt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] deskreen: init at 2.0.4
-Date: Fri, 19 Jan 2024 12:27:09 +0000
-Message-ID: <282044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deskreen: init at 2.0.4
+Date: Fri, 19 Jan 2024 12:27:10 +0000
+Message-ID: <282044.patch.9a0d8f1d0161@nixpkgs.nixlore.dev>
+In-Reply-To: <282044@nixpkgs.nixlore.dev>
+References: <282044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044/commits/9a0d8f1d016160f817523f232449f35ee45756c1
 X-GitHub-Login: leo248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Update pkgs/by-name/de/deskreen/package.nix
 
-## Things done
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 
-- Built on platform(s)
-  - [x ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Update pkgs/by-name/de/deskreen/package.nix
 
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
+
+Update pkgs/by-name/de/deskreen/package.nix
 ---
+ pkgs/by-name/de/deskreen/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/de/deskreen/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282044
-base-commit: 31766fca3566a2d9d7d19915475c5f0f014d094e
+diff --git a/pkgs/by-name/de/deskreen/package.nix b/pkgs/by-name/de/deskreen/package.nix
+new file mode 100644
+index 000000000000..7cff6ded560d
+--- /dev/null
++++ b/pkgs/by-name/de/deskreen/package.nix
+@@ -0,0 +1,43 @@
++{ lib,
++  fetchurl,
++  appimageTools,
++  stdenvNoCC }:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "deskreen";
++  version = "2.0.4";
++
++  src = fetchurl {
++    url = "https://github.com/pavlobu/deskreen/releases/download/v${finalAttrs.version}/Deskreen-${finalAttrs.version}.AppImage";
++    hash = "sha256-0jI/mbXaXanY6ay2zn+dPWGvsqWRcF8aYHRvfGVsObE=";
++  };
++  deskreenUnwrapped = appimageTools.wrapType2 {
++    name = "deskreen";
++    src = finalAttrs.src;
++  };
++
++  buildInputs = [
++    finalAttrs.deskreenUnwrapped
++  ];
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    ln -s ${finalAttrs.deskreenUnwrapped}/bin/deskreen $out/bin/deskreen
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Turn any device into a secondary screen for your computer";
++    homepage = "https://deskreen.com";
++    license = lib.licenses.agpl3;
++    mainProgram = "deskreen";
++    maintainers = with lib.maintainers; [ leo248 drupol ];
++    platforms = lib.platforms.linux;
++  };
++})

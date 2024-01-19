@@ -1,41 +1,21 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.asyncsleepiq: 1.4.2 -> 1.5.1
-Date: Fri, 19 Jan 2024 00:22:55 +0000
-Message-ID: <281914.patch.a42da25b3362@nixpkgs.nixlore.dev>
-In-Reply-To: <281914@nixpkgs.nixlore.dev>
-References: <281914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Dovecot: Do not include empty sieve_extensions and sieve_global_extensions
+Date: Fri, 19 Jan 2024 00:23:34 +0000
+Message-ID: <281915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281914/commits/a42da25b33624ec7a0c6fc694cc7b729dbed2f20
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281915
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kbickar/asyncsleepiq/releases/tag/v1.5.0
-           https://github.com/kbickar/asyncsleepiq/releases/tag/v1.5.1
----
- pkgs/development/python-modules/asyncsleepiq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/asyncsleepiq/default.nix b/pkgs/development/python-modules/asyncsleepiq/default.nix
-index 254423141ab4..71df6dcfd1bb 100644
---- a/pkgs/development/python-modules/asyncsleepiq/default.nix
-+++ b/pkgs/development/python-modules/asyncsleepiq/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "asyncsleepiq";
--  version = "1.4.2";
-+  version = "1.5.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zvIEuPsko2CaImcdY55qwl+rAzrRT8gjLAovlpOR8Gk=";
-+    hash = "sha256-YZimENglXCamHWGS3TrLNsaRMa/deNJiQ1fs8KAj7rc=";
-   };
- 
-   nativeBuildInputs = [
+Setting them to empty string will disable the default behaviour, leading to missing extensions.
+
+@2xsaiko Thanks for adding proper imapsieve support, it let me remove a bunch of custom configs!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281915
+base-commit: eb42a295eb59ed71727a4e144006d46628dc55b3

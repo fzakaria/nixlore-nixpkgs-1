@@ -1,29 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
-Date: Fri, 19 Jan 2024 01:41:03 +0000
-Message-ID: <281881.rc1458180672@nixpkgs.nixlore.dev>
-In-Reply-To: <281881.rc1458168784@nixpkgs.nixlore.dev>
-References: <281881@nixpkgs.nixlore.dev> <281881.rc1458168784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: 2.2.2 -> 2.2.3
+Date: Fri, 19 Jan 2024 01:42:07 +0000
+Message-ID: <281859.r1830997819@nixpkgs.nixlore.dev>
+In-Reply-To: <281859@nixpkgs.nixlore.dev>
+References: <281859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#discussion_r1458180672
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281859#pullrequestreview-1830997819
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfs_undelete/package.nix b/pkgs/by-name/xf/xfs_undelete/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +, makeWrapper
-> +, coreutils
-> +, tcl-8_6
-> +, tcllib
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "xfs_undelete";
+Approved.
 
-Yeah I know, sorry about that. I was a bit quick and overlooked it.
+Result of `nixpkgs-review pr 281859` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The files and directories with dashes thing is specified in CONTRIBUTING.md, so I think it's sort of a hard requirement: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#file-naming-and-organisation
+  2 packages built:
+
+- pyspread
+- pyspread.dist
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,40 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mkdocs-material: 9.4.14 -> 9.5.4
-Date: Fri, 19 Jan 2024 08:47:53 +0000
-Message-ID: <282004.patch.04644c53baae@nixpkgs.nixlore.dev>
-In-Reply-To: <282004@nixpkgs.nixlore.dev>
-References: <282004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 08:49:12 +0000
+Message-ID: <281905.c1899995964@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282004/commits/04644c53baaef53bcd37c88581272d206d04895f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1899995964
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 281905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index e8df6bbc8253..3b0643af6311 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -32,7 +32,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocs-material";
--  version = "9.4.14";
-+  version = "9.5.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "squidfunk";
-     repo = "mkdocs-material";
-     rev = "refs/tags/${version}";
--    hash = "sha256-oP0DeSRgoLx6boEOa3if5BitGXmJ11DoUVZK16Sjlwg=";
-+    hash = "sha256-ySRJoZR9sSi/RtypNyf3G5jBSFGEauEjTMwLtGCNriY=";
-   };
- 
-   nativeBuildInputs = [
+  3 packages failed to build:
+
+- airwave
+- vinegar
+- wineWow64Packages.minimal
+
+  36 packages built:
+
+- exactaudiocopy
+- grapejuice
+- grapejuice.dist
+- pipelight
+- playonlinux
+- protontricks
+- protontricks.dist
+- q4wine
+- synthesia
+- vkd3d
+- vkd3d-proton
+- winbox
+- wine (winePackages.stableFull ,winePackages.unstableFull)
+- wine-staging (winePackages.stagingFull)
+- wine64 (wine64Packages.stableFull ,wine64Packages.unstableFull)
+- wine64Packages.base (wine64Packages.stable ,wine64Packages.unstable)
+- winePackages.fonts (wine64Packages.fonts ,wineWow64Packages.fonts ,wineWowPackages.fonts)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- winePackages.base (winePackages.stable ,winePackages.unstable)
+- winePackages.minimal
+- winePackages.staging
+- wineWow64Packages.base (wineWow64Packages.stable ,wineWow64Packages.unstable)
+- wineWow64Packages.full (wineWow64Packages.stableFull ,wineWow64Packages.unstableFull)
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWowPackages.base (wineWowPackages.stable ,wineWowPackages.unstable)
+- wineWowPackages.full (wineWowPackages.stableFull ,wineWowPackages.unstableFull)
+- wineWowPackages.minimal
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineasio
+- winetricks
+- yabridge
+- yabridgectl
+
+Build failures:
+
+* `vinegar`: Patch doesn't apply to wine anymore; upstream has deemed it a NOTOURBUG https://bugs.winehq.org/show_bug.cgi?id=55604 so we may need to modify the patch if we want to keep it @nyanbinary
+* `airwave`: Missing non-free source file.
+* `wineWow64Packages.minimal`:
+```
+configure: error: MinGW x86_64 compiler not found.
+This is an error since --enable-archs=x86_64 was requested.
+```

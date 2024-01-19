@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Nexushunter" <Nexushunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Vulkan 1.3.275
-Date: Fri, 19 Jan 2024 19:56:05 +0000
-Message-ID: <281591.c1901023509@nixpkgs.nixlore.dev>
-In-Reply-To: <281591@nixpkgs.nixlore.dev>
-References: <281591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
+Date: Fri, 19 Jan 2024 20:05:39 +0000
+Message-ID: <281864.r1833596659@nixpkgs.nixlore.dev>
+In-Reply-To: <281864@nixpkgs.nixlore.dev>
+References: <281864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281591#issuecomment-1901023509
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#pullrequestreview-1833596659
+X-GitHub-Login: Nexushunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/282006
+Approved.
+
+Reviewed-by: Nexushunter <Nexushunter@users.noreply.github.com>

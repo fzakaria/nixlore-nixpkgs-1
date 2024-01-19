@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pyload: init module
-Date: Thu, 18 Jan 2024 18:55:30 +0000
-Message-ID: <276547.c1899038065@nixpkgs.nixlore.dev>
-In-Reply-To: <276547@nixpkgs.nixlore.dev>
-References: <276547@nixpkgs.nixlore.dev>
+Subject: Re: Xonsh extensions are not importable in nested Xonsh session
+Date: Fri, 19 Jan 2024 03:22:53 +0000
+Message-ID: <276326.c1899622811@nixpkgs.nixlore.dev>
+In-Reply-To: <276326@nixpkgs.nixlore.dev>
+References: <276326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#issuecomment-1899038065
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276326#issuecomment-1899622811
+X-GitHub-Login: charmoniumQ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3294
+See also #248978

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmpdclient: 2.20 -> 2.22
-Date: Fri, 19 Jan 2024 10:21:32 +0000
-Message-ID: <282018.patch.c4d49ff02f9c@nixpkgs.nixlore.dev>
-In-Reply-To: <282018@nixpkgs.nixlore.dev>
-References: <282018@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcamera:_0.1.0_=E2=86=92_0.2.0?=
+Date: Fri, 19 Jan 2024 10:22:35 +0000
+Message-ID: <281755.c1900136271@nixpkgs.nixlore.dev>
+In-Reply-To: <281755@nixpkgs.nixlore.dev>
+References: <281755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282018/commits/c4d49ff02f9c8653f3db1820a25a48fdaf5c1f5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281755#issuecomment-1900136271
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mpd/libmpdclient.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/mpd/libmpdclient.nix b/pkgs/servers/mpd/libmpdclient.nix
-index 72c3a37d97d6..b76e77e78a7d 100644
---- a/pkgs/servers/mpd/libmpdclient.nix
-+++ b/pkgs/servers/mpd/libmpdclient.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmpdclient";
--  version = "2.20";
-+  version = "2.22";
- 
-   src = fetchFromGitHub {
-     owner  = "MusicPlayerDaemon";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-qEgdwG7ygVblIa3uRf1tddxHg7T1yvY17nbhZ7NRNvg=";
-+    sha256 = "sha256-KF8IR9YV6b9ro+L9m6nHs1IggakEZddfcBKm/oKCVZY=";
-   };
- 
-   nativeBuildInputs = [ meson ninja ]
+ah, or cherry-picking the change seems fine as well :) /cc @Kranzes @K900

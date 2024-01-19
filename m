@@ -1,25 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11: fix typo
-Date: Fri, 19 Jan 2024 18:47:28 +0000
-Message-ID: <281804.r1833465308@nixpkgs.nixlore.dev>
-In-Reply-To: <281804@nixpkgs.nixlore.dev>
-References: <281804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 18:48:26 +0000
+Message-ID: <281905.c1900932027@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281804#pullrequestreview-1833465308
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900932027
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'd say that it's better to add `waylandSupport = true` to the `full` set, instead of having a dedicated `wine-wayland` package only for it. (Consider that the user also has to make some registry edits, it's something that is intentionally hidden. Making a dedicated package makes no sense, IMO)
 
-Hi,
+Then, when it'll be more stable, it could be supported by `base` as well (or even right now, if it doesn't make the derivation significant bigger).
 
-Thanks for your contribution.
-
-The commit log message should match a specific pattern described in the contributing guide.
-
-Something like this: `nvidia-x11: fix typo`
-
-The PR title should also be the same.
+(BTW, [relevant discussion on Arch](https://gitlab.archlinux.org/archlinux/packaging/packages/wine/-/issues/11))

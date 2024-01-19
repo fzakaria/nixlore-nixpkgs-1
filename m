@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flannel: 0.24.0 -> 0.24.2
+Subject: =?utf-8?q?Update_request:_Tribler_7.11.0_=E2=86=92_v7.13.1?=
 Date: Fri, 19 Jan 2024 17:40:40 +0000
-Message-ID: <282106.patch.edd52fece0cf@nixpkgs.nixlore.dev>
-In-Reply-To: <282106@nixpkgs.nixlore.dev>
-References: <282106@nixpkgs.nixlore.dev>
+Message-ID: <282107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282106/commits/edd52fece0cf6905f48cc9e0f2fc639ec3a9dd10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282107
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/flannel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: Tribler
+- Latest released version: [v7.13.1](https://github.com/Tribler/tribler/releases/tag/v7.13.1)
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index 3a39fe3fd7e1..54b481fc3773 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "flannel";
--  version = "0.24.0";
-+  version = "0.24.2";
-   rev = "v${version}";
- 
-   vendorHash = "sha256-vxzcFVFbbXeBb9kAJaAkvk26ptGo8CdnPJdcuC9qdF0=";
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-Tog1H5/7B2Dke3vFqOyqKxYo0UzMzA80Da0LFscto2A=";
-+    sha256 = "sha256-pCgrIVB29OhegUuSuWVUaDWcLVI54FH5YlLjDcRf3j8=";
-   };
- 
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+- Current version on the unstable channel: 7.13.0
+- Current version on the stable/release channel: 7.11.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@xvapx @viric
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+This may fix #194601
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282107

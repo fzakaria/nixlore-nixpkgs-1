@@ -1,158 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.grpc-google-iam-v1: 0.12.7 -> 0.13.0
-Date: Fri, 19 Jan 2024 16:04:54 +0000
-Message-ID: <282075.c1900687563@nixpkgs.nixlore.dev>
-In-Reply-To: <282075@nixpkgs.nixlore.dev>
-References: <282075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/uki: init
+Date: Fri, 19 Jan 2024 16:07:49 +0000
+Message-ID: <282086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075#issuecomment-1900687563
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282086
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  29 packages failed to build:
+This adds a module that creates an UKI. It is not guarded by an `enable` switch because it will only ever be built if someone explicitly depends on the `system.build.uki` attribute.
 
-- browsr
-- browsr.dist
-- python311Packages.aiogithubapi
-- python311Packages.aiogithubapi.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.ibis-framework
-- python311Packages.ibis-framework.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
-- python311Packages.sigstore
-- python311Packages.sigstore.dist
-- python311Packages.spacy
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- tandoor-recipes
-- tts
-- tts.dist
+## Things done
 
-  108 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- barman
-- barman.dist
-- baserow
-- baserow.dist
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- home-assistant-component-tests.google_pubsub
-- home-assistant-component-tests.nest
-- mycli
-- mycli.dist
-- python311Packages.cloudpathlib
-- python311Packages.cloudpathlib.dist
-- python311Packages.django-storages
-- python311Packages.django-storages.dist
-- python311Packages.duckdb
-- python311Packages.duckdb-engine
-- python311Packages.duckdb-engine.dist
-- python311Packages.duckdb.dist
-- python311Packages.dvc-gs
-- python311Packages.dvc-gs.dist
-- python311Packages.filedepot
-- python311Packages.filedepot.dist
-- python311Packages.fuzzytm
-- python311Packages.fuzzytm.dist
-- python311Packages.gcsfs
-- python311Packages.gcsfs.dist
-- python311Packages.gensim
-- python311Packages.gensim.dist
-- python311Packages.google-cloud-appengine-logging
-- python311Packages.google-cloud-appengine-logging.dist
-- python311Packages.google-cloud-artifact-registry
-- python311Packages.google-cloud-artifact-registry.dist
-- python311Packages.google-cloud-asset
-- python311Packages.google-cloud-asset.dist
-- python311Packages.google-cloud-automl
-- python311Packages.google-cloud-automl.dist
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery-logging
-- python311Packages.google-cloud-bigquery-logging.dist
-- python311Packages.google-cloud-bigquery.dist
-- python311Packages.google-cloud-bigtable
-- python311Packages.google-cloud-bigtable.dist
-- python311Packages.google-cloud-datacatalog
-- python311Packages.google-cloud-datacatalog.dist
-- python311Packages.google-cloud-dataproc
-- python311Packages.google-cloud-dataproc.dist
-- python311Packages.google-cloud-error-reporting
-- python311Packages.google-cloud-error-reporting.dist
-- python311Packages.google-cloud-iam-logging
-- python311Packages.google-cloud-iam-logging.dist
-- python311Packages.google-cloud-iot
-- python311Packages.google-cloud-iot.dist
-- python311Packages.google-cloud-kms
-- python311Packages.google-cloud-kms.dist
-- python311Packages.google-cloud-logging
-- python311Packages.google-cloud-logging.dist
-- python311Packages.google-cloud-pubsub
-- python311Packages.google-cloud-pubsub.dist
-- python311Packages.google-cloud-resource-manager
-- python311Packages.google-cloud-resource-manager.dist
-- python311Packages.google-cloud-secret-manager
-- python311Packages.google-cloud-secret-manager.dist
-- python311Packages.google-cloud-securitycenter
-- python311Packages.google-cloud-securitycenter.dist
-- python311Packages.google-cloud-spanner
-- python311Packages.google-cloud-spanner.dist
-- python311Packages.google-cloud-storage
-- python311Packages.google-cloud-storage.dist
-- python311Packages.google-cloud-tasks
-- python311Packages.google-cloud-tasks.dist
-- python311Packages.google-nest-sdm
-- python311Packages.google-nest-sdm.dist
-- python311Packages.grpc-google-iam-v1
-- python311Packages.grpc-google-iam-v1.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.natasha
-- python311Packages.natasha.dist
-- python311Packages.navec
-- python311Packages.navec.dist
-- python311Packages.pathy
-- python311Packages.pathy.dist
-- python311Packages.ray
-- python311Packages.ray.dist
-- python311Packages.securesystemslib
-- python311Packages.securesystemslib.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.slovnet
-- python311Packages.slovnet.dist
-- python311Packages.smart-open
-- python311Packages.smart-open.dist
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.sqlglot
-- python311Packages.sqlglot.dist
-- python311Packages.tuf
-- python311Packages.tuf.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python311Packages.weasel
-- python311Packages.weasel.dist
-- python312Packages.grpc-google-iam-v1
-- python312Packages.grpc-google-iam-v1.dist
-- snakemake
-- snakemake.dist
-- wal_e
-- wal_e.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282086
+base-commit: 777255264c9e6939fd85bba1031d608863013bff

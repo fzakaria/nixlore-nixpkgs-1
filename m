@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
-Date: Fri, 19 Jan 2024 09:53:14 +0000
-Message-ID: <281814.c1900089301@nixpkgs.nixlore.dev>
-In-Reply-To: <281814@nixpkgs.nixlore.dev>
-References: <281814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcamera:_0.1.0_=E2=86=92_0.2.0?=
+Date: Fri, 19 Jan 2024 09:54:45 +0000
+Message-ID: <281755.c1900091653@nixpkgs.nixlore.dev>
+In-Reply-To: <281755@nixpkgs.nixlore.dev>
+References: <281755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#issuecomment-1900089301
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281755#issuecomment-1900091653
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, `-A` is supposed to point at the attribute in `default.nix`, not the file itself. I think `nix-shell --pure -A bsync` should work?
+> Yes, yesterday I traced it to https://gitlab.freedesktop.org/pipewire/pipewire/-/merge_requests/1750 which didn't land in time for 1.0.1.
+
+Gotcha, so probably fine to wait for pipewire 1.0.2 unless we find a strong reason to want libcamera 0.2.0

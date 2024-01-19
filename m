@@ -1,45 +1,38 @@
-From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
+From: "LoC" <loc@locrealloc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] keycloak-restrict-client-auth: init at 23.0.0
-Date: Fri, 19 Jan 2024 17:21:15 +0000
-Message-ID: <282101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add loc
+Date: Fri, 19 Jan 2024 17:21:16 +0000
+Message-ID: <282101.patch.02828fc2d899@nixpkgs.nixlore.dev>
+In-Reply-To: <282101@nixpkgs.nixlore.dev>
+References: <282101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282101/commits/02828fc2d89921be541eb9fbef22d5aa7f9dedac
 X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added the keycloak plugin `keycloak-restrict-client-auth`, which allows for restricting user authorization on clients: https://github.com/sventorben/keycloak-restrict-client-auth
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282101
-base-commit: fad6b366b8076dec325109a6e72cbf65a88024c8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4ab9e817ada6..ae4b3ebe4d70 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10715,6 +10715,15 @@
+     githubId = 169170;
+     name = "Mathias Schreck";
+   };
++  loc = {
++    matrix = "@loc:locrealloc.de";
++    github = "LoCrealloc";
++    githubId = 64095253;
++    name = "LoC";
++    keys = [{
++      fingerprint = "DCCE F73B 209A 6024 CAE7  F926 5563 EB4A 8634 4F15";
++    }];
++  };
+   locallycompact = {
+     email = "dan.firth@homotopic.tech";
+     github = "locallycompact";

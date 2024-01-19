@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tippecanoe: 2.40.0 -> 2.41.0
-Date: Fri, 19 Jan 2024 16:13:23 +0000
-Message-ID: <282054.merged.1705680803@nixpkgs.nixlore.dev>
-In-Reply-To: <282054@nixpkgs.nixlore.dev>
-References: <282054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 16:15:53 +0000
+Message-ID: <281905.c1900704526@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282054
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900704526
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c9924f1cb3c6de9ed55fbad86a3dbacc1d7ab3b.
+> small typo in username
+
+Oops, I used the maintainer attribute from the package.nix file directly, but the actual GitHub username is different.

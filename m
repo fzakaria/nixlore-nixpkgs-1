@@ -1,17 +1,20 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neocmakelsp: 0.6.17 -> 0.6.19
-Date: Fri, 19 Jan 2024 05:23:09 +0000
-Message-ID: <281811.r1831595654@nixpkgs.nixlore.dev>
-In-Reply-To: <281811@nixpkgs.nixlore.dev>
-References: <281811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.56.1 -> 1.58.0
+Date: Fri, 19 Jan 2024 05:27:12 +0000
+Message-ID: <281893.c1899793569@nixpkgs.nixlore.dev>
+In-Reply-To: <281893@nixpkgs.nixlore.dev>
+References: <281893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281811#pullrequestreview-1831595654
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281893#issuecomment-1899793569
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 281893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+  2 packages built:
+
+- tailscale
+- trayscale

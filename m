@@ -1,51 +1,47 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: set k8sVersion to match upstream
-Date: Fri, 19 Jan 2024 16:41:36 +0000
-Message-ID: <282092@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helm: set k8sVersion to match upstream
+Date: Fri, 19 Jan 2024 16:41:37 +0000
+Message-ID: <282092.patch.3b7b07ee3fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <282092@nixpkgs.nixlore.dev>
+References: <282092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282092/commits/3b7b07ee3fa610c93a1e48489db245c70a6bb48e
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fixes #277657
-- Supersedes #281839
-- Tested with the command mentioned in the issue, `nix-shell -I nixpkgs=./. -p kubernetes-helm --run 'helm template argocd argo-cd --repo https://argoproj.github.io/argo-helm'`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/helm/default.nix           | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282092
-base-commit: aa2fc895db176e42138996d6cb3a5f80b3ea5729
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index cb6ddb001520..8ad5ed0ee257 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -20,9 +20,24 @@ buildGoModule rec {
+     "-X helm.sh/helm/v3/internal/version.gitCommit=${src.rev}"
+   ];
+ 
++  preBuild = ''
++    # set k8s version to client-go version, to match upstream
++    K8S_MODULES_VER="$(go list -f '{{.Version}}' -m k8s.io/client-go)"
++    K8S_MODULES_MAJOR_VER="$(($(cut -d. -f1 <<<"$K8S_MODULES_VER") + 1))"
++    K8S_MODULES_MINOR_VER="$(cut -d. -f2 <<<"$K8S_MODULES_VER")"
++    old_ldflags="''${ldflags}"
++    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/lint/rules.k8sVersionMajor=''${K8S_MODULES_MAJOR_VER}"
++    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/lint/rules.k8sVersionMinor=''${K8S_MODULES_MINOR_VER}"
++    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/chartutil.k8sVersionMajor=''${K8S_MODULES_MAJOR_VER}"
++    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/chartutil.k8sVersionMinor=''${K8S_MODULES_MINOR_VER}"
++  '';
++
+   __darwinAllowLocalNetworking = true;
+ 
+   preCheck = ''
++    # restore ldflags for tests
++    ldflags="''${old_ldflags}"
++
+     # skipping version tests because they require dot git directory
+     substituteInPlace cmd/helm/version_test.go \
+       --replace "TestVersion" "SkipVersion"

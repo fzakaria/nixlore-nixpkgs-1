@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.24.7 -> 0.26.4
-Date: Fri, 19 Jan 2024 21:36:59 +0000
-Message-ID: <282023.c1901147651@nixpkgs.nixlore.dev>
-In-Reply-To: <282023@nixpkgs.nixlore.dev>
-References: <282023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.mozc: fix build issue
+Date: Fri, 19 Jan 2024 21:38:37 +0000
+Message-ID: <281674.c1901149102@nixpkgs.nixlore.dev>
+In-Reply-To: <281674@nixpkgs.nixlore.dev>
+References: <281674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282023#issuecomment-1901147651
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281674#issuecomment-1901149102
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+I'm closing this PR now that I made the update #282148.
+ping: @kirillrdy

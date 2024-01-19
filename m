@@ -1,15 +1,17 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: move all template variables in one place
-Date: Fri, 19 Jan 2024 17:29:59 +0000
-Message-ID: <281639.c1900811551@nixpkgs.nixlore.dev>
-In-Reply-To: <281639@nixpkgs.nixlore.dev>
-References: <281639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _0xproto: 1.300 -> 1.500
+Date: Fri, 19 Jan 2024 17:33:36 +0000
+Message-ID: <281840.r1833327658@nixpkgs.nixlore.dev>
+In-Reply-To: <281840@nixpkgs.nixlore.dev>
+References: <281840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281639#issuecomment-1900811551
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281840#pullrequestreview-1833327658
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-boot
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

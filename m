@@ -1,36 +1,17 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_kitty_0.31.0_=E2=86=92_0.32.0?=
-Date: Fri, 19 Jan 2024 23:54:06 +0000
-Message-ID: <282168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Fri, 19 Jan 2024 23:54:07 +0000
+Message-ID: <282148.r1833964091@nixpkgs.nixlore.dev>
+In-Reply-To: <282148@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282168
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#pullrequestreview-1833964091
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: **kitty**
-- Latest released version: **0.32.0** ([kovidgoyal/kitty GitHub release](https://github.com/kovidgoyal/kitty/releases/tag/v0.32.0))
+![image](https://github.com/NixOS/nixpkgs/assets/12160/daab47ce-08ad-43b8-aaf1-f84e9a761dee)
 
-- Current version on the unstable channel: 0.31.0
-- Current version on the stable/release channel: 0.31.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@tex @rvolosatovs @Luflosi @adamcstephens @kashw2
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282168
+it works !

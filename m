@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Fri, 19 Jan 2024 17:27:30 +0000
-Message-ID: <276866.rc1459399850@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 17:29:00 +0000
+Message-ID: <276866.rc1459402243@nixpkgs.nixlore.dev>
 In-Reply-To: <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev> <276866.patch.71cd2b435e6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1459399850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1459402243
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/backup/bupstash.nix b/nixos/modules/services/backup/bupstash.nix
 > @@ -0,0 +1,556 @@
 > [...]
+> +        submodule (
+> +          { name, ... }:
+> +          {
+> +            options = {
+> +              paths = mkOption {
+> +                type = listOf path;
 > +                default = [ ];
-> +                description = "List of patterns to exlude from the backup.";
-> +              };
-> +
-> +              command = mkOption {
-> +                type = nullOr str;
-> +                default = null;
-> +                description = "Command used for getting the backup data.";
+> +                description = "List of paths to backup.";
 
 ```suggestion
                 description = ''
-                  Run a command that prints the data to stdout.
+                  List of file and directory paths to include in the backup.
                 '';
 ```

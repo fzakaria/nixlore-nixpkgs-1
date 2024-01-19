@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.flake8-bugbear: 23.12.2 -> 24.1.17
-Date: Fri, 19 Jan 2024 03:26:21 +0000
-Message-ID: <281913.r1831260343@nixpkgs.nixlore.dev>
-In-Reply-To: <281913@nixpkgs.nixlore.dev>
-References: <281913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask: 0.9.2 -> 0.9.3
+Date: Fri, 19 Jan 2024 03:26:48 +0000
+Message-ID: <281899.merged.1705634808@nixpkgs.nixlore.dev>
+In-Reply-To: <281899@nixpkgs.nixlore.dev>
+References: <281899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281913#pullrequestreview-1831260343
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281899
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Merged into master as 4443299e5d1483e6fdd7a97efb900ded14dfe8ed.

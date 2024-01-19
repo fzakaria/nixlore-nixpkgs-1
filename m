@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trio-asyncio: 0.12.0 -> 0.13.0
-Date: Fri, 19 Jan 2024 04:09:48 +0000
-Message-ID: <272578.closed.1705637388@nixpkgs.nixlore.dev>
-In-Reply-To: <272578@nixpkgs.nixlore.dev>
-References: <272578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sshServe: use bash as default shell for nix-ssh user
+Date: Fri, 19 Jan 2024 21:26:45 +0000
+Message-ID: <273024.merged.1705699605@nixpkgs.nixlore.dev>
+In-Reply-To: <273024@nixpkgs.nixlore.dev>
+References: <273024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272578
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273024
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 31ff0dfe49dd7284f175d5453032c007afb12213.

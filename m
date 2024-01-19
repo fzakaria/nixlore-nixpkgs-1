@@ -1,16 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] python311Packages.afdko: fix tests due to new year
-Date: Fri, 19 Jan 2024 05:22:04 +0000
-Message-ID: <280957.c1899789091@nixpkgs.nixlore.dev>
-In-Reply-To: <280957@nixpkgs.nixlore.dev>
-References: <280957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lune: 0.7.11 -> 0.8.0
+Date: Fri, 19 Jan 2024 11:23:51 +0000
+Message-ID: <281019.c1900230874@nixpkgs.nixlore.dev>
+In-Reply-To: <281019@nixpkgs.nixlore.dev>
+References: <281019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280957#issuecomment-1899789091
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281019#issuecomment-1900230874
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, though this should've gone to -next: https://github.com/NixOS/nixpkgs/pull/279139
-Re-picking again now...
+Nice, thank you!

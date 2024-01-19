@@ -1,16 +1,34 @@
-From: "theRoboxx" <theRoboxx@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] betterfox: init at 119.0
-Date: Fri, 19 Jan 2024 14:27:32 +0000
-Message-ID: <268357.c1900517202@nixpkgs.nixlore.dev>
-In-Reply-To: <268357@nixpkgs.nixlore.dev>
-References: <268357@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 20:40:20 +0000
+Message-ID: <268357.rc1459731471@nixpkgs.nixlore.dev>
+In-Reply-To: <268357.patch.f0dbc9f3db0d@nixpkgs.nixlore.dev>
+References: <268357@nixpkgs.nixlore.dev> <268357.patch.f0dbc9f3db0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268357#issuecomment-1900517202
-X-GitHub-Login: theRoboxx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268357#discussion_r1459731471
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm new to Nixos application release schedule and like the betterfox project.
-Is there an ETA when this does get merged?
+> diff --git a/pkgs/misc/betterfox/default.nix b/pkgs/misc/betterfox/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  dontPatch = true;
+> +  dontConfigure = true;
+> +  dontBuild = true;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/share/betterfox
+> +    cp -r * $out/share/betterfox/
+> +  '';
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/share/betterfox
+    cp -r * $out/share/betterfox/
+    runHook postInstall
+  '';
+```

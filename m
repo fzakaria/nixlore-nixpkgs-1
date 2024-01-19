@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.1.66 -> 3.1.67
-Date: Fri, 19 Jan 2024 15:20:13 +0000
-Message-ID: <281968.merged.1705677613@nixpkgs.nixlore.dev>
-In-Reply-To: <281968@nixpkgs.nixlore.dev>
-References: <281968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] cargo-llvm-cov: 0.6.0 -> 0.6.2
+Date: Fri, 19 Jan 2024 15:20:30 +0000
+Message-ID: <281966.merged.1705677630@nixpkgs.nixlore.dev>
+In-Reply-To: <281966@nixpkgs.nixlore.dev>
+References: <281966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281966
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b94259458ef3eff974aad11a7e4b836a039be557.
+Merged into release-23.11 as 720dfb9b93b198412bc95af5353519911c4d2b43.

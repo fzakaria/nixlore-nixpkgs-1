@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GWE (GreenWithEnvy) does not run due to missing Python module
-Date: Thu, 18 Jan 2024 23:07:11 +0000
-Message-ID: <269482.closed.1705619231@nixpkgs.nixlore.dev>
-In-Reply-To: <269482@nixpkgs.nixlore.dev>
-References: <269482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: 5.1.11 -> 5.1.13
+Date: Fri, 19 Jan 2024 08:15:28 +0000
+Message-ID: <269408.c1899951355@nixpkgs.nixlore.dev>
+In-Reply-To: <269408@nixpkgs.nixlore.dev>
+References: <269408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269482
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269408#issuecomment-1899951355
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1391

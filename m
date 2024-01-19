@@ -1,17 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Image repart improvements
-Date: Fri, 19 Jan 2024 00:22:17 +0000
-Message-ID: <277633.c1899430406@nixpkgs.nixlore.dev>
-In-Reply-To: <277633@nixpkgs.nixlore.dev>
-References: <277633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
+Date: Fri, 19 Jan 2024 01:08:29 +0000
+Message-ID: <277565.rc1458165103@nixpkgs.nixlore.dev>
+In-Reply-To: <277565.rc1455938692@nixpkgs.nixlore.dev>
+References: <277565@nixpkgs.nixlore.dev> <277565.rc1455938692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277633#issuecomment-1899430406
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1458165103
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veehaitch thanks for all the useful suggestions!
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -20,18 +20,17 @@
+> [...]
+> -, enableWayland ? true
+>  }:
+>  
+> -stdenv.mkDerivation (finalAttrs: {
+> +llvmPackages_16.stdenv.mkDerivation (finalAttrs: {
+>    pname = "duckstation";
+> -  version = "unstable-2023-09-30";
+> +  version = "unstable-2024-01-08";
 
-@ofborg test appliance-repart-image
+I was talking more about the updating scripts.

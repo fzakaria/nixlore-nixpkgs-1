@@ -1,33 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pip-tools: fix build
-Date: Fri, 19 Jan 2024 16:03:54 +0000
-Message-ID: <281820.c1900685935@nixpkgs.nixlore.dev>
-In-Reply-To: <281820@nixpkgs.nixlore.dev>
-References: <281820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dublin-traceroute: 0.4.2-unstable-2023-04-12 -> 0.4.2-unstable-2024-01-09
+Date: Fri, 19 Jan 2024 16:06:04 +0000
+Message-ID: <281978.rc1459259852@nixpkgs.nixlore.dev>
+In-Reply-To: <281978.patch.805064fd44f9@nixpkgs.nixlore.dev>
+References: <281978@nixpkgs.nixlore.dev> <281978.patch.805064fd44f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281820#issuecomment-1900685935
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281978#discussion_r1459259852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/du/dublin-traceroute/package.nix b/pkgs/by-name/du/dublin-traceroute/package.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "dublin-traceroute";
+> -  version = "0.4.2-unstable-2023-04-12";
+> +  version = "unstable-2024-01-09";
 
-  6 packages marked as broken and skipped:
-
-- python311Packages.bentoml
-- python311Packages.bentoml.dist
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python312Packages.pip-tools
-- python312Packages.pip-tools.dist
-
-  1 package failed to build:
-
-- windmill
-
-  2 packages built:
-
-- python311Packages.pip-tools
-- python311Packages.pip-tools.dist
+```suggestion
+  version = "0.4.2-unstable-2024-01-09";
+```

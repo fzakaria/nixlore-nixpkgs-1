@@ -1,60 +1,49 @@
-From: "fastfailures" <fastfailures@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AdguardHome ignores `bind_host` and `bind_port` settings.
-Date: Fri, 19 Jan 2024 08:03:00 +0000
-Message-ID: <281995@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] manticoresearch: 6.2.0 -> 6.2.12
+Date: Fri, 19 Jan 2024 08:03:05 +0000
+Message-ID: <281996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281995
-X-GitHub-Login: fastfailures
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281996
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-AdguardHome ignores `bind_host` and `bind_port` settings, deprecated in favour of `http.address`.
+Changelog https://github.com/manticoresoftware/manticoresearch/releases/tag/6.2.12
 
-### Steps To Reproduce
- 
-Configure adguardhome with `services.adguardhome.settings.bind_port = 3001;` (the default is 3000) and/or `services.adguardhome.settings.bind_host = "127.0.0.1";` (the default is *).
+## Things done
 
-Adguard service listen on on *:3000 instead of 127.0.0.1:3001.
-
-Workaround: use instead `settings.http.address = "127.0.0.1:3001";`
-
-### Additional context
-
-As stated in the [documentation](https://github.com/AdguardTeam/AdGuardHome/wiki/Configuration#configuration-file) `bind_host` and `bind_port` are deprecated after v0.107.33:
-
-> bind_host (before v0.107.33): Web interface IP address to listen on.
-> bind_port (before v0.107.33): Web interface IP port to listen on.
-> http (since v0.107.36): Web interface configuration.
-> -   address: Web interface IP address with port to listen on.
-
-### Notify maintainers
-@numkem @iagoq @rhoriguchi
-@aanderse @CRTified
-
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.2936.428544ae95ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/281995
+GitHub: https://github.com/NixOS/nixpkgs/pull/281996
+base-commit: 49e703cde28bc7cbd3042d4709db9a21f9f84537

@@ -1,20 +1,23 @@
-From: "VergeDX" <VergeDX@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: x-pack (unfree enhanced component) missing in `pkgs.logstash`.
-Date: Fri, 19 Jan 2024 12:40:32 +0000
-Message-ID: <282048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.betterproto: disable failing pydantic tests
+Date: Fri, 19 Jan 2024 12:43:34 +0000
+Message-ID: <281994.rc1458948418@nixpkgs.nixlore.dev>
+In-Reply-To: <281994.patch.87937015847b@nixpkgs.nixlore.dev>
+References: <281994@nixpkgs.nixlore.dev> <281994.patch.87937015847b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282048
-X-GitHub-Login: VergeDX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281994#discussion_r1458948418
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, we have `pkgs.logstash` for unfree, `pkgs.logstash7-oss` for open sourced.  
-I noticed unfree part (x-pack folder in tarball) not copy to output.  
-https://github.com/NixOS/nixpkgs/blob/ac9ae3e1f8c1504b2a55ad6b67b4794d56ebc978/pkgs/tools/misc/logstash/7.x.nix#L54
+> diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
+> @@ -63,13 +70,14 @@ buildPythonPackage rec {
+>    '';
+>  
+>    meta = with lib; {
+> -    description = "Clean, modern, Python 3.6+ code generator & library for Protobuf 3 and async gRPC";
+> +    description = "Code generator & library for Protobuf 3 and async gRPC";
 
-@offlinehacker @basvandijk
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282048
+This is the upstream description. Not sure why we would want to change that.

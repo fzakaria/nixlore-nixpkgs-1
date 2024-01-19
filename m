@@ -1,29 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Fri, 19 Jan 2024 18:51:48 +0000
-Message-ID: <281650.rc1459554187@nixpkgs.nixlore.dev>
-In-Reply-To: <281650.rc1459505169@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev> <281650.rc1459505169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 18:52:05 +0000
+Message-ID: <281905.c1900940546@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1459554187
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900940546
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +    (nerdfonts.override { fonts = [ "NerdFontsSymbolsOnly" ]; })
-> +    coreutils
-> +    noto-fonts-color-emoji
-> +    gnome.gnome-keyring
-> +    libsecret
-> +    openvpn
-> +    gzip
-> +    killall
+> Then, when it'll be more stable, it could be supported by base as well (or even right now, if it doesn't make the derivation significant bigger).
 
-Considering most of these have already been wrapped into the binary, I don't think they would need to be propagated. Propagating build inputs like this is quite rare when working with compiled languages like rust.
+Doing it right now seems fine, it is available in the base package in every other distro anyway
 
-It seems to me like they can be left out altogether, since they are injected into the source code in `postPatch`. Or if nothing else, normal `buildInputs`.
+other distros being the distros where Wine gives official binary like debian,ubuntu and fedora

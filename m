@@ -1,44 +1,36 @@
-From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/stargazer: add missing debugMode setting
-Date: Fri, 19 Jan 2024 22:23:57 +0000
-Message-ID: <282160.patch.366147b86d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <282160@nixpkgs.nixlore.dev>
-References: <282160@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tmuxPlugins.dracula_2.2.0_=E2=86=92_2.3.0?=
+Date: Fri, 19 Jan 2024 22:24:27 +0000
+Message-ID: <282161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282160/commits/366147b86d7e9ab9081e9b077d7c0d3c5199a45f
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282161
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/stargazer.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+- Package name: tmuxPlugins.dracula
+- Latest released version: 2.3.0
 
-diff --git a/nixos/modules/services/web-servers/stargazer.nix b/nixos/modules/services/web-servers/stargazer.nix
-index 18f57363137c..4eca33326040 100644
---- a/nixos/modules/services/web-servers/stargazer.nix
-+++ b/nixos/modules/services/web-servers/stargazer.nix
-@@ -129,6 +129,12 @@ in
-       example = lib.literalExpression "\"1y\"";
-     };
- 
-+    debugMode = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = lib.mdDoc "Run Stargazer in debug mode.";
-+    };
-+
-     routes = lib.mkOption {
-       type = lib.types.listOf
-         (lib.types.submodule {
-@@ -195,7 +201,7 @@ in
-       after = [ "network.target" ];
-       wantedBy = [ "multi-user.target" ];
-       serviceConfig = {
--        ExecStart = "${pkgs.stargazer}/bin/stargazer ${configFile}";
-+        ExecStart = "${pkgs.stargazer}/bin/stargazer ${configFile} ${lib.optionalString cfg.debugMode "-D"}";
-         Restart = "always";
-         # User and group
-         User = cfg.user;
+- Current version on the unstable channel: 2.2.0
+- Current version on the stable/release channel: 2.2.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@ethancedwards8
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282161

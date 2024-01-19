@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "x0ba" <x0ba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: 0.2.8 -> 0.2.10
-Date: Thu, 18 Jan 2024 09:12:03 +0000
-Message-ID: <264466.merged.1705569123@nixpkgs.nixlore.dev>
-In-Reply-To: <264466@nixpkgs.nixlore.dev>
-References: <264466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geist-font: init at 1.1.0
+Date: Fri, 19 Jan 2024 08:47:12 +0000
+Message-ID: <264285.c1899993268@nixpkgs.nixlore.dev>
+In-Reply-To: <264285@nixpkgs.nixlore.dev>
+References: <264285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264466
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264285#issuecomment-1899993268
+X-GitHub-Login: x0ba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0e75ae75b0aed7709ba1e768e52a33281fba66.
+Heya, I made pull request #277161, which seems to be a dup of this a few weeks ago. Since you made this pull request earlier, you can have maintainership of the package :). (I won't complain if you decide to give me co-maintainership though!)

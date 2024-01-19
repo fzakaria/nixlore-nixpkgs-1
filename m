@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/podman: open firewall for aardvark-dns
-Date: Fri, 19 Jan 2024 16:02:10 +0000
-Message-ID: <281186.c1900683441@nixpkgs.nixlore.dev>
-In-Reply-To: <281186@nixpkgs.nixlore.dev>
-References: <281186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.keras: 3.2.1 -> 3.3.3
+Date: Fri, 19 Jan 2024 16:05:25 +0000
+Message-ID: <281128.rc1459258847@nixpkgs.nixlore.dev>
+In-Reply-To: <281128.rc1452770722@nixpkgs.nixlore.dev>
+References: <281128@nixpkgs.nixlore.dev> <281128.rc1452770722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281186#issuecomment-1900683441
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128#discussion_r1459258847
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282085
+> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
+> @@ -1,39 +1,145 @@
+> [...]
+> +    "test_application_base_ResNet50V2_channels_last"
+> +    "test_application_base_VGG16_channels_last"
+> +    "test_application_base_VGG19_channels_last"
+> +    "test_application_base_Xception_channels_last"
+>    ];
+>  
+> -  # Couldn't get tests working
+> +  # Multiple package conflicts
+
+> It's the tensorflow protobuf issue again, right?
+
+Yes, but not alone :/

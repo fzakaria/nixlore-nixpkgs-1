@@ -1,19 +1,15 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatblade: 0.3.1 -> 0.3.4
-Date: Fri, 19 Jan 2024 13:53:43 +0000
-Message-ID: <281896.r1832706237@nixpkgs.nixlore.dev>
-In-Reply-To: <281896@nixpkgs.nixlore.dev>
-References: <281896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updating and extending systemd-boot information
+Date: Fri, 19 Jan 2024 13:57:24 +0000
+Message-ID: <282053.merged.1705672644@nixpkgs.nixlore.dev>
+In-Reply-To: <282053@nixpkgs.nixlore.dev>
+References: <282053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281896#pullrequestreview-1832706237
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282053
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested on `aarch64-linux` and `x86_64-darwin`
-
-Reviewed-by: deejayem <deejayem@users.noreply.github.com>
+Merged into master as e18f8d69fb90bc71c33dc0851e6482284fe2e71e.

@@ -1,41 +1,56 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pydata-sphinx-theme: 0.15.1 -> 0.15.2
-Date: Fri, 19 Jan 2024 03:50:15 +0000
-Message-ID: <281949.patch.1ff611e1cd63@nixpkgs.nixlore.dev>
-In-Reply-To: <281949@nixpkgs.nixlore.dev>
-References: <281949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
+Date: Fri, 19 Jan 2024 03:50:19 +0000
+Message-ID: <281858.c1899648638@nixpkgs.nixlore.dev>
+In-Reply-To: <281858@nixpkgs.nixlore.dev>
+References: <281858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281949/commits/1ff611e1cd63725719c25b37766cc066dee43369
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899648638
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pydata/pydata-sphinx-theme/releases/tag/v0.15.2
----
- .../python-modules/pydata-sphinx-theme/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+FYI builds ok with aur fmt10 patch
 
-diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-index f3f74623a4c5..337a7a4fca67 100644
---- a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-+++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-@@ -12,7 +12,7 @@
+```diff
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index f38cd4be880c..4625c7e3eeae 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , fetchFromGitHub
+ , fetchPypi
++, fetchpatch
  
- buildPythonPackage rec {
-   pname = "pydata-sphinx-theme";
--  version = "0.15.1";
-+  version = "0.15.2";
+ # Build time
+ , cmake
+@@ -294,6 +295,13 @@ in rec {
+       optLibedit
+     ];
  
-   format = "wheel";
++    patches = [
++      (fetchpatch {
++        url = "https://aur.archlinux.org/cgit/aur.git/plain/ceph-18.2.0-fmt10-fixes.patch?h=ceph";
++        hash = "sha256-j9xycE3NR54C82tbpMnySMEFNqcTZO31H+kQCQhhOKg=";
++      })
++    ];
++
+     pythonPath = [ ceph-python-env "${placeholder "out"}/${ceph-python-env.sitePackages}" ];
  
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     dist = "py3";
-     python = "py3";
-     pname = "pydata_sphinx_theme";
--    hash = "sha256-Bk776WE3vQrKuAQTdZ8ds4pCtR4kKbFZr3XEOnWQMgs=";
-+    hash = "sha256-DF+h+pipsm2uWQZm/1dvJ+Jse6cI/udU7Lngc1ntRYg=";
-   };
- 
-   propagatedBuildInputs = [
+     # replace /sbin and /bin based paths with direct nix store paths
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8667c3d9cd2b..c4316b02f0c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6817,7 +6817,6 @@ with pkgs;
+   libceph = ceph.lib;
+   inherit (callPackages ../tools/filesystems/ceph {
+     lua = lua5_4;
+-    fmt = fmt_8;
+   })
+     ceph
+     ceph-client;
+```

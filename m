@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesseract: 5.3.3 -> 5.3.4
-Date: Fri, 19 Jan 2024 10:04:35 +0000
-Message-ID: <282017.patch.b104eff18777@nixpkgs.nixlore.dev>
-In-Reply-To: <282017@nixpkgs.nixlore.dev>
-References: <282017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fractal: 5 -> 6
+Date: Fri, 19 Jan 2024 10:05:51 +0000
+Message-ID: <281836.c1900109960@nixpkgs.nixlore.dev>
+In-Reply-To: <281836@nixpkgs.nixlore.dev>
+References: <281836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282017/commits/b104eff1877723d6b0a34aaad0a8ec62825887ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281836#issuecomment-1900109960
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/tesseract/tesseract5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/tesseract/tesseract5.nix b/pkgs/applications/graphics/tesseract/tesseract5.nix
-index 791ce9ad9a63..b6d7e160818c 100644
---- a/pkgs/applications/graphics/tesseract/tesseract5.nix
-+++ b/pkgs/applications/graphics/tesseract/tesseract5.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tesseract";
--  version = "5.3.3";
-+  version = "5.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "tesseract-ocr";
-     repo = "tesseract";
-     rev = version;
--    sha256 = "sha256-/aGzwm2+0y8fheOnRi/OJXZy3o0xjY1cCq+B3GTzfos=";
-+    sha256 = "sha256-IKxzDhSM+BPsKyQP3mADAkpRSGHs4OmdFIA+Txt084M=";
-   };
- 
-   enableParallelBuilding = true;
+Sorry, I tried to build this yesterday evening but my computer crashed and starting today I'm short on time so I won't be able to build this this week.

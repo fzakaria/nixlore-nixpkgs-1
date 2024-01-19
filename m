@@ -1,29 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.keras: 3.2.1 -> 3.3.3
-Date: Fri, 19 Jan 2024 16:05:25 +0000
-Message-ID: <281128.rc1459258847@nixpkgs.nixlore.dev>
-In-Reply-To: <281128.rc1452770722@nixpkgs.nixlore.dev>
-References: <281128@nixpkgs.nixlore.dev> <281128.rc1452770722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ikos: fix build with GCC 13
+Date: Fri, 19 Jan 2024 17:04:20 +0000
+Message-ID: <281451.r1833273181@nixpkgs.nixlore.dev>
+In-Reply-To: <281451@nixpkgs.nixlore.dev>
+References: <281451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281128#discussion_r1459258847
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281451#pullrequestreview-1833273181
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keras/default.nix b/pkgs/development/python-modules/keras/default.nix
-> @@ -1,39 +1,145 @@
-> [...]
-> +    "test_application_base_ResNet50V2_channels_last"
-> +    "test_application_base_VGG16_channels_last"
-> +    "test_application_base_VGG19_channels_last"
-> +    "test_application_base_Xception_channels_last"
->    ];
->  
-> -  # Couldn't get tests working
-> +  # Multiple package conflicts
+Approved.
 
-> It's the tensorflow protobuf issue again, right?
+unbreaks the build
 
-Yes, but not alone :/
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

@@ -1,15 +1,32 @@
-From: "itzwam" <itzwam@users.noreply.github.com>
+From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge pull request #270516 from NixOS/backport-269922-to-release-23.11
-Date: Fri, 19 Jan 2024 00:11:03 +0000
-Message-ID: <281912.patch.4dbd9bb7748c@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] nixos/x2goserver: Work with both Miller's sudo and sudo-rs
+Date: Fri, 19 Jan 2024 00:11:04 +0000
+Message-ID: <281912.patch.43a1599d0e12@nixpkgs.nixlore.dev>
 In-Reply-To: <281912@nixpkgs.nixlore.dev>
 References: <281912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/4dbd9bb7748c4e05a8e525a597f174d50a8dee12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/43a1599d0e12aaf00eda279094cd6e578704d6ec
 X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4dbd9bb7748c4e05a8e525a597f174d50a8dee12 is a merge and has no patch of its own.]
+(cherry picked from commit 6f28ce985605031e0d772fe7f4f4710bb92c07ad)
+---
+ nixos/modules/services/networking/x2goserver.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
+index 1242229a0b60..f1eba9fafc1c 100644
+--- a/nixos/modules/services/networking/x2goserver.nix
++++ b/nixos/modules/services/networking/x2goserver.nix
+@@ -160,5 +160,8 @@ in {
+     security.sudo.extraConfig = ''
+       Defaults  env_keep+=QT_GRAPHICSSYSTEM
+     '';
++    security.sudo-rs.extraConfig = ''
++      Defaults  env_keep+=QT_GRAPHICSSYSTEM
++    '';
+   };
+ }

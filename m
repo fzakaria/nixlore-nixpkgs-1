@@ -1,27 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
-Date: Fri, 19 Jan 2024 18:01:50 +0000
-Message-ID: <281881.rc1459459744@nixpkgs.nixlore.dev>
-In-Reply-To: <281881.rc1459440100@nixpkgs.nixlore.dev>
-References: <281881@nixpkgs.nixlore.dev> <281881.rc1459440100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: 4.35.131 -> 4.36.138
+Date: Fri, 19 Jan 2024 18:05:28 +0000
+Message-ID: <281644.merged.1705687528@nixpkgs.nixlore.dev>
+In-Reply-To: <281644@nixpkgs.nixlore.dev>
+References: <281644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#discussion_r1459459744
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281644
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfs-undelete/package.nix b/pkgs/by-name/xf/xfs-undelete/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  nativeBuildInputs = [ makeWrapper tcl-8_6.tclPackageHook ];
-> +
-> +  tclWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath [ tcl-8_6 ]) ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm555 xfs_undelete -t $out/bin
-> +    runHook postInstall
-
-Thank you!
+Merged into master as 60902a38a871f4de6384cd07157c59fc2c91167c.

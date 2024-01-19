@@ -1,15 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating and extending systemd-boot information
-Date: Fri, 19 Jan 2024 13:57:24 +0000
-Message-ID: <282053.merged.1705672644@nixpkgs.nixlore.dev>
-In-Reply-To: <282053@nixpkgs.nixlore.dev>
-References: <282053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Dovecot: Do not include empty sieve_extensions and sieve_global_extensions
+Date: Fri, 19 Jan 2024 13:57:36 +0000
+Message-ID: <281915.r1832723734@nixpkgs.nixlore.dev>
+In-Reply-To: <281915@nixpkgs.nixlore.dev>
+References: <281915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282053
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281915#pullrequestreview-1832723734
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e18f8d69fb90bc71c33dc0851e6482284fe2e71e.
+Approved.
+
+Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>

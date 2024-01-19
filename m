@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
-Date: Fri, 19 Jan 2024 18:01:49 +0000
-Message-ID: <281814.c1900855413@nixpkgs.nixlore.dev>
-In-Reply-To: <281814@nixpkgs.nixlore.dev>
-References: <281814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
+Date: Fri, 19 Jan 2024 18:01:50 +0000
+Message-ID: <281881.rc1459459744@nixpkgs.nixlore.dev>
+In-Reply-To: <281881.rc1459440100@nixpkgs.nixlore.dev>
+References: <281881@nixpkgs.nixlore.dev> <281881.rc1459440100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#issuecomment-1900855413
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#discussion_r1459459744
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is looking really good. I see that there are some tests upstream as well, but it would require some shuffling of phases and refactoring, so it might be okay to do that later if needed.
+> diff --git a/pkgs/by-name/xf/xfs-undelete/package.nix b/pkgs/by-name/xf/xfs-undelete/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  nativeBuildInputs = [ makeWrapper tcl-8_6.tclPackageHook ];
+> +
+> +  tclWrapperArgs = [ "--prefix" "PATH" ":" (lib.makeBinPath [ tcl-8_6 ]) ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm555 xfs_undelete -t $out/bin
+> +    runHook postInstall
+
+Thank you!

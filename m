@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlx42: 2.3.2 -> 2.3.3
-Date: Fri, 19 Jan 2024 07:30:41 +0000
-Message-ID: <279152.c1899901685@nixpkgs.nixlore.dev>
-In-Reply-To: <279152@nixpkgs.nixlore.dev>
-References: <279152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos-rebuild: add lib to repl to make debugging even easier
+Date: Fri, 19 Jan 2024 11:22:17 +0000
+Message-ID: <279170.c1900227745@nixpkgs.nixlore.dev>
+In-Reply-To: <279170@nixpkgs.nixlore.dev>
+References: <279170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279152#issuecomment-1899901685
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279170#issuecomment-1900227745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this is a library but not used anywhere in nixpkgs -- is there a reason not to remove this? 
-
-This library was requested by someone, just standalone.
+The test failures seem unrelated. Feel free to merge merge when you are happy with it.

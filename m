@@ -1,33 +1,21 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/hibernate: Use EFI
-Date: Fri, 19 Jan 2024 10:42:43 +0000
-Message-ID: <282022.patch.375868120042@nixpkgs.nixlore.dev>
-In-Reply-To: <282022@nixpkgs.nixlore.dev>
-References: <282022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pyprusalink: 2.0.0 -> 2.0.1
+Date: Fri, 19 Jan 2024 10:43:28 +0000
+Message-ID: <282014.c1900168511@nixpkgs.nixlore.dev>
+In-Reply-To: <282014@nixpkgs.nixlore.dev>
+References: <282014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022/commits/375868120042070daaf715f72d1a6df94e714a26
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282014#issuecomment-1900168511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that resumeDevice isn't needed to make systemd stage 1 work.
----
- nixos/tests/hibernate.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 282014` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-index 296aa9ba68b9..6de287f63e08 100644
---- a/nixos/tests/hibernate.nix
-+++ b/nixos/tests/hibernate.nix
-@@ -24,8 +24,8 @@ makeTest {
-       virtualisation.useNixStoreImage = true;
- 
-       swapDevices = lib.mkOverride 0 [ { device = "/dev/vdc"; options = [ "x-systemd.makefs" ]; } ];
--      boot.resumeDevice = "/dev/vdc";
-       boot.initrd.systemd.enable = systemdStage1;
-+      virtualisation.useEFIBoot = true;
-     };
-   };
- 
+  3 packages built:
+
+- home-assistant-component-tests.prusalink
+- python311Packages.pyprusalink
+- python311Packages.pyprusalink.dist

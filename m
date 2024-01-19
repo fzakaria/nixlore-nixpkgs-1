@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyosohotwaterapi: init at 1.1.4
-Date: Fri, 19 Jan 2024 14:56:23 +0000
-Message-ID: <281790.merged.1705676183@nixpkgs.nixlore.dev>
-In-Reply-To: <281790@nixpkgs.nixlore.dev>
-References: <281790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] govc: 0.34.1 -> 0.34.2
+Date: Fri, 19 Jan 2024 15:15:20 +0000
+Message-ID: <281934.r1832994248@nixpkgs.nixlore.dev>
+In-Reply-To: <281934@nixpkgs.nixlore.dev>
+References: <281934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281790
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281934#pullrequestreview-1832994248
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b735381322a1f8fff46add535f1fb5aea71e2da.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

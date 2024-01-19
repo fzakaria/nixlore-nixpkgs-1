@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spirv-llvm-translator: cherry-pick a patch to fix build with latest spirv-headers
-Date: Fri, 19 Jan 2024 08:58:13 +0000
-Message-ID: <282006.merged.1705654693@nixpkgs.nixlore.dev>
-In-Reply-To: <282006@nixpkgs.nixlore.dev>
-References: <282006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
+Date: Fri, 19 Jan 2024 08:59:41 +0000
+Message-ID: <281605.rc1458609327@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282006
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1458609327
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as cba1d95d52ef909323f2cd74ce7ffc5bd314c1dc.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -376,14 +382,15 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>       */
+> -    # On some ARM platforms --enable-thumb
+> -    "--enable-shared"
+> -    "--enable-pic"
+> +    (enableFeature withStatic "static")
+> +    (enableFeature withShared "shared")
+> +    (enableFeature withPic "pic")
+> +    (enableFeature withThumb "thumb")
+
+Have you verified that these work?

@@ -1,18 +1,16 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.12.5 -> 1.13.0
-Date: Fri, 19 Jan 2024 08:45:57 +0000
-Message-ID: <281999.c1899991670@nixpkgs.nixlore.dev>
-In-Reply-To: <281999@nixpkgs.nixlore.dev>
-References: <281999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x264: fix #224609
+Date: Fri, 19 Jan 2024 08:47:31 +0000
+Message-ID: <282002.c1899993693@nixpkgs.nixlore.dev>
+In-Reply-To: <282002@nixpkgs.nixlore.dev>
+References: <282002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281999#issuecomment-1899991670
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282002#issuecomment-1899993693
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's unfortunate.
-
-@ofborg build litebrowser
-@ofborg build sanjuuni
+Please check the conventions for commit messages: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+You can amend your commit to change the commit message and then force-push the branch.

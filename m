@@ -1,8 +1,8 @@
 From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Dovecot: Do not include empty sieve_extensions and sieve_global_extensions
-Date: Fri, 19 Jan 2024 00:31:20 +0000
-Message-ID: <281915.closed.1705624280@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 00:31:21 +0000
+Message-ID: <281915.reopened.1705624281@nixpkgs.nixlore.dev>
 In-Reply-To: <281915@nixpkgs.nixlore.dev>
 References: <281915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

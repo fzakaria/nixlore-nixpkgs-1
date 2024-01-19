@@ -1,32 +1,34 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "koppor" <koppor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue: VentoyGUI missing & no app shortcut created..
-Date: Fri, 19 Jan 2024 13:24:24 +0000
-Message-ID: <282036.c1900421762@nixpkgs.nixlore.dev>
-In-Reply-To: <282036@nixpkgs.nixlore.dev>
-References: <282036@nixpkgs.nixlore.dev>
+Subject: Package request: budgie-window-shuffler
+Date: Fri, 19 Jan 2024 13:26:44 +0000
+Message-ID: <282055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282036#issuecomment-1900421762
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282055
+X-GitHub-Login: koppor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I managed to do it by adding your code inside round brackets `(...)` inside `systemPackages`. 
-Such options should be simply added to the package description directly ( https://search.nixos.org/packages ).
-There is no need to make an extra wiki page for such a small **(but also important)** option, do you agree :) ?
-```
-environment.systemPackages = with pkgs; [
+**Project description**
 
-    # either withGtk3 or withQt5
-    (pkgs.ventoy.override { withGtk3 = true; })
+Window Shuffler is a Budgie desktop add-on for tiling, launching, managing and automation, of windows and their position(s). This feature is a big time-saver, when working on large screens.
 
-];
-```
-So this:
-![Bildschirmfoto vom 2024-01-19 14-29-47](https://github.com/NixOS/nixpkgs/assets/4227548/665f6a4b-9ee8-4353-968e-1ff53ec381e3)
+**Metadata**
 
-Should become this:
-![Bildschirmfoto vom 2024-01-19 14-34-06](https://github.com/NixOS/nixpkgs/assets/4227548/9e008352-eca9-4b03-a3da-ae8655f243cb)
+* homepage URL: https://github.com/UbuntuBudgie/budgie-extras/tree/master/budgie-window-shuffler
+* source URL: https://github.com/UbuntuBudgie/budgie-extras/tree/master/budgie-window-shuffler
+* license: GPL-3+
+* platforms: linux
 
-A new user would never look inside the package source and try to guess this by himself..
+This relates to https://github.com/NixOS/nixpkgs/issues/250384. This issue is a request to package on tool of `budgie-extras`, the issue https://github.com/NixOS/nixpkgs/issues/250384 is about to package everything.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282055

@@ -1,23 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.python-tado: 0.17.3 -> 0.17.4
-Date: Fri, 19 Jan 2024 08:51:19 +0000
-Message-ID: <281957.c1899999327@nixpkgs.nixlore.dev>
-In-Reply-To: <281957@nixpkgs.nixlore.dev>
-References: <281957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
+Date: Fri, 19 Jan 2024 08:51:43 +0000
+Message-ID: <281605.rc1458598020@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.rc1457692220@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.rc1457692220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281957#issuecomment-1899999327
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1458598020
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -85,23 +85,23 @@
+>  , withV4l2M2m ? withV4l2
+>  , withVaapi ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # Vaapi hardware acceleration
+>  , withVdpau ? withSmallDeps # Vdpau hardware acceleration
+> -, withVidStab ? withFullDeps # Video stabilization
+> -, withVmaf ? withFullDeps && withGPLv3 && !stdenv.isAarch64 # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+> -, withVoAmrwbenc ? withFullDeps # AMR-WB encoder
+> +, withVidStab ? withFullDeps && withGPL # Video stabilization
 
-  5 packages built:
-
-- home-assistant-component-tests.tado
-- python311Packages.python-tado
-- python311Packages.python-tado.dist
-- python312Packages.python-tado
-- python312Packages.python-tado.dist
+Ah, I was looking at the python module with the same name.

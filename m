@@ -1,181 +1,37 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] kamailio: refactor expression
-Date: Fri, 19 Jan 2024 00:09:33 +0000
-Message-ID: <281912.patch.40e63e422c4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] kamailio: 5.7.2 -> 5.7.3
+Date: Fri, 19 Jan 2024 00:09:34 +0000
+Message-ID: <281912.patch.ab29cdf197b9@nixpkgs.nixlore.dev>
 In-Reply-To: <281912@nixpkgs.nixlore.dev>
 References: <281912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/40e63e422c4a979f76e4a93fc4dfbf600947cc73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281912/commits/ab29cdf197b9f177fb68daca2ff8b20c8f4f8c65
 X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* remove pkgs from input
-* do not override build and install phase (not needed)
-* fix src ULR for autoupdates
-* enable parallel builds
-* move some packages to nativeBuildInputs
-
-(cherry picked from commit c1bf4079c0fe8b53281ac7cfa128a122e28df2e6)
+(cherry picked from commit c59b67fde03e497104030ff877650adc01866979)
 ---
- pkgs/servers/sip/kamailio/default.nix | 118 ++++++++++++++++----------
- 1 file changed, 75 insertions(+), 43 deletions(-)
+ pkgs/servers/sip/kamailio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sip/kamailio/default.nix b/pkgs/servers/sip/kamailio/default.nix
-index 2db991ceacac..22260a43b573 100644
+index 22260a43b573..5fd4a63281c0 100644
 --- a/pkgs/servers/sip/kamailio/default.nix
 +++ b/pkgs/servers/sip/kamailio/default.nix
-@@ -1,76 +1,108 @@
- { callPackage
- , fetchurl
- , lib
--, pkgs
- , stdenv
-+, pkg-config
-+, which
-+, bison
-+, flex
-+, json_c
-+, libevent
-+, libxml2
-+, mariadb-connector-c
-+, pcre
-+, gnugrep
-+, gawk
-+, coreutils
-+, gdb
-+, gnused
- }:
+@@ -20,11 +20,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "kamailio";
-   version = "5.7.2";
+-  version = "5.7.2";
++  version = "5.7.3";
  
--  meta = {
--    description = "Fast and flexible SIP server, proxy, SBC, and load balancer";
--    homepage = "https://www.kamailio.org/";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ mawis ];
--    platforms = lib.platforms.linux;
--  };
--
    src = fetchurl {
--    url = "https://www.kamailio.org/pub/kamailio/5.7.2/src/kamailio-${finalAttrs.version}_src.tar.gz";
-+    url = "https://www.kamailio.org/pub/kamailio/${finalAttrs.version}/src/kamailio-${finalAttrs.version}_src.tar.gz";
-     hash = "sha256-csmgZ9qNb6kg03N9mM1/ZsMh+Ay+EHbi1aOStCJQMSI=";
+     url = "https://www.kamailio.org/pub/kamailio/${finalAttrs.version}/src/kamailio-${finalAttrs.version}_src.tar.gz";
+-    hash = "sha256-csmgZ9qNb6kg03N9mM1/ZsMh+Ay+EHbi1aOStCJQMSI=";
++    hash = "sha256-x6YgsDl05OBNQZ4Iancf0Leo4mnz1pwZocZghaSY/Yw=";
    };
  
--  buildInputs = with pkgs; [
--    bison
--    flex
--    gnugrep
--    json_c.dev
--    libevent.dev
--    libxml2.dev
--    mariadb-connector-c.dev
--    pcre.dev
-+  buildInputs = [
-+    json_c
-+    libevent
-+    libxml2
-+    mariadb-connector-c
-+    pcre
-   ];
- 
--  nativeBuildInputs = with pkgs; [
-+  nativeBuildInputs = [
-     pkg-config
-     which
-+    bison
-+    flex
-   ];
- 
--  configurePhase = ''
-+  configurePhase = let
-+    modules = [
-+      "db_mysql"
-+      "dialplan"
-+      "jsonrpcc"
-+      "json"
-+      "lcr"
-+      "presence"
-+      "presence_conference"
-+      "presence_dialoginfo"
-+      "presence_mwi"
-+      "presence_profile"
-+      "presence_reginfo"
-+      "presence_xml"
-+      "pua"
-+      "pua_bla"
-+      "pua_dialoginfo"
-+      "pua_json"
-+      "pua_reginfo"
-+      "pua_rpc"
-+      "pua_usrloc"
-+      "pua_xmpp"
-+      "regex"
-+      "rls"
-+      "xcap_client"
-+      "xcap_server"
-+    ];
-+   in ''
-     runHook preConfigure
- 
--    make PREFIX="$out" include_modules="db_mysql dialplan jsonrpcc json lcr presence presence_conference presence_dialoginfo presence_mwi presence_profile presence_reginfo presence_xml pua pua_bla pua_dialoginfo pua_json pua_reginfo pua_rpc pua_usrloc pua_xmpp regex rls xcap_client xcap_server" cfg
-+    make PREFIX="$out" include_modules="${lib.concatStringsSep " " modules}" cfg
- 
-     runHook postConfigure
-   '';
- 
--  buildPhase = ''
--    runHook preBuild
--
--    make MYSQLCFG=${pkgs.mariadb-connector-c.dev}/bin/mariadb_config all
--
--    runHook postBuild
-+  preInstall = ''
-+    makeFlagsArray+=(PREFIX="$out" "MYSQLCFG=${lib.getDev mariadb-connector-c}/bin/mariadb_config")
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--
--    make MYSQLCFG=${pkgs.mariadb-connector-c.dev}/bin/mariadb_config install
--    echo 'MD5="${pkgs.coreutils}/bin/md5sum"' >> $out/etc/kamailio/kamctlrc
--    echo 'AWK="${pkgs.gawk}/bin/awk"' >> $out/etc/kamailio/kamctlrc
--    echo 'GDB="${pkgs.gdb}/bin/gdb"' >> $out/etc/kamailio/kamctlrc
--    echo 'GREP="${pkgs.gnugrep}/bin/grep "' >> $out/etc/kamailio/kamctlrc
--    echo 'EGREP="${pkgs.gnugrep}/bin/grep -E"' >> $out/etc/kamailio/kamctlrc
--    echo 'SED="${pkgs.gnused}/bin/sed"' >> $out/etc/kamailio/kamctlrc
--    echo 'LAST_LINE="${pkgs.coreutils}/bin/tail -n 1"' >> $out/etc/kamailio/kamctlrc
--    echo 'EXPR="${pkgs.gnugrep}/bin/expr"' >> $out/etc/kamailio/kamctlrc
--
--    runHook postInstall
-+  postInstall = ''
-+    echo 'MD5="${coreutils}/bin/md5sum"' >> $out/etc/kamailio/kamctlrc
-+    echo 'AWK="${gawk}/bin/awk"' >> $out/etc/kamailio/kamctlrc
-+    echo 'GDB="${gdb}/bin/gdb"' >> $out/etc/kamailio/kamctlrc
-+    echo 'GREP="${gnugrep}/bin/grep "' >> $out/etc/kamailio/kamctlrc
-+    echo 'EGREP="${gnugrep}/bin/grep -E"' >> $out/etc/kamailio/kamctlrc
-+    echo 'SED="${gnused}/bin/sed"' >> $out/etc/kamailio/kamctlrc
-+    echo 'LAST_LINE="${coreutils}/bin/tail -n 1"' >> $out/etc/kamailio/kamctlrc
-+    echo 'EXPR="${gnugrep}/bin/expr"' >> $out/etc/kamailio/kamctlrc
-   '';
- 
-+  enableParallelBuilding = true;
-+
-   passthru.tests = {
--    kamailio-bin = callPackage ./test-kamailio-bin {};
-+    kamailio-bin = callPackage ./test-kamailio-bin { };
-+  };
-+
-+  meta = {
-+    description = "Fast and flexible SIP server, proxy, SBC, and load balancer";
-+    homepage = "https://www.kamailio.org/";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ mawis ];
-+    platforms = lib.platforms.linux;
-   };
- })
+   buildInputs = [

@@ -1,17 +1,38 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Fri, 19 Jan 2024 23:04:27 +0000
-Message-ID: <264552.c1901269107@nixpkgs.nixlore.dev>
-In-Reply-To: <264552@nixpkgs.nixlore.dev>
-References: <264552@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 23:05:53 +0000
+Message-ID: <264552.rc1459960864@nixpkgs.nixlore.dev>
+In-Reply-To: <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
+References: <264552@nixpkgs.nixlore.dev> <264552.patch.58cbe00eb63f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#issuecomment-1901269107
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#discussion_r1459960864
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @h7x4, the recursive type exploded in the doc building process because of the infinite recursion. I replaced it with a non-recursive variant.
+> diff --git a/nixos/modules/services/monitoring/watchdogd.nix b/nixos/modules/services/monitoring/watchdogd.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +            int
+> +            float
+> +            str
+> +          ]);
+> +        in attrsOf (oneOf [
+> +          valueType
+> +          (attrsOf valueType)
+> +        ]);
 
-I changed the test so that it now checks if `watchdogctl` can connect to the daemon and runs the builtin tests, so if they pass, it surely works! :)
+This seems wrong. If you're trying to restrict the option to only allow for a single nested layer, I think the `attrsOf` on `valueType` needs to go. Also no need for `oneOf` when there's only two options
+
+```suggestion
+        freeformType = let
+          valueType = oneOf [
+            bool
+            int
+            float
+            str
+          ];
+        in attrsOf (either valueType (attrsOf valueType));
+```

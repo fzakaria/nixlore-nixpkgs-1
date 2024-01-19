@@ -1,83 +1,47 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsctl: unpin go
-Date: Fri, 19 Jan 2024 12:06:00 +0000
-Message-ID: <282039.patch.819f41abefd8@nixpkgs.nixlore.dev>
-In-Reply-To: <282039@nixpkgs.nixlore.dev>
-References: <282039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mailmanPackages,python3.pkgs.django-mailman3: add NixOS test to passthru.tests
+Date: Fri, 19 Jan 2024 12:08:44 +0000
+Message-ID: <282040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282039/commits/819f41abefd82ccef60a5b941dfe704871314ce0
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282040
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gsctl/default.nix      |  9 ++++++++
- .../misc/gsctl/go120-compatibility.patch      | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 +---
- 3 files changed, 31 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/misc/gsctl/go120-compatibility.patch
+## Description of changes
 
-diff --git a/pkgs/applications/misc/gsctl/default.nix b/pkgs/applications/misc/gsctl/default.nix
-index bf47ee1899b3..31f8881127d1 100644
---- a/pkgs/applications/misc/gsctl/default.nix
-+++ b/pkgs/applications/misc/gsctl/default.nix
-@@ -13,6 +13,15 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-6b4H8YAY8d/qIGnnGPYZoXne1LXHLsc0OEq0lCeqivo=";
- 
-+  patches = [
-+    ./go120-compatibility.patch
-+  ];
-+
-+  postPatch = ''
-+    # fails on sandbox
-+    rm commands/root_test.go
-+  '';
-+
-   ldflags = [
-     "-s" "-w"
-     "-X github.com/giantswarm/gsctl/buildinfo.Version=${version}"
-diff --git a/pkgs/applications/misc/gsctl/go120-compatibility.patch b/pkgs/applications/misc/gsctl/go120-compatibility.patch
-new file mode 100644
-index 000000000000..81b393c583a4
---- /dev/null
-+++ b/pkgs/applications/misc/gsctl/go120-compatibility.patch
-@@ -0,0 +1,21 @@
-+--- a/client/clienterror/matcher.go
-++++ b/client/clienterror/matcher.go
-+@@ -2,6 +2,7 @@ package clienterror
-+ 
-+ import (
-+ 	"crypto/x509"
-++	"errors"
-+ 	"net/http"
-+ 
-+ 	"github.com/giantswarm/microerror"
-+@@ -101,9 +102,7 @@ func IsServiceUnavailableError(err error) bool {
-+ // a x509.UnknownAuthorityError
-+ func IsCertificateSignedByUnknownAuthorityError(err error) bool {
-+ 	if clientErr, ok := err.(*APIError); ok {
-+-		if _, certErrorOK := clientErr.OriginalError.(x509.UnknownAuthorityError); certErrorOK {
-+-			return true
-+-		}
-++		return errors.As(clientErr.OriginalError, &x509.UnknownAuthorityError{})
-+ 	}
-+ 
-+ 	return false
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2be7ceca607f..f5225b62de04 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5623,9 +5623,7 @@ with pkgs;
- 
-   gscan2pdf = callPackage ../applications/graphics/gscan2pdf { };
- 
--  gsctl = callPackage ../applications/misc/gsctl {
--    buildGoModule = buildGo119Module; # go 1.20 build failure
--  };
-+  gsctl = callPackage ../applications/misc/gsctl { };
- 
-   gsocket = callPackage ../tools/networking/gsocket { };
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282040
+base-commit: ac9ae3e1f8c1504b2a55ad6b67b4794d56ebc978

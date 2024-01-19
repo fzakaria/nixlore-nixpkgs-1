@@ -1,15 +1,17 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foxotron: fix build due to deprecated C stdint import in vendored dependency
-Date: Fri, 19 Jan 2024 17:05:42 +0000
-Message-ID: <281918.c1900777173@nixpkgs.nixlore.dev>
-In-Reply-To: <281918@nixpkgs.nixlore.dev>
-References: <281918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
+Date: Fri, 19 Jan 2024 17:14:34 +0000
+Message-ID: <281814.c1900790183@nixpkgs.nixlore.dev>
+In-Reply-To: <281814@nixpkgs.nixlore.dev>
+References: <281814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281918#issuecomment-1900777173
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#issuecomment-1900790183
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OPNA2608 Sorry for the spam -- I was just wrestling with GitHub's way of mangling commit messages (numbering things seems like a bad idea, as GH picks them up as references to issues/PRs to the Nixpkgs repo...)
+> no bsync installed on my system
+
+I think that would be `-p`. `-A` is supposed to pick it up and build it from `default.nix` in the current working directory, much like `nix-build -A`. There is a `default.nix` in the root of nixpkgs that should expose the package.

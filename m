@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openfst: 1.8.2 -> 1.8.3
-Date: Fri, 19 Jan 2024 16:37:13 +0000
-Message-ID: <280667.r1833220602@nixpkgs.nixlore.dev>
-In-Reply-To: <280667@nixpkgs.nixlore.dev>
-References: <280667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: 1.7.11 -> 1.7.12
+Date: Fri, 19 Jan 2024 16:38:42 +0000
+Message-ID: <280644.merged.1705682322@nixpkgs.nixlore.dev>
+In-Reply-To: <280644@nixpkgs.nixlore.dev>
+References: <280644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280667#pullrequestreview-1833220602
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280644
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+Merged into master as 5e0a1cfc61a8537575d005ec3e8c7c7c41ef75ed.

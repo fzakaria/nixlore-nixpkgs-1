@@ -1,27 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Fri, 19 Jan 2024 12:29:11 +0000
-Message-ID: <275730.rc1458930251@nixpkgs.nixlore.dev>
-In-Reply-To: <275730.rc1458232366@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev> <275730.rc1458232366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
+Date: Fri, 19 Jan 2024 15:30:06 +0000
+Message-ID: <275701.c1900631952@nixpkgs.nixlore.dev>
+In-Reply-To: <275701@nixpkgs.nixlore.dev>
+References: <275701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1458930251
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1900631952
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ctrld.nix b/nixos/tests/ctrld.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  meta = with pkgs.lib.maintainers; {
-> +    maintainers = [ arthsmn ];
-> +  };
-> +
-> +  nodes = {
-> +    # machine = { pkgs, ... }: {
-> +    #   environment.systemPackages = [ pkgs.dig ];
-> +    # };
-
-Sorry, I was testing and forgot to uncomment. Done.
+@cwp maybe we can do pypy later and ship this first?

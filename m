@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dalpd" <dalpd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 3.16.0 -> 3.16.1
-Date: Fri, 19 Jan 2024 07:27:21 +0000
-Message-ID: <281990.patch.ab0e6f9c2cd1@nixpkgs.nixlore.dev>
-In-Reply-To: <281990@nixpkgs.nixlore.dev>
-References: <281990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.espial: Remove no longer needed patch
+Date: Fri, 19 Jan 2024 07:31:03 +0000
+Message-ID: <281991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281990/commits/ab0e6f9c2cd1915cb0218f2e6fb2faa709cc77da
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281991
+X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/crowdin-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
-index c02021790ca0..2d7821156cad 100644
---- a/pkgs/tools/text/crowdin-cli/default.nix
-+++ b/pkgs/tools/text/crowdin-cli/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crowdin-cli";
--  version = "3.16.0";
-+  version = "3.16.1";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/${pname}/releases/download/${version}/${pname}.zip";
--    hash = "sha256-/K9K82ioF/fczDY3kaNXUm0TdA9Y6xaUUYUIiRgWKvo=";
-+    hash = "sha256-B68pCNQYly/0OQJkSjztP08bQGaGQeE+AAOiu5VbszY=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];
+As a new release fixing issues with the nix build was released https://github.com/jonschoning/espial/issues/49#issuecomment-1897784774 the patch we've been applying is removed
+
+## Things done
+Removed a patch we've been applying to `espial`.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/281991
+base-commit: 9a3af09826447de299cc31571b07c0ebb8bc37a0

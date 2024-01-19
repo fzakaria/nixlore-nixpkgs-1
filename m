@@ -1,32 +1,17 @@
-From: "Wu Zhenyu" <wuzhenyu@ustc.edu>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] x264: fix #224609
-Date: Fri, 19 Jan 2024 08:30:42 +0000
-Message-ID: <282002.patch.5f6c6a7f18ab@nixpkgs.nixlore.dev>
-In-Reply-To: <282002@nixpkgs.nixlore.dev>
-References: <282002@nixpkgs.nixlore.dev>
+Subject: Re: [Feature] Shell completions for zig compiler
+Date: Fri, 19 Jan 2024 08:34:47 +0000
+Message-ID: <281900.c1899976891@nixpkgs.nixlore.dev>
+In-Reply-To: <281900@nixpkgs.nixlore.dev>
+References: <281900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282002/commits/5f6c6a7f18ab86690d7e1ff42e5c3726f840821b
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281900#issuecomment-1899976891
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refer https://github.com/archlinux/svntogit-packages/blob/packages/x264/trunk/PKGBUILD#L55
----
- pkgs/development/libraries/x264/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Hey! There already is the package [`zig-shell-completions`](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/compilers/zig/shell-completions.nix#L37), which seems to be just what you want.
 
-diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
-index a011cf9c2000..027415c6afe7 100644
---- a/pkgs/development/libraries/x264/default.nix
-+++ b/pkgs/development/libraries/x264/default.nix
-@@ -53,6 +53,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optional (!stdenv.isi686) "--enable-pic"
-     ++ lib.optional (stdenv.buildPlatform != stdenv.hostPlatform) "--cross-prefix=${stdenv.cc.targetPrefix}";
- 
-+  makeFlags = ["BASHCOMPLETIONSDIR=$(out)/share/bash-completion/completions" "install-bashcompletion" "install-lib-shared"];
-+
-   nativeBuildInputs = lib.optional stdenv.hostPlatform.isx86 nasm;
- 
-   meta = with lib; {
+The [`zig`](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/compilers/zig/generic.nix#L64) package should really only provide the toolchain, as one should be able to get only the toolchain, without any additional bloat that might not be required.

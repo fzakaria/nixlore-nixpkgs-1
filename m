@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluffychat: don't hardcode path in .desktop file
-Date: Fri, 19 Jan 2024 14:27:19 +0000
-Message-ID: <280533.c1900516892@nixpkgs.nixlore.dev>
-In-Reply-To: <280533@nixpkgs.nixlore.dev>
-References: <280533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsonpath: 0.8.4 -> 0.8.6
+Date: Fri, 19 Jan 2024 15:36:38 +0000
+Message-ID: <280089.merged.1705678598@nixpkgs.nixlore.dev>
+In-Reply-To: <280089@nixpkgs.nixlore.dev>
+References: <280089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280533#issuecomment-1900516892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280089
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3298
+Merged into master as 038440541e59d56df62a78d1cd98df46f8d1390c.

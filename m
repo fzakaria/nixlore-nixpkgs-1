@@ -1,15 +1,27 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] ungoogled-chromium: 120.0.6099.216-1 -> 120.0.6099.224-1
-Date: Fri, 19 Jan 2024 14:01:46 +0000
-Message-ID: <281886.merged.1705672906@nixpkgs.nixlore.dev>
-In-Reply-To: <281886@nixpkgs.nixlore.dev>
-References: <281886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
+Date: Fri, 19 Jan 2024 14:10:44 +0000
+Message-ID: <281881.rc1459070158@nixpkgs.nixlore.dev>
+In-Reply-To: <281881.rc1458167051@nixpkgs.nixlore.dev>
+References: <281881@nixpkgs.nixlore.dev> <281881.rc1458167051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281886
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#discussion_r1459070158
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 76b47320cfa8f46f0f098549e453154b8dea8c3c.
+> diff --git a/pkgs/by-name/xf/xfs_undelete/package.nix b/pkgs/by-name/xf/xfs_undelete/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  '';
+> +
+> +  fixupPhase = ''
+> +    runHook preFixup
+> +    wrapProgram $out/bin/xfs_undelete \
+> +      --prefix PATH : ${lib.makeBinPath [ tcl-8_6 ]}
+> +    runHook postFixup
+> +  '';
+
+Thank you for the suggestion, done!

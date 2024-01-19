@@ -1,17 +1,35 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "bzmrgonz" <bzmrgonz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Fri, 19 Jan 2024 23:54:07 +0000
-Message-ID: <282148.r1833964091@nixpkgs.nixlore.dev>
-In-Reply-To: <282148@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev>
+Subject: Stirling PDF
+Date: Fri, 19 Jan 2024 23:58:16 +0000
+Message-ID: <282169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#pullrequestreview-1833964091
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282169
+X-GitHub-Login: bzmrgonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/NixOS/nixpkgs/assets/12160/daab47ce-08ad-43b8-aaf1-f84e9a761dee)
+**Project description**
+https://github.com/Stirling-Tools/Stirling-PDF
 
-it works !
+Tools to manipulate pdf files.
+
+**Metadata**
+
+* homepage URL:
+* https://github.com/Stirling-Tools/Stirling-PDF
+* source URL:
+* https://github.com/Stirling-Tools/Stirling-PDF
+* license: mit, bsd, gpl2+ , ...
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282169

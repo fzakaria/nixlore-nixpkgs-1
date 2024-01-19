@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openblas: 0.3.25 -> 0.3.26
-Date: Fri, 19 Jan 2024 13:30:20 +0000
-Message-ID: <278429.merged.1705671020@nixpkgs.nixlore.dev>
-In-Reply-To: <278429@nixpkgs.nixlore.dev>
-References: <278429@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.afdko (with utf8cpp 4.0.4+)
+Date: Fri, 19 Jan 2024 15:30:39 +0000
+Message-ID: <278546.c1900632871@nixpkgs.nixlore.dev>
+In-Reply-To: <278546@nixpkgs.nixlore.dev>
+References: <278546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278429
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278546#issuecomment-1900632871
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2e3bd45592612cfdc5fa6b00c67aeeb7760d4834.
+Closed by https://github.com/NixOS/nixpkgs/commit/9dbb6cc654601658c33773206382f2db008a056a.

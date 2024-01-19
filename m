@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.msoffcrypto-tool: 5.2.0 -> 5.3.1
-Date: Fri, 19 Jan 2024 09:13:06 +0000
-Message-ID: <281981.merged.1705655586@nixpkgs.nixlore.dev>
-In-Reply-To: <281981@nixpkgs.nixlore.dev>
-References: <281981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-cli: 0.1.33 -> 0.1.36
+Date: Fri, 19 Jan 2024 09:16:30 +0000
+Message-ID: <282009.c1900035326@nixpkgs.nixlore.dev>
+In-Reply-To: <282009@nixpkgs.nixlore.dev>
+References: <282009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281981
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282009#issuecomment-1900035326
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee2771e8cbed5280409ca69faedfdf4396147b6a.
+Result of `nixpkgs-review pr 282009` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- github-copilot-cli

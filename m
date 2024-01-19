@@ -1,34 +1,27 @@
-From: "koppor" <koppor@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: budgie-window-shuffler
-Date: Fri, 19 Jan 2024 13:26:44 +0000
-Message-ID: <282055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
+Date: Fri, 19 Jan 2024 13:38:30 +0000
+Message-ID: <281812.rc1459021352@nixpkgs.nixlore.dev>
+In-Reply-To: <281812.rc1458200486@nixpkgs.nixlore.dev>
+References: <281812@nixpkgs.nixlore.dev> <281812.rc1458200486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282055
-X-GitHub-Login: koppor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1459021352
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -29,21 +32,24 @@ let
+> [...]
+>      substituteInPlace ./ggml-metal.m \
+>        --replace '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
+>    '';
+>  
+> -  nativeBuildInputs = [ cmake ] ++ lib.optionals blasSupport [ pkg-config ] ++ lib.optionals cudaSupport [
+> +  nativeBuildInputs = [
+> +    cmake
+> +    git # not used for anything just included to silence a warning
 
-Window Shuffler is a Budgie desktop add-on for tiling, launching, managing and automation, of windows and their position(s). This feature is a big time-saver, when working on large screens.
-
-**Metadata**
-
-* homepage URL: https://github.com/UbuntuBudgie/budgie-extras/tree/master/budgie-window-shuffler
-* source URL: https://github.com/UbuntuBudgie/budgie-extras/tree/master/budgie-window-shuffler
-* license: GPL-3+
-* platforms: linux
-
-This relates to https://github.com/NixOS/nixpkgs/issues/250384. This issue is a request to package on tool of `budgie-extras`, the issue https://github.com/NixOS/nixpkgs/issues/250384 is about to package everything.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282055
+the fatal not a git repository log is already there if I'm not wrong.

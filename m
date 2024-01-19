@@ -1,68 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.aiogithubapi: disable failing tests
-Date: Fri, 19 Jan 2024 08:02:33 +0000
-Message-ID: <281994.patch.38f34c95cbec@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.aiogithubapi: enable darwin build
+Date: Fri, 19 Jan 2024 08:02:34 +0000
+Message-ID: <281994.patch.5499bfeea5a0@nixpkgs.nixlore.dev>
 In-Reply-To: <281994@nixpkgs.nixlore.dev>
 References: <281994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281994/commits/38f34c95cbec82aaf4471731ff926b624f096d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281994/commits/5499bfeea5a0979cadf9e04154297a240d66f2a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiogithubapi/default.nix      | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aiogithubapi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/aiogithubapi/default.nix b/pkgs/development/python-modules/aiogithubapi/default.nix
-index 3eb23c4a6641..94d2e9042c0d 100644
+index 94d2e9042c0d..59367acb041a 100644
 --- a/pkgs/development/python-modules/aiogithubapi/default.nix
 +++ b/pkgs/development/python-modules/aiogithubapi/default.nix
-@@ -15,13 +15,13 @@
- buildPythonPackage rec {
-   pname = "aiogithubapi";
-   version = "23.11.0";
--  format = "pyproject";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ludeeus";
--    repo = pname;
-+    repo = "aiogithubapi";
-     rev = "refs/tags/${version}";
+@@ -26,6 +26,8 @@ buildPythonPackage rec {
      hash = "sha256-SbpfHKD4QJuCe3QG0GTvsffkuFiGPLEUXOVW9f1gyTI=";
    };
-@@ -31,7 +31,8 @@ buildPythonPackage rec {
+ 
++  __darwinAllowLocalNetworking = true;
++
+   postPatch = ''
+     # Upstream is releasing with the help of a CI to PyPI, GitHub releases
      # are not in their focus
-     substituteInPlace pyproject.toml \
-       --replace 'version = "0"' 'version = "${version}"' \
--      --replace 'backoff = "^1.10.0"' 'backoff = "*"'
-+      --replace 'backoff = "^1.10.0"' 'backoff = "*"' \
-+      --replace 'sigstore = "<2"' 'sigstore = "*"'
-   '';
- 
-   nativeBuildInputs = [
-@@ -55,10 +56,19 @@ buildPythonPackage rec {
-     "--asyncio-mode=auto"
-   ];
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d)
-+  '';
-+
-   pythonImportsCheck = [
-     "aiogithubapi"
-   ];
- 
-+  disabledTests = [
-+    # sigstore.errors.TUFError: Failed to refresh TUF metadata
-+    "test_sigstore"
-+  ];
-+
-   meta = with lib; {
-     description = "Python client for the GitHub API";
-     homepage = "https://github.com/ludeeus/aiogithubapi";

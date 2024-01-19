@@ -1,26 +1,17 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Issue: VentoyGUI missing & no app shortcut created..
-Date: Fri, 19 Jan 2024 12:00:40 +0000
-Message-ID: <282036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph-osd-device-activation: a systemd service to trigger underlying LVM device activation
+Date: Fri, 19 Jan 2024 12:02:21 +0000
+Message-ID: <281924.c1900291070@nixpkgs.nixlore.dev>
+In-Reply-To: <281924@nixpkgs.nixlore.dev>
+References: <281924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282036
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281924#issuecomment-1900291070
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Before going into detail about formatting, I'd first like to understand why this is necessary, and whether that approach is the right one. We call a low-level plumbing command, in a systemd unit, with a --no-systemd cmdline argument. This sounds wrong.
 
-After installing `ventoy` or `ventoy-full`, no app shortcut is created in the app menu. **(Rebooting does not fix the problem!)**
-
-`VentoyGUI` seems to be missing completely, I can't even start it from the console.
-Check: https://www.ventoy.net/en/doc_linux_gui.html
-
-I am using `Gnome` on the latest `NixOS (23.11)`.
-
-Plus, could someone explain the difference between the two packages?
-
-![Bildschirmfoto vom 2024-01-19 12-35-30](https://github.com/NixOS/nixpkgs/assets/4227548/0d76bbec-abd6-461a-b212-a62ac5d3d527)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282036
+I wonder if LVM or ceph are supposed to provide some udev rules that normally take care of that?

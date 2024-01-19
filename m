@@ -1,27 +1,20 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Don't add paths to XDG_DATA_DIRS before /run/current-system/sw/share
-Date: Fri, 19 Jan 2024 15:30:12 +0000
-Message-ID: <282076.c1900632134@nixpkgs.nixlore.dev>
-In-Reply-To: <282076@nixpkgs.nixlore.dev>
-References: <282076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] dnsperf: 2.13.1 -> 2.14.0
+Date: Fri, 19 Jan 2024 15:30:49 +0000
+Message-ID: <282078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282076#issuecomment-1900632134
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282078
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think all code like
+Bot-based backport to `release-23.11`, triggered by a label in #281979.
 
-```sh
-export XDG_DATA_DIRS=${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}:$XDG_DATA_DIRS
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-should be changed to
-
-```sh
-export XDG_DATA_DIRS=$XDG_DATA_DIRS:${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}
-```
-
-to avoid this bug.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282078
+base-commit: b0936f7a52d5d551a396bf907787fc968b20db35

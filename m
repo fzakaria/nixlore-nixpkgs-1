@@ -1,24 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gjs: 1.78.1 -> 1.78.3
-Date: Fri, 19 Jan 2024 22:24:56 +0000
-Message-ID: <279871.c1901219374@nixpkgs.nixlore.dev>
-In-Reply-To: <279871@nixpkgs.nixlore.dev>
-References: <279871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] localsend: 1.12.0 -> 1.13.1
+Date: Fri, 19 Jan 2024 23:25:16 +0000
+Message-ID: <279569.r1833941348@nixpkgs.nixlore.dev>
+In-Reply-To: <279569@nixpkgs.nixlore.dev>
+References: <279569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279871#issuecomment-1901219374
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279569#pullrequestreview-1833941348
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-23.11
-git worktree add -d .worktree/backport-279871-to-staging-23.11 origin/staging-23.11
-cd .worktree/backport-279871-to-staging-23.11
-git switch --create backport-279871-to-staging-23.11
-git cherry-pick -x 234a90427a2707de5b73b4a28be51a2f8d3e5740
-```
+nixpkgs-review output : 
+
+- 3 packages built:
+localsend localsend.debug localsend.pubcache
+
+I did test launching the binary as well, I haven't tested syncing data.
+
+LGTM but I haven't tested `update.sh` and don't have any idea how one would go about testing it at the moment.
+
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>

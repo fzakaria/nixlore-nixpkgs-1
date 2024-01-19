@@ -1,19 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "dietmarw" <dietmarw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 0.1.33 -> 0.1.36
-Date: Fri, 19 Jan 2024 18:36:32 +0000
-Message-ID: <282009.c1900915612@nixpkgs.nixlore.dev>
-In-Reply-To: <282009@nixpkgs.nixlore.dev>
-References: <282009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
+Date: Fri, 19 Jan 2024 18:36:45 +0000
+Message-ID: <281814.c1900915879@nixpkgs.nixlore.dev>
+In-Reply-To: <281814@nixpkgs.nixlore.dev>
+References: <281814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282009#issuecomment-1900915612
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#issuecomment-1900915879
+X-GitHub-Login: dietmarw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282009` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- github-copilot-cli
+@h7x4 Thanks for your thorough review and feedback. Yes the tests is definitely something that could be added. I'll try to tackle that hopefully later when I'm a bit more proficient with Nix. This PR and the reviews taught me already quite a lot today :-)

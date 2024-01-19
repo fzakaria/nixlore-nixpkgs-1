@@ -1,25 +1,27 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "top-level: use callPackages where inheriting packages"
-Date: Fri, 19 Jan 2024 02:18:21 +0000
-Message-ID: <281932.c1899535150@nixpkgs.nixlore.dev>
-In-Reply-To: <281932@nixpkgs.nixlore.dev>
-References: <281932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 1848->1892
+Date: Fri, 19 Jan 2024 02:21:01 +0000
+Message-ID: <281812.rc1458200486@nixpkgs.nixlore.dev>
+In-Reply-To: <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
+References: <281812@nixpkgs.nixlore.dev> <281812.patch.aaa2d4b7387c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281932#issuecomment-1899535150
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281812#discussion_r1458200486
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went through and checked each of these, and I think most of them should stay. The only ones that should be reverted are:
+> diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
+> @@ -29,21 +32,24 @@ let
+> [...]
+>      substituteInPlace ./ggml-metal.m \
+>        --replace '[bundle pathForResource:@"ggml-metal" ofType:@"metal"];' "@\"$out/bin/ggml-metal.metal\";"
+>    '';
+>  
+> -  nativeBuildInputs = [ cmake ] ++ lib.optionals blasSupport [ pkg-config ] ++ lib.optionals cudaSupport [
+> +  nativeBuildInputs = [
+> +    cmake
+> +    git # not used for anything just included to silence a warning
 
-- citrix-workspace
-- netbox
-- plik
-
-These 3 use `callPackage` within the file, so those derivations were already overridable, and using `callPackages` to pull them in means that override gets replaced with the wrong one that doesn't include all the arguments they use.
-
-All of the others don't use `callPackage` inside the file for individual packages, instead declaring all dependencies as arguments for that file and building the packages within there. So they should keep using `callPackages`.
-
-I'll open another PR that just reverts those.
+Adding this actually makes more noise in the logs, it removes the "git not found" warning and adds two "fatal: not a git repository".

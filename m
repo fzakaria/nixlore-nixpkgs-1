@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opencpn: 5.6.2 -> 5.8.4
-Date: Fri, 19 Jan 2024 18:59:06 +0000
-Message-ID: <281450.rc1459566783@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 18:59:46 +0000
+Message-ID: <281450.rc1459567731@nixpkgs.nixlore.dev>
 In-Reply-To: <281450.rc1459532168@nixpkgs.nixlore.dev>
 References: <281450@nixpkgs.nixlore.dev> <281450.rc1459532168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281450#discussion_r1459566783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281450#discussion_r1459567731
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  opencpn = darwin.apple_sdk_11_0.callPackage ../applications/misc/opencpn {
 
-Fair enough then.
+However, I see in the logs that it's not possible to build it on Darwin, have you seen?

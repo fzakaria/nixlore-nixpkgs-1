@@ -1,21 +1,25 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Fri, 19 Jan 2024 18:45:27 +0000
-Message-ID: <281905.c1900927231@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-x11: fix typo
+Date: Fri, 19 Jan 2024 18:47:28 +0000
+Message-ID: <281804.r1833465308@nixpkgs.nixlore.dev>
+In-Reply-To: <281804@nixpkgs.nixlore.dev>
+References: <281804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900927231
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281804#pullrequestreview-1833465308
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which here are added only if the supportFlag waylandSupport is true.
+Changes requested.
 
-ah yes, that makes sense, but it does compile without adding any extra dependency, i only changed source and it worked, did not check if wayland was working on the result, probably should check that
+Hi,
 
-> (Thinking about it, is there any point on still having wine-wayland?)
+Thanks for your contribution.
 
-not really, will it even be updated now?
+The commit log message should match a specific pattern described in the contributing guide.
+
+Something like this: `nvidia-x11: fix typo`
+
+The PR title should also be the same.

@@ -1,15 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
-Date: Fri, 19 Jan 2024 15:30:21 +0000
-Message-ID: <275701.c1900632408@nixpkgs.nixlore.dev>
-In-Reply-To: <275701@nixpkgs.nixlore.dev>
-References: <275701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
+Date: Fri, 19 Jan 2024 16:11:05 +0000
+Message-ID: <275730.rc1459267107@nixpkgs.nixlore.dev>
+In-Reply-To: <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
+References: <275730@nixpkgs.nixlore.dev> <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1900632408
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1459267107
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh do we need to target staging for python stuff?
+> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    "-w"
+> +    "-X=main.version=${version}"
+> +    "-X=main.commit=${src.rev}"
+> +  ];
+> +
+> +  # Tests need internet
+> +  doCheck = false;
+> +
+
+```suggestion
+
+  passthru.tests = nixosTests.ctrld;
+
+```

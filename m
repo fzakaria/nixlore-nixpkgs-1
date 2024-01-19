@@ -1,27 +1,27 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rust debug symbols don't work on aarch64-darwin
-Date: Fri, 19 Jan 2024 21:57:38 +0000
-Message-ID: <262131.c1901173859@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 23:26:43 +0000
+Message-ID: <262131.c1901288225@nixpkgs.nixlore.dev>
 In-Reply-To: <262131@nixpkgs.nixlore.dev>
 References: <262131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262131#issuecomment-1901173859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262131#issuecomment-1901288225
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, maybe not.
-
-Running nix's same build command in a nix-shell produces a binary that also doesn't seem to have the plaintext `a_function`, but *does* work for debugging:
+Interestingly, it looks like debugging works fine in the build context:
 ```console
-$ nix shell nixpkgs#cargo
-$ env CC_AARCH64_APPLE_DARWIN=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/cc CXX_AARCH64_APPLE_DARWIN=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/c++ CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/cc CC_AARCH64_APPLE_DARWIN=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/cc CXX_AARCH64_APPLE_DARWIN=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/c++ CARGO_TARGET_AARCH64_APPLE_DARWIN_LINKER=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/cc CARGO_BUILD_TARGET=aarch64-apple-darwin HOST_CC=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/cc HOST_CXX=/nix/store/2k44jw0kwqnymimzfwq1p53s59rvbvzr-clang-wrapper-16.0.6/bin/c++ cargo build -j 8 --target aarch64-apple-darwin --frozen
-$ objdump -S target/aarch64-apple-darwin/debug/foo | grep a_function
-0000000100000b78 <__ZN3foo10a_function17h62d4605984b32dcdE>:
-   100000bb4:   97fffff1        bl      100000b78 <__ZN3foo10a_function17h62d4605984b32dcdE>
-$ rust-lldb -o 'break set -name a_function' -o run target/aarch64-apple-darwin/debug/foo
+$ # add `postInstall = "false";`  to ensure a broken build
+$
+$ nix build --print-build-logs --keep-failed 2>&1 | grep 'note: keeping build directory'
+note: keeping build directory '/private/tmp/nix-build-foo-0.0.1.drv-4'
+$ rust-lldb \
+    -o 'break set --name a_function' \
+    -o run \
+    /private/tmp/nix-build-foo-0.0.1.drv-4/sq80ia63py3w190khdjbl45favhccclq-source/target/aarch64-apple-darwin/debug/foo
 (lldb) command script import "/Users/n8henrie/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/etc/lldb_lookup.py"
 (lldb) command source -s 0 '/Users/n8henrie/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/etc/lldb_commands'
 Executing commands in '/Users/n8henrie/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/etc/lldb_commands'.
@@ -44,15 +44,15 @@ Executing commands in '/Users/n8henrie/.rustup/toolchains/stable-aarch64-apple-d
 (lldb) type summary add -F lldb_lookup.summary_lookup  -e -x -h "^(core::([a-z_]+::)+)RefCell<.+>$" --category Rust
 (lldb) type summary add -F lldb_lookup.summary_lookup  -e -x -h "^core::num::([a-z_]+::)*NonZero.+$" --category Rust
 (lldb) type category enable Rust
-(lldb) target create "target/aarch64-apple-darwin/debug/foo"
-Current executable set to '/Users/n8henrie/Desktop/nix-rust-debug-info/target/aarch64-apple-darwin/debug/foo' (arm64).
-(lldb) break set -name a_function
-Breakpoint 1: where = foo`foo::a_function::h62d4605984b32dcd at main.rs:3:2, address = 0x0000000100000b78
+(lldb) target create "/private/tmp/nix-build-foo-0.0.1.drv-4/sq80ia63py3w190khdjbl45favhccclq-source/target/aarch64-apple-darwin/debug/foo"
+Current executable set to '/private/tmp/nix-build-foo-0.0.1.drv-4/sq80ia63py3w190khdjbl45favhccclq-source/target/aarch64-apple-darwin/debug/foo' (arm64).
+(lldb) break set --name a_function
+Breakpoint 1: where = foo`foo::a_function::h19020d20e390a0d3 at main.rs:3:2, address = 0x0000000100002118
 (lldb) run
 Hello, nix world!
-Process 95381 stopped
+Process 22306 stopped
 * thread #1, name = 'main', queue = 'com.apple.main-thread', stop reason = breakpoint 1.1
-    frame #0: 0x0000000100000b78 foo`foo::a_function::h62d4605984b32dcd at main.rs:3:2
+    frame #0: 0x0000000100002118 foo`foo::a_function::h19020d20e390a0d3 at main.rs:3:2
    1    fn a_function() -> u32 {
    2        7
 -> 3    }
@@ -61,6 +61,20 @@ Process 95381 stopped
    6        println!("Hello, nix world!");
    7        println!("{}", a_function());
 Target 0: (foo) stopped.
-Process 95381 launched: '/Users/n8henrie/Desktop/nix-rust-debug-info/target/aarch64-apple-darwin/debug/foo' (arm64)
+Process 22306 launched: '/private/tmp/nix-build-foo-0.0.1.drv-4/sq80ia63py3w190khdjbl45favhccclq-source/target/aarch64-apple-darwin/debug/foo' (arm64)
 ```
-So I still have no idea what's going on here.
+Copying the full `target` directory to `$out` lets me poke around:
+```nix
+postInstall = "cp -r target $out/";
+```
+Running `dysmutil` on the resulting binary gives some clues, as it looks like it is expecting some debug files to still exist in the build directory, kind of like [this Linux issue from above](https://github.com/NixOS/nixpkgs/issues/262131#issuecomment-1815470439):
+```console
+$ dsymutil result/target/aarch64-apple-darwin/debug/foo
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.1pfx2mmrs4upkmh6.rcgu.o unable to open object file: No such file or directory
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.1rl34xf85451mjgx.rcgu.o unable to open object file: No such file or directory
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.2ktydfuy1wtf79tn.rcgu.o unable to open object file: No such file or directory
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.3inpdqfz31nysoki.rcgu.o unable to open object file: No such file or directory
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.3ylb4hrl4b5mu7cg.rcgu.o unable to open object file: No such file or directory
+warning: (arm64) /private/tmp/nix-build-foo-0.0.1.drv-5/zw4jg6n0b9hab81sz64335m0g61idawj-source/target/aarch64-apple-darwin/debug/deps/foo-4a682e74bf822ac5.47fm72wmtd1wvryv.rcgu.o unable to open object file: No such file or directory
+error: cannot create bundle: Permission denied
+```

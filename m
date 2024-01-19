@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins.cmp-tabby: init at 2023-11-21
-Date: Fri, 19 Jan 2024 17:18:00 +0000
-Message-ID: <281796.c1900795344@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 17:26:56 +0000
+Message-ID: <281796.c1900807487@nixpkgs.nixlore.dev>
 In-Reply-To: <281796@nixpkgs.nixlore.dev>
 References: <281796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281796#issuecomment-1900795344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281796#issuecomment-1900807487
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

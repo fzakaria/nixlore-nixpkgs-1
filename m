@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: disable building pcsc-wirecheck{,-gen} when cross compiling
-Date: Fri, 19 Jan 2024 07:07:31 +0000
-Message-ID: <277003.merged.1705648051@nixpkgs.nixlore.dev>
-In-Reply-To: <277003@nixpkgs.nixlore.dev>
-References: <277003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beets: fix broken aarch64 build due to missing plugin test
+Date: Fri, 19 Jan 2024 12:01:47 +0000
+Message-ID: <277032.merged.1705665707@nixpkgs.nixlore.dev>
+In-Reply-To: <277032@nixpkgs.nixlore.dev>
+References: <277032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277003
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277032
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a590d8043cb07c4a1124e10409e32cf6e1769710.
+Merged into master as ac9ae3e1f8c1504b2a55ad6b67b4794d56ebc978.

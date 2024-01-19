@@ -1,15 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamemode is unable to change the processor scheduler
-Date: Thu, 18 Jan 2024 23:53:33 +0000
-Message-ID: <280976.c1899401593@nixpkgs.nixlore.dev>
-In-Reply-To: <280976@nixpkgs.nixlore.dev>
-References: <280976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolved: add dnsovertls option
+Date: Fri, 19 Jan 2024 04:01:06 +0000
+Message-ID: <281055.r1831362271@nixpkgs.nixlore.dev>
+In-Reply-To: <281055@nixpkgs.nixlore.dev>
+References: <281055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280976#issuecomment-1899401593
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281055#pullrequestreview-1831362271
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was also trying to add a NixOS test for it, but you can't set the governor of a CPU within a VM, so I just left it out: https://github.com/NixOS/nixpkgs/pull/281909
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

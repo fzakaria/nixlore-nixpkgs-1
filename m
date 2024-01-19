@@ -1,29 +1,25 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcat: correctly set mainProgram
-Date: Fri, 19 Jan 2024 02:37:28 +0000
-Message-ID: <281464.rc1458214773@nixpkgs.nixlore.dev>
-In-Reply-To: <281464.patch.25da35c76356@nixpkgs.nixlore.dev>
-References: <281464@nixpkgs.nixlore.dev> <281464.patch.25da35c76356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv: refactor
+Date: Fri, 19 Jan 2024 02:41:28 +0000
+Message-ID: <281239.rc1458217145@nixpkgs.nixlore.dev>
+In-Reply-To: <281239.patch.8b6bc72049fe@nixpkgs.nixlore.dev>
+References: <281239@nixpkgs.nixlore.dev> <281239.patch.8b6bc72049fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281464#discussion_r1458214773
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281239#discussion_r1458217145
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11137,7 +11137,11 @@ with pkgs;
+> diff --git a/pkgs/applications/misc/ff2mpv/default.nix b/pkgs/applications/misc/ff2mpv/default.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
 >  
->    netbox2netshot = callPackage ../tools/admin/netbox2netshot { };
->  
-> -  netcat = libressl.nc;
-> +  netcat = libressl.nc.overrideAttrs (old: {
-> +    meta = old.meta // {
-> +      mainProgram = "netcat";
+>    installPhase = ''
 
-binary in the output is `nc` instead of `netcat`.
+Hope you don't mind some extra suggestions, since it's a refactor and all.
 
 ```suggestion
-      mainProgram = "nc";
+  installPhase = ''
+    runHook preInstall
 ```

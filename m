@@ -1,49 +1,65 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pam: 1.5.3 -> 1.6.0
-Date: Fri, 19 Jan 2024 20:36:51 +0000
-Message-ID: <282136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pam: 1.5.3 -> 1.6.0
+Date: Fri, 19 Jan 2024 20:36:52 +0000
+Message-ID: <282136.patch.bc73401bf642@nixpkgs.nixlore.dev>
+In-Reply-To: <282136@nixpkgs.nixlore.dev>
+References: <282136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282136/commits/bc73401bf642f80465900c38090dae5618cd5be1
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://github.com/linux-pam/linux-pam/releases/tag/v1.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/pam/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282136
-base-commit: 2cee095c8f2d33859151c4f0b898a9f1a1119eaa
+diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
+index 241f33f1e00a..116fd06d511c 100644
+--- a/pkgs/os-specific/linux/pam/default.nix
++++ b/pkgs/os-specific/linux/pam/default.nix
+@@ -1,5 +1,4 @@
+ { lib, stdenv, buildPackages, fetchurl
+-, fetchpatch
+ , flex, cracklib, db4, gettext, audit, libxcrypt
+ , nixosTests
+ , autoreconfHook269, pkg-config-unwrapped
+@@ -7,23 +6,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "linux-pam";
+-  version = "1.5.3";
++  version = "1.6.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/linux-pam/linux-pam/releases/download/v${version}/Linux-PAM-${version}.tar.xz";
+-    hash = "sha256-esS1D+7gBKn6iPHf0tL6c4qCiWdjBQzXc7PFSwqBgoM=";
++    hash = "sha256-//SjTlu+534ujxmS8nYx4jKby/igVj3etcM4m04xaa0=";
+   };
+ 
+   patches = [
+     ./suid-wrapper-path.patch
+-    # Pull support for localization on non-default --prefix:
+-    #   https://github.com/NixOS/nixpkgs/issues/249010
+-    #   https://github.com/linux-pam/linux-pam/pull/604
+-    (fetchpatch {
+-      name = "bind-locales.patch";
+-      url = "https://github.com/linux-pam/linux-pam/commit/77bd338125cde583ecdfb9fd69619bcd2baf15c2.patch";
+-      hash = "sha256-tlc9RcLZpEH315NFD4sdN9yOco8qhC6+bszl4OHm+AI=";
+-    })
+   ];
+ 
+   # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
+@@ -35,8 +26,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "doc" "man" /* "modules" */ ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  # autoreconfHook269 is needed for `suid-wrapper-path.patch` and
+-  # `bind-locales.patch` above.
++  # autoreconfHook269 is needed for `suid-wrapper-path.patch` above.
+   # pkg-config-unwrapped is needed for `AC_CHECK_LIB` and `AC_SEARCH_LIBS`
+   nativeBuildInputs = [ flex autoreconfHook269 pkg-config-unwrapped ]
+     ++ lib.optional stdenv.buildPlatform.isDarwin gettext;

@@ -1,27 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfs_undelete: new at 2023-04-12
-Date: Fri, 19 Jan 2024 14:10:44 +0000
-Message-ID: <281881.rc1459070158@nixpkgs.nixlore.dev>
-In-Reply-To: <281881.rc1458167051@nixpkgs.nixlore.dev>
-References: <281881@nixpkgs.nixlore.dev> <281881.rc1458167051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2024.1.1 -> 2024.1.1b, add meta.changelog
+Date: Fri, 19 Jan 2024 14:23:16 +0000
+Message-ID: <282052.r1832821826@nixpkgs.nixlore.dev>
+In-Reply-To: <282052@nixpkgs.nixlore.dev>
+References: <282052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281881#discussion_r1459070158
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282052#pullrequestreview-1832821826
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xf/xfs_undelete/package.nix b/pkgs/by-name/xf/xfs_undelete/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  '';
-> +
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +    wrapProgram $out/bin/xfs_undelete \
-> +      --prefix PATH : ${lib.makeBinPath [ tcl-8_6 ]}
-> +    runHook postFixup
-> +  '';
-
-Thank you for the suggestion, done!
+Let's go back to `ln -s`.

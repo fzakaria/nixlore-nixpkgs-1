@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "birkb" <birkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vscode-nvim: init at 2023-12-21
-Date: Fri, 19 Jan 2024 16:23:22 +0000
-Message-ID: <278675.merged.1705681402@nixpkgs.nixlore.dev>
-In-Reply-To: <278675@nixpkgs.nixlore.dev>
-References: <278675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Fri, 19 Jan 2024 17:58:24 +0000
+Message-ID: <278984.rc1459454424@nixpkgs.nixlore.dev>
+In-Reply-To: <278984.rc1443767233@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev> <278984.rc1443767233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278675
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1459454424
+X-GitHub-Login: birkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8b6579690d81480708721dfe0264c19c9080641.
+> diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    license = licenses.gpl2Plus;
+> +    platforms = platforms.linux;
+> +    maintainers = with maintainers; [ birkb ];
+> +    longDescription = ''
+> +       DRBD is a software-based, shared-nothing, replicated storage solution
+> +       mirroring the content of block devices (hard disks, partitions, logical volumes, and so on) between hosts.
+> +    '';
+> +    broken = kernel.version == "6.5.13-bcachefs-unstable-2023-06-28";
+
+Yes, done.

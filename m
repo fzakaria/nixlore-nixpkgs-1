@@ -1,60 +1,60 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsync: init at 20231221-25f7773
-Date: Fri, 19 Jan 2024 09:57:16 +0000
-Message-ID: <281814.rc1458696214@nixpkgs.nixlore.dev>
-In-Reply-To: <281814.patch.81d9d36ea917@nixpkgs.nixlore.dev>
-References: <281814@nixpkgs.nixlore.dev> <281814.patch.81d9d36ea917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Fri, 19 Jan 2024 10:02:46 +0000
+Message-ID: <281905.c1900104599@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281814#discussion_r1458696214
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1900104599
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bs/bsync/package.nix b/pkgs/by-name/bs/bsync/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +buildInputs = [ python3 ];
-> +
-> +fixupPhase = ''
-> +  runHook preFixup
-> +
-> +  patchShebangs $out/bin/bsync
-> +  wrapProgram $out/bin/bsync \
-> +    --prefix PATH ":" ${lib.makeLibraryPath [ openssh rsync findutils ]}
+Result of `nixpkgs-review pr 281905` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems like the program wants `which` as well: https://github.com/dooblem/bsync/blob/25f77730750720ad68b0ab2773e79d9ca98c3647/bsync#L158
+  1 package failed to build:
 
-```suggestion
-, findutils
-, which
-}:
+- vinegar
 
-stdenv.mkDerivation {
-  pname = "bsync";
-  version = "unstable-2023-12-21";
+  38 packages built:
 
-  src = fetchFromGitHub {
-    owner  = "dooblem";
-    repo   = "bsync";
-    rev    = "25f77730750720ad68b0ab2773e79d9ca98c3647";
-    hash   = "sha256-k25MjLis0/dp1TTS4aFeJZq/c0T01LmNcWtC+dw/kKY=";
-  };
-
-  installPhase = ''
-    runHook preInstall
-    install -Dm555 bsync -t $out/bin
-    runHook postInstall
-  '';
-
-nativeBuildInputs = [ makeWrapper ];
-buildInputs = [ python3 ];
-
-fixupPhase = ''
-  runHook preFixup
-
-  patchShebangs $out/bin/bsync
-  wrapProgram $out/bin/bsync \
-    --prefix PATH ":" ${lib.makeLibraryPath [ openssh rsync findutils which ]}
-```
+- airwave
+- exactaudiocopy
+- grapejuice
+- grapejuice.dist
+- pipelight
+- playonlinux
+- protontricks
+- protontricks.dist
+- q4wine
+- synthesia
+- vkd3d
+- vkd3d-proton
+- winbox
+- wine (winePackages.stableFull ,winePackages.unstableFull)
+- wine-staging (winePackages.stagingFull)
+- wine64 (wine64Packages.stableFull ,wine64Packages.unstableFull)
+- wine64Packages.base (wine64Packages.stable ,wine64Packages.unstable)
+- winePackages.fonts (wine64Packages.fonts ,wineWow64Packages.fonts ,wineWowPackages.fonts)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- winePackages.base (winePackages.stable ,winePackages.unstable)
+- winePackages.minimal
+- winePackages.staging
+- wineWow64Packages.base (wineWow64Packages.stable ,wineWow64Packages.unstable)
+- wineWow64Packages.full (wineWow64Packages.stableFull ,wineWow64Packages.unstableFull)
+- wineWow64Packages.minimal
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWowPackages.base (wineWowPackages.stable ,wineWowPackages.unstable)
+- wineWowPackages.full (wineWowPackages.stableFull ,wineWowPackages.unstableFull)
+- wineWowPackages.minimal
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineasio
+- winetricks
+- yabridge
+- yabridgectl

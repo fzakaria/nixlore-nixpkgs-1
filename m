@@ -1,37 +1,42 @@
 From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rust debug symbols don't work on aarch64-darwin
-Date: Fri, 19 Jan 2024 21:25:39 +0000
-Message-ID: <262131.c1901136384@nixpkgs.nixlore.dev>
+Date: Fri, 19 Jan 2024 21:48:07 +0000
+Message-ID: <262131.c1901162285@nixpkgs.nixlore.dev>
 In-Reply-To: <262131@nixpkgs.nixlore.dev>
 References: <262131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262131#issuecomment-1901136384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262131#issuecomment-1901162285
 X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found that on release-23.11, a simple c++ program also could not be debugged on aarch64-darwin: https://users.rust-lang.org/t/nix-users-why-arent-debug-symbols-working/101383/4?u=n8henrie
+It looks like some symbols are missing:
 
-I came across https://github.com/NixOS/nixpkgs/issues/178366, which details how `-no_uuid` can mess up debugging on darwin, and found with `dwarfdump -u` that my c++ executable had no UUID; I didn't have any luck using the overlay in that thread, but I *did* find that the UUID issue has been fixed on unstable (I haven't identified the exact commit, but I imagine it might have been something with @reckenrode's massive project with the darwin stdenv updates); on unstable, `dwarfdump -u` shows a UUID for my c++ executable and it can be debugged with `lldb`.
+Looking at this:
+```rust
+fn a_function() -> u32 {
+    7
+}
 
-I was excited at this discovery, thinking that it might also mean that debugging was also fixed for rust, but alas. It *does* show that the resulting binaries have UUIDs on unstable (where as they previously didn't on release-23.11), but `rust-lldb` still fails to identify any symbols.
-
-```console
-$ grep '  inputs.nixpkgs.url' flake.nix
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/release-23.11";
-$ nix build
-$ dwarfdump -u result/bin/foo
-$
+fn main() {
+    println!("Hello, nix world!");
+    println!("{}", a_function());
+}
 ```
-
-In contrast:
-
+I get the following with a native cargo-built binary:
 ```console
-$ grep '  inputs.nixpkgs.url' flake.nix
-  inputs.nixpkgs.url = "github:nixos/nixpkgs";
-$ nix build
-$ dwarfdump -u result/bin/foo
-UUID: F582DBA9-D54C-3878-987D-DC1C3FAD3908 (arm64) result/bin/foo
+$ objdump -S target/debug/foo | grep a_function
+00000001000014b0 <__ZN3foo10a_function17h8e2c0e9f3fe54aedE>:
+fn a_function() -> u32 {
+    println!("{}", a_function());
+   1000014ec:   97fffff1        bl      1000014b0 <__ZN3foo10a_function17h8e2c0e9f3fe54aedE>
 ```
+but this with nix:
+```console
+$ objdump -S result/bin/foo | grep a_function
+0000000100002118 <__ZN3foo10a_function17h19020d20e390a0d3E>:
+   100002154:   97fffff1        bl      100002118 <__ZN3foo10a_function17h19020d20e390a0d3E>
+```
+The missing plaintext `fn a_function() -> u32 {` seems to suggest a problem in generating the debug symbols I would think.

@@ -1,79 +1,49 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paper-clip: init at 4.0
-Date: Fri, 19 Jan 2024 14:50:50 +0000
-Message-ID: <282070.patch.e608bc1aaf32@nixpkgs.nixlore.dev>
-In-Reply-To: <282070@nixpkgs.nixlore.dev>
-References: <282070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qt6.qtwebengine: fix build on darwin
+Date: Fri, 19 Jan 2024 14:58:04 +0000
+Message-ID: <282071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282070/commits/e608bc1aaf329e24183563660cc492422892f831
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282071
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paper-clip/package.nix | 54 ++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/pa/paper-clip/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/pa/paper-clip/package.nix b/pkgs/by-name/pa/paper-clip/package.nix
-new file mode 100644
-index 000000000000..4d71928bfabf
---- /dev/null
-+++ b/pkgs/by-name/pa/paper-clip/package.nix
-@@ -0,0 +1,54 @@
-+{ lib
-+, desktop-file-utils
-+, exempi
-+, fetchFromGitHub
-+, glib
-+, gtk4
-+, libadwaita
-+, meson
-+, ninja
-+, pkg-config
-+, poppler
-+, stdenv
-+, vala
-+, wrapGAppsHook4
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "paper-clip";
-+  version = "4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Diego-Ivan";
-+    repo = "Paper-Clip";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-8RZE6YzoJ98D++w7v007cdurMdfZoX3oQvN94F1d9cI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    desktop-file-utils
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    exempi
-+    glib
-+    gtk4
-+    libadwaita
-+    poppler
-+  ];
-+
-+  meta = with lib; {
-+    changelog = "https://github.com/Diego-Ivan/Paper-Clip/releases/tag/v${finalAttrs.version}";
-+    description = "Edit PDF document metadata";
-+    homepage = "https://github.com/Diego-Ivan/Paper-Clip";
-+    license = licenses.gpl3Plus;
-+    mainProgram = "pdf-metadata-editor";
-+    maintainers = with maintainers; [ michaelgrahamevans ];
-+    platforms = platforms.linux;
-+  };
-+})
+Also contains a commit from #280559.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282071
+base-commit: 4e0e806522a821d1a7f2d0709e94b6cdddf89ecc

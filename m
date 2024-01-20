@@ -1,71 +1,92 @@
-From: "magneticflux-" <magneticflux-@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nebula: default to port 0 for hosts other than lighthouse/relay
-Date: Sat, 20 Jan 2024 10:00:06 +0000
-Message-ID: <280836.rc1460340580@nixpkgs.nixlore.dev>
-In-Reply-To: <280836.rc1452306367@nixpkgs.nixlore.dev>
-References: <280836@nixpkgs.nixlore.dev> <280836.rc1452306367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.39.0 -> 1.39.2
+Date: Sat, 20 Jan 2024 10:21:54 +0000
+Message-ID: <280685.c1902058145@nixpkgs.nixlore.dev>
+In-Reply-To: <280685@nixpkgs.nixlore.dev>
+References: <280685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280836#discussion_r1460340580
-X-GitHub-Login: magneticflux-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280685#issuecomment-1902058145
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-> @@ -229,7 +252,7 @@ in
->  
->      # Open the chosen ports for UDP.
->      networking.firewall.allowedUDPPorts =
-> -      unique (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks);
-> +      unique (filter (port: port != null && port > 0) (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks));
+Result of `nixpkgs-review pr 280685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think something like this would work to avoid duplicating logic:
-```diff
-diff --git a/nixos/modules/services/networking/nebula.nix b/nixos/modules/services/networking/nebula.nix
-index de68f514f5a6..40ef6f952ad5 100644
---- a/nixos/modules/services/networking/nebula.nix
-+++ b/nixos/modules/services/networking/nebula.nix
-@@ -10,6 +10,15 @@ let
-   format = pkgs.formats.yaml {};
- 
-   nameToId = netName: "nebula-${netName}";
-+
-+  resolveFinalPort = netCfg:
-+    if netCfg.listen.port == null then
-+      if (netCfg.isLighthouse || netCfg.isRelay) then
-+        4242
-+      else
-+        0
-+    else
-+      netCfg.listen.port;
- in
- {
-   # Interface
-@@ -181,15 +190,7 @@ in
-           };
-           listen = {
-             host = netCfg.listen.host;
--            port = (
--              if netCfg.listen.port == null then
--                if (netCfg.isLighthouse || netCfg.isRelay) then
--                  4242
--                else
--                  0
--              else
--                netCfg.listen.port
--            );
-+            port = resolveFinalPort netCfg;
-           };
-           tun = {
-             disabled = netCfg.tun.disable;
-@@ -252,7 +253,7 @@ in
- 
-     # Open the chosen ports for UDP.
-     networking.firewall.allowedUDPPorts =
--      unique (filter (port: port != null && port > 0) (mapAttrsToList (netName: netCfg: netCfg.listen.port) enabledNetworks));
-+      unique (filter (port: port > 0) (mapAttrsToList (netName: netCfg: resolveFinalPort netCfg) enabledNetworks));
- 
-     # Create the service users and groups.
-     users.users = mkMerge (mapAttrsToList (netName: netCfg:
-```
+  18 packages failed to build:
+
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.spacy
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- skytemple
+- skytemple.dist
+- tts
+- tts.dist
+
+  53 packages built:
+
+- alerta-server
+- alerta-server.dist
+- cura
+- gns3-gui
+- gns3-gui.dist
+- gns3-server
+- gns3-server.dist
+- home-assistant-component-tests.sentry
+- ledfx
+- ledfx.dist
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- moodle-dl
+- moodle-dl.dist
+- mozphab
+- mozphab.dist
+- netbox (netbox_3_6)
+- netbox_3_5
+- notus-scanner (python311Packages.notus-scanner)
+- notus-scanner.dist (python311Packages.notus-scanner.dist)
+- octoprint
+- octoprint.dist
+- ospd-openvas
+- ospd-openvas.dist
+- peering-manager
+- python311Packages.django-rq
+- python311Packages.django-rq.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.sentry-sdk
+- python311Packages.sentry-sdk.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.notus-scanner
+- python312Packages.notus-scanner.dist
+- python312Packages.sentry-sdk
+- python312Packages.sentry-sdk.dist
+- tribler

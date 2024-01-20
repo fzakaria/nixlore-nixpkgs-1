@@ -1,24 +1,16 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Support systemd-gpt-auto-root
-Date: Sat, 20 Jan 2024 08:49:41 +0000
-Message-ID: <282022.rc1460305487@nixpkgs.nixlore.dev>
-In-Reply-To: <282022.rc1460077692@nixpkgs.nixlore.dev>
-References: <282022@nixpkgs.nixlore.dev> <282022.rc1460077692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reuse: 2.1.0 -> 3.0.1
+Date: Sat, 20 Jan 2024 09:08:54 +0000
+Message-ID: <281636.c1902010939@nixpkgs.nixlore.dev>
+In-Reply-To: <281636@nixpkgs.nixlore.dev>
+References: <281636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#discussion_r1460305487
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281636#issuecomment-1902010939
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-> @@ -371,7 +371,8 @@ in {
->        "autofs"
->        # systemd-cryptenroll
->      ] ++ lib.optional cfg.enableTpm2 "tpm-tis"
-> -    ++ lib.optional (cfg.enableTpm2 && !(pkgs.stdenv.hostPlatform.isRiscV64 || pkgs.stdenv.hostPlatform.isArmv7)) "tpm-crb";
-> +    ++ lib.optional (cfg.enableTpm2 && !(pkgs.stdenv.hostPlatform.isRiscV64 || pkgs.stdenv.hostPlatform.isArmv7)) "tpm-crb"
-> +    ++ lib.optional cfg.package.withEfi "efivarfs";
-
-`fs-efivarfs` is an alias of `efivarfs`.
+Someone definitely wants to use it as a python library: https://github.com/NixOS/nixpkgs/pull/267527.
+However, I've changed the commit messages and PR title to just refer to the reuse tool since that is probably the main use-case. The branch name remains but I think I can't change it without opening a new PR and I don't feel like doing that right now.

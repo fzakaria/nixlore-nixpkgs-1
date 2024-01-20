@@ -1,47 +1,141 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dust: rename from du-dust
-Date: Sat, 20 Jan 2024 05:31:11 +0000
-Message-ID: <282233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dust: rename from du-dust
+Date: Sat, 20 Jan 2024 05:31:12 +0000
+Message-ID: <282233.patch.e9e9f6adbdfd@nixpkgs.nixlore.dev>
+In-Reply-To: <282233@nixpkgs.nixlore.dev>
+References: <282233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282233/commits/e9e9f6adbdfd16267afd7415510a5a37b7250e98
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/du/dust/package.nix | 42 ++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/dust/default.nix | 39 -----------------------------
+ pkgs/top-level/aliases.nix       |  1 +
+ pkgs/top-level/all-packages.nix  |  2 +-
+ 4 files changed, 44 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/by-name/du/dust/package.nix
+ delete mode 100644 pkgs/tools/misc/dust/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282233
-base-commit: 4625c5b5e59c49d263168d02539d1d19018caec6
+diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
+new file mode 100644
+index 000000000000..fff5b4c3dcc4
+--- /dev/null
++++ b/pkgs/by-name/du/dust/package.nix
+@@ -0,0 +1,42 @@
++{ stdenv, lib, fetchFromGitHub, rustPlatform, AppKit, installShellFiles }:
++
++rustPlatform.buildRustPackage rec {
++  # Originally, this package was under the attribute `du-dust`, since `dust` was taken.
++  # Since then, `dust` has been freed up, allowing this package to take that attribute.
++  # However in order for tools like `nix-env` to detect package updates, keep `du-dust` for pname.
++  pname = "du-dust";
++  version = "0.9.0";
++
++  src = fetchFromGitHub {
++    owner = "bootandy";
++    repo = "dust";
++    rev = "v${version}";
++    hash = "sha256-5X7gRMTUrG6ecZnwExBTadOJo/HByohTMDsgxFmp1HM=";
++    # Remove unicode file names which leads to different checksums on HFS+
++    # vs. other filesystems because of unicode normalisation.
++    postFetch = ''
++      rm -r $out/tests/test_dir_unicode/
++    '';
++  };
++
++  cargoHash = "sha256-uc7jbA8HqsH1bSJgbnUVT/f7F7kZJ4Jf3yyFvseH7no=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
++
++  doCheck = false;
++
++  postInstall = ''
++    installManPage man-page/dust.1
++    installShellCompletion completions/dust.{bash,fish} --zsh completions/_dust
++  '';
++
++  meta = with lib; {
++    description = "du + rust = dust. Like du but more intuitive";
++    homepage = "https://github.com/bootandy/dust";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ infinisil ];
++    mainProgram = "dust";
++  };
++}
+diff --git a/pkgs/tools/misc/dust/default.nix b/pkgs/tools/misc/dust/default.nix
+deleted file mode 100644
+index c3994f05b6a4..000000000000
+--- a/pkgs/tools/misc/dust/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, rustPlatform, AppKit, installShellFiles }:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "du-dust";
+-  version = "0.9.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "bootandy";
+-    repo = "dust";
+-    rev = "v${version}";
+-    sha256 = "sha256-5X7gRMTUrG6ecZnwExBTadOJo/HByohTMDsgxFmp1HM=";
+-    # Remove unicode file names which leads to different checksums on HFS+
+-    # vs. other filesystems because of unicode normalisation.
+-    postFetch = ''
+-      rm -r $out/tests/test_dir_unicode/
+-    '';
+-  };
+-
+-  cargoHash = "sha256-uc7jbA8HqsH1bSJgbnUVT/f7F7kZJ4Jf3yyFvseH7no=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ AppKit ];
+-
+-  doCheck = false;
+-
+-  postInstall = ''
+-    installManPage man-page/dust.1
+-    installShellCompletion completions/dust.{bash,fish} --zsh completions/_dust
+-  '';
+-
+-  meta = with lib; {
+-    description = "du + rust = dust. Like du but more intuitive";
+-    homepage = "https://github.com/bootandy/dust";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ infinisil ];
+-    mainProgram = "dust";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index b62a6c88843e..f5f8f5dac67a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -230,6 +230,7 @@ mapAliases ({
+   drgeo = throw "'drgeo' has been removed as it is outdated and unmaintained"; # Added 2023-10-15
+   dtv-scan-tables_linuxtv = dtv-scan-tables; # Added 2023-03-03
+   dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03
++  du-dust = dust; # Added 2024-01-19
+   dylibbundler = macdylibbundler; # Added 2021-04-24
+ 
+   ### E ###
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03769b97d6c5..5cc4868f64d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31117,7 +31117,7 @@ with pkgs;
+ 
+   dunst = callPackage ../applications/misc/dunst { };
+ 
+-  du-dust = callPackage ../tools/misc/dust {
++  dust = callPackage ../by-name/du/dust/package.nix {
+     inherit (darwin.apple_sdk_11_0.frameworks) AppKit;
+   };
+ 

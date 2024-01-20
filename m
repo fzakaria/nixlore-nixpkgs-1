@@ -1,37 +1,32 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SPAdes: fix build
-Date: Sat, 20 Jan 2024 16:39:14 +0000
-Message-ID: <282374.patch.41ad0e477d7e@nixpkgs.nixlore.dev>
-In-Reply-To: <282374@nixpkgs.nixlore.dev>
-References: <282374@nixpkgs.nixlore.dev>
+Subject: Re: Rootless Podman container cannot resolve DNS after enabling systemd-resolved
+Date: Sat, 20 Jan 2024 16:42:35 +0000
+Message-ID: <282361.c1902171440@nixpkgs.nixlore.dev>
+In-Reply-To: <282361@nixpkgs.nixlore.dev>
+References: <282361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282374/commits/41ad0e477d7ed96affdea49f6224034eda281296
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282361#issuecomment-1902171440
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #282372
-
-Co-authored-by: @wegank
----
- pkgs/applications/science/biology/spades/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/applications/science/biology/spades/default.nix b/pkgs/applications/science/biology/spades/default.nix
-index 976dd65ef223..0b0491a71aae 100644
---- a/pkgs/applications/science/biology/spades/default.nix
-+++ b/pkgs/applications/science/biology/spades/default.nix
-@@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
- 
-   sourceRoot = "${pname}-${version}/src";
- 
-+  env.CXXFLAGS = toString [
-+    # GCC 13: error: 'uint32_t' does not name a type
-+    "-include cstdint"
-+  ];
-+
-   meta = with lib; {
-     description = "St. Petersburg genome assembler: assembly toolkit containing various assembly pipelines";
-     license = licenses.gpl2Only;
+That's not an issue. Do you have any idea how to "debug" this? I assumed adding aardvark-dns to the PATH might prevent it but as I mentioned, it doesn't work. Comparing two NixOS versions with systemd-resolved enabled and disabled (with `nvd`) show me that `openresolv` gets added when systemd-resolved is disabled.
+```console
+$ nvd diff /nix/var/nix/profiles/system-3{4,5}-link
+<<< /nix/var/nix/profiles/system-34-link
+>>> /nix/var/nix/profiles/system-35-link
+Selection state changes:
+[C+]  #1  openresolv  3.13.2
+Added packages:
+[A.]  #1  X-Restart-Triggers-resolvconf    <none>
+[A.]  #2  unit-network-setup.service       <none>
+[A.]  #3  unit-resolvconf.service          <none>
+[A.]  #4  unit-script-network-setup-start  <none>
+Removed packages:
+[R.]  #1  X-Restart-Triggers-systemd-resolved  <none>
+[R.]  #2  etc-systemd-resolved.conf            <none>
+[R.]  #3  unit-systemd-resolved.service        <none>
+Closure size: 1382 -> 1383 (25 paths added, 24 paths removed, delta +1, disk usage +3.0KiB).
+```

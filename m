@@ -1,27 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 20:01:04 +0000
-Message-ID: <281864.rc1460640347@nixpkgs.nixlore.dev>
-In-Reply-To: <281864.rc1460636326@nixpkgs.nixlore.dev>
-References: <281864@nixpkgs.nixlore.dev> <281864.rc1460636326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
+Date: Sat, 20 Jan 2024 20:01:29 +0000
+Message-ID: <281904.c1902252616@nixpkgs.nixlore.dev>
+In-Reply-To: <281904@nixpkgs.nixlore.dev>
+References: <281904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460640347
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904#issuecomment-1902252616
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-> @@ -48,19 +48,16 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  buildInputs = [
-> -    libxkbcommon
-> -    xorg.libX11
-> -    libinput
-> -    fontconfig
-> -    freetype
-> -    wayland
-> +  nativeBuildInputs = [ just pkg-config makeBinaryWrapper ];
-
-Fixed.
+really feel ashamed, how bad the state of the PR was, when requesting a review. Thanks for your patience.

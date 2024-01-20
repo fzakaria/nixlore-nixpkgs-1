@@ -1,56 +1,43 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine-staging: enable wayland driver build by default
-Date: Sat, 20 Jan 2024 10:12:06 +0000
-Message-ID: <282290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine-staging, winePackages.unstable: enable wayland driver build by default
+Date: Sat, 20 Jan 2024 10:12:07 +0000
+Message-ID: <282290.patch.acb7c0256e56@nixpkgs.nixlore.dev>
+In-Reply-To: <282290@nixpkgs.nixlore.dev>
+References: <282290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282290/commits/acb7c0256e56089f653e323cfffe21bc4e80743e
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change still does not expose wayland driver by default to users and needs an explicit activation via:
+The change still does not expose wayland driver by default to users and
+needs an explicit activation via:
 
     $ unset DISPLAY
     $ wine reg.exe add HKCU\\Software\\Wine\\Drivers /v Graphics /d x11,wayland
 
-While `wine-staging` support for `wayland` is less mature than `wine-wayland` fork it's the upstream state where new fixes should go in.
+While `wine-staging` support for `wayland` is less mature than
+`wine-wayland` fork it's the upstream state where new fixes should go
+in.
 
 `wine-staging` can already run simple programs like `winecfg` for me.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/wine/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282290
-base-commit: 3b1e822636fcbad05285063193e64ccf16f28fc5
+diff --git a/pkgs/applications/emulators/wine/default.nix b/pkgs/applications/emulators/wine/default.nix
+index 06c2b7486cd2..55ddee86f568 100644
+--- a/pkgs/applications/emulators/wine/default.nix
++++ b/pkgs/applications/emulators/wine/default.nix
+@@ -36,7 +36,8 @@
+   sdlSupport ? false,
+   usbSupport ? false,
+   mingwSupport ? wineRelease != "stable",
+-  waylandSupport ? wineRelease == "wayland",
++  # Basic wayland support was upstreamed in wine-8.4.
++  waylandSupport ? lib.elem wineRelease [ "staging" "unstable" "wayland" ],
+   x11Support ? stdenv.isLinux,
+   embedInstallers ? false, # The Mono and Gecko MSI installers
+   moltenvk ? darwin.moltenvk # Allow users to override MoltenVK easily

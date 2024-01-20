@@ -1,52 +1,49 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hydrus: 557 -> 559
-Date: Sat, 20 Jan 2024 21:52:32 +0000
-Message-ID: <282420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.psd-tools: fix missing dependencies
+Date: Sat, 20 Jan 2024 21:52:33 +0000
+Message-ID: <282420.patch.94d2ef3aea7a@nixpkgs.nixlore.dev>
+In-Reply-To: <282420@nixpkgs.nixlore.dev>
+References: <282420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282420/commits/94d2ef3aea7a1165dec0dd17d178500fd5aefbb9
 X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Weekly update of hydrus,
-Backported due to hydrus not supporting big leaps of upgrades and to maintain api compatability with the Public Tag Repository
-
-Also I fixed the psd-tools package, which was missing some dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/psd-tools/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282420
-base-commit: 1c53ca6485bfb8333a98aee1d7695a13d648a70e
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
+index efc6aa6d742c..efa364a09de0 100644
+--- a/pkgs/development/python-modules/psd-tools/default.nix
++++ b/pkgs/development/python-modules/psd-tools/default.nix
+@@ -2,9 +2,12 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pythonOlder
++, attrs
+ , docopt
+ , pillow
+ , scikit-image
++, scipy
++, numpy
+ , aggdraw
+ , pytestCheckHook
+ , ipython
+@@ -31,10 +34,13 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     aggdraw
++    attrs
+     docopt
+     ipython
++    numpy
+     pillow
+     scikit-image
++    scipy
+   ];
+ 
+   nativeCheckInputs = [

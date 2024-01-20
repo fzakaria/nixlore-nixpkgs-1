@@ -1,68 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6.qtwebengine: fix build on darwin
-Date: Sat, 20 Jan 2024 23:35:04 +0000
-Message-ID: <282071.c1902405641@nixpkgs.nixlore.dev>
-In-Reply-To: <282071@nixpkgs.nixlore.dev>
-References: <282071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] variety: 0.8.10 -> 0.8.11
+Date: Sat, 20 Jan 2024 23:35:13 +0000
+Message-ID: <282214.merged.1705793713@nixpkgs.nixlore.dev>
+In-Reply-To: <282214@nixpkgs.nixlore.dev>
+References: <282214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282071#issuecomment-1902405641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282214
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282071` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  31 packages marked as broken and skipped:
-
-- anki
-- anki.dist
-- anki.doc
-- anki.man
-- calibre
-- cutterPlugins.rz-ghidra
-- librealsenseWithCuda
-- librealsenseWithCuda.dev
-- mnemosyne
-- mnemosyne.dist
-- python311Packages.numbaWithCuda
-- python311Packages.numbaWithCuda.dist
-- python311Packages.pycuda
-- python311Packages.pycuda.dist
-- python311Packages.pynvml
-- python311Packages.pynvml.dist
-- python311Packages.pyrealsense2WithCuda
-- python311Packages.pyrealsense2WithCuda.dev
-- python311Packages.theanoWithCuda
-- python311Packages.theanoWithCuda.dist
-- python312Packages.pycuda
-- python312Packages.pycuda.dist
-- python312Packages.pynvml
-- python312Packages.pynvml.dist
-- python312Packages.pyrealsense2WithCuda
-- python312Packages.pyrealsense2WithCuda.dev
-- truecrack-cuda
-- unbook
-- xgboostWithCuda
-- zapzap
-- zapzap.dist
-
-  1 package failed to build:
-
-- zeal-qt6
-
-  12 packages built:
-
-- cutter
-- python311Packages.pyqt6-webengine
-- python311Packages.pyqt6-webengine.dev
-- python311Packages.pyqt6-webengine.dist
-- qlog
-- qt6.qtwebengine (qt6Packages.qtwebengine ,yuzuPackages.qtwebengine)
-- qt6.qtwebengine.dev (qt6Packages.qtwebengine.dev ,yuzuPackages.qtwebengine.dev)
-- qutebrowser
-- qutebrowser.dist
-- retext
-- retext.dist
-- stellarium
+Merged into master as 10f6452490837b679d113241dd33df86785a8e80.

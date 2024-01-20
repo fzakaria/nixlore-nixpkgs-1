@@ -1,99 +1,53 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `jaxlibWithCuda` on 23.11 does not use CUDA
-Date: Sat, 20 Jan 2024 00:59:45 +0000
-Message-ID: <282184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cudaPackages: fix version solving (again)
+Date: Sat, 20 Jan 2024 01:00:51 +0000
+Message-ID: <282185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282185
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-When creating a dev shell with `jaxlibWithCuda` + `jax`, the resulting environment cannot use CUDA with `jax`.
+A follow up to https://github.com/NixOS/nixpkgs/pull/281806, closes https://github.com/NixOS/nixpkgs/issues/281568 (urgent!), but does not solve anything at the root really. Our version selection logic remains needlessly complex, brittle, and slow. I probably made it slower. Really, it hurts me a lot that in spite of all the effort multiple people have put into this, we're still where we are
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Create a `flake.nix`
+Ridiculously, we never even wrote a unit test for the solving part
 
-   ```nix
-   {
-     description = "Provide extra Nix packages for Machine Learning and Data Science";
-     inputs = {
-       nixpkgs.url = "github:NixOS/nixpkgs/nixos-23.11";
+CC @NixOS/cuda-maintainers @ConnorBaker
 
-       utils.url = "github:numtide/flake-utils";
-     };
-     outputs = { self, nixpkgs, ... }@inputs: inputs.utils.lib.eachSystem [
-       "x86_64-linux"
-     ] (system:
-       let pkgs = import nixpkgs {
-             inherit system;
-             config = {
-               allowUnfree = true;
-               cudaSupport = true;
-               cudaCapabilities = [ "7.5" "8.6" ];
-               cudaForwardCompat = false;
-             };
-           };
-       in rec {
-         devShells.default = pkgs.mkShell {
-           name = "jax-dev";
-           packages = [
-             (pkgs.python3.withPackages (py-pkgs: with py-pkgs; [
-               jax
-               jaxlibWithCuda
-             ]))
-           ];
-         };
-       });
-   }
-   ```
-   Note that I am using the `d2003f2223cbb8cd95134e4a0541beea215c1073` commit from nixos-23.11, which is the latest at this moment. However, I have tried the commit from a month ago and the problem was there as well.
+## Things done
 
-2. Now, run `nix develop` with the above flake.
-3. Run `python` and 
-
-   ```console
-   Python 3.11.6 (main, Oct  2 2023, 13:45:54) [GCC 12.3.0] on linux
-   Type "help", "copyright", "credits" or "license" for more information.
-   >>> import jax
-   >>> jax.devices()
-   An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
-   [CpuDevice(id=0)]
-   ```
-   Note that it reports `NVIDIA GPU` is found, but `jaxlib` does not seem to have CUDA enabled. 
-
-
-The above `flake.nix` can be found [here](https://github.com/nixvital/ml-pkgs/blob/debug/jaxWithCuda/flake.nix).
-
-### Expected behavior
-It is expected that `jax` and `jaxlib` run with CUDA and GPU appears in the device list.
-
-### Additional context
-
-I am running this on my NixOS machine with a Nvidia GPU, where nvidia-driver is properly installed. I am also an intensive `pytorch` user and it works perfectly.
-
-Also I vaguely remember such combination works correctly a few months ago.
-
-### Notify maintainers
-
-I am not particularly sure about the maintainers so I might be wrong. Based on `jax`'s commit history and meta I am goingt to @SomeoneSerge and @samuela 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.79, NixOS, 23.11 (Tapir), 23.11.20240105.c1be43e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- ~~Built~~ Eval-ed on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/282184
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282185
+base-commit: 9e98fce0c5c0ff04d0f5f577af3d03890789103f

@@ -1,27 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Amanse" <Amanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ffmpeg: some clean-up
-Date: Sat, 20 Jan 2024 19:01:16 +0000
-Message-ID: <282338.rc1460612528@nixpkgs.nixlore.dev>
-In-Reply-To: <282338.rc1460549598@nixpkgs.nixlore.dev>
-References: <282338@nixpkgs.nixlore.dev> <282338.rc1460549598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: enable wayland driver build by default
+Date: Sat, 20 Jan 2024 19:01:35 +0000
+Message-ID: <282290.c1902240809@nixpkgs.nixlore.dev>
+In-Reply-To: <282290@nixpkgs.nixlore.dev>
+References: <282290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282338#discussion_r1460612528
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282290#issuecomment-1902240809
+X-GitHub-Login: Amanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -447,57 +454,34 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (enableFeature withCuda "cuda")
->      (enableFeature withCudaLLVM "cuda-llvm")
->      (enableFeature withDav1d "libdav1d")
-> -    (enableFeature withFdkAac "libfdk-aac")
-> -    "--disable-libflite" # Force disable until a solution is found
-> +    (enableFeature withDc1394 "libdc1394")
-> +    (enableFeature withDrm "libdrm")
-> +    (enableFeature withFdkAac "libfdk-aac")# Force disable until a solution is found
+https://github.com/NixOS/nixpkgs/blob/0ca47b7e27f08b07ca5bdece3a8fe9a37a60644f/pkgs/applications/emulators/wine/base.nix#L49
 
-fixed
+Will add -wayland to pname for all packages with waylandSupport flag set, which shouldn't be the case for staging/unstable right?

@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyprland: 1.6.11 -> 1.7.0
-Date: Sat, 20 Jan 2024 02:22:20 +0000
-Message-ID: <282201.patch.6b1926a67ecf@nixpkgs.nixlore.dev>
-In-Reply-To: <282201@nixpkgs.nixlore.dev>
-References: <282201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/acme: fix assertion for renamed option
+Date: Sat, 20 Jan 2024 02:27:15 +0000
+Message-ID: <282147.merged.1705717635@nixpkgs.nixlore.dev>
+In-Reply-To: <282147@nixpkgs.nixlore.dev>
+References: <282147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282201/commits/6b1926a67ecf6de01e04bf1057db2ffaadb0d663
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282147
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/py/pyprland/package.nix b/pkgs/by-name/py/pyprland/package.nix
-index 7c65fb40dcfd..72f040a3e31e 100644
---- a/pkgs/by-name/py/pyprland/package.nix
-+++ b/pkgs/by-name/py/pyprland/package.nix
-@@ -2,7 +2,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pyprland";
--  version = "1.6.11";
-+  version = "1.7.0";
-   format = "pyproject";
- 
-   disabled = python3Packages.pythonOlder "3.10";
-@@ -10,8 +10,8 @@ python3Packages.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "hyprland-community";
-     repo = "pyprland";
--    rev = version;
--    hash = "sha256-intrvN6sPaokcY9If2GZvDaFdDFcHg4hO7LXXu0pLXU=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-xegMT8+rUMJ8mJDpMT4aLNFy4Atd1Qoe+40OxiociiE=";
-   };
- 
-   nativeBuildInputs = with python3Packages; [ poetry-core ];
+Merged into master as 62dbf4058654297e9b6f0677610a2a06afcb8a9a.

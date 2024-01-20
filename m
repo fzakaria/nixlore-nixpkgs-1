@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circleci-cli: 0.1.29658 -> 0.1.29936
-Date: Sat, 20 Jan 2024 19:25:28 +0000
-Message-ID: <282399.patch.c50512e90aeb@nixpkgs.nixlore.dev>
-In-Reply-To: <282399@nixpkgs.nixlore.dev>
-References: <282399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] miriway: unstable-2024-01-01 -> unstable-2024-01-19
+Date: Sat, 20 Jan 2024 19:26:50 +0000
+Message-ID: <282215.merged.1705778810@nixpkgs.nixlore.dev>
+In-Reply-To: <282215@nixpkgs.nixlore.dev>
+References: <282215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282399/commits/c50512e90aeb0db7a5265603af160765bb23656f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282215
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/circleci-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/circleci-cli/default.nix b/pkgs/development/tools/misc/circleci-cli/default.nix
-index b4bc5fe48d6f..6e26a71ff38d 100644
---- a/pkgs/development/tools/misc/circleci-cli/default.nix
-+++ b/pkgs/development/tools/misc/circleci-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "circleci-cli";
--  version = "0.1.29658";
-+  version = "0.1.29936";
- 
-   src = fetchFromGitHub {
-     owner = "CircleCI-Public";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-zubYAeVYddFC6J7kCjTlhNciy/X95yzEq2UyRWi2Jh8=";
-+    sha256 = "sha256-PJy2kg727ZEsEbQzR5EE8SeYfM1ZqaIbS2FZxewn5J0=";
-   };
- 
-   vendorHash = "sha256-mDpuoKOW2/PexZ/yJeQ2yzCjoKfD23J36pZ5BPDo/mg=";
+Merged into master as 1c6ebd4eab38c435781d94d2254f6ce2309663bc.

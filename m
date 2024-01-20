@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] csvkit: 1.1.1 -> 1.3.0
-Date: Sat, 20 Jan 2024 20:04:23 +0000
-Message-ID: <282340.c1902253265@nixpkgs.nixlore.dev>
-In-Reply-To: <282340@nixpkgs.nixlore.dev>
-References: <282340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md4c: 0.4.8 -> 0.5.1
+Date: Sat, 20 Jan 2024 20:04:24 +0000
+Message-ID: <282159.c1902253270@nixpkgs.nixlore.dev>
+In-Reply-To: <282159@nixpkgs.nixlore.dev>
+References: <282159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282340#issuecomment-1902253265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282159#issuecomment-1902253270
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

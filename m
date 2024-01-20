@@ -1,13 +1,13 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 01:59:24 +0000
-Message-ID: <281864.rc1460135871@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 02:03:12 +0000
+Message-ID: <281864.rc1460137596@nixpkgs.nixlore.dev>
 In-Reply-To: <281864.rc1460093616@nixpkgs.nixlore.dev>
 References: <281864@nixpkgs.nixlore.dev> <281864.rc1460093616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460135871
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460137596
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ ahoneybun ];
 > +    maintainers = with maintainers; [ ahoneybun nyanbinary ];
 
-The commit name for the bump should be ``0-unstable-2024-01-19``
+Please prefix the commit message with `cosmic-term:`, so it's in line with the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).

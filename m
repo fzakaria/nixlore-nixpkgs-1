@@ -1,68 +1,49 @@
-From: "Kristoffer Longva Eriksen" <kriloneri@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bullshit: init at 0-unstable-2018-05-28
-Date: Sat, 20 Jan 2024 21:32:53 +0000
-Message-ID: <282418.patch.feec8c5a8c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <282418@nixpkgs.nixlore.dev>
-References: <282418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rye: 0.17.0 -> 0.18.0
+Date: Sat, 20 Jan 2024 21:33:30 +0000
+Message-ID: <282419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282418/commits/feec8c5a8c1aed86f6df7b59964c9834f0824aa5
-X-GitHub-Login: krloer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282419
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bullshit/package.nix | 43 ++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/bu/bullshit/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/bu/bullshit/package.nix b/pkgs/by-name/bu/bullshit/package.nix
-new file mode 100644
-index 000000000000..64f50f1d2b30
---- /dev/null
-+++ b/pkgs/by-name/bu/bullshit/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gawk
-+, nix-update-script
-+}:
-+stdenvNoCC.mkDerivation {
-+  pname = "bullshit";
-+  version = "0-unstable-2018-05-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "fceschmidt";
-+    repo = "bullshit-arch";
-+    rev = "d65e4bbbea76bb752842c2c464154a7b417783fa";
-+    hash = "sha256-sqtQDaWtfhn9XYRsF8lVLHYb+7o9Hf7rLKsX6dw3Sh4=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm555 src/bullshit -t $out/bin
-+    install -Dm444 src/bullshit_lib $out/share/wordlists/bullshit.txt
-+    runHook postInstall
-+  '';
-+
-+  fixupPhase = ''
-+    runHook preFixup
-+    patchShebangs $out/bin/bullshit
-+    substituteInPlace $out/bin/bullshit \
-+        --replace /usr/lib/bullshit $out/share/wordlists/bullshit.txt \
-+        --replace awk '${gawk}/bin/awk'
-+    runHook postFixup
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "A nonsense phrase generator";
-+    homepage = "https://github.com/fceschmidt/bullshit-arch";
-+    license = licenses.gpl2Only;
-+    maintainers = with maintainers; [ krloer ];
-+    inherit (gawk.meta) platforms;
-+  };
-+}
+Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.18.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282419
+base-commit: 1c53ca6485bfb8333a98aee1d7695a13d648a70e

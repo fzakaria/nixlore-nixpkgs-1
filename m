@@ -1,27 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Sat, 20 Jan 2024 01:35:04 +0000
-Message-ID: <281650.rc1460122915@nixpkgs.nixlore.dev>
-In-Reply-To: <281650.rc1460004183@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev> <281650.rc1460004183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
+Date: Sat, 20 Jan 2024 01:36:33 +0000
+Message-ID: <281864.rc1460123559@nixpkgs.nixlore.dev>
+In-Reply-To: <281864.rc1460093616@nixpkgs.nixlore.dev>
+References: <281864@nixpkgs.nixlore.dev> <281864.rc1460093616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460122915
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460123559
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -71,23 +69,33 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +
-> +  # Patches only relevant for Nixpkgs
-> +  patches = [
-> +    ./main.patch
-> +    ./manage.patch
-> +    ./play.patch
-> +    ./types.patch
-> +    ./utils.patch
+>    '';
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/pop-os/cosmic-term";
+>      description = "Terminal for the COSMIC Desktop Environment";
+>      license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ ahoneybun ];
+> +    maintainers = with maintainers; [ ahoneybun nyanbinary ];
 
-@h7x4 fixed.
+separate commit,  same PR

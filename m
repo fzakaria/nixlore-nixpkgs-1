@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libhdhomerun: 20220303 -> 20231214
-Date: Sat, 20 Jan 2024 06:01:54 +0000
-Message-ID: <279861.merged.1705730514@nixpkgs.nixlore.dev>
-In-Reply-To: <279861@nixpkgs.nixlore.dev>
-References: <279861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fortran-fpm: 0.9.0 -> 0.10.0
+Date: Sat, 20 Jan 2024 06:08:33 +0000
+Message-ID: <279788.merged.1705730913@nixpkgs.nixlore.dev>
+In-Reply-To: <279788@nixpkgs.nixlore.dev>
+References: <279788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279788
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 88cf28f2dd4130e711b2b086a2fda8e0b0eda066.
+Merged into master as a2cd922c793be2f0cfc4c78dafd6f5ba1eba5aaa.

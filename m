@@ -1,58 +1,174 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] add pkgsExtraHardening package set
-Date: Sat, 20 Jan 2024 18:04:21 +0000
-Message-ID: <282387.patch.a1f94ed17882@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] [dontmerge: amended to change sha] cc-wrapper, clang: use new mechanism to selectively unsupport zerocallusedregs
+Date: Sat, 20 Jan 2024 18:04:22 +0000
+Message-ID: <282387.patch.a938efebdab2@nixpkgs.nixlore.dev>
 In-Reply-To: <282387@nixpkgs.nixlore.dev>
 References: <282387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282387/commits/a1f94ed17882370ce8e06d78c37cc921b1efda0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282387/commits/a938efebdab236cc4a17220f45cfd0b2e9b9f91c
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package set can be used to trial new hardening flags or
-enable those which are still known to cause some problems
----
- nixos/doc/manual/release-notes/rl-2405.section.md |  2 ++
- pkgs/top-level/stage.nix                          | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
+this allows a compiler derivation to provide a
+hardeningUnsupportedFlagsByTargetPlatform passthru attr
+that will be called with the targetPlatform to determine
+the unsupported hardening flags for that platform.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index b6d5f02220d9..74d47fb56604 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -214,6 +214,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+we can do this because even though a clang compiler is
+multi-target by nature, cc-wrapper effectively fixes the
+target platform at wrapping time. otherwise we'd have to
+sniff the intended target at runtime, which wouldn't
+be fun at all.
+
+the advantage of using a new attribute instead of
+allowing hardeningUnsupportedFlags to optionally be a
+function is that hardeningUnsupportedFlags retains its
+simple overriding pattern for simple cases (i.e.
+  `(prev.hardeningUnsupportedFlags or []) ++ [ "foo" ]`
+) which will continue to work as long as the bottom-most
+function of hardeningUnsupportedFlagsByTargetPlatform
+falls back to hardeningUnsupportedFlags.
+---
+ pkgs/build-support/cc-wrapper/default.nix             | 11 ++++++++++-
+ pkgs/development/compilers/llvm/15/clang/default.nix  |  7 ++++---
+ pkgs/development/compilers/llvm/16/clang/default.nix  |  7 ++++---
+ pkgs/development/compilers/llvm/17/clang/default.nix  |  7 ++++---
+ pkgs/development/compilers/llvm/git/clang/default.nix |  7 ++++---
+ 5 files changed, 26 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 59aaa41e9c17..693c6e6fcfd4 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -223,6 +223,15 @@ let
  
- - [](#opt-boot.kernel.sysctl._net.core.wmem_max_) changed from a string to an integer because of the addition of a custom merge option (taking the highest value defined to avoid conflicts between 2 services trying to set that value), just as [](#opt-boot.kernel.sysctl._net.core.rmem_max_) since 22.11.
+   defaultHardeningFlags = bintools.defaultHardeningFlags or [];
  
-+- A new top-level package set, `pkgsExtraHardening` is added. This is a set of packages built with stricter hardening flags - those that have not yet received enough testing to be applied universally, those that are more likely to cause build failures or those that have drawbacks to their use (e.g. performance or required hardware features).
++  # if cc.hardeningUnsupportedFlagsByTargetPlatform exists, this is
++  # called with the targetPlatform as an argument and
++  # cc.hardeningUnsupportedFlags is completely ignored - the function
++  # is responsible for including the constant hardeningUnsupportedFlags
++  # list however it sees fit.
++  ccHardeningUnsupportedFlags = if cc ? hardeningUnsupportedFlagsByTargetPlatform
++    then cc.hardeningUnsupportedFlagsByTargetPlatform targetPlatform
++    else (cc.hardeningUnsupportedFlags or []);
 +
- - `services.zfs.zed.enableMail` now uses the global `sendmail` wrapper defined by an email module
-   (such as msmtp or Postfix). It no longer requires using a special ZFS build with email support.
+   darwinPlatformForCC = optionalString stdenv.targetPlatform.isDarwin (
+     if (targetPlatform.darwinPlatform == "macos" && isGNU) then "macosx"
+     else targetPlatform.darwinPlatform
+@@ -584,7 +593,7 @@ stdenv.mkDerivation {
+     ## Hardening support
+     ##
+     + ''
+-      export hardening_unsupported_flags="${builtins.concatStringsSep " " (cc.hardeningUnsupportedFlags or [])}"
++      export hardening_unsupported_flags="${builtins.concatStringsSep " " ccHardeningUnsupportedFlags}"
+     ''
  
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 1cc05167cee8..cbf0f585fe41 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -276,6 +276,19 @@ let
-         gcc.abi = "elfv2";
-       };
-     });
-+
-+    pkgsExtraHardening = nixpkgsFun {
-+      overlays = [
-+        (self': super': {
-+          pkgsExtraHardening = super';
-+          stdenv = super'.withDefaultHardeningFlags (
-+            super'.stdenv.cc.defaultHardeningFlags ++ [
-+              "zerocallusedregs"
-+            ]
-+          ) super'.stdenv;
-+        })
-+      ] ++ overlays;
-+    };
-   };
+     # Machine flags. These are necessary to support
+diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+index 8c19956a0bfe..9ec15a393004 100644
+--- a/pkgs/development/compilers/llvm/15/clang/default.nix
++++ b/pkgs/development/compilers/llvm/15/clang/default.nix
+@@ -7,7 +7,7 @@
+ }:
  
-   # The complete chain of package set builders, applied from top to bottom.
+ let
+-  self = stdenv.mkDerivation (rec {
++  self = stdenv.mkDerivation (finalAttrs: rec {
+     pname = "clang";
+     inherit version;
+ 
+@@ -99,9 +99,10 @@ let
+       isClang = true;
+       hardeningUnsupportedFlags = [
+         "fortify3"
+-        # supported on x86_64/aarch64 only
+-        "zerocallusedregs"
+       ];
++      hardeningUnsupportedFlagsByTargetPlatform = targetPlatform:
++        lib.optional (!(targetPlatform.isx86_64 || targetPlatform.isAarch64)) "zerocallusedregs"
++        ++ (finalAttrs.passthru.hardeningUnsupportedFlags or []);
+     };
+ 
+     meta = llvm_meta // {
+diff --git a/pkgs/development/compilers/llvm/16/clang/default.nix b/pkgs/development/compilers/llvm/16/clang/default.nix
+index 4e260906a2c5..43c497b92761 100644
+--- a/pkgs/development/compilers/llvm/16/clang/default.nix
++++ b/pkgs/development/compilers/llvm/16/clang/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  self = stdenv.mkDerivation (rec {
++  self = stdenv.mkDerivation (finalAttrs: rec {
+     pname = "clang";
+     inherit version;
+ 
+@@ -93,9 +93,10 @@ let
+       isClang = true;
+       hardeningUnsupportedFlags = [
+         "fortify3"
+-        # supported on x86_64/aarch64 only
+-        "zerocallusedregs"
+       ];
++      hardeningUnsupportedFlagsByTargetPlatform = targetPlatform:
++        lib.optional (!(targetPlatform.isx86_64 || targetPlatform.isAarch64)) "zerocallusedregs"
++        ++ (finalAttrs.passthru.hardeningUnsupportedFlags or []);
+     };
+ 
+     meta = llvm_meta // {
+diff --git a/pkgs/development/compilers/llvm/17/clang/default.nix b/pkgs/development/compilers/llvm/17/clang/default.nix
+index 7b530e009de2..f2f114233c28 100644
+--- a/pkgs/development/compilers/llvm/17/clang/default.nix
++++ b/pkgs/development/compilers/llvm/17/clang/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  self = stdenv.mkDerivation (rec {
++  self = stdenv.mkDerivation (finalAttrs: rec {
+     pname = "clang";
+     inherit version;
+ 
+@@ -97,9 +97,10 @@ let
+       isClang = true;
+       hardeningUnsupportedFlags = [
+         "fortify3"
+-        # supported on x86_64/aarch64 only
+-        "zerocallusedregs"
+       ];
++      hardeningUnsupportedFlagsByTargetPlatform = targetPlatform:
++        lib.optional (!(targetPlatform.isx86_64 || targetPlatform.isAarch64)) "zerocallusedregs"
++        ++ (finalAttrs.passthru.hardeningUnsupportedFlags or []);
+     };
+ 
+     meta = llvm_meta // {
+diff --git a/pkgs/development/compilers/llvm/git/clang/default.nix b/pkgs/development/compilers/llvm/git/clang/default.nix
+index b8e5c4eb5910..7d0dc964a9e4 100644
+--- a/pkgs/development/compilers/llvm/git/clang/default.nix
++++ b/pkgs/development/compilers/llvm/git/clang/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ 
+ let
+-  self = stdenv.mkDerivation (rec {
++  self = stdenv.mkDerivation (finalAttrs: rec {
+     pname = "clang";
+     inherit version;
+ 
+@@ -97,9 +97,10 @@ let
+       isClang = true;
+       hardeningUnsupportedFlags = [
+         "fortify3"
+-        # supported on x86_64/aarch64 only
+-        "zerocallusedregs"
+       ];
++      hardeningUnsupportedFlagsByTargetPlatform = targetPlatform:
++        lib.optional (!(targetPlatform.isx86_64 || targetPlatform.isAarch64)) "zerocallusedregs"
++        ++ (finalAttrs.passthru.hardeningUnsupportedFlags or []);
+     };
+ 
+     meta = llvm_meta // {

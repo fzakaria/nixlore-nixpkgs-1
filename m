@@ -1,27 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] config.services.fwknopd: new service
-Date: Sat, 20 Jan 2024 14:48:45 +0000
-Message-ID: <281877.rc1460479372@nixpkgs.nixlore.dev>
-In-Reply-To: <281877.rc1458352596@nixpkgs.nixlore.dev>
-References: <281877@nixpkgs.nixlore.dev> <281877.rc1458352596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luksroot: add a boot.initrd.luks.devices.DEV.cryptsetupOpenExtraArgs option passthrough
+Date: Sat, 20 Jan 2024 14:51:30 +0000
+Message-ID: <281880.c1902119201@nixpkgs.nixlore.dev>
+In-Reply-To: <281880@nixpkgs.nixlore.dev>
+References: <281880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281877#discussion_r1460479372
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281880#issuecomment-1902119201
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fwknopd.nix b/nixos/modules/services/security/fwknopd.nix
-> @@ -0,0 +1,287 @@
-> [...]
-> +        User = "fwknopd";
-> +        Group = "fwknopd";
-> +        UMask = 0077;
-> +        StateDirectory = "fwknopd";
-> +        StateDirectoryMode = "700";
-> +        AmbientCapabilities = "CAP_NET_RAW CAP_NET_ADMIN";
-> +        Restart = "on-failure";
-> +        ExecStart = pkgs.writeShellScript "fwknopd-start.sh"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-@h7x4, wow, that's really cool, thanks!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3303

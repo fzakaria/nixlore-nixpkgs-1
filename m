@@ -1,17 +1,31 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
-Date: Sat, 20 Jan 2024 11:31:04 +0000
-Message-ID: <281183.c1902071325@nixpkgs.nixlore.dev>
-In-Reply-To: <281183@nixpkgs.nixlore.dev>
-References: <281183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.environs: 10.1.0 -> 10.3.0
+Date: Sat, 20 Jan 2024 11:39:00 +0000
+Message-ID: <281510.c1902072686@nixpkgs.nixlore.dev>
+In-Reply-To: <281510@nixpkgs.nixlore.dev>
+References: <281510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1902071325
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281510#issuecomment-1902072686
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I disabled the python pytests and the CLI does build and the self-test works
+Result of `nixpkgs-review pr 281510` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@AkechiShiro did you just disable the pytests of `azure-cli-core`?
+  2 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+
+  8 packages built:
+
+- ansible-doctor
+- ansible-doctor.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist

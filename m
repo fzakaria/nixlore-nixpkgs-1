@@ -1,19 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
-Date: Sat, 20 Jan 2024 22:11:50 +0000
-Message-ID: <281657.r1834736740@nixpkgs.nixlore.dev>
-In-Reply-To: <281657@nixpkgs.nixlore.dev>
-References: <281657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
+Date: Sat, 20 Jan 2024 22:21:39 +0000
+Message-ID: <281864.c1902278745@nixpkgs.nixlore.dev>
+In-Reply-To: <281864@nixpkgs.nixlore.dev>
+References: <281864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657#pullrequestreview-1834736740
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#issuecomment-1902278745
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally on both aarch64-darwin and x86_64-linux.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+(I was wrong, I didn't realize the convention changed, sorry for the noise!)

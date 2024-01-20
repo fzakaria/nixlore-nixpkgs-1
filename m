@@ -1,15 +1,15 @@
-From: "Morgenkaff" <Morgenkaff@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Merge branch 'nanonote' of github.com:Morgenkaff/nixpkgs into nanonote
-Date: Sat, 20 Jan 2024 11:21:37 +0000
-Message-ID: <282307.patch.3a7aed6d6740@nixpkgs.nixlore.dev>
-In-Reply-To: <282307@nixpkgs.nixlore.dev>
-References: <282307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.pip-api: 0.0.30 -> 0.0.31
+Date: Sat, 20 Jan 2024 11:21:48 +0000
+Message-ID: <282297.c1902069485@nixpkgs.nixlore.dev>
+In-Reply-To: <282297@nixpkgs.nixlore.dev>
+References: <282297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282307/commits/3a7aed6d674088ea226db9270b81604d34983620
-X-GitHub-Login: Morgenkaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282297#issuecomment-1902069485
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3a7aed6d674088ea226db9270b81604d34983620 is a merge and has no patch of its own.]
+`openstep-plist` is already broken.

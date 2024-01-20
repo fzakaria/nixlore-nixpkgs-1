@@ -1,54 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.pylint-plugin-utils: refactor
-Date: Sat, 20 Jan 2024 16:38:19 +0000
-Message-ID: <282373.patch.814f85740eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.pylint-plugin-utils: 0.7 -> 0.8.2
+Date: Sat, 20 Jan 2024 16:38:20 +0000
+Message-ID: <282373.patch.4b2a66591c2c@nixpkgs.nixlore.dev>
 In-Reply-To: <282373@nixpkgs.nixlore.dev>
 References: <282373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373/commits/814f85740eba8d7f1e480028f9abba83c76e8bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373/commits/4b2a66591c2c17ea47a447a1f7c4d4e39dc4ade5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/PyCQA/pylint-plugin-utils/compare/refs/tags/0.7...0.8.2
 ---
- .../python-modules/pylint-plugin-utils/default.nix    | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../python-modules/pylint-plugin-utils/default.nix        | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pylint-plugin-utils/default.nix b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
-index a8cff3800960..25cc23e95472 100644
+index 25cc23e95472..cdc29eb19621 100644
 --- a/pkgs/development/python-modules/pylint-plugin-utils/default.nix
 +++ b/pkgs/development/python-modules/pylint-plugin-utils/default.nix
-@@ -4,23 +4,28 @@
+@@ -1,16 +1,16 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, poetry-core
  , pylint
  , pytestCheckHook
  , pythonOlder
-+, setuptools
+-, setuptools
  , toml
  }:
  
  buildPythonPackage rec {
    pname = "pylint-plugin-utils";
-   version = "0.7";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "0.7";
++  version = "0.8.2";
+   pyproject = true;
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
+@@ -19,11 +19,11 @@ buildPythonPackage rec {
      owner = "PyCQA";
--    repo = pname;
--    rev = version;
-+    repo = "pylint-plugin-utils";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-uDsSSUWdlzuQz6umoYLbIotOYNEnLQu041ZZVMRd2ww=";
+     repo = "pylint-plugin-utils";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-uDsSSUWdlzuQz6umoYLbIotOYNEnLQu041ZZVMRd2ww=";
++    hash = "sha256-xuPU1txfB+6+zJjtlfvNA950S5n7/PWPPFn1F3RtvCc=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
+   nativeBuildInputs = [
+-    setuptools
++    poetry-core
+   ];
+ 
    propagatedBuildInputs = [
-     pylint
-     toml

@@ -1,16 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: 29.1 -> 29.2
-Date: Sat, 20 Jan 2024 07:36:28 +0000
-Message-ID: <281789.c1901866501@nixpkgs.nixlore.dev>
-In-Reply-To: <281789@nixpkgs.nixlore.dev>
-References: <281789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.boto3-stubs: 1.34.20 -> 1.34.21
+Date: Sat, 20 Jan 2024 07:51:47 +0000
+Message-ID: <281725.c1901888616@nixpkgs.nixlore.dev>
+In-Reply-To: <281725@nixpkgs.nixlore.dev>
+References: <281725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281789#issuecomment-1901866501
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281725#issuecomment-1901888616
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #282259
+Result of `nixpkgs-review pr 281725` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

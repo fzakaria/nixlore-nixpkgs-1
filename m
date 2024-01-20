@@ -1,39 +1,34 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fceux: 2.6.5 -> 2.6.6
-Date: Sat, 20 Jan 2024 21:57:47 +0000
-Message-ID: <282424.patch.0326813598f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] fceux: unpin lua and stdenv
+Date: Sat, 20 Jan 2024 21:57:48 +0000
+Message-ID: <282424.patch.6033d9e54d97@nixpkgs.nixlore.dev>
 In-Reply-To: <282424@nixpkgs.nixlore.dev>
 References: <282424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282424/commits/0326813598f5fa314ca947f0fff7b33d7945eaaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282424/commits/6033d9e54d97c6b3edaed3f8e004bb9beecc5503
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Fritz Mahnke <fritz@mahnke.tech>
 ---
- pkgs/applications/emulators/fceux/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/emulators/fceux/default.nix b/pkgs/applications/emulators/fceux/default.nix
-index 0a6a23d83204..1f90ede2b67e 100644
---- a/pkgs/applications/emulators/fceux/default.nix
-+++ b/pkgs/applications/emulators/fceux/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2db85a2a4b3f..2c0a490cad38 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2698,10 +2698,7 @@ with pkgs;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fceux";
--  version = "2.6.5";
-+  version = "2.6.6";
+   emulationstation = callPackage ../applications/emulators/emulationstation { };
  
-   src = fetchFromGitHub {
-     owner = "TASEmulators";
-     repo = "fceux";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sY7UyslRPeLw8IDDhx0VObNCUTy3k16Xx3aGBJjxNAk=";
-+    hash = "sha256-Wp23oLapMqQtL2DCkm2xX1vodtEr/XNSOErf3nrFRQs=";
-   };
+-  fceux = libsForQt5.callPackage ../applications/emulators/fceux {
+-    lua = lua5_1;
+-    stdenv = gcc12Stdenv;
+-  };
++  fceux = libsForQt5.callPackage ../applications/emulators/fceux { };
  
-   nativeBuildInputs = [
+   firebird-emu = libsForQt5.callPackage ../applications/emulators/firebird-emu { };
+ 

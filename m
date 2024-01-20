@@ -1,94 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.pylint-django: refactor
-Date: Sat, 20 Jan 2024 16:38:21 +0000
-Message-ID: <282373.patch.de6d7c3774d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.mypy-boto3-builder: refactor
+Date: Sat, 20 Jan 2024 16:38:22 +0000
+Message-ID: <282373.patch.8406235c376d@nixpkgs.nixlore.dev>
 In-Reply-To: <282373@nixpkgs.nixlore.dev>
 References: <282373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373/commits/de6d7c3774d44bdf3413d0e0df4856437a0adf63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373/commits/8406235c376d1fe30557227acda8bb92351be630
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable failing tests
 ---
- .../python-modules/pylint-django/default.nix  | 28 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 7 deletions(-)
+ .../python-modules/mypy-boto3-builder/default.nix           | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index d12e7268a24f..d3f22e8532ef 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -1,8 +1,11 @@
- { lib
- , buildPythonPackage
- , django
-+, django-tables2
-+, django-tastypie
- , factory-boy
- , fetchFromGitHub
-+, poetry-core
- , pylint-plugin-utils
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index d63e6f9791e5..273da11049ad 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -9,17 +9,19 @@
+ , md-toc
+ , mdformat
+ , newversion
++, pip
+ , poetry-core
+ , pyparsing
  , pytestCheckHook
  , pythonOlder
-@@ -11,33 +14,43 @@
+ , setuptools
++, typing-extensions
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pylint-django";
-   version = "2.5.4";
--  format = "setuptools";
+   pname = "mypy-boto3-builder";
+   version = "7.21.0";
+-  format = "pyproject";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.10";
  
-   src = fetchFromGitHub {
-     owner = "PyCQA";
--    repo = pname;
-+    repo = "pylint-django";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-MNgu3LvFoohXA+JzUiHIaYFw0ssEe+H5T8Ea56LcGuI=";
-   };
- 
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-   propagatedBuildInputs = [
--    django
-     pylint-plugin-utils
+@@ -43,8 +45,10 @@ buildPythonPackage rec {
+     md-toc
+     mdformat
+     newversion
++    pip
+     pyparsing
+     setuptools
++    typing-extensions
    ];
  
-+  passthru.optional-dependencies = {
-+    with_django = [
-+      django
-+    ];
-+  };
-+
    nativeCheckInputs = [
-+    django-tables2
-+    django-tastypie
-     factory-boy
-     pytestCheckHook
-   ];
- 
-   disabledTests = [
--    # AttributeError, AssertionError
--    "external_django_tables2_noerror_meta_class"
--    "external_tastypie_noerror_foreign_key"
-+    # AttributeError: module 'pylint.interfaces' has no attribute 'IAstroidChecker'
-+    "test_migrations_plugin"
-     "func_noerror_model_unicode_lambda"
--    "0001_noerror_initial"
-+    "test_linter_should_be_pickleable_with_pylint_django_plugin_installed"
-   ];
- 
-   pythonImportsCheck = [
-@@ -47,6 +60,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Pylint plugin to analyze Django applications";
-     homepage = "https://github.com/PyCQA/pylint-django";
-+    changelog = "https://github.com/pylint-dev/pylint-django/releases/tag/v${version}";
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ kamadorueda ];
-   };

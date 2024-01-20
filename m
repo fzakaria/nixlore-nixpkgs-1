@@ -1,41 +1,57 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Sat, 20 Jan 2024 00:21:37 +0000
-Message-ID: <282148.c1901407584@nixpkgs.nixlore.dev>
-In-Reply-To: <282148@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/emacs: drop custom emacsclient desktop file
+Date: Sat, 20 Jan 2024 00:24:14 +0000
+Message-ID: <282174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#issuecomment-1901407584
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282174
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fails on aarch64-linux
+This custom emacsclient desktop file was added[1] to Nixpkgs when the upstream did not provide one.
 
-lets wait to see what ofborg says
+Since an emacsclient desktop file is provided[2] by the upstream now, we should remove our custom one from Nixpkgs to reduce maintenance burden[3].
 
-```
-error: builder for '/nix/store/bdprlbn73s77gdgs7vj67yk8jsf6p0dm-ibus-mozc-2.29.5268.102.drv' failed with exit code 1;
-       last 10 log lines:
-       > Analyzing: target //:package (53 packages loaded, 302 targets configured)
-       > Analyzing: target //:package (60 packages loaded, 302 targets configured)
-       > Analyzing: target //:package (60 packages loaded, 302 targets configured)
-       > Analyzing: target //:package (62 packages loaded, 330 targets configured)
-       > ERROR: /build/source/src/renderer/qt/BUILD.bazel:77:12: no such target '@qt_linux//:libexec/moc': target 'libexec/moc' not declared in package '' defined by /build/output/external/qt_linux/BUILD.bazel (Tip: use `query "@qt_linux//:*"` to see all the targets in that package) and referenced by '//renderer/qt:moc_qt_server'
-       > ERROR: Analysis of target '//:package' failed; build aborted:
-       > INFO: Elapsed time: 50.344s
-       > INFO: 0 processes.
-       > FAILED: Build did NOT complete successfully (76 packages loaded, 338 targets configured)
-       > 
-       For full logs, run 'nix log /nix/store/bdprlbn73s77gdgs7vj67yk8jsf6p0dm-ibus-mozc-2.29.5268.102.drv'.
-error: 1 dependencies of derivation '/nix/store/pwb7wpimd1nm1kw033ivdsqv9aqap4yp-emacs-mozc-20231026.1200.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vkq89abp9xz5h97q3vc5sa50laxy7800-emacs-ac-mozc-20150227.1619.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/pqcxvvg2d7mc00aq5005jc65ihw3rgps-emacs-mozc-cand-posframe-20200208.750.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cqyjrr3nm21hbbi29fawfl9ggl8kyis2-emacs-mozc-im-20160412.22.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/fk5g6amj840ypn6hy2abr6p7imkc9yqp-emacs-mozc-popup-20150224.34.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/k80nhknrvp3m02g3q56bfjkjwpymz35f-emacs-mozc-temp-20160228.840.drv' failed to build
-error: 7 dependencies of derivation '/nix/store/2plqh6680r15fcd1pfbspx2284f3vavm-review-shell.drv' failed to build
+Fixes https://github.com/NixOS/nixpkgs/issues/245533
 
-```
+[1]: https://github.com/NixOS/nixpkgs/pull/35896
+[2]: https://git.savannah.gnu.org/cgit/emacs.git/commit/etc/emacsclient.desktop?id=1a845a672dc73c8e98e6cb9bb734616e168e60ba
+[3]: https://git.savannah.gnu.org/cgit/emacs.git/commit/etc/emacsclient.desktop?id=1500e4b4329d4d3d0141263230d74e1b314373b1
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282174
+base-commit: 85acf99ad1726d55c07c3d9f19909b30a961b8e4

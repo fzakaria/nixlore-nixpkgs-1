@@ -1,15 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 23:14:33 +0000
-Message-ID: <281864.merged.1705792473@nixpkgs.nixlore.dev>
-In-Reply-To: <281864@nixpkgs.nixlore.dev>
-References: <281864@nixpkgs.nixlore.dev>
+Subject: Re: Package jetbrains.idea-community installs wrong version
+Date: Sat, 20 Jan 2024 23:26:40 +0000
+Message-ID: <281648.c1902389578@nixpkgs.nixlore.dev>
+In-Reply-To: <281648@nixpkgs.nixlore.dev>
+References: <281648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281648#issuecomment-1902389578
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdf9d399c6360f1ed3cebfbebe61e165640ab321.
+@cornerman try
+
+```
+nix-shell -p  jetbrains.idea-community -I nixpkgs=https://github.com/nixos/nixpkgs/archive/nixpkgs-unstable.tar.gz
+this path will be fetched (360.78 MiB download, 1644.39 MiB unpacked):
+  /nix/store/gq5ygqf5rafaaxm9jz511s0h3may4mgf-idea-community-2023.3.2
+copying path '/nix/store/gq5ygqf5rafaaxm9jz511s0h3may4mgf-idea-community-2023.3.2' from 'https://cache.nixos.org'..
+
+```

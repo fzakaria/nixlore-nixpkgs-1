@@ -1,27 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Sat, 20 Jan 2024 00:08:22 +0000
-Message-ID: <282148.rc1460035455@nixpkgs.nixlore.dev>
-In-Reply-To: <282148.patch.efa2193ff08c@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev> <282148.patch.efa2193ff08c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: 0.31.0 -> 0.32.0
+Date: Sat, 20 Jan 2024 00:09:32 +0000
+Message-ID: <282171.c1901374335@nixpkgs.nixlore.dev>
+In-Reply-To: <282171@nixpkgs.nixlore.dev>
+References: <282171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1460035455
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282171#issuecomment-1901374335
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-> @@ -1,89 +1,62 @@
-> [...]
-> -    install -D -m 755 out_linux/Release/mozc_emacs_helper   $out/lib/mozc/mozc_emacs_helper
-> +  preConfigure = ''
-> +    cd src
-> +  '';
->  
-> -    runHook postInstall
-> +  buildAttrs.installPhase = ''
-> +    unzip bazel-bin/unix/mozc.zip -x "tmp/*" -d /
+Result of `nixpkgs-review pr 282171` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-we should run preInstall and postInstall hooks
+  4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

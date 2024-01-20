@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hilbish: 2.1.2 -> 2.2.1
-Date: Sat, 20 Jan 2024 09:15:31 +0000
-Message-ID: <279295.merged.1705742131@nixpkgs.nixlore.dev>
-In-Reply-To: <279295@nixpkgs.nixlore.dev>
-References: <279295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkcord4: 0.0.16-1 -> 0.0.17
+Date: Sat, 20 Jan 2024 09:16:40 +0000
+Message-ID: <279277.merged.1705742200@nixpkgs.nixlore.dev>
+In-Reply-To: <279277@nixpkgs.nixlore.dev>
+References: <279277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279277
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80a0e4fc6fd1c87ce6861fafb24bf46a552a47dd.
+Merged into master as 91386cd0dd977d4b53da3e6d63ea6a8001e1e634.

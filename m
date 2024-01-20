@@ -1,54 +1,48 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: SPAdes
-Date: Sat, 20 Jan 2024 16:33:32 +0000
-Message-ID: <282372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python311Packages.pylint-plugin-utils: 0.7 -> 0.8.2, python311Packages.pylint-django: refactor
+Date: Sat, 20 Jan 2024 16:38:18 +0000
+Message-ID: <282373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282372
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+Fix builds (https://hydra.nixos.org/build/246593226, https://hydra.nixos.org/build/246520900)
 
-Steps to reproduce the behavior:
-1. nix build .#SPAdes
+## Things done
 
-### Build log
-```
-/build/SPAdes-3.15.5/src/common/sequence/nucl.hpp: In function 'char nucl(char)':
-/build/SPAdes-3.15.5/src/common/sequence/nucl.hpp:107:15: error: 'uint32_t' does not name a type
-  107 |         const uint32_t nucl_map = 'A' + ('C' << 8) + ('G' << 16) + ('T' << 24);
-      |               ^~~~~~~~
-```
-Log file: [SPAdes.txt](https://github.com/NixOS/nixpkgs/files/13998590/SPAdes.txt)
-
-### Additional context
-
-* https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/science/biology/spades/default.nix
-* http://cab.spbu.ru/software/spades/
-
-* I've opened issue to reference when marking this broken. I don't use this software.
-
-### Notify maintainers
-
-@bzizou
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.72, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `""`
- - channels(intj): `""`
- - nixpkgs: `/etc/nix/channels/nixpkgs`
-```
-# PR for fixing issue (Thanks to wegank!)
-
-https://github.com/NixOS/nixpkgs/pull/282374
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/282372
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282373
+base-commit: f1557a2d2c2c3cb59b6cdb5ff36b60be19a8832c

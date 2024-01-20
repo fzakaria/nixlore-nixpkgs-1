@@ -1,51 +1,88 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pam: replace deprecated lastlog with lastlog2
-Date: Sat, 20 Jan 2024 13:40:37 +0000
-Message-ID: <282337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pam_lastlog2: init at 1.2.0
+Date: Sat, 20 Jan 2024 13:40:38 +0000
+Message-ID: <282337.patch.4ec22c7d6a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <282337@nixpkgs.nixlore.dev>
+References: <282337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282337/commits/4ec22c7d6a3db5f273f520e0df2bb9c4c88437e6
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As of pam 1.5.3, lastlog is considered deprecated (see also #267447 and #281182). This PR attempts to introduce `pam_lastlog2` and switch the configuration over. Tested full functionality.
-
-cc @trofi
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pa/pam_lastlog2/package.nix | 63 ++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/pa/pam_lastlog2/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282337
-base-commit: 8b397b2bfbf45b4d5a7ddfefe94050ce7e4a996d
+diff --git a/pkgs/by-name/pa/pam_lastlog2/package.nix b/pkgs/by-name/pa/pam_lastlog2/package.nix
+new file mode 100644
+index 000000000000..c618f82463e0
+--- /dev/null
++++ b/pkgs/by-name/pa/pam_lastlog2/package.nix
+@@ -0,0 +1,63 @@
++{ lib
++, nixosTests
++, stdenv
++, fetchFromGitHub
++, meson
++, ninja
++, pkg-config
++, pam
++, sqlite
++, libxslt
++, docbook5
++, docbook_xsl
++, docbook_xsl_ns
++, coreutils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "pam_lastlog2";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "thkukuk";
++    repo = "lastlog2";
++    rev = "v${version}";
++    sha256 = "2qGRV5ihJAdg/pfKHSvR57iEAAw0r39FbTmS3w47kcs=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    pkg-config
++    ninja
++    libxslt
++    docbook5
++    docbook_xsl
++    docbook_xsl_ns
++  ];
++
++  buildInputs = [
++    pam
++    sqlite
++   ];
++
++  mesonFlags = [
++    "--prefix=${placeholder "out"}"
++    "-Drootprefix=${placeholder "out"}"
++    "-Dpamlibdir=${placeholder "out"}/lib/security"
++    "-Dman=true"
++  ];
++
++  postInstall = ''
++    substituteInPlace $out/lib/systemd/system/lastlog2-import.service \
++      --replace /usr/bin/lastlog2 $out/bin/lastlog2 \
++      --replace /usr/bin/mv ${coreutils}/bin/mv
++  '';
++
++  meta = with lib; {
++    description = "Y2038 safe version of lastlog";
++    homepage = "https://github.com/thkukuk/lastlog2";
++    changelog = "https://github.com/thkukuk/lastlog2/releases/tag/v${version}";
++    license = licenses.bsd2;
++    platforms = platforms.linux;
++  };
++}

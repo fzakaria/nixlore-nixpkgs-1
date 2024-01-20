@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miriway: unstable-2024-01-01 -> unstable-2024-01-19
-Date: Sat, 20 Jan 2024 04:10:09 +0000
-Message-ID: <282215.patch.189c1648cd79@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/miriway: fix alacritty xwayland test
+Date: Sat, 20 Jan 2024 04:10:10 +0000
+Message-ID: <282215.patch.122738871b41@nixpkgs.nixlore.dev>
 In-Reply-To: <282215@nixpkgs.nixlore.dev>
 References: <282215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282215/commits/189c1648cd79403ffca2ca00e2ff959d34d56061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282215/commits/122738871b4182cf072bcb1f6f2f622af4dd8e66
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/miriway/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/miriway.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/miriway/default.nix b/pkgs/applications/window-managers/miriway/default.nix
-index 0de1f2a94d84..1c4ac6d778b9 100644
---- a/pkgs/applications/window-managers/miriway/default.nix
-+++ b/pkgs/applications/window-managers/miriway/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/nixos/tests/miriway.nix b/nixos/tests/miriway.nix
+index f12c4d5ecc41..a0987d9fc41b 100644
+--- a/nixos/tests/miriway.nix
++++ b/nixos/tests/miriway.nix
+@@ -31,7 +31,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+         enable-x11=
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "miriway";
--  version = "unstable-2024-01-01";
-+  version = "unstable-2024-01-19";
+         ctrl-alt=t:foot --maximized
+-        ctrl-alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY=invalid alacritty --option window.startup_mode=maximized
++        ctrl-alt=a:env WINIT_UNIX_BACKEND=x11 WAYLAND_DISPLAY= alacritty --option window.startup_mode=\"maximized\"
  
-   src = fetchFromGitHub {
-     owner = "Miriway";
-     repo = "Miriway";
--    rev = "58fac84a9c3a049d2e71ffc125e157a906897aa8";
--    hash = "sha256-Tx+BWaiFHJ54K2eHbHVnkePV+YIktGFWbs/rLoNINPY=";
-+    rev = "f07e593576cd5f8cddbad9c35e1fbfdfcb8e7de9";
-+    hash = "sha256-KIsgaf18UM9fg5ULy7MO4pFIXSpdDoPuEuRcsqnAcJ0=";
-   };
+         shell-component=dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY
  
-   strictDeps = true;

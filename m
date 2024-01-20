@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bkcrack: 1.5.0 -> 1.6.0
-Date: Sat, 20 Jan 2024 09:48:14 +0000
-Message-ID: <278697.merged.1705744094@nixpkgs.nixlore.dev>
-In-Reply-To: <278697@nixpkgs.nixlore.dev>
-References: <278697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
+Date: Sat, 20 Jan 2024 13:17:27 +0000
+Message-ID: <278984.r1834674759@nixpkgs.nixlore.dev>
+In-Reply-To: <278984@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278697
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#pullrequestreview-1834674759
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe3e044942476a70e8979207de0d95b77ae961e8.
+Changes requested.
+
+I am going to approve once the commits follow the nixpkgs conventions. Try `git rebase -i` or `lazygit` for that.

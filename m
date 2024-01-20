@@ -1,24 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/suwayomi-server: init at 0.7.0
-Date: Sat, 20 Jan 2024 15:59:15 +0000
-Message-ID: <281871.c1902152482@nixpkgs.nixlore.dev>
-In-Reply-To: <281871@nixpkgs.nixlore.dev>
-References: <281871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foxotron: fix build due to deprecated C stdint import in vendored dependency
+Date: Sat, 20 Jan 2024 16:07:27 +0000
+Message-ID: <281918.c1902163567@nixpkgs.nixlore.dev>
+In-Reply-To: <281918@nixpkgs.nixlore.dev>
+References: <281918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281871#issuecomment-1902152482
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281918#issuecomment-1902163567
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+```
+[ 32%] Building CXX object externals/assimp/code/CMakeFiles/assimp.dir/AssetLib/LWO/LWOLoader.cpp.o
+/tmp/nix-build-foxotron-2023-07-16.drv-0/source/externals/assimp/code/AssetLib/LWO/LWOLoader.cpp:289:31: error: variable 'p' set but not used [-Werror,-Wunused-but-set-variable]
+            for (unsigned int p = 0, j = 0; j < mSurfaces->size(); ++j) {
+                              ^
+1 error generated.
+```
+I think chasing down a patch for every warning in this old assimp doesn't make sense…There's like 8 more afterwards. Let's just drop the second patch and instead do:
+```nix
+  postPatch = ''
+    substituteInPlace CMakeLists.txt \
+      --replace "set(CMAKE_OSX_ARCHITECTURES x86_64)" ""
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-281871-to-release-23.11 origin/release-23.11
-cd .worktree/backport-281871-to-release-23.11
-git switch --create backport-281871-to-release-23.11
-git cherry-pick -x 0f91d9064b81379c9214e1f1582b5c1a1b6629e6 b7fa63b42b41b825e50757c68101a328ea157f2f 4133bb1bb0824e59a35b349c7be9f4994aaa30c1 279057b7791a051f520ff0e78aab001333bb1626 d32bb1112910e08ed4f0b56550ba16fc3208f8f5
+    # Outdated vendored assimp, many warnings with newer compilers, too old for CMake option to control this
+    substituteInPlace externals/assimp/code/CMakeLists.txt \
+      --replace 'TARGET_COMPILE_OPTIONS(assimp PRIVATE -Werror)' ""
+  '';
 ```

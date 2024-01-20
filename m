@@ -1,23 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq 0.10.3 does not launch
-Date: Sat, 20 Jan 2024 21:54:26 +0000
-Message-ID: <281531.c1902273867@nixpkgs.nixlore.dev>
-In-Reply-To: <281531@nixpkgs.nixlore.dev>
-References: <281531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: add new dependencies for bundled enterprise modules
+Date: Sat, 20 Jan 2024 22:59:14 +0000
+Message-ID: <281440.merged.1705791554@nixpkgs.nixlore.dev>
+In-Reply-To: <281440@nixpkgs.nixlore.dev>
+References: <281440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281531#issuecomment-1902273867
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281440
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a new version in master. You can test with:
-
-`nix-shell -p logseq -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/master.tar.gz`
-
-Please also test the official AppImage from https://logseq.com/downloads
-
-`appimage-run Logseq-linux-x64-0.10.5.AppImage`
-
-If it's an issue with the official AppImage as well, report also upstream (if no report exist).
+Merged into master as ba5b895db511528f1e4bbf47865f3cc2d315b9eb.

@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "colin-heffernan" <colin-heffernan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.async-upnp-client: 0.38.0 -> 0.38.1
-Date: Sat, 20 Jan 2024 08:02:03 +0000
-Message-ID: <282255.c1901904820@nixpkgs.nixlore.dev>
-In-Reply-To: <282255@nixpkgs.nixlore.dev>
-References: <282255@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_`obs-studio-plugins.obs-livesplit-one`_0.2.?= =?utf-8?q?0_=E2=86=92_0.3.4?=
+Date: Sat, 20 Jan 2024 08:02:15 +0000
+Message-ID: <282261.c1901905127@nixpkgs.nixlore.dev>
+In-Reply-To: <282261@nixpkgs.nixlore.dev>
+References: <282261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282255#issuecomment-1901904820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282261#issuecomment-1901905127
+X-GitHub-Login: colin-heffernan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282255` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.async-upnp-client
-- python311Packages.async-upnp-client.dist
-- python311Packages.openhomedevice
-- python311Packages.openhomedevice.dist
-- python311Packages.python-songpal
-- python311Packages.python-songpal.dist
+Working on a PR now.

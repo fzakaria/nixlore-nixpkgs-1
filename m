@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Atari emulators updates and cleanups
-Date: Sat, 20 Jan 2024 20:16:44 +0000
-Message-ID: <277586.c1902255961@nixpkgs.nixlore.dev>
-In-Reply-To: <277586@nixpkgs.nixlore.dev>
-References: <277586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
+Date: Sat, 20 Jan 2024 21:33:55 +0000
+Message-ID: <277661.rc1460671803@nixpkgs.nixlore.dev>
+In-Reply-To: <277661.rc1460621068@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev> <277661.rc1460621068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277586#issuecomment-1902255961
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1460671803
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +      description = "Handheld Daemon";
+> +
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      restartIfChanged = true;
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${ pkgs.handheld-daemon }/bin/hhd --user ${ cfg.user }";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3306
+What would that do?
+
+Are you trying to make the rule reusable with other packages?
+
+(This is my first nixpkg.)

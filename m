@@ -1,53 +1,20 @@
-From: "Manuel de Ruiter" <manuel@optiwise.nl>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meilisearch: fixes build on darwin
-Date: Sat, 20 Jan 2024 13:22:12 +0000
-Message-ID: <282334.patch.506ce5b1450b@nixpkgs.nixlore.dev>
-In-Reply-To: <282334@nixpkgs.nixlore.dev>
-References: <282334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Sat, 20 Jan 2024 13:23:56 +0000
+Message-ID: <282148.c1902093375@nixpkgs.nixlore.dev>
+In-Reply-To: <282148@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282334/commits/506ce5b1450b240fb6f19b682c113eee76a372e5
-X-GitHub-Login: manuelderuiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#issuecomment-1902093375
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/meilisearch/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix             | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+@kirillrdy I splitted the commits and changed the platform.
+It's too bad this doesn't work on aarch64 platforms, since there seems to be more work on them. I guess it is a matter of having the right hash for the platform, so it could be fixed by,
+- having multiple hashes for each platform
+- changing buildBazelPackage fetcher so it downloades packages for all platforms
 
-diff --git a/pkgs/servers/search/meilisearch/default.nix b/pkgs/servers/search/meilisearch/default.nix
-index b1965bff52bf..262a5e9e63e0 100644
---- a/pkgs/servers/search/meilisearch/default.nix
-+++ b/pkgs/servers/search/meilisearch/default.nix
-@@ -3,6 +3,7 @@
- , rustPlatform
- , fetchFromGitHub
- , Security
-+, SystemConfiguration
- , nixosTests
- , nix-update-script
- }:
-@@ -40,7 +41,7 @@ rustPlatform.buildRustPackage {
-   buildNoDefaultFeatures = true;
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
--    Security
-+    Security SystemConfiguration
-   ];
- 
-   passthru = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 663b0dd61601..d9b7f88df7ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10184,7 +10184,7 @@ with pkgs;
-   };
- 
-   meilisearch = callPackage ../servers/search/meilisearch {
--    inherit (darwin.apple_sdk_11_0.frameworks) Security;
-+    inherit (darwin.apple_sdk_11_0.frameworks) Security SystemConfiguration;
-   };
- 
-   memtester = callPackage ../tools/system/memtester { };
+Unfortunately I dont have any aarch64-linux machines around to test, so if someone comes along and fixes it that would be nice.

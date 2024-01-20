@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pdfrw2: init at 0.5.0
-Date: Fri, 19 Jan 2024 18:15:25 +0000
-Message-ID: <264615.merged.1705688125@nixpkgs.nixlore.dev>
-In-Reply-To: <264615@nixpkgs.nixlore.dev>
-References: <264615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.69.0 -> 1.69.5
+Date: Sat, 20 Jan 2024 23:57:11 +0000
+Message-ID: <264711.c1902442823@nixpkgs.nixlore.dev>
+In-Reply-To: <264711@nixpkgs.nixlore.dev>
+References: <264711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264615
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264711#issuecomment-1902442823
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d6069e7200cce2c639052a8e9b243eb7c347baf.
+Superseded by #282442.

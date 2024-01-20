@@ -1,50 +1,67 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
-Date: Sat, 20 Jan 2024 15:12:54 +0000
-Message-ID: <282358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ruff: 0.1.13 -> 0.1.15
+Date: Sat, 20 Jan 2024 15:12:55 +0000
+Message-ID: <282358.patch.da01901c0c8b@nixpkgs.nixlore.dev>
+In-Reply-To: <282358@nixpkgs.nixlore.dev>
+References: <282358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358/commits/da01901c0c8bacea04938f059261f9317ab14de3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.1.15
-cc @figsoda
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ruff/default.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282358
-base-commit: c3f31c37b10ea6ccd04b8f0764548d1f136699b7
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+index dadfba7cc67b..a75c7759902a 100644
+--- a/pkgs/development/tools/ruff/default.nix
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -5,22 +5,29 @@
+ , stdenv
+ , darwin
+ , rust-jemalloc-sys
+-  # tests
+ , ruff-lsp
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ruff";
+-  version = "0.1.13";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "ruff";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cH/Vw04QQ3U7E1ZCwozjhPcn0KVljP976/p3okrBpEU=";
++    hash = "sha256-DzdzMO9PEwf4HmpG8SxRJTmdrmkXuQ8RsIchvsKstH8=";
+   };
+ 
+-  cargoHash = "sha256-tmoFnghHQEsyv0vO9fnWyTsxiIhmovhi/zHXOCi5u10=";
++  # The following specific substitution is not working as the current directory is `/build/source` and thus has no mention of `ruff` in it.
++  # https://github.com/astral-sh/ruff/blob/866bea60a5de3c59d2537b0f3a634ae0ac9afd94/crates/ruff/tests/show_settings.rs#L12
++  # -> Just patch it so that it expects the actual current directory and not `"[BASEPATH]"`.
++  postPatch = ''
++    substituteInPlace crates/ruff/tests/snapshots/show_settings__display_default_settings.snap \
++      --replace '"[BASEPATH]"' '"'$PWD'"'
++  '';
++
++  cargoHash = "sha256-MpiWdNUs66OGYfOJo1kJQTCqjrk/DAYecaLf6GUUKew=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -32,9 +39,6 @@ rustPlatform.buildRustPackage rec {
+     darwin.apple_sdk.frameworks.CoreServices
+   ];
+ 
+-  cargoBuildFlags = [ "--package=ruff_cli" ];
+-  cargoTestFlags = cargoBuildFlags;
+-
+   # tests expect no colors
+   preCheck = ''
+     export NO_COLOR=1

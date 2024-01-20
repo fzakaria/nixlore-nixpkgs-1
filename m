@@ -1,19 +1,38 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.arbtt: Drop already-applied patch
-Date: Sat, 20 Jan 2024 07:26:18 +0000
-Message-ID: <282254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.arbtt: Drop already-applied patch
+Date: Sat, 20 Jan 2024 07:26:19 +0000
+Message-ID: <282254.patch.fa825e96f595@nixpkgs.nixlore.dev>
+In-Reply-To: <282254@nixpkgs.nixlore.dev>
+References: <282254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282254/commits/fa825e96f595552dfee57fe8a317a31be1af06c2
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is for merging into `haskell-updates`, PR #279413. cc: @sternenseemann 
-
-It fixes the build of arbtt.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282254
-base-commit: fc9b80e7a36a991dd25490a5a8ea795439a190c6
+ .../haskell-modules/configuration-ghc-9.6.x.nix          | 9 ---------
+ 1 file changed, 9 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 257ca037c5ae..939906393eac 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -112,15 +112,6 @@ self: super: {
+     })
+     (doJailbreak super.xmonad-contrib);
+ 
+-  # Patch 0.12.0.1 for support of unix-2.8.0.0
+-  arbtt = appendPatch
+-    (pkgs.fetchpatch {
+-      name = "arbtt-unix-2.8.0.0.patch";
+-      url = "https://github.com/nomeata/arbtt/pull/168/commits/ddaac94395ac50e3d3cd34c133dda4a8e5a3fd6c.patch";
+-      sha256 = "sha256-5Gmz23f4M+NfgduA5O+9RaPmnneAB/lAlge8MrFpJYs=";
+-    })
+-    super.arbtt;
+-
+   # Jailbreaks for servant <0.20
+   servant-lucid = doJailbreak super.servant-lucid;
+ 

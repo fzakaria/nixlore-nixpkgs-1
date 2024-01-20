@@ -1,27 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-mode: Add option to compile with plist support
-Date: Sat, 20 Jan 2024 01:01:28 +0000
-Message-ID: <281707.c1901507103@nixpkgs.nixlore.dev>
-In-Reply-To: <281707@nixpkgs.nixlore.dev>
-References: <281707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
+Date: Sat, 20 Jan 2024 01:05:34 +0000
+Message-ID: <281650.rc1460107372@nixpkgs.nixlore.dev>
+In-Reply-To: <281650.rc1460004183@nixpkgs.nixlore.dev>
+References: <281650@nixpkgs.nixlore.dev> <281650.rc1460004183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281707#issuecomment-1901507103
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460107372
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is this documented somewhere?
+> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  # Patches only relevant for Nixpkgs
+> +  patches = [
+> +    ./main.patch
+> +    ./manage.patch
+> +    ./play.patch
+> +    ./types.patch
+> +    ./utils.patch
 
-Every attribute of `mkDerivation` is passed as an environment variable to the builder.  I think I learn that from [nix pills](https://nixos.org/guides/nix-pills/working-derivation).
-
-> how are options like this documented, usually?
-
-I do not think there is a way to document these `withFoo` options.  I have seen issues discussing standardizing these options.  That being said, there is always surprise every time I read the source code of Nixpkgs.
-
-> if you feel like the implementation it too complex to justify this then feel free to close
-
-Actually, the lack of documentation contributes more to my objection.
-
-Let's leave this PR open and see what others think.
+I think patches usually are structured into chunks of logical changes. If the intention behind all the patches are the same, then they should ideally be collected into one single large patch, named with the intended effect. The comment would mostly be for further clarification.

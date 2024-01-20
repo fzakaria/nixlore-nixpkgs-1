@@ -1,51 +1,45 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.rtree: 1.1.0 -> 1.2.0
-Date: Sat, 20 Jan 2024 02:05:49 +0000
-Message-ID: <282165.c1901589171@nixpkgs.nixlore.dev>
-In-Reply-To: <282165@nixpkgs.nixlore.dev>
-References: <282165@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Sat, 20 Jan 2024 02:06:35 +0000
+Message-ID: <282184.c1901589663@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282165#issuecomment-1901589171
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1901589663
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282165` at 3f4aa472 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> From the looks of your flake this shouldn't be the case, but I'm guessing that this is a reproduction distilled from a more complex flake/project?
 
-  1 package marked as broken and skipped:
+Yes this is distilled from a real world flake.
 
-- python312Packages.osmnx
+> Sometimes multiple jaxlib versions can get pulled in as transitive dependencies
 
-  1 package failed to build:
+It seems that in my dev shell `PYTHONPATH` is not set. However, running
 
-- flatcam
+```python
+import sys
+print(sys.path)
+```
 
-  3 packages built successfully:
+produces:
 
-- python311Packages.osmnx
-- python311Packages.rtree
-- python312Packages.rtree
+```console
+['', '/nix/store/p1zbyfrpj3hq50mxh5hmxl3kqpa2b1am-python3-3.11.6/lib/python311.zip', '/nix/store/p1zbyfrpj3hq50mxh5hmxl3kqpa2b1am-python3-3.11.6/lib/python3.11', '/nix/store/p1zbyfrpj3hq50mxh5hmxl3kqpa2b1am-python3-3.11.6/lib/python3.11/lib-dynload', '/nix/store/p1zbyfrpj3hq50mxh5hmxl3kqpa2b1am-python3-3.11.6/lib/python3.11/site-packages', '/nix/store/kwyj30nr4g40skc2m4nw0v2h1hh3miw5-python3-3.11.6-env/lib/python3.11/site-packages']
+```
 
---------
+I looked into the `site-packages` of the `python3-3.11.6-3nv`:
 
-Result of `nixpkgs-review pr 282165` at 51723c2e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```console
+breakds@samaritan {~/projects/nixvital.org/ml-pkgs} $ lsd /nix/store/kwyj30nr4g40skc2m4nw0v2h1hh3miw5-python3-3.11.6-env/lib/python3.11/site-packages
+󰌠 __pycache__                                 flatbuffers-23.5.26.dist-info   ml_dtypes                   opt_einsum-3.3.0.dist-info   six-1.16.0.dist-info
+ _sysconfigdata__linux_x86_64-linux-gnu.py   jax                             ml_dtypes-0.3.1.dist-info   README.txt                   six.py
+ absl                                        jax-0.4.20.dist-info            numpy                       scipy
+ absl_py-1.4.0.dist-info                     jaxlib                          numpy-1.26.1.dist-info      scipy-1.11.3.dist-info
+ flatbuffers                                 jaxlib-0.4.20.dist-info         opt_einsum                  sitecustomize.py
+```
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.geopandas
-- python312Packages.plotnine
-
-  10 packages built successfully:
-
-- flatcam
-- python311Packages.bsuite
-- python311Packages.folium
-- python311Packages.geopandas
-- python311Packages.osmnx
-- python311Packages.plotnine
-- python311Packages.rtree
-- spyder (python311Packages.spyder)
-- python311Packages.wktutils
-- python312Packages.rtree
+Apparently there is only one `jaxlib` being pulled in here.

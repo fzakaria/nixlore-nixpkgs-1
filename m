@@ -1,91 +1,134 @@
 From: "Hans Christian Schmitz" <git@hcsch.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/pipewire: add config packages option
-Date: Sat, 20 Jan 2024 17:00:55 +0000
-Message-ID: <282377.patch.054bba560af0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/wireplumber: add config packages option
+Date: Sat, 20 Jan 2024 17:00:56 +0000
+Message-ID: <282377.patch.5bf2637b4890@nixpkgs.nixlore.dev>
 In-Reply-To: <282377@nixpkgs.nixlore.dev>
 References: <282377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377/commits/054bba560af06ef9ba53c00e154be2ad3238f811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282377/commits/5bf2637b489091b787944d9d60b4e04878ac1b89
 X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/desktops/pipewire/pipewire.nix   | 41 +++++++++++++++----
- 1 file changed, 34 insertions(+), 7 deletions(-)
+ .../services/desktops/pipewire/pipewire.nix   |  4 +-
+ .../desktops/pipewire/wireplumber.nix         | 71 ++++++++++++-------
+ 2 files changed, 47 insertions(+), 28 deletions(-)
 
 diff --git a/nixos/modules/services/desktops/pipewire/pipewire.nix b/nixos/modules/services/desktops/pipewire/pipewire.nix
-index e52ee97401ee..7effd8df9a17 100644
+index 7effd8df9a17..238259c212bb 100644
 --- a/nixos/modules/services/desktops/pipewire/pipewire.nix
 +++ b/nixos/modules/services/desktops/pipewire/pipewire.nix
-@@ -5,7 +5,11 @@ with lib;
+@@ -38,7 +38,9 @@ let
  
- let
-   json = pkgs.formats.json {};
--  mapToFiles = location: config: concatMapAttrs (name: value: { "pipewire/${location}.conf.d/${name}.conf".source = json.generate "${name}" value;}) config;
-+  mapToFiles = location: config: concatMapAttrs (name: value: { "share/pipewire/${location}.conf.d/${name}.conf" = json.generate "${name}" value; }) config;
-+  extraConfigPkgFromFiles = locations: filesSet: pkgs.runCommand "pipewire-extra-config" { } ''
-+    mkdir -p ${lib.concatMapStringsSep " " (l: "$out/share/pipewire/${l}.conf.d") locations}
-+    ${lib.concatMapStringsSep ";" ({name, value}: "ln -s ${value} $out/${name}") (lib.attrsToList filesSet)}
-+  '';
-   cfg = config.services.pipewire;
-   enable32BitAlsaPlugins = cfg.alsa.support32Bit
-                            && pkgs.stdenv.isx86_64
-@@ -19,6 +23,24 @@ let
-     mkdir -p "$out/lib"
-     ln -s "${cfg.package.jack}/lib" "$out/lib/pipewire"
-   '';
-+
-+  configPackages = cfg.configPackages;
-+
-+  extraConfigPkg = extraConfigPkgFromFiles
-+    [ "pipewire" "client" "client-rt" "jack" "pipewire-pulse" ]
-+    (
-+      mapToFiles "pipewire" cfg.extraConfig.pipewire
-+      // mapToFiles "client" cfg.extraConfig.client
-+      // mapToFiles "client-rt" cfg.extraConfig.client-rt
-+      // mapToFiles "jack" cfg.extraConfig.jack
-+      // mapToFiles "pipewire-pulse" cfg.extraConfig.pipewire-pulse
-+    );
-+
-+  configs = pkgs.buildEnv {
-+    name = "pipewire-configs";
-+    paths = configPackages ++ [ extraConfigPkg ];
-+    pathsToLink = [ "/share/pipewire" ];
-+  };
+   configs = pkgs.buildEnv {
+     name = "pipewire-configs";
+-    paths = configPackages ++ [ extraConfigPkg ];
++    paths = configPackages
++      ++ [ extraConfigPkg ]
++      ++ lib.optionals cfg.wireplumber.enable cfg.wireplumber.configPackages;
+     pathsToLink = [ "/share/pipewire" ];
+   };
  in {
-   meta.maintainers = teams.freedesktop.members ++ [ lib.maintainers.k900 ];
- 
-@@ -200,6 +222,15 @@ in {
-           '';
-         };
+diff --git a/nixos/modules/services/desktops/pipewire/wireplumber.nix b/nixos/modules/services/desktops/pipewire/wireplumber.nix
+index eee06f09ba20..584cbf1486ef 100644
+--- a/nixos/modules/services/desktops/pipewire/wireplumber.nix
++++ b/nixos/modules/services/desktops/pipewire/wireplumber.nix
+@@ -23,51 +23,68 @@ in
+         defaultText = lib.literalExpression "pkgs.wireplumber";
+         description = lib.mdDoc "The WirePlumber derivation to use.";
        };
 +
 +      configPackages = lib.mkOption {
 +        type = lib.types.listOf lib.types.package;
-+        default = [];
++        default = [ ];
 +        description = lib.mdDoc ''
-+          List of packages that provide PipeWire configuration, in the form of
-+          `share/pipewire/*/*.conf` files.
++          List of packages that provide WirePlumber configuration, in the form of
++          `share/wireplumber/*/*.lua` files.
 +        '';
 +      };
      };
    };
  
-@@ -283,12 +314,8 @@ in {
-       "alsa/conf.d/99-pipewire-default.conf" = mkIf cfg.alsa.enable {
-         source = "${cfg.package}/share/alsa/alsa.conf.d/99-pipewire-default.conf";
-       };
--    }
--    // mapToFiles "pipewire" cfg.extraConfig.pipewire
--    // mapToFiles "client" cfg.extraConfig.client
--    // mapToFiles "client-rt" cfg.extraConfig.client-rt
--    // mapToFiles "jack" cfg.extraConfig.jack
--    // mapToFiles "pipewire-pulse" cfg.extraConfig.pipewire-pulse;
-+      pipewire.source = "${configs}/share/pipewire";
-+    };
+-  config = lib.mkIf cfg.enable {
+-    assertions = [
+-      {
+-        assertion = !config.hardware.bluetooth.hsphfpd.enable;
+-        message = "Using WirePlumber conflicts with hsphfpd, as it provides the same functionality. `hardware.bluetooth.hsphfpd.enable` needs be set to false";
+-      }
+-    ];
+-
+-    environment.systemPackages = [ cfg.package ];
++  config =
++    let
++      configPackages = cfg.configPackages;
  
-     environment.sessionVariables.LD_LIBRARY_PATH =
-       lib.mkIf cfg.jack.enable [ "${cfg.package.jack}/lib" ];
+-    environment.etc."wireplumber/main.lua.d/80-nixos.lua" = lib.mkIf (!pwUsedForAudio) {
+-      text = ''
++      pwNotForAudioConfigPkg = pkgs.writeTextDir "share/wireplumber/main.lua.d/80-pw-not-for-audio.lua" ''
+         -- PipeWire is not used for audio, so prevent it from grabbing audio devices
+         alsa_monitor.enable = function() end
+       '';
+-    };
+-    environment.etc."wireplumber/main.lua.d/80-systemwide.lua" = lib.mkIf config.services.pipewire.systemWide {
+-      text = ''
++      systemwideConfigPkg = pkgs.writeTextDir "wireplumber/main.lua.d/80-systemwide.lua" ''
+         -- When running system-wide, these settings need to be disabled (they
+         -- use functions that aren't available on the system dbus).
+         alsa_monitor.properties["alsa.reserve"] = false
+         default_access.properties["enable-flatpak-portal"] = false
+       '';
+-    };
+-    environment.etc."wireplumber/bluetooth.lua.d/80-systemwide.lua" = lib.mkIf config.services.pipewire.systemWide {
+-      text = ''
++      systemwideBluetoothConfigPkg = pkgs.writeTextDir "wireplumber/bluetooth.lua.d/80-systemwide.lua" ''
+         -- When running system-wide, logind-integration needs to be disabled.
+         bluez_monitor.properties["with-logind"] = false
+       '';
+-    };
+ 
+-    systemd.packages = [ cfg.package ];
++      configs = pkgs.buildEnv {
++        name = "wireplumber-configs";
++        paths = configPackages
++          ++ lib.optional (!pwUsedForAudio) pwNotForAudioConfigPkg
++          ++ lib.optionals config.services.pipewire.systemWide [ systemwideConfigPkg systemwideBluetoothConfigPkg ];
++        pathsToLink = [ "/share/wireplumber" ];
++      };
++    in
++    lib.mkIf cfg.enable {
++      assertions = [
++        {
++          assertion = !config.hardware.bluetooth.hsphfpd.enable;
++          message = "Using WirePlumber conflicts with hsphfpd, as it provides the same functionality. `hardware.bluetooth.hsphfpd.enable` needs be set to false";
++        }
++      ];
++
++      environment.systemPackages = [ cfg.package ];
++
++      environment.etc.wireplumber.source = "${configs}/share/wireplumber";
+ 
+-    systemd.services.wireplumber.enable = config.services.pipewire.systemWide;
+-    systemd.user.services.wireplumber.enable = !config.services.pipewire.systemWide;
++      systemd.packages = [ cfg.package ];
+ 
+-    systemd.services.wireplumber.wantedBy = [ "pipewire.service" ];
+-    systemd.user.services.wireplumber.wantedBy = [ "pipewire.service" ];
++      systemd.services.wireplumber.enable = config.services.pipewire.systemWide;
++      systemd.user.services.wireplumber.enable = !config.services.pipewire.systemWide;
+ 
+-    systemd.services.wireplumber.environment = lib.mkIf config.services.pipewire.systemWide {
+-      # Force WirePlumber to use system dbus.
+-      DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
++      systemd.services.wireplumber.wantedBy = [ "pipewire.service" ];
++      systemd.user.services.wireplumber.wantedBy = [ "pipewire.service" ];
++
++      systemd.services.wireplumber.environment = lib.mkIf config.services.pipewire.systemWide {
++        # Force WirePlumber to use system dbus.
++        DBUS_SESSION_BUS_ADDRESS = "unix:path=/run/dbus/system_bus_socket";
++      };
+     };
+-  };
+ }

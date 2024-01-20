@@ -1,38 +1,32 @@
 From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] cc-wrapper: use libcxx instead of gccForLibs where possible
-Date: Sat, 20 Jan 2024 04:51:44 +0000
-Message-ID: <282221.patch.bc45b42e120f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] cc-wrapper: set passthru.libcxx using libcxx rather than libcxx_args
+Date: Sat, 20 Jan 2024 04:51:45 +0000
+Message-ID: <282221.patch.c204e6590dbe@nixpkgs.nixlore.dev>
 In-Reply-To: <282221@nixpkgs.nixlore.dev>
 References: <282221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282221/commits/bc45b42e120f30214fbfd766a29422bb70d5946f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282221/commits/c204e6590dbe889076ccc77b01b3a41b6497a11b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `useGccForLibs==true` then `libcxx` is equal to `gccForLibs`, so
-we can replace `gccForLibs` with `libcxx` inside of any `if
-useGccForLibs` block.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3476d3b4ebca..dba42f25cbd5 100644
+index dba42f25cbd5..0ba592335f2f 100644
 --- a/pkgs/build-support/cc-wrapper/default.nix
 +++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -445,10 +445,10 @@ stdenv.mkDerivation {
-     ##
-     + optionalString (useGccForLibs && isClang) ''
+@@ -269,8 +269,7 @@ stdenv.mkDerivation {
+     # Binutils, and Apple's "cctools"; "bintools" as an attempt to find an
+     # unused middle-ground name that evokes both.
+     inherit bintools;
+-    inherit cc libc nativeTools nativeLibc nativePrefix isGNU isClang;
+-    libcxx = libcxx_args;
++    inherit cc libc libcxx nativeTools nativeLibc nativePrefix isGNU isClang;
  
--      echo "-B${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-cflags
-+      echo "-B${libcxx}/lib/gcc/${targetPlatform.config}/${libcxx.version}" >> $out/nix-support/cc-cflags
-     ''
-     + optionalString useGccForLibs ''
--      echo "-L${gccForLibs}/lib/gcc/${targetPlatform.config}/${gccForLibs.version}" >> $out/nix-support/cc-ldflags
-+      echo "-L${libcxx}/lib/gcc/${targetPlatform.config}/${libcxx.version}" >> $out/nix-support/cc-ldflags
-       echo "-L${libcxx_solib}/lib" >> $out/nix-support/cc-ldflags
-     ''
- 
+     emacsBufferSetup = pkgs: ''
+       ; We should handle propagation here too

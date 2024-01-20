@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Chapped1888" <Chapped1888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python311Packages.nomadnet: 0.4.4 -> 0.4.5, python312Packages.urwid: 2.2.3 -> 2.4.3, python311Packages.lxmf: 0.3.8 -> 0.3.9, python311Packages.rns: 0.6.9 -> 0.7.0
-Date: Sat, 20 Jan 2024 09:24:25 +0000
-Message-ID: <281721.c1902035339@nixpkgs.nixlore.dev>
-In-Reply-To: <281721@nixpkgs.nixlore.dev>
-References: <281721@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Ultimate Vocal Remover
+Date: Sat, 20 Jan 2024 09:30:08 +0000
+Message-ID: <281567.c1902036468@nixpkgs.nixlore.dev>
+In-Reply-To: <281567@nixpkgs.nixlore.dev>
+References: <281567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721#issuecomment-1902035339
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281567#issuecomment-1902036468
+X-GitHub-Login: Chapped1888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures:
-
-- `tandoor-recipes`: https://github.com/NixOS/nixpkgs/pull/281730
-- `python311Packages.niaaml`, `python311Packages.niaclass` & `python311Packages.nianet`: https://github.com/NixOS/nixpkgs/pull/282277
-- `python-benedict`: https://github.com/NixOS/nixpkgs/pull/282284
-- `python311Packages.reproject`: https://github.com/NixOS/nixpkgs/pull/282272
+Oh that would be kind of you! With the amount of niche nix packages that I need, I think I'm going to go all in on nix packaging this following month. Will definitely work on this package if your build fails again.

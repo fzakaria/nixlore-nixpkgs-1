@@ -1,49 +1,149 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] csvkit: 1.1.1 -> 1.3.0
-Date: Sat, 20 Jan 2024 13:55:03 +0000
-Message-ID: <282340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] csvkit: migrate to by-name
+Date: Sat, 20 Jan 2024 13:55:04 +0000
+Message-ID: <282340.patch.ae397508d841@nixpkgs.nixlore.dev>
+In-Reply-To: <282340@nixpkgs.nixlore.dev>
+References: <282340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282340/commits/ae397508d8412c4c759dd1fc5f746c9af189417e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/282330
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cs/csvkit/package.nix | 51 ++++++++++++++++++++++++++++++
+ pkgs/tools/text/csvkit/default.nix | 51 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 --
+ 3 files changed, 51 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/cs/csvkit/package.nix
+ delete mode 100644 pkgs/tools/text/csvkit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282340
-base-commit: c3d34c14316bf62b20969d7e2c22dee05a3faa1e
+diff --git a/pkgs/by-name/cs/csvkit/package.nix b/pkgs/by-name/cs/csvkit/package.nix
+new file mode 100644
+index 000000000000..d559f1204915
+--- /dev/null
++++ b/pkgs/by-name/cs/csvkit/package.nix
+@@ -0,0 +1,51 @@
++{ lib
++, python3
++, fetchPypi
++}:
++
++let
++  python = python3.override {
++    packageOverrides = self: super: {
++      sqlalchemy = super.sqlalchemy_1_4;
++    };
++  };
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "csvkit";
++  version = "1.1.1";
++  format = "setuptools";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-vt23t49rIq2+1urVrV3kv7Md0sVfMhGyorO2VSkEkiM=";
++  };
++
++  propagatedBuildInputs = with python.pkgs; [
++    agate
++    agate-excel
++    agate-dbf
++    agate-sql
++    setuptools # csvsql imports pkg_resources
++  ];
++
++  nativeCheckInputs = with python.pkgs; [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "csvkit"
++  ];
++
++  disabledTests = [
++    # Test is comparing CLI output
++    "test_decimal_format"
++  ];
++
++  meta = with lib; {
++    changelog = "https://github.com/wireservice/csvkit/blob/${version}/CHANGELOG.rst";
++    description = "A suite of command-line tools for converting to and working with CSV";
++    homepage = "https://github.com/wireservice/csvkit";
++    license = licenses.mit;
++    maintainers = with maintainers; [ vrthra ];
++  };
++}
+diff --git a/pkgs/tools/text/csvkit/default.nix b/pkgs/tools/text/csvkit/default.nix
+deleted file mode 100644
+index d559f1204915..000000000000
+--- a/pkgs/tools/text/csvkit/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, python3
+-, fetchPypi
+-}:
+-
+-let
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      sqlalchemy = super.sqlalchemy_1_4;
+-    };
+-  };
+-in
+-python.pkgs.buildPythonApplication rec {
+-  pname = "csvkit";
+-  version = "1.1.1";
+-  format = "setuptools";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-vt23t49rIq2+1urVrV3kv7Md0sVfMhGyorO2VSkEkiM=";
+-  };
+-
+-  propagatedBuildInputs = with python.pkgs; [
+-    agate
+-    agate-excel
+-    agate-dbf
+-    agate-sql
+-    setuptools # csvsql imports pkg_resources
+-  ];
+-
+-  nativeCheckInputs = with python.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [
+-    "csvkit"
+-  ];
+-
+-  disabledTests = [
+-    # Test is comparing CLI output
+-    "test_decimal_format"
+-  ];
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/wireservice/csvkit/blob/${version}/CHANGELOG.rst";
+-    description = "A suite of command-line tools for converting to and working with CSV";
+-    homepage = "https://github.com/wireservice/csvkit";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ vrthra ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 663b0dd61601..4e3bf9eacc40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4960,8 +4960,6 @@ with pkgs;
+ 
+   csview = callPackage ../tools/text/csview { };
+ 
+-  csvkit = callPackage ../tools/text/csvkit { };
+-
+   csvquote = callPackage ../tools/text/csvquote { };
+ 
+   csvtool = callPackage ../development/ocaml-modules/csv/csvtool.nix { };

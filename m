@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Tecla: adopt
-Date: Sat, 20 Jan 2024 19:38:47 +0000
-Message-ID: <278066.c1902248387@nixpkgs.nixlore.dev>
-In-Reply-To: <278066@nixpkgs.nixlore.dev>
-References: <278066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Sat, 20 Jan 2024 21:58:32 +0000
+Message-ID: <278454.rc1460674723@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278066#issuecomment-1902248387
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1460674723
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +    ./mealie_statedir.patch
+> +    ./mealie_init_db.patch
+> +    ./mealie_logger.patch
+> +  ];
+> +
+> +  nativeBuildInputs = [
+> +    python3Packages.poetry-core
+> +    python3.pkgs.pythonRelaxDepsHook
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3306
+You do not want to mix python3.pkgs and python3Packages as they could point to different pythons if overwrites are done incorrect, resulting in strange bugs and mismatches. Please choose either.

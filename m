@@ -1,59 +1,31 @@
 From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/21] Remove `macos-host.nix`
-Date: Sat, 20 Jan 2024 19:31:18 +0000
-Message-ID: <282401.patch.08702014a400@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/21] Remove unused `pkgsNative`
+Date: Sat, 20 Jan 2024 19:31:19 +0000
+Message-ID: <282401.patch.ba4e0dd6a105@nixpkgs.nixlore.dev>
 In-Reply-To: <282401@nixpkgs.nixlore.dev>
 References: <282401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401/commits/08702014a400b230c3a21303afd730174e77d306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401/commits/ba4e0dd6a1056e0139fa849ba5068716868c80a2
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on my local testing these options seem unnecessary and the VM
-runs fine without them being set.  I originally cargo-culted these
-from #261694 but they don't seem necessary.
 ---
- nixos/lib/testing/default.nix    |  1 -
- nixos/lib/testing/macos-host.nix | 18 ------------------
- 2 files changed, 19 deletions(-)
- delete mode 100644 nixos/lib/testing/macos-host.nix
+ nixos/lib/testing/nodes.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-index 62e0fea8af6f..a89f734b1e64 100644
---- a/nixos/lib/testing/default.nix
-+++ b/nixos/lib/testing/default.nix
-@@ -14,7 +14,6 @@ let
-     ./legacy.nix
-     ./meta.nix
-     ./name.nix
--    ./macos-host.nix
-     ./network.nix
-     ./nodes.nix
-     ./pkgs.nix
-diff --git a/nixos/lib/testing/macos-host.nix b/nixos/lib/testing/macos-host.nix
-deleted file mode 100644
-index 14aafa4f61ee..000000000000
---- a/nixos/lib/testing/macos-host.nix
-+++ /dev/null
-@@ -1,18 +0,0 @@
--{ config, lib, hostPkgs, ... }:
--
--{
--  config = lib.mkIf hostPkgs.stdenv.hostPlatform.isDarwin {
--    defaults = {
--      # On non-darwin, mounting the whole nix store from the host is the default because
--      # this generally makes rebuilds of the VMs faster and the VMs smaller, while reducing
--      # disk I/O.
--      # However, on macOS it currently leads to many crashing guest processes.
--      virtualisation.useNixStoreImage = true;
--
--      # Without this, the store image uses "raw" instead of "qcow2" and
--      # that throws some errors on macOS on startup of the VM
--      # TODO: remove when `raw` errors are fixed.
--      virtualisation.writableStore = true;
--    };
--  };
--}
+diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
+index eb9bf27cd8ba..b2ffeeaa9e00 100644
+--- a/nixos/lib/testing/nodes.nix
++++ b/nixos/lib/testing/nodes.nix
+@@ -14,7 +14,7 @@ let
+     types
+     ;
+ 
+-  inherit (hostPkgs) hostPlatform pkgsNative;
++  inherit (hostPkgs) hostPlatform;
+ 
+   guestSystem =
+     if hostPlatform.isLinux

@@ -1,72 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] killerbee: init at 3.0.0-beta.2
-Date: Sat, 20 Jan 2024 22:39:52 +0000
-Message-ID: <282429.patch.a8f65a171d83@nixpkgs.nixlore.dev>
-In-Reply-To: <282429@nixpkgs.nixlore.dev>
-References: <282429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] cc-wrapper: expose a single, consistent libcxx
+Date: Sat, 20 Jan 2024 22:40:07 +0000
+Message-ID: <282221.rc1460685556@nixpkgs.nixlore.dev>
+In-Reply-To: <282221.patch.c940f6ee60f7@nixpkgs.nixlore.dev>
+References: <282221@nixpkgs.nixlore.dev> <282221.patch.c940f6ee60f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282429/commits/a8f65a171d83ff3f683bcd5ee99cb1e7c2228dae
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282221#discussion_r1460685556
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IEEE 802.15.4/ZigBee Security Research Toolkit
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -55,6 +55,26 @@
+>  , includeFortifyHeaders ? null
+>  }:
+>  
+> +let libcxx_args = libcxx; in
 
-https://github.com/riverloopsec/killerbee
----
- pkgs/by-name/ki/killerbee/package.nix | 44 +++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/ki/killerbee/package.nix
-
-diff --git a/pkgs/by-name/ki/killerbee/package.nix b/pkgs/by-name/ki/killerbee/package.nix
-new file mode 100644
-index 000000000000..d483da652ff9
---- /dev/null
-+++ b/pkgs/by-name/ki/killerbee/package.nix
-@@ -0,0 +1,44 @@
-+{ lib
-+, fetchFromGitHub
-+, libgcrypt
-+, python3
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "killerbee";
-+  version = "3.0.0-beta.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "riverloopsec";
-+    repo = "killerbee";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-WM0Z6sd8S71F8FfhhoUq3MSD/2uvRTY/FsBP7VGGtb0=";
-+  };
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-+  buildInputs = with python3.pkgs; [
-+    libgcrypt
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    pyserial
-+    pyusb
-+    rangeparser
-+    scapy
-+  ];
-+
-+  pythonImportsCheck = [
-+    "killerbee"
-+  ];
-+
-+  meta = with lib; {
-+    description = "IEEE 802.15.4/ZigBee Security Research Toolkit";
-+    homepage = "https://github.com/riverloopsec/killerbee";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
+Instead of the sequence of `let`-expressions one could also add `@args` after the lambda's formal parameters, and then define `libcxx = if args.libcxx != null then args.libcxx else ...`. Can't say which one is less "wacky". I've seen (and committed) both in nixpkgs

@@ -1,32 +1,44 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rootless Podman container cannot resolve DNS after enabling systemd-resolved
-Date: Sat, 20 Jan 2024 16:42:35 +0000
-Message-ID: <282361.c1902171440@nixpkgs.nixlore.dev>
-In-Reply-To: <282361@nixpkgs.nixlore.dev>
-References: <282361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcap: init at 2.0
+Date: Sat, 20 Jan 2024 16:45:43 +0000
+Message-ID: <282133.rc1460541455@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282361#issuecomment-1902171440
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1460541455
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's not an issue. Do you have any idea how to "debug" this? I assumed adding aardvark-dns to the PATH might prevent it but as I mentioned, it doesn't work. Comparing two NixOS versions with systemd-resolved enabled and disabled (with `nvd`) show me that `openresolv` gets added when systemd-resolved is disabled.
-```console
-$ nvd diff /nix/var/nix/profiles/system-3{4,5}-link
-<<< /nix/var/nix/profiles/system-34-link
->>> /nix/var/nix/profiles/system-35-link
-Selection state changes:
-[C+]  #1  openresolv  3.13.2
-Added packages:
-[A.]  #1  X-Restart-Triggers-resolvconf    <none>
-[A.]  #2  unit-network-setup.service       <none>
-[A.]  #3  unit-resolvconf.service          <none>
-[A.]  #4  unit-script-network-setup-start  <none>
-Removed packages:
-[R.]  #1  X-Restart-Triggers-systemd-resolved  <none>
-[R.]  #2  etc-systemd-resolved.conf            <none>
-[R.]  #3  unit-systemd-resolved.service        <none>
-Closure size: 1382 -> 1383 (25 paths added, 24 paths removed, delta +1, disk usage +3.0KiB).
+> diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      sed -i -E 's/\\psfig\{figure=([^,]*)\}/\\includegraphics{\1}/' $f
+> +    done
+> +
+> +    for f in "doc/mtt.tex" "doc/tcad.tex" "doc/ug.tex"; do
+> +      sed -i -E 's/^\\documentstyle\[(.*)\]\{(.*)\}/\\documentclass[\1]{\2}\n\\usepackage{graphicx}\n\\usepackage{robinspace}/' $f
+> +      sed -i -E 's/\\setlength\{\\footheight\}\{.*\}/%/' $f
+> +      sed -i -E 's/\\setstretch\{.*\}/%/' $f
+> +    done
+
+nit:
+
+```suggestion
+    for f in "doc/*.tex" ; do
+      sed -i -E $f \
+        -e 's/\\special\{psfile=([^,]*),.*scale=([#0-9.]*).*\}/\\includegraphics[scale=\2]{\1}/' \
+        -e 's/\\psfig\{figure=([^,]*),.*width=([#0-9.]*in).*\}/\\includegraphics[width=\2]{\1}/' \
+        -e 's/\\psfig\{figure=([^,]*),.*height=([#0-9.]*in).*\}/\\includegraphics[height=\2]{\1}/' \
+        -e 's/\\psfig\{figure=([^,]*)\}/\\includegraphics{\1}/'
+    done
+
+    for f in "doc/mtt.tex" "doc/tcad.tex" "doc/ug.tex"; do
+      sed -i -E $f \
+        -e 's/^\\documentstyle\[(.*)\]\{(.*)\}/\\documentclass[\1]{\2}\n\\usepackage{graphicx}\n\\usepackage{robinspace}/' \
+        -e 's/\\setlength\{\\footheight\}\{.*\}/%/' \
+        -e 's/\\setstretch\{.*\}/%/' \
+    done
 ```

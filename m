@@ -1,12 +1,12 @@
 From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/jellyfin: add directory options
-Date: Sat, 20 Jan 2024 19:49:07 +0000
-Message-ID: <277220.rc1460635646@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 21:10:15 +0000
+Message-ID: <277220.rc1460668447@nixpkgs.nixlore.dev>
 In-Reply-To: <277220.rc1460629416@nixpkgs.nixlore.dev>
 References: <277220@nixpkgs.nixlore.dev> <277220.rc1460629416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#discussion_r1460635646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277220#discussion_r1460668447
 X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +          Type = "simple";
 > +          inherit (cfg) user group;
 
-this certainly sounds like what would be causing the issue and explains why  a change that I expected to produce an identical result was actually breaking it..
-
-I'll address and test this soon, thank you!
+following force push does this with
+```
+User = cfg.user;
+Group = cfg.group;
+``` 
+this also resolved the issue with `PrivateUsers = true;` as suggested it may, so that's been returned.
+thank you!

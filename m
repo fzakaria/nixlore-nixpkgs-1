@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libewf-legacy: init at 20140814
-Date: Sat, 20 Jan 2024 19:18:46 +0000
-Message-ID: <278342.rc1460621786@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 19:22:59 +0000
+Message-ID: <278342.rc1460623654@nixpkgs.nixlore.dev>
 In-Reply-To: <278342.rc1445985247@nixpkgs.nixlore.dev>
 References: <278342@nixpkgs.nixlore.dev> <278342.rc1445985247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278342#discussion_r1460621786
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278342#discussion_r1460623654
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ zlib openssl libuuid ]
 > +    ++ lib.optionals stdenv.isDarwin [ bzip2 ];
 
-It is a bit strange, tbh. 
-Why the developers would use bzip2 only for Darwin?
+We should ask to @7c6f434c

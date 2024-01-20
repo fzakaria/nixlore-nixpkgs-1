@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpkg: 1.22.1 -> 1.22.3
-Date: Sat, 20 Jan 2024 14:22:58 +0000
-Message-ID: <282348.patch.b114486bae60@nixpkgs.nixlore.dev>
-In-Reply-To: <282348@nixpkgs.nixlore.dev>
-References: <282348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: relocate proprietary-compiler-specific material
+Date: Sat, 20 Jan 2024 14:23:13 +0000
+Message-ID: <282220.rc1460466784@nixpkgs.nixlore.dev>
+In-Reply-To: <282220.patch.ee9a233b6877@nixpkgs.nixlore.dev>
+References: <282220@nixpkgs.nixlore.dev> <282220.patch.ee9a233b6877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282348/commits/b114486bae60576da10807fd58dd2a937ddb4901
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282220#discussion_r1460466784
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/dpkg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
+> @@ -112,7 +112,7 @@ attrsets.filterAttrs (attr: _: (builtins.hasAttr attr prev)) {
+>          useCcForLibs = true;
+>          gccForLibs = ccForLibs-wrapper.cc;
+>        };
+> -      cxxStdlibDir = ccForLibs-wrapper.cxxStdlib.solib;
+> +      cxxStdlibDir = ccForLibs-wrapper.cxxStdlib.solib or (throw "necessary to fix CI");
 
-diff --git a/pkgs/tools/package-management/dpkg/default.nix b/pkgs/tools/package-management/dpkg/default.nix
-index 59e259541992..70f7f60a9c79 100644
---- a/pkgs/tools/package-management/dpkg/default.nix
-+++ b/pkgs/tools/package-management/dpkg/default.nix
-@@ -18,12 +18,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dpkg";
--  version = "1.22.1";
-+  version = "1.22.3";
- 
-   src = fetchgit {
-     url = "https://git.launchpad.net/ubuntu/+source/dpkg";
-     rev = "applied/${version}";
--    hash = "sha256-63XRO3Img+XS2F5Krb5DAw0LMhtxB+eJi754O03Lx8Q=";
-+    hash = "sha256-UlAG7MrzaDKGhrGLG+FDHt+d/E/ULiyogYokdLrM04c=";
-   };
- 
-   configureFlags = [
+Could you please elaborate, which CI you're referring to? The PR had passed the Ofborg checks

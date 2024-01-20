@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] argocd: 2.9.3 -> 2.9.5
-Date: Sat, 20 Jan 2024 18:06:30 +0000
-Message-ID: <282388.patch.8bfab7c0a320@nixpkgs.nixlore.dev>
-In-Reply-To: <282388@nixpkgs.nixlore.dev>
-References: <282388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SPAdes: fix build
+Date: Sat, 20 Jan 2024 18:07:09 +0000
+Message-ID: <282374.c1902210728@nixpkgs.nixlore.dev>
+In-Reply-To: <282374@nixpkgs.nixlore.dev>
+References: <282374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282388/commits/8bfab7c0a3201cd7afddce8283b4e9538e829b9f
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282374#issuecomment-1902210728
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a4af88dd531eba752045cb02e8229df15ff10f49)
----
- pkgs/applications/networking/cluster/argocd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Possibly a GCC 13 regression? Something like `env.NIX_CFLAGS_COMPILE = "-include cstdint"` might help?
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index b6722b9c49af..49a306eed5f3 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,17 +2,17 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.9.3";
-+  version = "2.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    hash = "sha256-GaY4Cw/LlSwy35umbB4epXt6ev8ya19UjHRwhDwilqU=";
-+    hash = "sha256-Os3C4+pdmbUCu1ok4MFFr4OZNdoODf4lFWRd7L9t3mM=";
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
--  vendorHash = "sha256-2TNBbxNX4HGdRqbOEDrLBkWgw+0lyIrdxnVcbip3N6c=";
-+  vendorHash = "sha256-3IplGJvGFtEYVgPU2/G9XStmGqie+8/gKPlvBI1L4MI=";
- 
-   # Set target as ./cmd per cli-local
-   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227
+Thanks. It works.

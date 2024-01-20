@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mupen64-plus: fix build under GCC 13
-Date: Sat, 20 Jan 2024 21:07:52 +0000
-Message-ID: <282403.merged.1705784872@nixpkgs.nixlore.dev>
-In-Reply-To: <282403@nixpkgs.nixlore.dev>
-References: <282403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eza: 0.17.1 -> 0.17.2
+Date: Sat, 20 Jan 2024 21:09:09 +0000
+Message-ID: <282392.r1834731239@nixpkgs.nixlore.dev>
+In-Reply-To: <282392@nixpkgs.nixlore.dev>
+References: <282392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282403
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282392#pullrequestreview-1834731239
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d09d935abca8f82ba0f78412183c4499dc51906.
+Approved.
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>

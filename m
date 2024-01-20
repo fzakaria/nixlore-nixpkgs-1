@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add kplex v1.4
-Date: Sat, 20 Jan 2024 17:49:16 +0000
-Message-ID: <280084.c1902197337@nixpkgs.nixlore.dev>
-In-Reply-To: <280084@nixpkgs.nixlore.dev>
-References: <280084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flirc: 3.24.3 -> 3.27.10
+Date: Sat, 20 Jan 2024 17:57:56 +0000
+Message-ID: <280069.merged.1705773476@nixpkgs.nixlore.dev>
+In-Reply-To: <280069@nixpkgs.nixlore.dev>
+References: <280069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280084#issuecomment-1902197337
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280069
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Janik-Haag Could you have another look?
+Merged into master as 2e7eed72914de2d0d4d38e4d545ca26702dba818.

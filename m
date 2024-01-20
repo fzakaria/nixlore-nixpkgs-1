@@ -1,15 +1,28 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixUnstable: 2.19.2 -> 2.19.3
-Date: Sat, 20 Jan 2024 22:51:43 +0000
-Message-ID: <282300.merged.1705791103@nixpkgs.nixlore.dev>
-In-Reply-To: <282300@nixpkgs.nixlore.dev>
-References: <282300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.1.2 -> 4.1.3
+Date: Sat, 20 Jan 2024 22:52:44 +0000
+Message-ID: <282431.c1902327549@nixpkgs.nixlore.dev>
+In-Reply-To: <282431@nixpkgs.nixlore.dev>
+References: <282431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282300
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282431#issuecomment-1902327549
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 435b6785ea93d1bfb63984be1d415e897882555c.
+Result of `nixpkgs-review pr 282431` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- weechat
+- weechat-unwrapped
+- weechat-unwrapped.guile
+- weechat-unwrapped.lua
+- weechat-unwrapped.man
+- weechat-unwrapped.perl
+- weechat-unwrapped.php
+- weechat-unwrapped.python
+- weechat-unwrapped.ruby
+- weechat-unwrapped.tcl

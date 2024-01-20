@@ -1,17 +1,24 @@
-From: "fbegyn" <fbegyn@users.noreply.github.com>
+From: "paridhi089" <paridhi089@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: turbo-1.10.16
-Date: Sat, 20 Jan 2024 09:27:19 +0000
-Message-ID: <282183.c1902035912@nixpkgs.nixlore.dev>
-In-Reply-To: <282183@nixpkgs.nixlore.dev>
-References: <282183@nixpkgs.nixlore.dev>
+Subject: Package request: spring-tool-suite
+Date: Sat, 20 Jan 2024 09:31:27 +0000
+Message-ID: <282280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282183#issuecomment-1902035912
-X-GitHub-Login: fbegyn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282280
+X-GitHub-Login: paridhi089
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@viraptor not really. I had attempted to locally update to a more recent release but my skills failed me there I must say.
+Spring Tools 4 for Eclipse
 
-I just need the turbo package as it’s a dependency for another package I’m attempting to get packaged/built.
+
+
+
+* homepage URL: https://spring.io/
+* source URL:https://cdn.spring.io/spring-tools/release/STS4/4.21.0.RELEASE/dist/e4.30/spring-tool-suite-4-4.21.0.RELEASE-e4.30.0-linux.gtk.x86_64.tar.gz
+* license: EPL/1.1
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282280

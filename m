@@ -1,49 +1,69 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] liba2i: init at 0.6
-Date: Sat, 20 Jan 2024 12:54:32 +0000
-Message-ID: <282329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liba2i: init at 0.6
+Date: Sat, 20 Jan 2024 12:54:33 +0000
+Message-ID: <282329.patch.8211ecb6471b@nixpkgs.nixlore.dev>
+In-Reply-To: <282329@nixpkgs.nixlore.dev>
+References: <282329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282329/commits/8211ecb6471b2ec12c02eee73254272c39757f05
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project: https://www.alejandro-colomar.es/src/alx/alx/lib/liba2i.git/
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/liba2i/package.nix | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/li/liba2i/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282329
-base-commit: 33b23ce7351cb38deecc1958df61442e46f567be
+diff --git a/pkgs/by-name/li/liba2i/package.nix b/pkgs/by-name/li/liba2i/package.nix
+new file mode 100644
+index 000000000000..d3afe0a936d9
+--- /dev/null
++++ b/pkgs/by-name/li/liba2i/package.nix
+@@ -0,0 +1,44 @@
++{ stdenv
++, fetchgit
++, lib
++, pkgconf
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liba2i";
++  version = "0.6";
++
++  src = fetchgit {
++    url = "git://www.alejandro-colomar.es/src/alx/alx/lib/liba2i.git";
++    rev = "0.6";
++    hash = "sha256-JrD1lU8LISeUSksncByQVnPY3IAdeknThewfork8Ma8=";
++  };
++
++  postPatch = ''
++    substituteInPlace GNUmakefile \
++      --replace-fail 'SHELL       := /usr/bin/env' "" \
++      --replace-fail ".SHELLFLAGS := -S '\$(BASH) -Eeuo pipefail -c'" ""
++    substituteInPlace share/mk/build/{lib-shared,lib-static,obj-as,obj-cc,obj-cpp,obj-pch}.mk \
++      --replace-fail 'g 0 1 2 s 3 fast' ""
++  '';
++
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "DISTVERSION=${finalAttrs.version}"
++    "MAJOR_VERSION=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [
++    pkgconf
++  ];
++
++  outputs = [ "out" "dev" ];
++
++  meta = {
++    description = "Library to parse numbers from strings";
++    homepage = "https://www.alejandro-colomar.es/src/alx/alx/liba2i.git/";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [ drupol ];
++    platforms = lib.platforms.linux;
++  };
++})

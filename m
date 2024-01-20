@@ -1,44 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: add flake information to lib.trivial
-Date: Sat, 20 Jan 2024 08:58:30 +0000
-Message-ID: <278522.rc1460309540@nixpkgs.nixlore.dev>
-In-Reply-To: <278522.patch.ab358509ce4d@nixpkgs.nixlore.dev>
-References: <278522@nixpkgs.nixlore.dev> <278522.patch.ab358509ce4d@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 09:03:24 +0000
+Message-ID: <278522.rc1460311887@nixpkgs.nixlore.dev>
+In-Reply-To: <278522.rc1460289952@nixpkgs.nixlore.dev>
+References: <278522@nixpkgs.nixlore.dev> <278522.rc1460289952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1460309540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1460311887
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/trivial.nix b/lib/trivial.nix
-> @@ -232,6 +232,60 @@ in {
+> diff --git a/lib/flake-info.nix b/lib/flake-info.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +  /* Whether this nixpkgs is being used directly as a flake.
+> +  trivial = prevLib.trivial // {
+> +    versionSuffix =
+> +      ".${finalLib.substring 0 8 (self.lastModifiedDate or "19700101")}.${self.shortRev or "dirty"}";
+> +    revisionWithDefault = default: self.rev or default;
 > +
-> +     Note that this is not set for `import nixpkgs` from another flake; it is
-> +     only set if using `nixpkgs.lib` or the `lib` flake.
-> +
-> +     Type: Bool
-> +   */
-> +  isFlake =
+> +    # this overrides lib/trivial.nix, in which isFlake is unconditionally set
+> +    # to false.
+> +    isFlake = true;
 
-This isn't just about how it's loaded, but about an architectural property.
-
-```suggestion
-  /* Whether this is the `nixpkgs.lib` library (`nixpkgs` being the Nixpkgs flake), or just the Nixpkgs library.
-
-     The name `lib` may refer to, among other things:
-     - the Nixpkgs library, or
-     - a `lib` attribute on any flake, which has the purpose of exposing functions that are relevant to the consumer of the flake.
-
-     The Nixpkgs flake uniquely combines both roles, and does so by extending its traditional library of non-building functions with extra attributes, such as `nixos` and `nixosSystem`.
-
-     Note that this is not set for `import nixpkgs` from another flake; it is
-     only set if using `nixpkgs.lib` or the `lib` flake.
-
-     Type: Bool
-   */
-  isFlakeLib =
-```
+Note that this may suffer from a similar expectation, but that expectation is less realistic to be executed, unless we give `lib` a special treatment in Nix's `call-flake.nix`. I don't like that idea.

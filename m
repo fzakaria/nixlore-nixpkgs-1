@@ -1,73 +1,158 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dart-sass: add passthru.updateScript, 1.69.0 -> 1.70.0
-Date: Sat, 20 Jan 2024 23:35:48 +0000
-Message-ID: <282442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dart-sass: add passthru.updateScript
+Date: Sat, 20 Jan 2024 23:35:49 +0000
+Message-ID: <282442.patch.5d3f444f49f5@nixpkgs.nixlore.dev>
+In-Reply-To: <282442@nixpkgs.nixlore.dev>
+References: <282442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282442/commits/5d3f444f49f5bb542acec01f6cb3b0384bb945db
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-
-  2 packages failed to build:
-
-- discourse
-- discourseAllPlugins
-
-  11 packages built:
-
-- dart-sass
-- dart-sass.pubcache
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- shopware-cli
-
 ---
+ .../tools/misc/dart-sass/default.nix          | 58 ++++++++++---------
+ .../tools/misc/dart-sass/update.sh            | 45 ++++++++++++++
+ 2 files changed, 77 insertions(+), 26 deletions(-)
+ create mode 100755 pkgs/development/tools/misc/dart-sass/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282442
-base-commit: aea0620a3a5e9b7092b1ad607ec0fd997c385c27
+diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+index 14fef3a3306a..54c7f0aa18de 100644
+--- a/pkgs/development/tools/misc/dart-sass/default.nix
++++ b/pkgs/development/tools/misc/dart-sass/default.nix
+@@ -10,10 +10,12 @@
+ }:
+ 
+ let
+-  sass-language = fetchFromGitHub {
++  embedded-protocol-version = "2.3.0";
++
++  embedded-protocol = fetchFromGitHub {
+     owner = "sass";
+     repo = "sass";
+-    rev = "refs/tags/embedded-protocol-2.3.0";
++    rev = "refs/tags/embedded-protocol-${embedded-protocol-version}";
+     hash = "sha256-J2heASfIwj4lxjsRs/0zRHSaF2tij9bO7IgXp0u/eiI=";
+   };
+ in
+@@ -37,7 +39,7 @@ buildDartApplication rec {
+ 
+   preConfigure = ''
+     mkdir -p build
+-    ln -s ${sass-language} build/language
++    ln -s ${embedded-protocol} build/language
+     HOME="$TMPDIR" buf generate
+   '';
+ 
+@@ -51,31 +53,35 @@ buildDartApplication rec {
+     maintainers = with maintainers; [ lelgenio ];
+   };
+ 
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = dart-sass;
+-      command = "dart-sass --version";
+-    };
++  passthru = {
++    inherit embedded-protocol-version embedded-protocol;
++    updateScript = ./update.sh;
++    tests = {
++      version = testers.testVersion {
++        package = dart-sass;
++        command = "dart-sass --version";
++      };
+ 
+-    simple = testers.testEqualContents {
+-      assertion = "dart-sass compiles a basic scss file";
+-      expected = writeText "expected" ''
+-        body h1{color:#123}
+-      '';
+-      actual = runCommand "actual"
+-        {
+-          nativeBuildInputs = [ dart-sass ];
+-          base = writeText "base" ''
+-            body {
+-              $color: #123;
+-              h1 {
+-                color: $color;
++      simple = testers.testEqualContents {
++        assertion = "dart-sass compiles a basic scss file";
++        expected = writeText "expected" ''
++          body h1{color:#123}
++        '';
++        actual = runCommand "actual"
++          {
++            nativeBuildInputs = [ dart-sass ];
++            base = writeText "base" ''
++              body {
++                $color: #123;
++                h1 {
++                  color: $color;
++                }
+               }
+-            }
+-          '';
+-        } ''
+-        dart-sass --style=compressed $base > $out
+-      '';
++            '';
++          } ''
++          dart-sass --style=compressed $base > $out
++        '';
++      };
+     };
+   };
+ }
+diff --git a/pkgs/development/tools/misc/dart-sass/update.sh b/pkgs/development/tools/misc/dart-sass/update.sh
+new file mode 100755
+index 000000000000..595349e1387c
+--- /dev/null
++++ b/pkgs/development/tools/misc/dart-sass/update.sh
+@@ -0,0 +1,45 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p yq ripgrep common-updater-scripts dart
++
++set -xeu -o pipefail
++
++PACKAGE_DIR="$(realpath "$(dirname "$0")")"
++cd "$PACKAGE_DIR/.."
++while ! test -f default.nix; do cd .. ; done
++NIXPKGS_DIR="$PWD"
++
++dart_sass_version="$(
++  list-git-tags --url=https://github.com/sass/dart-sass \
++  | rg '^\d' \
++  | sort --version-sort \
++  | tail -n1
++)"
++
++embedded_protocol_version="$(
++  list-git-tags --url=https://github.com/sass/sass \
++  | rg '^embedded-protocol-(.*)' -r '$1' \
++  | sort --version-sort \
++  | tail -n1
++)"
++
++cd "$NIXPKGS_DIR"
++update-source-version dart-sass "$dart_sass_version"
++update-source-version dart-sass "$embedded_protocol_version" \
++  --version-key=embedded-protocol-version \
++  --source-key=embedded-protocol
++
++TMPDIR="$(mktemp -d)"
++cd "$TMPDIR"
++
++src="$(nix-build --no-link "$NIXPKGS_DIR" -A dart-sass.src)"
++cp $src/pubspec.* .
++
++# Maybe one day upstream will ship a pubspec.lock,
++# until then we must generate a fresh one
++if ! test -f pubspec.lock; then
++  dart pub update
++fi
++
++yq . pubspec.lock > "$PACKAGE_DIR/pubspec.lock.json"
++
++rm -rf "$TMPDIR"

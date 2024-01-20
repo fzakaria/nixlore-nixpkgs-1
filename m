@@ -1,49 +1,75 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssl-proxy: unpin go
-Date: Sat, 20 Jan 2024 06:17:48 +0000
-Message-ID: <282237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssl-proxy: unpin go
+Date: Sat, 20 Jan 2024 06:17:49 +0000
+Message-ID: <282237.patch.e027727e757f@nixpkgs.nixlore.dev>
+In-Reply-To: <282237@nixpkgs.nixlore.dev>
+References: <282237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282237/commits/e027727e757f495a7d6e9e5c670c4e2a7090bb41
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In order to remove Go 1.19, which has reached EOL
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/ssl-proxy/default.nix    |  4 ++++
+ .../ssl-proxy/go120-compatibility.patch        | 18 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix                |  4 +---
+ 3 files changed, 23 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282237
-base-commit: c8c45511cd8213443d1b76c58caea6764c81a276
+diff --git a/pkgs/tools/networking/ssl-proxy/default.nix b/pkgs/tools/networking/ssl-proxy/default.nix
+index 5b72fb14fd9c..1bfb1418355f 100644
+--- a/pkgs/tools/networking/ssl-proxy/default.nix
++++ b/pkgs/tools/networking/ssl-proxy/default.nix
+@@ -13,6 +13,10 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-310K9ZSxy/OQ4HYFCcHQaj4NQwzATrOZ2YkhiSkhY5I=";
+ 
++  patches = [
++    ./go120-compatibility.patch
++  ];
++
+   checkTarget = "test";
+ 
+   meta = with lib; {
+diff --git a/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch b/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
+new file mode 100644
+index 000000000000..868ca39a5414
+--- /dev/null
++++ b/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
+@@ -0,0 +1,18 @@
++Check whether User-Agent is defined before trying to override it
++
++Since Go 1.20 [1], ReverseProxy no longer adds a User-Agent header to forwarded
++requests.
++
++[1] https://github.com/golang/go/commit/f001df540b3fc66a475985c1b7c810e7df063c8f
++
++--- a/reverseproxy/reverseproxy.go
+++++ b/reverseproxy/reverseproxy.go
++@@ -32,7 +32,7 @@ func newDirector(target *url.URL, extraDirector func(*http.Request)) func(*http.
++ 		} else {
++ 			req.URL.RawQuery = targetQuery + "&" + req.URL.RawQuery
++ 		}
++-		if _, ok := req.Header["User-Agent"]; !ok {
+++		if req.Header.Get("User-Agent") != "" {
++ 			// explicitly disable User-Agent so it's not set to default value
++ 			req.Header.Set("User-Agent", "")
++ 		}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2be7ceca607f..be7067a548f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -42031,9 +42031,7 @@ with pkgs;
+ 
+   yazi = callPackage ../applications/file-managers/yazi { inherit (darwin.apple_sdk.frameworks) Foundation; };
+ 
+-  ssl-proxy = callPackage ../tools/networking/ssl-proxy {
+-    buildGoModule = buildGo119Module; # build fails with 1.20
+-  };
++  ssl-proxy = callPackage ../tools/networking/ssl-proxy { };
+ 
+   code-maat = callPackage ../development/tools/code-maat {};
+ 

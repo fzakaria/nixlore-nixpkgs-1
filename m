@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skopeo: 1.14.0 -> 1.14.1
-Date: Sat, 20 Jan 2024 01:25:14 +0000
-Message-ID: <282192.patch.c692d9eede73@nixpkgs.nixlore.dev>
-In-Reply-To: <282192@nixpkgs.nixlore.dev>
-References: <282192@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Sat, 20 Jan 2024 01:30:52 +0000
+Message-ID: <282184.c1901569243@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282192/commits/c692d9eede73e54aaf9776600a9fd1d94d90d1bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1901569243
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skopeo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/skopeo/default.nix b/pkgs/development/tools/skopeo/default.nix
-index a875bacb36af..cb7d184329cf 100644
---- a/pkgs/development/tools/skopeo/default.nix
-+++ b/pkgs/development/tools/skopeo/default.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule rec {
-   pname = "skopeo";
--  version = "1.14.0";
-+  version = "1.14.1";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "containers";
-     repo = "skopeo";
--    hash = "sha256-6PSxYM6u727vHf4FP0ju0TAuqj4R4bxQEdyZHvC4qBA=";
-+    hash = "sha256-PYPlhlliqd6j3KbMgelg+spqXOl1ZnA0qd1Xyf8F4wY=";
-   };
- 
-   outputs = [ "out" "man" ];
+Also please gist the outputs of `LD_DEBUG=libs python ...` demonstrating which implementation of jaxlib ends up being loaded, and whether a search for `libcuda.so` is attempted

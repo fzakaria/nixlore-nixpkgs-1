@@ -1,26 +1,27 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-ssh: fix build issue due to ambiguous trait impls
-Date: Sat, 20 Jan 2024 16:47:41 +0000
-Message-ID: <276406.rc1460542395@nixpkgs.nixlore.dev>
-In-Reply-To: <276406.rc1460290382@nixpkgs.nixlore.dev>
-References: <276406@nixpkgs.nixlore.dev> <276406.rc1460290382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
+Date: Sat, 20 Jan 2024 20:22:12 +0000
+Message-ID: <276376.rc1460649692@nixpkgs.nixlore.dev>
+In-Reply-To: <276376.rc1459564032@nixpkgs.nixlore.dev>
+References: <276376@nixpkgs.nixlore.dev> <276376.rc1459564032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276406#discussion_r1460542395
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1460649692
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/fast-ssh/default.nix b/pkgs/tools/networking/fast-ssh/default.nix
-> @@ -18,6 +18,11 @@ rustPlatform.buildRustPackage rec {
->  
->    cargoSha256 = "sha256-sIQNoH3UWX3SwCFCPZEREIFR7C28ml4oGsrq6wuOAT0=";
->  
-> +  patches = [
-> +    # Can be removed as soon as this is is merged: https://github.com/Julien-R44/fast-ssh/pull/22
-> +    ./fix-ambiguous-as_ref.patch
+> diff --git a/pkgs/by-name/em/emacsclient-commands/package.nix b/pkgs/by-name/em/emacsclient-commands/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-OlcB5VqWYdl0wz1y8nmG6Xgdf5IPOUQ31UG1TDxQAis=";
+> +  };
+> +
+> +  vendorHash = "sha256-8oREed2Igz5UvUTDdOFwW5wQQy3H8Xj8epxo6gqnZFA=";
+> +
+> +  buildInputs = [ gnumake ];
+> +
+> +  buildPhase = ''
 
-I didn't find it while having a quick look through my PRs here, so it was likely an offline discussion during the last ZurichZHF. Given that it's also not unlikely that I didn't understand the entire argument :)
-
-But that "my" commit will remain accessible through the upstream repo regardless of what happens to the PR is good to know, thanks! I'll amend the commit accordingly.
+i have added pre and post build hooks, hope this addresses your concern.

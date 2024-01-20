@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tryton: 5.4.2 -> 7.0.5
-Date: Sat, 20 Jan 2024 16:55:13 +0000
-Message-ID: <282376.patch.fc2fbe955454@nixpkgs.nixlore.dev>
-In-Reply-To: <282376@nixpkgs.nixlore.dev>
-References: <282376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcap: init at 2.0
+Date: Sat, 20 Jan 2024 16:55:34 +0000
+Message-ID: <282133.rc1460546140@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282376/commits/fc2fbe955454079c426e4e6ad17f16e1adcb72ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1460546140
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/tryton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    description = "Multipole-accelerated capacitance extraction program";
+> +    longDescription = ''
+> +      Fastcap is a capacitance extraction program based on a
+> +      multipole-accelerated algorithm.'';
+> +    homepage = "https://www.rle.mit.edu/cpg/research_codes.htm";
+> +    license = licenses.mit; # see "src/fastcap.c"
+> +    maintainers = with maintainers; [ fbeffa ];
+> +    platforms = intersectLists (platforms.linux) (platforms.x86_64 ++ platforms.x86);
 
-diff --git a/pkgs/applications/office/tryton/default.nix b/pkgs/applications/office/tryton/default.nix
-index cae2a4b68297..34c65d4e2fe7 100644
---- a/pkgs/applications/office/tryton/default.nix
-+++ b/pkgs/applications/office/tryton/default.nix
-@@ -21,13 +21,13 @@ with lib;
- 
- python3Packages.buildPythonApplication rec {
-   pname = "tryton";
--  version = "5.4.2";
-+  version = "7.0.5";
- 
-   disabled = !python3Packages.isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1rca19krvmycdhmi1vb4ixwq0cagmrkhbqry4f19b725nlp8cv0q";
-+    sha256 = "sha256-NAnNBfwnMky0qbtU3P5+kHJwCj6nfIQCtYgu6nXLcaQ=";
-   };
- 
-   nativeBuildInputs = [
+This feels like it would've been reasonable to be able to build on darwin and bsd as well, but we would have to swap out the sed statements or something. Upstream only seem to specify `unix`. Is there a reason you're limiting it to `x86_64` and `x86`?

@@ -1,18 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python311Packages.marshmallow: 3.20.1 -> 3.20.2
-Date: Sat, 20 Jan 2024 10:16:58 +0000
-Message-ID: <281532.c1902057219@nixpkgs.nixlore.dev>
-In-Reply-To: <281532@nixpkgs.nixlore.dev>
-References: <281532@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_limesurvey:_6.1.2+230606_=E2=86=92_6.4.1+240108?=
+Date: Sat, 20 Jan 2024 10:30:51 +0000
+Message-ID: <281496.c1902059817@nixpkgs.nixlore.dev>
+In-Reply-To: <281496@nixpkgs.nixlore.dev>
+References: <281496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532#issuecomment-1902057219
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281496#issuecomment-1902059817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- `python311Packages.pymilvus`: https://github.com/NixOS/nixpkgs/pull/282291
-- `python311Packages.deal`: https://github.com/NixOS/nixpkgs/pull/281578
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3302

@@ -1,19 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unpackerr: 0.12.0 -> 0.13.1
-Date: Sat, 20 Jan 2024 00:05:48 +0000
-Message-ID: <282154.c1901366078@nixpkgs.nixlore.dev>
-In-Reply-To: <282154@nixpkgs.nixlore.dev>
-References: <282154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Sat, 20 Jan 2024 00:06:17 +0000
+Message-ID: <282148.rc1460034043@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1460017752@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1460017752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282154#issuecomment-1901366078
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1460034043
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282154` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+> @@ -1,89 +1,62 @@
+> [...]
+> -    install    -m 644 data/images/unix/ui-hiragana.png      $out/share/ibus-mozc/hiragana.png
+> -    install    -m 644 data/images/unix/ui-katakana_half.png $out/share/ibus-mozc/katakana_half.png
+> -    install    -m 644 data/images/unix/ui-katakana_full.png $out/share/ibus-mozc/katakana_full.png
+> -    install    -m 644 data/images/unix/ui-alpha_half.png    $out/share/ibus-mozc/alpha_half.png
+> -    install    -m 644 data/images/unix/ui-alpha_full.png    $out/share/ibus-mozc/alpha_full.png
+> -    install -D -m 755 out_linux/Release/mozc_renderer       $out/lib/mozc/mozc_renderer
+> -    install -D -m 755 out_linux/Release/mozc_emacs_helper   $out/lib/mozc/mozc_emacs_helper
+> +  preConfigure = ''
 
-  1 package built:
+good to know, someone should update nixpkgs manual
 
-- unpackerr
+I can understand why people don't want to touch `sourceRoot`

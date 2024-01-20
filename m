@@ -1,24 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
-Date: Sat, 20 Jan 2024 16:28:04 +0000
-Message-ID: <281904.rc1460533223@nixpkgs.nixlore.dev>
-In-Reply-To: <281904.rc1458185125@nixpkgs.nixlore.dev>
-References: <281904@nixpkgs.nixlore.dev> <281904.rc1458185125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lexilang: init at 1.0.1
+Date: Sat, 20 Jan 2024 16:29:42 +0000
+Message-ID: <281850.c1902168544@nixpkgs.nixlore.dev>
+In-Reply-To: <281850@nixpkgs.nixlore.dev>
+References: <281850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904#discussion_r1460533223
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281850#issuecomment-1902168544
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
-> @@ -64,8 +64,7 @@ in
->          apply = value: if value == null then null else toString value;
->          description = lib.mdDoc ''
->            File containing the password to use for basic authentication.
-> -          For insecurely putting the password in the globally readable store use
-> -          `pkgs.writeText "ttydpw" "MyPassword"`.
-> +          For setting the password use `pkgs.writeText "ttydpw" "MyPassword"`.
+Result of `nixpkgs-review pr 281850` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-The use of `LoadCredential` might also be kept, only the `description` changes shall be reverted.
+  4 packages built:
+
+- python311Packages.lexilang
+- python311Packages.lexilang.dist
+- python312Packages.lexilang
+- python312Packages.lexilang.dist

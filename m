@@ -1,25 +1,25 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.niaaml: refactor
-Date: Sat, 20 Jan 2024 09:19:18 +0000
-Message-ID: <282277.patch.693308a6a995@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.niaclass: refactor
+Date: Sat, 20 Jan 2024 09:19:19 +0000
+Message-ID: <282277.patch.ae0fb9d8ee92@nixpkgs.nixlore.dev>
 In-Reply-To: <282277@nixpkgs.nixlore.dev>
 References: <282277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282277/commits/693308a6a9955289f94c2e10075588584329c242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282277/commits/ae0fb9d8ee92d5dbd677fae13ff34f7710d6d017
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/niaaml/default.nix           | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ .../python-modules/niaclass/default.nix       | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/niaaml/default.nix b/pkgs/development/python-modules/niaaml/default.nix
-index 4a4f175a8943..bc5d712913b8 100644
---- a/pkgs/development/python-modules/niaaml/default.nix
-+++ b/pkgs/development/python-modules/niaaml/default.nix
+diff --git a/pkgs/development/python-modules/niaclass/default.nix b/pkgs/development/python-modules/niaclass/default.nix
+index 89d8ae746aed..eca766c67a0f 100644
+--- a/pkgs/development/python-modules/niaclass/default.nix
++++ b/pkgs/development/python-modules/niaclass/default.nix
 @@ -5,28 +5,34 @@
  , numpy
  , pandas
@@ -34,8 +34,8 @@ index 4a4f175a8943..bc5d712913b8 100644
  }:
  
  buildPythonPackage rec {
-   pname = "niaaml";
-   version = "1.1.12";
+   pname = "niaclass";
+   version = "0.1.4";
 -  format = "pyproject";
 +  pyproject = true;
  
@@ -44,10 +44,10 @@ index 4a4f175a8943..bc5d712913b8 100644
  
    src = fetchFromGitHub {
      owner = "lukapecnik";
-     repo = "NiaAML";
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-GAUXEkUOD04DQtRG/RAeeeLmenBd25h18Lmrxbm4X3A=";
+     repo = "NiaClass";
+     rev = "refs/tags/${version}";
+-    sha256 = "sha256-md1e/cOIOQKoB760E5hjzjCsC5tS1CzgqAPTeVtrmuo=";
++    hash = "sha256-md1e/cOIOQKoB760E5hjzjCsC5tS1CzgqAPTeVtrmuo=";
    };
  
 +  pythonRelaxDeps = [
@@ -60,11 +60,20 @@ index 4a4f175a8943..bc5d712913b8 100644
      toml-adapt
    ];
  
-@@ -54,6 +60,7 @@ buildPythonPackage rec {
+@@ -42,7 +48,7 @@ buildPythonPackage rec {
+     toml-adapt -path pyproject.toml -a change -dep scikit-learn -ver X
+   '';
+ 
+-  checkInputs = [
++  nativeCheckInputs = [
+     pytestCheckHook
+   ];
+ 
+@@ -53,6 +59,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Python automated machine learning framework";
-     homepage = "https://github.com/lukapecnik/NiaAML";
-+    changelog = "https://github.com/lukapecnik/NiaAML/releases/tag/${version}";
+     description = "A framework for solving classification tasks using Nature-inspired algorithms";
+     homepage = "https://github.com/lukapecnik/NiaClass";
++    changelog = "https://github.com/lukapecnik/NiaClass/releases/tag/${version}";
      license = licenses.mit;
      maintainers = with maintainers; [ firefly-cpp ];
    };

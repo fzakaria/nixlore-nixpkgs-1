@@ -1,15 +1,15 @@
-From: "Amanse" <Amanse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Sat, 20 Jan 2024 08:16:39 +0000
-Message-ID: <281905.c1901927139@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-code: 7.1.0 -> 7.2.0
+Date: Sat, 20 Jan 2024 08:34:58 +0000
+Message-ID: <282051.merged.1705739698@nixpkgs.nixlore.dev>
+In-Reply-To: <282051@nixpkgs.nixlore.dev>
+References: <282051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1901927139
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282051
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot add commits to this PR, I might have to open another PR unless someone else who can add commits here do it
+Merged into master as 90f8984d2ff14b6cad802be70fc310b36b9cf991.

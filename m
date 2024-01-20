@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-common: 0.9.10 -> 0.9.14
-Date: Sat, 20 Jan 2024 14:40:25 +0000
-Message-ID: <282353.patch.f98b7ac5715f@nixpkgs.nixlore.dev>
-In-Reply-To: <282353@nixpkgs.nixlore.dev>
-References: <282353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enchant2: 2.6.3 -> 2.6.5
+Date: Sat, 20 Jan 2024 14:41:19 +0000
+Message-ID: <282149.c1902116791@nixpkgs.nixlore.dev>
+In-Reply-To: <282149@nixpkgs.nixlore.dev>
+References: <282149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282353/commits/f98b7ac5715fab80a404a2bc95557df8d4abbc80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282149#issuecomment-1902116791
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index 5c3abbc58087..d900bf1f4524 100644
---- a/pkgs/development/libraries/aws-c-common/default.nix
-+++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-common";
--  version = "0.9.10";
-+  version = "0.9.14";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xqNqyVtibR8oSMvl5RTU166FIxcbvGjZJOjJ9j6fU78=";
-+    sha256 = "sha256-aeuIXqnO8divpguDpiPlYJHABYIqegpaDNGwqJ5TKZw=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Duplicate of #275517

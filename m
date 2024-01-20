@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] kdash: 0.4.5 -> 0.4.7
-Date: Sat, 20 Jan 2024 08:12:08 +0000
-Message-ID: <282151.c1901920415@nixpkgs.nixlore.dev>
-In-Reply-To: <282151@nixpkgs.nixlore.dev>
-References: <282151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.25 -> 0.2.28
+Date: Sat, 20 Jan 2024 08:12:11 +0000
+Message-ID: <282181.c1901920496@nixpkgs.nixlore.dev>
+In-Reply-To: <282181@nixpkgs.nixlore.dev>
+References: <282181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282151#issuecomment-1901920415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282181#issuecomment-1901920496
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

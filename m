@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden.webvault: 2024.1.1 -> 2024.1.1b, add meta.changelog
-Date: Sat, 20 Jan 2024 01:34:57 +0000
-Message-ID: <282052.c1901574433@nixpkgs.nixlore.dev>
-In-Reply-To: <282052@nixpkgs.nixlore.dev>
-References: <282052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
+Date: Sat, 20 Jan 2024 01:35:04 +0000
+Message-ID: <281650.rc1460122915@nixpkgs.nixlore.dev>
+In-Reply-To: <281650.rc1460004183@nixpkgs.nixlore.dev>
+References: <281650@nixpkgs.nixlore.dev> <281650.rc1460004183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282052#issuecomment-1901574433
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460122915
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vaultwarden
+> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +  # Patches only relevant for Nixpkgs
+> +  patches = [
+> +    ./main.patch
+> +    ./manage.patch
+> +    ./play.patch
+> +    ./types.patch
+> +    ./utils.patch
+
+@h7x4 fixed.

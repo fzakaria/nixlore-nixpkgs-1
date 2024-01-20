@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snyk: 1.1269.0 -> 1.1274.0
-Date: Sat, 20 Jan 2024 12:29:10 +0000
-Message-ID: <282323.patch.cef55196cf9e@nixpkgs.nixlore.dev>
-In-Reply-To: <282323@nixpkgs.nixlore.dev>
-References: <282323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_digikam_8.1.0_=E2=86=92_8.2.0?=
+Date: Sat, 20 Jan 2024 12:32:38 +0000
+Message-ID: <282324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282323/commits/cef55196cf9ec09cf430b2eaad26a8b108b39246
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282324
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/snyk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: digikam
+- Latest released version: 8.2.0
+- Current version on the unstable channel: 8.1.0
+- Current version on the stable/release channel: 8.1.0
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/development/tools/analysis/snyk/default.nix b/pkgs/development/tools/analysis/snyk/default.nix
-index 3d8a82b59b5b..c207b201d569 100644
---- a/pkgs/development/tools/analysis/snyk/default.nix
-+++ b/pkgs/development/tools/analysis/snyk/default.nix
-@@ -2,16 +2,16 @@
- 
- buildNpmPackage rec {
-   pname = "snyk";
--  version = "1.1269.0";
-+  version = "1.1274.0";
- 
-   src = fetchFromGitHub {
-     owner = "snyk";
-     repo = "cli";
-     rev = "v${version}";
--    hash = "sha256-jFaWkit96mIBCIYVOYoa5qNOP+fzmzwoi5bFgpi8JHM=";
-+    hash = "sha256-cQIgHHulgjUxrl35dKEf7j9kZUp378rLmgwz4K8+Qy0=";
-   };
- 
--  npmDepsHash = "sha256-GCWpNFDfvpZrMLy8S7q1V0bzngL0fe0gZeMx+MbHOKU=";
-+  npmDepsHash = "sha256-Ji7zbmPNsqeXsC+mnYnfKL7m7mkXRAcwlaP+M8wWrIo=";
- 
-   postPatch = ''
-     substituteInPlace package.json --replace '"version": "1.0.0-monorepo"' '"version": "${version}"'
+**Notify maintainers**
+
+> This package has no maintainers.
+
+Changelog: https://invent.kde.org/graphics/digikam/-/blob/master/project/NEWS.8.2.0
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282324

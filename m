@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alpine-make-vm-image: 0.12.0 -> 0.13.0
-Date: Sat, 20 Jan 2024 21:26:08 +0000
-Message-ID: <279501.merged.1705785968@nixpkgs.nixlore.dev>
-In-Reply-To: <279501@nixpkgs.nixlore.dev>
-References: <279501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-tabulate: 0.9.0.3 -> 0.9.0.20240106
+Date: Sat, 20 Jan 2024 23:32:15 +0000
+Message-ID: <279086.c1902400195@nixpkgs.nixlore.dev>
+In-Reply-To: <279086@nixpkgs.nixlore.dev>
+References: <279086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279086#issuecomment-1902400195
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55fe94e7cbf2ba1daf8d62d2b3531fa8dd68e293.
+Merge conflict, please open a new PR.

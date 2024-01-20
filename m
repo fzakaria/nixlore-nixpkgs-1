@@ -1,17 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird fails to launch in unstable branch
-Date: Sat, 20 Jan 2024 22:23:43 +0000
-Message-ID: <281827.c1902279118@nixpkgs.nixlore.dev>
-In-Reply-To: <281827@nixpkgs.nixlore.dev>
-References: <281827@nixpkgs.nixlore.dev>
+Subject: Re: `magma` build failure on x86_64-linux as of `921fb331`
+Date: Sat, 20 Jan 2024 22:55:42 +0000
+Message-ID: <281656.c1902332988@nixpkgs.nixlore.dev>
+In-Reply-To: <281656@nixpkgs.nixlore.dev>
+References: <281656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281827#issuecomment-1902279118
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281656#issuecomment-1902332988
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've built my entire system against unstable, and it does seem to launch correctly.
-
-ok, that is strange. I'm not sure what the issue could be.
+This is also breaking `torchWithCuda` atm

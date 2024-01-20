@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.strawberry-graphql: 0.215.1 -> 0.217.1
-Date: Sat, 20 Jan 2024 20:48:21 +0000
-Message-ID: <280032.merged.1705783701@nixpkgs.nixlore.dev>
-In-Reply-To: <280032@nixpkgs.nixlore.dev>
-References: <280032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clifm: 1.15 -> 1.16
+Date: Sat, 20 Jan 2024 21:26:54 +0000
+Message-ID: <279780.merged.1705786014@nixpkgs.nixlore.dev>
+In-Reply-To: <279780@nixpkgs.nixlore.dev>
+References: <279780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279780
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45688aae39929055f21cf0ac77b8773479badf64.
+Merged into master as 1c53ca6485bfb8333a98aee1d7695a13d648a70e.

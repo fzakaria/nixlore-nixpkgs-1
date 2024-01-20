@@ -1,33 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 19:50:39 +0000
-Message-ID: <281864.rc1460636326@nixpkgs.nixlore.dev>
-In-Reply-To: <281864.patch.2183dc904c92@nixpkgs.nixlore.dev>
-References: <281864@nixpkgs.nixlore.dev> <281864.patch.2183dc904c92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttyd: add test & use systemd LoadCredential
+Date: Sat, 20 Jan 2024 19:58:31 +0000
+Message-ID: <281904.rc1460639329@nixpkgs.nixlore.dev>
+In-Reply-To: <281904.rc1460624586@nixpkgs.nixlore.dev>
+References: <281904@nixpkgs.nixlore.dev> <281904.rc1460624586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460636326
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281904#discussion_r1460639329
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-> @@ -48,19 +48,16 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -  buildInputs = [
-> -    libxkbcommon
-> -    xorg.libX11
-> -    libinput
-> -    fontconfig
-> -    freetype
-> -    wayland
-> +  nativeBuildInputs = [ just pkg-config makeBinaryWrapper ];
+> diff --git a/nixos/tests/web-servers/ttyd.nix b/nixos/tests/web-servers/ttyd.nix
+> @@ -0,0 +1,20 @@
+> +import ../make-test-python.nix ({ lib, pkgs, ... }: {
+> +  name = "freshrss";
+> +  meta.maintainers = with lib.maintainers; [ etu stunkymonkey ];
 
-```suggestion
-  nativeBuildInputs = [
-    just
-    pkg-config
-    makeBinaryWrapper
-  ];
-```
+sorry copy paste mistake

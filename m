@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: add flake information to lib.trivial
-Date: Sat, 20 Jan 2024 11:46:29 +0000
-Message-ID: <278522.rc1460394113@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 18:21:00 +0000
+Message-ID: <278522.rc1460591992@nixpkgs.nixlore.dev>
 In-Reply-To: <278522.rc1452713803@nixpkgs.nixlore.dev>
 References: <278522@nixpkgs.nixlore.dev> <278522.rc1452713803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1460394113
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278522#discussion_r1460591992
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +    isFlake = true;
 > +    nixpkgsStorePathString = toString self;
 
-> ship #254405.
+Hmmm wait a minute. Wait a minute. We can probably actually fix this properly by forwarding the metadata of the flake input locking into the registry entry. 🤦🏻‍♀️ which would actually do this properly *and* not add to closure size, since we can forward to the flake registry for NIX_PATH. 
 
-For context, this can't be done correctly and I don't think we should try to pretend that we have a mechanism that forwards `pkgs` to other evaluations on the machine for which it was used. Usually I support incremental improvements, but if they can't lead to a good end state, the approach should be reconsidered in its entirety.
+The only thing we lose there is *sending* nixpkgs to the new installation automatically so it works offline, rather than just merely putting the metadata in to get the right version lazily.

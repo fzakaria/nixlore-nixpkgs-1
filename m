@@ -1,15 +1,17 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] clipcat: 0.13.0 -> 0.16.1
-Date: Sat, 20 Jan 2024 09:28:10 +0000
-Message-ID: <279647.closed.1705742890@nixpkgs.nixlore.dev>
-In-Reply-To: <279647@nixpkgs.nixlore.dev>
-References: <279647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_limesurvey_6.1.2+230606_=E2=86=92_6.4.1+240?= =?utf-8?q?108?=
+Date: Sat, 20 Jan 2024 10:30:34 +0000
+Message-ID: <280012.c1902059766@nixpkgs.nixlore.dev>
+In-Reply-To: <280012@nixpkgs.nixlore.dev>
+References: <280012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279647
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280012#issuecomment-1902059766
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3302

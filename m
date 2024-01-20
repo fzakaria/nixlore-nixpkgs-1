@@ -1,17 +1,15 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "hufman" <hufman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Sat, 20 Jan 2024 15:33:22 +0000
-Message-ID: <275195.c1902133801@nixpkgs.nixlore.dev>
-In-Reply-To: <275195@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obs-studio: patch to fix libobs.po on arm64
+Date: Sat, 20 Jan 2024 18:12:29 +0000
+Message-ID: <275221.c1902213832@nixpkgs.nixlore.dev>
+In-Reply-To: <275221@nixpkgs.nixlore.dev>
+References: <275221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#issuecomment-1902133801
-X-GitHub-Login: tmplt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275221#issuecomment-1902213832
+X-GitHub-Login: hufman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any further request for changes ?
-
-None regarding mujoco.
+Turns out the Alpine patch does not apply cleanly after rebasing to the new 30.0.2 version (which no longer has a `cmake/external` directory that the second hunk targets). Using the current PR diff still works and OBS 30.0.2 successfully launches and offers the selected plugins.

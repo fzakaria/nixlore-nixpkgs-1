@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update fceux from v2.6.4 to v2.6.6.
-Date: Sat, 20 Jan 2024 21:28:44 +0000
-Message-ID: <282415.c1902269140@nixpkgs.nixlore.dev>
-In-Reply-To: <282415@nixpkgs.nixlore.dev>
-References: <282415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.6.0 -> 2.6.1
+Date: Sat, 20 Jan 2024 21:28:47 +0000
+Message-ID: <282413.c1902269152@nixpkgs.nixlore.dev>
+In-Reply-To: <282413@nixpkgs.nixlore.dev>
+References: <282413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282415#issuecomment-1902269140
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282413#issuecomment-1902269152
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am interested in keeping this!
+Result of `nixpkgs-review pr 282413` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fastfetch

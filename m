@@ -1,40 +1,86 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.ipykernel: 6.28.0 -> 6.29.0
-Date: Sat, 20 Jan 2024 02:15:58 +0000
-Message-ID: <282199.patch.c527a92027c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.ipython-sql: 0.4.0 -> 0.5.0
+Date: Sat, 20 Jan 2024 02:15:59 +0000
+Message-ID: <282199.patch.e5ced5d0b2a5@nixpkgs.nixlore.dev>
 In-Reply-To: <282199@nixpkgs.nixlore.dev>
 References: <282199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282199/commits/c527a92027c303537118be294681d1dd7c2ac88d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282199/commits/e5ced5d0b2a5b184764a813780206cd27749835f
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ipython/ipykernel/releases/tag/v6.29.0
+Diff: https://github.com/catherinedevlin/ipython-sql/compare/117764caf099d80100ed4b09fc004b55eed6f121...4c4603c2212514464ec042c8db693b2d3053e673
 ---
- pkgs/development/python-modules/ipykernel/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ipython-sql/default.nix    | 36 +++++++------------
+ 1 file changed, 12 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipykernel/default.nix b/pkgs/development/python-modules/ipykernel/default.nix
-index d96ab023c87f..317f8a7fc2eb 100644
---- a/pkgs/development/python-modules/ipykernel/default.nix
-+++ b/pkgs/development/python-modules/ipykernel/default.nix
-@@ -22,14 +22,14 @@
- 
+diff --git a/pkgs/development/python-modules/ipython-sql/default.nix b/pkgs/development/python-modules/ipython-sql/default.nix
+index 0aa7fa388c4f..a87c359c967a 100644
+--- a/pkgs/development/python-modules/ipython-sql/default.nix
++++ b/pkgs/development/python-modules/ipython-sql/default.nix
+@@ -1,32 +1,29 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
++, fetchPypi
+ , pythonOlder
++, setuptools
+ , ipython
+ , ipython-genutils
+-, pandas
+ , prettytable
+-, pytest
+ , sqlalchemy
+ , sqlparse
+ }:
  buildPythonPackage rec {
-   pname = "ipykernel";
--  version = "6.28.0";
-+  version = "6.29.0";
-   pyproject = true;
+   pname = "ipython-sql";
+-  version = "0.4.0";
+-  format = "setuptools";
++  version = "0.5.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-acEUA9Jt5p3wIiWRb5FrN+pLmvQX2gqMgn+EMo2I5fM=";
-+    hash = "sha256-td0wE8q3szDfcSiRyWzRq4aMJ6cVnmBvdiAV6b+M6z8=";
+-  src = fetchFromGitHub {
+-    owner = "catherinedevlin";
+-    repo = "ipython-sql";
+-    rev = "117764caf099d80100ed4b09fc004b55eed6f121";
+-    hash = "sha256-ScQihsvRSnC7VIgy8Tzi1z4x6KIZo0SAeLPvHAVdrfA=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-PbPOf5qV369Dh2+oCxa9u5oE3guhIELKsT6fWW/P/b4=";
    };
  
-   # debugpy is optional, see https://github.com/ipython/ipykernel/pull/767
+-  postPatch = ''
+-    substituteInPlace setup.py --replace 'prettytable<1' prettytable
+-  '';
++  nativeBuildInputs = [
++    setuptools
++  ];
+ 
+   propagatedBuildInputs = [
+     ipython
+@@ -36,17 +33,8 @@ buildPythonPackage rec {
+     sqlparse
+   ];
+ 
+-  nativeCheckInputs = [ ipython pandas pytest ];
+-
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    # running with ipython is required because the tests use objects available
+-    # only inside of ipython, for example the global `get_ipython()` function
+-    ipython -c 'import pytest; pytest.main()'
+-
+-    runHook postCheck
+-  '';
++  # pypi tarball has no tests
++  doCheck = false;
+ 
+   pythonImportsCheck = [ "sql" ];
+ 

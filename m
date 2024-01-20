@@ -1,27 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libewf-legacy: init at 20140814
-Date: Sat, 20 Jan 2024 19:22:59 +0000
-Message-ID: <278342.rc1460623654@nixpkgs.nixlore.dev>
-In-Reply-To: <278342.rc1445985247@nixpkgs.nixlore.dev>
-References: <278342@nixpkgs.nixlore.dev> <278342.rc1445985247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Tecla: adopt
+Date: Sat, 20 Jan 2024 19:38:47 +0000
+Message-ID: <278066.c1902248387@nixpkgs.nixlore.dev>
+In-Reply-To: <278066@nixpkgs.nixlore.dev>
+References: <278066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278342#discussion_r1460623654
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278066#issuecomment-1902248387
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libewf-legacy/default.nix b/pkgs/development/libraries/libewf-legacy/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/libyal/libewf-legacy/releases/download/${version}/libewf-${version}.tar.gz";
-> +    hash = "sha256-OM3QXwnaIDeo66UNjzmu6to53SxgCMn/rE9VTPlX5BQ=";
-> +  };
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ zlib openssl libuuid ]
-> +    ++ lib.optionals stdenv.isDarwin [ bzip2 ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We should ask to @7c6f434c
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3306

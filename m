@@ -1,75 +1,49 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `texlive` does not properly create all outputs in its multi-output-drv
-Date: Sat, 20 Jan 2024 16:03:01 +0000
-Message-ID: <282369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.gpio: init at 0.0.2
+Date: Sat, 20 Jan 2024 16:07:09 +0000
+Message-ID: <282370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282369
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282370
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Some `texlive` related bundles like `texliveBasic` or `texliveFull` `man` output, that fails. If one instead builds the `out` attribute, it works.
+Introduce a custom module for local GPIO, like for example on a raspberry pi 3 b+
 
-This again brakes `nix shell`!
+## Things done
 
-```
-❯ nix build nixpkgs#texliveBasic^man
-error: derivation '/nix/store/0gng3g36c6y8ng039gkbbk7w6s1f1jpg-texlive-2022-env.drv' does not have wanted outputs 'man'
-❯ nix build nixpkgs#texliveBasic.out
-❯ echo $?
-0
-❯ nix shell nixpkgs#texliveBasic
-error: derivation '/nix/store/0gng3g36c6y8ng039gkbbk7w6s1f1jpg-texlive-2022-env.drv' does not have wanted outputs 'man'
-```
-
-One can mitigate by using `^out` in the `nix shell` invocation. This is reproducible on random commits since 23.11 branchoff, haven't checked any earlier release.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try to build the `man` output of `texliveBasic` or `texliveFull` or other similar collections using the `^` output selector
-2. see the error as described above
-
-### Expected behavior
-
-`^man` produces the same output that `.man` does.
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-* @xworld21 
-* @tazjin 
-
-(Determined based on the history of `pkgs/tools/typesetting/tex/texlive/build-tex-env.nix`)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05.20240115.c3e128f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.20.0pre20240117_b5ed36e`
- - channels(aroemer): `"nixpkgs-21.11"`
- - channels(nmelzer): `""`
- - channels(root): `""`
- - nixpkgs: `/etc/nixpkgs/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/282369
+GitHub: https://github.com/NixOS/nixpkgs/pull/282370
+base-commit: 9b31989df816e52d92809f126b141f18cb5d1d30

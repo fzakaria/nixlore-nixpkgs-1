@@ -1,41 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] linux/hardened/patches/5.4: 5.4.266-hardened1 -> 5.4.267-hardened1
+Subject: [PATCH 1/1] kubeseal: 0.24.5 -> 0.25.0
 Date: Sat, 20 Jan 2024 12:17:10 +0000
-Message-ID: <282318.patch.d288452dd6b1@nixpkgs.nixlore.dev>
-In-Reply-To: <282318@nixpkgs.nixlore.dev>
-References: <282318@nixpkgs.nixlore.dev>
+Message-ID: <282319.patch.beccef0b4efe@nixpkgs.nixlore.dev>
+In-Reply-To: <282319@nixpkgs.nixlore.dev>
+References: <282319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282318/commits/d288452dd6b18a1b9fc4393b5087b2c105142d95
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282319/commits/beccef0b4efedfbe10a3319090a109251c73a0fd
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb75668c47829b3ae996a2a25d5e66c6d0041477)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/cluster/kubeseal/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 993a19749642..05611820d525 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -32,12 +32,12 @@
-     "5.4": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-5.4.266-hardened1.patch",
--            "sha256": "1gbyxz788j5lirjc62b56didnwq5s69cfindzndsj1r5wm0hknp4",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.266-hardened1/linux-hardened-5.4.266-hardened1.patch"
-+            "name": "linux-hardened-5.4.267-hardened1.patch",
-+            "sha256": "12jyk0dmrs8kmmh8ca4s3jr2pk6m0izhm5yvncgjwff3xybzyj5p",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.267-hardened1/linux-hardened-5.4.267-hardened1.patch"
-         },
--        "sha256": "1dmcn9i3nvf1gldm1a32gnl5ybwbk2lizb3wa4gc06g7dxz2y1ys",
--        "version": "5.4.266"
-+        "sha256": "0hqw8ww7y9mjrh1wgdkiwk8llxpf4lxwmsmzxm8j4l615kpqvlj2",
-+        "version": "5.4.267"
-     },
-     "6.1": {
-         "patch": {
+diff --git a/pkgs/applications/networking/cluster/kubeseal/default.nix b/pkgs/applications/networking/cluster/kubeseal/default.nix
+index 991469dc0b57..eef739ebdbf4 100644
+--- a/pkgs/applications/networking/cluster/kubeseal/default.nix
++++ b/pkgs/applications/networking/cluster/kubeseal/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "kubeseal";
+-  version = "0.24.5";
++  version = "0.25.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bitnami-labs";
+     repo = "sealed-secrets";
+     rev = "v${version}";
+-    sha256 = "sha256-OyYVilc5QEK7Mjp9NKQpvhR4HyNSUh/82eCl1LHf4fQ=";
++    sha256 = "sha256-maDfKFrszKexwzHw50iPu+aLLhi/QqKj6zmes9kS5Lk=";
+   };
+ 
+-  vendorHash = "sha256-TdEfw/f7dSIoueJoi7qqOegEBJQLHc6Em21dcDnCuJU=";
++  vendorHash = "sha256-3SrfD+6Gg9T9Qtb2PbipJZTe8Szs8Cef/61alwgHUUA=";
+ 
+   subPackages = [ "cmd/kubeseal" ];
+ 

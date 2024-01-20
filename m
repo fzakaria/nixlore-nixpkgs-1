@@ -1,27 +1,32 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "manuelderuiter" <manuelderuiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] cc-wrapper: expose a single, consistent libcxx
-Date: Sat, 20 Jan 2024 12:41:22 +0000
-Message-ID: <282221.rc1460419132@nixpkgs.nixlore.dev>
-In-Reply-To: <282221.patch.c940f6ee60f7@nixpkgs.nixlore.dev>
-References: <282221@nixpkgs.nixlore.dev> <282221.patch.c940f6ee60f7@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: meilisearch@1.6.0 on x86_64-darwin
+Date: Sat, 20 Jan 2024 12:41:53 +0000
+Message-ID: <282283.c1902084795@nixpkgs.nixlore.dev>
+In-Reply-To: <282283@nixpkgs.nixlore.dev>
+References: <282283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282221#discussion_r1460419132
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282283#issuecomment-1902084795
+X-GitHub-Login: manuelderuiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -55,6 +55,26 @@
-> [...]
-> +    && gccForLibs != null;
-> +
-> +  libcxx =
-> +    if libcxx_args != null
-> +    then libcxx_args
-> +    else if useGccForLibs
-> +    then lib.getLib gccForLibs
-> +    else null;
+Thank you for your quick response and your suggested fix works! I've tested it with the minimum flake.nix from below and added SystemConfiguration to the default.nix just like you said. I will go ahead and create a PR. 
 
-`libcxx` has a connotation with the specific implementation; I think @rrbutani's naming was good: `cxxStdlib`
+My development environment is up and running again.
+
+```nix
+{
+  description = "Issue 282283";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  };
+
+  outputs = { self, nixpkgs }: {
+    defaultPackage.x86_64-darwin = nixpkgs.legacyPackages.x86_64-darwin.callPackage ./default.nix {
+      inherit (nixpkgs.legacyPackages.x86_64-darwin.darwin.apple_sdk_11_0.frameworks) Security SystemConfiguration;
+    };
+  };
+}
+```

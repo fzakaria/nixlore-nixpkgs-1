@@ -1,27 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 04:20:40 +0000
-Message-ID: <281864.rc1460195307@nixpkgs.nixlore.dev>
-In-Reply-To: <281864.rc1460093616@nixpkgs.nixlore.dev>
-References: <281864@nixpkgs.nixlore.dev> <281864.rc1460093616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.5.0 -> 1.6.1
+Date: Sat, 20 Jan 2024 04:36:55 +0000
+Message-ID: <282037.r1834616579@nixpkgs.nixlore.dev>
+In-Reply-To: <282037@nixpkgs.nixlore.dev>
+References: <282037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460195307
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282037#pullrequestreview-1834616579
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
-> @@ -71,23 +69,33 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    '';
->  
->    meta = with lib; {
->      homepage = "https://github.com/pop-os/cosmic-term";
->      description = "Terminal for the COSMIC Desktop Environment";
->      license = licenses.gpl3Only;
-> -    maintainers = with maintainers; [ ahoneybun ];
-> +    maintainers = with maintainers; [ ahoneybun nyanbinary ];
+Approved.
 
-Excellent, thank you!
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

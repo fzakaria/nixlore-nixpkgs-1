@@ -1,37 +1,34 @@
-From: "Lin Jian" <me@linj.tech>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: 29.1 -> 29.2
-Date: Sat, 20 Jan 2024 07:36:29 +0000
-Message-ID: <282259.patch.771eada2e2d2@nixpkgs.nixlore.dev>
-In-Reply-To: <282259@nixpkgs.nixlore.dev>
-References: <282259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.21 -> 1.34.23
+Date: Sat, 20 Jan 2024 07:37:12 +0000
+Message-ID: <282250.c1901867508@nixpkgs.nixlore.dev>
+In-Reply-To: <282250@nixpkgs.nixlore.dev>
+References: <282250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282259/commits/771eada2e2d24b96108ffa2eb068eebefaa719e5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282250#issuecomment-1901867508
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c58d060c232c5affcc8fa9fde5f0f88ac660be76)
----
- pkgs/applications/editors/emacs/sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 282250` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 37bab4923bfc..aa73fa29b0d1 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -77,10 +77,10 @@ in
- 
-   emacs29 = import ./make-emacs.nix (mkArgs {
-     pname = "emacs";
--    version = "29.1";
-+    version = "29.2";
-     variant = "mainline";
--    rev = "29.1";
--    hash = "sha256-3HDCwtOKvkXwSULf3W7YgTz4GV8zvYnh2RrL28qzGKg=";
-+    rev = "29.2";
-+    hash = "sha256-qSQmQzVyEGSr4GAI6rqnEwBvhl09D2D8MNasHqZQPL8=";
-   });
- 
-   emacs28-macport = import ./make-emacs.nix (mkArgs {
+  16 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

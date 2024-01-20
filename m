@@ -1,42 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faraday-cli: refactor
-Date: Sat, 20 Jan 2024 17:24:56 +0000
-Message-ID: <282381.patch.d473d84e3865@nixpkgs.nixlore.dev>
-In-Reply-To: <282381@nixpkgs.nixlore.dev>
-References: <282381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liba2i: init at 0.6
+Date: Sat, 20 Jan 2024 17:25:33 +0000
+Message-ID: <282329.rc1460562079@nixpkgs.nixlore.dev>
+In-Reply-To: <282329.patch.da5ded987375@nixpkgs.nixlore.dev>
+References: <282329@nixpkgs.nixlore.dev> <282329.patch.da5ded987375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282381/commits/d473d84e3865cd32c1464fa2f1a5ad12fa071545
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282329#discussion_r1460562079
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/faraday-cli/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/li/liba2i/package.nix b/pkgs/by-name/li/liba2i/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace GNUmakefile \
+> +      --replace 'SHELL := /usr/bin/env' "" \
+> +      --replace '.SHELLFLAGS := -S bash -Eeuo pipefail -c' ""
+> +  '';
+> +
+> +  makeFlags = [
+> +    "DESTDIR=$(out)"
 
-diff --git a/pkgs/tools/security/faraday-cli/default.nix b/pkgs/tools/security/faraday-cli/default.nix
-index 26e39cceea52..b0ee2015555c 100644
---- a/pkgs/tools/security/faraday-cli/default.nix
-+++ b/pkgs/tools/security/faraday-cli/default.nix
-@@ -6,7 +6,7 @@
- python3.pkgs.buildPythonApplication rec {
-   pname = "faraday-cli";
-   version = "2.1.10";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "infobyte";
-@@ -15,6 +15,10 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-7Yg2m0xHpBPZ58gJodSYO8vXaxSlr4GK1Lin63WozOE=";
-   };
- 
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     arrow
-     click
+```suggestion
+    "DESTDIR=${placeholder "out"}"
+```
+
+not sure which is preferred tbh but this substitutes it on the Nix side instead of part of Makefile expansion

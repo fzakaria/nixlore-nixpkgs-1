@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csharpier: init at 0.26.4
-Date: Sat, 20 Jan 2024 14:27:00 +0000
-Message-ID: <272806.c1902113592@nixpkgs.nixlore.dev>
-In-Reply-To: <272806@nixpkgs.nixlore.dev>
-References: <272806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vibrantLinux: init at 2.1.10
+Date: Sat, 20 Jan 2024 23:40:06 +0000
+Message-ID: <272579.merged.1705794006@nixpkgs.nixlore.dev>
+In-Reply-To: <272579@nixpkgs.nixlore.dev>
+References: <272579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272806#issuecomment-1902113592
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282350
+Merged into master as 76702cf9d7dcb018a6ebcaba64157e411e19b69a.

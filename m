@@ -1,60 +1,36 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-periphery: init at 2.4.2
-Date: Sat, 20 Jan 2024 16:46:52 +0000
-Message-ID: <282375.patch.eda0e2250e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <282375@nixpkgs.nixlore.dev>
-References: <282375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcap: init at 2.0
+Date: Sat, 20 Jan 2024 16:47:08 +0000
+Message-ID: <282133.rc1460542112@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282375/commits/eda0e2250e0a3672a199fe7a05481180c9ce44d5
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1460542112
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/c-/c-periphery/package.nix | 35 +++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/c-/c-periphery/package.nix
+> diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "fastcap";
+> +  version = "2.0-18Sep92";
+> +
+> +  src = fetchzip {
+> +    url = "http://www.rle.mit.edu/cpg/codes/fastcap-${version}.tgz";
 
-diff --git a/pkgs/by-name/c-/c-periphery/package.nix b/pkgs/by-name/c-/c-periphery/package.nix
-new file mode 100644
-index 000000000000..7e033a1a3327
---- /dev/null
-+++ b/pkgs/by-name/c-/c-periphery/package.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "c-periphery";
-+  version = "2.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "vsergeev";
-+    repo = "c-periphery";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-uUSXvMQcntUqD412UWkMif0wLxPhpPdnMb96Pqqh/B4=";
-+  };
-+
-+  outputs = [ "dev" "lib" "out" ];
-+
-+  postPatch = ''
-+    substituteInPlace src/libperiphery.pc.in \
-+      --replace '=''${prefix}/' '=' \
-+      --replace '=''${exec_prefix}/' '='
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    description = "A C library for peripheral I/O (GPIO, LED, PWM, SPI, I2C, MMIO, Serial) in Linux";
-+    homepage = "https://github.com/vsergeev/c-periphery";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sikmir ];
-+    platforms = platforms.linux;
-+  };
-+})
+Consider using the `finalAttrs` pattern. It helps making the derivation easier to override.
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  pname = "fastcap";
+  version = "2.0-18Sep92";
+
+  src = fetchzip {
+    url = "http://www.rle.mit.edu/cpg/codes/fastcap-${finalAttrs.version}.tgz";
+```

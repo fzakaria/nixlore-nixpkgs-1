@@ -1,19 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.langchain-community: 0.0.12 -> 0.0.13
-Date: Sat, 20 Jan 2024 03:26:38 +0000
-Message-ID: <281625.r1834477402@nixpkgs.nixlore.dev>
-In-Reply-To: <281625@nixpkgs.nixlore.dev>
-References: <281625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirula: 1.0.0 -> unstable-2023-09-02
+Date: Sat, 20 Jan 2024 03:26:46 +0000
+Message-ID: <281963.rc1460166413@nixpkgs.nixlore.dev>
+In-Reply-To: <281963.rc1460115100@nixpkgs.nixlore.dev>
+References: <281963@nixpkgs.nixlore.dev> <281963.rc1460115100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281625#pullrequestreview-1834477402
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281963#discussion_r1460166413
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/wayland/sirula/default.nix b/pkgs/tools/wayland/sirula/default.nix
+> @@ -8,18 +9,27 @@
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "sirula";
+> -  version = "1.0.0";
+> +  version = "unstable-2023-09-02";
 
-Diff: https://github.com/langchain-ai/langchain/compare/845e407e08e0ffa95e40e448995dd35bb225b3a6...52114bdfaca706f006eabcef5782017c309eb44a
+looking at the commit for tag v1.0.0
+https://github.com/DorianRudolph/sirula/commit/24c715197a0deefe9c6b769706c3aca16eeb5f16
+shows the version bump in cargo.toml from 0.0.1 -> 1.0.0
 
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+my guess is 1.0.1 but am fine with either as the tag suggests 1.0.0

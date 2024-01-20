@@ -1,27 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Sat, 20 Jan 2024 00:05:27 +0000
-Message-ID: <282148.rc1460033365@nixpkgs.nixlore.dev>
-In-Reply-To: <282148.rc1460017907@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev> <282148.rc1460017907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpackerr: 0.12.0 -> 0.13.1
+Date: Sat, 20 Jan 2024 00:05:48 +0000
+Message-ID: <282154.c1901366078@nixpkgs.nixlore.dev>
+In-Reply-To: <282154@nixpkgs.nixlore.dev>
+References: <282154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1460033365
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282154#issuecomment-1901366078
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-> @@ -1,89 +1,62 @@
-> [...]
-> -      unix/emacs/emacs.gyp:mozc_emacs_helper \
-> -      server/server.gyp:mozc_server \
-> -      gui/gui.gyp:mozc_tool \
-> -      renderer/renderer.gyp:mozc_renderer
-> -
-> -    runHook postBuild
-> +  postPatch = ''
-> +    substituteInPlace src/config.bzl \
+Result of `nixpkgs-review pr 282154` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-given your comment about `cd` keep this as is
+  1 package built:
+
+- unpackerr

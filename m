@@ -1,31 +1,33 @@
-From: "Joseph LaFreniere" <joseph.lafreniere@renaissance.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Link to issue about untagged release
-Date: Sat, 20 Jan 2024 19:14:08 +0000
-Message-ID: <282398.patch.4fe80b57e386@nixpkgs.nixlore.dev>
-In-Reply-To: <282398@nixpkgs.nixlore.dev>
-References: <282398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.pylint-plugin-utils: 0.7 -> 0.8.2, python311Packages.pylint-django: refactor
+Date: Sat, 20 Jan 2024 19:18:49 +0000
+Message-ID: <282373.c1902244501@nixpkgs.nixlore.dev>
+In-Reply-To: <282373@nixpkgs.nixlore.dev>
+References: <282373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282398/commits/4fe80b57e38667c53c43c1c1fc97a8423e424e03
-X-GitHub-Login: lafrenierejm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282373#issuecomment-1902244501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/sv/svndumpsanitizer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 282373` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/sv/svndumpsanitizer/package.nix b/pkgs/by-name/sv/svndumpsanitizer/package.nix
-index ddce4cc35022..2c29015fbe80 100644
---- a/pkgs/by-name/sv/svndumpsanitizer/package.nix
-+++ b/pkgs/by-name/sv/svndumpsanitizer/package.nix
-@@ -9,6 +9,7 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dsuni";
-     repo = "svndumpsanitizer";
-+    # https://github.com/dsuni/svndumpsanitizer/issues/22
-     rev = "cbf917c000ee42fbb31a8667014a4357bbfdd6a6";
-     hash = "sha256-lkVX11t0AF4y1EQQFXjPTrJmsfJhgx5Y1xj1VDlsbH0=";
-   };
+  2 packages failed to build:
+
+- prospector
+- prospector.dist
+
+  10 packages built:
+
+- python311Packages.mypy-boto3-builder
+- python311Packages.mypy-boto3-builder.dist
+- python311Packages.pylint-celery
+- python311Packages.pylint-celery.dist
+- python311Packages.pylint-django
+- python311Packages.pylint-django.dist
+- python311Packages.pylint-flask
+- python311Packages.pylint-flask.dist
+- python311Packages.pylint-plugin-utils
+- python311Packages.pylint-plugin-utils.dist

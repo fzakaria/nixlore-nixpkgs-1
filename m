@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-dlp: 3.15.1 -> 3.15.2
-Date: Sat, 20 Jan 2024 15:21:02 +0000
-Message-ID: <282360.patch.23f59df76d20@nixpkgs.nixlore.dev>
-In-Reply-To: <282360@nixpkgs.nixlore.dev>
-References: <282360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xq-xml: 1.2.3 -> 1.2.4
+Date: Sat, 20 Jan 2024 15:23:53 +0000
+Message-ID: <282346.r1834688500@nixpkgs.nixlore.dev>
+In-Reply-To: <282346@nixpkgs.nixlore.dev>
+References: <282346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282360/commits/23f59df76d20a189667d297d0ee88f6c6353d4c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282346#pullrequestreview-1834688500
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/google-cloud-dlp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/google-cloud-dlp/default.nix b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-index 90e28d3e65a1..f9f7d3a1282c 100644
---- a/pkgs/development/python-modules/google-cloud-dlp/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-dlp/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-dlp";
--  version = "3.15.1";
-+  version = "3.15.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kZjw+TBXVX5O/OufGN/Y/J0NDX30RiqFqwndnGkUjBE=";
-+    hash = "sha256-Ttza6UuVCUJUmoH9hFVWVzTfX4kTMS9EQ+ixoYm9xOg=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,59 +1,56 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tables: fix build
-Date: Sat, 20 Jan 2024 10:11:46 +0000
-Message-ID: <282289.patch.7609aa254f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <282289@nixpkgs.nixlore.dev>
-References: <282289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-staging: enable wayland driver build by default
+Date: Sat, 20 Jan 2024 10:12:06 +0000
+Message-ID: <282290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282289/commits/7609aa254f7bc47e609b1512c0971daeef1753be
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282290
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tables/default.nix           | 17 +----------------
- 1 file changed, 1 insertion(+), 16 deletions(-)
+The change still does not expose wayland driver by default to users and needs an explicit activation via:
 
-diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
-index 56cb2898bf1f..70a6f86231e8 100644
---- a/pkgs/development/python-modules/tables/default.nix
-+++ b/pkgs/development/python-modules/tables/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , fetchPypi
--, fetchpatch
- , buildPythonPackage
- , pythonOlder
- , blosc2
-@@ -23,7 +22,7 @@
- buildPythonPackage rec {
-   pname = "tables";
-   version = "3.9.2";
--  pyproject = true;
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -32,20 +31,6 @@ buildPythonPackage rec {
-     hash = "sha256-1HAmPC5QxLfIY1oNmawf8vnnBMJNceX6M8RSnn0K2cM=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "numpy-1.25-compatibility.patch";
--      url = "https://github.com/PyTables/PyTables/commit/337792561e5924124efd20d6fea6bbbd2428b2aa.patch";
--      hash = "sha256-pz3A/jTPWXXlzr+Yl5PRUvdSAinebFsoExfek4RUHkc=";
--    })
--    (fetchpatch {
--      name = "numexpr-2.8.5-compatibility.patch";
--      url = "https://github.com/PyTables/PyTables/commit/1a235490ebe1a138da1139cfa19829b5f0a2af37.patch";
--      includes = [ "tables/tests/test_queries.py" ];
--      hash = "sha256-uMS+Z2Zcz68ILMQaBdIDMnCyasozCaCGOiGIyw0+Evc=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     blosc2
-     cython
+    $ unset DISPLAY
+    $ wine reg.exe add HKCU\\Software\\Wine\\Drivers /v Graphics /d x11,wayland
+
+While `wine-staging` support for `wayland` is less mature than `wine-wayland` fork it's the upstream state where new fixes should go in.
+
+`wine-staging` can already run simple programs like `winecfg` for me.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282290
+base-commit: 3b1e822636fcbad05285063193e64ccf16f28fc5

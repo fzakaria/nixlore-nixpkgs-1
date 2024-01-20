@@ -1,19 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages: remove nsight-systems from cuda 10
-Date: Sat, 20 Jan 2024 00:04:42 +0000
-Message-ID: <282170.c1901363561@nixpkgs.nixlore.dev>
-In-Reply-To: <282170@nixpkgs.nixlore.dev>
-References: <282170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Sat, 20 Jan 2024 00:05:27 +0000
+Message-ID: <282148.rc1460033365@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1460017907@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1460017907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282170#issuecomment-1901363561
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1460033365
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make sure I'm not just speaking crazy
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+> @@ -1,89 +1,62 @@
+> [...]
+> -      unix/emacs/emacs.gyp:mozc_emacs_helper \
+> -      server/server.gyp:mozc_server \
+> -      gui/gui.gyp:mozc_tool \
+> -      renderer/renderer.gyp:mozc_renderer
+> -
+> -    runHook postBuild
+> +  postPatch = ''
+> +    substituteInPlace src/config.bzl \
 
-cc @SomeoneSerge @ConnorBaker 
-
-@NixOS/cuda-maintainers
+given your comment about `cd` keep this as is

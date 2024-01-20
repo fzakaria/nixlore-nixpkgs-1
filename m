@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] xonsh: 0.14.0 -> 0.14.4
-Date: Sat, 20 Jan 2024 20:04:22 +0000
-Message-ID: <282368.c1902253261@nixpkgs.nixlore.dev>
-In-Reply-To: <282368@nixpkgs.nixlore.dev>
-References: <282368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] csvkit: 1.1.1 -> 1.3.0
+Date: Sat, 20 Jan 2024 20:04:23 +0000
+Message-ID: <282340.c1902253265@nixpkgs.nixlore.dev>
+In-Reply-To: <282340@nixpkgs.nixlore.dev>
+References: <282340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282368#issuecomment-1902253261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282340#issuecomment-1902253265
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

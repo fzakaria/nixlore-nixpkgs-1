@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
-Date: Sat, 20 Jan 2024 01:36:33 +0000
-Message-ID: <281864.rc1460123559@nixpkgs.nixlore.dev>
+Date: Sat, 20 Jan 2024 01:38:58 +0000
+Message-ID: <281864.rc1460124512@nixpkgs.nixlore.dev>
 In-Reply-To: <281864.rc1460093616@nixpkgs.nixlore.dev>
 References: <281864@nixpkgs.nixlore.dev> <281864.rc1460093616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460123559
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460124512
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = with maintainers; [ ahoneybun ];
 > +    maintainers = with maintainers; [ ahoneybun nyanbinary ];
 
-separate commit,  same PR
+That makes sense, sorry I got confused there. I'll do that.

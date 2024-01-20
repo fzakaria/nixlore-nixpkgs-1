@@ -1,49 +1,61 @@
 From: "Fl1tzi" <git@fl1tzi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cosmic-comp: optional useXWayland
-Date: Sat, 20 Jan 2024 21:04:12 +0000
-Message-ID: <282410.patch.b3545466200e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cosmic-comp: optional useSystemd
+Date: Sat, 20 Jan 2024 21:04:13 +0000
+Message-ID: <282410.patch.55d718922107@nixpkgs.nixlore.dev>
 In-Reply-To: <282410@nixpkgs.nixlore.dev>
 References: <282410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282410/commits/b3545466200ee35b5bba63fc261037f3755eb8d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282410/commits/55d718922107076507ff6f58cbf2df7a556f86a1
 X-GitHub-Login: Fl1tzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow the optional use of Systemd by turning off the default features.
+Also see: https://github.com/pop-os/cosmic-comp/blob/e569e14a99c6471dd7b9536d795448f2a8c8c948/Cargo.toml
+
 Signed-off-by: Fl1tzi <git@fl1tzi.com>
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/cosmic-comp/package.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 29864f1cd8d0..cfe8d9defc81 100644
+index cfe8d9defc81..bd7d147cfeb0 100644
 --- a/pkgs/by-name/co/cosmic-comp/package.nix
 +++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -12,6 +12,7 @@
- , xwayland
+@@ -1,4 +1,5 @@
+ { lib
++, stdenv
+ , rustPlatform
+ , fetchFromGitHub
+ , makeBinaryWrapper
+@@ -13,6 +14,8 @@
  , wayland
  , xorg
-+, useXWayland ? true
+ , useXWayland ? true
++, systemd
++, useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
  }:
  
  rustPlatform.buildRustPackage {
-@@ -56,11 +57,13 @@ rustPlatform.buildRustPackage {
-   # These libraries are only used by the X11 backend, which will not
-   # be the common case, so just make them available, don't link them.
-   postInstall = ''
--    wrapProgram $out/bin/cosmic-comp \
--      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
-+    wrapProgramArgs=(--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
-         xorg.libX11 xorg.libXcursor xorg.libXi xorg.libXrandr
--      ]} \
--      --prefix PATH : ${lib.makeBinPath [ xwayland ]}
-+    ]})
-+  '' + lib.optionalString useXWayland ''
-+    wrapProgramArgs+=(--prefix PATH : ${lib.makeBinPath [ xwayland ]})
-+  '' + ''
-+    wrapProgram $out/bin/cosmic-comp "''${wrapProgramArgs[@]}"
-   '';
+@@ -42,7 +45,18 @@ rustPlatform.buildRustPackage {
+   separateDebugInfo = true;
  
-   meta = with lib; {
+   nativeBuildInputs = [ makeBinaryWrapper pkg-config ];
+-  buildInputs = [ libglvnd libinput libxkbcommon mesa seatd udev wayland ];
++  buildInputs = [
++      libglvnd
++      libinput
++      libxkbcommon
++      mesa
++      seatd
++      udev
++      wayland
++    ] ++ lib.optional useSystemd systemd;
++
++  # Only default feature is systemd
++  buildNoDefaultFeatures = !useSystemd;
+ 
+   # Force linking to libEGL, which is always dlopen()ed, and to
+   # libwayland-client, which is always dlopen()ed except by the

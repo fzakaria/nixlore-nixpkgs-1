@@ -1,27 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sat, 20 Jan 2024 19:03:32 +0000
-Message-ID: <274052.rc1460613787@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1441225738@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1441225738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-notes: add note on new ability to set `defaultHardeningFlags`
+Date: Sat, 20 Jan 2024 21:39:39 +0000
+Message-ID: <273840.merged.1705786779@nixpkgs.nixlore.dev>
+In-Reply-To: <273840@nixpkgs.nixlore.dev>
+References: <273840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1460613787
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273840
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +      example = literalExpression ''
-> +        [
-> +          "https://matrix.to/#/#yourroom:example.org"
-> +          "https://matrix.to/#/#anotherroom:example.org"
-> +        ]
-> +      '';
-> +      description = lib.mdDoc ''
-> +        A list of rooms to protect (matrix.to URLs).
-
-Resolved, Github didn't mark as outdated, as a new line was added.
+Merged into staging as f2c7f205faef5a148f3a3341d180cb930f7ee667.

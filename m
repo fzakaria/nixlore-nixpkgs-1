@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stella: 6.7 -> 6.7.1
-Date: Sat, 20 Jan 2024 16:02:07 +0000
-Message-ID: <281434.merged.1705766527@nixpkgs.nixlore.dev>
-In-Reply-To: <281434@nixpkgs.nixlore.dev>
-References: <281434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: 0.36 -> 0.37
+Date: Sat, 20 Jan 2024 17:26:26 +0000
+Message-ID: <281384.r1834709107@nixpkgs.nixlore.dev>
+In-Reply-To: <281384@nixpkgs.nixlore.dev>
+References: <281384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281434
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281384#pullrequestreview-1834709107
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efb46f81e2ea0ea6d1a5ff0525fc17ea6de29f97.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

@@ -1,24 +1,15 @@
-From: "paridhi089" <paridhi089@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: spring-tool-suite
-Date: Sat, 20 Jan 2024 09:31:27 +0000
-Message-ID: <282280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: 3.1.4 -> 3.2.3
+Date: Sat, 20 Jan 2024 09:33:03 +0000
+Message-ID: <282216.merged.1705743183@nixpkgs.nixlore.dev>
+In-Reply-To: <282216@nixpkgs.nixlore.dev>
+References: <282216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282280
-X-GitHub-Login: paridhi089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282216
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spring Tools 4 for Eclipse
-
-
-
-
-* homepage URL: https://spring.io/
-* source URL:https://cdn.spring.io/spring-tools/release/STS4/4.21.0.RELEASE/dist/e4.30/spring-tool-suite-4-4.21.0.RELEASE-e4.30.0-linux.gtk.x86_64.tar.gz
-* license: EPL/1.1
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282280
+Merged into master as cb850fc57a0f1184d1d4ee53a93097301e29c0c7.

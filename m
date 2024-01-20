@@ -1,15 +1,394 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-23.11] bluez: cherry-pick upstream fix for devices not pairing sometimes
-Date: Sat, 20 Jan 2024 11:06:20 +0000
-Message-ID: <281154.merged.1705748780@nixpkgs.nixlore.dev>
-In-Reply-To: <281154@nixpkgs.nixlore.dev>
-References: <281154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.marshmallow: 3.20.1 -> 3.20.2
+Date: Sat, 20 Jan 2024 11:22:11 +0000
+Message-ID: <281532.c1902069568@nixpkgs.nixlore.dev>
+In-Reply-To: <281532@nixpkgs.nixlore.dev>
+References: <281532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281154
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281532#issuecomment-1902069568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as 8ee66d1a234f7dc40b63eaf04545fc9ee89e3580.
+Result of `nixpkgs-review pr 281532` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  34 packages marked as broken and skipped:
+
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- gnomeExtensions.easyScreenCast
+- home-assistant-component-tests.co2signal
+- home-assistant-component-tests.discovergy
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.sia
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.hug
+- python311Packages.hug.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.stravalib
+- python311Packages.stravalib.dist
+- python312Packages.apispec
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+- python312Packages.apispec.dist
+- python312Packages.json-schema-for-humans
+- python312Packages.json-schema-for-humans.dist
+- python312Packages.localstack
+- python312Packages.localstack.dist
+- python312Packages.marshmallow-dataclass
+- python312Packages.marshmallow-dataclass.dist
+- python312Packages.netapp-ontap
+- python312Packages.netapp-ontap.dist
+- python312Packages.pygitguardian
+- python312Packages.pygitguardian.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python312Packages.python-youtube
+- python312Packages.python-youtube.dist
+- xmonad_log_applet
+
+  11 packages failed to build:
+
+- apache-airflow
+- apache-airflow.dist
+- aws-gate
+- aws-gate.dist
+- ggshield
+- ggshield.dist
+- houdini
+- khoj
+- khoj.dist
+- localstack (python311Packages.localstack)
+- localstack.dist (python311Packages.localstack.dist)
+
+  325 packages built:
+
+- adapta-gtk-theme
+- ansible-doctor
+- ansible-doctor.dist
+- bottles
+- bottles-unwrapped
+- breath-theme
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- budgie.budgie-desktop
+- budgie.budgie-desktop-with-plugins
+- budgie.budgie-gsettings-overrides
+- budgiePlugins.budgie-analogue-clock-applet
+- budgiePlugins.budgie-user-indicator-redux
+- cage
+- cagebreak
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.muffin
+- cinnamon.muffin.dev
+- cinnamon.muffin.man
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- dwl
+- dwl.man
+- esphome
+- esphome.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- flashfocus
+- flashfocus.dist
+- gamescope
+- gnome-browser-connector
+- gnome.gdm
+- gnome.gdm.debug
+- gnome.gdm.dev
+- gnome.gnome-applets
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-remote-desktop
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43 (pantheon.mutter)
+- gnome.mutter43.debug (pantheon.mutter.debug)
+- gnome.mutter43.dev (pantheon.mutter.dev)
+- gnome.mutter43.devdoc (pantheon.mutter.devdoc)
+- gnome.mutter43.man (pantheon.mutter.man)
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hikari
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.hy3
+- hyprpicker
+- hyprshot
+- input-leap
+- json-schema-for-humans (python311Packages.json-schema-for-humans)
+- json-schema-for-humans.dist (python311Packages.json-schema-for-humans.dist)
+- kde-rounded-corners
+- labwc
+- labwc.man
+- latte-dock
+- layan-kde
+- lektor
+- lektor.dist
+- libei
+- libsForQt5.applet-window-appmenu (plasma5Packages.applet-window-appmenu)
+- libsForQt5.bismuth (plasma5Packages.bismuth)
+- libsForQt5.kde-cli-tools (plasma5Packages.kde-cli-tools)
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (plasma5Packages.kdev-python)
+- libsForQt5.kdevelop (plasma5Packages.kdevelop)
+- libsForQt5.kdevelop-unwrapped (plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.khotkeys (plasma5Packages.khotkeys)
+- libsForQt5.khotkeys.bin (plasma5Packages.khotkeys.bin)
+- libsForQt5.khotkeys.dev (plasma5Packages.khotkeys.dev)
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- libsForQt5.kmenuedit (plasma5Packages.kmenuedit)
+- libsForQt5.krohnkite (plasma5Packages.krohnkite)
+- libsForQt5.kwin (plasma5Packages.kwin)
+- libsForQt5.kwin-dynamic-workspaces (plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (plasma5Packages.kwin-tiling)
+- libsForQt5.kwin.dev (plasma5Packages.kwin.dev)
+- libsForQt5.kzones (plasma5Packages.kzones)
+- libsForQt5.parachute (plasma5Packages.parachute)
+- libsForQt5.plasma-bigscreen (plasma5Packages.plasma-bigscreen)
+- libsForQt5.plasma-browser-integration (plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (plasma5Packages.plasma-disks)
+- libsForQt5.plasma-disks.bin (plasma5Packages.plasma-disks.bin)
+- libsForQt5.plasma-disks.dev (plasma5Packages.plasma-disks.dev)
+- libsForQt5.plasma-mobile (plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-remotecontrollers (plasma5Packages.plasma-remotecontrollers)
+- libsForQt5.plasma-workspace (plasma5Packages.plasma-workspace)
+- libsForQt5.plasma-workspace.dev (plasma5Packages.plasma-workspace.dev)
+- libsForQt5.powerdevil (plasma5Packages.powerdevil)
+- libsForQt5.systemsettings (plasma5Packages.systemsettings)
+- libsForQt5.systemsettings.bin (plasma5Packages.systemsettings.bin)
+- libsForQt5.systemsettings.dev (plasma5Packages.systemsettings.dev)
+- libsForQt5.xdg-desktop-portal-kde (plasma5Packages.xdg-desktop-portal-kde)
+- lightly-boehs
+- lightly-qt
+- mir
+- mir.dev
+- miriway
+- mojave-gtk-theme
+- monitor
+- nordic
+- nordic.sddm
+- nwg-panel
+- nwg-panel.dist
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- pentestgpt
+- pentestgpt.dist
+- phoc
+- phosh
+- phosh-mobile-settings
+- pinnwand
+- pinnwand.dist
+- platformio
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev
+- python311Packages.aioelectricitymaps
+- python311Packages.aioelectricitymaps.dist
+- python311Packages.aiohttp-apispec
+- python311Packages.aiohttp-apispec.dist
+- python311Packages.aiomysensors
+- python311Packages.aiomysensors.dist
+- python311Packages.apispec
+- python311Packages.apispec-webframeworks
+- python311Packages.apispec-webframeworks.dist
+- python311Packages.apispec.dist
+- python311Packages.dataclasses-json
+- python311Packages.dataclasses-json.dist
+- python311Packages.dataprep-ml
+- python311Packages.dataprep-ml.dist
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.deezer-python
+- python311Packages.deezer-python.dist
+- python311Packages.environs
+- python311Packages.environs.dist
+- python311Packages.faraday-agent-parameters-types
+- python311Packages.faraday-agent-parameters-types.dist
+- python311Packages.flask-marshmallow
+- python311Packages.flask-marshmallow.dist
+- python311Packages.gradient
+- python311Packages.gradient.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.langchain
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain.dist
+- python311Packages.limiter
+- python311Packages.limiter.dist
+- python311Packages.marshmallow
+- python311Packages.marshmallow-dataclass
+- python311Packages.marshmallow-dataclass.dist
+- python311Packages.marshmallow-enum
+- python311Packages.marshmallow-enum.dist
+- python311Packages.marshmallow-oneofschema
+- python311Packages.marshmallow-oneofschema.dist
+- python311Packages.marshmallow-polyfield
+- python311Packages.marshmallow-polyfield.dist
+- python311Packages.marshmallow-sqlalchemy
+- python311Packages.marshmallow-sqlalchemy.dist
+- python311Packages.marshmallow.dist
+- python311Packages.mindsdb-evaluator
+- python311Packages.mindsdb-evaluator.dist
+- python311Packages.netapp-ontap
+- python311Packages.netapp-ontap.dist
+- python311Packages.pydiscovergy
+- python311Packages.pydiscovergy.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python311Packages.pyipv8
+- python311Packages.pyipv8.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.pymilvus
+- python311Packages.pymilvus.dist
+- python311Packages.pysiaalarm
+- python311Packages.pysiaalarm.dist
+- python311Packages.pytenable
+- python311Packages.pytenable.dist
+- python311Packages.python-youtube
+- python311Packages.python-youtube.dist
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.spyse-python
+- python311Packages.spyse-python.dist
+- python311Packages.strenum
+- python311Packages.strenum.dist
+- python311Packages.token-bucket
+- python311Packages.token-bucket.dist
+- python311Packages.type-infer
+- python311Packages.type-infer.dist
+- python311Packages.vaa
+- python311Packages.vaa.dist
+- python311Packages.webargs
+- python311Packages.webargs.dist
+- python312Packages.dataclasses-json
+- python312Packages.dataclasses-json.dist
+- python312Packages.faraday-agent-parameters-types
+- python312Packages.faraday-agent-parameters-types.dist
+- python312Packages.flask-marshmallow
+- python312Packages.flask-marshmallow.dist
+- python312Packages.limiter
+- python312Packages.limiter.dist
+- python312Packages.marshmallow
+- python312Packages.marshmallow-enum
+- python312Packages.marshmallow-enum.dist
+- python312Packages.marshmallow-oneofschema
+- python312Packages.marshmallow-oneofschema.dist
+- python312Packages.marshmallow-polyfield
+- python312Packages.marshmallow-polyfield.dist
+- python312Packages.marshmallow-sqlalchemy
+- python312Packages.marshmallow-sqlalchemy.dist
+- python312Packages.marshmallow.dist
+- python312Packages.pysiaalarm
+- python312Packages.pysiaalarm.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.spyse-python
+- python312Packages.spyse-python.dist
+- python312Packages.strenum
+- python312Packages.strenum.dist
+- python312Packages.token-bucket
+- python312Packages.token-bucket.dist
+- qogir-kde
+- qtile
+- river
+- river.man
+- rivercarro
+- sierra-breeze-enhanced
+- sublime-music
+- sublime-music.dist
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- tribler
+- utterly-nord-plasma
+- vimix-gtk-themes
+- wacomtablet
+- waybar
+- waybox
+- wayfire
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- weston
+- whitesur-gtk-theme
+- whitesur-kde
+- wingpanel-indicator-ayatana
+- wio
+- wlprop
+- wlroots (wlroots_0_17)
+- wlroots.examples (wlroots_0_17.examples)
+- wlroots_0_15
+- wlroots_0_15.examples
+- wlroots_0_16
+- wlroots_0_16.examples
+- xdg-desktop-portal-hyprland
+- xwayland
+- xwayland-run
+- xwayland-run.man

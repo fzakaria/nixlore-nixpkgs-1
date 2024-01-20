@@ -1,47 +1,72 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-dart: add passthru.updateScript
-Date: Sat, 20 Jan 2024 23:51:41 +0000
-Message-ID: <282445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-dart: add passthru.updateScript
+Date: Sat, 20 Jan 2024 23:51:42 +0000
+Message-ID: <282445.patch.7284a2000ace@nixpkgs.nixlore.dev>
+In-Reply-To: <282445@nixpkgs.nixlore.dev>
+References: <282445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282445/commits/7284a2000ace95772ed11f72d046e3763080235d
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/protoc-gen-dart/default.nix         |  2 ++
+ .../tools/protoc-gen-dart/update.sh           | 33 +++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100755 pkgs/development/tools/protoc-gen-dart/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282445
-base-commit: 0f817f8862a662eed3ed9f999431ccbf255198fb
+diff --git a/pkgs/development/tools/protoc-gen-dart/default.nix b/pkgs/development/tools/protoc-gen-dart/default.nix
+index b09322e29701..06a96e70cf3e 100644
+--- a/pkgs/development/tools/protoc-gen-dart/default.nix
++++ b/pkgs/development/tools/protoc-gen-dart/default.nix
+@@ -17,6 +17,8 @@ buildDartApplication rec {
+ 
+   pubspecLock = lib.importJSON ./pubspec.lock.json;
+ 
++  passthru.updateScript = ./update.sh;
++
+   meta = with lib; {
+     description = "Protobuf plugin for generating Dart code";
+     mainProgram = "protoc-gen-dart";
+diff --git a/pkgs/development/tools/protoc-gen-dart/update.sh b/pkgs/development/tools/protoc-gen-dart/update.sh
+new file mode 100755
+index 000000000000..5bea5f3bea84
+--- /dev/null
++++ b/pkgs/development/tools/protoc-gen-dart/update.sh
+@@ -0,0 +1,33 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p yq ripgrep common-updater-scripts dart
++
++set -xeu -o pipefail
++
++PACKAGE_DIR="$(realpath "$(dirname "$0")")"
++cd "$PACKAGE_DIR/.."
++while ! test -f flake.nix; do cd .. ; done
++NIXPKGS_DIR="$PWD"
++
++version="$(
++  list-git-tags --url=https://github.com/google/protobuf.dart \
++  | rg '^protobuf-v(.*)' -r '$1' \
++  | sort --version-sort \
++  | tail -n1
++)"
++
++cd "$NIXPKGS_DIR"
++update-source-version protoc-gen-dart "$version"
++
++TMPDIR="$(mktemp -d)"
++cd "$TMPDIR"
++
++src="$(nix-build --no-link "$NIXPKGS_DIR" -A protoc-gen-dart.src)/protoc_plugin"
++cp $src/pubspec.* .
++
++if ! test -f pubspec.lock; then
++  dart pub update
++fi
++
++yq . pubspec.lock > "$PACKAGE_DIR/pubspec.lock.json"
++
++rm -rf "$TMPDIR"

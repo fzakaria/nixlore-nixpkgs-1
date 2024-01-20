@@ -1,42 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openvino
-Date: Sat, 20 Jan 2024 05:04:06 +0000
-Message-ID: <282124.c1901752411@nixpkgs.nixlore.dev>
-In-Reply-To: <282124@nixpkgs.nixlore.dev>
-References: <282124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] db62: 6.2.23 -> 6.2.32
+Date: Sat, 20 Jan 2024 05:04:18 +0000
+Message-ID: <282223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282124#issuecomment-1901752411
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282223
+X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even after fixing the gcc 13 issue, still getting errors like the following:
-```
-In member function 'operator()',
-    inlined from '_FUN' at /build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:176:16:
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels_simd_impl.hpp:731:23: error: inlining failed in call to 'always_inline' 'splitRowImpl': target specific option mismatch
-  731 | CV_ALWAYS_INLINE void splitRowImpl(isa_tag_t, const T* in, std::array<T*, chs>& outs, const int length) {
-      |                       ^
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:178:44: note: called from here
-  178 |             splitRowImpl<tag, uint8_t, chs>(t, in, outs, length);
-      |                                            ^
-In member function 'operator()',
-    inlined from '_FUN' at /build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:185:16:
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels_simd_impl.hpp:731:23: error: inlining failed in call to 'always_inline' 'splitRowImpl': target specific option mismatch
-  731 | CV_ALWAYS_INLINE void splitRowImpl(isa_tag_t, const T* in, std::array<T*, chs>& outs, const int length) {
-      |                       ^
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:189:42: note: called from here
-  189 |             splitRowImpl<tag, float, chs>(t, inT, outT, length);
-      |                                          ^
-In member function 'operator()',
-    inlined from '_FUN' at /build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:176:16:
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels_simd_impl.hpp:731:23: error: inlining failed in call to 'always_inline' 'splitRowImpl': target specific option mismatch
-  731 | CV_ALWAYS_INLINE void splitRowImpl(isa_tag_t, const T* in, std::array<T*, chs>& outs, const int length) {
-      |                       ^
-/build/source/src/common/preprocessing/src/ie_preprocess_gapi_kernels.cpp:178:44: note: called from here
-  178 |             splitRowImpl<tag, uint8_t, chs>(t, in, outs, length);
-      |                                            ^
-```
-Seems like some issue with passed flags, but I don't think I'll have a chance to dig
+## Description of changes
+
+Bump db62 to its most recent version.  I can no longer find the changelog since they've redesigned the page for DB 18.1.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282223
+base-commit: 03f1db8cea9fe882e3159635fd583adf931a2eb7

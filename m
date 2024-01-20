@@ -1,50 +1,68 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydra_unstable: drop patch
-Date: Sat, 20 Jan 2024 23:34:45 +0000
-Message-ID: <282441.patch.ccc86f369451@nixpkgs.nixlore.dev>
-In-Reply-To: <282441@nixpkgs.nixlore.dev>
-References: <282441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.qtwebengine: fix build on darwin
+Date: Sat, 20 Jan 2024 23:35:04 +0000
+Message-ID: <282071.c1902405641@nixpkgs.nixlore.dev>
+In-Reply-To: <282071@nixpkgs.nixlore.dev>
+References: <282071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282441/commits/ccc86f3694511ea2f47132ee516aa187b13adccf
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282071#issuecomment-1902405641
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`allowed-uris` fix is included in nix 2.19.3
-https://github.com/NixOS/nix/commit/b38e5a665e9d0aa7975beb0ed12e42d13a392e74
----
- pkgs/development/tools/misc/hydra/unstable.nix | 12 ------------
- 1 file changed, 12 deletions(-)
+Result of `nixpkgs-review pr 282071` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/misc/hydra/unstable.nix b/pkgs/development/tools/misc/hydra/unstable.nix
-index 0877b4991265..3d5d81452af3 100644
---- a/pkgs/development/tools/misc/hydra/unstable.nix
-+++ b/pkgs/development/tools/misc/hydra/unstable.nix
-@@ -43,7 +43,6 @@
- , cacert
- , glibcLocales
- , fetchFromGitHub
--, fetchpatch2
- , nixosTests
- }:
- 
-@@ -133,17 +132,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-hIXRgu2MGqFYCALDKAiP+8lE859zftRe4OVIgGOTkvc=";
-   };
- 
--  patches = [
--    # hydra-eval-jobs: don't use restrict-eval for Flakes
--    # https://github.com/NixOS/hydra/pull/1257
--    # should be removed when https://github.com/NixOS/nix/pull/9547
--    # lands in the nix version used by hydra
--    (fetchpatch2 {
--      url = "https://github.com/NixOS/hydra/commit/9370b0ef977bff7e84ac07a81a0e31e75989276b.patch";
--      hash = "sha256-BRenC0lpWPgzfx42MPJBQ9VBamh5hZXuuVe6TXYKkdE=";
--    })
--  ];
--
-   buildInputs = [
-     unzip
-     libpqxx
+  31 packages marked as broken and skipped:
+
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- calibre
+- cutterPlugins.rz-ghidra
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- mnemosyne
+- mnemosyne.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pynvml
+- python311Packages.pynvml.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.theanoWithCuda
+- python311Packages.theanoWithCuda.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- truecrack-cuda
+- unbook
+- xgboostWithCuda
+- zapzap
+- zapzap.dist
+
+  1 package failed to build:
+
+- zeal-qt6
+
+  12 packages built:
+
+- cutter
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- qlog
+- qt6.qtwebengine (qt6Packages.qtwebengine ,yuzuPackages.qtwebengine)
+- qt6.qtwebengine.dev (qt6Packages.qtwebengine.dev ,yuzuPackages.qtwebengine.dev)
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- stellarium

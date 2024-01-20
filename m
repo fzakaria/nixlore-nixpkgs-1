@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-updater-utility: 2.43.0 -> 2.43.1
-Date: Sat, 20 Jan 2024 11:23:31 +0000
-Message-ID: <282308.patch.57702cf1f521@nixpkgs.nixlore.dev>
-In-Reply-To: <282308@nixpkgs.nixlore.dev>
-References: <282308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsjail: fix build
+Date: Sat, 20 Jan 2024 11:24:04 +0000
+Message-ID: <282063.rc1460383727@nixpkgs.nixlore.dev>
+In-Reply-To: <282063.rc1460378341@nixpkgs.nixlore.dev>
+References: <282063@nixpkgs.nixlore.dev> <282063.rc1460378341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282308/commits/57702cf1f521aad8472863ecb5030e6da1156879
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282063#discussion_r1460383727
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/pocket-updater-utility/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/nsjail/default.nix b/pkgs/tools/security/nsjail/default.nix
+> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libnl protobuf protobufc ];
+>    enableParallelBuilding = true;
+>  
+> +  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
 
-diff --git a/pkgs/tools/games/pocket-updater-utility/default.nix b/pkgs/tools/games/pocket-updater-utility/default.nix
-index 9777b433505a..a5ad85fcadac 100644
---- a/pkgs/tools/games/pocket-updater-utility/default.nix
-+++ b/pkgs/tools/games/pocket-updater-utility/default.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule rec {
-   pname = "pocket-updater-utility";
--  version = "2.43.0";
-+  version = "2.43.1";
- 
-   src = fetchFromGitHub {
-     owner = "mattpannella";
-     repo = "${pname}";
-     rev = "${version}";
--    hash = "sha256-mizKR3hS8s1we+jJ1bQQpFzRMjHFv4UAiINUpfnWnwI=";
-+    hash = "sha256-ur7BEsG4MIEcdiRt5BkK4GCa7aVkrh2Djd10KhaWf3U=";
-   };
- 
-   buildInputs = [
+all good, than you for explanation

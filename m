@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.3.16 -> 22.3.17
-Date: Sat, 20 Jan 2024 00:12:00 +0000
-Message-ID: <282059.merged.1705709520@nixpkgs.nixlore.dev>
-In-Reply-To: <282059@nixpkgs.nixlore.dev>
-References: <282059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Sat, 20 Jan 2024 00:15:37 +0000
+Message-ID: <282148.rc1460045903@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1460035455@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1460035455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1460045903
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dac9770909dea2d68076756141bb9375d2fe0a1d.
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+> @@ -1,89 +1,62 @@
+> [...]
+> -    install -D -m 755 out_linux/Release/mozc_emacs_helper   $out/lib/mozc/mozc_emacs_helper
+> +  preConfigure = ''
+> +    cd src
+> +  '';
+>  
+> -    runHook postInstall
+> +  buildAttrs.installPhase = ''
+> +    unzip bazel-bin/unix/mozc.zip -x "tmp/*" -d /
+
+updated the commit

@@ -1,28 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/pyload: init module
-Date: Fri, 19 Jan 2024 23:36:50 +0000
-Message-ID: <276547.rc1460004201@nixpkgs.nixlore.dev>
-In-Reply-To: <276547.rc1459918328@nixpkgs.nixlore.dev>
-References: <276547@nixpkgs.nixlore.dev> <276547.rc1459918328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fast-ssh: fix build issue due to ambiguous trait impls
+Date: Sat, 20 Jan 2024 08:07:46 +0000
+Message-ID: <276406.rc1460290382@nixpkgs.nixlore.dev>
+In-Reply-To: <276406.patch.5fc2b855c16d@nixpkgs.nixlore.dev>
+References: <276406@nixpkgs.nixlore.dev> <276406.patch.5fc2b855c16d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#discussion_r1460004201
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276406#discussion_r1460290382
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pyload.nix b/nixos/modules/services/networking/pyload.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +        PYLOAD__WEBUI__PORT = builtins.toString cfg.port;
-> +      };
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${lib.getExe cfg.package} ${lib.escapeShellArgs [
-> +          "--userdir" userDir
-> +          "--storagedir"  cfg.downloadDirectory
-> +        ]}";
+> diff --git a/pkgs/tools/networking/fast-ssh/default.nix b/pkgs/tools/networking/fast-ssh/default.nix
+> @@ -18,6 +18,11 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoSha256 = "sha256-sIQNoH3UWX3SwCFCPZEREIFR7C28ml4oGsrq6wuOAT0=";
+>  
+> +  patches = [
+> +    # Can be removed as soon as this is is merged: https://github.com/Julien-R44/fast-ssh/pull/22
+> +    ./fix-ambiguous-as_ref.patch
 
-I just noticed that there is a function made to escape `Exec` lines for systemd services, so I should also use that instead.
-Will update tomorrow.
+can use fetchpatch here with your commit:
+https://github.com/Julien-R44/fast-ssh/commit/c082a64a4b412380b2ab145c24161fdaa26175db.patch
+
+but i don't know any rust so will not be able to push this PR any further.

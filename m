@@ -1,27 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: init at unstable-2024-01-17
-Date: Sat, 20 Jan 2024 02:11:23 +0000
-Message-ID: <281650.rc1460141992@nixpkgs.nixlore.dev>
-In-Reply-To: <281650.rc1460135359@nixpkgs.nixlore.dev>
-References: <281650@nixpkgs.nixlore.dev> <281650.rc1460135359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cosmic-term: unstable-2023-12-26 -> 0-unstable-2024-01-19
+Date: Sat, 20 Jan 2024 02:13:23 +0000
+Message-ID: <281864.rc1460142715@nixpkgs.nixlore.dev>
+In-Reply-To: <281864.rc1460093616@nixpkgs.nixlore.dev>
+References: <281864@nixpkgs.nixlore.dev> <281864.rc1460093616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281650#discussion_r1460141992
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281864#discussion_r1460142715
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ht/htb-toolkit/package.nix b/pkgs/by-name/ht/htb-toolkit/package.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/by-name/co/cosmic-term/package.nix b/pkgs/by-name/co/cosmic-term/package.nix
+> @@ -71,23 +69,33 @@ rustPlatform.buildRustPackage rec {
 > [...]
-> +    hash = "sha256-QYUqdqFV9Qn+VbJTnz5hx5I0XV1nrzCoCKtRS7jBLsE=";
-> +  };
-> +
-> +  cargoHash = "sha256-XDE6A6EIAUbuzt8Zb/ROfDAPp0ZyN0WQ4D1gWHjRVhg=";
-> +
-> +  # Patch to disable prompt change of the shell when a target machine is run. Needed due to Nix declarative nature
-> +  patches = [
-> +    ./disable_shell_prompt_change.patch
+>    '';
+>  
+>    meta = with lib; {
+>      homepage = "https://github.com/pop-os/cosmic-term";
+>      description = "Terminal for the COSMIC Desktop Environment";
+>      license = licenses.gpl3Only;
+> -    maintainers = with maintainers; [ ahoneybun ];
+> +    maintainers = with maintainers; [ ahoneybun nyanbinary ];
 
-Sure. Fixed.
+Should be good now.

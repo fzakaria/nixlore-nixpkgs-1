@@ -1,37 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxHeaders: 6.6 -> 6.7
-Date: Sat, 20 Jan 2024 11:21:00 +0000
-Message-ID: <282306.patch.ce9db269a635@nixpkgs.nixlore.dev>
-In-Reply-To: <282306@nixpkgs.nixlore.dev>
-References: <282306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nsjail: fix build
+Date: Sat, 20 Jan 2024 11:21:11 +0000
+Message-ID: <282063.rc1460382317@nixpkgs.nixlore.dev>
+In-Reply-To: <282063.rc1460378341@nixpkgs.nixlore.dev>
+References: <282063@nixpkgs.nixlore.dev> <282063.rc1460378341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282306/commits/ce9db269a63518296030dbf2a0cb0f729686552e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282063#discussion_r1460382317
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel-headers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/nsjail/default.nix b/pkgs/tools/security/nsjail/default.nix
+> @@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+>    buildInputs = [ libnl protobuf protobufc ];
+>    enableParallelBuilding = true;
+>  
+> +  env.NIX_CFLAGS_COMPILE = toString [ "-Wno-error" ];
 
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index 652468002775..fc2f8ddbd143 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -111,12 +111,12 @@ let
- in {
-   inherit makeLinuxHeaders;
- 
--  linuxHeaders = let version = "6.6"; in
-+  linuxHeaders = let version = "6.7"; in
-     makeLinuxHeaders {
-       inherit version;
-       src = fetchurl {
-         url = "mirror://kernel/linux/kernel/v${lib.versions.major version}.x/linux-${version}.tar.xz";
--        hash = "sha256-2SagbGPdisffP4buH/ws4qO4Gi0WhITna1s4mrqOVtA=";
-+        hash = "sha256-7zEUSiV20IDYwxaY6D7J9mv5fGd/oqrw1bu58zRbEGk=";
-       };
-       patches = [
-         ./no-relocs.patch # for building x86 kernel headers on non-ELF platforms
+you mean why use toString and a list ? 
+The idea is that it's more extensible (in the sense that if more flags need to be added later, it's just a copy and paste), but you're right, I could have just use a single string for this.
+thinking about it, I could have added a comment there saying that it was required with gcc13.

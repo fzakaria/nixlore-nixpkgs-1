@@ -1,69 +1,29 @@
-From: "Lin Jian" <me@linj.tech>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/emacs: drop custom emacsclient desktop file
-Date: Sat, 20 Jan 2024 00:24:15 +0000
-Message-ID: <282174.patch.20f07b4aa909@nixpkgs.nixlore.dev>
-In-Reply-To: <282174@nixpkgs.nixlore.dev>
-References: <282174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: init at 0.0.7
+Date: Sat, 20 Jan 2024 00:25:02 +0000
+Message-ID: <282164.rc1460075440@nixpkgs.nixlore.dev>
+In-Reply-To: <282164.patch.d1be19dd3ae7@nixpkgs.nixlore.dev>
+References: <282164@nixpkgs.nixlore.dev> <282164.patch.d1be19dd3ae7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282174/commits/20f07b4aa90974a569b313e889c6d21df6612415
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282164#discussion_r1460075440
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This custom emacsclient desktop file was added[1] to Nixpkgs when
-the upstream did not provide one.
+> diff --git a/pkgs/by-name/wi/wireguard-vanity-keygen/package.nix b/pkgs/by-name/wi/wireguard-vanity-keygen/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    repo = "wireguard-vanity-keygen";
+> +    rev = "${version}";
+> +    hash = "sha256-+q6l2531APm67JqvFNQb4Zj5pyWnHgncwxcgWNiBCJw=";
+> +  };
+> +
+> +  vendorHash = "sha256-F3AoN8NgXjePy7MmI8jzLDxaIZBCfOPRbe0ZYmt6vm8=";
+> +
+> +  ldflags = [ "-s" "-w" ];
 
-Since an emacsclient desktop file is provided[2] by the upstream now,
-we should remove our custom one from Nixpkgs to reduce maintenance
-burden[3].
-
-Fixes https://github.com/NixOS/nixpkgs/issues/245533
-
-[1]: https://github.com/NixOS/nixpkgs/pull/35896
-[2]: https://git.savannah.gnu.org/cgit/emacs.git/commit/etc/emacsclient.desktop?id=1a845a672dc73c8e98e6cb9bb734616e168e60ba
-[3]: https://git.savannah.gnu.org/cgit/emacs.git/commit/etc/emacsclient.desktop?id=1500e4b4329d4d3d0141263230d74e1b314373b1
----
- nixos/modules/services/editors/emacs.nix | 21 +--------------------
- 1 file changed, 1 insertion(+), 20 deletions(-)
-
-diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
-index 6f45be6640bc..ff6fd85d8a9b 100644
---- a/nixos/modules/services/editors/emacs.nix
-+++ b/nixos/modules/services/editors/emacs.nix
-@@ -15,25 +15,6 @@ let
-     fi
-   '';
- 
--  desktopApplicationFile = pkgs.writeTextFile {
--    name = "emacsclient.desktop";
--    destination = "/share/applications/emacsclient.desktop";
--    text = ''
--      [Desktop Entry]
--      Name=Emacsclient
--      GenericName=Text Editor
--      Comment=Edit text
--      MimeType=text/english;text/plain;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;application/x-shellscript;text/x-c;text/x-c++;
--      Exec=emacseditor %F
--      Icon=emacs
--      Type=Application
--      Terminal=false
--      Categories=Development;TextEditor;
--      StartupWMClass=Emacs
--      Keywords=Text;Editor;
--    '';
--  };
--
- in
- {
- 
-@@ -102,7 +83,7 @@ in
-       wantedBy = if cfg.startWithGraphical then [ "graphical-session.target" ] else [ "default.target" ];
-     };
- 
--    environment.systemPackages = [ cfg.package editorScript desktopApplicationFile ];
-+    environment.systemPackages = [ cfg.package editorScript ];
- 
-     environment.variables.EDITOR = mkIf cfg.defaultEditor (mkOverride 900 "emacseditor");
-   };
+```suggestion
+  ldflags = [ "-s" "-w" "-X main.appVersion=${version}" ];
+```

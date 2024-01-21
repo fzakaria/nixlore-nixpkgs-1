@@ -1,19 +1,24 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] naabu: 2.2.0 -> 2.2.1
-Date: Sun, 21 Jan 2024 09:41:34 +0000
-Message-ID: <282513.r1835299800@nixpkgs.nixlore.dev>
-In-Reply-To: <282513@nixpkgs.nixlore.dev>
-References: <282513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cwltool: 3.1.20230213100550 -> 3.1.20240112164112
+Date: Sun, 21 Jan 2024 09:44:28 +0000
+Message-ID: <282534.c1902571625@nixpkgs.nixlore.dev>
+In-Reply-To: <282534@nixpkgs.nixlore.dev>
+References: <282534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282513#pullrequestreview-1835299800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282534#issuecomment-1902571625
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 282534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  6 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- cwltool
+- cwltool.dist
+- python311Packages.spython
+- python311Packages.spython.dist
+- python312Packages.spython
+- python312Packages.spython.dist

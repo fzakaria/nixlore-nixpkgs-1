@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] gh-dash: 3.11.1 -> 3.12.0
-Date: Sun, 21 Jan 2024 20:54:59 +0000
-Message-ID: <282692.patch.1b9bf2b9b421@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] pg_activity: 3.0.3 -> 3.4.2
+Date: Sun, 21 Jan 2024 20:55:00 +0000
+Message-ID: <282692.patch.6090783e02cc@nixpkgs.nixlore.dev>
 In-Reply-To: <282692@nixpkgs.nixlore.dev>
 References: <282692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/1b9bf2b9b421222482dd81964649590ccc2b033c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/6090783e02cc721785ee9678441ad30d3bfa51b7
 X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/gh-dash/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/database/pg_activity/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
-index 22e6b50263ea..a42d1d165b7f 100644
---- a/pkgs/tools/misc/gh-dash/default.nix
-+++ b/pkgs/tools/misc/gh-dash/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/development/tools/database/pg_activity/default.nix b/pkgs/development/tools/database/pg_activity/default.nix
+index c3ec5f9d5802..b6b543125195 100644
+--- a/pkgs/development/tools/database/pg_activity/default.nix
++++ b/pkgs/development/tools/database/pg_activity/default.nix
+@@ -2,14 +2,14 @@
  
- buildGoModule rec {
-   pname = "gh-dash";
--  version = "3.11.1";
-+  version = "3.12.0";
+ python3Packages.buildPythonApplication rec {
+   pname = "pg_activity";
+-  version = "3.0.3";
++  version = "3.4.2";
+   disabled = python3Packages.pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "dlvhdr";
-     repo = "gh-dash";
-     rev = "v${version}";
--    hash = "sha256-07tp8kfmK/YXfV0Yi4Z27BBAefbdJ0gj2ySq2xDB1nw=";
-+    hash = "sha256-ijqEsjBNncrtg1DaVvwH2gxTgB3QOJCF1RxetnPBVII=";
+     owner = "dalibo";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-djpBdhCgtlm6+DiZVKSKh0nu30YVm/qZHlBHPtdObfU=";
++    sha256 = "sha256-7ML/xI1rQUqD9gm+1+yOdIesivAnl7fA8fgk67ru3Kc=";
    };
  
--  vendorHash = "sha256-33W2xd/T1g65eujTTr0q3gYn9np2iELWBEDAjcefwQc=";
-+  vendorHash = "sha256-ezxwUfI8FevfeRmXN4Og9Gfw1GX9noagzWIg6GSPOPc=";
- 
-   ldflags = [
-     "-s"
+   propagatedBuildInputs = with python3Packages; [

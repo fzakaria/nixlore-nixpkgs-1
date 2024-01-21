@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faraday-cli: 2.1.9 -> 2.1.10
-Date: Sun, 21 Jan 2024 22:49:05 +0000
-Message-ID: <282381.r1835471937@nixpkgs.nixlore.dev>
-In-Reply-To: <282381@nixpkgs.nixlore.dev>
-References: <282381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard-vanity-keygen: init at 0.0.7
+Date: Sun, 21 Jan 2024 22:58:44 +0000
+Message-ID: <282164.merged.1705877924@nixpkgs.nixlore.dev>
+In-Reply-To: <282164@nixpkgs.nixlore.dev>
+References: <282164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282381#pullrequestreview-1835471937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282164
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 7c6550f3c6c6a2b5a692760ebdb44a3cbab581ce.

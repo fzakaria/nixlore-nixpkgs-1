@@ -1,76 +1,67 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python311Packages.scipy: 1.11.4 -> 1.12.0
-Date: Sun, 21 Jan 2024 07:15:03 +0000
-Message-ID: <282506.patch.a23ee294e595@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python311Packages.scipy: actually use pytestCheckHook
+Date: Sun, 21 Jan 2024 07:15:04 +0000
+Message-ID: <282506.patch.8bd97eccd21f@nixpkgs.nixlore.dev>
 In-Reply-To: <282506@nixpkgs.nixlore.dev>
 References: <282506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282506/commits/a23ee294e595fecb44b084841a21b559c0fcea33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282506/commits/8bd97eccd21fc0cdf1dc88710b6bbe4709d37b62
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/scipy/default.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../python-modules/scipy/default.nix          | 37 +------------------
+ 1 file changed, 2 insertions(+), 35 deletions(-)
 
 diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index caca48153b72..d180e12265ee 100644
+index d180e12265ee..1908131e097e 100644
 --- a/pkgs/development/python-modules/scipy/default.nix
 +++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -13,6 +13,9 @@
- , pkg-config
- , pythran
- , wheel
-+, nose
-+, setuptools
-+, hypothesis
- , pytestCheckHook
- , pytest-xdist
- , numpy
-@@ -31,8 +34,8 @@ let
-   #     nix-shell maintainers/scripts/update.nix --argstr package python3.pkgs.scipy
+@@ -161,42 +161,9 @@ in buildPythonPackage {
    #
-   # The update script uses sed regexes to replace them with the updated hashes.
--  version = "1.11.4";
--  srcHash = "sha256-hNAZOMDFYqZpb67Pzg/WALWagFYvqYO1jOmcipDDRbE=";
-+  version = "1.12.0";
-+  srcHash = "sha256-PuiyYTgSegDTV9Kae5N68FOXT1jyJrNv9p2aFP70Z20=";
-   datasetsHashes = {
-     ascent = "1qjp35ncrniq9rhzb14icwwykqg2208hcssznn3hz27w39615kh3";
-     ecg = "1bwbjp43b7znnwha5hv6wiz3g0bhwrpqpi75s12zidxrbwvd62pj";
-@@ -75,13 +78,11 @@ in buildPythonPackage {
-     })
-   ];
+   hardeningDisable = lib.optionals (stdenv.isAarch64 && stdenv.isDarwin) [ "stackprotector" ];
  
--  # Relax deps a bit
-+  # Upstream complicated numpy version pinning is causing issues in the
-+  # configurePhase, so we pass on it.
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'meson-python>=0.12.1,<0.15.0' 'meson-python' \
-       --replace 'numpy==' 'numpy>=' \
--      --replace "pybind11>=2.10.4,<2.11.1" "pybind11>=2.10.4,<2.12.0" \
--      --replace 'wheel<0.41.0' 'wheel'
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    # Adapted from pytestCheckHook because scipy uses a custom check phase.
+-    # It needs to pass `$args` as a Python list to `scipy.test` rather than as
+-    # arguments to pytest on the command-line.
+-    args=""
+-    if [ -n "$disabledTests" ]; then
+-      disabledTestsString=$(_pytestComputeDisabledTestsString "''${disabledTests[@]}")
+-      args+="'-k','$disabledTestsString'"
+-    fi
+-
+-    if [ -n "''${disabledTestPaths-}" ]; then
+-        eval "disabledTestPaths=($disabledTestPaths)"
+-    fi
+-
+-    for path in ''${disabledTestPaths[@]}; do
+-      if [ ! -e "$path" ]; then
+-        echo "Disabled tests path \"$path\" does not exist. Aborting"
+-        exit 1
+-      fi
+-      args+="''${args:+,}'--ignore=\"$path\"'"
+-    done
+-    args+="''${args:+,}$(printf \'%s\', "''${pytestFlagsArray[@]}")"
+-    args=''${args%,}
+-
+-    pushd "$out"
++  preCheck = ''
+     export OMP_NUM_THREADS=$(( $NIX_BUILD_CORES / 4 ))
+-    ${python.interpreter} -c "import scipy, sys; sys.exit(scipy.test(
+-        'fast',
+-        verbose=10,
+-        extra_argv=[$args],
+-        parallel=$NIX_BUILD_CORES
+-    ) != True)"
+-    popd
+-    runHook postCheck
++    cd $out
    '';
  
-   nativeBuildInputs = [
-@@ -91,6 +92,7 @@ in buildPythonPackage {
-     pythran
-     pkg-config
-     wheel
-+    setuptools
-   ];
- 
-   buildInputs = [
-@@ -108,6 +110,8 @@ in buildPythonPackage {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
-+    nose
-+    hypothesis
-     pytestCheckHook
-     pytest-xdist
-   ];
+   requiredSystemFeatures = [ "big-parallel" ]; # the tests need lots of CPU time

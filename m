@@ -1,96 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python311Packages.stravalib: refactor
-Date: Sun, 21 Jan 2024 08:15:35 +0000
-Message-ID: <282520.patch.72a0aad0b7df@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python311Packages.stravalib: doesn't support pydantic > 2
+Date: Sun, 21 Jan 2024 08:15:36 +0000
+Message-ID: <282520.patch.a1b03b70cfb7@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/72a0aad0b7dfba4df0bcbc5bc3bc3174cb0f6e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/a1b03b70cfb74f9142d0c91b6190041ec27f213e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/stravalib/stravalib/issues/379
 ---
- .../python-modules/stravalib/default.nix      | 38 +++++++++----------
- 1 file changed, 18 insertions(+), 20 deletions(-)
+ pkgs/development/python-modules/stravalib/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
-index df64dbebab50..174c583d0745 100644
+index 174c583d0745..f7e527eae146 100644
 --- a/pkgs/development/python-modules/stravalib/default.nix
 +++ b/pkgs/development/python-modules/stravalib/default.nix
-@@ -1,23 +1,23 @@
- { lib
-+, arrow
- , buildPythonPackage
- , fetchPypi
--, nose
--, setuptools
--, setuptools-scm
--, wheel
--, arrow
--, requests
--, units
- , pint
- , pydantic
-+, pythonOlder
- , pytz
--, six
-+, requests
-+, responses
-+, setuptools
-+, setuptools-scm
- }:
- 
- buildPythonPackage rec {
-   pname = "stravalib";
-   version = "1.5";
--  format = "pyproject";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
-@@ -27,31 +27,29 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     setuptools
-     setuptools-scm
--    wheel
--  ];
--
--  nativeCheckInputs = [
--    nose
-   ];
- 
-   propagatedBuildInputs = [
-     arrow
--    requests
--    units
-     pint
-     pydantic
-     pytz
--    six
-+    requests
-+    responses
-   ];
- 
--  # tests require network access
--  # testing strava api
-+  # Tests require network access, testing strava API
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "stravalib"
-+  ];
-+
-   meta = with lib; {
-     description = "Python library for interacting with Strava v3 REST API";
-     homepage = "https://github.com/stravalib/stravalib";
-+    changelog = "https://github.com/stravalib/stravalib/releases/tag/v${version}";
+@@ -51,5 +51,7 @@ buildPythonPackage rec {
+     changelog = "https://github.com/stravalib/stravalib/releases/tag/v${version}";
      license = licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ ];
+     maintainers = with maintainers; [ ];
++    # Support for pydantic > 2, https://github.com/stravalib/stravalib/issues/379
++    broken = versionAtLeast pydantic.version "2";
    };
  }

@@ -1,17 +1,30 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-23.11] nixos/suwayomi-server: init at 0.7.0
-Date: Sun, 21 Jan 2024 18:20:54 +0000
-Message-ID: <282661.c1902718441@nixpkgs.nixlore.dev>
-In-Reply-To: <282661@nixpkgs.nixlore.dev>
-References: <282661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfuck-cli: init at 1.0.0
+Date: Sun, 21 Jan 2024 18:21:44 +0000
+Message-ID: <282655.rc1461036709@nixpkgs.nixlore.dev>
+In-Reply-To: <282655.patch.12fb9ba041eb@nixpkgs.nixlore.dev>
+References: <282655@nixpkgs.nixlore.dev> <282655.patch.12fb9ba041eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282661#issuecomment-1902718441
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282655#discussion_r1461036709
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw you requested backport but I'm not sure on what to do: should I do something else apart from cherry picking the same commits ?
+> diff --git a/pkgs/by-name/ra/rainfuck-cli/package.nix b/pkgs/by-name/ra/rainfuck-cli/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    rev = "dc9a885ef7daa4e4a60133c6114e582378978a85";
+> +    hash = "sha256-hQ4xfwii6P3YphxQAwzY9wraNIiae9vyuLSEXq5xL6I=";
+> +  };
+> +
+> +  cargoHash = "sha256-n/ZWMEjSzyOBC9EVtGi9/13GnttCA5oqWlRcqan5gic=";
+> +
+> +  meta = with lib; {
+> +    description = "";
 
-Moreover, what should I do for the release notes ?
+```suggestion
+    description = "Run Brainfuck in the terminal";
+```
+?

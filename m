@@ -1,19 +1,26 @@
-From: "e-nikolov" <e-nikolov@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clamav-freshclam.service
-Date: Sun, 21 Jan 2024 06:53:10 +0000
-Message-ID: <282450.c1902534143@nixpkgs.nixlore.dev>
-In-Reply-To: <282450@nixpkgs.nixlore.dev>
-References: <282450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.flet-core: 0.18.0 -> 0.19.0
+Date: Sun, 21 Jan 2024 06:54:13 +0000
+Message-ID: <282478.c1902534272@nixpkgs.nixlore.dev>
+In-Reply-To: <282478@nixpkgs.nixlore.dev>
+References: <282478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282450#issuecomment-1902534143
-X-GitHub-Login: e-nikolov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282478#issuecomment-1902534272
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For your case the solution is probably to add `wants = [ "network-online.target" ]` to the clamAV service which may have been missed by that PR, e.g.
+Result of `nixpkgs-review pr 282478` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-systemd.services.clamav-freshclam.wants = [ "network-online.target" ];
-```
+  8 packages built:
+
+- python311Packages.flet
+- python311Packages.flet-core
+- python311Packages.flet-core.dist
+- python311Packages.flet-runtime
+- python311Packages.flet-runtime.dist
+- python311Packages.flet.dist
+- python312Packages.flet-core
+- python312Packages.flet-core.dist

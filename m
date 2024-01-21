@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecm: 0.26.0 -> 0.27.1
-Date: Sun, 21 Jan 2024 18:52:42 +0000
-Message-ID: <282670.patch.ad095f5411d0@nixpkgs.nixlore.dev>
-In-Reply-To: <282670@nixpkgs.nixlore.dev>
-References: <282670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add -Wno-error=format-overflow if isPower
+Date: Sun, 21 Jan 2024 18:54:24 +0000
+Message-ID: <282607.c1902727185@nixpkgs.nixlore.dev>
+In-Reply-To: <282607@nixpkgs.nixlore.dev>
+References: <282607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282670/commits/ad095f5411d050e84b306b5cd3ac22a65739d2af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282607#issuecomment-1902727185
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubecm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm happy shipping a arch-specific override, but it should have a comment alongside pointing to the upstream PR, so we know why it's there and when we can drop it.
 
-diff --git a/pkgs/applications/networking/cluster/kubecm/default.nix b/pkgs/applications/networking/cluster/kubecm/default.nix
-index 6283b8387ddb..9f9433253944 100644
---- a/pkgs/applications/networking/cluster/kubecm/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecm/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubecm";
--  version = "0.26.0";
-+  version = "0.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "sunny0826";
-     repo = "kubecm";
-     rev = "v${version}";
--    hash = "sha256-53diz+TNGRmNbSZJAIKPFi0x/BdL02Tjb847I/XdhW0=";
-+    hash = "sha256-Fg+jlnYkdv9Vfj94lxfmhoc6pyM0EAqwIBepFXYoO5M=";
-   };
- 
--  vendorHash = "sha256-QPd7gUEY6qNdl96slKvY7+Av6fCU9q+XdjKNKUXz2Wo=";
-+  vendorHash = "sha256-wj/IHNN8r6pwkKk0ZmpRjxr5nE2c+iypjCsZb+i5vwo=";
-   ldflags = [ "-s" "-w" "-X github.com/sunny0826/kubecm/version.Version=${version}"];
- 
-   doCheck = false;
+Is there any way to reproduce this without a riscv or power computer?

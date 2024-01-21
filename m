@@ -1,42 +1,39 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libwpg: 0.3.3 -> 0.3.4
-Date: Sun, 21 Jan 2024 07:06:24 +0000
-Message-ID: <282504.patch.39d481d3b015@nixpkgs.nixlore.dev>
-In-Reply-To: <282504@nixpkgs.nixlore.dev>
-References: <282504@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Sun, 21 Jan 2024 07:07:02 +0000
+Message-ID: <282184.c1902537213@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282504/commits/39d481d3b015d6fa2f0945c4c77a01aeeabd6458
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1902537213
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libwpg/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Tried [f195a5e7fad77b5128ebfaba0a6112cd9ddca0d2](https://github.com/NixOS/nixpkgs/commit/f195a5e7fad77b5128ebfaba0a6112cd9ddca0d2) from about 3 months ago. Got different behavior:
 
-diff --git a/pkgs/development/libraries/libwpg/default.nix b/pkgs/development/libraries/libwpg/default.nix
-index 637de76169c7..ada7f984a4a2 100644
---- a/pkgs/development/libraries/libwpg/default.nix
-+++ b/pkgs/development/libraries/libwpg/default.nix
-@@ -1,15 +1,15 @@
--{ lib, stdenv, fetchurl, pkg-config, libwpd, zlib, librevenge }:
-+{ lib, stdenv, fetchurl, pkg-config, libwpd, zlib, librevenge, boost }:
- 
- stdenv.mkDerivation rec {
-   pname = "libwpg";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/libwpg/${pname}-${version}.tar.xz";
--    sha256 = "074x159immf139szkswv2zapnq75p7xk10dbha2p9193hgwggcwr";
-+    hash = "sha256-tV/alEDR4HBjDrJIfYuGl89BLCFKJ8runfac7HwATeM=";
-   };
- 
--  buildInputs = [ libwpd zlib librevenge ];
-+  buildInputs = [ libwpd zlib librevenge boost ];
-   nativeBuildInputs = [ pkg-config ];
- 
-   meta = with lib; {
+```console
+Python 3.10.12 (main, Jun  6 2023, 22:43:10) [GCC 12.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import jax
+>>> jax.devices()
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1705820658.921836 1555874 tfrt_cpu_pjrt_client.cc:349] TfrtCpuClient created.
+No GPU/TPU found, falling back to CPU. (Set TF_CPP_MIN_LOG_LEVEL=0 and rerun for more info.)
+[CpuDevice(id=0)]
+>>>
+I0000 00:00:1705820728.067464 1555874 tfrt_cpu_pjrt_client.cc:352] TfrtCpuClient destroyed.
+```
+
+An older version https://github.com/NixOS/nixpkgs/commit/083e133f671a9b001fd04e0c25b8621df829acfa has similar issue:
+
+```console
+Python 3.10.12 (main, Jun  6 2023, 22:43:10) [GCC 12.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import jax
+>>> jax.devices()
+No GPU/TPU found, falling back to CPU. (Set TF_CPP_MIN_LOG_LEVEL=0 and rerun for more info.)
+[CpuDevice(id=0)]
+```

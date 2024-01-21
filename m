@@ -1,51 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.obs-composite-blur: init at 1.1.0
-Date: Sun, 21 Jan 2024 15:52:01 +0000
-Message-ID: <282628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.obs-composite-blur: init at 1.1.0
+Date: Sun, 21 Jan 2024 15:52:02 +0000
+Message-ID: <282628.patch.edd47617888c@nixpkgs.nixlore.dev>
+In-Reply-To: <282628@nixpkgs.nixlore.dev>
+References: <282628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282628/commits/edd47617888c8080080d3bd1a3a6aa0832001dee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [obs-composite-blur](https://github.com/FiniteSingularity/) plugin for OBS.
-
-This is my first OBS plugin so I do not really have experience on that.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/obs-studio/plugins/default.nix      |  2 ++
+ .../obs-studio/plugins/obs-composite-blur.nix | 35 +++++++++++++++++++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282628
-base-commit: 72ddcc9280e2bf07ddd65ead492d0da1a5030943
+diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
+index d3d1ceb2de6e..7c92feb1cb20 100644
+--- a/pkgs/applications/video/obs-studio/plugins/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/default.nix
+@@ -20,6 +20,8 @@
+ 
+   obs-command-source = callPackage ./obs-command-source.nix { };
+ 
++  obs-composite-blur = callPackage ./obs-composite-blur.nix { };
++
+   obs-freeze-filter = qt6Packages.callPackage ./obs-freeze-filter.nix { };
+ 
+   obs-gradient-source = callPackage ./obs-gradient-source.nix { };
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
+new file mode 100644
+index 000000000000..a4c30919f888
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-composite-blur.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, obs-studio
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "obs-composite-blur";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "FiniteSingularity";
++    repo = "obs-composite-blur";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-icn0X+c7Uf0nTFaVDVTPi26sfWTSeoAj7+guEn9gi9Y=";
++  };
++
++  buildInputs = [
++    obs-studio
++  ];
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  meta = with lib; {
++    description = "A comprehensive blur plugin for OBS that provides several different blur algorithms, and proper compositing";
++    homepage = "https://github.com/FiniteSingularity/obs-composite-blur";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ GaetanLepage ];
++    mainProgram = "obs-composite-blur";
++    platforms = platforms.linux;
++  };
++}

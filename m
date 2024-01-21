@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] php83: 8.3.1 -> 8.3.2
-Date: Sun, 21 Jan 2024 20:27:07 +0000
-Message-ID: <282652.merged.1705868827@nixpkgs.nixlore.dev>
-In-Reply-To: <282652@nixpkgs.nixlore.dev>
-References: <282652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "CODEOWNERS: Watch the maintainers lists"
+Date: Sun, 21 Jan 2024 20:28:24 +0000
+Message-ID: <282684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282652
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282684
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 712e11d29492dbb0082eb2734a84cb02f85a3807.
+Reverts NixOS/nixpkgs#275443. The signal to noise ratio on the notifications is just horrible, and the workload is a multiple of the expected due to various miscalculations. Hopefully there will soon be a CI which takes over the job anyways.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282684
+base-commit: a1576f9798e0275f1ed9258c147ab898a454a80d

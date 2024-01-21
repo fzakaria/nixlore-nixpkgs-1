@@ -1,57 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "trzpiot" <trzpiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.whispers: add patch to support astroid > 3
-Date: Sun, 21 Jan 2024 15:30:00 +0000
-Message-ID: <282617.patch.abf2920481c3@nixpkgs.nixlore.dev>
-In-Reply-To: <282617@nixpkgs.nixlore.dev>
-References: <282617@nixpkgs.nixlore.dev>
+Subject: Build failure: prusa-slicer 2.7.1 (aarch64-darwin)
+Date: Sun, 21 Jan 2024 15:30:05 +0000
+Message-ID: <282618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282617/commits/abf2920481c3563cd2299b8aad7d548e8653ee87
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282618
+X-GitHub-Login: trzpiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/whispers/default.nix       | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/whispers/default.nix b/pkgs/development/python-modules/whispers/default.nix
-index 8e5aef2d1fff..5106ee3b0556 100644
---- a/pkgs/development/python-modules/whispers/default.nix
-+++ b/pkgs/development/python-modules/whispers/default.nix
-@@ -4,6 +4,7 @@
- , buildPythonPackage
- , crossplane
- , fetchFromGitHub
-+, fetchpatch
- , jellyfish
- , jproperties
- , luhn
-@@ -29,6 +30,26 @@ buildPythonPackage rec {
-     hash = "sha256-9vXku8BWJtlf+lmAcQ8a7qTisRNc+xVw0T0Eunc4lt4=";
-   };
- 
-+  patches = [
-+    # Support astroid > 3, https://github.com/adeptex/whispers/pull/117
-+    (fetchpatch {
-+      url = "https://github.com/adeptex/whispers/commit/ff25e81cb3d775e5fb186c2d135b77c27d9ed43a.patch";
-+      hash = "sha256-jKm7fs04mGUD7MZYAA/3xt01e9knuLun3c3u8PlLebg=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/adeptex/whispers/commit/ba6a56dddb12d1cb62f94dd7659ba24fdc4363ee.patch";
-+      hash = "sha256-eHWnXHT0lzS7BqneMqfvV3w6GfrCiTJ5i+av82J+fpk=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/adeptex/whispers/commit/8b7b1593eb86abfc09b3581d463fc7d0e06309dc.patch";
-+      hash = "sha256-JcRdv5eIyXKWaVqbJZlYqiSieE4z0MKF4dvO/hRBBMs=";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/adeptex/whispers/commit/71dcb614e4d9e0247afc50cd4214659739f8844e.patch";
-+      hash = "sha256-7XIFuc8Rf2ValN3BoAJOjSqjgmiOauxCFonMgGljFg0=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace setup.py \
-       --replace '"pytest-runner"' ""
+Steps to reproduce the behavior:
+
+1. Build prusa-slicer 2.7.1 on aarch64-darwin
+
+### Build log
+```
+error: builder for '/nix/store/p9rhlppb7z6zc87dhpvykcsb6pgwjixl-prusa-slicer-2.7.1.drv' failed with exit code 2;
+       last 10 log lines:
+       > include/boost/functional.hpp:557:74: error: no template named 'binary_function' in namespace 'boost::functional::detail'; did you mean '__binary_function'?
+       >     class pointer_to_binary_function : public boost::functional::detail::binary_function<Arg1,Arg2,Result>
+       >                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+       > include/boost/functional.hpp:46:24: note: '__binary_function' declared here
+       >             using std::binary_function;
+       >                        ^
+       > 16 errors generated.
+       > make[2]: *** [src/libslic3r/CMakeFiles/libslic3r.dir/build.make:77: src/libslic3r/CMakeFiles/libslic3r.dir/cmake_pch.hxx.pch] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:1105: src/libslic3r/CMakeFiles/libslic3r.dir/all] Error 2
+       > make: *** [Makefile:146: all] Error 2
+```
+### Additional context
+
+Builds on x86_64-linux w/o problems (local & [Hydra](https://hydra.nixos.org/build/246740823)).
+
+### Notify maintainers
+
+@moredread @tweber @tmarkus
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282618

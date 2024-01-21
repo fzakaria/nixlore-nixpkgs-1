@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
-Date: Sun, 21 Jan 2024 16:00:51 +0000
-Message-ID: <282358.c1902679513@nixpkgs.nixlore.dev>
-In-Reply-To: <282358@nixpkgs.nixlore.dev>
-References: <282358@nixpkgs.nixlore.dev>
+Subject: Re: Rootless Podman container cannot resolve DNS after enabling systemd-resolved
+Date: Sun, 21 Jan 2024 16:01:10 +0000
+Message-ID: <282361.c1902679618@nixpkgs.nixlore.dev>
+In-Reply-To: <282361@nixpkgs.nixlore.dev>
+References: <282361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#issuecomment-1902679513
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282361#issuecomment-1902679618
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NickCao are you aware of any way to visualize the downstream dependency tree of `ruff` ?
-
-Nope, I'm trying to figure it out. The last non mass rebuild was https://github.com/NixOS/nixpkgs/pull/278434, and the next one was https://github.com/NixOS/nixpkgs/pull/280440
+Wow, okay, I should've just checked the issues in slirp4netns for a split second there. An upstream bug report exists (`https://github.com/rootless-containers/slirp4netns/issues/333`) and this is most likely a duplicate for #231191, which contains a workaround.

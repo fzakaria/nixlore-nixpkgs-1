@@ -1,79 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python311Packages.niaclass: refactor
-Date: Sun, 21 Jan 2024 08:15:16 +0000
-Message-ID: <282520.patch.ee141f2ff789@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python311Packages.nianet: refactor
+Date: Sun, 21 Jan 2024 08:15:17 +0000
+Message-ID: <282520.patch.d956d541b935@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/ee141f2ff7890ecf2e738c08058a9d102bfb8956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/d956d541b935b87ab0b868529edb128e6f35f442
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/niaclass/default.nix       | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/nianet/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/niaclass/default.nix b/pkgs/development/python-modules/niaclass/default.nix
-index 89d8ae746aed..eca766c67a0f 100644
---- a/pkgs/development/python-modules/niaclass/default.nix
-+++ b/pkgs/development/python-modules/niaclass/default.nix
-@@ -5,28 +5,34 @@
- , numpy
- , pandas
- , poetry-core
--, scikit-learn
--, toml-adapt
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/nianet/default.nix b/pkgs/development/python-modules/nianet/default.nix
+index 4adca2e5b701..d91f278a5906 100644
+--- a/pkgs/development/python-modules/nianet/default.nix
++++ b/pkgs/development/python-modules/nianet/default.nix
+@@ -9,26 +9,27 @@
  , pythonOlder
-+, pythonRelaxDepsHook
-+, scikit-learn
-+, toml-adapt
+ , scikit-learn
+ , toml-adapt
++, tomli
+ , torch
  }:
  
  buildPythonPackage rec {
-   pname = "niaclass";
-   version = "0.1.4";
+   pname = "nianet";
+   version = "1.1.4";
 -  format = "pyproject";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.9";
  
    src = fetchFromGitHub {
-     owner = "lukapecnik";
-     repo = "NiaClass";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-md1e/cOIOQKoB760E5hjzjCsC5tS1CzgqAPTeVtrmuo=";
-+    hash = "sha256-md1e/cOIOQKoB760E5hjzjCsC5tS1CzgqAPTeVtrmuo=";
+     owner = "SasoPavlic";
+-    repo = pname;
+-    rev = "version_${version}";
++    repo = "nianet";
++    rev = "refs/tags/version_${version}";
+     sha256 = "sha256-FZipl6Z9AfiL6WH0kvUn8bVxt8JLdDVlmTSqnyxe0nY=";
    };
  
-+  pythonRelaxDeps = [
-+    "pandas"
-+  ];
-+
    nativeBuildInputs = [
+-    toml-adapt
      poetry-core
-+    pythonRelaxDepsHook
-     toml-adapt
++    toml-adapt
    ];
  
-@@ -42,7 +48,7 @@ buildPythonPackage rec {
-     toml-adapt -path pyproject.toml -a change -dep scikit-learn -ver X
+   propagatedBuildInputs = [
+@@ -44,8 +45,9 @@ buildPythonPackage rec {
+     toml-adapt -path pyproject.toml -a change -dep torch -ver X
    '';
  
 -  checkInputs = [
 +  nativeCheckInputs = [
      pytestCheckHook
++    tomli
    ];
  
-@@ -53,6 +59,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "A framework for solving classification tasks using Nature-inspired algorithms";
-     homepage = "https://github.com/lukapecnik/NiaClass";
-+    changelog = "https://github.com/lukapecnik/NiaClass/releases/tag/${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ firefly-cpp ];
-   };
+   pythonImportsCheck = [

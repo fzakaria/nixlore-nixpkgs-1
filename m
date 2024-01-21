@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.vulture: 2.10 -> 2.11
-Date: Sun, 21 Jan 2024 23:23:37 +0000
-Message-ID: <282725.patch.be9cb56d62d8@nixpkgs.nixlore.dev>
-In-Reply-To: <282725@nixpkgs.nixlore.dev>
-References: <282725@nixpkgs.nixlore.dev>
+Subject: Re: lincity_ng: game does not start
+Date: Sun, 21 Jan 2024 23:23:56 +0000
+Message-ID: <282687.c1902801317@nixpkgs.nixlore.dev>
+In-Reply-To: <282687@nixpkgs.nixlore.dev>
+References: <282687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282725/commits/be9cb56d62d89297a3cbbb77ceafa249de10d011
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282687#issuecomment-1902801317
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jendrikseipp/vulture/releases/tag/v2.11
----
- pkgs/development/python-modules/vulture/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hmmm, physfs pinning is supposed to fix exactly stuff like that…
 
-diff --git a/pkgs/development/python-modules/vulture/default.nix b/pkgs/development/python-modules/vulture/default.nix
-index 5578b54ccd28..43d6f8b00fcd 100644
---- a/pkgs/development/python-modules/vulture/default.nix
-+++ b/pkgs/development/python-modules/vulture/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "vulture";
--  version = "2.10";
-+  version = "2.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-KlwxYL/7p3WVtubfzEEgFr0qCc1LZs33+7qRNoSJn28=";
-+    hash = "sha256-8Pu2C85lEarYfuBzbFAkVnN0kKgtkZpE5tkiYss18cI=";
-   };
- 
-   postPatch = ''
+Workaround: remove the file with the name ~/.lincity-ng and create a directory
+
+As upstream seems to have very recently gained a new maintainer and a new release, I guess the proper fix will need to be investigated starting with bumping the version and unpinning physfs…

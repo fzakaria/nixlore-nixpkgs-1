@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aioshelly: 7.1.0 -> 8.0.1
-Date: Sun, 21 Jan 2024 11:31:40 +0000
-Message-ID: <282557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.apispec-webframeworks: 0.5.2 -> 1.0.0
+Date: Sun, 21 Jan 2024 11:31:49 +0000
+Message-ID: <282558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282558
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/aioshelly/compare/refs/tags/7.1.0...8.0.0
+Diff: https://github.com/marshmallow-code/apispec-webframeworks/compare/refs/tags/0.5.2...1.0.0
 
-Changelog: https://github.com/home-assistant-libs/aioshelly/releases/tag/8.0.0
+Changelog: https://github.com/marshmallow-code/apispec-webframeworks/blob/1.0.0/CHANGELOG.rst
 
 ## Description of changes
 
@@ -47,5 +47,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282557
-base-commit: 4acd5cd789844b4611002bb19c5a7ef9be4a8314
+GitHub: https://github.com/NixOS/nixpkgs/pull/282558
+base-commit: 0f7b767b20bdb69e3e20e059e7efd7c15961c64a

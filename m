@@ -1,38 +1,20 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] StormLib: mark broken for darwin
-Date: Sun, 21 Jan 2024 16:35:41 +0000
-Message-ID: <282636.patch.e1891ba8075a@nixpkgs.nixlore.dev>
-In-Reply-To: <282636@nixpkgs.nixlore.dev>
-References: <282636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] apktool: 2.9.2 -> 2.9.3
+Date: Sun, 21 Jan 2024 16:37:21 +0000
+Message-ID: <282637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282636/commits/e1891ba8075af107602a1c9e5a53801c703cfb2b
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282637
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/282634
+Bot-based backport to `release-23.11`, triggered by a label in #282503.
 
-error: call to undeclared function 'LibTomMalloc'
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/libraries/StormLib/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/StormLib/default.nix b/pkgs/development/libraries/StormLib/default.nix
-index bc247e956235..fab355f45790 100644
---- a/pkgs/development/libraries/StormLib/default.nix
-+++ b/pkgs/development/libraries/StormLib/default.nix
-@@ -31,5 +31,12 @@ stdenv.mkDerivation rec {
-     description = "An open-source project that can work with Blizzard MPQ archives";
-     platforms = platforms.all;
-     maintainers = with maintainers; [ aanderse karolchmist ];
-+    # Broken for Darwin at 2024-01-21
-+    # error: call to undeclared function 'LibTomMalloc'
-+    # Log files:
-+    #   aarch64-darwin: https://hydra.nixos.org/build/246503818/nixlog/1
-+    #   x86_64-darwin: https://hydra.nixos.org/build/246485173/nixlog/1
-+    # Tracking issue: https://github.com/NixOS/nixpkgs/issues/282634
-+    broken = true;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/282637
+base-commit: 5293187606fc479c17a4afe75d47bf7e5462a9cf

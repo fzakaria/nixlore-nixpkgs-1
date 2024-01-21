@@ -1,31 +1,35 @@
-From: "Manu [tennox]" <tennox+git@txlab.io>
+From: "Bortechino" <Bortechino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] init: docker-systemctl-replacement at 1.5.7417
-Date: Sun, 21 Jan 2024 21:51:44 +0000
-Message-ID: <282702.patch.585da2b37efe@nixpkgs.nixlore.dev>
-In-Reply-To: <282702@nixpkgs.nixlore.dev>
-References: <282702@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_VSCODE_1.84.2=E2=86=92_1.85.2?=
+Date: Sun, 21 Jan 2024 22:05:05 +0000
+Message-ID: <282703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282702/commits/585da2b37efe8cc3a73d1c04f1b4793a097d9225
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282703
+X-GitHub-Login: Bortechino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+- Package name:vscode
+- Latest released version:
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6375fac04d61..1235c3429d30 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3310,6 +3310,8 @@ self: super: with self; {
- 
-   docker = callPackage ../development/python-modules/docker { };
- 
-+  docker-systemctl-replacement = callPackage ../development/python-modules/docker-systemctl-replacement { };
-+
-   dockerfile-parse = callPackage ../development/python-modules/dockerfile-parse { };
- 
-   dockerpty = callPackage ../development/python-modules/dockerpty { };
+- Current version on the unstable channel:1.85.1
+- Current version on the stable/release channel:1.84.2
+
+- [ +] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282703

@@ -1,43 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] pict-rs: 0.5.0 -> 0.5.1
-Date: Sun, 21 Jan 2024 08:15:21 +0000
-Message-ID: <282520.patch.ad45f9efc13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python311Packages.pip-tools: disable flaky tests
+Date: Sun, 21 Jan 2024 08:15:22 +0000
+Message-ID: <282520.patch.6cf08266a396@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/ad45f9efc13e0962bc7f55fed251b2d46a831ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/6cf08266a3961e2401cfb92f8be81cc64faf4e34
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/pict-rs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pip-tools/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
-index 00975cc95fec..9a73f738e194 100644
---- a/pkgs/servers/web-apps/pict-rs/default.nix
-+++ b/pkgs/servers/web-apps/pict-rs/default.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/development/python-modules/pip-tools/default.nix b/pkgs/development/python-modules/pip-tools/default.nix
+index 1871ce74dd73..154a9c712c5a 100644
+--- a/pkgs/development/python-modules/pip-tools/default.nix
++++ b/pkgs/development/python-modules/pip-tools/default.nix
+@@ -66,6 +66,8 @@ buildPythonPackage rec {
+     "test_bad_setup_file"
+     # Assertion error
+     "test_compile_recursive_extras"
++    "test_combine_different_extras_of_the_same_package"
++    "test_diff_should_not_uninstall"
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "pict-rs";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitea {
-     domain = "git.asonix.dog";
-     owner = "asonix";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0NlLCUOg7Uk10MCjeqJCTcNidLPddkIBBl5mO8yXCAY=";
-+    sha256 = "sha256-m0je0SfyjeMDJP/OTx41Goc6mcNavnlSDBZS5Uqw0p0=";
-   };
- 
--  cargoHash = "sha256-IyVt+O+ISjJ2R//Na7z0HhDB6bGO/+Qpq34y1NUSufU=";
-+  cargoHash = "sha256-O92m3Va8BAPZyDc4arufSkeHxGC8QpwOPx9FAG0A+TE=";
- 
-   # needed for internal protobuf c wrapper library
-   PROTOC = "${protobuf}/bin/protoc";
+   pythonImportsCheck = [

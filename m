@@ -1,40 +1,21 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bulk_extractor: init at 2.0.6
-Date: Sun, 21 Jan 2024 23:24:03 +0000
-Message-ID: <277945.rc1461206770@nixpkgs.nixlore.dev>
-In-Reply-To: <277945.patch.01d482f26acd@nixpkgs.nixlore.dev>
-References: <277945@nixpkgs.nixlore.dev> <277945.patch.01d482f26acd@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 23:27:42 +0000
+Message-ID: <277945.r1835476217@nixpkgs.nixlore.dev>
+In-Reply-To: <277945@nixpkgs.nixlore.dev>
+References: <277945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277945#discussion_r1461206770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277945#pullrequestreview-1835476217
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bulk_extractor/package.nix b/pkgs/by-name/bu/bulk_extractor/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +    '';
-> +    mainProgram = "bulk_extractor";
-> +    homepage = "https://github.com/simsong/bulk_extractor";
-> +    downloadPage = "http://downloads.digitalcorpora.org/downloads/bulk_extractor/";
-> +    changelog = "https://github.com/simsong/bulk_extractor/blob/v${finalAttrs.version}/ChangeLog";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = with platforms; linux;
-> +    license = licenses.mit;
+Here's a few comments :)
 
-This code seems to be under all sorts of licenses, where every single file specifies the license in it's header.
+Happy that you packaged this program, I've had it in the backlog of stuff I'd like to have in nixpkgs for quite a while.
 
-Not sure if the `openssl` token will collide with the other `openssl` token from the package imports under the `with licenses` statement.
+There is a bunch of other stuff to this package as well, with the java GUI and python bindings and all, but this is much better than nothing so let's leave that for later
 
-```suggestion
-    license = with licenses; [
-      mit
-      cpl10
-      gpl3Only
-      lgpl21Only
-      lgpl3Only
-      openssl
-    ];
-```
+Have you experimented with running the tests that come with the package?

@@ -1,25 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] Some staging fixes
-Date: Sun, 21 Jan 2024 11:10:03 +0000
-Message-ID: <282536.rc1460813634@nixpkgs.nixlore.dev>
-In-Reply-To: <282536@nixpkgs.nixlore.dev>
-References: <282536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: 5.12.1 -> 5.12.2
+Date: Sun, 21 Jan 2024 11:11:04 +0000
+Message-ID: <282525.merged.1705835464@nixpkgs.nixlore.dev>
+In-Reply-To: <282525@nixpkgs.nixlore.dev>
+References: <282525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536#discussion_r1460813634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282525
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-> @@ -78,10 +78,10 @@ in buildPythonPackage {
->    # Relax deps a bit
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace 'meson-python>=0.12.1,<0.15.0' 'meson-python' \
-> -      --replace 'numpy==' 'numpy>=' \
-> -      --replace "pybind11>=2.10.4,<2.11.1" "pybind11>=2.10.4,<2.12.0" \
-> -      --replace 'wheel<0.41.0' 'wheel'
-
-Nice! I'll pull this change into https://github.com/NixOS/nixpkgs/pull/282506 . Could you remove it from here please?
+Merged into master as 0f7b767b20bdb69e3e20e059e7efd7c15961c64a.

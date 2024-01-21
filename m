@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] rspamd: 3.7.5 -> 3.8.0
-Date: Sun, 21 Jan 2024 20:54:35 +0000
-Message-ID: <282692.patch.3a36de9bc413@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] linuxKernel.kernels.linux_zen: 6.7-zen3 -> 6.7.1-zen1
+Date: Sun, 21 Jan 2024 20:54:36 +0000
+Message-ID: <282692.patch.3067674079d1@nixpkgs.nixlore.dev>
 In-Reply-To: <282692@nixpkgs.nixlore.dev>
 References: <282692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/3a36de9bc4130e9a5139591fdde0f1cac531ddce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/3067674079d179cdddf4e88d14974ac768f76634
 X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mail/rspamd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
-index 5167c8aab8de..77a184ad0712 100644
---- a/pkgs/servers/mail/rspamd/default.nix
-+++ b/pkgs/servers/mail/rspamd/default.nix
-@@ -27,13 +27,13 @@ assert withHyperscan -> stdenv.isx86_64;
- 
- stdenv.mkDerivation rec {
-   pname = "rspamd";
--  version = "3.7.5";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "rspamd";
-     repo = "rspamd";
-     rev = version;
--    hash = "sha256-Y9Xq6mEq52AeTBGMQOh4jO4BUcSS9YfCs1/Wka5zkK4=";
-+    hash = "sha256-7OL0VZKOhIqJb31/VEUgcYDCLifMs1Rfh3SZUKeFAqk=";
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index a13a7b7fd2cc..5c29069aed93 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -4,9 +4,9 @@ let
+   # comments with variant added for update script
+   # ./update-zen.py zen
+   zenVariant = {
+-    version = "6.7"; #zen
+-    suffix = "zen3"; #zen
+-    sha256 = "0iflyip1a70i7bhll5bpls513g3q1hwsi1irm42rmjsysh4fb188"; #zen
++    version = "6.7.1"; #zen
++    suffix = "zen1"; #zen
++    sha256 = "0zk7rdbqszdcs86azkycqgaci077a621qzndvs0i3zsw79wr6dnh"; #zen
+     isLqx = false;
    };
- 
-   hardeningEnable = [ "pie" ];
+   # ./update-zen.py lqx

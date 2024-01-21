@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] apktool: 2.9.2 -> 2.9.3
-Date: Sun, 21 Jan 2024 16:37:21 +0000
-Message-ID: <282637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apktool: 2.9.2 -> 2.9.3
+Date: Sun, 21 Jan 2024 16:37:22 +0000
+Message-ID: <282637.patch.4e316c249791@nixpkgs.nixlore.dev>
+In-Reply-To: <282637@nixpkgs.nixlore.dev>
+References: <282637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282637/commits/4e316c24979115957439919d55a47f9ad078feec
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #282503.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit e6213e65ff764c0203a1474e5f21ea7219f8d3cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282637
-base-commit: 5293187606fc479c17a4afe75d47bf7e5462a9cf
+ pkgs/development/tools/apktool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
+index b8f252f17923..f475fb54d1cb 100644
+--- a/pkgs/development/tools/apktool/default.nix
++++ b/pkgs/development/tools/apktool/default.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apktool";
+-  version = "2.9.2";
++  version = "2.9.3";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
+       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
+     ];
+-    hash = "sha256-gx8P/Je28g9RHWGDy/Z4VGTTQarLD7fm8i7wx7IokRo=";
++    hash = "sha256-eVbrBBlDAM4NCoStGHce68lLifuNHdzOjqTAVoGGRvQ=";
+   };
+ 
+   dontUnpack = true;

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fast-ssh: fix build issue due to ambiguous trait impls
-Date: Sun, 21 Jan 2024 08:36:14 +0000
-Message-ID: <276406.merged.1705826174@nixpkgs.nixlore.dev>
-In-Reply-To: <276406@nixpkgs.nixlore.dev>
-References: <276406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redocly-cli: silence update messages
+Date: Sun, 21 Jan 2024 12:11:06 +0000
+Message-ID: <276130.merged.1705839066@nixpkgs.nixlore.dev>
+In-Reply-To: <276130@nixpkgs.nixlore.dev>
+References: <276130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276406
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276130
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cbfa8a0ae2a57a298bbaf429e43a0228818c197.
+Merged into master as d33fc5d7ee9a63cfffad7545765d3d93dca5b1d7.

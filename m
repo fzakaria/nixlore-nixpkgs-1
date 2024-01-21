@@ -1,111 +1,103 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] python311Packages.pyrfc3339: rename from pyRFC3339
-Date: Sun, 21 Jan 2024 03:12:28 +0000
-Message-ID: <282471.patch.b0c8d214bb3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] inetutils: 2.4 -> 2.5
+Date: Sun, 21 Jan 2024 03:12:29 +0000
+Message-ID: <282471.patch.bfb2d0dfae75@nixpkgs.nixlore.dev>
 In-Reply-To: <282471@nixpkgs.nixlore.dev>
 References: <282471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/b0c8d214bb3cb9211e0ee7e26007dcb9cb893d11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/bfb2d0dfae7559542b99615e261b01eb6f85fa96
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/acme/default.nix      | 4 ++--
- pkgs/development/python-modules/certbot/default.nix   | 4 ++--
- pkgs/development/python-modules/pyrfc3339/default.nix | 5 +++--
- pkgs/top-level/python-aliases.nix                     | 1 +
- pkgs/top-level/python-packages.nix                    | 2 +-
- 5 files changed, 9 insertions(+), 7 deletions(-)
+Changes:
+```
+* Noteworthy changes in release 2.4 (2022-10-25) [stable]
 
-diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
-index 538b8dff964a..65e930e07414 100644
---- a/pkgs/development/python-modules/acme/default.nix
-+++ b/pkgs/development/python-modules/acme/default.nix
-@@ -3,7 +3,7 @@
- , cryptography
- , pyasn1
- , pyopenssl
--, pyRFC3339
-+, pyrfc3339
- , josepy
- , pytz
- , requests
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-   format = "setuptools";
+** ifconfig
+
+*** Support specifying prefix netmask lengths in -A.
+Patch by Samuel Thibault <samuel.thibault@gnu.org>.
+
+** Hurd: tell pfinet translator interfaces to configure
+Patch by Samuel Thibault <samuel.thibault@gnu.org>.
+
+** ftp
+
+*** Avoid crash caused by signed integer overflow resulting in
+out-of-bounds buffer access.  Reported by AiDai in
+<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00003.html>.
+
+*** Avoid crash caused by heap buffer overflow.  Reported by ZFeiXQ in
+<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00016.html>.
+
+*** Avoid crash caused by NULL pointer dereference.  Reported by AiDai in
+<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00004.html>.
+
+*** Avoid crash caused by infinite macro recursion.  Reported by AiDai in
+<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00005.html>.
+
+** telnetd
+
+*** Avoid crash on 0xff 0xf7 (IAC EC) or 0xff 0xf8 (IAC EL).  CVE-2022-39028
+https://pierrekim.github.io/blog/2022-08-24-2-byte-dos-freebsd-netbsd-telnetd-netkit-telnetd-inetutils-telnetd-kerberos-telnetd.html
+
+** telnet
+
+*** Fix a buffer overflow problem.  CVE-2019-0053
+https://cgit.freebsd.org/src/commit/?id=14aab889f4e50072a6b914eb95ebbfa939539dad
+
+** tftp
+
+*** Avoid crashing when given unexpected or invalid commands from tty.
+Reported by AiDai in
+<https://lists.gnu.org/archive/html/bug-inetutils/2021-12/msg00018.html>.
+
+** Various bugs fixes, internal improvements and clean ups.
+Update of gnulib and build fixes for C23.
+
+```
+---
+ pkgs/tools/networking/inetutils/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index 9b1723a4d122..53901be2f592 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , ncurses
+ , perl
+ , help2man
+@@ -11,11 +10,11 @@
  
-   propagatedBuildInputs = [
--    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests requests-toolbelt six
-+    cryptography pyasn1 pyopenssl pyrfc3339 pytz requests requests-toolbelt six
-     werkzeug ndg-httpsclient josepy
-   ];
+ stdenv.mkDerivation rec {
+   pname = "inetutils";
+-  version = "2.4";
++  version = "2.5";
  
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index 621a0f991856..0689319840e6 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -10,7 +10,7 @@
- , distro
- , josepy
- , parsedatetime
--, pyRFC3339
-+, pyrfc3339
- , pyopenssl
- , pytz
- , requests
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-     distro
-     josepy
-     parsedatetime
--    pyRFC3339
-+    pyrfc3339
-     pyopenssl
-     pytz
-     requests
-diff --git a/pkgs/development/python-modules/pyrfc3339/default.nix b/pkgs/development/python-modules/pyrfc3339/default.nix
-index 9345b819f75c..368f3cda24de 100644
---- a/pkgs/development/python-modules/pyrfc3339/default.nix
-+++ b/pkgs/development/python-modules/pyrfc3339/default.nix
-@@ -14,12 +14,13 @@
- }:
- 
- buildPythonPackage rec {
--  pname = "pyRFC3339";
-+  pname = "pyrfc3339";
-   version = "1.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "pyRFC3339";
-+    inherit version;
-     sha256 = "06jv7ar7lpvvk0dixzwdr3wgm0g1lipxs429s2z7knwwa7hwpf41";
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-F4nWsbGlff4qere1M+6fXf2cv1tZuxuzwmEu0I0PaLI=";
++    hash = "sha256-h2l9YKMeELXLhqnwZR4ex77pgyDQSMBzlDGqw9V2T7Y=";
    };
  
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index da8ea5e389b7..dd65048e28f5 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -345,6 +345,7 @@ mapAliases ({
-   pyramid_multiauth = pyramid-multiauth; # added 2023-08-24
-   pyreadability = readability-lxml; # added 2022-05-24
-   pyres = throw "pyres has been removed, since it is abandoned and broken"; # added 2023-06-20
-+  pyRFC3339 = pyrfc3339; # added 2024-01-07
-   pyroute2-core = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
-   pyroute2-ethtool = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
-   pyroute2-ipdb = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3474f3b6c829..c440f07570bd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11107,7 +11107,7 @@ self: super: with self; {
+   outputs = ["out" "apparmor"];
+@@ -23,11 +22,6 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+     ./inetutils-1_9-PATH_PROCNET_DEV.patch
+-    (fetchpatch {
+-      name = "CVE-2023-40303.patch";
+-      url = "https://git.savannah.gnu.org/cgit/inetutils.git/patch/?id=e4e65c03f4c11292a3e40ef72ca3f194c8bffdd6";
+-      hash = "sha256-I5skN537owfpFpAZr4vDKPHuERI6+oq5/hFW2RQeUxI=";
+-    })
+   ];
  
-   pyrituals = callPackage ../development/python-modules/pyrituals { };
- 
--  pyRFC3339 = callPackage ../development/python-modules/pyrfc3339 { };
-+  pyrfc3339 = callPackage ../development/python-modules/pyrfc3339 { };
- 
-   pyrmvtransport = callPackage ../development/python-modules/pyrmvtransport { };
- 
+   strictDeps = true;

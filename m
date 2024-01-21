@@ -1,55 +1,40 @@
-From: "Kane Wang" <50613gary@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] bun: 1.0.23 -> 1.0.24
-Date: Sun, 21 Jan 2024 08:16:11 +0000
-Message-ID: <282520.patch.e88f832a964e@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Revert "python311Packages.habluetooth: 2.1.0 -> 2.2.0"
+Date: Sun, 21 Jan 2024 08:16:12 +0000
+Message-ID: <282520.patch.a3300196e399@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/e88f832a964ee31f6e56d798734ec04314180181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/a3300196e399f8f5f5eafe4ebc12afc5197be39b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/web/bun/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
-index bec04649d3ce..94baa989efd5 100644
---- a/pkgs/development/web/bun/default.nix
-+++ b/pkgs/development/web/bun/default.nix
-@@ -12,7 +12,7 @@
- }:
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index bdb5311e3c75..9e347d9a1553 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -16,7 +16,7 @@
  
- stdenvNoCC.mkDerivation rec {
--  version = "1.0.23";
-+  version = "1.0.24";
-   pname = "bun";
+ buildPythonPackage rec {
+   pname = "habluetooth";
+-  version = "2.2.0";
++  version = "2.1.0";
+   pyproject = true;
  
-   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
-@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
-     sources = {
-       "aarch64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
--        hash = "sha256-qWg2WdWQHAYXLkIQd2RPQ2j1Bo3qKHhlxcFaqDIxcks=";
-+        hash = "sha256-emp0SXua/XdgVfbEemahRabl9K1MV2HfY/j4iInCUu4=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
--        hash = "sha256-nojMZknNXG+pMsSWx7SkkcAweeXtF3W+XC8+QvQHtD4=";
-+        hash = "sha256-92el7Z80IA37CJfj9XckG4JstAKI+36Z8/rA3SgukZg=";
-       };
-       "x86_64-darwin" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
--        hash = "sha256-MQjeSKVYtKwVMq9p2NLZZPaxdEJJYzDLQ6xusR8qZGM=";
-+        hash = "sha256-Gpa+wgKoDKKuVO8ZkwucBs1yfVw+34L8Qhv3FuyK8go=";
-       };
-       "x86_64-linux" = fetchurl {
-         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
--        hash = "sha256-IPQ4W8B4prlLljf7OviGpYtqNxSxMB1kHCMOrnbxldw=";
-+        hash = "sha256-8uHTAGCJ6fZ2CdN8GUSfOrSUyu1lIUXAL73ezx/7tV8=";
-       };
-     };
-     updateScript = writeShellScript "update-bun" ''
+   disabled = pythonOlder "3.10";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = "habluetooth";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-iFMs4FXl82ZkOKNad0XY8Ci9gHwdkyzP5LiYJ4/uyzY=";
++    hash = "sha256-oPdKmaj2wKgOQw7QYwOQc8efcNtQiGryZgNJ+bbB6L8=";
+   };
+ 
+   postPatch = ''

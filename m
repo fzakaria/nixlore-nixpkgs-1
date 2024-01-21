@@ -1,28 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfuck-cli: init at 1.0.0
+Subject: [PATCH 1/3] python311Packages.jsonrpc-websocket: 3.1.4 -> 3.1.5
 Date: Sun, 21 Jan 2024 20:01:14 +0000
-Message-ID: <282655.rc1461092430@nixpkgs.nixlore.dev>
-In-Reply-To: <282655.rc1461037141@nixpkgs.nixlore.dev>
-References: <282655@nixpkgs.nixlore.dev> <282655.rc1461037141@nixpkgs.nixlore.dev>
+Message-ID: <282677.patch.b3660bfaf5e2@nixpkgs.nixlore.dev>
+In-Reply-To: <282677@nixpkgs.nixlore.dev>
+References: <282677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282655#discussion_r1461092430
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282677/commits/b3660bfaf5e2a36d8b2f229d530f6ac0712f74b1
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/rainfuck-cli/package.nix b/pkgs/by-name/ra/rainfuck-cli/package.nix
-> @@ -0,0 +1,26 @@
-> +{ lib
-> +, rustPlatform
-> +, fetchFromGitLab
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "rainfuck-cli";
-> +  version = "unstable-2024-01-20";
+Diff: https://github.com/emlove/jsonrpc-websocket/compare/3.1.4...3.1.5
+---
+ pkgs/development/python-modules/jsonrpc-websocket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> Maybe ask upstream.
-
-Did you? Upstream should create a tag.
+diff --git a/pkgs/development/python-modules/jsonrpc-websocket/default.nix b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
+index 6c1569055b5d..3e11cefa2302 100644
+--- a/pkgs/development/python-modules/jsonrpc-websocket/default.nix
++++ b/pkgs/development/python-modules/jsonrpc-websocket/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "jsonrpc-websocket";
+-  version = "3.1.4";
++  version = "3.1.5";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "emlove";
+     repo = "jsonrpc-websocket";
+     rev = version;
+-    hash = "sha256-xSOITOVtsNMEDrq610l8LNipLdyMWzKOQDedQEGaNOQ=";
++    hash = "sha256-CdYa4gcbG3EM1glxLU1hyqbNse87KJKjwSRQSFfDMM0=";
+   };
+ 
+   propagatedBuildInputs = [

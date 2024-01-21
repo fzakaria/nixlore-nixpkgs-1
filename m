@@ -1,50 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.parsedmarc: refactor
-Date: Sun, 21 Jan 2024 22:27:08 +0000
-Message-ID: <282711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.parsedmarc: refactor
+Date: Sun, 21 Jan 2024 22:27:09 +0000
+Message-ID: <282711.patch.d9a253f8b58e@nixpkgs.nixlore.dev>
+In-Reply-To: <282711@nixpkgs.nixlore.dev>
+References: <282711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282711/commits/d9a253f8b58eb6a2025da6799a2dc7f6f7818fee
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246595670)
-
-Detected in https://github.com/NixOS/nixpkgs/pull/282679
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/parsedmarc/default.nix         | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282711
-base-commit: b06ac6107bfbcd190ff866fbddafb6c72238c518
+diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+index 576b54860557..ac859c0c825f 100644
+--- a/pkgs/development/python-modules/parsedmarc/default.nix
++++ b/pkgs/development/python-modules/parsedmarc/default.nix
+@@ -5,6 +5,7 @@
+ , buildPythonPackage
+ , dateparser
+ , dnspython
++, elastic-transport
+ , elasticsearch
+ , elasticsearch-dsl
+ , expiringdict
+@@ -51,7 +52,8 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "elasticsearch<7.14.0" "elasticsearch"
++      --replace "elasticsearch<7.14.0" "elasticsearch" \
++      --replace "elasticsearch-dsl==7.4.0" "elasticsearch-dsl"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -64,6 +66,7 @@ buildPythonPackage rec {
+     boto3
+     dateparser
+     dnspython
++    elastic-transport
+     elasticsearch
+     elasticsearch-dsl
+     expiringdict
+@@ -89,7 +92,9 @@ buildPythonPackage rec {
+   # https://github.com/domainaware/parsedmarc/issues/426
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "parsedmarc" ];
++  pythonImportsCheck = [
++    "parsedmarc"
++  ];
+ 
+   passthru = {
+     inherit dashboard;
+@@ -97,11 +102,11 @@ buildPythonPackage rec {
+   };
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#${lib.replaceStrings [ "." ] [ "" ] version}";
+     description = "Python module and CLI utility for parsing DMARC reports";
+     homepage = "https://domainaware.github.io/parsedmarc/";
+-    mainProgram = "parsedmarc";
+-    maintainers = with maintainers; [ talyz ];
++    changelog = "https://github.com/domainaware/parsedmarc/blob/master/CHANGELOG.md#${lib.replaceStrings [ "." ] [ "" ] version}";
+     license = licenses.asl20;
++    maintainers = with maintainers; [ talyz ];
++    mainProgram = "parsedmarc";
+   };
+ }

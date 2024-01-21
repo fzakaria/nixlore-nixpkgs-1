@@ -1,27 +1,17 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sun, 21 Jan 2024 20:03:32 +0000
-Message-ID: <277531.rc1461093827@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1460977004@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1460977004@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsMusl.dbus_cplusplus
+Date: Sun, 21 Jan 2024 20:07:05 +0000
+Message-ID: <277198.c1902746760@nixpkgs.nixlore.dev>
+In-Reply-To: <277198@nixpkgs.nixlore.dev>
+References: <277198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1461093827
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277198#issuecomment-1902746760
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +{
-> +  meta = {
-> +    maintainers = [ lib.maintainers.soispha ];
-> +  };
-> +
-> +  options.xdg.portal.termfilechooser = {
-> +    enable = lib.mkEnableOption (lib.mdDoc ''
-> +      Desktop portal for wlroots-based desktops
+@wegank I have an interest in this package [as it comes often in musl builds] but I don't know fixing it.
 
-This seems perfectly logical. I'll change the enable string
+Would you have any clue?

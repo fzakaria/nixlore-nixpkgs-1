@@ -1,21 +1,24 @@
-From: "jramrath" <jramrath@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Difference between ventoy & ventoy-full
-Date: Sun, 21 Jan 2024 18:29:16 +0000
-Message-ID: <282029.c1902720897@nixpkgs.nixlore.dev>
-In-Reply-To: <282029@nixpkgs.nixlore.dev>
-References: <282029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cage: document the default working directory
+Date: Sun, 21 Jan 2024 18:33:27 +0000
+Message-ID: <281681.rc1461044449@nixpkgs.nixlore.dev>
+In-Reply-To: <281681.patch.00bcf40e60c2@nixpkgs.nixlore.dev>
+References: <281681@nixpkgs.nixlore.dev> <281681.patch.00bcf40e60c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282029#issuecomment-1902720897
-X-GitHub-Login: jramrath
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281681#discussion_r1461044449
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both packages' "Source" link to the same [`default.nix`](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/tools/cd-dvd/ventoy/default.nix#L190) file. 
+> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
+> @@ -36,8 +36,18 @@ in {
+>      type = types.path;
+>      default = "${pkgs.xterm}/bin/xterm";
+>      defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
+> +    example = literalExpression ''
+> +      pkgs.writeShellScript "cage-program" '''
+> +        cd /home/''${user}
 
-The only difference I can find is in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix): 
-![image](https://github.com/NixOS/nixpkgs/assets/35172494/eeb5088a-4b4c-4631-80bc-fd8505db516f)
-
-If I didn't miss anything, `ventoy-full` also installs some optional dependencies.
-Not sure what effect that has on Ventoy though.
+What about using `WorkingDirectory="~"` from systemd instead of changing the working directory manually?  The advantage of my proposal is that we can set `WorkingDirectory="~"` in this module so that users will not encounter this issue any more.

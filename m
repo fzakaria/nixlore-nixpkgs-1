@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytest-random-order: 1.1.0 -> 1.1.1
-Date: Sun, 21 Jan 2024 12:32:11 +0000
-Message-ID: <282508.merged.1705840331@nixpkgs.nixlore.dev>
-In-Reply-To: <282508@nixpkgs.nixlore.dev>
-References: <282508@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: clamav-freshclam.service
+Date: Sun, 21 Jan 2024 12:37:20 +0000
+Message-ID: <282450.c1902615711@nixpkgs.nixlore.dev>
+In-Reply-To: <282450@nixpkgs.nixlore.dev>
+References: <282450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282508
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282450#issuecomment-1902615711
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccbcb779754917a1049591536bd51f7cafaa5138.
+Oh!! It very much was!!

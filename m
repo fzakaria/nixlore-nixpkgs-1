@@ -1,60 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python311Packages.ocrmypdf: 15.4.4 -> 16.0.4
-Date: Sun, 21 Jan 2024 03:12:43 +0000
-Message-ID: <282471.patch.cdd62b2f565e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] vim: delete commented code
+Date: Sun, 21 Jan 2024 03:12:44 +0000
+Message-ID: <282471.patch.ca6da7a5571b@nixpkgs.nixlore.dev>
 In-Reply-To: <282471@nixpkgs.nixlore.dev>
 References: <282471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/cdd62b2f565ecbfc75237052c998421a01fd0fe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/ca6da7a5571b77ac6e823f5fb90a87d91ea0610f
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ocrmypdf/OCRmyPDF/compare/v15.4.4...v16.0.4
-
-Changelog: https://github.com/ocrmypdf/OCRmyPDF/blob/v16.0.4/docs/release_notes.rst
 ---
- pkgs/development/python-modules/ocrmypdf/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vim/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ocrmypdf/default.nix b/pkgs/development/python-modules/ocrmypdf/default.nix
-index 1104bcc02f82..9b4e1d0287eb 100644
---- a/pkgs/development/python-modules/ocrmypdf/default.nix
-+++ b/pkgs/development/python-modules/ocrmypdf/default.nix
-@@ -25,15 +25,14 @@
- , tqdm
- , typing-extensions
- , unpaper
--, wheel
- , installShellFiles
- }:
+diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+index c5b9a607f20d..6430e2275599 100644
+--- a/pkgs/applications/editors/vim/default.nix
++++ b/pkgs/applications/editors/vim/default.nix
+@@ -62,11 +62,4 @@ stdenv.mkDerivation {
+   '';
  
- buildPythonPackage rec {
-   pname = "ocrmypdf";
--  version = "15.4.4";
-+  version = "16.0.4";
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   pyproject = true;
- 
-@@ -47,7 +46,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-Ff0OrSJFglVPpSNB0KvDMnatj+P57zWdcVAFaM+Sg0s=";
-+    hash = "sha256-1Bg1R8c5VtJsd8NHd+WWdJRA39Jjgv9JUMcijZm942o=";
-   };
- 
-   patches = [
-@@ -64,7 +63,6 @@ buildPythonPackage rec {
-   nativeBuildInputs = [
-     setuptools
-     setuptools-scm
--    wheel
-     installShellFiles
-   ];
- 
+   __impureHostDeps = [ "/dev/ptmx" ];
+-
+-  # To fix the trouble in vim73, that it cannot cross-build with this patch
+-  # to bypass a configure script check that cannot be done cross-building.
+-  # http://groups.google.com/group/vim_dev/browse_thread/thread/66c02efd1523554b?pli=1
+-  # patchPhase = ''
+-  #   sed -i -e 's/as_fn_error.*int32.*/:/' src/auto/configure
+-  # '';
+ }

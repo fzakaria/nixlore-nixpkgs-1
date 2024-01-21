@@ -1,51 +1,45 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tailspin: 2.4.0 -> 3.0.0
-Date: Sun, 21 Jan 2024 14:29:24 +0000
-Message-ID: <282602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tailspin: 2.4.0 -> 3.0.0
+Date: Sun, 21 Jan 2024 14:29:25 +0000
+Message-ID: <282602.patch.23da60579fef@nixpkgs.nixlore.dev>
+In-Reply-To: <282602@nixpkgs.nixlore.dev>
+References: <282602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282602/commits/23da60579fef040fa4bacf41ca668d0edf53e1c0
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
 Diff: https://github.com/bensadeh/tailspin/compare/2.4.0...3.0.0
 Changelog: https://github.com/bensadeh/tailspin/blob/3.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
+ pkgs/tools/misc/tailspin/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282602
-base-commit: 5e2aa82c0058aab40c9033cf89463024ae67ca6a
+diff --git a/pkgs/tools/misc/tailspin/default.nix b/pkgs/tools/misc/tailspin/default.nix
+index 15af583ce0c4..c3262cb26ac1 100644
+--- a/pkgs/tools/misc/tailspin/default.nix
++++ b/pkgs/tools/misc/tailspin/default.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tailspin";
+-  version = "2.4.0";
++  version = "3.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bensadeh";
+     repo = "tailspin";
+     rev = version;
+-    hash = "sha256-xr9dxq6hUlF3kcXCfmnX2C71NYuGducD0BwbQDnyYJU=";
++    hash = "sha256-cZG4Yu//MKLkQeGP7q+8O0Iy72iyyxfOERsS6kzT7ts=";
+   };
+ 
+-  cargoHash = "sha256-1jPVCYq8W+LjJCdEimImUcSmd2OvIKMs5n9yl3g7sBM=";
++  cargoHash = "sha256-rOKJAmqL58UHuG6X5fcQ4UEw2U3g81lKftmFeKy25+w=";
+ 
+   meta = with lib; {
+     description = "A log file highlighter";

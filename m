@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.14.8 -> 4.14.9
-Date: Sun, 21 Jan 2024 17:59:31 +0000
-Message-ID: <282126.merged.1705859971@nixpkgs.nixlore.dev>
-In-Reply-To: <282126@nixpkgs.nixlore.dev>
-References: <282126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_FreeRDP_2.11.2_=E2=86=92_3.2.0?=
+Date: Sun, 21 Jan 2024 18:03:54 +0000
+Message-ID: <282102.c1902713365@nixpkgs.nixlore.dev>
+In-Reply-To: <282102@nixpkgs.nixlore.dev>
+References: <282102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282126
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282102#issuecomment-1902713365
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5fca6d3713b0174bf5b1369a2d16955ba0d5dba.
+There are some breaking changes on 3, so we need to maintain both 2 and 3 for some time.

@@ -1,32 +1,31 @@
 From: "Topi" <17724308+prTopi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] freetube: make compatible with NIXOS_OZONE_WL
-Date: Sun, 21 Jan 2024 14:12:05 +0000
-Message-ID: <282597.patch.a66a98401112@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.freetube: mark as broken on aarch64-linux
+Date: Sun, 21 Jan 2024 14:12:06 +0000
+Message-ID: <282597.patch.c2cbe752d35e@nixpkgs.nixlore.dev>
 In-Reply-To: <282597@nixpkgs.nixlore.dev>
 References: <282597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282597/commits/a66a98401112ddc12690dbbba6b7544313215f2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282597/commits/c2cbe752d35e7989c626392480341d9051323363
 X-GitHub-Login: prTopi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/freetube/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/tests/freetube.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index b5a8221b7fdf..ef41f49d7a0f 100644
---- a/pkgs/applications/video/freetube/default.nix
-+++ b/pkgs/applications/video/freetube/default.nix
-@@ -39,7 +39,8 @@ stdenv.mkDerivation rec {
+diff --git a/nixos/tests/freetube.nix b/nixos/tests/freetube.nix
+index f285384b68e0..faa534938227 100644
+--- a/nixos/tests/freetube.nix
++++ b/nixos/tests/freetube.nix
+@@ -23,6 +23,8 @@ let
+       inherit name;
+       nodes = { "${name}" = machine; };
+       meta.maintainers = with pkgs.lib.maintainers; [ kirillrdy ];
++      # time-out on ofborg
++      meta.broken = pkgs.stdenv.isAarch64;
+       enableOCR = true;
  
-   postFixup = ''
-     makeWrapper ${electron}/bin/electron $out/bin/${pname} \
--      --add-flags $out/share/${pname}/resources/app.asar
-+      --add-flags $out/share/${pname}/resources/app.asar \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-   '';
- 
-   meta = with lib; {
+       testScript = ''

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peergos: init at 0.14.1
-Date: Sun, 21 Jan 2024 16:42:52 +0000
-Message-ID: <282470.c1902691001@nixpkgs.nixlore.dev>
-In-Reply-To: <282470@nixpkgs.nixlore.dev>
-References: <282470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbreakouthd: 1.1.5 -> 1.1.6
+Date: Sun, 21 Jan 2024 16:42:57 +0000
+Message-ID: <282531.merged.1705855377@nixpkgs.nixlore.dev>
+In-Reply-To: <282531@nixpkgs.nixlore.dev>
+References: <282531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282470#issuecomment-1902691001
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282531
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please switch the order of the commits.
+Merged into master as f7641bb141af756507462b4f0922b26f80551797.

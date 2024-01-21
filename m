@@ -1,27 +1,15 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peergos: init at 0.14.1
-Date: Sun, 21 Jan 2024 14:35:50 +0000
-Message-ID: <282470.rc1460919443@nixpkgs.nixlore.dev>
-In-Reply-To: <282470.rc1460720342@nixpkgs.nixlore.dev>
-References: <282470@nixpkgs.nixlore.dev> <282470.rc1460720342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Some staging fixes
+Date: Sun, 21 Jan 2024 14:37:15 +0000
+Message-ID: <282536.c1902657045@nixpkgs.nixlore.dev>
+In-Reply-To: <282536@nixpkgs.nixlore.dev>
+References: <282536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282470#discussion_r1460919443
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536#issuecomment-1902657045
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/peergos/default.nix b/pkgs/applications/networking/p2p/peergos/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    mkdir -p $out/share/peergos/ && cd $out/share/peergos/
-> +    ${jre}/bin/java -jar $out/share/java/peergos.jar
-> +    '';
-> +
-> +  meta = with lib; {
-> +    description = "A p2p, secure file storage, social network and application protocol";
-> +    homepage = "https://peergos.org/";
-> +    license = licenses.agpl3Only;
-
-it's agpl on github
+Have you verified that ffmpeg_{4,5}-full still build using this flag?

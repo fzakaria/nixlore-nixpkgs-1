@@ -1,59 +1,183 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.setuptoolsBuildHook: delete broken setuptoolsShellHook
-Date: Sun, 21 Jan 2024 17:43:12 +0000
-Message-ID: <282649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.setuptoolsBuildHook: delete broken setuptoolsShellHook
+Date: Sun, 21 Jan 2024 17:43:13 +0000
+Message-ID: <282649.patch.26ccdea3d777@nixpkgs.nixlore.dev>
+In-Reply-To: <282649@nixpkgs.nixlore.dev>
+References: <282649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282649/commits/26ccdea3d777937f3dd9607b9b9e3853c996b406
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Broken since the switch to PyPA's build/installer in
+6c85fff302615c62bf4f632bca661bc48298b0a3.
 
-Broken since the switch to PyPA's build/installer in 6c85fff302615c62bf4f632bca661bc48298b0a3.
+The hook was always janky and maintainers appear to not want its current
+implementation in-tree. No replacement is currently planned.
 
-The hook was always janky and maintainers appear to not want its current implementation in-tree. No replacement is currently planned.
-
-However, this leaves the path open for future replacements as a broken hook will no longer be installed by default.
-
-Backport to 23.11 is tagged because this is also completely broken there.
-
-Supersedes #265375 .
-
-cc @K900 @adisbladis who most strongly wanted to remove this
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+However, this leaves the path open for future replacements as a broken
+hook will no longer be installed by default.
 ---
+ doc/languages-frameworks/python.section.md    | 76 +------------------
+ .../interpreters/python/hooks/default.nix     |  2 +-
+ .../python/hooks/setuptools-build-hook.sh     | 29 -------
+ 3 files changed, 2 insertions(+), 105 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282649
-base-commit: ce38ee87c8025862822ea75698763eba30f415d0
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 049b395dcc25..6bd1ad74435e 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -489,40 +489,6 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
+   with the `pipInstallHook`.
+ - `unittestCheckHook` will run tests with `python -m unittest discover`. See [example usage](#using-unittestcheckhook).
+ 
+-### Development mode {#development-mode}
+-
+-Development or editable mode is supported. To develop Python packages
+-[`buildPythonPackage`](#buildpythonpackage-function) has additional logic inside `shellPhase` to run `pip
+-install -e . --prefix $TMPDIR/`for the package.
+-
+-Warning: `shellPhase` is executed only if `setup.py` exists.
+-
+-Given a `default.nix`:
+-
+-```nix
+-with import <nixpkgs> {};
+-
+-python3Packages.buildPythonPackage {
+-  name = "myproject";
+-  buildInputs = with python3Packages; [ pyramid ];
+-
+-  src = ./.;
+-}
+-```
+-
+-Running `nix-shell` with no arguments should give you the environment in which
+-the package would be built with `nix-build`.
+-
+-Shortcut to setup environments with C headers/libraries and Python packages:
+-
+-```shell
+-nix-shell -p python3Packages.pyramid zlib libjpeg git
+-```
+-
+-::: {.note}
+-There is a boolean value `lib.inNixShell` set to `true` if nix-shell is invoked.
+-:::
+-
+ ## User Guide {#user-guide}
+ 
+ ### Using Python {#using-python}
+@@ -859,8 +825,7 @@ Above, we were mostly just focused on use cases and what to do to get started
+ creating working Python environments in nix.
+ 
+ Now that you know the basics to be up and running, it is time to take a step
+-back and take a deeper look at how Python packages are packaged on Nix. Then,
+-we will look at how you can use development mode with your code.
++back and take a deeper look at how Python packages are packaged on Nix.
+ 
+ #### Python library packages in Nixpkgs {#python-library-packages-in-nixpkgs}
+ 
+@@ -1449,45 +1414,6 @@ documentation source root.
+ The hook is also available to packages outside the python ecosystem by
+ referencing it using `sphinxHook` from top-level.
+ 
+-### Develop local package {#develop-local-package}
+-
+-As a Python developer you're likely aware of [development mode](http://setuptools.readthedocs.io/en/latest/setuptools.html#development-mode)
+-(`python setup.py develop`); instead of installing the package this command
+-creates a special link to the project code. That way, you can run updated code
+-without having to reinstall after each and every change you make. Development
+-mode is also available. Let's see how you can use it.
+-
+-In the previous Nix expression the source was fetched from a url. We can also
+-refer to a local source instead using `src = ./path/to/source/tree;`
+-
+-If we create a `shell.nix` file which calls [`buildPythonPackage`](#buildpythonpackage-function), and if `src`
+-is a local source, and if the local source has a `setup.py`, then development
+-mode is activated.
+-
+-In the following example, we create a simple environment that has a Python 3.11
+-version of our package in it, as well as its dependencies and other packages we
+-like to have in the environment, all specified with `dependencies`.
+-
+-```nix
+-with import <nixpkgs> {};
+-with python311Packages;
+-
+-buildPythonPackage rec {
+-  name = "mypackage";
+-  src = ./path/to/package/source;
+-  dependencies = [
+-    pytest
+-    numpy
+-  ];
+-  propagatedBuildInputs = [
+-    pkgs.libsndfile
+-  ];
+-}
+-```
+-
+-It is important to note that due to how development mode is implemented on Nix
+-it is not possible to have multiple packages simultaneously in development mode.
+-
+ ### Organising your packages {#organising-your-packages}
+ 
+ So far we discussed how you can use Python on Nix, and how you can develop with
+diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
+index 04b1f4a512c9..304fdfa79c8d 100644
+--- a/pkgs/development/interpreters/python/hooks/default.nix
++++ b/pkgs/development/interpreters/python/hooks/default.nix
+@@ -194,7 +194,7 @@ in {
+       name = "setuptools-setup-hook";
+       propagatedBuildInputs = [ setuptools wheel ];
+       substitutions = {
+-        inherit pythonInterpreter pythonSitePackages setuppy;
++        inherit pythonInterpreter setuppy;
+       };
+     } ./setuptools-build-hook.sh) {};
+ 
+diff --git a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+index 958a9378ef14..7b5111d7f342 100644
+--- a/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
++++ b/pkgs/development/interpreters/python/hooks/setuptools-build-hook.sh
+@@ -23,36 +23,7 @@ setuptoolsBuildPhase() {
+     echo "Finished executing setuptoolsBuildPhase"
+ }
+ 
+-setuptoolsShellHook() {
+-    echo "Executing setuptoolsShellHook"
+-    runHook preShellHook
+-
+-    if test -e setup.py; then
+-        tmp_path=$(mktemp -d)
+-        export PATH="$tmp_path/bin:$PATH"
+-        export PYTHONPATH="$tmp_path/@pythonSitePackages@:$PYTHONPATH"
+-        mkdir -p "$tmp_path/@pythonSitePackages@"
+-        eval "@pythonInterpreter@ -m pip install -e . --prefix $tmp_path \
+-          --no-build-isolation >&2"
+-
+-        # Process pth file installed in tmp path. This allows one to
+-        # actually import the editable installation. Note site.addsitedir
+-        # appends, not prepends, new paths. Hence, it is not possible to override
+-        # an existing installation of the package.
+-        # https://github.com/pypa/setuptools/issues/2612
+-        export NIX_PYTHONPATH="$tmp_path/@pythonSitePackages@:${NIX_PYTHONPATH-}"
+-    fi
+-
+-    runHook postShellHook
+-    echo "Finished executing setuptoolsShellHook"
+-}
+-
+ if [ -z "${dontUseSetuptoolsBuild-}" ] && [ -z "${buildPhase-}" ]; then
+     echo "Using setuptoolsBuildPhase"
+     buildPhase=setuptoolsBuildPhase
+ fi
+-
+-if [ -z "${dontUseSetuptoolsShellHook-}" ] && [ -z "${shellHook-}" ]; then
+-    echo "Using setuptoolsShellHook"
+-    shellHook=setuptoolsShellHook
+-fi

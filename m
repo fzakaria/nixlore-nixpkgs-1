@@ -1,29 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switcheroo: init at 2.0.1
-Date: Sun, 21 Jan 2024 10:16:42 +0000
-Message-ID: <282067.rc1460793517@nixpkgs.nixlore.dev>
-In-Reply-To: <282067.rc1459866495@nixpkgs.nixlore.dev>
-References: <282067@nixpkgs.nixlore.dev> <282067.rc1459866495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baresip: 3.8.0 -> 3.8.1
+Date: Sun, 21 Jan 2024 10:19:00 +0000
+Message-ID: <282406.merged.1705832340@nixpkgs.nixlore.dev>
+In-Reply-To: <282406@nixpkgs.nixlore.dev>
+References: <282406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282067#discussion_r1460793517
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282406
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +  ];
-> +
-> +  meta = with lib; {
-> +    changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
-> +    description = "Convert and manipulate images";
-
-I agree. I took the original one from the GNOME Circle description.
-
-I might drop the `GNOME Circle` bit, let me look at what the other GNOME Circle apps do.
+Merged into master as 09a13ff5b9c80a6771f210a99cdd878c9bafd1b2.

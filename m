@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytest-random-order: 1.1.0 -> 1.1.1
-Date: Sun, 21 Jan 2024 11:59:10 +0000
-Message-ID: <282508.c1902606272@nixpkgs.nixlore.dev>
-In-Reply-To: <282508@nixpkgs.nixlore.dev>
-References: <282508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aiovodafone: 0.5.1 -> 0.5.3
+Date: Sun, 21 Jan 2024 12:01:59 +0000
+Message-ID: <282554.r1835329176@nixpkgs.nixlore.dev>
+In-Reply-To: <282554@nixpkgs.nixlore.dev>
+References: <282554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282508#issuecomment-1902606272
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282554#pullrequestreview-1835329176
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  13 packages built:
-
-- netbox (netbox_3_6)
-- python311Packages.django-countries
-- python311Packages.django-countries.dist
-- python311Packages.django-graphiql-debug-toolbar
-- python311Packages.django-graphiql-debug-toolbar.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.graphene-django
-- python311Packages.graphene-django.dist
-- python311Packages.pytest-random-order
-- python311Packages.pytest-random-order.dist
-- python312Packages.pytest-random-order
-- python312Packages.pytest-random-order.dist
+Reviewed-by: szlend <szlend@users.noreply.github.com>

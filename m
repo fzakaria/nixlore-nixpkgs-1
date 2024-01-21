@@ -1,47 +1,81 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [staging-next] Some staging fixes
-Date: Sun, 21 Jan 2024 09:50:22 +0000
-Message-ID: <282536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ffmpeg: build with shaderc instead of glslang
+Date: Sun, 21 Jan 2024 09:50:23 +0000
+Message-ID: <282536.patch.29d9badd5101@nixpkgs.nixlore.dev>
+In-Reply-To: <282536@nixpkgs.nixlore.dev>
+References: <282536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536/commits/29d9badd5101208da53f1cb25d0bc99f71fe84c7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It actually builds and seems to be preferred upstream anyway:
+https://github.com/FFmpeg/FFmpeg/commit/da72aca7b02503cdcdacd915dcf11929d29eecd1
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282536
-base-commit: 2e9c9cc4bb54471f8a0729cf3baa24503502a8c3
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 360c7759cd2a..146fe4202f5a 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -44,7 +44,6 @@
+ , withFreetype ? withHeadlessDeps # Needed for drawtext filter
+ , withFrei0r ? withFullDeps # frei0r video filtering
+ , withFribidi ? withFullDeps # Needed for drawtext filter
+-, withGlslang ? withFullDeps && !stdenv.isDarwin && lib.versionAtLeast version "5.0"
+ , withGme ? withFullDeps # Game Music Emulator
+ , withGnutls ? withHeadlessDeps
+ , withGsm ? withFullDeps # GSM de/encoder
+@@ -73,6 +72,7 @@
+ , withRtmp ? false # RTMP[E] support
+ , withSamba ? withFullDeps && !stdenv.isDarwin # Samba protocol
+ , withSdl2 ? withSmallDeps
++, withShaderc ? withFullDeps && !stdenv.isDarwin && lib.versionAtLeast version "5.0"
+ , withSoxr ? withHeadlessDeps # Resampling via soxr
+ , withSpeex ? withHeadlessDeps # Speex de/encoder
+ , withSrt ? withHeadlessDeps # Secure Reliable Transport (SRT) protocol
+@@ -189,7 +189,6 @@
+ , frei0r
+ , fribidi
+ , game-music-emu
+-, glslang
+ , gnutls
+ , gsm
+ , intel-media-sdk
+@@ -245,6 +244,7 @@
+ , rtmpdump
+ , samba
+ , SDL2
++, shaderc
+ , soxr
+ , speex
+ , srt
+@@ -525,7 +525,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withZimg "libzimg")
+     (enableFeature withZlib "zlib")
+     (enableFeature withVulkan "vulkan")
+-    (enableFeature withGlslang "libglslang")
++    (enableFeature withShaderc "libshaderc")
+     (enableFeature withSamba "libsmbclient")
+     /*
+      * Developer flags
+@@ -578,7 +578,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withFreetype [ freetype ]
+   ++ optionals withFrei0r [ frei0r ]
+   ++ optionals withFribidi [ fribidi ]
+-  ++ optionals withGlslang [ glslang ]
+   ++ optionals withGme [ game-music-emu ]
+   ++ optionals withGnutls [ gnutls ]
+   ++ optionals withGsm [ gsm ]
+@@ -605,6 +604,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withRtmp [ rtmpdump ]
+   ++ optionals withSamba [ samba ]
+   ++ optionals withSdl2 [ SDL2 ]
++  ++ optionals withShaderc [ shaderc ]
+   ++ optionals withSoxr [ soxr ]
+   ++ optionals withSpeex [ speex ]
+   ++ optionals withSrt [ srt ]

@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdrop: 0.3.0 -> 0.4.4
-Date: Sat, 20 Jan 2024 23:54:40 +0000
-Message-ID: <282016.merged.1705794880@nixpkgs.nixlore.dev>
-In-Reply-To: <282016@nixpkgs.nixlore.dev>
-References: <282016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
+Date: Sun, 21 Jan 2024 00:01:09 +0000
+Message-ID: <281657.r1830362627@nixpkgs.nixlore.dev>
+In-Reply-To: <281657@nixpkgs.nixlore.dev>
+References: <281657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282016
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657#pullrequestreview-1830362627
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3211e2cf30b02c248bad92e417d5c7b2e311817e.
+Approved.
+
+Reviewed-by: pstn <pstn@users.noreply.github.com>

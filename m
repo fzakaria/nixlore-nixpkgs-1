@@ -1,10 +1,12 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "IogaMaster" <iogamastercode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rainfuck-cli: init at 1.0.0
-Date: Sun, 21 Jan 2024 17:57:38 +0000
-Message-ID: <282655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rainfuck-cli: init at 1.0.0
+Date: Sun, 21 Jan 2024 17:57:39 +0000
+Message-ID: <282655.patch.12fb9ba041eb@nixpkgs.nixlore.dev>
+In-Reply-To: <282655@nixpkgs.nixlore.dev>
+References: <282655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282655/commits/12fb9ba041ebce588dc3f267ec0b96279f0f1a21
 X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 https://gitlab.com/Oglo12/rainfuck-cli
 
-## Description of changes
+Update pkgs/by-name/ra/rainfuck-cli/package.nix
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
+ pkgs/by-name/ra/rainfuck-cli/package.nix | 26 ++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/by-name/ra/rainfuck-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282655
-base-commit: 745e7d375797ad052ffafe14f9d50487e60ced9a
+diff --git a/pkgs/by-name/ra/rainfuck-cli/package.nix b/pkgs/by-name/ra/rainfuck-cli/package.nix
+new file mode 100644
+index 000000000000..3839f370b5da
+--- /dev/null
++++ b/pkgs/by-name/ra/rainfuck-cli/package.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
++, fetchFromGitLab
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rainfuck-cli";
++  version = "1.0.0";
++
++  src = fetchFromGitLab {
++    owner = "Oglo12";
++    repo = "rainfuck-cli";
++    rev = "dc9a885ef7daa4e4a60133c6114e582378978a85";
++    hash = "sha256-hQ4xfwii6P3YphxQAwzY9wraNIiae9vyuLSEXq5xL6I=";
++  };
++
++  cargoHash = "sha256-n/ZWMEjSzyOBC9EVtGi9/13GnttCA5oqWlRcqan5gic=";
++
++  meta = with lib; {
++    description = "Run Brainfuck in the terminal";
++    homepage = "https://gitlab.com/Oglo12/rainfuck-cli";
++    license = licenses.mit;
++    maintainers = with maintainers; [ iogamaster ];
++    mainProgram = "rainfuck-cli";
++  };
++}

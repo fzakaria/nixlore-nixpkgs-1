@@ -1,67 +1,23 @@
-From: "3541" <3541@users.noreply.github.com>
+From: "SeTSeR" <SeTSeR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
-Date: Sun, 21 Jan 2024 07:20:20 +0000
-Message-ID: <275701.c1902539720@nixpkgs.nixlore.dev>
-In-Reply-To: <275701@nixpkgs.nixlore.dev>
-References: <275701@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: stdenv on riscv64-linux: bootstrap-tools needs updating
+Date: Sun, 21 Jan 2024 07:56:02 +0000
+Message-ID: <275848.c1902546075@nixpkgs.nixlore.dev>
+In-Reply-To: <275848@nixpkgs.nixlore.dev>
+References: <275848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1902539720
-X-GitHub-Login: 3541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275848#issuecomment-1902546075
+X-GitHub-Login: SeTSeR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is very exciting.
+> (this is a copy of [the message I sent on #stdenv:nixos.org](https://matrix.to/#/%23stdenv%3Anixos.org/%24z7I1Wl4iI_ZRCEVy_PnOWeF0I9S8w9pPTw_21ZHjHd4?via=matrix.org&via=kde.org&via=matrix.mit.edu&via=nixos.dev))
+> 
+> `stdenv` is currently broken for riscv64-linux in staging due to the 5-year-old assembler in the bootstrap tarball not supporting the vector extension. I built a new one (`freshBootstrapTools.build` on [5a09cb4](https://github.com/NixOS/nixpkgs/commit/5a09cb4b393d58f9ed0d9ca1555016a8543c2ac8)) and verified that it fixes the issue.
+> 
+> @lovesegfault I [was told](https://matrix.to/#/%23riscv%3Anixos.org/%24ViH1-25_TiLNUaxXaeppFoYhA4xvaCbIfTl6CRaTtzM?via=nixos.org&via=matrix.org&via=nixos.dev) by @RaitoBezarius to ping you for upload on tarballs.nixos.org
+> 
+> Related: #253713
 
-Trying it out, I noticed some odd behavior on Darwin (which seems similar to the `mypy` issue described above, to my uneducated eyes). If I define a shell containing a Python environment, the prefixes differ depending on whether I invoke Python by the full path, or just as `python`. However, I have not been able to reproduce this under Linux.
-
-With the following `flake.nix`:
-```nix
-{
-  description = "ulan";
-
-  inputs = {
-    nixpkgs-python.url = "github:cwp/nixpkgs/python-env-venv";
-    utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs-python, utils, ... }:
-    utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs-python.legacyPackages.${system};
-      in {
-        devShell = pkgs.mkShell {
-          packages = [
-            (pkgs.python39.withPackages (p: with p; [ virtualenv ]))
-          ];
-        };
-      });
-}
-```
-I observe the following:
-```bash
-$ nix develop
-$ which python
-/nix/store/fxn7kqrq8kfr6hbgjd83a5nyqvs35xpm-python3-3.9.17-env/bin/python
-$ python -c "import sys; print(sys.prefix, sys.base_prefix)"
-/nix/store/qqj0lswpsygrbgrhlc1jg4455gx3kq47-python3-3.9.17 /nix/store/qqj0lswpsygrbgrhlc1jg4455gx3kq47-python3-3.9.17
-$  $(which python) -c  "import sys; print(sys.prefix, sys.base_prefix)"
-/nix/store/fxn7kqrq8kfr6hbgjd83a5nyqvs35xpm-python3-3.9.17-env /nix/store/fxn7kqrq8kfr6hbgjd83a5nyqvs35xpm-python3-3.9.17-env
-$ python -c "import virtualenv"                                                                                                                                                      
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-ModuleNotFoundError: No module named 'virtualenv'
-$ $(which python) -c "import virtualenv"
-<succeeds>
-```
-The same applies with an activated `venv` in the mix:
-```bash
-$ which python
-/Users/aobrien/src/underlying-analysis/.venv/bin/python
-$ python -c "import sys; print(sys.prefix, sys.base_prefix)"                                                                                                                  
-/nix/store/qqj0lswpsygrbgrhlc1jg4455gx3kq47-python3-3.9.17 /nix/store/qqj0lswpsygrbgrhlc1jg4455gx3kq47-python3-3.9.17
-$ .venv/bin/python -c "import sys; print(sys.prefix, sys.base_prefix)"                                                                                                        
-/Users/aobrien/src/underlying-analysis/.venv /nix/store/fxn7kqrq8kfr6hbgjd83a5nyqvs35xpm-python3-3.9.17-env
-```
-Edit: Everything seems to become as-expected if I point `PYTHONHOME` at the Nix Python environment path.
+Also it seems that link to commit currently points somewhere else, could you fix it?

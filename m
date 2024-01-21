@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: 0.10.0 -> 0.11.0
-Date: Sun, 21 Jan 2024 15:54:14 +0000
-Message-ID: <282573.merged.1705852454@nixpkgs.nixlore.dev>
-In-Reply-To: <282573@nixpkgs.nixlore.dev>
-References: <282573@nixpkgs.nixlore.dev>
+Subject: Re: budgie should be independent of cinnamon
+Date: Sun, 21 Jan 2024 15:57:50 +0000
+Message-ID: <282584.c1902678678@nixpkgs.nixlore.dev>
+In-Reply-To: <282584@nixpkgs.nixlore.dev>
+References: <282584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282573
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282584#issuecomment-1902678678
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9d9cc712b3ca335e078da30ffd50bb3378a9848.
+Both of them want to set a theming options for lightdm, thus failing the build, and requiering the user to explicitly select which theme they want to use by setting the option them self.

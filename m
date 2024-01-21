@@ -1,35 +1,37 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] linuxKernel.kernels.linux_zen: 6.7-zen3 -> 6.7.1-zen1
-Date: Sun, 21 Jan 2024 20:54:36 +0000
-Message-ID: <282692.patch.3067674079d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] postfix: 3.8.4 -> 3.8.5
+Date: Sun, 21 Jan 2024 20:54:37 +0000
+Message-ID: <282692.patch.3010bc83ce73@nixpkgs.nixlore.dev>
 In-Reply-To: <282692@nixpkgs.nixlore.dev>
 References: <282692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/3067674079d179cdddf4e88d14974ac768f76634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/3010bc83ce739b60a165dee34fd26d944e44b5c6
 X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://www.postfix.org/announcements/postfix-3.8.5.html
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index a13a7b7fd2cc..5c29069aed93 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "6.7"; #zen
--    suffix = "zen3"; #zen
--    sha256 = "0iflyip1a70i7bhll5bpls513g3q1hwsi1irm42rmjsysh4fb188"; #zen
-+    version = "6.7.1"; #zen
-+    suffix = "zen1"; #zen
-+    sha256 = "0zk7rdbqszdcs86azkycqgaci077a621qzndvs0i3zsw79wr6dnh"; #zen
-     isLqx = false;
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 4278abfb8248..61b69359d3c8 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -25,11 +25,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "postfix";
+-  version = "3.8.4";
++  version = "3.8.5";
+ 
+   src = fetchurl {
+     url = "https://de.postfix.org/ftpmirror/official/${pname}-${version}.tar.gz";
+-    hash = "sha256-b1hIxdi2p9LFrwqfdbC9PxA0UekSWRRkq4Z/3gheYjY=";
++    hash = "sha256-8+gnorLkEDWa0l0xNBlwQ0qwfjYTn5ou+TmBsOxWTIU=";
    };
-   # ./update-zen.py lqx
+ 
+   nativeBuildInputs = [ makeWrapper m4 ];

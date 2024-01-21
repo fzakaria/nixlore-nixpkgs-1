@@ -1,15 +1,15 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Sun, 21 Jan 2024 06:56:12 +0000
-Message-ID: <278454.c1902534769@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libpng
+Date: Sun, 21 Jan 2024 08:53:53 +0000
+Message-ID: <278130.c1902558616@nixpkgs.nixlore.dev>
+In-Reply-To: <278130@nixpkgs.nixlore.dev>
+References: <278130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1902534769
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278130#issuecomment-1902558616
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied changes and squashed :-)
+The issue is open, but that by itself doesn't make a big difference IMO.

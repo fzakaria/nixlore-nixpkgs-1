@@ -1,39 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] linux/hardened/patches/6.6: 6.6.11-hardened1 -> 6.6.12-hardened1
-Date: Sun, 21 Jan 2024 08:16:01 +0000
-Message-ID: <282520.patch.b0b6442c057b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] janet: 1.32.1 -> 1.33.0
+Date: Sun, 21 Jan 2024 08:16:02 +0000
+Message-ID: <282520.patch.74637ee162d8@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/b0b6442c057b0bc849363b783442f83dce94fd71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/74637ee162d8889a5bcc1a1a8ca9191f0c0991b1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 1354fedec41d..2e99b24a713e 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.6.11-hardened1.patch",
--            "sha256": "07l4fvc115iqiwbaq916g1l1jpmcg8injr5z5dx6jp2h635w72n3",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.11-hardened1/linux-hardened-6.6.11-hardened1.patch"
-+            "name": "linux-hardened-6.6.12-hardened1.patch",
-+            "sha256": "1avlbsf9z1q606wan1wkmgh7qwgzq7r8m2lk6glxhhv54chxv5k9",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.12-hardened1/linux-hardened-6.6.12-hardened1.patch"
-         },
--        "sha256": "0lhyczcj1fhh52fjf06ikp5yh7kxc1qymsw44rv6v25vc6kfbqmg",
--        "version": "6.6.11"
-+        "sha256": "01a6czk6xz9syxvkb2yhbn3vypqy2mnjq7ni84x4nklw7n6frmqz",
-+        "version": "6.6.12"
-     }
- }
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index f186021eb3d6..8fd424ce153b 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "janet";
+-  version = "1.32.1";
++  version = "1.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "janet-lang";
+     repo = "janet";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-24d9N59pTfQATWmAZN4dAFT8RTTlUlBPKokcQ/Fd2No=";
++    hash = "sha256-kXbJtWxvysC4hLkgVyPpkunFhN+2iVu+S+LCo5ikj5s=";
+   };
+ 
+   postPatch = ''

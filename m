@@ -1,22 +1,15 @@
-From: "yisraeldov" <yisraeldov@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fennel-ls: init at 0.1.0
-Date: Sun, 21 Jan 2024 09:35:45 +0000
-Message-ID: <281653.rc1460777268@nixpkgs.nixlore.dev>
-In-Reply-To: <281653.rc1456681293@nixpkgs.nixlore.dev>
-References: <281653@nixpkgs.nixlore.dev> <281653.rc1456681293@nixpkgs.nixlore.dev>
+Subject: Re: CI for commit title guidelines adherence
+Date: Sun, 21 Jan 2024 09:41:18 +0000
+Message-ID: <281573.c1902570871@nixpkgs.nixlore.dev>
+In-Reply-To: <281573@nixpkgs.nixlore.dev>
+References: <281573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653#discussion_r1460777268
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281573#issuecomment-1902570871
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18329,6 +18329,8 @@ with pkgs;
->      inherit (darwin) ditto;
->    };
->  
-> +  fennel-ls = callPackage ../development/tools/language-servers/fennel-ls { };
-
-@h7x4 Ok, I moved it to `pkgs/by-name`
+Ok, we have local consensus. @Atemu it's up to you to write a POC next.

@@ -1,49 +1,40 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-23.11] nixos/suwayomi-server: init at 0.7.0
-Date: Sun, 21 Jan 2024 18:19:16 +0000
-Message-ID: <282661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add ratcornu
+Date: Sun, 21 Jan 2024 18:19:17 +0000
+Message-ID: <282661.patch.e4a43d65599e@nixpkgs.nixlore.dev>
+In-Reply-To: <282661@nixpkgs.nixlore.dev>
+References: <282661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282661/commits/e4a43d65599e4a806830d2cf6cbaf9c1bc4c9f18
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport suwayomi-server package and module to release-23.11 (pull request #281871).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 0f91d9064b81379c9214e1f1582b5c1a1b6629e6)
 ---
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282661
-base-commit: 95d5a04d5477ca5405ac2543ac85bb0687f1fd8b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9153b67018f2..1614a716791d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15033,6 +15033,16 @@
+     githubId = 1891350;
+     name = "Michael Raskin";
+   };
++  ratcornu = {
++    email = "ratcornu@skaven.org";
++    github = "RatCornu";
++    githubId = 98173832;
++    name = "Balthazar Patiachvili";
++    matrix = "@ratcornu:skweel.skaven.org";
++    keys = [{
++      fingerprint = "1B91 F087 3D06 1319 D3D0  7F91 FA47 BDA2 6048 9ADA";
++    }];
++  };
+   ratsclub = {
+     email = "victor@freire.dev.br";
+     github = "ratsclub";

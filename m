@@ -1,33 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CoinMP: fix build with clang 16
-Date: Sun, 21 Jan 2024 19:26:59 +0000
-Message-ID: <282673.patch.49ee2abdb821@nixpkgs.nixlore.dev>
-In-Reply-To: <282673@nixpkgs.nixlore.dev>
-References: <282673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] stargazer: Implement full upstream test suite in nixosTests.stargazer
+Date: Sun, 21 Jan 2024 19:29:26 +0000
+Message-ID: <282674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282673/commits/49ee2abdb821018ba3fd1ce7e335a231e44bd938
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282674
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/CoinMP/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #272779.
 
-diff --git a/pkgs/development/libraries/CoinMP/default.nix b/pkgs/development/libraries/CoinMP/default.nix
-index 25b9ba0fb574..0a2954f4a7dd 100644
---- a/pkgs/development/libraries/CoinMP/default.nix
-+++ b/pkgs/development/libraries/CoinMP/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  env = lib.optionalAttrs stdenv.cc.isClang {
-+    CXXFLAGS = "-std=c++14";
-+  };
-+
-   hardeningDisable = [ "format" ];
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282674
+base-commit: a1aa4980b64eb5fbfa652da57ed4de92e92be630

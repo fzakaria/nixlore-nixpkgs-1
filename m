@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.cwl-upgrader: 1.2.10 -> 1.2.11
-Date: Sun, 21 Jan 2024 10:40:22 +0000
-Message-ID: <282547@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.cwl-upgrader: 1.2.10 -> 1.2.11
+Date: Sun, 21 Jan 2024 10:40:23 +0000
+Message-ID: <282547.patch.2e77873b7cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <282547@nixpkgs.nixlore.dev>
+References: <282547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282547/commits/2e77873b7cb7a2036a9231470b665b04d49655ed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,66 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/common-workflow-language/cwl-upgrader/compare/refs/tags/v1.2.10...v1.2.11
 
 Changelog: https://github.com/common-workflow-language/cwl-upgrader/releases/tag/v1.2.11
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cwl-upgrader/default.nix   | 26 +++++++++++--------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282547
-base-commit: 7f3590412b146e661e83587b7537bb3d3cc56b20
+diff --git a/pkgs/development/python-modules/cwl-upgrader/default.nix b/pkgs/development/python-modules/cwl-upgrader/default.nix
+index cfd1cebd6620..874af6d65941 100644
+--- a/pkgs/development/python-modules/cwl-upgrader/default.nix
++++ b/pkgs/development/python-modules/cwl-upgrader/default.nix
+@@ -7,29 +7,33 @@
+ , pythonOlder
+ , ruamel-yaml
+ , schema-salad
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cwl-upgrader";
+-  version = "1.2.10";
+-  format = "setuptools";
++  version = "1.2.11";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "common-workflow-language";
+-    repo = pname;
++    repo = "cwl-upgrader";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-D/MIvn/jyxK++CMgKM8EYDVo94WFgdlTtMZjsXoQ4W4=";
++    hash = "sha256-P8607Io/KIJqAnrValM+rRK59tQITcC/jyGwkge8qN0=";
+   };
+ 
+   postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "ruamel.yaml >= 0.15, < 0.17.22" "ruamel.yaml" \
+-      --replace "setup_requires=PYTEST_RUNNER," ""
+-    sed -i "/ruamel.yaml/d" setup.py
++    # Version detection doesn't work for schema_salad
++    substituteInPlace pyproject.toml \
++      --replace '"schema_salad",' ""
+   '';
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     mypy-extensions
+     ruamel-yaml
+@@ -46,9 +50,9 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    description = "Library to interface with Yolink";
+-    homepage = "https://github.com/common-workflow-language/cwl-utils";
+-    changelog = "https://github.com/common-workflow-language/cwl-utils/releases/tag/v${version}";
++    description = "Library to upgrade CWL syntax to a newer version";
++    homepage = "https://github.com/common-workflow-language/cwl-upgrader";
++    changelog = "https://github.com/common-workflow-language/cwl-upgrader/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };

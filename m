@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qownnotes: 24.1.2 -> 24.1.4
-Date: Sun, 21 Jan 2024 06:20:10 +0000
-Message-ID: <282474.rc1460726110@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 06:21:33 +0000
+Message-ID: <282474.rc1460726215@nixpkgs.nixlore.dev>
 In-Reply-To: <282474.rc1460721065@nixpkgs.nixlore.dev>
 References: <282474@nixpkgs.nixlore.dev> <282474.rc1460721065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282474#discussion_r1460726110
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282474#discussion_r1460726215
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation {
 >    inherit pname appname version;
 
-Not necessary to inherit for `appname` to be available.
+Ah, nice. Thank you!

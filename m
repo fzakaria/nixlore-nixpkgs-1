@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ossutil: 1.7.17 -> 1.7.18
-Date: Sun, 21 Jan 2024 00:13:54 +0000
-Message-ID: <282447.patch.4fce85eb9d11@nixpkgs.nixlore.dev>
-In-Reply-To: <282447@nixpkgs.nixlore.dev>
-References: <282447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart-sass: add passthru.updateScript, 1.69.0 -> 1.70.0
+Date: Sun, 21 Jan 2024 00:14:16 +0000
+Message-ID: <282442.rc1460694378@nixpkgs.nixlore.dev>
+In-Reply-To: <282442.patch.8d39a979310e@nixpkgs.nixlore.dev>
+References: <282442@nixpkgs.nixlore.dev> <282442.patch.8d39a979310e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282447/commits/4fce85eb9d111a842d6c30aa8c0e8eb0e63a7787
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282442#discussion_r1460694378
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/ossutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/dart-sass/default.nix b/pkgs/development/tools/misc/dart-sass/default.nix
+> @@ -10,22 +10,24 @@
+>  }:
+>  
+>  let
+> -  sass-language = fetchFromGitHub {
+> +  embedded-protocol-version = "2.4.0";
+> +
+> +  embeded-protocol = fetchFromGitHub {
 
-diff --git a/pkgs/tools/admin/ossutil/default.nix b/pkgs/tools/admin/ossutil/default.nix
-index 77e3e9afab5a..f8347b282880 100644
---- a/pkgs/tools/admin/ossutil/default.nix
-+++ b/pkgs/tools/admin/ossutil/default.nix
-@@ -1,14 +1,14 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- buildGoModule rec {
--  version = "1.7.17";
-+  version = "1.7.18";
-   pname = "ossutil";
- 
-   src = fetchFromGitHub {
-     owner = "aliyun";
-     repo = "ossutil";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5Z0mMgDYexUQAcngeEd0m5J5kRwWTGIS2Q+idBcTV98=";
-+    hash = "sha256-M7Jh3rmWdUlsvj+P0UKazjQoe0zLDro882f/l8wFZGQ=";
-   };
- 
-   vendorHash = "sha256-4a/bNH47sxxwgYYQhHTqyXddJit3VbeM49/4IEfjWsY=";
+```suggestion
+  embedded-protocol = fetchFromGitHub {
+```

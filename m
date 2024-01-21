@@ -1,15 +1,17 @@
-From: "Sporesirius" <Sporesirius@users.noreply.github.com>
+From: "M9909-AB" <M9909-AB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamspeak5_client: 5.0.0-beta70 -> 5.0.0-beta77
-Date: Sat, 20 Jan 2024 20:58:24 +0000
-Message-ID: <276731.c1902263653@nixpkgs.nixlore.dev>
-In-Reply-To: <276731@nixpkgs.nixlore.dev>
-References: <276731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_freerdp_2.11.2_=E2=86=92_3.1.0?=
+Date: Sun, 21 Jan 2024 04:11:22 +0000
+Message-ID: <276578.c1902495884@nixpkgs.nixlore.dev>
+In-Reply-To: <276578@nixpkgs.nixlore.dev>
+References: <276578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276731#issuecomment-1902263653
-X-GitHub-Login: Sporesirius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276578#issuecomment-1902495884
+X-GitHub-Login: M9909-AB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @jojosch, can you pls review and merge the PR.
+Closing because of a newer version was released
+
+See #282102

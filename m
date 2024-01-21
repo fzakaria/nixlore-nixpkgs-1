@@ -1,55 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python311Packages.sentry-sdk: 1.39.0 -> 1.39.2
-Date: Sun, 21 Jan 2024 08:15:38 +0000
-Message-ID: <282520.patch.decc16e294b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] python311Packages.betterproto: refactor
+Date: Sun, 21 Jan 2024 08:15:39 +0000
+Message-ID: <282520.patch.66871aa735ce@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/decc16e294b9cc232759bcb745d2e7706b97261d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/66871aa735ced508349ec51bfb8b88c1229694d5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/getsentry/sentry-python/blob/1.39.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/betterproto/default.nix    | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index a4027953796b..11d1df937702 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -37,7 +37,7 @@
- 
+diff --git a/pkgs/development/python-modules/betterproto/default.nix b/pkgs/development/python-modules/betterproto/default.nix
+index f17fabec994f..38d69c6f8326 100644
+--- a/pkgs/development/python-modules/betterproto/default.nix
++++ b/pkgs/development/python-modules/betterproto/default.nix
+@@ -13,6 +13,7 @@
+ , pytestCheckHook
+ , pytest-asyncio
+ , pytest-mock
++, typing-extensions
+ , tomlkit
+ , grpcio-tools
+ }:
+@@ -20,21 +21,25 @@
  buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.39.0";
-+  version = "1.39.2";
-   pyproject = true;
+   pname = "betterproto";
+   version = "2.0.0b6";
+-  format = "pyproject";
+-  disabled = pythonOlder "3.7";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
  
-   disabled = pythonOlder "3.7";
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-tYfnQ6L91KrRCR32dgzcDtA7eO+LHRAHBklxU8cXkK8=";
-+    hash = "sha256-MC+9w53fsC5XB7CR9SS+z4bu2GgxkqdeYWERhk8lhcA=";
+   src = fetchFromGitHub {
+     owner = "danielgtaylor";
+     repo = "python-betterproto";
+-    rev = "v.${version}";
++    rev = "refs/tags/v.${version}";
+     hash = "sha256-ZuVq4WERXsRFUPNNTNp/eisWX1MyI7UtwqEI8X93wYI=";
    };
  
-   nativeBuildInputs = [
-@@ -133,11 +133,12 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Issue with the asseration
-     "test_auto_enabling_integrations_catches_import_error"
-+    "test_default_release"
+-  nativeBuildInputs = [ poetry-core ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+   propagatedBuildInputs = [
+     grpclib
+     python-dateutil
++    typing-extensions
    ];
  
-   disabledTestPaths = [
-     # Varius integration tests fail every once in a while when we
--    # upgrade depencies, so don't bother testing them.
-+    # upgrade dependencies, so don't bother testing them.
-     "tests/integrations/"
-   ] ++ lib.optionals (stdenv.buildPlatform != "x86_64-linux") [
-     # test crashes on aarch64
+   passthru.optional-dependencies.compiler = [
+@@ -43,16 +48,18 @@ buildPythonPackage rec {
+     isort
+   ];
+ 
+-  pythonImportsCheck = [ "betterproto" ];
+-
+   nativeCheckInputs = [
++    grpcio-tools
+     pydantic
+-    pytestCheckHook
+     pytest-asyncio
+     pytest-mock
++    pytestCheckHook
+     tomlkit
+-    grpcio-tools
+-  ] ++ passthru.optional-dependencies.compiler;
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++
++  pythonImportsCheck = [
++    "betterproto"
++  ];
+ 
+   # The tests require the generation of code before execution. This requires
+   # the protoc-gen-python_betterproto script from the package to be on PATH.
+@@ -63,13 +70,14 @@ buildPythonPackage rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Clean, modern, Python 3.6+ code generator & library for Protobuf 3 and async gRPC";
++    description = "Code generator & library for Protobuf 3 and async gRPC";
+     longDescription = ''
+       This project aims to provide an improved experience when using Protobuf /
+       gRPC in a modern Python environment by making use of modern language
+       features and generating readable, understandable, idiomatic Python code.
+     '';
+     homepage = "https://github.com/danielgtaylor/python-betterproto";
++    changelog = "https://github.com/danielgtaylor/python-betterproto/blob/v.${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ nikstur ];
+   };

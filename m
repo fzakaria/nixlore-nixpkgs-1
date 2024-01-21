@@ -1,15 +1,15 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcbor: unstable-2023-01-29 -> 0.10.2
-Date: Sun, 21 Jan 2024 04:08:59 +0000
-Message-ID: <282467.c1902495518@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 04:11:19 +0000
+Message-ID: <282467.c1902495876@nixpkgs.nixlore.dev>
 In-Reply-To: <282467@nixpkgs.nixlore.dev>
 References: <282467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282467#issuecomment-1902495518
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282467#issuecomment-1902495876
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's been rebased correctly now.
+yes !

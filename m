@@ -1,29 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
-Date: Sun, 21 Jan 2024 04:45:06 +0000
-Message-ID: <281858.rc1460717108@nixpkgs.nixlore.dev>
-In-Reply-To: <281858.r1834924668@nixpkgs.nixlore.dev>
-References: <281858@nixpkgs.nixlore.dev> <281858.r1834924668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mudlet: Fix build on darwin
+Date: Sun, 21 Jan 2024 04:45:09 +0000
+Message-ID: <281657.merged.1705812309@nixpkgs.nixlore.dev>
+In-Reply-To: <281657@nixpkgs.nixlore.dev>
+References: <281657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#discussion_r1460717108
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281657
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cryptography/40_vectors.nix b/pkgs/development/python-modules/cryptography/40_vectors.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  pythonImportsCheck = [ "cryptography_vectors" ];
-> +
-> +  meta = with lib; {
-> +    description = "Test vectors for the cryptography package";
-> +    homepage = "https://cryptography.io/en/latest/development/test-vectors/";
-> +    # Source: https://github.com/pyca/cryptography/tree/master/vectors;
-> +    license = with licenses; [ asl20 bsd3 ];
-> +    maintainers = with maintainers; [ SuperSandro2000 ];
-
-```suggestion
-    maintainers = with maintainers; [ ];
-```
+Merged into master as 5e9d51cecb89ff4c63eb41798fbfbaf2e11aa13f.

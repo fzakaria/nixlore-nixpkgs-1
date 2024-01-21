@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.12.5-2 -> 1.13.0-2
-Date: Sun, 21 Jan 2024 00:39:54 +0000
-Message-ID: <282409.r1834747307@nixpkgs.nixlore.dev>
-In-Reply-To: <282409@nixpkgs.nixlore.dev>
-References: <282409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fceux: update and adopt
+Date: Sun, 21 Jan 2024 00:45:08 +0000
+Message-ID: <282424.c1902464444@nixpkgs.nixlore.dev>
+In-Reply-To: <282424@nixpkgs.nixlore.dev>
+References: <282424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282409#pullrequestreview-1834747307
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282424#issuecomment-1902464444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Is there any other motivation for the unstable update other than that the last release is from August 2023?

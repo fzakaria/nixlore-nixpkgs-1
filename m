@@ -1,12 +1,12 @@
 From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sun, 21 Jan 2024 18:11:35 +0000
-Message-ID: <277531.rc1461030432@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 18:14:14 +0000
+Message-ID: <277531.rc1461031629@nixpkgs.nixlore.dev>
 In-Reply-To: <277531.rc1460977004@nixpkgs.nixlore.dev>
 References: <277531@nixpkgs.nixlore.dev> <277531.rc1460977004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1461030432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1461031629
 X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    enable = lib.mkEnableOption (lib.mdDoc ''
 > +      Desktop portal for wlroots-based desktops
 
-Because it's [based on `xdg-desktop-portal-wlr`](https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/blob/main/README.md?plain=1#L6). It could work on non-wlr desktops, but I have no way to test this.
+Although it [seems](https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/blob/main/termfilechooser.portal#L4) to support non-wlr desktops.

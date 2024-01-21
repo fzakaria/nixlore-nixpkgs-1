@@ -1,31 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python311Packages.dynalite-devices: really exclude from bulk updates
-Date: Sun, 21 Jan 2024 08:16:08 +0000
-Message-ID: <282520.patch.4a02bfdb9bca@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] reuse: 2.1.0 -> 3.0.0
+Date: Sun, 21 Jan 2024 08:16:09 +0000
+Message-ID: <282520.patch.6e291d012db3@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/4a02bfdb9bcac05c907bf308e3036c62fc2e20df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/6e291d012db3843e2a663ad6bce18c2aa3ddbc9f
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fsfe/reuse-tool/releases/tag/v3.0.0
 ---
- pkgs/development/python-modules/dynalite-devices/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/reuse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dynalite-devices/default.nix b/pkgs/development/python-modules/dynalite-devices/default.nix
-index b057158b731a..e07190f98104 100644
---- a/pkgs/development/python-modules/dynalite-devices/default.nix
-+++ b/pkgs/development/python-modules/dynalite-devices/default.nix
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/reuse/default.nix b/pkgs/development/python-modules/reuse/default.nix
+index 572c29931ad3..09dadc555146 100644
+--- a/pkgs/development/python-modules/reuse/default.nix
++++ b/pkgs/development/python-modules/reuse/default.nix
+@@ -12,14 +12,14 @@
  
-   # it would use the erroneous tag v0.47
--  passthru.skipBulkUpdate = false;
-+  passthru.skipBulkUpdate = true;
+ buildPythonPackage rec {
+   pname = "reuse";
+-  version = "2.1.0";
++  version = "3.0.0";
+   format = "pyproject";
  
-   meta = with lib; {
-     description = "An unofficial Dynalite DyNET interface creating devices";
+   src = fetchFromGitHub {
+     owner = "fsfe";
+     repo = "reuse-tool";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-MEQiuBxe/ctHlAnmLhQY4QH62uAcHb7CGfZz+iZCRSk=";
++    hash = "sha256-ZiBuPXNWBjZB4LGkUKipDtbuRlyx2znxVVjUWr66E+I=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,29 +1,39 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Sun, 21 Jan 2024 23:11:34 +0000
-Message-ID: <277661.rc1461200519@nixpkgs.nixlore.dev>
-In-Reply-To: <277661.rc1460621068@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev> <277661.rc1460621068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulk_extractor: init at 2.0.6
+Date: Sun, 21 Jan 2024 23:13:06 +0000
+Message-ID: <277945.rc1461201371@nixpkgs.nixlore.dev>
+In-Reply-To: <277945.patch.01d482f26acd@nixpkgs.nixlore.dev>
+References: <277945@nixpkgs.nixlore.dev> <277945.patch.01d482f26acd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1461200519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277945#discussion_r1461201371
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+> diff --git a/pkgs/by-name/bu/bulk_extractor/package.nix b/pkgs/by-name/bu/bulk_extractor/package.nix
 > @@ -0,0 +1,43 @@
 > [...]
-> +      description = "Handheld Daemon";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-LNdRN4pEA0rVEyKiBKGJgTKA4veVvsuP3ufiolHTk/s=";
+> +    fetchSubmodules = true;
+> +  };
 > +
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      restartIfChanged = true;
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${ pkgs.handheld-daemon }/bin/hhd --user ${ cfg.user }";
+> +  enableParallelBuilding = true;
+> +  nativeBuildInputs = [ autoreconfHook ];
+> +  buildInputs = [ exiv2 flex libewf libxml2 openssl tre zlib ];
 
-> I'm guessing you'd also need to use `cfg.package` in these places?
+nit: this would make the code more diff friendly.
 
-Correct
+```suggestion
+  buildInputs = [
+    exiv2
+    flex
+    libewf
+    libxml2
+    openssl
+    tre
+    zlib
+  ];
+```

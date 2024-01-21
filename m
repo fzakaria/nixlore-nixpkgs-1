@@ -1,34 +1,40 @@
-From: "Reno Reckling" <exi@wthack.de>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] use concatMapStringsSep in dovecot config
-Date: Sun, 21 Jan 2024 08:16:26 +0000
-Message-ID: <282520.patch.808591d6ed59@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_soupault:_4.7.0_=E2=86=92_4.8.0?=
+Date: Sun, 21 Jan 2024 08:16:27 +0000
+Message-ID: <282520.patch.96e6269fab8d@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/808591d6ed596f91eb81b5445e02758a449ec405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/96e6269fab8d0d1b7b686b82a51525d335617fe6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- nixos/modules/services/mail/dovecot.nix | 4 ++--
+ pkgs/tools/typesetting/soupault/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index 58303565c53b..79c8fec75252 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -120,8 +120,8 @@ let
-       plugin {
-         sieve_plugins = ${concatStringsSep " " cfg.sieve.plugins}
-     ''
--    (optionalString (cfg.sieve.extensions != []) ''sieve_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions)}'')
--    (optionalString (cfg.sieve.globalExtensions != []) ''sieve_global_extensions = ${concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions)}'')
-+    (optionalString (cfg.sieve.extensions != []) ''sieve_extensions = ${concatMapStringsSep " " (el: "+${el}") cfg.sieve.extensions}'')
-+    (optionalString (cfg.sieve.globalExtensions != []) ''sieve_global_extensions = ${concatMapStringsSep " " (el: "+${el}") cfg.sieve.globalExtensions}'')
+diff --git a/pkgs/tools/typesetting/soupault/default.nix b/pkgs/tools/typesetting/soupault/default.nix
+index da3b2b509b1e..82ea1e6f5979 100644
+--- a/pkgs/tools/typesetting/soupault/default.nix
++++ b/pkgs/tools/typesetting/soupault/default.nix
+@@ -8,7 +8,7 @@
+ let
+   pname = "soupault";
  
-     (optionalString (cfg.imapsieve.mailbox != []) ''
-       ${
+-  version = "4.7.0";
++  version = "4.8.0";
+ in
+ ocamlPackages.buildDunePackage {
+   inherit pname version;
+@@ -20,7 +20,7 @@ ocamlPackages.buildDunePackage {
+     owner = "PataphysicalSociety";
+     repo = pname;
+     rev = version;
+-    sha256 = "nwXyOwDUbkMnyHPrvCvmToyONdbg5kJm2mt5rWrB6HA=";
++    hash = "sha256-/QpT0zgrfMgRKjHyLHugaAlICpPkqaQ7f8fFAL0P02Y=";
+   };
+ 
+   buildInputs = with ocamlPackages; [

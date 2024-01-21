@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
-Date: Sun, 21 Jan 2024 00:44:20 +0000
-Message-ID: <264513.r1834747631@nixpkgs.nixlore.dev>
-In-Reply-To: <264513@nixpkgs.nixlore.dev>
-References: <264513@nixpkgs.nixlore.dev>
+Subject: Re: Logseq window turns blank after launch
+Date: Sun, 21 Jan 2024 19:55:00 +0000
+Message-ID: <264531.c1902743187@nixpkgs.nixlore.dev>
+In-Reply-To: <264531@nixpkgs.nixlore.dev>
+References: <264531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#pullrequestreview-1834747631
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1902743187
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@danielpza are you using Wayland?
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@OleMussmann do you still have issues with the package from unstable?

@@ -1,50 +1,150 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stormlib: fix build on darwin, refactor
-Date: Sun, 21 Jan 2024 18:23:51 +0000
-Message-ID: <282663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stormlib: migrate to by-name, rename from StormLib
+Date: Sun, 21 Jan 2024 18:23:52 +0000
+Message-ID: <282663.patch.47e878f094c4@nixpkgs.nixlore.dev>
+In-Reply-To: <282663@nixpkgs.nixlore.dev>
+References: <282663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282663/commits/47e878f094c40f3337a7720a71eb9cea5029ab67
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #282634.
-Closes #282636.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/smpq/default.nix       |  4 +--
+ pkgs/by-name/st/stormlib/package.nix          | 35 +++++++++++++++++++
+ .../libraries/StormLib/default.nix            | 35 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 5 files changed, 38 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/st/stormlib/package.nix
+ delete mode 100644 pkgs/development/libraries/StormLib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282663
-base-commit: 791e95138b24ff47d2208108d41f16652e9dcf3e
+diff --git a/pkgs/applications/misc/smpq/default.nix b/pkgs/applications/misc/smpq/default.nix
+index fd6b5937b8e5..7a6264d96547 100644
+--- a/pkgs/applications/misc/smpq/default.nix
++++ b/pkgs/applications/misc/smpq/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, cmake, StormLib }:
++{ lib, stdenv, fetchurl, cmake, stormlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "smpq";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ StormLib ];
++  buildInputs = [ stormlib ];
+ 
+   meta = with lib; {
+     description = "StormLib MPQ archiving utility";
+diff --git a/pkgs/by-name/st/stormlib/package.nix b/pkgs/by-name/st/stormlib/package.nix
+new file mode 100644
+index 000000000000..76d80d9e94d2
+--- /dev/null
++++ b/pkgs/by-name/st/stormlib/package.nix
+@@ -0,0 +1,35 @@
++{ lib, stdenv, fetchFromGitHub, cmake, bzip2, libtomcrypt, zlib, darwin }:
++
++stdenv.mkDerivation rec {
++  pname = "stormlib";
++  version = "9.22";
++
++  src = fetchFromGitHub {
++    owner = "ladislav-zezula";
++    repo = "StormLib";
++    rev = "v${version}";
++    sha256 = "1rcdl6ryrr8fss5z5qlpl4prrw8xpbcdgajg2hpp0i7fpk21ymcc";
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
++  '';
++
++  cmakeFlags = [
++    "-DBUILD_SHARED_LIBS=ON"
++    "-DWITH_LIBTOMCRYPT=ON"
++  ];
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ bzip2 libtomcrypt zlib ] ++
++    lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Carbon ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ladislav-zezula/StormLib";
++    license = licenses.mit;
++    description = "An open-source project that can work with Blizzard MPQ archives";
++    platforms = platforms.all;
++    maintainers = with maintainers; [ aanderse karolchmist ];
++  };
++}
+diff --git a/pkgs/development/libraries/StormLib/default.nix b/pkgs/development/libraries/StormLib/default.nix
+deleted file mode 100644
+index bc247e956235..000000000000
+--- a/pkgs/development/libraries/StormLib/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, bzip2, libtomcrypt, zlib, darwin }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "StormLib";
+-  version = "9.22";
+-
+-  src = fetchFromGitHub {
+-    owner = "ladislav-zezula";
+-    repo = "StormLib";
+-    rev = "v${version}";
+-    sha256 = "1rcdl6ryrr8fss5z5qlpl4prrw8xpbcdgajg2hpp0i7fpk21ymcc";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace "FRAMEWORK DESTINATION /Library/Frameworks" "FRAMEWORK DESTINATION Library/Frameworks"
+-  '';
+-
+-  cmakeFlags = [
+-    "-DBUILD_SHARED_LIBS=ON"
+-    "-DWITH_LIBTOMCRYPT=ON"
+-  ];
+-
+-  nativeBuildInputs = [ cmake ];
+-  buildInputs = [ bzip2 libtomcrypt zlib ] ++
+-    lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Carbon ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ladislav-zezula/StormLib";
+-    license = licenses.mit;
+-    description = "An open-source project that can work with Blizzard MPQ archives";
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ aanderse karolchmist ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ed5f2afd2372..d9063b2e0bb3 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1000,6 +1000,7 @@ mapAliases ({
+   ssm-agent = amazon-ssm-agent; # Added 2023-10-17
+   starboard-octant-plugin = throw "starboard-octant-plugin has been dropped due to needing octant which is archived"; # Added 2023-09-29
+   steam-run-native = steam-run; # added 2022-02-21
++  StormLib = stormlib; # Added 2024-01-21
+   sumneko-lua-language-server = lua-language-server; # Added 2023-02-07
+   supertux-editor = throw "'supertux-editor' has been removed, as it was broken and unmaintained"; # Added 2023-12-22
+   swift-im = throw "swift-im has been removed as it is unmaintained and depends on deprecated Python 2 / Qt WebKit"; # Added 2023-01-06
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 487409b9396e..7705214d4324 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25178,8 +25178,6 @@ with pkgs;
+ 
+   stegsolve = callPackage ../tools/graphics/stegsolve { };
+ 
+-  StormLib = callPackage ../development/libraries/StormLib { };
+-
+   stxxl = callPackage ../development/libraries/stxxl { };
+ 
+   sv-lang = callPackage ../applications/science/electronics/sv-lang { };

@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thenbe" <thenbe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keepwn: 0.1 -> 0.3
-Date: Sun, 21 Jan 2024 11:10:08 +0000
-Message-ID: <281944.merged.1705835408@nixpkgs.nixlore.dev>
-In-Reply-To: <281944@nixpkgs.nixlore.dev>
-References: <281944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cage: document the default working directory
+Date: Sun, 21 Jan 2024 11:51:51 +0000
+Message-ID: <281681.rc1460828767@nixpkgs.nixlore.dev>
+In-Reply-To: <281681.rc1457184536@nixpkgs.nixlore.dev>
+References: <281681@nixpkgs.nixlore.dev> <281681.rc1457184536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281944
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281681#discussion_r1460828767
+X-GitHub-Login: thenbe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e246cb3099cab34ef937e87403fc09cec299b553.
+> diff --git a/nixos/modules/services/wayland/cage.nix b/nixos/modules/services/wayland/cage.nix
+> @@ -36,8 +36,18 @@ in {
+>      type = types.path;
+>      default = "${pkgs.xterm}/bin/xterm";
+>      defaultText = literalExpression ''"''${pkgs.xterm}/bin/xterm"'';
+> +    example = literalExpression ''
+> +      pkgs.writeShellScript "cage-program" \'\'
+
+Thanks for the link, I wasn't sure where the escape rules could be found.

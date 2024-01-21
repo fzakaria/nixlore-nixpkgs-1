@@ -1,15 +1,27 @@
-From: "M9909-AB" <M9909-AB@users.noreply.github.com>
+From: "carrotIndustries" <carrotIndustries@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_freerdp_2.11.2_=E2=86=92_3.1.0?=
-Date: Sun, 21 Jan 2024 04:11:22 +0000
-Message-ID: <276578.closed.1705810282@nixpkgs.nixlore.dev>
-In-Reply-To: <276578@nixpkgs.nixlore.dev>
-References: <276578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dune3d: init at 1.0.0
+Date: Sun, 21 Jan 2024 12:03:47 +0000
+Message-ID: <276931.rc1460833654@nixpkgs.nixlore.dev>
+In-Reply-To: <276931.patch.85fe7c5226ca@nixpkgs.nixlore.dev>
+References: <276931@nixpkgs.nixlore.dev> <276931.patch.85fe7c5226ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276578
-X-GitHub-Login: M9909-AB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276931#discussion_r1460833654
+X-GitHub-Login: carrotIndustries
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/pkgs/by-name/du/dune3d/package.nix b/pkgs/by-name/du/dune3d/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    ]))
+> +  ];
+> +
+> +  CASROOT = opencascade-occt;
+> +
+> +  meta = with lib; {
+> +    description = "3D CAD application";
+> +    homepage = "https://github.com/dune3d/dune3d";
+
+https://dune3d.org/ is the proper homepage

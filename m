@@ -1,32 +1,39 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python311Packages.pycurl: disable failing test
-Date: Sun, 21 Jan 2024 03:12:20 +0000
-Message-ID: <282471.patch.06289384cf53@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] python3Packages.pycryptodome: 3.19.0 -> 3.19.1
+Date: Sun, 21 Jan 2024 03:12:21 +0000
+Message-ID: <282471.patch.699fa56eb040@nixpkgs.nixlore.dev>
 In-Reply-To: <282471@nixpkgs.nixlore.dev>
 References: <282471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/06289384cf531ca2936879574746d7dcff0ace82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/699fa56eb0401fb5db69299685494794bb26ebfd
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We already disabled another test due to this issue, so I'm confident
-this is the correct way forward.
 ---
- pkgs/development/python-modules/pycurl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/pycryptodome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycurl/default.nix b/pkgs/development/python-modules/pycurl/default.nix
-index fb4aacf3b83d..504b6f462791 100644
---- a/pkgs/development/python-modules/pycurl/default.nix
-+++ b/pkgs/development/python-modules/pycurl/default.nix
-@@ -69,6 +69,7 @@ buildPythonPackage rec {
-     # https://github.com/pycurl/pycurl/issues/819
-     "test_multi_socket_select"
-     # https://github.com/pycurl/pycurl/issues/729
-+    "test_easy_pause_unpause"
-     "test_multi_socket_action"
-     # https://github.com/pycurl/pycurl/issues/822
-     "test_request_with_verifypeer"
+diff --git a/pkgs/development/python-modules/pycryptodome/default.nix b/pkgs/development/python-modules/pycryptodome/default.nix
+index 4b37a0765f0e..444d673100bb 100644
+--- a/pkgs/development/python-modules/pycryptodome/default.nix
++++ b/pkgs/development/python-modules/pycryptodome/default.nix
+@@ -10,14 +10,14 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pycryptodome";
+-  version = "3.19.0";
++  version = "3.19.1";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "Legrandin";
+     repo = "pycryptodome";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-WD+OEjePVtqlmn7h1CIfraLuEQlodkvjmYQ8q7nNoGU=";
++    hash = "sha256-+m0gF47l3c9gZ9dLdOUNW0I2W1O+OGrmsdysu7QdjvI=";
+   };
+ 
+   postPatch = ''

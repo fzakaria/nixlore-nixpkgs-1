@@ -1,15 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] keybase: 6.2.3 -> 6.2.4; keybase-gui: 6.2.2 -> 6.2.4; backport to 23.11
-Date: Sun, 21 Jan 2024 22:57:38 +0000
-Message-ID: <279429.merged.1705877858@nixpkgs.nixlore.dev>
-In-Reply-To: <279429@nixpkgs.nixlore.dev>
-References: <279429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldc: 1.35.0 -> 1.36.0, update to LLVM 17
+Date: Sun, 21 Jan 2024 23:47:52 +0000
+Message-ID: <279485.c1902808399@nixpkgs.nixlore.dev>
+In-Reply-To: <279485@nixpkgs.nixlore.dev>
+References: <279485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279429
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279485#issuecomment-1902808399
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5bdb7d175821e8321fe3ac7fc3abb55dfe920439.
+Result of `nixpkgs-review pr 279485` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built:
+
+- Literate
+- btdu
+- cheesecutter
+- dtools
+- dub
+- gtkd
+- ldc
+- onedrive
+- onedrivegui
+- onedrivegui.dist
+- rund
+- sambamba
+- tilix

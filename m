@@ -1,15 +1,15 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.undetected-chromedriver: init at 3.5.4
-Date: Sun, 21 Jan 2024 04:51:25 +0000
-Message-ID: <277808.c1902510993@nixpkgs.nixlore.dev>
-In-Reply-To: <277808@nixpkgs.nixlore.dev>
-References: <277808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] insync: 3.8.6.50504 -> 3.8.7.50508
+Date: Sun, 21 Jan 2024 14:30:55 +0000
+Message-ID: <277937.closed.1705847455@nixpkgs.nixlore.dev>
+In-Reply-To: <277937@nixpkgs.nixlore.dev>
+References: <277937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277808#issuecomment-1902510993
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277937
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi all, is there anything else I need to do to get this ready to be merged? Thanks for the reviews!
+Closed without merging.

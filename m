@@ -1,15 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcap-cli: init at 0.0.38
-Date: Sun, 21 Jan 2024 20:42:24 +0000
-Message-ID: <279961.merged.1705869744@nixpkgs.nixlore.dev>
-In-Reply-To: <279961@nixpkgs.nixlore.dev>
-References: <279961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Sun, 21 Jan 2024 23:41:15 +0000
+Message-ID: <279927.c1902806169@nixpkgs.nixlore.dev>
+In-Reply-To: <279927@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279961
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1902806169
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28c3be331231883592214c9169070a39b312b812.
+Result of `nixpkgs-review pr 279927 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true;  }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- python312Packages.openturns
+
+  14 packages built:
+
+- dlib
+- openturns
+- php81Extensions.pdlib
+- php82Extensions.pdlib
+- php83Extensions.pdlib
+- python311Packages.dlib
+- python311Packages.dlib.dist
+- python311Packages.face-recognition
+- python311Packages.face-recognition.dist
+- python311Packages.openturns
+- python312Packages.dlib
+- python312Packages.dlib.dist
+- python312Packages.face-recognition
+- python312Packages.face-recognition.dist

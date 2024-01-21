@@ -1,19 +1,17 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sip: fix typo
-Date: Sun, 21 Jan 2024 22:37:42 +0000
-Message-ID: <282473.r1835469986@nixpkgs.nixlore.dev>
-In-Reply-To: <282473@nixpkgs.nixlore.dev>
-References: <282473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] htb-toolkit: init at unstable-2024-01-17
+Date: Sun, 21 Jan 2024 22:43:27 +0000
+Message-ID: <282203.c1902790676@nixpkgs.nixlore.dev>
+In-Reply-To: <282203@nixpkgs.nixlore.dev>
+References: <282203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282473#pullrequestreview-1835469986
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282203#issuecomment-1902790676
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I checked upstream and the tip has already been fixed so this should be fine until we update past the upstream fix.
-
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1394

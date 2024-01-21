@@ -1,35 +1,30 @@
-From: "K900" <me@0upti.me>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] kdsoap: fix after update
-Date: Sun, 21 Jan 2024 20:54:15 +0000
-Message-ID: <282692.patch.b37eeec47fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Revert "CODEOWNERS: Watch the maintainers lists"
+Date: Sun, 21 Jan 2024 20:54:16 +0000
+Message-ID: <282692.patch.061d39397274@nixpkgs.nixlore.dev>
 In-Reply-To: <282692@nixpkgs.nixlore.dev>
 References: <282692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/b37eeec47fcb3be0fde8fa36e0a6571e9b000ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692/commits/061d393972742f244a20ed77e0dc2f5bf5f8e3f8
 X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/kdsoap/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .github/CODEOWNERS | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kdsoap/default.nix b/pkgs/development/libraries/kdsoap/default.nix
-index acb3318b9cdf..5dc6b5f962e1 100644
---- a/pkgs/development/libraries/kdsoap/default.nix
-+++ b/pkgs/development/libraries/kdsoap/default.nix
-@@ -28,10 +28,8 @@ in stdenv.mkDerivation rec {
+diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+index 3a76bb3e5b7f..cdc3581238bc 100644
+--- a/.github/CODEOWNERS
++++ b/.github/CODEOWNERS
+@@ -84,7 +84,6 @@ nixos/modules/installer/tools/nix-fallback-paths.nix  @raitobezarius
+ /nixos/README.md @infinisil
+ /pkgs/README.md @infinisil
+ /maintainers/README.md @infinisil
+-/maintainers/* @piegamesde @Janik-Haag
  
-   postInstall = ''
-     moveToOutput bin/kdwsdl2cpp* "$dev"
--    sed -i "$out/lib/cmake/${cmakeName}/KDSoapTargets.cmake" \
--        -e "/^  INTERFACE_INCLUDE_DIRECTORIES/ c   INTERFACE_INCLUDE_DIRECTORIES \"$dev/include\""
--    sed -i "$out/lib/cmake/${cmakeName}/KDSoapTargets-release.cmake" \
--        -e "s@$out/bin@$dev/bin@"
-+    substituteInPlace "$out/lib/cmake/${cmakeName}/KDSoapTargets-release.cmake" \
-+      --replace $out/bin $dev/bin
-   '';
- 
-   meta = with lib; {
+ # User-facing development documentation
+ /doc/development.md @infinisil

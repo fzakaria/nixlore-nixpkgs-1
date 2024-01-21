@@ -1,37 +1,52 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpaper: 1.1.28 -> 1.1.29
-Date: Sun, 21 Jan 2024 03:42:22 +0000
-Message-ID: <282475.patch.43e56a88df43@nixpkgs.nixlore.dev>
-In-Reply-To: <282475@nixpkgs.nixlore.dev>
-References: <282475@nixpkgs.nixlore.dev>
+Subject: sbcl: missing sourceProvenance declarations
+Date: Sun, 21 Jan 2024 03:54:14 +0000
+Message-ID: <282476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282475/commits/43e56a88df43a7e884730beda1cd969edf26762a
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282476
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpaper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+On platforms that don't use `clisp` for bootstrapping, `sbcl` uses binary native code for bootstrapping without properly declaring it.
 
-diff --git a/pkgs/development/libraries/libpaper/default.nix b/pkgs/development/libraries/libpaper/default.nix
-index b9372ba1d407..9e36812e7e89 100644
---- a/pkgs/development/libraries/libpaper/default.nix
-+++ b/pkgs/development/libraries/libpaper/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, fetchurl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  version = "1.1.28";
-+  version = "1.1.29";
-   pname = "libpaper";
- 
-   src = fetchurl {
-     url = "mirror://debian/pool/main/libp/libpaper/libpaper_${version}.tar.gz";
--    sha256 = "sha256-yLuUbsk9PCxyu7HXJX6QFyoipEoHoH+2uAKluyyV/dw=";
-+    hash = "sha256-JjMOIemjEkZY1RX9hQsM3lRv9C2JsllqUmTF8Wd/BUc=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to build `sbcl` on a platform that doesn't use `clisp` (`x86_64-darwin`, `i686-linux`, `armv7l-linux`, `armv6l-linux`, `x86_64-freebsd` or `x86_64-solaris` at this point) with `NIXPKGS_ALLOW_NONSOURCE=0` set
+2. Watch your machine run binary native code fetched from the Internet
+
+### Expected behavior
+Fail to evaluate due to a `binaryNativeCode` declaration.
+
+### Additional context
+It may be possible to enable `clisp` bootstrapping on `i686-linux`. I successfully bootstrapped `sbcl` this way in a non-Nix context, but I currently don't have such a machine at hand.
+
+### Notify maintainers
+Will do.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.0-8-amd64, Ubuntu, 20.04.6 LTS (Focal Fossa), nobuild`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nixpkgs`
+```
+
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282476

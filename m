@@ -1,15 +1,29 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjcat: 0.2.0 -> 0.2.1
-Date: Sun, 21 Jan 2024 20:36:19 +0000
-Message-ID: <282645.merged.1705869379@nixpkgs.nixlore.dev>
-In-Reply-To: <282645@nixpkgs.nixlore.dev>
-References: <282645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msprime: 1.2.0 -> 1.3.0
+Date: Sun, 21 Jan 2024 20:37:52 +0000
+Message-ID: <282686.c1902756191@nixpkgs.nixlore.dev>
+In-Reply-To: <282686@nixpkgs.nixlore.dev>
+References: <282686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282645
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282686#issuecomment-1902756191
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02ce372b46613f0f2302fd9219c8b9c2aa697936.
+Result of `nixpkgs-review pr 282686` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- python312Packages.msprime
+- python312Packages.msprime.dist
+- python312Packages.pyslim
+- python312Packages.pyslim.dist
+
+  4 packages built:
+
+- python311Packages.msprime
+- python311Packages.msprime.dist
+- python311Packages.pyslim
+- python311Packages.pyslim.dist

@@ -1,49 +1,39 @@
-From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
+From: "Simon Hollingshead" <me@simonhollingshead.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcbor: unstable-2023-01-29 -> 0.10.2
-Date: Sun, 21 Jan 2024 02:09:48 +0000
-Message-ID: <282467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcbor: unstable-2023-01-29 -> 0.10.2
+Date: Sun, 21 Jan 2024 02:09:49 +0000
+Message-ID: <282467.patch.108dfbc2c4a8@nixpkgs.nixlore.dev>
+In-Reply-To: <282467@nixpkgs.nixlore.dev>
+References: <282467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282467/commits/108dfbc2c4a8aeb07cca8c0ee7aafa684995e1b3
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-None.  The unstable commit that this package is already using was from Jan 29 2023.  Two days later, a stable release was cut.  In the interim, two changes were made to the readme and nothing else.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libcbor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282467
-base-commit: 7437f30b38ae10c583cbdc6971334b3e55462fbb
+diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
+index 514ee36d02df..43a73d374ea5 100644
+--- a/pkgs/development/libraries/libcbor/default.nix
++++ b/pkgs/development/libraries/libcbor/default.nix
+@@ -14,13 +14,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcbor";
+-  version = "unstable-2023-01-29"; # Musl fix hasn't been released yet.
++  version = "0.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "PJK";
+     repo = "libcbor";
+-    rev = "cb4162f40d94751141b4d43b07c4add83e738a68";
+-    sha256 = "sha256-ZTa+wG1g9KsVoqJG/yqxo2fJ7OhPnaI9QcfOmpOT3pg=";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-eE11hYPsOKqfoX8fx/oYfOAichhUe4mMpNQNVZ6vAUI=";
+   };
+ 
+   outputs = [ "out" "dev" ];

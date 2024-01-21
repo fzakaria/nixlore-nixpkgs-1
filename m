@@ -1,31 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.aiovodafone: update changelog entry
-Date: Sun, 21 Jan 2024 11:22:30 +0000
-Message-ID: <282554.patch.af3173587135@nixpkgs.nixlore.dev>
-In-Reply-To: <282554@nixpkgs.nixlore.dev>
-References: <282554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Some staging fixes
+Date: Sun, 21 Jan 2024 11:26:16 +0000
+Message-ID: <282536.rc1460819524@nixpkgs.nixlore.dev>
+In-Reply-To: <282536.rc1460813634@nixpkgs.nixlore.dev>
+References: <282536@nixpkgs.nixlore.dev> <282536.rc1460813634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282554/commits/af31735871351a130f98db6a2d48b83569903012
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536#discussion_r1460819524
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiovodafone/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -78,10 +78,10 @@ in buildPythonPackage {
+>    # Relax deps a bit
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace 'meson-python>=0.12.1,<0.15.0' 'meson-python' \
+> -      --replace 'numpy==' 'numpy>=' \
+> -      --replace "pybind11>=2.10.4,<2.11.1" "pybind11>=2.10.4,<2.12.0" \
+> -      --replace 'wheel<0.41.0' 'wheel'
 
-diff --git a/pkgs/development/python-modules/aiovodafone/default.nix b/pkgs/development/python-modules/aiovodafone/default.nix
-index cf6322654973..59274326723b 100644
---- a/pkgs/development/python-modules/aiovodafone/default.nix
-+++ b/pkgs/development/python-modules/aiovodafone/default.nix
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library to control Vodafon Station";
-     homepage = "https://github.com/chemelli74/aiovodafone";
--    changelog = "https://github.com/chemelli74/aiovodafone/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/chemelli74/aiovodafone/blob/v${version}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+Done, and #282506 should be retargeted to -next then.

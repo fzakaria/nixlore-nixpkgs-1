@@ -1,41 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "simonhollingshead" <simonhollingshead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] imagemagick: 7.1.1-25 -> 7.1.1-26
-Date: Sun, 21 Jan 2024 03:12:39 +0000
-Message-ID: <282471.patch.751a9553243b@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] Merge staging-next into staging
+Date: Sun, 21 Jan 2024 03:12:40 +0000
+Message-ID: <282471.patch.3f2e0ddfcee5@nixpkgs.nixlore.dev>
 In-Reply-To: <282471@nixpkgs.nixlore.dev>
 References: <282471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/751a9553243b4220c74894fe9cd867be5cf07103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282471/commits/3f2e0ddfcee529fc9bda9a167f6fdeb8b436a4c0
 X-GitHub-Login: simonhollingshead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-25...7.1.1-26
-
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 8ac049648889..b2d5dacb20fc 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-25";
-+  version = "7.1.1-26";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-HKDeeh8DNj0y7wS4DqctXhmNaOqZ02JeBXRFrEpH0M4=";
-+    hash = "sha256-diJhCRDT0SbAYZdBPoxZJWlrUW2Nz4/d7H0Nnybw0Yw=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+[nixlore: commit 3f2e0ddfcee529fc9bda9a167f6fdeb8b436a4c0 is a merge and has no patch of its own.]

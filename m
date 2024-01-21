@@ -1,37 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] mopidy-podcast: 3.0.0 -> 3.0.1
-Date: Sun, 21 Jan 2024 08:16:41 +0000
-Message-ID: <282520.patch.9778bdaccd49@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] freedv: 1.9.7.1 -> 1.9.7.2
+Date: Sun, 21 Jan 2024 08:16:42 +0000
+Message-ID: <282520.patch.b2a398eaaba9@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/9778bdaccd49e22da74c0fc16505f8c77f0d3131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/b2a398eaaba9f794b7e8242ba6738c1129046671
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy/podcast.nix | 4 ++--
+ pkgs/applications/radio/freedv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy/podcast.nix b/pkgs/applications/audio/mopidy/podcast.nix
-index bb834aa9872f..8d75b888826c 100644
---- a/pkgs/applications/audio/mopidy/podcast.nix
-+++ b/pkgs/applications/audio/mopidy/podcast.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/applications/radio/freedv/default.nix b/pkgs/applications/radio/freedv/default.nix
+index 062245224747..13049ba611fc 100644
+--- a/pkgs/applications/radio/freedv/default.nix
++++ b/pkgs/applications/radio/freedv/default.nix
+@@ -25,13 +25,13 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "mopidy-podcast";
--  version = "3.0.0";
-+  version = "3.0.1";
+ stdenv.mkDerivation rec {
+   pname = "freedv";
+-  version = "1.9.7.1";
++  version = "1.9.7.2";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "Mopidy-Podcast";
--    sha256 = "1z2b523yvdpcf8p7m7kczrvaw045lmxzhq4qj00dflxa2yw61qxr";
-+    sha256 = "sha256-grNPVEVM2PlpYhBXe6sabFjWVB9+q+apIRjcHUxH52A=";
+   src = fetchFromGitHub {
+     owner = "drowe67";
+     repo = "freedv-gui";
+     rev = "v${version}";
+-    hash = "sha256-cjqemWCjZr/1EOjUTsF4y03tvjQqquBLXxU0DG8OIFU=";
++    hash = "sha256-JbLP65fC6uHrHXpSUwtgYHB+VLfheo5RU3C44lx8QlQ=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = lib.optionalString stdenv.isDarwin ''

@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watchdogd: init at 4.0; add module
-Date: Sat, 20 Jan 2024 15:58:57 +0000
-Message-ID: <264552.c1902151923@nixpkgs.nixlore.dev>
-In-Reply-To: <264552@nixpkgs.nixlore.dev>
-References: <264552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] menulibre: init at 2.2.3
+Date: Sun, 21 Jan 2024 00:26:14 +0000
+Message-ID: <264513.c1902461366@nixpkgs.nixlore.dev>
+In-Reply-To: <264513@nixpkgs.nixlore.dev>
+References: <264513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264552#issuecomment-1902151923
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264513#issuecomment-1902461366
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-264552-to-release-23.11 origin/release-23.11
-cd .worktree/backport-264552-to-release-23.11
-git switch --create backport-264552-to-release-23.11
-git cherry-pick -x 13203a72164794dd7ee7541952a8d6228076f09a 58cbe00eb63f9e590965c2b05ef84b2b046e5eea 07d610c8ab3104c5e13d605e475ab7d1b28c08ff
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1393

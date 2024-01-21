@@ -1,28 +1,22 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Opt-in for running `installCheckPhase` on cross builds
-Date: Sun, 21 Jan 2024 20:28:28 +0000
-Message-ID: <273110.c1902752878@nixpkgs.nixlore.dev>
-In-Reply-To: <273110@nixpkgs.nixlore.dev>
-References: <273110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Allow relative lua modules at runtime
+Date: Sun, 21 Jan 2024 23:14:19 +0000
+Message-ID: <273342.c1902798674@nixpkgs.nixlore.dev>
+In-Reply-To: <273342@nixpkgs.nixlore.dev>
+References: <273342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273110#issuecomment-1902752878
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273342#issuecomment-1902798674
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> which is (drum roll...):
-> 
-> > the `installCheckPhase`
-
-Not always but I suppose `distPhase` and/or custom `phases` sequences are quite rare, and probably not hard to get users to switch to an alternative.
-
-> EBEB = IFD
-
-"IFD" sucks, but next thing you know, people start using RFR: Read From Realisation.
-Can we please use IFD until an actual RFC _main_ text establishes a new term to agree on?
-
-> So you really need a snapshot of `$NIX_BUILD_TOP` at the end of the `buildPhase`.
-
-This is going to be a new source of impurities, as well as errors. Nix scans its outputs for references to the build directory. I think it's questionable whether it should, but fact is that it currently does, fwiw.
+Do you mind if I merge your code in new PRs ? 
+I would like to merge your changes to tests first, and then fix up things differently.
+If I run from ubuntu
+```
+lua -e "print(package.path)"  
+./?.lua;/usr/local/share/lua/5.1/?.lua;/usr/local/share/lua/5.1/?/init.lua;/usr/local/lib/lua/5.1/?.lua;/usr/local/lib/lua/5.1/?/init.lua;/usr/share/lua/5.1/?.lua;/usr/share/lua/5.1/?/init.lua
+```
+so we are just missing `?.lua` from default LUA_PATH.

@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: budgie should be independent of cinnamon
-Date: Sun, 21 Jan 2024 15:57:50 +0000
-Message-ID: <282584.c1902678678@nixpkgs.nixlore.dev>
-In-Reply-To: <282584@nixpkgs.nixlore.dev>
-References: <282584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: disable on powerpc64le
+Date: Sun, 21 Jan 2024 16:00:35 +0000
+Message-ID: <282591.r1835370793@nixpkgs.nixlore.dev>
+In-Reply-To: <282591@nixpkgs.nixlore.dev>
+References: <282591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282584#issuecomment-1902678678
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282591#pullrequestreview-1835370793
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both of them want to set a theming options for lightdm, thus failing the build, and requiering the user to explicitly select which theme they want to use by setting the option them self.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

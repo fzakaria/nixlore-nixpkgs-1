@@ -1,79 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.whispers: refactor
-Date: Sun, 21 Jan 2024 15:29:59 +0000
-Message-ID: <282617.patch.20e3081583bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.whispers: add patch to support astroid > 3
+Date: Sun, 21 Jan 2024 15:30:00 +0000
+Message-ID: <282617.patch.abf2920481c3@nixpkgs.nixlore.dev>
 In-Reply-To: <282617@nixpkgs.nixlore.dev>
 References: <282617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282617/commits/20e3081583bfe4695845dc99fb2058b643b72a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282617/commits/abf2920481c3563cd2299b8aad7d548e8653ee87
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/whispers/default.nix       | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+ .../python-modules/whispers/default.nix       | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/pkgs/development/python-modules/whispers/default.nix b/pkgs/development/python-modules/whispers/default.nix
-index bba0f14e159b..8e5aef2d1fff 100644
+index 8e5aef2d1fff..5106ee3b0556 100644
 --- a/pkgs/development/python-modules/whispers/default.nix
 +++ b/pkgs/development/python-modules/whispers/default.nix
-@@ -12,22 +12,32 @@
- , pytestCheckHook
- , pythonOlder
- , pyyaml
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "whispers";
-   version = "2.2.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "adeptex";
--    repo = pname;
-+    repo = "whispers";
-     rev = "refs/tags/${version}";
+@@ -4,6 +4,7 @@
+ , buildPythonPackage
+ , crossplane
+ , fetchFromGitHub
++, fetchpatch
+ , jellyfish
+ , jproperties
+ , luhn
+@@ -29,6 +30,26 @@ buildPythonPackage rec {
      hash = "sha256-9vXku8BWJtlf+lmAcQ8a7qTisRNc+xVw0T0Eunc4lt4=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace '"pytest-runner"' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
++  patches = [
++    # Support astroid > 3, https://github.com/adeptex/whispers/pull/117
++    (fetchpatch {
++      url = "https://github.com/adeptex/whispers/commit/ff25e81cb3d775e5fb186c2d135b77c27d9ed43a.patch";
++      hash = "sha256-jKm7fs04mGUD7MZYAA/3xt01e9knuLun3c3u8PlLebg=";
++    })
++    (fetchpatch {
++      url = "https://github.com/adeptex/whispers/commit/ba6a56dddb12d1cb62f94dd7659ba24fdc4363ee.patch";
++      hash = "sha256-eHWnXHT0lzS7BqneMqfvV3w6GfrCiTJ5i+av82J+fpk=";
++    })
++    (fetchpatch {
++      url = "https://github.com/adeptex/whispers/commit/8b7b1593eb86abfc09b3581d463fc7d0e06309dc.patch";
++      hash = "sha256-JcRdv5eIyXKWaVqbJZlYqiSieE4z0MKF4dvO/hRBBMs=";
++    })
++    (fetchpatch {
++      url = "https://github.com/adeptex/whispers/commit/71dcb614e4d9e0247afc50cd4214659739f8844e.patch";
++      hash = "sha256-7XIFuc8Rf2ValN3BoAJOjSqjgmiOauxCFonMgGljFg0=";
++    })
 +  ];
 +
-   propagatedBuildInputs = [
-     astroid
-     beautifulsoup4
-@@ -44,11 +54,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"pytest-runner"' ""
--  '';
--
-   preCheck = ''
-     # Some tests need the binary available in PATH
-     export PATH=$out/bin:$PATH
-@@ -60,7 +65,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Tool to identify hardcoded secrets in static structured text";
--    homepage = "https://github.com/Skyscanner/whispers";
-+    homepage = "https://github.com/adeptex/whispers";
-+    changelog = "https://github.com/adeptex/whispers/releases/tag/${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace '"pytest-runner"' ""

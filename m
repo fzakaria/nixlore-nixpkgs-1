@@ -1,17 +1,19 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "vgskye" <vgskye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python311Packages.nomadnet: 0.4.4 -> 0.4.5, python312Packages.urwid: 2.2.3 -> 2.4.3, python311Packages.lxmf: 0.3.8 -> 0.3.9, python311Packages.rns: 0.6.9 -> 0.7.0
-Date: Sun, 21 Jan 2024 02:48:21 +0000
-Message-ID: <281721.c1902484733@nixpkgs.nixlore.dev>
-In-Reply-To: <281721@nixpkgs.nixlore.dev>
-References: <281721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vesktop: add text-to-speech
+Date: Sun, 21 Jan 2024 03:09:09 +0000
+Message-ID: <281866.r1834758390@nixpkgs.nixlore.dev>
+In-Reply-To: <281866@nixpkgs.nixlore.dev>
+References: <281866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281721#issuecomment-1902484733
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866#pullrequestreview-1834758390
+X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is now nomadnet 0.4.6 and urwid 2.4.4
+Approved.
 
-Otherwise nice set of changes!
+could've sworn I've seen this patchset before. are you plagiarizing, mister github-actions?
+
+Reviewed-by: vgskye <vgskye@users.noreply.github.com>

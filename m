@@ -1,24 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pomegranate: 1.0.0 -> 0.14.8
-Date: Sun, 21 Jan 2024 06:07:42 +0000
-Message-ID: <282436.c1902526400@nixpkgs.nixlore.dev>
-In-Reply-To: <282436@nixpkgs.nixlore.dev>
-References: <282436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt6.qtwebengine: fix build on darwin
+Date: Sun, 21 Jan 2024 06:08:40 +0000
+Message-ID: <282071.merged.1705817320@nixpkgs.nixlore.dev>
+In-Reply-To: <282071@nixpkgs.nixlore.dev>
+References: <282071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282436#issuecomment-1902526400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282071
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282436` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.cnvkit
-- python311Packages.cnvkit.dist
-- python311Packages.pomegranate
-- python311Packages.pomegranate.dist
-- python312Packages.pomegranate
-- python312Packages.pomegranate.dist
+Merged into master as 11e5b67dfcd3c3f333bbd17d4e59ed206667cd06.

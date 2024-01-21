@@ -1,31 +1,26 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: AirSane
-Date: Sun, 21 Jan 2024 12:55:31 +0000
-Message-ID: <282580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.find-libpython: 0.3.1 -> 0.3.1
+Date: Sun, 21 Jan 2024 13:01:07 +0000
+Message-ID: <282571.c1902622012@nixpkgs.nixlore.dev>
+In-Reply-To: <282571@nixpkgs.nixlore.dev>
+References: <282571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282580
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282571#issuecomment-1902622012
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 282571` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-AirSane is a [SANE](http://www.sane-project.org/) frontend, and a scanner server that supports Apple's AirScan protocol. Scanners are detected automatically, and published through mDNS. Acquired images may be transferred in JPEG, PNG, and [PDF/raster](https://www.pdfraster.org/) format.
+  8 packages built:
 
-**Metadata**
-
-* source URL: https://github.com/SimulPiscator/AirSane
-* license: gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282580
+- python311Packages.cocotb
+- python311Packages.cocotb.dist
+- python311Packages.find-libpython
+- python311Packages.find-libpython.dist
+- python312Packages.cocotb
+- python312Packages.cocotb.dist
+- python312Packages.find-libpython
+- python312Packages.find-libpython.dist

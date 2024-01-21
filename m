@@ -1,15 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doitlive: 4.3.0 -> 5.0.0
-Date: Sun, 21 Jan 2024 05:25:36 +0000
-Message-ID: <282469.r1834993527@nixpkgs.nixlore.dev>
-In-Reply-To: <282469@nixpkgs.nixlore.dev>
-References: <282469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruffle: nightly-2023-04-10 -> nightly-2024-02-09
+Date: Sun, 21 Jan 2024 05:27:27 +0000
+Message-ID: <282460.rc1460720838@nixpkgs.nixlore.dev>
+In-Reply-To: <282460.patch.dfbb330b7b0e@nixpkgs.nixlore.dev>
+References: <282460@nixpkgs.nixlore.dev> <282460.patch.dfbb330b7b0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282469#pullrequestreview-1834993527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282460#discussion_r1460720838
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The homepage should be https://github.com/sloria/doitlive and `meta.changelog` would be nice.
+> diff --git a/pkgs/applications/emulators/ruffle/default.nix b/pkgs/applications/emulators/ruffle/default.nix
+> @@ -19,13 +19,13 @@
+> [...]
+>  rustPlatform.buildRustPackage rec {
+>    pname = "ruffle";
+> -  version = "nightly-2023-04-10";
+> +  version = "nightly-2024-01-21";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ruffle-rs";
+>      repo = pname;
+
+```suggestion
+    repo = "ruffle";
+```
+See https://github.com/NixOS/nixpkgs/issues/277994.

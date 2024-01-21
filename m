@@ -1,27 +1,15 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sun, 21 Jan 2024 18:14:14 +0000
-Message-ID: <277531.rc1461031629@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1460977004@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1460977004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {,vgmplay-}libvgm: Bump to unstable-2023-12-31
+Date: Sun, 21 Jan 2024 18:26:23 +0000
+Message-ID: <277358.merged.1705861583@nixpkgs.nixlore.dev>
+In-Reply-To: <277358@nixpkgs.nixlore.dev>
+References: <277358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1461031629
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277358
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/termfilechooser.nix b/nixos/modules/config/xdg/portals/termfilechooser.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +{
-> +  meta = {
-> +    maintainers = [ lib.maintainers.soispha ];
-> +  };
-> +
-> +  options.xdg.portal.termfilechooser = {
-> +    enable = lib.mkEnableOption (lib.mdDoc ''
-> +      Desktop portal for wlroots-based desktops
-
-Although it [seems](https://github.com/GermainZ/xdg-desktop-portal-termfilechooser/blob/main/termfilechooser.portal#L4) to support non-wlr desktops.
+Merged into master as 745e7d375797ad052ffafe14f9d50487e60ced9a.

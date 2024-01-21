@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] htb-toolkit: init at unstable-2024-01-17
-Date: Sun, 21 Jan 2024 22:43:27 +0000
-Message-ID: <282203.c1902790676@nixpkgs.nixlore.dev>
-In-Reply-To: <282203@nixpkgs.nixlore.dev>
-References: <282203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cwltool: 3.1.20230213100550 -> 3.1.20240112164112
+Date: Sun, 21 Jan 2024 22:46:45 +0000
+Message-ID: <282534.merged.1705877205@nixpkgs.nixlore.dev>
+In-Reply-To: <282534@nixpkgs.nixlore.dev>
+References: <282534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282203#issuecomment-1902790676
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1394
+Merged into master as 863909560429e42723c82d51f9818e4bce5d5600.

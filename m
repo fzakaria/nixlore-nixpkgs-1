@@ -1,51 +1,32 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix typo in dotnet.section.md
-Date: Sun, 21 Jan 2024 20:29:33 +0000
-Message-ID: <282685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix typo in dotnet.section.md
+Date: Sun, 21 Jan 2024 20:29:34 +0000
+Message-ID: <282685.patch.e9cf02fe2b51@nixpkgs.nixlore.dev>
+In-Reply-To: <282685@nixpkgs.nixlore.dev>
+References: <282685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282685/commits/e9cf02fe2b515cee808d073605f57e1a6201a6b3
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixed typo in the .NET section of the manual (`dotnetCorePackages.sdk_6.0` -> `dotnetCorePackages.sdk_6_0`)
-
-## Things done
-
-It's just a documentation change, so I haven't done any testing
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It should be `dotnetCorePackages.sdk_6_0`, not `dotnetCorePackages.sdk_6.0`
 ---
+ doc/languages-frameworks/dotnet.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282685
-base-commit: a1576f9798e0275f1ed9258c147ab898a454a80d
+diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+index 978ec07cb961..ac659a9c6d28 100644
+--- a/doc/languages-frameworks/dotnet.section.md
++++ b/doc/languages-frameworks/dotnet.section.md
+@@ -144,7 +144,7 @@ in buildDotnetModule rec {
+ 
+   projectReferences = [ referencedProject ]; # `referencedProject` must contain `nupkg` in the folder structure.
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_6.0;
++  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+   dotnet-runtime = dotnetCorePackages.runtime_6_0;
+ 
+   executables = [ "foo" ]; # This wraps "$out/lib/$pname/foo" to `$out/bin/foo`.

@@ -1,63 +1,21 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] apfsprogs: unstable-2023-06-06 -> unstable-2023-11-30
-Date: Sun, 21 Jan 2024 16:33:25 +0000
-Message-ID: <282635.patch.573a0dc7fccd@nixpkgs.nixlore.dev>
-In-Reply-To: <282635@nixpkgs.nixlore.dev>
-References: <282635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] StormLib: mark broken for darwin
+Date: Sun, 21 Jan 2024 16:35:40 +0000
+Message-ID: <282636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282635/commits/573a0dc7fccd03ae53c4744424991b7190061061
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282636
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/linux-apfs/apfsprogs/compare/91827679dfb1d6f5719fbe22fa67e89c17adb133...990163894d871f51ba102a75aed384a275c5991b
+StormLib: mark broken for darwin
 
-Patch the code to let the tools output the git commit they were built with when running them with `-v`.
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/282634
+
+CC @aanderse @karolchmist
+
 ---
- pkgs/by-name/ap/apfsprogs/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/by-name/ap/apfsprogs/package.nix b/pkgs/by-name/ap/apfsprogs/package.nix
-index bcb31d16763e..526cff28dbca 100644
---- a/pkgs/by-name/ap/apfsprogs/package.nix
-+++ b/pkgs/by-name/ap/apfsprogs/package.nix
-@@ -4,17 +4,27 @@
- , nixosTests
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "apfsprogs";
--  version = "unstable-2023-06-06";
-+  version = "unstable-2023-11-30";
- 
-   src = fetchFromGitHub {
-     owner = "linux-apfs";
-     repo = "apfsprogs";
--    rev = "91827679dfb1d6f5719fbe22fa67e89c17adb133";
--    hash = "sha256-gF7bOozAGGpuVP23mnPW81qH2gnVUdT9cxukzGJ+ydI=";
-+    rev = "990163894d871f51ba102a75aed384a275c5991b";
-+    hash = "sha256-yCShZ+ALzSe/svErt9/i1JyyEvbIeABGPbpS4lVil0A=";
-   };
- 
-+  postPatch = let
-+    shortRev = builtins.substring 0 9 finalAttrs.src.rev;
-+  in ''
-+    substituteInPlace \
-+      apfs-snap/Makefile apfsck/Makefile mkapfs/Makefile \
-+      --replace \
-+        '$(shell git describe --always HEAD | tail -c 9)' \
-+        '${shortRev}'
-+  '';
-+
-   buildPhase = ''
-     runHook preBuild
-     make -C apfs-snap $makeFlags
-@@ -44,4 +54,4 @@ stdenv.mkDerivation {
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ Luflosi ];
-   };
--}
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/282636
+base-commit: 4522b1558b1f30cb0954ff66b412e474e6ebdfde

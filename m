@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.454 -> 8.3.456
-Date: Sun, 21 Jan 2024 18:11:23 +0000
-Message-ID: <279875.c1902715543@nixpkgs.nixlore.dev>
-In-Reply-To: <279875@nixpkgs.nixlore.dev>
-References: <279875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcap-cli: init at 0.0.38
+Date: Sun, 21 Jan 2024 19:07:58 +0000
+Message-ID: <279961.rc1461062880@nixpkgs.nixlore.dev>
+In-Reply-To: <279961.rc1458341695@nixpkgs.nixlore.dev>
+References: <279961@nixpkgs.nixlore.dev> <279961.rc1458341695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279875#issuecomment-1902715543
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279961#discussion_r1461062880
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You [weren't readded](https://github.com/NixOS/nixpkgs/blob/2ae48953593c68c461b6b95f76f77d05044309c5/pkgs/applications/science/electronics/magic-vlsi/default.nix#L53) to the maintainers by this PR, you're just notified since this was created three days before #279973.
+> diff --git a/pkgs/by-name/mc/mcap-cli/package.nix b/pkgs/by-name/mc/mcap-cli/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  postConfigure = ''
+> +    chmod -R u+w vendor
+> +    rm -rf vendor/github.com/foxglove/mcap/go/{mcap,ros}
+> +    cp -r ../../{mcap,ros} vendor/github.com/foxglove/mcap/go
+> +  '';
+> +
+> +  # tests segfault
+> +  doCheck = false;
+
+I added your suggested change and verified the build works.

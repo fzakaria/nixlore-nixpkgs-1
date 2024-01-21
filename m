@@ -1,49 +1,36 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.backendStdenv: fix eval error blocking the channel
-Date: Sun, 21 Jan 2024 12:34:28 +0000
-Message-ID: <282574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.backendStdenv: fix eval error blocking the channel
+Date: Sun, 21 Jan 2024 12:34:29 +0000
+Message-ID: <282574.patch.1d24d54ef458@nixpkgs.nixlore.dev>
+In-Reply-To: <282574@nixpkgs.nixlore.dev>
+References: <282574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282574/commits/1d24d54ef4582e3645108f88ae23b3fb4c3b2f62
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...post https://github.com/NixOS/nixpkgs/pull/282220. Cf. https://hydra.nixos.org/build/247192320
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+...post https://github.com/NixOS/nixpkgs/pull/282220
 ---
+ pkgs/development/cuda-modules/backend-stdenv.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282574
-base-commit: ccbcb779754917a1049591536bd51f7cafaa5138
+diff --git a/pkgs/development/cuda-modules/backend-stdenv.nix b/pkgs/development/cuda-modules/backend-stdenv.nix
+index 72685b541d15..bcca7118b163 100644
+--- a/pkgs/development/cuda-modules/backend-stdenv.nix
++++ b/pkgs/development/cuda-modules/backend-stdenv.nix
+@@ -13,8 +13,10 @@ let
+   gccMajorVersion = nvccCompatibilities.${cudaVersion}.gccMaxMajorVersion;
+   cudaStdenv = stdenvAdapters.useLibsFrom stdenv pkgs."gcc${gccMajorVersion}Stdenv";
+   passthruExtra = {
+-    nixpkgsCompatibleLibstdcxx = lib.warn "cudaPackages.backendStdenv.nixpkgsCompatibleLibstdcxx is misnamed, deprecated, and will be removed after 24.05" cudaStdenv.cc.cxxStdlib.package;
+-    # cc already exposed
++    # cudaPackages.backendStdenv.nixpkgsCompatibleLibstdcxx has been removed,
++    # if you need it you're likely doing something wrong. There has been a
++    # warning here for a month or so. Now we can no longer return any
++    # meaningful value in its place and drop the attribute entirely.
+   };
+   assertCondition = true;
+ in

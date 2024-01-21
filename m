@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dan-smetana" <dan-smetana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.containers: 3.12 -> 3.13.1
-Date: Sun, 21 Jan 2024 00:18:57 +0000
-Message-ID: <273279.c1902458779@nixpkgs.nixlore.dev>
-In-Reply-To: <273279@nixpkgs.nixlore.dev>
-References: <273279@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 23.11: Gnome Session Crash
+Date: Sun, 21 Jan 2024 03:24:13 +0000
+Message-ID: <273148.c1902489330@nixpkgs.nixlore.dev>
+In-Reply-To: <273148@nixpkgs.nixlore.dev>
+References: <273148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273279#issuecomment-1902458779
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273148#issuecomment-1902489330
+X-GitHub-Login: dan-smetana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+It works out of the box now that nixos-23.11 uses mutter 45.3!

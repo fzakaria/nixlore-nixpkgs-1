@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] macOS support for NixOS tests
-Date: Sun, 21 Jan 2024 19:50:46 +0000
-Message-ID: <282401.rc1461087348@nixpkgs.nixlore.dev>
-In-Reply-To: <282401.patch.0474c0aff4d9@nixpkgs.nixlore.dev>
-References: <282401@nixpkgs.nixlore.dev> <282401.patch.0474c0aff4d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] hydrus: 557 -> 559
+Date: Sun, 21 Jan 2024 19:52:12 +0000
+Message-ID: <282439.merged.1705866732@nixpkgs.nixlore.dev>
+In-Reply-To: <282439@nixpkgs.nixlore.dev>
+References: <282439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282401#discussion_r1461087348
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282439
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/testing/nodes.nix b/nixos/lib/testing/nodes.nix
-> @@ -24,16 +43,18 @@ let
->          [
->            ./nixos-test-base.nix
->            { key = "nodes"; _module.args.nodes = config.nodesCompat; }
-> -          ({ config, ... }:
-> +          ({ config, pkgs, ... }:
-
-Unused parameter:
-
-```suggestion
-          ({ config, ... }:
-```
+Merged into release-23.11 as c9b79d2cef0510f0c66c3d8338c6655e3f56a1ab.

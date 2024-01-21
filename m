@@ -1,45 +1,49 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron_26: 26.6.5 -> 26.6.6
-Date: Sun, 21 Jan 2024 17:55:49 +0000
-Message-ID: <282654.patch.1fd8647222e5@nixpkgs.nixlore.dev>
-In-Reply-To: <282654@nixpkgs.nixlore.dev>
-References: <282654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rainfuck-cli: init at 1.0.0
+Date: Sun, 21 Jan 2024 17:57:38 +0000
+Message-ID: <282655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282654/commits/1fd8647222e5c0552719fe59dcab5716a1e08238
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282655
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3527aef71b465e6c419cc058f995e651da11ab6b)
----
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://gitlab.com/Oglo12/rainfuck-cli
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index bb1a62dab99e..909e83468d65 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1787,10 +1787,10 @@
-         "deps": {
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-KTvbe8reOTqzqXoPHBQY24mxvUSokGh8JlxCJTdNxbc=",
-+                "hash": "sha256-Y9SiwDHCkHi+s5zYWPtFPhxjpCQMrpZP+IBi/xYZFVo=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v26.6.5"
-+                "rev": "v26.6.6"
-             },
-             "src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2609,7 +2609,7 @@
-                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
-             }
-         },
--        "version": "26.6.5",
-+        "version": "26.6.6",
-         "modules": "116",
-         "chrome": "116.0.5845.228",
-         "node": "18.16.1",
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282655
+base-commit: 745e7d375797ad052ffafe14f9d50487e60ced9a

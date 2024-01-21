@@ -1,15 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.85.1.23348 -> 1.85.2.24019
-Date: Sun, 21 Jan 2024 12:54:40 +0000
-Message-ID: <282572.c1902620231@nixpkgs.nixlore.dev>
-In-Reply-To: <282572@nixpkgs.nixlore.dev>
-References: <282572@nixpkgs.nixlore.dev>
+Subject: Package request: AirSane
+Date: Sun, 21 Jan 2024 12:55:31 +0000
+Message-ID: <282580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282572#issuecomment-1902620231
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282580
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vscodium vscodium.passthru.tests
+**Project description**
+
+AirSane is a [SANE](http://www.sane-project.org/) frontend, and a scanner server that supports Apple's AirScan protocol. Scanners are detected automatically, and published through mDNS. Acquired images may be transferred in JPEG, PNG, and [PDF/raster](https://www.pdfraster.org/) format.
+
+**Metadata**
+
+* source URL: https://github.com/SimulPiscator/AirSane
+* license: gpl3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282580

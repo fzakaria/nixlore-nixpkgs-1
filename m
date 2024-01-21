@@ -1,76 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python312Packages.strenum: patch vendorized versioneer
-Date: Sun, 21 Jan 2024 08:15:29 +0000
-Message-ID: <282520.patch.038b0db1eefd@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python311Packages.spyse-python: refactor
+Date: Sun, 21 Jan 2024 08:15:30 +0000
+Message-ID: <282520.patch.69a93d9be8f9@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/038b0db1eefd60d5a8edf617a7395100d6ace09d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/69a93d9be8f9690c24cc6df3c623222a410846d8
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/strenum/default.nix        | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ .../python-modules/spyse-python/default.nix   | 35 +++++++++++--------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/strenum/default.nix b/pkgs/development/python-modules/strenum/default.nix
-index b7d2661ce2c8..b3ae130af270 100644
---- a/pkgs/development/python-modules/strenum/default.nix
-+++ b/pkgs/development/python-modules/strenum/default.nix
-@@ -1,14 +1,16 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/spyse-python/default.nix b/pkgs/development/python-modules/spyse-python/default.nix
+index 0064454a1eaf..56ffdfe8c080 100644
+--- a/pkgs/development/python-modules/spyse-python/default.nix
++++ b/pkgs/development/python-modules/spyse-python/default.nix
+@@ -7,32 +7,23 @@
  , pythonOlder
+ , requests
+ , responses
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "strenum";
-   version = "0.4.15";
+   pname = "spyse-python";
+   version = "2.2.3";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.8";
  
-@@ -19,6 +21,15 @@ buildPythonPackage rec {
-     hash = "sha256-LrDLIWiV/zIbl7CwKh7DAy4LoLyY7+hfUu8nqduclnA=";
+   src = fetchFromGitHub {
+     owner = "spyse-com";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "041k0037anwaxp2mh7mdk8rdsw9hdr3arigyyqfxfn35x8j41c3k";
++    repo = "spyse-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-c7BAJOplWNcd9v7FrEZuMHHdMpqtHljF7YpbdQYAMxA=";
    };
  
-+  patches = [
-+    # Replace SafeConfigParser and readfp, https://github.com/milanmeu/aioaseko/pull/6
-+    (fetchpatch {
-+      name = "replace-safeconfigparser.patch";
-+      url = "https://github.com/irgeek/StrEnum/commit/896bef1b7e4a50c8b53d90c8d2fb5c0164f08ecd.patch";
-+      hash = "sha256-dmmEzhy17huclo1wOubpBUDc2L7vqEU5b/6a5loM47A=";
-+    })
-+  ];
-+
+-  propagatedBuildInputs = [
+-    requests
+-    dataclasses-json
+-    responses
+-    limiter
+-  ];
+-
+-  # Tests requires an API token
+-  doCheck = false;
+-
+   patches = [
+     # Update limiter import and rate limit, https://github.com/spyse-com/spyse-python/pull/11
+     (fetchpatch {
+@@ -45,11 +36,26 @@ buildPythonPackage rec {
    postPatch = ''
      substituteInPlace setup.py \
-       --replace '"pytest-runner"' ""
-@@ -26,6 +37,10 @@ buildPythonPackage rec {
-       --replace " --cov=strenum --cov-report term-missing --black --pylint" ""
+       --replace "'dataclasses~=0.6'," "" \
++      --replace "dataclasses-json~=0.5.4" "dataclasses-json>=0.5.4" \
+       --replace "responses~=0.13.3" "responses>=0.13.3" \
+       --replace "limiter~=0.1.2" "limiter>=0.1.2" \
+       --replace "requests~=2.26.0" "requests>=2.26.0"
    '';
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
++  propagatedBuildInputs = [
++    requests
++    dataclasses-json
++    responses
++    limiter
++  ];
++
++  # Tests requires an API token
++  doCheck = false;
++
+   pythonImportsCheck = [
+     "spyse"
    ];
-@@ -35,7 +50,7 @@ buildPythonPackage rec {
-   ];
- 
+@@ -57,6 +63,7 @@ buildPythonPackage rec {
    meta = with lib; {
--    description = "MOdule for enum that inherits from str";
-+    description = "Module for enum that inherits from str";
-     homepage = "https://github.com/irgeek/StrEnum";
-     changelog = "https://github.com/irgeek/StrEnum/releases/tag/v${version}";
+     description = "Python module for spyse.com API";
+     homepage = "https://github.com/spyse-com/spyse-python";
++    changelog = "https://github.com/spyse-com/spyse-python/releases/tag/v${version}";
      license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

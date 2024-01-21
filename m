@@ -1,15 +1,28 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] collision: 3.6.0 -> 3.8.0
-Date: Sun, 21 Jan 2024 17:46:29 +0000
-Message-ID: <282286.c1902707683@nixpkgs.nixlore.dev>
-In-Reply-To: <282286@nixpkgs.nixlore.dev>
-References: <282286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cvxpy: 1.4.1 -> 1.4.2
+Date: Sun, 21 Jan 2024 17:55:36 +0000
+Message-ID: <282486.c1902710208@nixpkgs.nixlore.dev>
+In-Reply-To: <282486@nixpkgs.nixlore.dev>
+References: <282486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282286#issuecomment-1902707683
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282486#issuecomment-1902710208
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Result of `nixpkgs-review pr 282486` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist

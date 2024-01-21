@@ -1,29 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpaper: 1.1.28 -> 1.1.29
-Date: Sun, 21 Jan 2024 07:53:09 +0000
-Message-ID: <282475.rc1460742571@nixpkgs.nixlore.dev>
-In-Reply-To: <282475.patch.43e56a88df43@nixpkgs.nixlore.dev>
-References: <282475@nixpkgs.nixlore.dev> <282475.patch.43e56a88df43@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: 0.8.2 -> 0.9.1, libaom: remove butteraugli support
+Date: Sun, 21 Jan 2024 07:55:49 +0000
+Message-ID: <282472.c1902546030@nixpkgs.nixlore.dev>
+In-Reply-To: <282472@nixpkgs.nixlore.dev>
+References: <282472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282475#discussion_r1460742571
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282472#issuecomment-1902546030
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpaper/default.nix b/pkgs/development/libraries/libpaper/default.nix
-> @@ -1,12 +1,12 @@
-> [...]
-> -  version = "1.1.28";
-> +  version = "1.1.29";
->    pname = "libpaper";
->  
->    src = fetchurl {
->      url = "mirror://debian/pool/main/libp/libpaper/libpaper_${version}.tar.gz";
-> -    sha256 = "sha256-yLuUbsk9PCxyu7HXJX6QFyoipEoHoH+2uAKluyyV/dw=";
-> +    sha256 = "sha256-JjMOIemjEkZY1RX9hQsM3lRv9C2JsllqUmTF8Wd/BUc=";
+`buildDocs` was added in fefca2f6222be0235a128c656d06a8215c006426 to avoid a circular dependency with `libavif -> libaom -> libjxl -> graphviz -> gd -> libavif`. Since libaom no longer depends on libjxl this flag can be removed
 
-```suggestion
-    hash = "sha256-JjMOIemjEkZY1RX9hQsM3lRv9C2JsllqUmTF8Wd/BUc=";
-```
+The override in `top-level/all-packages.nix` disabling building the docs for the libjxl in libaom also needs to be removed

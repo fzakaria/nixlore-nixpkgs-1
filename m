@@ -1,51 +1,137 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] apfsprogs: unstable-2023-06-06 -> unstable-2023-11-30
-Date: Sun, 21 Jan 2024 16:33:22 +0000
-Message-ID: <282635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] apfsprogs: migrate to by-name
+Date: Sun, 21 Jan 2024 16:33:23 +0000
+Message-ID: <282635.patch.79393a0b8651@nixpkgs.nixlore.dev>
+In-Reply-To: <282635@nixpkgs.nixlore.dev>
+References: <282635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282635/commits/79393a0b8651641d2aa2a1d5234045eba6d53020
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/linux-apfs/apfsprogs/compare/91827679dfb1d6f5719fbe22fa67e89c17adb133...990163894d871f51ba102a75aed384a275c5991b
-Patch the code to let the tools output the git commit they were built with when running them with `-v`.
-Also migrate to by-name and enable `strictDeps` while we're at it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ pkgs/by-name/ap/apfsprogs/package.nix        | 45 ++++++++++++++++++++
+ pkgs/tools/filesystems/apfsprogs/default.nix | 45 --------------------
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/ap/apfsprogs/package.nix
+ delete mode 100644 pkgs/tools/filesystems/apfsprogs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282635
-base-commit: 4522b1558b1f30cb0954ff66b412e474e6ebdfde
+diff --git a/pkgs/by-name/ap/apfsprogs/package.nix b/pkgs/by-name/ap/apfsprogs/package.nix
+new file mode 100644
+index 000000000000..015bb0b88d1b
+--- /dev/null
++++ b/pkgs/by-name/ap/apfsprogs/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, nixosTests
++}:
++
++stdenv.mkDerivation {
++  pname = "apfsprogs";
++  version = "unstable-2023-06-06";
++
++  src = fetchFromGitHub {
++    owner = "linux-apfs";
++    repo = "apfsprogs";
++    rev = "91827679dfb1d6f5719fbe22fa67e89c17adb133";
++    hash = "sha256-gF7bOozAGGpuVP23mnPW81qH2gnVUdT9cxukzGJ+ydI=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++    make -C apfs-snap $makeFlags
++    make -C apfsck $makeFlags
++    make -C mkapfs $makeFlags
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    make -C apfs-snap install DESTDIR="$out" $installFlags
++    make -C apfsck install DESTDIR="$out" $installFlags
++    make -C mkapfs install DESTDIR="$out" $installFlags
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    apfs = nixosTests.apfs;
++  };
++
++  meta = with lib; {
++    description = "Experimental APFS tools for linux";
++    homepage = "https://github.com/linux-apfs/apfsprogs";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ Luflosi ];
++  };
++}
+diff --git a/pkgs/tools/filesystems/apfsprogs/default.nix b/pkgs/tools/filesystems/apfsprogs/default.nix
+deleted file mode 100644
+index 015bb0b88d1b..000000000000
+--- a/pkgs/tools/filesystems/apfsprogs/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nixosTests
+-}:
+-
+-stdenv.mkDerivation {
+-  pname = "apfsprogs";
+-  version = "unstable-2023-06-06";
+-
+-  src = fetchFromGitHub {
+-    owner = "linux-apfs";
+-    repo = "apfsprogs";
+-    rev = "91827679dfb1d6f5719fbe22fa67e89c17adb133";
+-    hash = "sha256-gF7bOozAGGpuVP23mnPW81qH2gnVUdT9cxukzGJ+ydI=";
+-  };
+-
+-  buildPhase = ''
+-    runHook preBuild
+-    make -C apfs-snap $makeFlags
+-    make -C apfsck $makeFlags
+-    make -C mkapfs $makeFlags
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-    make -C apfs-snap install DESTDIR="$out" $installFlags
+-    make -C apfsck install DESTDIR="$out" $installFlags
+-    make -C mkapfs install DESTDIR="$out" $installFlags
+-    runHook postInstall
+-  '';
+-
+-  passthru.tests = {
+-    apfs = nixosTests.apfs;
+-  };
+-
+-  meta = with lib; {
+-    description = "Experimental APFS tools for linux";
+-    homepage = "https://github.com/linux-apfs/apfsprogs";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ Luflosi ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e2ede1cc5483..41505ddae45b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3251,8 +3251,6 @@ with pkgs;
+ 
+   apfs-fuse = callPackage ../tools/filesystems/apfs-fuse { };
+ 
+-  apfsprogs = callPackage ../tools/filesystems/apfsprogs { };
+-
+   api-linter = callPackage ../development/tools/api-linter { };
+ 
+   apk-tools = callPackage ../tools/package-management/apk-tools {

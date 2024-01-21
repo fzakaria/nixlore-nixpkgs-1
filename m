@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird fails to launch in unstable branch
-Date: Sun, 21 Jan 2024 08:57:19 +0000
-Message-ID: <281827.c1902559386@nixpkgs.nixlore.dev>
-In-Reply-To: <281827@nixpkgs.nixlore.dev>
-References: <281827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldpd: 1.0.17 -> 1.0.18
+Date: Sun, 21 Jan 2024 09:25:41 +0000
+Message-ID: <281611.merged.1705829141@nixpkgs.nixlore.dev>
+In-Reply-To: <281611@nixpkgs.nixlore.dev>
+References: <281611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281827#issuecomment-1902559386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281611
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sometimes you get issues when you mix significantly different versions of OS and packages.  Usually it's triggered by impurities like OpenGL/mesa or some other plugin mechanisms.  Upstream devs typically assume that all "visible" package versions are consistent...
+Merged into master as 361332f581f99ae8dbead1a4ce6db2134012f6b8.

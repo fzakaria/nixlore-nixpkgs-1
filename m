@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.5 -> 1.6.6
-Date: Sun, 21 Jan 2024 11:34:52 +0000
-Message-ID: <282560.patch.761a5dfceff4@nixpkgs.nixlore.dev>
-In-Reply-To: <282560@nixpkgs.nixlore.dev>
-References: <282560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.apispec-webframeworks: 0.5.2 -> 1.0.0
+Date: Sun, 21 Jan 2024 11:36:28 +0000
+Message-ID: <282558.c1902601387@nixpkgs.nixlore.dev>
+In-Reply-To: <282558@nixpkgs.nixlore.dev>
+References: <282558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282560/commits/761a5dfceff444df90da295f84c76443818724b9
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282558#issuecomment-1902601387
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b51929ee926d2ac6355ffd3b3b253c365f78c17)
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 282558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 959c9bf4633e..8e037e13497a 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.5";
-+  version = "1.6.6";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-Fktyy3jeidEEdB7pCQ9AJOY7+tpDlJA0hENl8/pwtf0=";
-+    sha256 = "sha256-wbk6Ptvil0VzlrCgMdixPIpdwwyTcHBN+5ssEiUBfVI=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+  2 packages marked as broken and skipped:
+
+- python312Packages.apispec-webframeworks
+- python312Packages.apispec-webframeworks.dist
+
+  2 packages built:
+
+- python311Packages.apispec-webframeworks
+- python311Packages.apispec-webframeworks.dist

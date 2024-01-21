@@ -1,46 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.msal: refactor
-Date: Sun, 21 Jan 2024 20:10:19 +0000
-Message-ID: <282679.patch.bfec64e2438f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python311Packages.msal-extensions: 1.0.0 -> 1.1.0
+Date: Sun, 21 Jan 2024 20:10:20 +0000
+Message-ID: <282679.patch.901f60061821@nixpkgs.nixlore.dev>
 In-Reply-To: <282679@nixpkgs.nixlore.dev>
 References: <282679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282679/commits/bfec64e2438f166e8fb9f00ce25cf35a2f6fca00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282679/commits/901f60061821e5f751bb45094db45d052c9325ad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msal/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Diff: https://github.com/AzureAD/microsoft-authentication-extensions-for-python/compare/refs/tags/1.0.0...1.1.0
 
-diff --git a/pkgs/development/python-modules/msal/default.nix b/pkgs/development/python-modules/msal/default.nix
-index 9056955c16db..fb6eff799fbf 100644
---- a/pkgs/development/python-modules/msal/default.nix
-+++ b/pkgs/development/python-modules/msal/default.nix
-@@ -1,15 +1,17 @@
- { lib
-+, cryptography
- , buildPythonPackage
- , fetchPypi
- , pyjwt
- , pythonOlder
- , requests
+Changelog: https://github.com/AzureAD/microsoft-authentication-extensions-for-python/releases/tag/1.1.0
+---
+ .../msal-extensions/default.nix               | 47 ++++++++++---------
+ 1 file changed, 24 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
+index 65894b665cf2..0c7fad002e89 100644
+--- a/pkgs/development/python-modules/msal-extensions/default.nix
++++ b/pkgs/development/python-modules/msal-extensions/default.nix
+@@ -1,46 +1,47 @@
+-{ buildPythonPackage
+-, fetchPypi
+-, lib
+-, isPy27
+-
+-# pythonPackages
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
+ , msal
+-, pathlib2
+ , portalocker
 +, setuptools
++, pythonOlder
  }:
  
  buildPythonPackage rec {
-   pname = "msal";
-   version = "1.26.0";
+   pname = "msal-extensions";
+-  version = "1.0.0";
 -  format = "setuptools";
++  version = "1.1.0";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -18,7 +20,12 @@ buildPythonPackage rec {
-     hash = "sha256-IkdWB5/jOL6DhzdoK0n468IKh8HF7q9ZDarkUyuD3hU=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-xnarpWsMzjeD3htcXs/oKNuZgWeHUSbKS0fcZDZFE1Q=";
++  src = fetchFromGitHub {
++    owner = "AzureAD";
++    repo = "microsoft-authentication-extensions-for-python";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ScInTvOgFxP5mgep5FRu6YZHPTtXhrcZGFE7Wdvcm4c=";
    };
  
 +  nativeBuildInputs = [
@@ -48,7 +64,33 @@ index 9056955c16db..fb6eff799fbf 100644
 +  ];
 +
    propagatedBuildInputs = [
-+    cryptography
-     pyjwt
-     requests
-   ]
+     msal
+     portalocker
+-  ] ++ lib.optionals isPy27 [
+-    pathlib2
+   ];
+ 
+-  # upstream doesn't update this requirement probably because they use pip
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "portalocker~=1.0" "portalocker"
+-  '';
+-
+   # No tests found
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "msal_extensions"
++  ];
++
+   meta = with lib; {
+     description = "The Microsoft Authentication Library Extensions (MSAL-Extensions) for Python";
+     homepage = "https://github.com/AzureAD/microsoft-authentication-extensions-for-python";
++    changelog = "https://github.com/AzureAD/microsoft-authentication-extensions-for-python/releases/tag/${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [
+-      kamadorueda
+-    ];
++    maintainers = with maintainers; [ kamadorueda ];
+   };
+ }

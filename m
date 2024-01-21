@@ -1,60 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python311Packages.reproject: refactor
-Date: Sun, 21 Jan 2024 08:15:20 +0000
-Message-ID: <282520.patch.b70c0cb7e1cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] pict-rs: 0.5.0 -> 0.5.1
+Date: Sun, 21 Jan 2024 08:15:21 +0000
+Message-ID: <282520.patch.ad45f9efc13e@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/b70c0cb7e1cb29598200af8790ea73a21d7774c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/ad45f9efc13e0962bc7f55fed251b2d46a831ce9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/reproject/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/servers/web-apps/pict-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reproject/default.nix b/pkgs/development/python-modules/reproject/default.nix
-index 488a045211a1..bbab3a462dbb 100644
---- a/pkgs/development/python-modules/reproject/default.nix
-+++ b/pkgs/development/python-modules/reproject/default.nix
-@@ -4,7 +4,7 @@
- , astropy-healpix
- , buildPythonPackage
- , cloudpickle
--, cython
-+, cython_3
- , dask
- , fetchPypi
- , fsspec
-@@ -21,9 +21,9 @@
- buildPythonPackage rec {
-   pname = "reproject";
-   version = "0.13.0";
--  format = "pyproject";
-+  pyproject = true;
+diff --git a/pkgs/servers/web-apps/pict-rs/default.nix b/pkgs/servers/web-apps/pict-rs/default.nix
+index 00975cc95fec..9a73f738e194 100644
+--- a/pkgs/servers/web-apps/pict-rs/default.nix
++++ b/pkgs/servers/web-apps/pict-rs/default.nix
+@@ -13,17 +13,17 @@
  
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
+ rustPlatform.buildRustPackage rec {
+   pname = "pict-rs";
+-  version = "0.5.0";
++  version = "0.5.1";
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [
-     astropy-extension-helpers
--    cython
-+    cython_3
-     numpy
-     oldest-supported-numpy
-     setuptools-scm
-@@ -75,6 +75,7 @@ buildPythonPackage rec {
-     description = "Reproject astronomical images";
-     downloadPage = "https://github.com/astropy/reproject";
-     homepage = "https://reproject.readthedocs.io";
-+    changelog = "https://github.com/astropy/reproject/releases/tag/v${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ smaret ];
+   src = fetchFromGitea {
+     domain = "git.asonix.dog";
+     owner = "asonix";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-0NlLCUOg7Uk10MCjeqJCTcNidLPddkIBBl5mO8yXCAY=";
++    sha256 = "sha256-m0je0SfyjeMDJP/OTx41Goc6mcNavnlSDBZS5Uqw0p0=";
    };
+ 
+-  cargoHash = "sha256-IyVt+O+ISjJ2R//Na7z0HhDB6bGO/+Qpq34y1NUSufU=";
++  cargoHash = "sha256-O92m3Va8BAPZyDc4arufSkeHxGC8QpwOPx9FAG0A+TE=";
+ 
+   # needed for internal protobuf c wrapper library
+   PROTOC = "${protobuf}/bin/protoc";

@@ -1,34 +1,32 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Sun, 21 Jan 2024 20:29:32 +0000
-Message-ID: <275730.rc1461106426@nixpkgs.nixlore.dev>
-In-Reply-To: <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev> <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delfin: init at 0.3.0
+Date: Sun, 21 Jan 2024 20:59:41 +0000
+Message-ID: <275607.rc1461123893@nixpkgs.nixlore.dev>
+In-Reply-To: <275607.patch.d8c12720e33c@nixpkgs.nixlore.dev>
+References: <275607@nixpkgs.nixlore.dev> <275607.patch.d8c12720e33c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1461106426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275607#discussion_r1461123893
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/de/delfin/package.nix b/pkgs/by-name/de/delfin/package.nix
+> @@ -0,0 +1,83 @@
 > [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
+> +    (lib.mesonOption "profile" "release")
 > +  ];
 > +
+> +  passthru.updateScript = gitUpdater {
+> +    rev-prefix = "v";
+> +  };
+> +
+> +  meta = with lib; {
 
-Seems like this got removed
+please set `platforms`
 
-```suggestion
-
-  # requires network
-  doCheck = false;
-
+Of note from the darwin ofborg build:
+```
+fatal error: 'epoxy/egl.h' file not found
 ```

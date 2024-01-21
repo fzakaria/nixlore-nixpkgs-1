@@ -1,47 +1,82 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.mujoco: fix build for aarch64-linux
-Date: Sun, 21 Jan 2024 11:30:23 +0000
-Message-ID: <282555.patch.c036475d1adc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mujoco: 3.1.0 -> 3.1.1
+Date: Sun, 21 Jan 2024 11:30:24 +0000
+Message-ID: <282555.patch.a9f8122a9e80@nixpkgs.nixlore.dev>
 In-Reply-To: <282555@nixpkgs.nixlore.dev>
 References: <282555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282555/commits/c036475d1adc4a965dd8b2dfd81c9ef12a33406f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282555/commits/a9f8122a9e8061d3ec92dec019a5a258232aa444
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.1.1
 ---
- pkgs/development/python-modules/mujoco/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/science/robotics/mujoco/default.nix | 9 +++++----
+ pkgs/development/python-modules/mujoco/default.nix    | 5 +++--
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
+diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+index 95d3e1269350..266118e881bf 100644
+--- a/pkgs/applications/science/robotics/mujoco/default.nix
++++ b/pkgs/applications/science/robotics/mujoco/default.nix
+@@ -129,15 +129,15 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mujoco";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   # Bumping version? Make sure to look though the MuJoCo's commit
+   # history for bumped dependency pins!
+   src = fetchFromGitHub {
+     owner = "google-deepmind";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-a8h30psoAlj9dI4j8IfY3WzWjY4MrRosGbvgt79s1BQ=";
++    repo = "mujoco";
++    rev = "refs/tags/${version}";
++    hash = "sha256-+2nt7G8j6Pi60cfMBPYWPGwD8wpxDOSylenm0oCitzM=";
+   };
+ 
+   patches = [ ./mujoco-system-deps-dont-fetch.patch ];
+@@ -180,6 +180,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Multi-Joint dynamics with Contact. A general purpose physics simulator.";
+     homepage = "https://mujoco.org/";
++    changelog = "https://github.com/google-deepmind/mujoco/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ samuela tmplt ];
+   };
 diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
-index 396a65f23d21..001b98149b43 100644
+index 001b98149b43..3586cec51f60 100644
 --- a/pkgs/development/python-modules/mujoco/default.nix
 +++ b/pkgs/development/python-modules/mujoco/default.nix
-@@ -12,6 +12,7 @@
- , pyopengl
- , python
- , setuptools
-+, stdenv
- }:
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-@@ -56,11 +57,15 @@ buildPythonPackage rec {
-       # E.g. 3.11.2 -> "311"
-       pythonVersionMajorMinor = with lib.versions;
-         "${major python.pythonVersion}${minor python.pythonVersion}";
-+
-+      # E.g. "linux-aarch64"
-+      platform = with stdenv.hostPlatform.parsed;
-+        "${kernel.name}-${cpu.name}";
-     in ''
-       ${perl}/bin/perl -0777 -i -pe "s/GIT_REPO\n.*\n.*GIT_TAG\n.*\n//gm" mujoco/CMakeLists.txt
-       ${perl}/bin/perl -0777 -i -pe "s/(FetchContent_Declare\(\n.*lodepng\n.*)(GIT_REPO.*\n.*GIT_TAG.*\n)(.*\))/\1\3/gm" mujoco/simulate/CMakeLists.txt
+   pname = "mujoco";
+-  version = "3.1.0";
++  version = "3.1.1";
  
--      build="/build/${pname}-${version}/build/temp.linux-x86_64-cpython-${pythonVersionMajorMinor}/"
-+      build="/build/${pname}-${version}/build/temp.${platform}-cpython-${pythonVersionMajorMinor}/"
-       mkdir -p $build/_deps
-       ln -s ${mujoco.pin.lodepng} $build/_deps/lodepng-src
-       ln -s ${mujoco.pin.eigen3} $build/_deps/eigen-src
+   pyproject = true;
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   # in the project's CI.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-rZNVihIuvNJnQWqA5tV9DG5r3/LttWNW6fN2js+fDb8=";
++    hash = "sha256-ESEnPeL79O0wnllEo9s50B84WyINIOeMRg7E78BpRbM=";
+   };
+ 
+   nativeBuildInputs = [ cmake setuptools ];
+@@ -76,6 +76,7 @@ buildPythonPackage rec {
+     description =
+       "Python bindings for MuJoCo: a general purpose physics simulator.";
+     homepage = "https://mujoco.org/";
++    changelog = "https://github.com/google-deepmind/mujoco/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ tmplt ];
+   };

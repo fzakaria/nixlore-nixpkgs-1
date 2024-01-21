@@ -1,88 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python311Packages.dataprep-ml: relax pydantic
-Date: Sun, 21 Jan 2024 08:15:34 +0000
-Message-ID: <282520.patch.9a37d9cb6ae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python311Packages.stravalib: refactor
+Date: Sun, 21 Jan 2024 08:15:35 +0000
+Message-ID: <282520.patch.72a0aad0b7df@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/9a37d9cb6ae2ef3c8d800d0b12e717fa685eacb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/72a0aad0b7dfba4df0bcbc5bc3bc3174cb0f6e96
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dataprep-ml/default.nix    | 31 ++++++++++++-------
- 1 file changed, 20 insertions(+), 11 deletions(-)
+ .../python-modules/stravalib/default.nix      | 38 +++++++++----------
+ 1 file changed, 18 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
-index 6af89e238ccd..00a25158bc87 100644
---- a/pkgs/development/python-modules/dataprep-ml/default.nix
-+++ b/pkgs/development/python-modules/dataprep-ml/default.nix
-@@ -1,24 +1,28 @@
+diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
+index df64dbebab50..174c583d0745 100644
+--- a/pkgs/development/python-modules/stravalib/default.nix
++++ b/pkgs/development/python-modules/stravalib/default.nix
+@@ -1,23 +1,23 @@
  { lib
++, arrow
  , buildPythonPackage
-+, colorlog
-+, dataclasses-json
  , fetchPypi
--, pythonOlder
--, poetry-core
-+, nltk-data
- , numpy
- , pandas
-+, poetry-core
-+, pydantic
- , pydateinfer
- , python-dateutil
+-, nose
+-, setuptools
+-, setuptools-scm
+-, wheel
+-, arrow
+-, requests
+-, units
+ , pint
+ , pydantic
 +, pythonOlder
-+, pythonRelaxDepsHook
- , scipy
--, type-infer
--, dataclasses-json
--, colorlog
--, pydantic
--, nltk-data
- , symlinkJoin
-+, type-infer
+ , pytz
+-, six
++, requests
++, responses
++, setuptools
++, setuptools-scm
  }:
- let
-   testNltkData = symlinkJoin {
-     name = "nltk-test-data";
--    paths = [ nltk-data.punkt nltk-data.stopwords ];
-+    paths = [
-+      nltk-data.punkt
-+      nltk-data.stopwords
-+    ];
-   };
- in
- buildPythonPackage rec {
-@@ -35,20 +39,25 @@ buildPythonPackage rec {
-     hash = "sha256-BtnRmj5JtgNdCFowgNdpIZn5vUdw8QYCWneHfDgC4/c=";
-   };
  
-+  pythonRelaxDeps = [
-+    "pydantic"
-+  ];
+ buildPythonPackage rec {
+   pname = "stravalib";
+   version = "1.5";
+-  format = "pyproject";
++  pyproject = true;
 +
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -27,31 +27,29 @@ buildPythonPackage rec {
    nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
+     setuptools
+     setuptools-scm
+-    wheel
+-  ];
+-
+-  nativeCheckInputs = [
+-    nose
    ];
  
    propagatedBuildInputs = [
-+    colorlog
-+    dataclasses-json
-     numpy
-     pandas
-+    pydantic
-     pydateinfer
-     python-dateutil
-     scipy
-     type-infer
--    dataclasses-json
--    colorlog
--    pydantic
+     arrow
+-    requests
+-    units
+     pint
+     pydantic
+     pytz
+-    six
++    requests
++    responses
    ];
  
-   # PyPI tarball has no tests
+-  # tests require network access
+-  # testing strava api
++  # Tests require network access, testing strava API
+   doCheck = false;
+ 
++  pythonImportsCheck = [
++    "stravalib"
++  ];
++
+   meta = with lib; {
+     description = "Python library for interacting with Strava v3 REST API";
+     homepage = "https://github.com/stravalib/stravalib";
++    changelog = "https://github.com/stravalib/stravalib/releases/tag/v${version}";
+     license = licenses.asl20;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }

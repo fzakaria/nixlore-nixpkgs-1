@@ -1,40 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] textplots: 0.8.4 -> 0.8.5
-Date: Sun, 21 Jan 2024 08:15:51 +0000
-Message-ID: <282520.patch.74a19c373ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] linux_6_7: 6.7 -> 6.7.1
+Date: Sun, 21 Jan 2024 08:15:52 +0000
+Message-ID: <282520.patch.61a31b215415@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/74a19c373ed3c6939f0e3cb92bea5d5b157b0b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/61a31b215415d94394ddc4793214eaa000adefe4
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/textplots/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/graphics/textplots/default.nix b/pkgs/tools/graphics/textplots/default.nix
-index 81d9b5de3e36..79787ec7e7d2 100644
---- a/pkgs/tools/graphics/textplots/default.nix
-+++ b/pkgs/tools/graphics/textplots/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "textplots";
--  version = "0.8.4";
-+  version = "0.8.5";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-DtDxD3b8idYOBcHKkLbOy6NUU0bjWzDySGoW8uOT4xc=";
-+    hash = "sha256-83EAe6O8ETsuGJ5MK6kt68OnJL+r+BAYkFzvzlxHyp4=";
-   };
- 
--  cargoHash = "sha256-tXqonC4qawS6eu9dPt/6/TVYCjTroG+9XikmYQHCLdA=";
-+  cargoHash = "sha256-O47b00PGRXTWWxywitS2V15gXahzgjNvFKUvE+VMXaM=";
- 
-   buildFeatures = [ "tool" ];
- 
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 197b5d638861..8033b8e43820 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -32,7 +32,7 @@
+         "hash": "sha256:01a6czk6xz9syxvkb2yhbn3vypqy2mnjq7ni84x4nklw7n6frmqz"
+     },
+     "6.7": {
+-        "version": "6.7",
+-        "hash": "sha256:0s8hbcsg7fdvspqam8kzcxygjsznr4zfi60nqgc81l3n4m518cgg"
++        "version": "6.7.1",
++        "hash": "sha256:1hv8mma3i6zhjix5k2g12jmajqy29c1xjfjkllmj18l6irbgmkqy"
+     }
+ }

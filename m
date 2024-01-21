@@ -1,12 +1,12 @@
 From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Sun, 21 Jan 2024 15:49:23 +0000
-Message-ID: <278373.rc1460957862@nixpkgs.nixlore.dev>
-In-Reply-To: <278373.patch.a563b20aad7f@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev> <278373.patch.a563b20aad7f@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 15:53:40 +0000
+Message-ID: <278373.rc1460959826@nixpkgs.nixlore.dev>
+In-Reply-To: <278373.rc1460957862@nixpkgs.nixlore.dev>
+References: <278373@nixpkgs.nixlore.dev> <278373.rc1460957862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1460957862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#discussion_r1460959826
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,7 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  ParseWin32Registry = callPackage ../development/perl-modules/ParseWin32Registry { };
 
-I recommend defining `perlPackages.ParseWin32Registry` similar to how other packages are defined in `perl-packages.nix` unless there is a specific reason for it being defined in its own .nix file.
-
-When it is defined in perl-packages.nix, it will also be updated semi-automatically when we do mass updates.
+Also, 
+- The commit message `perl.pkgs.ParseWin32Registry: init at 1.1` should be `perlPackages.ParseWin32Registry: init at 1.1`
+- The body of the commit messages contain multiple lines like "Update perl-packages.nix" and "Update package.nix" that are not relevant, please reword these.
+- `perl` is not a required to be defined as a buildInput when using `buildPerlPackage`

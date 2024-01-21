@@ -1,26 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python311Packages.flet-core: 0.18.0 -> 0.19.0
-Date: Sun, 21 Jan 2024 06:56:12 +0000
-Message-ID: <282478.c1902534764@nixpkgs.nixlore.dev>
+Date: Sun, 21 Jan 2024 06:57:05 +0000
+Message-ID: <282478.merged.1705820225@nixpkgs.nixlore.dev>
 In-Reply-To: <282478@nixpkgs.nixlore.dev>
 References: <282478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282478#issuecomment-1902534764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282478
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282478` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.flet
-- python311Packages.flet-core
-- python311Packages.flet-core.dist
-- python311Packages.flet-runtime
-- python311Packages.flet-runtime.dist
-- python311Packages.flet.dist
-- python312Packages.flet-core
-- python312Packages.flet-core.dist
+Merged into master as ac837b96daee719dcbb4cb352ec94d537a84314b.

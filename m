@@ -1,49 +1,80 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rye: 0.18.0 -> 0.19.0
-Date: Sun, 21 Jan 2024 13:44:02 +0000
-Message-ID: <282587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rye: 0.18.0 -> 0.19.0
+Date: Sun, 21 Jan 2024 13:44:03 +0000
+Message-ID: <282587.patch.e3839f3e9042@nixpkgs.nixlore.dev>
+In-Reply-To: <282587@nixpkgs.nixlore.dev>
+References: <282587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282587/commits/e3839f3e9042ef541ac713cd79d1c3eb359be1c4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/mitsuhiko/rye/compare/refs/tags/0.18.0...0.19.0
 
 Changelog: https://github.com/mitsuhiko/rye/releases/tag/0.19.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rye/Cargo.lock  | 13 ++++++++++++-
+ pkgs/development/tools/rye/default.nix |  4 ++--
+ 2 files changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282587
-base-commit: 43e4d9e2eb5124b9b4920e0ed6372d5c66c66670
+diff --git a/pkgs/development/tools/rye/Cargo.lock b/pkgs/development/tools/rye/Cargo.lock
+index 41a6e31df128..414d7d2d41e4 100644
+--- a/pkgs/development/tools/rye/Cargo.lock
++++ b/pkgs/development/tools/rye/Cargo.lock
+@@ -1781,7 +1781,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "rye"
+-version = "0.18.0"
++version = "0.19.0"
+ dependencies = [
+  "age",
+  "anyhow",
+@@ -1827,6 +1827,7 @@ dependencies = [
+  "whattheshell",
+  "which",
+  "winapi",
++ "winreg",
+  "zip",
+  "zstd",
+ ]
+@@ -2654,6 +2655,16 @@ dependencies = [
+  "memchr",
+ ]
+ 
++[[package]]
++name = "winreg"
++version = "0.51.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "937f3df7948156640f46aacef17a70db0de5917bda9c92b0f751f3a955b588fc"
++dependencies = [
++ "cfg-if",
++ "windows-sys 0.48.0",
++]
++
+ [[package]]
+ name = "x25519-dalek"
+ version = "1.1.1"
+diff --git a/pkgs/development/tools/rye/default.nix b/pkgs/development/tools/rye/default.nix
+index 4a952fb84bdd..870c9ac2ae39 100644
+--- a/pkgs/development/tools/rye/default.nix
++++ b/pkgs/development/tools/rye/default.nix
+@@ -12,13 +12,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "rye";
+-  version = "0.18.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mitsuhiko";
+     repo = "rye";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-IxR9FUzX4i9QeQ2vDtwMC36nSvYuKTSLnhJl+r7fTOo=";
++    hash = "sha256-c5PIJMqe5ljNy582LuYJK18ixrphVhYRtiF5X5CB20Y=";
+   };
+ 
+   cargoLock = {

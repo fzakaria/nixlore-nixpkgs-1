@@ -1,17 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.14.3 -> 0.14.5
-Date: Sun, 21 Jan 2024 15:43:30 +0000
-Message-ID: <282619.r1835368117@nixpkgs.nixlore.dev>
-In-Reply-To: <282619@nixpkgs.nixlore.dev>
-References: <282619@nixpkgs.nixlore.dev>
+Subject: Build failure: EBTKS (darwin)
+Date: Sun, 21 Jan 2024 15:48:56 +0000
+Message-ID: <282626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282619#pullrequestreview-1835368117
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282626
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Steps To Reproduce
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+For x86_64-darwin, aarch64-darwin:
+
+1. nix build .#EBTKS
+
+### Build log
+
+> error: ISO C++17 does not allow 'register' storage class specifier
+
+* x86_64-darwin: https://hydra.nixos.org/build/246435118/nixlog/1
+* aarch64-darwin: https://hydra.nixos.org/build/246550775/nixlog/1
+
+### Additional context
+
+
+### Notify maintainers
+
+@bcdarwin
+
+### PR marking broken
+
+* https://github.com/NixOS/nixpkgs/pull/282627
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282626

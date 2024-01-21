@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roundcube: 1.6.5 -> 1.6.6
-Date: Sun, 21 Jan 2024 11:34:52 +0000
-Message-ID: <282546.c1902601033@nixpkgs.nixlore.dev>
-In-Reply-To: <282546@nixpkgs.nixlore.dev>
-References: <282546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mujoco: 3.1.0 -> 3.1.1
+Date: Sun, 21 Jan 2024 11:37:21 +0000
+Message-ID: <282555.c1902601563@nixpkgs.nixlore.dev>
+In-Reply-To: <282555@nixpkgs.nixlore.dev>
+References: <282555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282546#issuecomment-1902601033
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282555#issuecomment-1902601563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282560
+Result of `nixpkgs-review pr 282555` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- mujoco
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist

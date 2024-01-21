@@ -1,48 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python311Packages.aioopenexchangerates: 0.4.5 -> 0.4.6
-Date: Sun, 21 Jan 2024 08:15:46 +0000
-Message-ID: <282520.patch.dac324dcee7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python311Packages.cysignals: revert to cython 0.29 for the moment
+Date: Sun, 21 Jan 2024 08:15:47 +0000
+Message-ID: <282520.patch.f422380eb51f@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/dac324dcee7a51719c9d9e331c52cf2140308459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/f422380eb51fc36ec8bc0c5e843fac01290236af
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aioopenexchangerates/compare/refs/tags/v0.4.5...v0.4.6
-
-Changelog: https://github.com/MartinHjelmare/aioopenexchangerates/blob/v0.4.6/CHANGELOG.md
 ---
- .../python-modules/aioopenexchangerates/default.nix          | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/cysignals/default.nix            | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioopenexchangerates/default.nix b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-index 1cfee59a0003..744a940957b6 100644
---- a/pkgs/development/python-modules/aioopenexchangerates/default.nix
-+++ b/pkgs/development/python-modules/aioopenexchangerates/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/cysignals/default.nix b/pkgs/development/python-modules/cysignals/default.nix
+index fe0ca2e17a09..b64d3f8d7174 100644
+--- a/pkgs/development/python-modules/cysignals/default.nix
++++ b/pkgs/development/python-modules/cysignals/default.nix
+@@ -1,8 +1,9 @@
+ { lib
+ , autoreconfHook
++, fetchpatch
+ , fetchPypi
+ , buildPythonPackage
+-, cython_3
++, cython
+ , pariSupport ? true, pari # for interfacing with the PARI/GP signal handler
+ }:
  
- buildPythonPackage rec {
-   pname = "aioopenexchangerates";
--  version = "0.4.5";
-+  version = "0.4.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -21,11 +21,12 @@ buildPythonPackage rec {
-     owner = "MartinHjelmare";
-     repo = "aioopenexchangerates";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4mvd5G4qpebocg74Kz/+XtJovDnGJJYPigyhke9YDjA=";
-+    hash = "sha256-6lgjblCyc4NSnw+nlCH0SKV7f9aa4qcfa7v9pgzusKo=";
+@@ -18,6 +19,14 @@ buildPythonPackage rec {
+     hash = "sha256-Dx4yHlWgf5AchqNqHkSX9v+d/nAGgdATCjjDbk6yOMM=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace 'pydantic = "^1.9"' 'pydantic = "*"' \
-       --replace " --cov=aioopenexchangerates --cov-report=term-missing:skip-covered" ""
++  patches = [
++    # https://github.com/sagemath/cysignals/pull/193
++    (fetchpatch {
++      url = "https://github.com/sagemath/cysignals/commit/474179c87ab0ff562fdfd2471b02797e4bdd3148.diff";
++      sha256 = "sha256-qEAmf4kU+QDI/JPFNjQMZIjMBk8dnaLmOpagIBMsh7w=";
++    })
++  ];
++
+   # explicit check:
+   # build/src/cysignals/implementation.c:27:2: error: #error "cysignals must be compiled without _FORTIFY_SOURCE"
+   hardeningDisable = [
+@@ -34,7 +43,7 @@ buildPythonPackage rec {
    '';
  
+   propagatedBuildInputs = [
+-    cython_3
++    cython
+   ] ++ lib.optionals pariSupport [
+     # When cysignals is built with pari, including cysignals into the
+     # buildInputs of another python package will cause cython to link against

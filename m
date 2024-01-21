@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avro-tools: 1.11.1 -> 1.11.3
-Date: Sun, 21 Jan 2024 07:39:30 +0000
-Message-ID: <282515.patch.5d97f17791fc@nixpkgs.nixlore.dev>
-In-Reply-To: <282515@nixpkgs.nixlore.dev>
-References: <282515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjxl: 0.8.2 -> 0.9.1, libaom: remove butteraugli support
+Date: Sun, 21 Jan 2024 07:42:44 +0000
+Message-ID: <282472.rc1460741234@nixpkgs.nixlore.dev>
+In-Reply-To: <282472.patch.15a8cd49df44@nixpkgs.nixlore.dev>
+References: <282472@nixpkgs.nixlore.dev> <282472.patch.15a8cd49df44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282515/commits/5d97f17791fcdb60534e62b298d16855221c9f6f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282472#discussion_r1460741234
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/avro-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+> @@ -1,5 +1,5 @@
+>  { lib, stdenv, fetchzip, yasm, perl, cmake, pkg-config, python3
+> -, enableButteraugli ? true, libjxl
+> +, libjxl
 
-diff --git a/pkgs/development/tools/avro-tools/default.nix b/pkgs/development/tools/avro-tools/default.nix
-index 59ea3f5b15e6..0868ab8e7f8c 100644
---- a/pkgs/development/tools/avro-tools/default.nix
-+++ b/pkgs/development/tools/avro-tools/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "avro-tools";
--  version = "1.11.1";
-+  version = "1.11.3";
- 
-   src = fetchurl {
-     url =
-     "mirror://maven/org/apache/avro/avro-tools/${version}/${pname}-${version}.jar";
--    sha256 = "sha256-uVTnWXbCS3JQkHWxopixhNue/ihzvukJ0CNDL5gm24g=";
-+    sha256 = "sha256-dPaV1rZxxE+G/gB7hEDyiMI7ZbzkTpNEtexp/Y6hrPI=";
-   };
- 
-   dontUnpack = true;
+libjxl is as far as I know only used for butteraugli, (and is as of now unused in the actual package). So `libjxl` should be removed as well

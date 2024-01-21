@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vibrantLinux: init at 2.1.10
-Date: Sat, 20 Jan 2024 23:40:06 +0000
-Message-ID: <272579.merged.1705794006@nixpkgs.nixlore.dev>
-In-Reply-To: <272579@nixpkgs.nixlore.dev>
-References: <272579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargazer: Implement full upstream test suite in nixosTests.stargazer
+Date: Sun, 21 Jan 2024 19:28:57 +0000
+Message-ID: <272779.merged.1705865337@nixpkgs.nixlore.dev>
+In-Reply-To: <272779@nixpkgs.nixlore.dev>
+References: <272779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272579
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272779
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76702cf9d7dcb018a6ebcaba64157e411e19b69a.
+Merged into master as 71ef6600a9668a897374cbd541390e8429bfcfb3.

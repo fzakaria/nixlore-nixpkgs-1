@@ -1,17 +1,15 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sip: fix typo
-Date: Sun, 21 Jan 2024 08:24:51 +0000
-Message-ID: <282473.c1902552672@nixpkgs.nixlore.dev>
-In-Reply-To: <282473@nixpkgs.nixlore.dev>
-References: <282473@nixpkgs.nixlore.dev>
+Subject: Re: sbcl: missing sourceProvenance declarations
+Date: Sun, 21 Jan 2024 08:25:31 +0000
+Message-ID: <282476.c1902552806@nixpkgs.nixlore.dev>
+In-Reply-To: <282476@nixpkgs.nixlore.dev>
+References: <282476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282473#issuecomment-1902552672
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282476#issuecomment-1902552806
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have an example?
-
-I encountered it when trying to build `pythonPackages.poppler-qt5`.
+Since I'm apparently attached as a maintainer to this issue somehow I will just flat out say: I don't know any of these platforms, I don't consider myself a maintainer for them , I hope someone fixes this issue and I wish them the best, but I'm unsubscribing. Godspeed!

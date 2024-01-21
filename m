@@ -1,43 +1,17 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: 1.27.0 -> 1.28.1
-Date: Sun, 21 Jan 2024 00:19:10 +0000
-Message-ID: <282435.c1902458845@nixpkgs.nixlore.dev>
-In-Reply-To: <282435@nixpkgs.nixlore.dev>
-References: <282435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazpaint: 7.2.2 -> 7.2.2-unstable-2024-01-20
+Date: Sun, 21 Jan 2024 00:20:12 +0000
+Message-ID: <282384.c1902459253@nixpkgs.nixlore.dev>
+In-Reply-To: <282384@nixpkgs.nixlore.dev>
+References: <282384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282435#issuecomment-1902458845
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282384#issuecomment-1902459253
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I think ofborg is just running low on space. Let's wait a little, and retry later
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
-
-  2 packages failed to build:
-
-- discourse
-- discourseAllPlugins
-
-  13 packages built:
-
-- buf
-- dart-sass
-- dart-sass.pubcache
-- ignite-cli
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- quarto
-- quartoMinimal
-- rstudio
-- rstudio-server
-- rstudioServerWrapper
-- rstudioWrapper
-- shopware-cli
-
-According to hydra, discourse is [already not building](https://hydra.nixos.org/job/nixpkgs/trunk/discourse.x86_64-linux)
+CI is green now.

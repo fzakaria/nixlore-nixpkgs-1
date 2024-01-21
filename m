@@ -1,49 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jasper: 4.1.0 -> 4.1.2
-Date: Sun, 21 Jan 2024 02:07:01 +0000
-Message-ID: <282466.patch.29d5229918b7@nixpkgs.nixlore.dev>
-In-Reply-To: <282466@nixpkgs.nixlore.dev>
-References: <282466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratchet: init at 0.7.0
+Date: Sun, 21 Jan 2024 02:09:35 +0000
+Message-ID: <282464.c1902478873@nixpkgs.nixlore.dev>
+In-Reply-To: <282464@nixpkgs.nixlore.dev>
+References: <282464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282466/commits/29d5229918b72f309a18d289dbdbb4f38e363068
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282464#issuecomment-1902478873
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f9a23bcc442dce253219fc461a9d85f025a0cdd3)
----
- pkgs/by-name/ja/jasper/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 282464` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ja/jasper/package.nix b/pkgs/by-name/ja/jasper/package.nix
-index bb059cde347f..47a8cf5b85a1 100644
---- a/pkgs/by-name/ja/jasper/package.nix
-+++ b/pkgs/by-name/ja/jasper/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jasper";
--  version = "4.1.0";
-+  version = "4.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "jasper-software";
-     repo = "jasper";
-     rev = "version-${finalAttrs.version}";
--    hash = "sha256-u5380inzLmOT0v6emOtjU3pIEQqTmziAVz1R6QG77x0=";
-+    hash = "sha256-tTgoRLthNLqRO8fDrmGHVCB9QXpmPmTr9uqSFwkIK+s=";
-   };
- 
-   outputs = [ "out" "doc" "man" ];
-@@ -26,6 +26,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # Since "build" already exists and is populated, cmake tries to use it,
-   # throwing uncomprehensible error messages...
-   cmakeBuildDir = "build-directory";
-+  cmakeFlags = [
-+    (lib.cmakeBool "ALLOW_IN_SOURCE_BUILD" true)
-+  ];
- 
-   strictDeps = true;
- 
+  1 package built:
+
+- ratchet

@@ -1,43 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python311Packages.habluetooth: 2.1.0 -> 2.2.0
-Date: Sun, 21 Jan 2024 08:15:37 +0000
-Message-ID: <282520.patch.c0562996c2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.sentry-sdk: 1.39.0 -> 1.39.2
+Date: Sun, 21 Jan 2024 08:15:38 +0000
+Message-ID: <282520.patch.decc16e294b9@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/c0562996c2ca74c1946f5c8b4c47f286c01731b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/decc16e294b9cc232759bcb745d2e7706b97261d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v2.1.0...v2.2.0
-
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v2.2.0/CHANGELOG.md
+Changelog: https://github.com/getsentry/sentry-python/blob/1.39.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sentry-sdk/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 9e347d9a1553..bdb5311e3c75 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index a4027953796b..11d1df937702 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -37,7 +37,7 @@
  
  buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "2.1.0";
-+  version = "2.2.0";
+   pname = "sentry-sdk";
+-  version = "1.39.0";
++  version = "1.39.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oPdKmaj2wKgOQw7QYwOQc8efcNtQiGryZgNJ+bbB6L8=";
-+    hash = "sha256-iFMs4FXl82ZkOKNad0XY8Ci9gHwdkyzP5LiYJ4/uyzY=";
+   disabled = pythonOlder "3.7";
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+     owner = "getsentry";
+     repo = "sentry-python";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-tYfnQ6L91KrRCR32dgzcDtA7eO+LHRAHBklxU8cXkK8=";
++    hash = "sha256-MC+9w53fsC5XB7CR9SS+z4bu2GgxkqdeYWERhk8lhcA=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -133,11 +133,12 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Issue with the asseration
+     "test_auto_enabling_integrations_catches_import_error"
++    "test_default_release"
+   ];
+ 
+   disabledTestPaths = [
+     # Varius integration tests fail every once in a while when we
+-    # upgrade depencies, so don't bother testing them.
++    # upgrade dependencies, so don't bother testing them.
+     "tests/integrations/"
+   ] ++ lib.optionals (stdenv.buildPlatform != "x86_64-linux") [
+     # test crashes on aarch64

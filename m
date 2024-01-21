@@ -1,43 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python312Packages.pip-api: 0.0.30 -> 0.0.31
-Date: Sun, 21 Jan 2024 08:16:15 +0000
-Message-ID: <282520.patch.34d328a77e16@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python311Packages.ufo2ft: refactor
+Date: Sun, 21 Jan 2024 08:16:16 +0000
+Message-ID: <282520.patch.276eab8ad0d3@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/34d328a77e167e6e66900951b10d15709e45585a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/276eab8ad0d37dca5fd7095f58ec4db4ad55d68c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/di/pip-api/compare/refs/tags/0.0.30...0.0.31
-
-Changelog: https://github.com/di/pip-api/blob/0.0.31/CHANGELOG
 ---
- pkgs/development/python-modules/pip-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ufo2ft/default.nix         | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip-api/default.nix b/pkgs/development/python-modules/pip-api/default.nix
-index b8a89ee623a1..c7819229ef16 100644
---- a/pkgs/development/python-modules/pip-api/default.nix
-+++ b/pkgs/development/python-modules/pip-api/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/ufo2ft/default.nix b/pkgs/development/python-modules/ufo2ft/default.nix
+index f0d517732805..b53b3bd27a04 100644
+--- a/pkgs/development/python-modules/ufo2ft/default.nix
++++ b/pkgs/development/python-modules/ufo2ft/default.nix
+@@ -1,28 +1,22 @@
+ { lib
+-, buildPythonPackage
+-, fetchPypi
+-
+-# build
+-, setuptools-scm
+-
+-# runtime
+ , booleanoperations
++, buildPythonPackage
+ , cffsubr
+ , compreffor
+ , cu2qu
+ , defcon
++, fetchPypi
+ , fonttools
++, pytestCheckHook
++, setuptools-scm
+ , skia-pathops
+ , ufolib2
+-
+-# tests
+-, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
-   pname = "pip-api";
--  version = "0.0.30";
-+  version = "0.0.31";
-   pyproject = true;
+   pname = "ufo2ft";
+   version = "2.33.4";
+-  format = "setuptools";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "di";
-     repo = "pip-api";
-     rev = "refs/tags/${version}";
--    hash = "sha256-vl3CeVE0QdX2LsknpNg79s9IT0Qux63BreSXYLoDEcQ=";
-+    hash = "sha256-WFyrEEfrGwsITYzQaukwmz5ml+I6zlMddINTkGeNUTM=";
+   src = fetchPypi {
+     inherit pname version;
+@@ -50,19 +44,22 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [
++  disabledTests = [
+     # Do not depend on skia.
+-    "--deselect=tests/integration_test.py::IntegrationTest::test_removeOverlaps_CFF_pathops"
+-    "--deselect=tests/integration_test.py::IntegrationTest::test_removeOverlaps_pathops"
+-    "--deselect=tests/preProcessor_test.py::TTFPreProcessorTest::test_custom_filters_as_argument"
+-    "--deselect=tests/preProcessor_test.py::TTFInterpolatablePreProcessorTest::test_custom_filters_as_argument"
++    "test_removeOverlaps_CFF_pathops"
++    "test_removeOverlaps_pathops"
++    "test_custom_filters_as_argument"
++    "test_custom_filters_as_argument"
+   ];
+ 
+-  pythonImportsCheck = [ "ufo2ft" ];
++  pythonImportsCheck = [
++    "ufo2ft"
++  ];
+ 
+   meta = with lib; {
+     description = "Bridge from UFOs to FontTools objects";
+     homepage = "https://github.com/googlefonts/ufo2ft";
++    changelog = "https://github.com/googlefonts/ufo2ft/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ];
    };
- 
-   nativeBuildInputs = [

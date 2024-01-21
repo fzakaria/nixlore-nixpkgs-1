@@ -1,39 +1,35 @@
-From: "Simon Hollingshead" <me@simonhollingshead.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcbor: unstable-2023-01-29 -> 0.10.2
-Date: Sun, 21 Jan 2024 02:09:49 +0000
-Message-ID: <282467.patch.108dfbc2c4a8@nixpkgs.nixlore.dev>
-In-Reply-To: <282467@nixpkgs.nixlore.dev>
-References: <282467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ratchet: init at 0.7.0
+Date: Sun, 21 Jan 2024 02:15:55 +0000
+Message-ID: <282464.c1902479940@nixpkgs.nixlore.dev>
+In-Reply-To: <282464@nixpkgs.nixlore.dev>
+References: <282464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282467/commits/108dfbc2c4a8aeb07cca8c0ee7aafa684995e1b3
-X-GitHub-Login: simonhollingshead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282464#issuecomment-1902479940
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcbor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 282464` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libcbor/default.nix b/pkgs/development/libraries/libcbor/default.nix
-index 514ee36d02df..43a73d374ea5 100644
---- a/pkgs/development/libraries/libcbor/default.nix
-+++ b/pkgs/development/libraries/libcbor/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcbor";
--  version = "unstable-2023-01-29"; # Musl fix hasn't been released yet.
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "PJK";
-     repo = "libcbor";
--    rev = "cb4162f40d94751141b4d43b07c4add83e738a68";
--    sha256 = "sha256-ZTa+wG1g9KsVoqJG/yqxo2fJ7OhPnaI9QcfOmpOT3pg=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-eE11hYPsOKqfoX8fx/oYfOAichhUe4mMpNQNVZ6vAUI=";
-   };
- 
-   outputs = [ "out" "dev" ];
+  1 package failed to build:
+
+- ratchet
+
+checkPhase fails on aarch64-linux due to one of the tests attempting to make a connection to github
+```
+Running phase: checkPhase
+ok      github.com/sethvargo/ratchet/command    0.043s
+ok      github.com/sethvargo/ratchet/internal/atomic    0.033s
+ok      github.com/sethvargo/ratchet/parser     0.058s
+--- FAIL: TestResolve (0.00s)
+    --- FAIL: TestResolve/path (0.02s)
+        actions_test.go:45: failed to get commit sha: Get "https://api.github.com/repos/github/codeql-action/commits/v1": dial tcp: lookup api.github.com on [::1]:53: read udp [::1]:53089>
+    --- FAIL: TestResolve/default (0.02s)
+        actions_test.go:45: failed to get commit sha: Get "https://api.github.com/repos/actions/checkout/commits/v3": dial tcp: lookup api.github.com on [::1]:53: read udp [::1]:53089->[:>
+FAIL
+FAIL    github.com/sethvargo/ratchet/resolver   0.069s
+FAIL
+```

@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apktool: 2.9.2 -> 2.9.3
-Date: Sun, 21 Jan 2024 16:37:22 +0000
-Message-ID: <282637.patch.4e316c249791@nixpkgs.nixlore.dev>
-In-Reply-To: <282637@nixpkgs.nixlore.dev>
-References: <282637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] cc-wrapper: add `trivialautovarinit` hardening flag support
+Date: Sun, 21 Jan 2024 16:38:20 +0000
+Message-ID: <282638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282637/commits/4e316c24979115957439919d55a47f9ad078feec
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282638
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e6213e65ff764c0203a1474e5f21ea7219f8d3cd)
----
- pkgs/development/tools/apktool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
-index b8f252f17923..f475fb54d1cb 100644
---- a/pkgs/development/tools/apktool/default.nix
-+++ b/pkgs/development/tools/apktool/default.nix
-@@ -8,14 +8,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "apktool";
--  version = "2.9.2";
-+  version = "2.9.3";
- 
-   src = fetchurl {
-     urls = [
-       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
-       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
-     ];
--    hash = "sha256-gx8P/Je28g9RHWGDy/Z4VGTTQarLD7fm8i7wx7IokRo=";
-+    hash = "sha256-eVbrBBlDAM4NCoStGHce68lLifuNHdzOjqTAVoGGRvQ=";
-   };
- 
-   dontUnpack = true;
+See discussion of this feature (and some caveats):
+ - https://github.com/ossf/wg-best-practices-os-developers/issues/245
+ - https://serge-sans-paille.github.io/pythran-stories/trivial-auto-var-init-experiments.html
+
+The `=zero` option is less likely to cause runtime errors, but the clang developers refuse to re-add support for it, believing use of it would lead to developers treating auto-zero-initialized variables as a new c/c++ pseudo-standard. See discussion following from https://lists.llvm.org/pipermail/cfe-dev/2020-April/065221.html .
+
+So rather than using `=zero` for gcc and `=pattern` for llvm, I opted to go for `=pattern` on both compilers for consistency's sake.
+
+Added `hardeningDisable` clauses for several packages I noted this causes problems with.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282638
+base-commit: e029cffd29cb19b83521b4cc358eab438cc6ae39

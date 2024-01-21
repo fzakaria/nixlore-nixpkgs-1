@@ -1,17 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snac2: 2.44 -> 2.45
-Date: Sun, 21 Jan 2024 19:14:34 +0000
-Message-ID: <282562.r1835409898@nixpkgs.nixlore.dev>
-In-Reply-To: <282562@nixpkgs.nixlore.dev>
-References: <282562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxker: 0.5.0 -> 0.6.0
+Date: Sun, 21 Jan 2024 19:19:18 +0000
+Message-ID: <282665.r1835410496@nixpkgs.nixlore.dev>
+In-Reply-To: <282665@nixpkgs.nixlore.dev>
+References: <282665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282562#pullrequestreview-1835409898
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282665#pullrequestreview-1835410496
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Reviewed-by: siph <siph@users.noreply.github.com>

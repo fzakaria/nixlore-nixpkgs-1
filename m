@@ -1,52 +1,70 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] python311Packages.marshmallow: refactor
-Date: Sun, 21 Jan 2024 08:15:26 +0000
-Message-ID: <282520.patch.75bf0e1fb84e@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python311Packages.marshmallow-polyfield: refactor
+Date: Sun, 21 Jan 2024 08:15:27 +0000
+Message-ID: <282520.patch.07b35d090643@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/75bf0e1fb84e965c17a3fbb7524cf4a00e5bf1c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/07b35d090643ff0cbd087d15231a507bc0825ebd
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/marshmallow/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../marshmallow-polyfield/default.nix         | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
-index 6b09a0e97dfe..880e3c869aab 100644
---- a/pkgs/development/python-modules/marshmallow/default.nix
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -6,22 +6,27 @@
- , pytz
- , simplejson
- , packaging
+diff --git a/pkgs/development/python-modules/marshmallow-polyfield/default.nix b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
+index 24d117eb322e..81eed71d3016 100644
+--- a/pkgs/development/python-modules/marshmallow-polyfield/default.nix
++++ b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
+@@ -4,22 +4,32 @@
+ , marshmallow
+ , pythonOlder
+ , pytestCheckHook
 +, setuptools
  }:
  
  buildPythonPackage rec {
-   pname = "marshmallow";
-   version = "3.20.2";
+   pname = "marshmallow-polyfield";
+   version = "5.10";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "marshmallow-code";
+     owner = "Bachmann1234";
 -    repo = pname;
-+    repo = "marshmallow";
-     rev = "refs/tags/${version}";
-     hash = "sha256-z6Quf6uTelGwB/uYayVXtVmculwaoI5LL8I0kKiM/e8=";
+-    rev = "v${version}";
++    repo = "marshmallow-polyfield";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-oF5LBuDK4kqsAcKwidju+wFjigjy4CNbJ6bfWpGO1yQ=";
    };
  
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov=marshmallow_polyfield" ""
++  '';
++
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
    propagatedBuildInputs = [
-     packaging
+     marshmallow
+   ];
+@@ -28,11 +38,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=marshmallow_polyfield" ""
+-  '';
+-
+   pythonImportsCheck = [
+     "marshmallow"
    ];

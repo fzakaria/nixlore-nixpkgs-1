@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CI for commit title guidelines adherence
-Date: Sun, 21 Jan 2024 09:41:18 +0000
-Message-ID: <281573.c1902570871@nixpkgs.nixlore.dev>
-In-Reply-To: <281573@nixpkgs.nixlore.dev>
-References: <281573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepwn: 0.1 -> 0.3
+Date: Sun, 21 Jan 2024 09:47:29 +0000
+Message-ID: <281944.r1835300780@nixpkgs.nixlore.dev>
+In-Reply-To: <281944@nixpkgs.nixlore.dev>
+References: <281944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281573#issuecomment-1902570871
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281944#pullrequestreview-1835300780
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, we have local consensus. @Atemu it's up to you to write a POC next.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,39 +1,59 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] maintainers: add diogotcorreia
-Date: Sun, 21 Jan 2024 08:16:05 +0000
-Message-ID: <282520.patch.84f8734e778d@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] polylux2pdfpc: init at 0.3.1
+Date: Sun, 21 Jan 2024 08:16:06 +0000
+Message-ID: <282520.patch.237195ce9e10@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/84f8734e778d71b0d936d3209c10ba93497585cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/237195ce9e10b7fffc2240fdcf949afbb36def4d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/po/polylux2pdfpc/package.nix | 34 +++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/po/polylux2pdfpc/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a3da2c02e436..488d57436fae 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4687,6 +4687,16 @@
-     githubId = 32810399;
-     name = "Diffumist";
-   };
-+  diogotcorreia = {
-+    name = "Diogo Correia";
-+    email = "me@diogotc.com";
-+    matrix = "@dtc:diogotc.com";
-+    github = "diogotcorreia";
-+    githubId = 7467891;
-+    keys = [{
-+      fingerprint = "111F 91B7 5F61 99D8 985B  4C70 12CF 31FD FF17 2B77";
-+    }];
+diff --git a/pkgs/by-name/po/polylux2pdfpc/package.nix b/pkgs/by-name/po/polylux2pdfpc/package.nix
+new file mode 100644
+index 000000000000..e0ab8318f69d
+--- /dev/null
++++ b/pkgs/by-name/po/polylux2pdfpc/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, nix-update-script
++}:
++
++let
++  dirname = "pdfpc-extractor";
++in
++rustPlatform.buildRustPackage rec {
++  pname = "polylux2pdfpc";
++  version = "0.3.1";
++
++  src = fetchFromGitHub {
++    owner = "andreasKroepelin";
++    repo = "polylux";
++    rev = "v${version}";
++    sparseCheckout = [ dirname ];
++    hash = "sha256-GefX7XsUfOMCp2THstSizRGpKAoq7yquVukWQjGuFgc=";
 +  };
-   diogox = {
-     name = "Diogo Xavier";
-     github = "diogox";
++  sourceRoot = "${src.name}/${dirname}";
++
++  cargoHash = "sha256-vmCaQxPkzz1ZVmtX7L3VeQb3kWhVqyPoQ1NrTSiJN9Y=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = with lib; {
++    description = "A tool to make pdfpc interpret slides created by polylux correctly";
++    homepage = "https://github.com/andreasKroepelin/polylux/tree/main/pdfpc-extractor";
++    license = licenses.mit;
++    mainProgram = "polylux2pdfpc";
++    maintainers = [ maintainers.diogotcorreia ];
++  };
++}

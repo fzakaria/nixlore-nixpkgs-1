@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kikit: 1.3.0 -> 1.4.0
-Date: Sun, 21 Jan 2024 05:21:32 +0000
-Message-ID: <282488.patch.5fd171739134@nixpkgs.nixlore.dev>
-In-Reply-To: <282488@nixpkgs.nixlore.dev>
-References: <282488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peergos: init at 0.14.1
+Date: Sun, 21 Jan 2024 05:22:36 +0000
+Message-ID: <282470.rc1460720342@nixpkgs.nixlore.dev>
+In-Reply-To: <282470.r1834980551@nixpkgs.nixlore.dev>
+References: <282470@nixpkgs.nixlore.dev> <282470.r1834980551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282488/commits/5fd171739134f6d03e807262f14937b03bd6a537
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282470#discussion_r1460720342
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kikit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/p2p/peergos/default.nix b/pkgs/applications/networking/p2p/peergos/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    mkdir -p $out/share/peergos/ && cd $out/share/peergos/
+> +    ${jre}/bin/java -jar $out/share/java/peergos.jar
+> +    '';
+> +
+> +  meta = with lib; {
+> +    description = "A p2p, secure file storage, social network and application protocol";
+> +    homepage = "https://peergos.org/";
+> +    license = licenses.agpl3Only;
 
-diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-index c32b89af37d0..e34f12652ede 100644
---- a/pkgs/by-name/ki/kikit/default.nix
-+++ b/pkgs/by-name/ki/kikit/default.nix
-@@ -23,7 +23,7 @@ let
- in
- buildPythonApplication rec {
-   pname = "kikit";
--  version = "1.3.0";
-+  version = "1.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -31,8 +31,8 @@ buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "yaqwsx";
-     repo = "KiKit";
--    rev = "v${version}";
--    hash = "sha256-kDTPk/R3eZtm4DjoUV4tSQzjGQ9k8MKQedX4oUXYzeo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-88/1bL3MtawR/8P8U1jHatMbq+JxF1qb+plH3rYh1qU=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    license = licenses.gpl3Only;
+```
+as far as I can tell

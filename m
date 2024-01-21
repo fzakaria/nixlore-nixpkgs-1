@@ -1,47 +1,39 @@
-From: "Yongun Seong" <nevivurn@nevi.dev>
+From: "Nadir Ishiguro" <nadir-yttrium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] kubernetes-helm: set k8sVersion to match upstream
-Date: Sun, 21 Jan 2024 08:16:29 +0000
-Message-ID: <282520.patch.3826883fd0fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] clifm: 1.15 -> 1.16
+Date: Sun, 21 Jan 2024 08:16:30 +0000
+Message-ID: <282520.patch.3a755370f352@nixpkgs.nixlore.dev>
 In-Reply-To: <282520@nixpkgs.nixlore.dev>
 References: <282520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/3826883fd0fabfb3ad8c52a7dbad17295a2ccdea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282520/commits/3a755370f352c40bd939b6002e9a92ea34c25029
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/leo-arch/clifm/releases/tag/v1.16
 ---
- .../networking/cluster/helm/default.nix           | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/applications/file-managers/clifm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index cb6ddb001520..8ad5ed0ee257 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -20,9 +20,24 @@ buildGoModule rec {
-     "-X helm.sh/helm/v3/internal/version.gitCommit=${src.rev}"
-   ];
+diff --git a/pkgs/applications/file-managers/clifm/default.nix b/pkgs/applications/file-managers/clifm/default.nix
+index 577bad9e6945..0e2fab714958 100644
+--- a/pkgs/applications/file-managers/clifm/default.nix
++++ b/pkgs/applications/file-managers/clifm/default.nix
+@@ -2,13 +2,13 @@
  
-+  preBuild = ''
-+    # set k8s version to client-go version, to match upstream
-+    K8S_MODULES_VER="$(go list -f '{{.Version}}' -m k8s.io/client-go)"
-+    K8S_MODULES_MAJOR_VER="$(($(cut -d. -f1 <<<"$K8S_MODULES_VER") + 1))"
-+    K8S_MODULES_MINOR_VER="$(cut -d. -f2 <<<"$K8S_MODULES_VER")"
-+    old_ldflags="''${ldflags}"
-+    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/lint/rules.k8sVersionMajor=''${K8S_MODULES_MAJOR_VER}"
-+    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/lint/rules.k8sVersionMinor=''${K8S_MODULES_MINOR_VER}"
-+    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/chartutil.k8sVersionMajor=''${K8S_MODULES_MAJOR_VER}"
-+    ldflags="''${ldflags} -X helm.sh/helm/v3/pkg/chartutil.k8sVersionMinor=''${K8S_MODULES_MINOR_VER}"
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
+ stdenv.mkDerivation rec {
+   pname = "clifm";
+-  version = "1.15";
++  version = "1.16";
  
-   preCheck = ''
-+    # restore ldflags for tests
-+    ldflags="''${old_ldflags}"
-+
-     # skipping version tests because they require dot git directory
-     substituteInPlace cmd/helm/version_test.go \
-       --replace "TestVersion" "SkipVersion"
+   src = fetchFromGitHub {
+     owner = "leo-arch";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-4Z2u1APNfJ9Ai95MMWb5FCUgCA2Hrbp+5eBJZD3tN+U=";
++    sha256 = "sha256-tjxsJv5w0Rvk2XYisncytcRdZLRnOSDJmNJN4kkzr7U=";
+   };
+ 
+   buildInputs = [ libcap acl file readline python3];

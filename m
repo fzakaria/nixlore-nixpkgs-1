@@ -1,47 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syft: 0.100.0 -> 0.101.1
-Date: Mon, 22 Jan 2024 08:14:21 +0000
-Message-ID: <282822.patch.6def9344bca5@nixpkgs.nixlore.dev>
-In-Reply-To: <282822@nixpkgs.nixlore.dev>
-References: <282822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtile: 0.23.0 -> 0.24.0
+Date: Mon, 22 Jan 2024 08:22:50 +0000
+Message-ID: <282629.c1903473892@nixpkgs.nixlore.dev>
+In-Reply-To: <282629@nixpkgs.nixlore.dev>
+References: <282629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282822/commits/6def9344bca58e10e4d516376d1583ddb026572e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282629#issuecomment-1903473892
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/syft/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 282629` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/syft/default.nix b/pkgs/tools/admin/syft/default.nix
-index 438a09567f5d..98eecb764a02 100644
---- a/pkgs/tools/admin/syft/default.nix
-+++ b/pkgs/tools/admin/syft/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "syft";
--  version = "0.100.0";
-+  version = "0.101.1";
- 
-   src = fetchFromGitHub {
-     owner = "anchore";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-NF+Cjf3EZ9nNi10ckEuL6CnUJZssSuv3cq95QIoj+e8=";
-+    hash = "sha256-k5Oes8nqS21lauEIQkieONwdbwNxguNKeg/CbSizOzc=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   };
-   # hash mismatch with darwin
-   proxyVendor = true;
--  vendorHash = "sha256-C6I9NGIt++FesC86NgZc2jrPHQvS5Xmgdc/tlvPJzMo=";
-+  vendorHash = "sha256-xYEAO0VP+UoZRcgTqHuBRExtqdAZMQ3hknJLw0XR06Q=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  2 packages marked as broken and skipped:
+
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+
+  3 packages built:
+
+- python311Packages.qtile
+- python311Packages.qtile.dist
+- qtile

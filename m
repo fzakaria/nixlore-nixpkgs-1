@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deskreen: init at 2.0.4
-Date: Mon, 22 Jan 2024 15:31:00 +0000
-Message-ID: <282044.r1836749970@nixpkgs.nixlore.dev>
-In-Reply-To: <282044@nixpkgs.nixlore.dev>
-References: <282044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-make: 0.37.5 -> 0.37.7
+Date: Mon, 22 Jan 2024 16:08:29 +0000
+Message-ID: <281853.r1836834383@nixpkgs.nixlore.dev>
+In-Reply-To: <281853@nixpkgs.nixlore.dev>
+References: <281853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044#pullrequestreview-1836749970
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281853#pullrequestreview-1836834383
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-All good, thanks for your contribution, keep them coming ! :)
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>

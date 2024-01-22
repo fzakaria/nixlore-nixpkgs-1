@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pg_activity: 3.0.3 -> 3.4.2
-Date: Mon, 22 Jan 2024 10:28:40 +0000
-Message-ID: <282860.patch.81681c8d404c@nixpkgs.nixlore.dev>
-In-Reply-To: <282860@nixpkgs.nixlore.dev>
-References: <282860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CoinMP: fix build with clang 16
+Date: Mon, 22 Jan 2024 10:29:15 +0000
+Message-ID: <282673.r1836144328@nixpkgs.nixlore.dev>
+In-Reply-To: <282673@nixpkgs.nixlore.dev>
+References: <282673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282860/commits/81681c8d404c1dc059d1b2428f52dd9f09649197
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282673#pullrequestreview-1836144328
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/pg_activity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/database/pg_activity/default.nix b/pkgs/development/tools/database/pg_activity/default.nix
-index c3ec5f9d5802..b6b543125195 100644
---- a/pkgs/development/tools/database/pg_activity/default.nix
-+++ b/pkgs/development/tools/database/pg_activity/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pg_activity";
--  version = "3.0.3";
-+  version = "3.4.2";
-   disabled = python3Packages.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "dalibo";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-djpBdhCgtlm6+DiZVKSKh0nu30YVm/qZHlBHPtdObfU=";
-+    sha256 = "sha256-7ML/xI1rQUqD9gm+1+yOdIesivAnl7fA8fgk67ru3Kc=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

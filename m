@@ -1,17 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
-Date: Mon, 22 Jan 2024 16:22:47 +0000
-Message-ID: <281858.c1904355105@nixpkgs.nixlore.dev>
-In-Reply-To: <281858@nixpkgs.nixlore.dev>
-References: <281858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops: update the PrettyTable package pin to accomodate the currently available version
+Date: Mon, 22 Jan 2024 16:50:21 +0000
+Message-ID: <281879.c1904406879@nixpkgs.nixlore.dev>
+In-Reply-To: <281879@nixpkgs.nixlore.dev>
+References: <281879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1904355105
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879#issuecomment-1904406879
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will tell once tests pass on them.
+@datafoo, there are, unfortunately, multiple problems with `nixops_unstable` -- indeed `hetznercloud` remains broken.
 
-Tests are passing. This is ready from my side.
+This is why I explicitly said:
+
+> This allows a plugin-less `nixops_unstable` to be built on master

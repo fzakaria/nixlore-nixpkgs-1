@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] jasper: 4.1.0 -> 4.1.2
-Date: Mon, 22 Jan 2024 09:49:47 +0000
-Message-ID: <282466.merged.1705916987@nixpkgs.nixlore.dev>
-In-Reply-To: <282466@nixpkgs.nixlore.dev>
-References: <282466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging-next] Some staging fixes
+Date: Mon, 22 Jan 2024 09:51:45 +0000
+Message-ID: <282536.c1903624632@nixpkgs.nixlore.dev>
+In-Reply-To: <282536@nixpkgs.nixlore.dev>
+References: <282536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282466
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282536#issuecomment-1903624632
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d7f206b723e42edb09d9d753020a84b3061a79d8.
+Have you really?  Adjusted in 78b0905b1bfbbfc6879ecb23813966ad1b9639b5

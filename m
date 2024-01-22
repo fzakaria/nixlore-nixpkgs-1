@@ -1,100 +1,49 @@
-From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] tests.nixpkgs-check-by-name: Don't enforce for fixed evals
-Date: Mon, 22 Jan 2024 22:24:40 +0000
-Message-ID: <283017.patch.553b1ab65449@nixpkgs.nixlore.dev>
-In-Reply-To: <283017@nixpkgs.nixlore.dev>
-References: <283017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staging: bluez: fix build by adding pygments
+Date: Mon, 22 Jan 2024 22:26:45 +0000
+Message-ID: <283018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283017/commits/553b1ab654498ab84ef6e5f8d35f482f96eca0cb
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283018
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stops enforcing that packages whose evaluation gets fixed have to be
-moved to `pkgs/by-name`.
+## Description of changes
 
-This didn't really cause problems before, but I don't think it's great
-behavior, and now that NonApplicable is a thing, we can easily make this
-work, whereas before it would've been a larger change.
+bluez currently has the blues on staging - probably since #282581. This seems to cheer it up
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/test/nixpkgs-check-by-name/src/eval.rs   | 27 +++++++++++--------
- .../tests/no-eval/all-packages.nix            |  2 ++
- .../tests/no-eval/base/all-packages.nix       |  3 +++
- .../tests/no-eval/base/default.nix            |  1 +
- .../tests/no-eval/base/pkgs/by-name/README.md |  0
- 5 files changed, 22 insertions(+), 11 deletions(-)
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix
- create mode 100644 pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md
 
-diff --git a/pkgs/test/nixpkgs-check-by-name/src/eval.rs b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-index 5aa64f9bb00d..dd30cb9045e5 100644
---- a/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-+++ b/pkgs/test/nixpkgs-check-by-name/src/eval.rs
-@@ -202,19 +202,24 @@ pub fn check_values(
-                     })
-                 }
-                 NonByName(EvalFailure) => {
--                    // This is a bit of an odd case: We don't even _know_ whether this attribute
--                    // would qualify for using pkgs/by-name. We can either:
--                    // - Assume it's not using pkgs/by-name, which has the problem that if a
--                    //   package evaluation gets broken temporarily, the fix can remove it from
--                    //   pkgs/by-name again
--                    // - Assume it's using pkgs/by-name already, which has the problem that if a
--                    //   package evaluation gets broken temporarily, fixing it requires a move to
--                    //   pkgs/by-name
--                    // We choose the latter, since we want to move towards pkgs/by-name, not away
--                    // from it
-+                    // We don't know anything about this attribute really
-                     Success(ratchet::Package {
-+                        // We'll assume that we can't remove any manual definitions, which has the
-+                        // minimal drawback that if there was a manual definition that could've
-+                        // been removed, fixing the package requires removing the definition, no
-+                        // big deal, that's a minor edit.
-                         manual_definition: Tight,
--                        uses_by_name: Tight,
-+
-+                        // Regarding whether this attribute could `pkgs/by-name`, we don't really
-+                        // know, so return NonApplicable, which has the effect that if a
-+                        // package evaluation gets broken temporarily, the fix can remove it from
-+                        // pkgs/by-name again. For now this isn't our problem, but in the future we
-+                        // might have another check to enforce that evaluation must not be broken.
-+                        // The alternative of assuming that it's using `pkgs/by-name` already
-+                        // has the problem that if a package evaluation gets broken temporarily,
-+                        // fixing it requires a move to pkgs/by-name, which could happen more
-+                        // often and isn't really justified.
-+                        uses_by_name: NonApplicable,
-                     })
-                 }
-                 ByName(Missing) => NixpkgsProblem::UndefinedAttr {
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix
-index e2831c2d542e..38762c6de1cc 100644
---- a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/all-packages.nix
-@@ -1,3 +1,5 @@
- self: super: {
-   iDontEval = throw "I don't eval";
-+
-+  futureEval = self.callPackage ({ someDrv }: someDrv) { };
- }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix
-new file mode 100644
-index 000000000000..ac763b454eb0
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/all-packages.nix
-@@ -0,0 +1,3 @@
-+self: super: {
-+  futureEval = throw "foo";
-+}
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix
-new file mode 100644
-index 000000000000..861260cdca4b
---- /dev/null
-+++ b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/default.nix
-@@ -0,0 +1 @@
-+import <test-nixpkgs> { root = ./.; }
-diff --git a/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md b/pkgs/test/nixpkgs-check-by-name/tests/no-eval/base/pkgs/by-name/README.md
-new file mode 100644
-index 000000000000..e69de29bb2d1
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283018
+base-commit: 0c0f70ab251cbfc920e8a26afb76de3847c1cde9

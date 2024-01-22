@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pypi-mirror: 5.0.2 -> 5.2.0
-Date: Mon, 22 Jan 2024 17:29:48 +0000
-Message-ID: <282957.patch.f23f877ff530@nixpkgs.nixlore.dev>
-In-Reply-To: <282957@nixpkgs.nixlore.dev>
-References: <282957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youplot: init at 0.4.5
+Date: Mon, 22 Jan 2024 17:33:40 +0000
+Message-ID: <282952.rc1462191617@nixpkgs.nixlore.dev>
+In-Reply-To: <282952.rc1462182496@nixpkgs.nixlore.dev>
+References: <282952@nixpkgs.nixlore.dev> <282952.rc1462182496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282957/commits/f23f877ff5304685e3b42bf139984e8a212a4327
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282952#discussion_r1462191617
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/pypi-mirror/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/youplot/default.nix b/pkgs/tools/graphics/youplot/default.nix
 
-diff --git a/pkgs/development/tools/pypi-mirror/default.nix b/pkgs/development/tools/pypi-mirror/default.nix
-index d992ac23da02..f2a629042fd6 100644
---- a/pkgs/development/tools/pypi-mirror/default.nix
-+++ b/pkgs/development/tools/pypi-mirror/default.nix
-@@ -4,13 +4,13 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "pypi-mirror";
--  version = "5.0.2";
-+  version = "5.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "montag451";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-AqE3lAcqWq5CGsgwm8jLa1wX93deFC4mKn+oaVhO508=";
-+    sha256 = "sha256-bvnOieNs8pCDKuCSJx88vRxFPcOGWUj/i3mNS6E/nok=";
-   };
- 
-   pythonImportsCheck = [ "pypi_mirror" ];
+Yes, please see my comment above about the issue that I had with that approach — can you suggest what I might have been doing wrong? I've pushed those changes here too now anyway.

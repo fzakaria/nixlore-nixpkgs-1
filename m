@@ -1,30 +1,30 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bear: remove myself as maintainer
-Date: Mon, 22 Jan 2024 12:21:44 +0000
-Message-ID: <282885.patch.8685f06aa7ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] alpine-make-vm-image: remove myself as maintainer
+Date: Mon, 22 Jan 2024 12:21:45 +0000
+Message-ID: <282885.patch.5ec31b61f81c@nixpkgs.nixlore.dev>
 In-Reply-To: <282885@nixpkgs.nixlore.dev>
 References: <282885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282885/commits/8685f06aa7cac4d49fe5c60e7e48b4cde5ee4122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282885/commits/5ec31b61f81cf25a798f4bd1b63d0d6b809e0353
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/bear/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/virtualization/alpine-make-vm-image/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/tools/build-managers/bear/default.nix b/pkgs/development/tools/build-managers/bear/default.nix
-index 880184880db1..6deca5aacf10 100644
---- a/pkgs/development/tools/build-managers/bear/default.nix
-+++ b/pkgs/development/tools/build-managers/bear/default.nix
-@@ -57,6 +57,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/rizsotto/Bear";
-     license = licenses.gpl3Plus;
+diff --git a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
+index 7d5b4933502c..0dd69313586b 100644
+--- a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
++++ b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
+@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "https://github.com/alpinelinux/alpine-make-vm-image";
+     description = "Make customized Alpine Linux disk image for virtual machines";
+-    maintainers = with maintainers; [ qyliss ];
+     license = licenses.mit;
      platforms = platforms.unix;
--    maintainers = with maintainers; [ babariviere qyliss ];
-+    maintainers = with maintainers; [ babariviere ];
-   };
- }
+     mainProgram = "alpine-make-vm-image";

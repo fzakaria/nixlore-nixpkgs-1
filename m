@@ -1,22 +1,15 @@
-From: "Sepero" <Sepero@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Lokinet useLocally messes up DNS
-Date: Mon, 22 Jan 2024 21:16:10 +0000
-Message-ID: <275512.c1904831673@nixpkgs.nixlore.dev>
-In-Reply-To: <275512@nixpkgs.nixlore.dev>
-References: <275512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidd: 1.26.3 -> 1.27.0
+Date: Mon, 22 Jan 2024 21:53:48 +0000
+Message-ID: <275174.c1904886856@nixpkgs.nixlore.dev>
+In-Reply-To: <275174@nixpkgs.nixlore.dev>
+References: <275174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275512#issuecomment-1904831673
-X-GitHub-Login: Sepero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275174#issuecomment-1904886856
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the NixOS options documentation
-```
-services.lokinet.settings.dns.upstream
-           Upstream resolver(s) to use as fallback for non-loki addresses.
-           Multiple values accepted.
-```
-
-Though under Additional information of my bug report,  I remarked that fallback resolvers appear to be ignored.
+Closed by #274392.

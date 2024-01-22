@@ -1,26 +1,21 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pcsx2: 1.7.5318 -> 1.7.5474
-Date: Mon, 22 Jan 2024 16:38:28 +0000
-Message-ID: <280740.c1904384813@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 17:11:01 +0000
+Message-ID: <280740.c1904445107@nixpkgs.nixlore.dev>
 In-Reply-To: <280740@nixpkgs.nixlore.dev>
 References: <280740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280740#issuecomment-1904384813
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280740#issuecomment-1904445107
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This causes a build failure for me:
+Looking at the commits, some of them have the same tag as another one.
+For instance, there are two commits with the tag `v1.7.5475`.
 
-```
-nix build nixpkgs/nixos-unstable#pcsx2
-error: hash mismatch in fixed-output derivation '/nix/store/smc3qg8kgbcgfnds4bf2sng4kx0lkkcc-source.drv':
-         specified: sha256-5ZCXw6PEQ6Ed6kEP27m9O0U79uVGEFR/vwee6/dZBD8=
-            got:    sha256-9Zorm+rTXZwiBeFf0OfhAJuP4ebT/HnIx9F6H+pxj8M=
-```
+Now, there is only one commit with the tag `v1.7.5474`, so... I don't know what happened.
+(I don't remember what was the last commit when I pushed this)
 
-Did upstream re-tag?
-
-PS: This does cause no problems for me, but other users mentioned it in a chat.
+#282953

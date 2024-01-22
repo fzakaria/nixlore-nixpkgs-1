@@ -1,51 +1,78 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.airthings-ble: 0.5.6-4 -> 0.6.0
-Date: Mon, 22 Jan 2024 13:02:42 +0000
-Message-ID: <282896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.airthings-ble: 0.5.6-4 -> 0.6.0
+Date: Mon, 22 Jan 2024 13:02:43 +0000
+Message-ID: <282896.patch.55bef5cad4b0@nixpkgs.nixlore.dev>
+In-Reply-To: <282896@nixpkgs.nixlore.dev>
+References: <282896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282896/commits/55bef5cad4b084ed34b23e713a9f07f0ff3df2f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vincegio/airthings-ble/compare/refs/tags/v0.5.6-4...v0.6.0
+Diff: Airthings/airthings-ble@refs/tags/v0.5.6-4...v0.6.0
 
 Changelog: https://github.com/vincegio/airthings-ble/releases/tag/v0.6.0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/airthings-ble/default.nix     | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282896
-base-commit: 2ce396c65f8c65516e647ae22f82a2186e392a87
+diff --git a/pkgs/development/python-modules/airthings-ble/default.nix b/pkgs/development/python-modules/airthings-ble/default.nix
+index eec4830837f0..d5b1b5e2c1d2 100644
+--- a/pkgs/development/python-modules/airthings-ble/default.nix
++++ b/pkgs/development/python-modules/airthings-ble/default.nix
+@@ -1,16 +1,18 @@
+ { lib
++, async-interrupt
+ , bleak
+ , bleak-retry-connector
+ , buildPythonPackage
+ , fetchFromGitHub
+ , poetry-core
++, pytestCheckHook
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "airthings-ble";
+-  version = "0.5.6-4";
+-  format = "pyproject";
++  version = "0.6.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+ 
+@@ -18,12 +20,12 @@ buildPythonPackage rec {
+     owner = "vincegio";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Ft5A2ZGVH9VHoRDAqDcc0rBfnQRxoXMylCAwUSwmViE=";
++    hash = "sha256-T+KtB6kPrLahI73W/Bb3A9ws91v4n1EtURgm3RcLzW8=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace 'bleak-retry-connector = "^0.15.1"' 'bleak = "*"'
++      --replace "-v -Wdefault --cov=airthings_ble --cov-report=term-missing:skip-covered" ""
+   '';
+ 
+   nativeBuildInputs = [
+@@ -31,12 +33,14 @@ buildPythonPackage rec {
+   ];
+ 
+   propagatedBuildInputs = [
++    async-interrupt
+     bleak
+     bleak-retry-connector
+   ];
+ 
+-  # Module has no tests
+-  doCheck = false;
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "airthings_ble"

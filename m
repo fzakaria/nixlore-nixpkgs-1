@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] norminette: 3.3.54 -> 3.3.55
-Date: Mon, 22 Jan 2024 22:39:12 +0000
-Message-ID: <282995.merged.1705963152@nixpkgs.nixlore.dev>
-In-Reply-To: <282995@nixpkgs.nixlore.dev>
-References: <282995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] staging: bluez: fix build by adding pygments
+Date: Mon, 22 Jan 2024 22:42:01 +0000
+Message-ID: <283018.c1904957586@nixpkgs.nixlore.dev>
+In-Reply-To: <283018@nixpkgs.nixlore.dev>
+References: <283018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282995
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283018#issuecomment-1904957586
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bebdac470442be8001a35dc185b9a17e36e213d9.
+Looking at their git history, past uses of `pygments` were intentionally removed from bluez docs. Might be better to patch it out, as it'll most likely get fixed in 5.73 again anyway.

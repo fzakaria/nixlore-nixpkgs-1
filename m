@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avalanchego: 1.10.17 -> 1.10.19
-Date: Mon, 22 Jan 2024 18:59:58 +0000
-Message-ID: <282974.patch.3a481137bd37@nixpkgs.nixlore.dev>
-In-Reply-To: <282974@nixpkgs.nixlore.dev>
-References: <282974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus_cplusplus: add musl support
+Date: Mon, 22 Jan 2024 19:01:49 +0000
+Message-ID: <282696.c1904623253@nixpkgs.nixlore.dev>
+In-Reply-To: <282696@nixpkgs.nixlore.dev>
+References: <282696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282974/commits/3a481137bd37baf5727721b531ed1e6cacde570a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282696#issuecomment-1904623253
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/avalanchego/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+No other changes.
 
-diff --git a/pkgs/applications/networking/avalanchego/default.nix b/pkgs/applications/networking/avalanchego/default.nix
-index b748acfa12e5..4609413417d3 100644
---- a/pkgs/applications/networking/avalanchego/default.nix
-+++ b/pkgs/applications/networking/avalanchego/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "avalanchego";
--  version = "1.10.17";
-+  version = "1.10.19";
- 
-   src = fetchFromGitHub {
-     owner = "ava-labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-KttDsSOrnaFsGHoKnYkj94U6WbHXJP2RJNtqSMs3PTo=";
-+    hash = "sha256-Pvl4t0nUHAwTdkR2fEFuFpLn2Hz5kw3IBFYDWSmGyXA=";
-   };
- 
--  vendorHash = "sha256-B4UuVmUf1aFu+7gFAdTLcm+iZoTwVFmBcckOXQxRuI0=";
-+  vendorHash = "sha256-WYewelAUkXLD6cwnJQ/jAYP99qq4HjEnJ4HwNUksHZU=";
-   # go mod vendor has a bug, see: https://github.com/golang/go/issues/57529
-   proxyVendor = true;
- 
+I'm not sure if the first patch is good to apply unconditionally. @cillianderoiste Can this PR target master? The conditions can be removed in another PR on staging.

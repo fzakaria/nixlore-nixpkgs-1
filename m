@@ -1,58 +1,51 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmg: Fix licensing
-Date: Mon, 22 Jan 2024 03:31:53 +0000
-Message-ID: <282774@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmg: Fix licensing
+Date: Mon, 22 Jan 2024 03:31:54 +0000
+Message-ID: <282774.patch.0ac780fa944c@nixpkgs.nixlore.dev>
+In-Reply-To: <282774@nixpkgs.nixlore.dev>
+References: <282774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282774/commits/0ac780fa944c5416f01e64593c9191514486a446
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #282736
-
-- Clarify license as `gpl3Only`, `gpl3` attribute is deprecated
-- Provide an option to build with license-compromising plugin, default to off
-
-The option to build & include the plugin is exposed for those that want to deal with the licensing mess, but our infrastructure won't build & redistribute such a build for them.
-
-CC @orbea, original reporter. I think this solution is adequate for our needs, any opinions?
-CC @slam-bert, rmg package maintainer.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  The software launches, and the plugin selection lacks the option for the problematic plugin. Have not tested any ROMs.
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Fix meta.license
+- Offer an extra, default-false option to build with license-compromising plugin
+  - Taint meta.license to unfree when used
 ---
+ pkgs/by-name/rm/rmg/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282774
-base-commit: 18d5f603d2361ac9e711b3212013969331bc8846
+diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+index 8c6f22ea1bed..50436f36b928 100644
+--- a/pkgs/by-name/rm/rmg/package.nix
++++ b/pkgs/by-name/rm/rmg/package.nix
+@@ -20,6 +20,8 @@
+ , which
+ , xdg-user-dirs
+ , zlib
++# Affects final license
++, withAngrylionRdpPlus ? false
+ }:
+ 
+ let
+@@ -77,6 +79,7 @@ stdenv.mkDerivation rec {
+     # mupen64plus-input-gca is written in Rust, so we can't build it with
+     # everything else.
+     "-DNO_RUST=ON"
++    "-DUSE_ANGRYLION=${lib.boolToString withAngrylionRdpPlus}"
+   ];
+ 
+   qtWrapperArgs = lib.optionals stdenv.isLinux [
+@@ -90,7 +93,7 @@ stdenv.mkDerivation rec {
+       Rosalie's Mupen GUI is a free and open-source mupen64plus front-end
+       written in C++. It offers a simple-to-use user interface.
+     '';
+-    license = licenses.gpl3;
++    license = if withAngrylionRdpPlus then licenses.unfree else licenses.gpl3Only;
+     platforms = platforms.linux;
+     mainProgram = "RMG";
+     maintainers = with maintainers; [ slam-bert ];

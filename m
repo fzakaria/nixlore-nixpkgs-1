@@ -1,15 +1,27 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "storopoli" <storopoli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] melonDS: 0.9.5 -> 0.9.5-unstable-2024-01-17
-Date: Mon, 22 Jan 2024 19:41:08 +0000
-Message-ID: <282620.merged.1705952468@nixpkgs.nixlore.dev>
-In-Reply-To: <282620@nixpkgs.nixlore.dev>
-References: <282620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: init at 3.4.1
+Date: Mon, 22 Jan 2024 19:41:50 +0000
+Message-ID: <282975.rc1462332047@nixpkgs.nixlore.dev>
+In-Reply-To: <282975.rc1462299804@nixpkgs.nixlore.dev>
+References: <282975@nixpkgs.nixlore.dev> <282975.rc1462299804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282620
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282975#discussion_r1462332047
+X-GitHub-Login: storopoli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 522c89c3705be4fde6be9a60d483b83078fdcf77.
+> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +    longDescription = ''
+> +      Spotube is an open source, cross-platform Spotify client that
+> +      doesn't require Premium nor uses Electron
+> +    '';
+> +    homepage = "https://spotube.netlify.app/";
+> +    license = lib.licenses.bsdOriginal;
+> +    maintainers = with lib.maintainers; [ tomasajt ];
+> +    platforms = [ "x86_64-linux" ];
+
+Thanks for this :)

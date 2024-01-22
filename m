@@ -1,101 +1,56 @@
-From: "pmarreck" <pmarreck@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: tome2
-Date: Mon, 22 Jan 2024 15:37:38 +0000
-Message-ID: <282928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Netbox 3.7.1
+Date: Mon, 22 Jan 2024 15:37:46 +0000
+Message-ID: <282929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282928
-X-GitHub-Login: pmarreck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282929
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build tome2
+- add `netbox_3_7` at 3.7.1
+- make it the default `netbox` package
+- make it the default for NixOS if `stateVersion >= 24.05`
+- make the "netbox-upgrade" NixOS test test the upgrade from 3.6 to 3.7
+- remove `netbox_3_5`
+- mark `netbox_3_6` as EOL
 
-### Build log
+cc @RaitoBezarius
 
-```
-bash> export NIXPKGS_ALLOW_UNFREE=1
-bash> nix profile install nixpkgs#tome2
-error:
-       … in the condition of the assert statement
+## Things done
 
-         at /nix/store/sl31dgnpwinzvzhh7ak2rx3h6w7kbb30-source/lib/customisation.nix:267:17:
-
-          266|     in commonAttrs // {
-          267|       drvPath = assert condition; drv.drvPath;
-             |                 ^
-          268|       outPath = assert condition; drv.outPath;
-
-       … while evaluating the attribute 'handled'
-
-         at /nix/store/sl31dgnpwinzvzhh7ak2rx3h6w7kbb30-source/pkgs/stdenv/generic/check-meta.nix:490:7:
-
-          489|       # or, alternatively, just output a warning message.
-          490|       handled =
-             |       ^
-          491|         (
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Package ‘tome2-2.4’ in /nix/store/sl31dgnpwinzvzhh7ak2rx3h6w7kbb30-source/pkgs/games/tome2/default.nix:43 has an unfree license (‘unfree’), refusing to evaluate.
-
-       a) To temporarily allow unfree packages, you can use an environment variable
-          for a single invocation of the nix tools.
-
-            $ export NIXPKGS_ALLOW_UNFREE=1
-
-          Note: When using `nix shell`, `nix build`, `nix develop`, etc with a flake,
-                then pass `--impure` in order to allow use of environment variables.
-
-       b) For `nixos-rebuild` you can set
-         { nixpkgs.config.allowUnfree = true; }
-       in configuration.nix to override this.
-
-       Alternatively you can configure a predicate to allow specific packages:
-         { nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-             "tome2-2.4"
-           ];
-         }
-
-       c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-         { allowUnfree = true; }
-       to ~/.config/nixpkgs/config.nix.
-```
-
-### Additional context
-
-Turns out that `angband` is broken, too 😮 (Filed a separate ticket). It would be nice to have these old roguelikes still working.
-
-### Notify maintainers
-
-@K900 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[pmarreck@nixnerds:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.3.0, macOS 14.3`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.1`
- - channels(pmarreck): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/282928
+GitHub: https://github.com/NixOS/nixpkgs/pull/282929
+base-commit: 37b7d6075ea3ccfdc92664923a56a521519eb104

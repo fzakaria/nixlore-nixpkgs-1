@@ -1,48 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.lingua: enable tests and Python 3.12 support
-Date: Mon, 22 Jan 2024 11:52:45 +0000
-Message-ID: <282877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.lingua: enable tests and Python 3.12 support
+Date: Mon, 22 Jan 2024 11:52:46 +0000
+Message-ID: <282877.patch.f424b324adfa@nixpkgs.nixlore.dev>
+In-Reply-To: <282877@nixpkgs.nixlore.dev>
+References: <282877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282877/commits/f424b324adfaa7fc1ce57bd4b39bc85c8599e358
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Issue detected in #281528
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/lingua/default.nix         | 46 ++++++++++++++++---
+ 1 file changed, 39 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282877
-base-commit: 14a88d0edd813730fe32a9f3b91d6a67614fb624
+diff --git a/pkgs/development/python-modules/lingua/default.nix b/pkgs/development/python-modules/lingua/default.nix
+index c218e4a5376f..f84bec84e63e 100644
+--- a/pkgs/development/python-modules/lingua/default.nix
++++ b/pkgs/development/python-modules/lingua/default.nix
+@@ -1,20 +1,39 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
++, chameleon
++, click
++, fetchFromGitHub
++, fetchpatch
+ , flit-core
+ , polib
+-, click }:
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
+ 
+ buildPythonPackage rec {
+   pname = "lingua";
+   version = "4.15.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-DhqUZ0HbKIpANhrQT/OP4EvwgZg0uKu4TEtTX+2bpO8=";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "wichert";
++    repo = "lingua";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-++NAuSq1IshlSkSubq+K4sYKHDBRZzGo8xbSFPkZsKI=";
+   };
+ 
++  patches = [
++    # Python 3.12 support, https://github.com/wichert/lingua/pull/110
++    (fetchpatch {
++      name = "support-py312.patch";
++      url = "https://github.com/wichert/lingua/commit/23c6b9cc022bbc420a088a67b42f866cd7bcc752.patch";
++      hash = "sha256-qKQc2w95EZnt1EykTA8Vfk1hRKUeG56ziwyAxs4CLjU=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     flit-core
+   ];
+@@ -22,9 +41,22 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     click
+     polib
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    chameleon
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "lingua"
+   ];
+ 
+-  pythonImportsCheck = [ "lingua" ];
++  disabledTests = [
++    # Test fails due to an UnicodeWarning
++    "test_function_argument"
++  ];
+ 
+   meta = with lib; {
+     description = "Translation toolset";

@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 16.7.4 -> 16.8.1
-Date: Mon, 22 Jan 2024 14:45:06 +0000
-Message-ID: <280837.c1904154206@nixpkgs.nixlore.dev>
-In-Reply-To: <280837@nixpkgs.nixlore.dev>
-References: <280837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/auto-upgrade: add system.autoUpgrade.fixedRandomDelay
+Date: Mon, 22 Jan 2024 14:46:46 +0000
+Message-ID: <280658.r1836644561@nixpkgs.nixlore.dev>
+In-Reply-To: <280658@nixpkgs.nixlore.dev>
+References: <280658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280837#issuecomment-1904154206
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280658#pullrequestreview-1836644561
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deployed gitlab-ee on x86_64-linux and seems to be doing fine.
+Approved.
+
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>

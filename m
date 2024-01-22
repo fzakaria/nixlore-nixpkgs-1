@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 4.5.1 -> 4.5.2
-Date: Mon, 22 Jan 2024 20:02:42 +0000
-Message-ID: <282991.patch.95ca2cc04ead@nixpkgs.nixlore.dev>
-In-Reply-To: <282991@nixpkgs.nixlore.dev>
-References: <282991@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_paraview_5.11.1_=E2=86=92_5.11.2?=
+Date: Mon, 22 Jan 2024 20:07:13 +0000
+Message-ID: <282992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282991/commits/95ca2cc04ead0607fecfee46f5f0f5ca8ae3dd74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282992
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ugrep/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: paraview 
+- Latest released version: 5.11.2
+- Current version on the unstable channel: 5.11.1
+- Current version on the stable/release channel: 5.11.1
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
-index a13a7965d5b2..0293f2770a62 100644
---- a/pkgs/tools/text/ugrep/default.nix
-+++ b/pkgs/tools/text/ugrep/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "4.5.1";
-+  version = "4.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-unryRXGuxQXCwzpQW6AJAYQEL3Xvs2u4DH2E3LATQaU=";
-+    hash = "sha256-aQJU4SuGJy+TyxBgaHimxc0HtW9ZJIB2b6jxcGIoqo4=";
-   };
- 
-   buildInputs = [
+**Notify maintainers**
+
+@dguibert
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282992

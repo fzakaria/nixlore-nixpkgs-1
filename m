@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] netbsd.sys: fix build
-Date: Mon, 22 Jan 2024 17:57:04 +0000
-Message-ID: <280632.merged.1705946224@nixpkgs.nixlore.dev>
-In-Reply-To: <280632@nixpkgs.nixlore.dev>
-References: <280632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.azure-data-tables: 12.4.4 -> 12.5.0
+Date: Mon, 22 Jan 2024 22:45:21 +0000
+Message-ID: <280750.c1904961585@nixpkgs.nixlore.dev>
+In-Reply-To: <280750@nixpkgs.nixlore.dev>
+References: <280750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280632
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280750#issuecomment-1904961585
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a68e369deabd4da76320af93966a6308535a68f3.
+@ofborg build azure-cli

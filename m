@@ -1,30 +1,15 @@
-From: =?utf-8?q?Misty_De_M=C3=A9o?= <misty@axo.dev>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cargo-dist: add mistydemeo as maintainer
-Date: Mon, 22 Jan 2024 17:54:20 +0000
-Message-ID: <282962.patch.2cc6e04cd250@nixpkgs.nixlore.dev>
-In-Reply-To: <282962@nixpkgs.nixlore.dev>
-References: <282962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] babashka: 1.3.186 -> 1.3.188, buildGraalNativeImage: remove NATIVE_IMAGE_DEPRECATED_BUILDER_SANITATION
+Date: Mon, 22 Jan 2024 17:56:04 +0000
+Message-ID: <282901.merged.1705946164@nixpkgs.nixlore.dev>
+In-Reply-To: <282901@nixpkgs.nixlore.dev>
+References: <282901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282962/commits/2cc6e04cd25035363ddf65fbdf39e963d79ac5a2
-X-GitHub-Login: mistydemeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282901
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-dist/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index c19b3f930cd8..3d6300132c3b 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -59,6 +59,6 @@ rustPlatform.buildRustPackage rec {
-     homepage = "https://github.com/axodotdev/cargo-dist";
-     changelog = "https://github.com/axodotdev/cargo-dist/blob/${src.rev}/CHANGELOG.md";
-     license = with licenses; [ asl20 mit ];
--    maintainers = with maintainers; [ figsoda matthiasbeyer ];
-+    maintainers = with maintainers; [ figsoda matthiasbeyer mistydemeo ];
-   };
- }
+Merged into master as df318b860bdcecf0d2fed6443eb2f4f87ee10865.

@@ -1,46 +1,34 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/33] nixos/tests: fix flakiness in mediamtx
-Date: Mon, 22 Jan 2024 05:30:23 +0000
-Message-ID: <282795.patch.ae6c49ab3f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/33] nixos/tests: fix jool under network-online dep fix
+Date: Mon, 22 Jan 2024 05:30:24 +0000
+Message-ID: <282795.patch.2c9a5dd617de@nixpkgs.nixlore.dev>
 In-Reply-To: <282795@nixpkgs.nixlore.dev>
 References: <282795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/ae6c49ab3f41bc320f317ec888d13a273539dff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/2c9a5dd617de24467a34732ecaf83e3ef65ae354
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our running hypothesis for why this was broken is that the service
-transitioned active -> failed/inactive, wait_for_unit caught it in that
-state, and then it said "inactive, no pending jobs".
-
-The fix to this is to use RestartMode=direct, which will keep the unit
-active while the restart is in progress.
+I have genuinely no idea why this was necessary, and I suspect it could
+be masking a race condition.
 ---
- nixos/tests/mediamtx.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ nixos/tests/jool.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/tests/mediamtx.nix b/nixos/tests/mediamtx.nix
-index 8cacd02631d9..1254cbff4a6c 100644
---- a/nixos/tests/mediamtx.nix
-+++ b/nixos/tests/mediamtx.nix
-@@ -23,6 +23,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-           DynamicUser = true;
-           Restart = "on-failure";
-           RestartSec = "1s";
-+          # restart service without going through failed/inactive state that confuses wait_for_unit
-+          RestartMode = "direct";
-           TimeoutStartSec = "10s";
-           ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -re -f lavfi -i smptebars=size=800x600:rate=10 -c libx264 -f flv rtmp://localhost:1935/test";
-         };
-@@ -37,6 +39,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
-           DynamicUser = true;
-           Restart = "on-failure";
-           RestartSec = "1s";
-+          # restart service without going through failed/inactive state that confuses wait_for_unit
-+          RestartMode = "direct";
-           TimeoutStartSec = "10s";
-           ExecStart = "${lib.getBin pkgs.ffmpeg-headless}/bin/ffmpeg -y -re -i rtmp://localhost:1935/test -f flv /dev/null";
-         };
+diff --git a/nixos/tests/jool.nix b/nixos/tests/jool.nix
+index 93575f07b1c8..417ef6dbfae1 100644
+--- a/nixos/tests/jool.nix
++++ b/nixos/tests/jool.nix
+@@ -197,6 +197,9 @@ in
+ 
+       for node in [client, homeserver, server]:
+         node.wait_for_unit("network-addresses-eth1.service")
++        # Ensure interfaces come up
++        node.systemctl("start network-online.target")
++        node.wait_for_unit("network-online.target")
+ 
+       with subtest("Client can ping the WAN server"):
+         router.wait_for_unit("jool-nat64-default.service")

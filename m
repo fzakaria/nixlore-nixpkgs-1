@@ -1,19 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Mon, 22 Jan 2024 23:02:46 +0000
-Message-ID: <281576.rc1462526414@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
+Date: Mon, 22 Jan 2024 23:05:38 +0000
+Message-ID: <281905.c1904986536@nixpkgs.nixlore.dev>
+In-Reply-To: <281905@nixpkgs.nixlore.dev>
+References: <281905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1462526414
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1904986536
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+> > Could we make wine-staging support overrideAttrs with this too?
+> 
+> isn't that possible with overlays?
 
-Not really an expert with setup hooks, but I don't think the approach in this PR is problematic. Nixpkgs is full of various approaches, and this fits right in.
-
-Very generally I think explicit approaches are better than implicit ones. By being explicit, it's more obvious what happens, and it also allows evolving the behavior more easily, since you can just introduce a new function and deprecate the old one.
+wine-staging supports & uses overrideDerivation not overrideAttrs currently:
+https://github.com/NixOS/nixpkgs/blob/5d4dd2a3645c048ead9b28a761e7e9d7644c078c/pkgs/applications/emulators/wine/staging.nix#L10

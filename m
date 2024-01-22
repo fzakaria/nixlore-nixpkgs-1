@@ -1,17 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youplot: init at 0.4.5
+Subject: [PATCH 1/1] element-{web,desktop}: 1.11.54 -> 1.11.55
 Date: Mon, 22 Jan 2024 17:26:05 +0000
-Message-ID: <282952.rc1462182496@nixpkgs.nixlore.dev>
-In-Reply-To: <282952@nixpkgs.nixlore.dev>
-References: <282952@nixpkgs.nixlore.dev>
+Message-ID: <282956.patch.887bace946b9@nixpkgs.nixlore.dev>
+In-Reply-To: <282956@nixpkgs.nixlore.dev>
+References: <282956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282952#discussion_r1462182496
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282956/commits/887bace946b94231dfea285ab4af1c88559a90c1
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/youplot/default.nix b/pkgs/tools/graphics/youplot/default.nix
+https://github.com/element-hq/element-desktop/releases/tag/v1.11.55
+https://github.com/element-hq/element-web/releases/tag/v1.11.55
+(cherry picked from commit 4e6a53c699384e5780995cf9354440e450fb10fc)
+---
+ .../networking/instant-messengers/element/pin.nix         | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Move to `pkgs/by-name/yo/youplot/package.nix`.
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index 0d20072fc4b7..830c7080925a 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.54";
++  "version" = "1.11.55";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-lKqcFe73UoGExSK7GGLiknLiRcaP3mIwLzqWdwOKHvQ=";
++    "desktopSrcHash" = "sha256-Gk6RjhU0vJymz2KmaNJgnuGcSVyJo53iWR3naOx49X4=";
+     "desktopYarnHash" = "0v3j54a2ixik424za0iwj4sf60g934480jyp5lblhg7z8y5xqks8";
+-    "webSrcHash" = "sha256-4cAa1QjM3N0xFcwwgFtUMJ2hh9uYDn+BE8tcsIuU4U0=";
+-    "webYarnHash" = "13rbll0p4fmmmx3vqdyb5zlxy6zj6sbfklw5v73dacy0j8hzvz2i";
++    "webSrcHash" = "sha256-dAfPYw3qqj+xY3ZaACsT/Vtp57mag6PJtquxqXZ6F1Q=";
++    "webYarnHash" = "1aqhdk9mgz5hq7iawjclzfd78wi64kygkklwg6sp6qfv1ayi6b51";
+   };
+ }

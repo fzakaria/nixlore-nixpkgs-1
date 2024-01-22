@@ -1,52 +1,48 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "Martino Fontana" <tinozzo123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcsx2: 1.7.5474 -> 1.7.5497
-Date: Mon, 22 Jan 2024 17:10:46 +0000
-Message-ID: <282953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcsx2: 1.7.5474 -> 1.7.5497
+Date: Mon, 22 Jan 2024 17:10:47 +0000
+Message-ID: <282953.patch.39d635b40b75@nixpkgs.nixlore.dev>
+In-Reply-To: <282953@nixpkgs.nixlore.dev>
+References: <282953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282953/commits/39d635b40b758cc22736e08907fcca59b54e2341
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/PCSX2/pcsx2/compare/v1.7.5474...v1.7.5497
-
-## Description of changes
-
-It seems that a tag was changed after #280740 was merged, meaning that PCSX2 didn't build anymore.
-This updates to a build that has been released a day ago, so that _shouldn't_ happen again.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/pcsx2/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282953
-base-commit: 3ea482163b4a859da594a16f3fc7f2c936db6082
+diff --git a/pkgs/applications/emulators/pcsx2/default.nix b/pkgs/applications/emulators/pcsx2/default.nix
+index 6f7d0a6a7d6a..ce14caab746d 100644
+--- a/pkgs/applications/emulators/pcsx2/default.nix
++++ b/pkgs/applications/emulators/pcsx2/default.nix
+@@ -36,20 +36,20 @@ let
+   pcsx2_patches = fetchFromGitHub {
+     owner = "PCSX2";
+     repo = "pcsx2_patches";
+-    rev = "619e75bb8db50325b44863f2ccf3c39470c3d5a3";
+-    sha256 = "sha256-2KE0W3WwBJCLe8DosyDVsFtEofKgBsChpQEQe+3O+Hg=";
++    rev = "189f79d73f8cd9fd85c7394a14ee4419ddfa267b";
++    sha256 = "sha256-gxwAxR7N7QU4sTGHTdd656dmsW8MrcfroYPvv2UoeRc=";
+   };
+ in
+ llvmPackages_17.stdenv.mkDerivation rec {
+   pname = "pcsx2";
+-  version = "1.7.5474";
++  version = "1.7.5497";
+ 
+   src = fetchFromGitHub {
+     owner = "PCSX2";
+     repo = "pcsx2";
+     fetchSubmodules = true;
+     rev = "v${version}";
+-    sha256 = "sha256-5ZCXw6PEQ6Ed6kEP27m9O0U79uVGEFR/vwee6/dZBD8=";
++    sha256 = "sha256-gbJkeelSyEHwD4DH/hbzPNNv47hmdgc4kyvX38txYhc=";
+   };
+ 
+   patches = [

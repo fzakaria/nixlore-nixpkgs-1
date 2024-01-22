@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Netbox 3.7.1
-Date: Mon, 22 Jan 2024 19:52:54 +0000
-Message-ID: <282929.merged.1705953174@nixpkgs.nixlore.dev>
-In-Reply-To: <282929@nixpkgs.nixlore.dev>
-References: <282929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81Extensions.meminfo: unstable-2022-03-25 -> 1.1.1
+Date: Mon, 22 Jan 2024 19:54:11 +0000
+Message-ID: <282986.closed.1705953251@nixpkgs.nixlore.dev>
+In-Reply-To: <282986@nixpkgs.nixlore.dev>
+References: <282986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282929
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282986
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a6e224ae9e3cc22556767d7de1f214d0727b0b.
+Closed without merging.

@@ -1,17 +1,26 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch `umockdev` to `strictDeps = true;`
-Date: Mon, 22 Jan 2024 15:26:53 +0000
-Message-ID: <280697.c1904241971@nixpkgs.nixlore.dev>
-In-Reply-To: <280697@nixpkgs.nixlore.dev>
-References: <280697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.5318 -> 1.7.5474
+Date: Mon, 22 Jan 2024 16:38:28 +0000
+Message-ID: <280740.c1904384813@nixpkgs.nixlore.dev>
+In-Reply-To: <280740@nixpkgs.nixlore.dev>
+References: <280740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280697#issuecomment-1904241971
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280740#issuecomment-1904384813
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's an indication that the packaging is incorrect. Incorrect packaging sounds like a packaging bug to me. See #178468 for the main tracking issue. If it's better categorised as a "bug" than a "build failure", then so be it, but it's absolutely not a "feature request."
+This causes a build failure for me:
 
-If you don't have time, that's a totally different topic, that could be just stated as is without the rest of it.
+```
+nix build nixpkgs/nixos-unstable#pcsx2
+error: hash mismatch in fixed-output derivation '/nix/store/smc3qg8kgbcgfnds4bf2sng4kx0lkkcc-source.drv':
+         specified: sha256-5ZCXw6PEQ6Ed6kEP27m9O0U79uVGEFR/vwee6/dZBD8=
+            got:    sha256-9Zorm+rTXZwiBeFf0OfhAJuP4ebT/HnIx9F6H+pxj8M=
+```
+
+Did upstream re-tag?
+
+PS: This does cause no problems for me, but other users mentioned it in a chat.

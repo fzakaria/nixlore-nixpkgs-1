@@ -1,19 +1,17 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Netbox 3.7.1
-Date: Mon, 22 Jan 2024 18:09:52 +0000
-Message-ID: <282929.c1904541790@nixpkgs.nixlore.dev>
-In-Reply-To: <282929@nixpkgs.nixlore.dev>
-References: <282929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.62.0 -> 1.63.0
+Date: Mon, 22 Jan 2024 18:11:03 +0000
+Message-ID: <282905.r1837069000@nixpkgs.nixlore.dev>
+In-Reply-To: <282905@nixpkgs.nixlore.dev>
+References: <282905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282929#issuecomment-1904541790
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282905#pullrequestreview-1837069000
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In your description you write
+Approved.
 
-> add netbox_3_4 at 3.7.1
-
-Did you mean `netbox_3_7`?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

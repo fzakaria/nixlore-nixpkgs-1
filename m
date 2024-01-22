@@ -1,17 +1,15 @@
-From: "yisraeldov" <yisraeldov@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fennel-ls: init at 0.1.0
-Date: Mon, 22 Jan 2024 06:17:13 +0000
-Message-ID: <281653.c1903333378@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 06:20:22 +0000
+Message-ID: <281653.c1903336206@nixpkgs.nixlore.dev>
 In-Reply-To: <281653@nixpkgs.nixlore.dev>
 References: <281653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653#issuecomment-1903333378
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653#issuecomment-1903336206
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @yisraeldov Looks like you accidentally pulled in an extra commit during the rebase.
-
-You are right, thanks, fixed
+Feel free to mark your PR as ready for review again, since the rebase went smooth :+1:

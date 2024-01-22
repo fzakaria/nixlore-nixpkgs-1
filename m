@@ -1,20 +1,56 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] davinci-resolve: add street to fix build
-Date: Mon, 22 Jan 2024 16:14:55 +0000
-Message-ID: <282940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] davinci-resolve: add street to fix build
+Date: Mon, 22 Jan 2024 16:14:56 +0000
+Message-ID: <282940.patch.2ad96d7c8b2d@nixpkgs.nixlore.dev>
+In-Reply-To: <282940@nixpkgs.nixlore.dev>
+References: <282940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282940/commits/2ad96d7c8b2d41efa68f191b0bb6ab043b1d3686
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #279741.
+Fixes build after #274007
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+Without the street the build fails with:
 
+downloadid is f38fc270c4c040bea4782182d0fbb367
+resolveurl is Error: Must register to be able to perform the download
+curl: (3) URL rejected: Malformed input to a URL function
+
+(cherry picked from commit a219e438d0d8cfed390fd9ff7b58c2130f0af09b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282940
-base-commit: d4aaddf8a498951c5a810ad76be5505b8f235071
+ pkgs/applications/video/davinci-resolve/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/video/davinci-resolve/default.nix b/pkgs/applications/video/davinci-resolve/default.nix
+index 334e52e4ddfe..bdd82098eb3c 100644
+--- a/pkgs/applications/video/davinci-resolve/default.nix
++++ b/pkgs/applications/video/davinci-resolve/default.nix
+@@ -82,6 +82,7 @@ let
+             "email" = "someone@nixos.org";
+             "phone" = "+31 71 452 5670";
+             "country" = "nl";
++            "street" = "-";
+             "state" = "Province of Utrecht";
+             "city" = "Utrecht";
+             "product" = PRODUCT;
+@@ -109,6 +110,7 @@ let
+           --data-ascii "$REQJSON" \
+           --compressed \
+           "$SITEURL/$DOWNLOADID")
++        echo "resolveurl is $RESOLVEURL"
+ 
+         curl \
+           --retry 3 --retry-delay 3 \
+@@ -252,7 +254,7 @@ buildFHSEnv {
+     description = "Professional video editing, color, effects and audio post-processing";
+     homepage = "https://www.blackmagicdesign.com/products/davinciresolve";
+     license = licenses.unfree;
+-    maintainers = with maintainers; [ jshcmpbll ];
++    maintainers = with maintainers; [ jshcmpbll orivej ];
+     platforms = [ "x86_64-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     mainProgram = "davinci-resolve";

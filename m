@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] staging: bluez: fix build by adding pygments
-Date: Mon, 22 Jan 2024 22:42:01 +0000
-Message-ID: <283018.c1904957586@nixpkgs.nixlore.dev>
-In-Reply-To: <283018@nixpkgs.nixlore.dev>
-References: <283018@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mongodb-4.4 (unifi controller)
+Date: Mon, 22 Jan 2024 22:43:32 +0000
+Message-ID: <282753.c1904959461@nixpkgs.nixlore.dev>
+In-Reply-To: <282753@nixpkgs.nixlore.dev>
+References: <282753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283018#issuecomment-1904957586
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282753#issuecomment-1904959461
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at their git history, past uses of `pygments` were intentionally removed from bluez docs. Might be better to patch it out, as it'll most likely get fixed in 5.73 again anyway.
+Fixed in https://github.com/NixOS/nixpkgs/pull/281440 which is now in unstable 612f97239e2cc474c13c9dafa0df378058c5ad8d. unifi8 and mongodb build.

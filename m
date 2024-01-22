@@ -1,55 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.anysqlite: init at 0.0.5
-Date: Mon, 22 Jan 2024 09:22:00 +0000
-Message-ID: <282843.patch.6b1fd2a49b2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.hishel: init at 0.0.21
+Date: Mon, 22 Jan 2024 09:22:01 +0000
+Message-ID: <282843.patch.ee6a01c985fb@nixpkgs.nixlore.dev>
 In-Reply-To: <282843@nixpkgs.nixlore.dev>
 References: <282843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/6b1fd2a49b2dc23faf2ffbf768a2bc4e014dffcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/ee6a01c985fb70f681af7a74d733e91c4ff531a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sqlite3 for asyncio and trio
+HTTP Cache implementation for HTTPX and HTTP Core
 
-https://github.com/karpetrosyan/anysqlite
+https://github.com/karpetrosyan/hishel
 ---
- .../python-modules/anysqlite/default.nix      | 51 +++++++++++++++++++
+ .../python-modules/hishel/default.nix         | 74 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/anysqlite/default.nix
+ 2 files changed, 76 insertions(+)
+ create mode 100644 pkgs/development/python-modules/hishel/default.nix
 
-diff --git a/pkgs/development/python-modules/anysqlite/default.nix b/pkgs/development/python-modules/anysqlite/default.nix
+diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
 new file mode 100644
-index 000000000000..bf6cb41a7916
+index 000000000000..c07b55d765c1
 --- /dev/null
-+++ b/pkgs/development/python-modules/anysqlite/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/hishel/default.nix
+@@ -0,0 +1,74 @@
 +{ lib
-+, anyio
++, anysqlite
 +, buildPythonPackage
 +, fetchFromGitHub
 +, hatch-fancy-pypi-readme
 +, hatchling
++, httpx
++, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
++, pyyaml
++, redis
 +, trio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "anysqlite";
-+  version = "0.0.5";
++  pname = "hishel";
++  version = "0.0.21";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "karpetrosyan";
-+    repo = "anysqlite";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-6kNN6kjkMHVNneMq/8zQxqMIXUxH/+eWLX8XhoHqFRU=";
++    repo = "hishel";
++    rev = "refs/tags/${version}";
++    hash = "sha256-okNNYEq97qb2OoP3N+MvG7o3YADfd6LxP8EaNuWDGOM=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -58,36 +62,55 @@ index 000000000000..bf6cb41a7916
 +  ];
 +
 +  propagatedBuildInputs = [
-+    anyio
++    httpx
 +  ];
++
++  passthru.optional-dependencies = {
++    redis = [
++      redis
++    ];
++    sqlite = [
++      anysqlite
++    ];
++    yaml = [
++      pyyaml
++    ];
++  };
 +
 +  nativeCheckInputs = [
++    pytest-asyncio
 +    pytestCheckHook
 +    trio
-+  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 +
 +  pythonImportsCheck = [
-+    "anysqlite"
++    "hishel"
++  ];
++
++  disabledTests = [
++    # Tests require a running Redis instance
++    "test_redis"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Sqlite3 for asyncio and trio";
-+    homepage = "https://github.com/karpetrosyan/anysqlite";
-+    changelog = "https://github.com/karpetrosyan/anysqlite/blob/${version}/CHANGELOG.md";
++    description = "HTTP Cache implementation for HTTPX and HTTP Core";
++    homepage = "https://github.com/karpetrosyan/hishel";
++    changelog = "https://github.com/karpetrosyan/hishel/blob/${version}/CHANGELOG.md";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6375fac04d61..3b0bafbaae09 100644
+index 3b0bafbaae09..c9c3efeefcae 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -607,6 +607,8 @@ self: super: with self; {
+@@ -5171,6 +5171,8 @@ self: super: with self; {
  
-   anyqt = callPackage ../development/python-modules/anyqt { };
+   hiro = callPackage ../development/python-modules/hiro { };
  
-+  anysqlite = callPackage ../development/python-modules/anysqlite { };
++  hishel = callPackage ../development/python-modules/hishel { };
 +
-   anytree = callPackage ../development/python-modules/anytree {
-     inherit (pkgs) graphviz;
-   };
+   hist = callPackage ../development/python-modules/hist { };
+ 
+   histoprint = callPackage ../development/python-modules/histoprint { };

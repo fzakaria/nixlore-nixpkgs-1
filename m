@@ -1,69 +1,62 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.oncalendar: init at 1.0
-Date: Mon, 22 Jan 2024 14:14:48 +0000
-Message-ID: <282912.patch.689c9db91678@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] healthchecks: 2.10 -> 3.1
+Date: Mon, 22 Jan 2024 14:14:49 +0000
+Message-ID: <282912.patch.0862fe5dcb47@nixpkgs.nixlore.dev>
 In-Reply-To: <282912@nixpkgs.nixlore.dev>
 References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912/commits/689c9db91678758d35b50f76e1caee04a1d94114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912/commits/0862fe5dcb4733139a34cafb9a8f3b5cd8bed8bc
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oncalendar/default.nix     | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/oncalendar/default.nix
+ pkgs/servers/web-apps/healthchecks/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oncalendar/default.nix b/pkgs/development/python-modules/oncalendar/default.nix
-new file mode 100644
-index 000000000000..976e663857dd
---- /dev/null
-+++ b/pkgs/development/python-modules/oncalendar/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, python
-+, buildPythonPackage
-+, fetchFromGitHub
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "oncalendar";
-+  version = "1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "cuu508";
-+    repo = "oncalendar";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-eQYxOnL4/TJbY/nijcPl8TqK2MrwcdISKGfZQoI7828=";
-+  };
-+
-+  checkPhase = ''
-+    ${python.interpreter} setup.py test
-+  '';
-+
-+  pythonImportsCheck = [ "oncalendar" ];
-+
-+  meta = with lib; {
-+    description = "A systemd OnCalendar expression parser and evaluator";
-+    homepage = "https://github.com/cuu508/oncalendar";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ phaer ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 47752b01aee9..55a6fd244d5b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8955,6 +8955,8 @@ self: super: with self; {
+diff --git a/pkgs/servers/web-apps/healthchecks/default.nix b/pkgs/servers/web-apps/healthchecks/default.nix
+index 193452c4354c..2f81c2261726 100644
+--- a/pkgs/servers/web-apps/healthchecks/default.nix
++++ b/pkgs/servers/web-apps/healthchecks/default.nix
+@@ -7,32 +7,35 @@
+ let
+   py = python3.override {
+     packageOverrides = final: prev: {
+-      django = prev.django_4;
++      django = prev.django_5;
+     };
+   };
+ in
+ py.pkgs.buildPythonApplication rec {
+   pname = "healthchecks";
+-  version = "2.10";
++  version = "3.1";
+   format = "other";
  
-   omrdatasettools = callPackage ../development/python-modules/omrdatasettools { };
+   src = fetchFromGitHub {
+     owner = "healthchecks";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-1x+pYMHaKgLFWcL1axOv/ok1ebs0I7Q+Q6htncmgJzU=";
++    sha256 = "sha256-T/0u1ZRte+6PJZgwndTJXe4I9b8x+JXQjQMohZ2xB2g=";
+   };
  
-+  oncalendar = callPackage ../development/python-modules/oncalendar { };
-+
-   ondilo = callPackage ../development/python-modules/ondilo { };
- 
-   onetimepass = callPackage ../development/python-modules/onetimepass { };
+   propagatedBuildInputs = with py.pkgs; [
++    aiosmtpd
+     apprise
+-    cron-descriptor
+     cronsim
+     django
+     django-compressor
++    django-stubs-ext
+     fido2
+     minio
++    oncalendar
+     psycopg2
+     pycurl
++    pydantic
+     pyotp
+     segno
+     statsd

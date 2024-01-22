@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcad: 3.29.0.0 -> 3.29.2.0
-Date: Mon, 22 Jan 2024 06:26:17 +0000
-Message-ID: <282058.merged.1705904777@nixpkgs.nixlore.dev>
-In-Reply-To: <282058@nixpkgs.nixlore.dev>
-References: <282058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: unpin go
+Date: Mon, 22 Jan 2024 06:28:20 +0000
+Message-ID: <282237.r1835720304@nixpkgs.nixlore.dev>
+In-Reply-To: <282237@nixpkgs.nixlore.dev>
+References: <282237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282058
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282237#pullrequestreview-1835720304
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 261366b0399fc6626c88f136c8ace6f7df0339ad.
+Approved.
+
+I have attempted this before, didn't get this far :-)
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

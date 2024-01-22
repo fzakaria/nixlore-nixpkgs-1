@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bird2: add option to disable auto reload
-Date: Mon, 22 Jan 2024 00:24:37 +0000
-Message-ID: <281606.merged.1705883077@nixpkgs.nixlore.dev>
-In-Reply-To: <281606@nixpkgs.nixlore.dev>
-References: <281606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vesktop: add text-to-speech
+Date: Mon, 22 Jan 2024 01:15:16 +0000
+Message-ID: <281866.merged.1705886116@nixpkgs.nixlore.dev>
+In-Reply-To: <281866@nixpkgs.nixlore.dev>
+References: <281866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281606
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281866
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f5210aa20e343b7e35f40c033000db0ef80d7b9.
+Merged into release-23.11 as ad0bacf627106fe08900ef0e8e28c0685f2d8ac1.

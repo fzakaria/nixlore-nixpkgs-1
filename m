@@ -1,30 +1,17 @@
-From: "Daniel Olsen" <daniel.olsen99@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez: fix build by adding pygments
-Date: Mon, 22 Jan 2024 22:26:46 +0000
-Message-ID: <283018.patch.95331c15ee1e@nixpkgs.nixlore.dev>
-In-Reply-To: <283018@nixpkgs.nixlore.dev>
-References: <283018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youplot: init at 0.4.5
+Date: Mon, 22 Jan 2024 22:27:55 +0000
+Message-ID: <282952.rc1462494916@nixpkgs.nixlore.dev>
+In-Reply-To: <282952.rc1462182496@nixpkgs.nixlore.dev>
+References: <282952@nixpkgs.nixlore.dev> <282952.rc1462182496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283018/commits/95331c15ee1e2bcb4e92dd7b43b6f7fdc6a3425f
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282952#discussion_r1462494916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluez/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/graphics/youplot/default.nix b/pkgs/tools/graphics/youplot/default.nix
 
-diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index 135642ce39ec..b04ef6fbba80 100644
---- a/pkgs/by-name/bl/bluez/package.nix
-+++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -41,6 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     docutils
-     pkg-config
-+    python3.pkgs.pygments
-     python3.pkgs.wrapPython
-   ];
- 
+I suspect you used `default.nix` rather than `package.nix`.

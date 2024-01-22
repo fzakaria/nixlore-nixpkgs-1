@@ -1,27 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrpp: 1.0.4 -> 1.1.0-unstable-2024-01-22
-Date: Mon, 22 Jan 2024 16:45:45 +0000
-Message-ID: <282448.rc1462133124@nixpkgs.nixlore.dev>
-In-Reply-To: <282448.rc1461856373@nixpkgs.nixlore.dev>
-References: <282448@nixpkgs.nixlore.dev> <282448.rc1461856373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nix-gc: Minor module fixups
+Date: Mon, 22 Jan 2024 16:49:18 +0000
+Message-ID: <282320.merged.1705942158@nixpkgs.nixlore.dev>
+In-Reply-To: <282320@nixpkgs.nixlore.dev>
+References: <282320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282448#discussion_r1462133124
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282320
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrpp/default.nix b/pkgs/applications/radio/sdrpp/default.nix
-> @@ -50,53 +62,66 @@ stdenv.mkDerivation rec {
-> [...]
->      ++ lib.optional soapy_source soapysdr
->      ++ lib.optionals plutosdr_source [ libiio libad9361 ]
-> +    ++ lib.optionals usrp_source [ uhd boost ]
->      ++ lib.optional audio_sink rtaudio
->      ++ lib.optional portaudio_sink portaudio
->      ++ lib.optional m17_decoder codec2;
->  
->    cmakeFlags = lib.mapAttrsToList (k: v: "-D${k}=${if v then "ON" else "OFF"}") {
-
-Done.
+Merged into master as 3ea482163b4a859da594a16f3fc7f2c936db6082.

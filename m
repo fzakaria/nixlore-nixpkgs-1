@@ -1,30 +1,28 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alpine-make-vm-image: remove myself as maintainer
-Date: Mon, 22 Jan 2024 12:21:45 +0000
-Message-ID: <282885.patch.5ec31b61f81c@nixpkgs.nixlore.dev>
-In-Reply-To: <282885@nixpkgs.nixlore.dev>
-References: <282885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir-ls: 0.18.1 -> 0.19.0
+Date: Mon, 22 Jan 2024 12:21:57 +0000
+Message-ID: <282842.rc1461783434@nixpkgs.nixlore.dev>
+In-Reply-To: <282842.rc1461753872@nixpkgs.nixlore.dev>
+References: <282842@nixpkgs.nixlore.dev> <282842.rc1461753872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282885/commits/5ec31b61f81cf25a798f4bd1b63d0d6b809e0353
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282842#discussion_r1461783434
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/alpine-make-vm-image/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/development/beam-modules/elixir-ls/default.nix b/pkgs/development/beam-modules/elixir-ls/default.nix
+> @@ -21,7 +21,7 @@ mixRelease {
+>    mixFodDeps = fetchMixDeps {
+>      pname = "mix-deps-${pname}";
+>      inherit src version elixir;
+> -    hash = "sha256-q4VKtGxrRaAhtNIJFjNN7tF+HFgU/UX9sKq0BkOIiQI=";
+> +    hash = "sha256-yxcUljclKKVFbY6iUphnTUSqMPpsEiPcw4yUs6atU0c=";
+>    };
+>  
+>    # elixir-ls is an umbrella app
 
-diff --git a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-index 7d5b4933502c..0dd69313586b 100644
---- a/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-+++ b/pkgs/tools/virtualization/alpine-make-vm-image/default.nix
-@@ -29,7 +29,6 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://github.com/alpinelinux/alpine-make-vm-image";
-     description = "Make customized Alpine Linux disk image for virtual machines";
--    maintainers = with maintainers; [ qyliss ];
-     license = licenses.mit;
-     platforms = platforms.unix;
-     mainProgram = "alpine-make-vm-image";
+it indeed looks like it does
+https://github.com/elixir-lsp/elixir-ls/blob/master/scripts/launch.sh#L108
+since this is not as straightforward as expected, let's just merge the PR as is for now and leave this riddle for someone else to figure out.

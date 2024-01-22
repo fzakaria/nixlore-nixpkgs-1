@@ -1,49 +1,58 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ganttproject-bin: 2.8.10 -> 3.3.3300
-Date: Mon, 22 Jan 2024 20:00:12 +0000
-Message-ID: <282989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ganttproject-bin: 2.8.10 -> 3.3.3300
+Date: Mon, 22 Jan 2024 20:00:13 +0000
+Message-ID: <282989.patch.10cb8883a9e4@nixpkgs.nixlore.dev>
+In-Reply-To: <282989@nixpkgs.nixlore.dev>
+References: <282989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282989/commits/10cb8883a9e4ee405af29fa3bd7124630b4df8ac
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #158757.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/ganttproject-bin/default.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                     |  6 +++++-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282989
-base-commit: 32a6e224ae9e3cc22556767d7de1f214d0727b0b
+diff --git a/pkgs/applications/misc/ganttproject-bin/default.nix b/pkgs/applications/misc/ganttproject-bin/default.nix
+index 694665727414..985a67ab963f 100644
+--- a/pkgs/applications/misc/ganttproject-bin/default.nix
++++ b/pkgs/applications/misc/ganttproject-bin/default.nix
+@@ -4,12 +4,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ganttproject-bin";
+-  version = "2.8.10";
++  version = "3.3.3300";
+ 
+-  src = let build = "r2364"; in fetchzip {
+-    sha256 = "0cclgyqv4f9pjsdlh93cqvgbzrp8ajvrpc2xszs03sknqz2kdh7r";
+-    url = "https://dl.ganttproject.biz/ganttproject-${version}/"
+-        + "ganttproject-${version}-${build}.zip";
++  src = fetchzip {
++    url = "https://dl.ganttproject.biz/ganttproject-${version}/ganttproject-${version}.zip";
++    stripRoot = false;
++    hash = "sha256-U9x64UIBuVtW44zbsdWuMRZyEJhZ8VUWbDVtapTGPMo=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 487409b9396e..36dd3ac0ae7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31575,7 +31575,11 @@ with pkgs;
+   fvwm2 = callPackage ../applications/window-managers/fvwm/2.6.nix { };
+   fvwm3 = callPackage ../applications/window-managers/fvwm/3.nix { };
+ 
+-  ganttproject-bin = callPackage ../applications/misc/ganttproject-bin { };
++  ganttproject-bin = callPackage ../applications/misc/ganttproject-bin {
++    jre = openjdk17.override {
++      enableJavaFX = true;
++    };
++  };
+ 
+   gaucheBootstrap = darwin.apple_sdk_11_0.callPackage ../development/interpreters/gauche/boot.nix { };
+ 

@@ -1,15 +1,29 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops: update the PrettyTable package pin to accomodate the currently available version
-Date: Mon, 22 Jan 2024 16:51:23 +0000
-Message-ID: <281879.c1904408656@nixpkgs.nixlore.dev>
-In-Reply-To: <281879@nixpkgs.nixlore.dev>
-References: <281879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
+Date: Mon, 22 Jan 2024 16:56:38 +0000
+Message-ID: <281858.rc1462147185@nixpkgs.nixlore.dev>
+In-Reply-To: <281858.patch.506b21518dfa@nixpkgs.nixlore.dev>
+References: <281858@nixpkgs.nixlore.dev> <281858.patch.506b21518dfa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281879#issuecomment-1904408656
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#discussion_r1462147185
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@datafoo, also, if you want a solution to the problem -- https://github.com/NixOS/nixpkgs/pull/281883 allows you to easily request a less plugin-encumbered build of `nixops`.
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -166,7 +169,74 @@ let
+> [...]
+> +        let
+> +          cryptographySrc = fetchPypi {
+> +            inherit (old) pname;
+> +            version = cryptographyOverrideVersion;
+> +            hash = "sha256-KAPy+LHpX2FEGZJsfm9V2CivxhTKXtYVQ4d65mjMNHI=";
+> +          };
+> +        in
+> +        {
+
+```suggestion
+      cryptography = super.cryptography.overridePythonAttrs (old: rec {
+```

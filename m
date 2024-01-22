@@ -1,76 +1,156 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.lexilang: refactor
-Date: Mon, 22 Jan 2024 08:27:34 +0000
-Message-ID: <282824.patch.e24ab6f6bf97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.libretranslate: refactor
+Date: Mon, 22 Jan 2024 08:27:35 +0000
+Message-ID: <282824.patch.cc77de3d6d18@nixpkgs.nixlore.dev>
 In-Reply-To: <282824@nixpkgs.nixlore.dev>
 References: <282824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282824/commits/e24ab6f6bf97bd51283ef922c60209536136324e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282824/commits/cc77de3d6d18918dec3e0769c9a644e80415d1d4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/lexilang/default.nix       | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../python-modules/libretranslate/default.nix | 87 ++++++++++---------
+ 1 file changed, 46 insertions(+), 41 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lexilang/default.nix b/pkgs/development/python-modules/lexilang/default.nix
-index 8577cb521196..5bd64ae8b760 100644
---- a/pkgs/development/python-modules/lexilang/default.nix
-+++ b/pkgs/development/python-modules/lexilang/default.nix
-@@ -1,9 +1,9 @@
+diff --git a/pkgs/development/python-modules/libretranslate/default.nix b/pkgs/development/python-modules/libretranslate/default.nix
+index 9dab13428a95..396105653730 100644
+--- a/pkgs/development/python-modules/libretranslate/default.nix
++++ b/pkgs/development/python-modules/libretranslate/default.nix
+@@ -1,34 +1,39 @@
  { lib
++, appdirs
++, apscheduler
++, argos-translate-files
++, argostranslate
  , buildPythonPackage
++, expiringdict
  , fetchFromGitHub
--, setuptools
 -, pytestCheckHook
+-, argostranslate
+ , flask
+-, flask-swagger
+-, flask-swagger-ui
+-, flask-limiter
+ , flask-babel
++, flask-limiter
+ , flask-session
+-, waitress
+-, expiringdict
++, flask-swagger
++, flask-swagger-ui
++, hatchling
++, langdetect
++, lexilang
+ , ltpycld2
+ , morfessor
+-, appdirs
+-, apscheduler
+-, translatehtml
+-, argos-translate-files
+-, requests
+-, redis
+-, prometheus-client
+ , polib
++, prometheus-client
  , python
 +, pythonOlder
-+, setuptools
++, pythonRelaxDepsHook
++, redis
++, requests
++, translatehtml
++, waitress
  }:
  
  buildPythonPackage rec {
-@@ -11,10 +11,12 @@ buildPythonPackage rec {
-   version = "1.0.1";
-   pyproject = true;
+   pname = "libretranslate";
+   version = "1.5.2";
++  pyproject = true;
  
+-  format = "setuptools";
 +  disabled = pythonOlder "3.8";
-+
+ 
    src = fetchFromGitHub {
      owner = "LibreTranslate";
-     repo = "LexiLang";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-TLkaqCE9NDjN2XuYOUkeeWIRcqkxrdg31fS4mEnlcEo=";
+@@ -37,52 +42,52 @@ buildPythonPackage rec {
+     hash = "sha256-8bbVpC53wH9GvwwHHlPEYQd/zqMXIqrwixwn4HY6FMg=";
    };
  
-@@ -22,20 +24,21 @@ buildPythonPackage rec {
-     setuptools
++  pythonRelaxDeps = true;
++
++  nativeBuildInputs = [
++    hatchling
++    pythonRelaxDepsHook
++  ];
++
+   propagatedBuildInputs = [
++    appdirs
++    apscheduler
++    argos-translate-files
+     argostranslate
++    expiringdict
+     flask
+-    flask-swagger
+-    flask-swagger-ui
+-    flask-limiter
+     flask-babel
++    flask-limiter
+     flask-session
+-    waitress
+-    expiringdict
++    flask-swagger
++    flask-swagger-ui
++    langdetect
++    lexilang
+     ltpycld2
+     morfessor
+-    appdirs
+-    apscheduler
+-    translatehtml
+-    argos-translate-files
+-    requests
+-    redis
+-    prometheus-client
+     polib
++    prometheus-client
++    redis
++    requests
++    translatehtml
++    waitress
    ];
  
+-  postPatch = ''
+-    substituteInPlace requirements.txt  \
+-      --replace "==" ">="
+-
+-    substituteInPlace setup.py  \
+-      --replace "'pytest-runner'" ""
+-  '';
+-
+   postInstall = ''
+     # expose static files to be able to serve them via web-server
+     mkdir -p $out/share/libretranslate
+     ln -s $out/${python.sitePackages}/libretranslate/static $out/share/libretranslate/static
+   '';
+ 
+-  doCheck = false; # needs network access
+-
 -  nativeCheckInputs = [
 -    pytestCheckHook
 -  ];
--
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} test.py
-     runHook postCheck
-   '';
++  # Tests need network access
++  doCheck = false;
  
+   # required for import check to work (argostranslate)
+   env.HOME = "/tmp";
+ 
+-  pythonImportsCheck = [ "libretranslate" ];
 +  pythonImportsCheck = [
-+    "lexilang"
++    "libretranslate"
 +  ];
-+
+ 
    meta = with lib; {
--    description = "Simple, fast dictionary-based language detector for short texts";
-+    description = "Dictionary-based language detector for short texts";
-     homepage = "https://github.com/LibreTranslate/LexiLang";
-+    changelog = "https://github.com/LibreTranslate/LexiLang/releases/tag/v${version}";
-     license = licenses.agpl3Only;
--    maintainers = with maintainers; [ izorkin ];
-+    maintainers = with maintainers; [ fab izorkin ];
-   };
- }
+     description = "Free and Open Source Machine Translation API. Self-hosted, no limits, no ties to proprietary services";

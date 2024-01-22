@@ -1,33 +1,32 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/33] nixos/borgbackup: fix under network-online dep fix
-Date: Mon, 22 Jan 2024 05:30:15 +0000
-Message-ID: <282795.patch.35187f049b58@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/33] nixos/tests: fix systemd-networkd under network-online fix
+Date: Mon, 22 Jan 2024 05:30:16 +0000
+Message-ID: <282795.patch.4697f758a8c5@nixpkgs.nixlore.dev>
 In-Reply-To: <282795@nixpkgs.nixlore.dev>
 References: <282795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/35187f049b58a5140cbbfeb6b408fecda1295033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/4697f758a8c51832b4524032f423c03ef4e5ac72
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #282640
-
-Consequence of: https://github.com/NixOS/nixpkgs/pull/258680
 ---
- nixos/modules/services/backup/borgbackup.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/systemd-networkd.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 6f4455d3be60..4c53b94beffc 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -123,6 +123,7 @@ let
-       };
-       # if remote-backup wait for network
-       after = optional (cfg.persistentTimer && !isLocalPath cfg.repo) "network-online.target";
-+      wants = optional (cfg.persistentTimer && !isLocalPath cfg.repo) "network-online.target";
-     };
+diff --git a/nixos/tests/systemd-networkd.nix b/nixos/tests/systemd-networkd.nix
+index 6b241b93d511..1a3c27c8c22d 100644
+--- a/nixos/tests/systemd-networkd.nix
++++ b/nixos/tests/systemd-networkd.nix
+@@ -88,7 +88,9 @@ in import ./make-test-python.nix ({pkgs, ... }: {
+   };
+ testScript = ''
+     start_all()
++    node1.systemctl("start network-online.target")
+     node1.wait_for_unit("systemd-networkd-wait-online.service")
++    node2.systemctl("start network-online.target")
+     node2.wait_for_unit("systemd-networkd-wait-online.service")
  
-   # utility function around makeWrapper
+     # ================================

@@ -1,20 +1,83 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Ga=C3=ABl_Reyrol?= <me@gaelreyrol.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] mqttx: init at 1.9.8
-Date: Mon, 22 Jan 2024 13:40:05 +0000
-Message-ID: <282904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mqttx: init at 1.9.8
+Date: Mon, 22 Jan 2024 13:40:06 +0000
+Message-ID: <282904.patch.f7cd71a41607@nixpkgs.nixlore.dev>
+In-Reply-To: <282904@nixpkgs.nixlore.dev>
+References: <282904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282904/commits/f7cd71a416079633eded54a716f26802f3c6ae6c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #243622.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 960683630f74b059d972009900d68c470235ce60)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282904
-base-commit: 6baa3443b93644b98de79e455bc1c2937537979c
+ pkgs/by-name/mq/mqttx/package.nix | 57 +++++++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/mq/mqttx/package.nix
+
+diff --git a/pkgs/by-name/mq/mqttx/package.nix b/pkgs/by-name/mq/mqttx/package.nix
+new file mode 100644
+index 000000000000..ac3758584662
+--- /dev/null
++++ b/pkgs/by-name/mq/mqttx/package.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, fetchurl
++, appimageTools
++, imagemagick
++}:
++
++let
++  pname = "mqttx";
++  version = "1.9.8";
++
++  suffixedUrl = suffix: "https://github.com/emqx/MQTTX/releases/download/v${version}/MQTTX-${version}${suffix}.AppImage";
++  sources = {
++    "aarch64-linux" = fetchurl {
++      url = suffixedUrl "-arm64";
++      hash = "sha256-pdR9LwWgFdO0Dtn7ByyYKpLrfoBnl75TzQ31aIAJ/gs=";
++    };
++    "x86_64-linux" = fetchurl {
++      url = suffixedUrl "";
++      hash = "sha256-XHAroiFuUcK0aUleNDskI1bfVX7HfTvIvSup9gKJj1w=";
++    };
++  };
++
++  src = sources.${stdenv.hostPlatform.system}
++    or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraPkgs = pkgs: [ ];
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
++    install -m 444 -D ${appimageContents}/${pname}.png $out/share/icons/hicolor/1024x1024/apps/${pname}.png
++
++    ${imagemagick}/bin/convert ${appimageContents}/mqttx.png -resize 512x512 ${pname}_512.png
++    install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta = with lib; {
++    description = "Powerful cross-platform MQTT 5.0 Desktop, CLI, and WebSocket client tools";
++    homepage = "https://mqttx.app/";
++    changelog = "https://github.com/emqx/MQTTX/releases/tag/v${version}";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ gaelreyrol ];
++    mainProgram = "mqttx";
++  };
++}

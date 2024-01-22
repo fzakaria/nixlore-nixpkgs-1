@@ -1,17 +1,19 @@
-From: "dritter" <dritter@users.noreply.github.com>
+From: "dwarfmaster" <dwarfmaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_18907_=E2=86=92_18940?=
-Date: Mon, 22 Jan 2024 11:33:26 +0000
-Message-ID: <282125.r1836258608@nixpkgs.nixlore.dev>
-In-Reply-To: <282125@nixpkgs.nixlore.dev>
-References: <282125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanficfare: 4.29.0 -> 4.30.0
+Date: Mon, 22 Jan 2024 11:39:05 +0000
+Message-ID: <282501.r1836267718@nixpkgs.nixlore.dev>
+In-Reply-To: <282501@nixpkgs.nixlore.dev>
+References: <282501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282125#pullrequestreview-1836258608
-X-GitHub-Login: dritter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282501#pullrequestreview-1836267718
+X-GitHub-Login: dwarfmaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dritter <dritter@users.noreply.github.com>
+LGTM, tested on a few sites and it works !
+
+Reviewed-by: dwarfmaster <dwarfmaster@users.noreply.github.com>

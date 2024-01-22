@@ -1,15 +1,19 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] miniserve: 0.24.0 -> 0.25.0
-Date: Mon, 22 Jan 2024 12:57:45 +0000
-Message-ID: <279383.c1903955483@nixpkgs.nixlore.dev>
-In-Reply-To: <279383@nixpkgs.nixlore.dev>
-References: <279383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Mon, 22 Jan 2024 16:16:37 +0000
+Message-ID: <279469.c1904342959@nixpkgs.nixlore.dev>
+In-Reply-To: <279469@nixpkgs.nixlore.dev>
+References: <279469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279383#issuecomment-1903955483
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279469#issuecomment-1904342959
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New version released; [0.26.0](https://github.com/svenstaro/miniserve/releases/tag/v0.26.0)
+> > Just wanted to get some updates for an lsp server I'm using
+> 
+> Please extract it from nodePackages and convert it to buildNodePackage
+
+Indeed. See #229475.

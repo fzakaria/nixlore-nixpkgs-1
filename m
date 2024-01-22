@@ -1,103 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python311Packages.githubkit: 0.10.7 -> 0.11.0
-Date: Mon, 22 Jan 2024 09:22:02 +0000
-Message-ID: <282843.patch.fb2e36252a37@nixpkgs.nixlore.dev>
-In-Reply-To: <282843@nixpkgs.nixlore.dev>
-References: <282843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.huggingface-hub: 0.20.2 -> 0.20.3
+Date: Mon, 22 Jan 2024 09:22:59 +0000
+Message-ID: <282844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/fb2e36252a37c9d3ab324a7e80ba0def895b10e1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282844
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: yanyongyu/githubkit@refs/tags/v0.10.7...v0.11.0
+## Description of changes
 
-Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.11.0
+Changelog `huggingface-hub`: https://github.com/huggingface/huggingface_hub/releases/tag/v0.20.3
+cc @kira-bruneau
+
+Changelog `huggingface-hub`: https://github.com/huggingface/transformers/releases/tag/v4.37.0
+cc @pashashocky @happysalada
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/githubkit/default.nix      | 36 +++++++++++++++----
- 1 file changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index 1a1a019c36d1..8d8fd8cd6e32 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -1,32 +1,42 @@
- { lib
- , anyio
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, hishel
- , httpx
- , poetry-core
- , pydantic
- , pyjwt
-+, pytestCheckHook
- , pythonOlder
- , typing-extensions
- }:
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.10.7";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-sKikL+761mBP7j+qugHKDQ0hVXT51FV8FYbB3ZJtweA=";
-+  src = fetchFromGitHub {
-+    owner = "yanyongyu";
-+    repo = "githubkit";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-o7u/C9Ylw903Hat4xZdb0YYVtXKSu2WljD9uiLQeFIU=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "--cov=githubkit --cov-append --cov-report=term-missing" ""
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
- 
-   propagatedBuildInputs = [
-+    hishel
-     httpx
-     pydantic
-     typing-extensions
-@@ -48,14 +58,28 @@ buildPythonPackage rec {
-     ];
-     auth = [
-       anyio
--      pyjwt  
-+      pyjwt
-     ];
-   };
- 
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+
-   pythonImportsCheck = [
-     "githubkit"
-   ];
- 
-+  disabledTests = [
-+    # Tests require network access
-+    "test_graphql"
-+    "test_async_graphql"
-+    "test_call"
-+    "test_async_call"
-+    "test_versioned_call"
-+    "test_versioned_async_call"
-+  ];
-+
-   meta = {
-     description = "GitHub SDK for Python";
-     homepage = "https://github.com/yanyongyu/githubkit";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282844
+base-commit: 799a18f9eba86d82d2a7f8b3fc79613267ddcacf

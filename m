@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.8.4 -> 3.8.5
-Date: Mon, 22 Jan 2024 10:55:41 +0000
-Message-ID: <282855.c1903752199@nixpkgs.nixlore.dev>
-In-Reply-To: <282855@nixpkgs.nixlore.dev>
-References: <282855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] roundcube: 1.6.5 -> 1.6.6
+Date: Mon, 22 Jan 2024 10:56:18 +0000
+Message-ID: <282560.merged.1705920978@nixpkgs.nixlore.dev>
+In-Reply-To: <282560@nixpkgs.nixlore.dev>
+References: <282560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282855#issuecomment-1903752199
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282560
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282866
+Merged into release-23.11 as 8e79bd2f4d901163d5134b13f05ad38610d6908a.

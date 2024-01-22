@@ -1,19 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: relocate proprietary-compiler-specific material
-Date: Sun, 21 Jan 2024 23:57:10 +0000
-Message-ID: <282220.c1902810675@nixpkgs.nixlore.dev>
-In-Reply-To: <282220@nixpkgs.nixlore.dev>
-References: <282220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switcheroo: init at 2.0.1
+Date: Mon, 22 Jan 2024 00:07:31 +0000
+Message-ID: <282067.rc1461228311@nixpkgs.nixlore.dev>
+In-Reply-To: <282067.rc1459865328@nixpkgs.nixlore.dev>
+References: <282067@nixpkgs.nixlore.dev> <282067.rc1459865328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282220#issuecomment-1902810675
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282067#discussion_r1461228311
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moreover, to note that you also self merged and self reviewed #282210 as well
+> diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    libadwaita
+> +  ];
+> +
+> +  meta = with lib; {
+> +    changelog = "https://gitlab.com/adhami3310/Switcheroo/-/releases/v${finalAttrs.version}";
+> +    description = "Convert and manipulate images";
+> +    homepage = "https://gitlab.com/adhami3310/Switcheroo";
+> +    license = licenses.gpl3Plus;
 
-Yes, because these two PRs are corrections for unapproved self-merges.
-
-I believe the corrective PR should be held to the same standard as the PR it corrects.
+Sure :+1:

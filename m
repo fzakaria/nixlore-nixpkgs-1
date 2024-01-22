@@ -1,27 +1,19 @@
-From: "justinlime" <justinlime@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsix: Fix Font Issues
-Date: Sun, 21 Jan 2024 22:42:10 +0000
-Message-ID: <281392.rc1461184664@nixpkgs.nixlore.dev>
-In-Reply-To: <281392.rc1458122307@nixpkgs.nixlore.dev>
-References: <281392@nixpkgs.nixlore.dev> <281392.rc1458122307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shadow: 4.14.2 -> 4.14.3
+Date: Mon, 22 Jan 2024 02:22:01 +0000
+Message-ID: <281318.r1835548960@nixpkgs.nixlore.dev>
+In-Reply-To: <281318@nixpkgs.nixlore.dev>
+References: <281318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281392#discussion_r1461184664
-X-GitHub-Login: justinlime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281318#pullrequestreview-1835548960
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/lsix/default.nix b/pkgs/tools/graphics/lsix/default.nix
-> @@ -1,17 +1,17 @@
-> [...]
->    pname = "lsix";
->    version = "1.8.2";
->  
->    src = fetchFromGitHub {
->      owner = "hackerb9";
-> -    repo = pname;
-> -    rev = version;
-> +    repo = finalAttrs.pname;
+Approved.
 
-I believe i've fixed the changes you requested
+Other than some difficulty running tests due to python-eventlet consistently failing tests (definitely unrelated to this PR), builds fine and tests finish fine.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>

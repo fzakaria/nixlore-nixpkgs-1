@@ -1,27 +1,21 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wochap" <wochap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Mon, 22 Jan 2024 18:29:36 +0000
-Message-ID: <275195.rc1462250101@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1430931140@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1430931140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Ollama-webui package and service for Mixtral
+Date: Mon, 22 Jan 2024 20:22:28 +0000
+Message-ID: <275448.c1904743987@nixpkgs.nixlore.dev>
+In-Reply-To: <275448@nixpkgs.nixlore.dev>
+References: <275448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1462250101
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275448#issuecomment-1904743987
+X-GitHub-Login: wochap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +, pyyaml
-> +, scipy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "torchrl";
-> +  version = "0.2.1";
-> +  format = "setuptools";
+Hi, I just used your branch, and I noticed two things:
 
-You didn't push the `pyproject = true` revision though?
+1. The services.ollama-webui.port doesn't work as expected. This is because the http-server within your script wrapper does not receive the arguments (--port). To fix this, add "\$@" at the end of http-server within the script wrapper. For e.g.: https://github.com/wochap/nix-config/blob/dev/packages/ollama-webui.nix#L33
+
+2. By default, http-server does not handle Single Page Applications well. If you try to access http://localhost:8080/c/<chat_id> and refresh, it will result in an error. A workaround is to add --proxy http://${host}:${port}? to http-server, more info https://github.com/http-party/http-server?tab=readme-ov-file#catch-all-redirect. However, it would be ideal to use vite --preview --outDir <path_to_ollama_webui_dist_folder>.
+
+Thanks for creating this PR!

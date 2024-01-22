@@ -1,59 +1,35 @@
 From: =?utf-8?q?Misty_De_M=C3=A9o?= <misty@axo.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cargo-dist: 0.7.2 -> 0.8.0
-Date: Mon, 22 Jan 2024 17:54:18 +0000
-Message-ID: <282962.patch.0a0b8c1facc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] maintainers: add mistydemeo
+Date: Mon, 22 Jan 2024 17:54:19 +0000
+Message-ID: <282962.patch.30dad1af6454@nixpkgs.nixlore.dev>
 In-Reply-To: <282962@nixpkgs.nixlore.dev>
 References: <282962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282962/commits/0a0b8c1facc8deb98c60ee92ae9046cfd0010508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282962/commits/30dad1af645461e54021eb48bf36e7accd781c63
 X-GitHub-Login: mistydemeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-dist/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index c7a9532e4b0a..c19b3f930cd8 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
-+, nix-update-script
- , pkg-config
- , bzip2
- , xz
-@@ -13,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.7.2";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
-     rev = "v${version}";
--    hash = "sha256-K+pqyH3Ajfp+tPhAuK7XCNfGdXa15oNqfsQcogvmQ8o=";
-+    hash = "sha256-AyxC1YS1VvCBIS6lKDtT2zX3bhorF4G+qg+brm4tJm8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dbed94efca19..c39141b998cb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12388,6 +12388,12 @@
+       fingerprint = "7088 C742 1873 E0DB 97FF  17C2 245C AB70 B4C2 25E9";
+     }];
    };
- 
--  cargoHash = "sha256-ZJdVhSznznnF1P28XkwtoeWoeymtPNaAZgOaKby+gnk=";
-+  cargoHash = "sha256-kStLY/Hjj0DeisjXzw2BbmJalNljUP0ogBEXcoDX3FE=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -51,6 +52,8 @@ rustPlatform.buildRustPackage rec {
-     rm cargo-dist/tests/cli-tests.rs
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "A tool for building final distributable artifacts and uploading them to an archive";
-     homepage = "https://github.com/axodotdev/cargo-dist";
++  mistydemeo = {
++    email = "misty@axo.dev";
++    github = "mistydemeo";
++    githubId = 780485;
++    name = "Misty De Méo";
++  };
+   misuzu = {
+     email = "bakalolka@gmail.com";
+     github = "misuzu";

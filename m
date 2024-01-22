@@ -1,15 +1,17 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "majewsky" <majewsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gancio: init at 1.19.0
-Date: Sat, 20 Jan 2024 20:35:21 +0000
-Message-ID: <279011.c1902259536@nixpkgs.nixlore.dev>
-In-Reply-To: <279011@nixpkgs.nixlore.dev>
-References: <279011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/portunus: add seedSettings option
+Date: Mon, 22 Jan 2024 10:14:15 +0000
+Message-ID: <279050.r1836115659@nixpkgs.nixlore.dev>
+In-Reply-To: <279050@nixpkgs.nixlore.dev>
+References: <279050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279011#issuecomment-1902259536
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279050#pullrequestreview-1836115659
+X-GitHub-Login: majewsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gancio
+Approved.
+
+Reviewed-by: majewsky <majewsky@users.noreply.github.com>

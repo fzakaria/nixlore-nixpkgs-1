@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] container2wasm: 0.5.3 -> 0.6.2
+Subject: [PATCH 1/1] ugrep: 4.5.1 -> 4.5.2
 Date: Mon, 22 Jan 2024 20:02:42 +0000
-Message-ID: <282990.patch.43b6df31e15a@nixpkgs.nixlore.dev>
-In-Reply-To: <282990@nixpkgs.nixlore.dev>
-References: <282990@nixpkgs.nixlore.dev>
+Message-ID: <282991.patch.95ca2cc04ead@nixpkgs.nixlore.dev>
+In-Reply-To: <282991@nixpkgs.nixlore.dev>
+References: <282991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282990/commits/43b6df31e15ab17118782c59295364467a400827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282991/commits/95ca2cc04ead0607fecfee46f5f0f5ca8ae3dd74
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/container2wasm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/text/ugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/container2wasm/default.nix b/pkgs/development/tools/container2wasm/default.nix
-index 8c065ad40d62..36fffe0117da 100644
---- a/pkgs/development/tools/container2wasm/default.nix
-+++ b/pkgs/development/tools/container2wasm/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+index a13a7965d5b2..0293f2770a62 100644
+--- a/pkgs/tools/text/ugrep/default.nix
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -14,13 +14,13 @@
  
- buildGoModule rec {
-   pname = "container2wasm";
--  version = "0.5.3";
-+  version = "0.6.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ugrep";
+-  version = "4.5.1";
++  version = "4.5.2";
  
    src = fetchFromGitHub {
-     owner = "ktock";
-     repo = "container2wasm";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ttRl7buVi0bei3zqq1smzLOEdsgtaFdS/S9VIcMgF8w=";
-+    hash = "sha256-Vsy3K9gLWgfKK7aszpSX4JbiNSL6ao9vbQUgIxkVr2M=";
+     owner = "Genivia";
+     repo = "ugrep";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-unryRXGuxQXCwzpQW6AJAYQEL3Xvs2u4DH2E3LATQaU=";
++    hash = "sha256-aQJU4SuGJy+TyxBgaHimxc0HtW9ZJIB2b6jxcGIoqo4=";
    };
  
--  vendorHash = "sha256-m2KBO14vwSgYkw2aE2AIbkk91dzb83B9n3QSx4YGiME=";
-+  vendorHash = "sha256-xVHBL0bWXisXoRdGb4638+m9mxZZivkoo1U5rr6jG/0=";
- 
-   ldflags = [
-     "-s"
+   buildInputs = [

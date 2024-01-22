@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "EwuUwe" <EwuUwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Mon, 22 Jan 2024 16:16:37 +0000
-Message-ID: <279469.c1904342959@nixpkgs.nixlore.dev>
-In-Reply-To: <279469@nixpkgs.nixlore.dev>
-References: <279469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parabolic: init at 2023.12.0
+Date: Mon, 22 Jan 2024 17:04:02 +0000
+Message-ID: <279341.c1904432543@nixpkgs.nixlore.dev>
+In-Reply-To: <279341@nixpkgs.nixlore.dev>
+References: <279341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279469#issuecomment-1904342959
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279341#issuecomment-1904432543
+X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Just wanted to get some updates for an lsp server I'm using
-> 
-> Please extract it from nodePackages and convert it to buildNodePackage
-
-Indeed. See #229475.
+Can this get merged?

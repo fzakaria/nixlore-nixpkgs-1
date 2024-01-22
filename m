@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: regression: "multiplex" chooses wrong releases
-Date: Mon, 22 Jan 2024 22:35:15 +0000
-Message-ID: <281568.closed.1705962915@nixpkgs.nixlore.dev>
-In-Reply-To: <281568@nixpkgs.nixlore.dev>
-References: <281568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unleash-client-haskell: Jailbreak
+Date: Mon, 22 Jan 2024 22:44:58 +0000
+Message-ID: <281720.c1904961156@nixpkgs.nixlore.dev>
+In-Reply-To: <281720@nixpkgs.nixlore.dev>
+References: <281720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281568
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281720#issuecomment-1904961156
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I guess this isn't very clear from the documentation, but you should use the package's full attribute name: `haskellPackages.unleash-client-haskell: jailbreak`

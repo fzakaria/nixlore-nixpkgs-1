@@ -1,22 +1,30 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "desktopToDarwinBundle: use imagemagick_light"
-Date: Mon, 22 Jan 2024 02:53:50 +0000
-Message-ID: <282764.c1903008464@nixpkgs.nixlore.dev>
-In-Reply-To: <282764@nixpkgs.nixlore.dev>
-References: <282764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_17: unbreak on x86_64-darwin
+Date: Mon, 22 Jan 2024 02:55:52 +0000
+Message-ID: <282727.rc1461302792@nixpkgs.nixlore.dev>
+In-Reply-To: <282727.patch.c086ed061324@nixpkgs.nixlore.dev>
+References: <282727@nixpkgs.nixlore.dev> <282727.patch.c086ed061324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282764#issuecomment-1903008464
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282727#discussion_r1461302792
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the error I get when building Inkscape.
+> diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+> @@ -41,12 +41,21 @@ stdenv.mkDerivation rec {
+> [...]
+>    '';
+>  
+> +  # https://github.com/llvm/llvm-project/issues/64226
+> +  patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+> +    (fetchpatch {
+> +      name = "0042-mbstate_t-not-defined.patch";
+> +      url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
+> +      hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
 
-```
-desktopToDarwinBundle: Application bundles do not understand desktop entry field codes. Changed 'inkscape %F' to 'inkscape'.
-desktopToDarwinBundle: using fixed icon /nix/store/mx068xiynld3qdknqgzpi1yjcfaq8rvc-inkscape-1.3.2/share/icons/hicolor/16x16/apps/org.inkscape.Inkscape.png for size 16
-convert: no decode delegate for this image format `PNG' @ error/constitute.c/ReadImage/746.
-convert: no images defined `/private/tmp/nix-build-inkscape-1.3.2.drv-0/tmp.abR6tIyZhK/16x16.png' @ error/convert.c/ConvertImageCommand/3362.
+```suggestion
+      hash = "sha256-fVbX99W1gQrSaMFeBkzsJmNWNy0xVSw+oFvDe4AYXL0=";
+      relative = "libcxx";
 ```

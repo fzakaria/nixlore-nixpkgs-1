@@ -1,19 +1,17 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vtk: 9.2.6 -> 9.3.1
-Date: Mon, 22 Jan 2024 20:01:16 +0000
-Message-ID: <277465.c1904714625@nixpkgs.nixlore.dev>
-In-Reply-To: <277465@nixpkgs.nixlore.dev>
-References: <277465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildFHSEnv: don't export `multiPaths` attribute
+Date: Mon, 22 Jan 2024 23:07:17 +0000
+Message-ID: <277494.c1904988588@nixpkgs.nixlore.dev>
+In-Reply-To: <277494@nixpkgs.nixlore.dev>
+References: <277494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277465#issuecomment-1904714625
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277494#issuecomment-1904988588
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any progress here ?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Unfortunately no as I don't have a mac for local testing/debugging.
-
-I thought about trying to revive https://github.com/NixOS/nixpkgs/pull/187016 (which leads to downstream build failures as it stands, and shouldn't merge cleanly any more) in hopes it might help, but same issue with that.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3318

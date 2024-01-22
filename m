@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery-storage: 2.23.0 -> 2.24.0
-Date: Mon, 22 Jan 2024 23:17:47 +0000
-Message-ID: <275466.c1905002680@nixpkgs.nixlore.dev>
-In-Reply-To: <275466@nixpkgs.nixlore.dev>
-References: <275466@nixpkgs.nixlore.dev>
+Subject: Re: Lokinet useLocally messes up DNS
+Date: Mon, 22 Jan 2024 23:18:33 +0000
+Message-ID: <275512.c1905003582@nixpkgs.nixlore.dev>
+In-Reply-To: <275512@nixpkgs.nixlore.dev>
+References: <275512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275466#issuecomment-1905002680
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275512#issuecomment-1905003582
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+After having spent more time learning Nix, and looking over the code again just now. It appears that `settings.dns.upstream` isn't used at all.
 
-  2 packages marked as broken and skipped:
-
-- python311Packages.dbt-bigquery
-- python311Packages.dbt-bigquery.dist
-
-  4 packages built:
-
-- python311Packages.google-cloud-bigquery
-- python311Packages.google-cloud-bigquery-storage
-- python311Packages.google-cloud-bigquery-storage.dist
-- python311Packages.google-cloud-bigquery.dist
+But on the positive side, it seems I can solve my problem by leaving `useLocally = false` and simply finding a way to add 127.3.2.1 to my nameservers. But I can't seem to add 127.3.2.1 to my nameservers without resolv.conf removing all other servers. Very peculiar. (I'm using Network Manager) So I'm still stuck for now.

@@ -1,27 +1,15 @@
-From: "storopoli" <storopoli@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: init at 3.4.1
-Date: Mon, 22 Jan 2024 19:16:20 +0000
-Message-ID: <282975.rc1462299804@nixpkgs.nixlore.dev>
-In-Reply-To: <282975.patch.d5762179dfbf@nixpkgs.nixlore.dev>
-References: <282975@nixpkgs.nixlore.dev> <282975.patch.d5762179dfbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gambit-project: init at 16.1.1
+Date: Mon, 22 Jan 2024 19:16:56 +0000
+Message-ID: <282756.c1904647330@nixpkgs.nixlore.dev>
+In-Reply-To: <282756@nixpkgs.nixlore.dev>
+References: <282756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282975#discussion_r1462299804
-X-GitHub-Login: storopoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282756#issuecomment-1904647330
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spotube/package.nix b/pkgs/by-name/sp/spotube/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +    longDescription = ''
-> +      Spotube is an open source, cross-platform Spotify client that
-> +      doesn't require Premium nor uses Electron
-> +    '';
-> +    homepage = "https://spotube.netlify.app/";
-> +    license = lib.licenses.bsdOriginal;
-> +    maintainers = with lib.maintainers; [ tomasajt ];
-> +    platforms = [ "x86_64-linux" ];
-
-What happens if you naively add darwin Apple Silicon and Intel here?
+Actually `strictDeps = true;` broke `wx-config` detection, I'll revert it

@@ -1,115 +1,57 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "loco-choco" <loco-choco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler.ghc96: 9.6.3 -> 9.6.4
-Date: Mon, 22 Jan 2024 23:10:51 +0000
-Message-ID: <283025.patch.7e2a6f001e70@nixpkgs.nixlore.dev>
-In-Reply-To: <283025@nixpkgs.nixlore.dev>
-References: <283025@nixpkgs.nixlore.dev>
+Subject: Generated Pangolin .cmake files fails to find Eigen
+Date: Mon, 22 Jan 2024 23:14:14 +0000
+Message-ID: <283026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283025/commits/7e2a6f001e7054cbba328c88657540179d41aa13
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283026
+X-GitHub-Login: loco-choco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.haskell.org/ghc/blog/20240109-ghc-9.6.4-released.html
+### Describe the bug
 
-Co-authored-by: Ben Gamari <ben@smart-cactus.org>
+The packaged version of [pangolin] doesn't correctly find Eigen when its cmake files are called by a find_package.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have a CMakeList with a `find_package(Pangolin REQUIRED)` line
+2. Run cmake
+3. Observe cmake failing to find Eigen3::Eigen, even if yout derivation code has eigen on the buildInputs.
+
+### Expected behavior
+It was expected for eigen to be found automatically, like how it is doing for the other dependencies.
+
+### Screenshots
+- Screenshot of the output of cmake:
+![Screenshot of the output of cmake](https://github.com/NixOS/nixpkgs/assets/58634087/13e290f5-183f-413c-a538-dc6d2b032baa)
+- Screenshot of PangolinTargets.cmake from the pangolin package, where only the eigen dependency doesn't have the correct path:
+![Screenshot of PangolinTargets.cmake from the pangolin package, where only the eigen dependency doesn't have the correct path](https://github.com/NixOS/nixpkgs/assets/58634087/b5c04d16-9aa1-4997-8b55-555be7370405)
+
+### Additional context
+I am trying to make a package of an old library called [SceneLib2/MonoSlam](https://github.com/hanmekim/SceneLib2/), and the only dependency that doesn't seem to be working correctly is Pangolin, because of that eigen problem on the screenshots. I tried to set eigen on either the nativeBuildInputs or buildInputs, but didn't see a change.
+
+### Notify maintainers
+
+@expipiplus1
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.1.73, NixOS, 24.05 (Uakari), 24.05.20240117.842d9d8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
- pkgs/development/compilers/ghc/9.6.4.nix      |  4 +++
- .../configuration-ghc-9.6.x.nix               |  4 ++-
- pkgs/top-level/haskell-packages.nix           | 28 +++++++++++++++++--
- pkgs/top-level/release-haskell.nix            |  1 +
- 4 files changed, 34 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/compilers/ghc/9.6.4.nix
 
-diff --git a/pkgs/development/compilers/ghc/9.6.4.nix b/pkgs/development/compilers/ghc/9.6.4.nix
-new file mode 100644
-index 000000000000..40a2261180e2
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/9.6.4.nix
-@@ -0,0 +1,4 @@
-+import ./common-hadrian.nix {
-+  version = "9.6.4";
-+  sha256 = "10bf25b8b07174fdd9868b5c0c56c17c0ef1edcb6247b4b864be933651bfd4c0";
-+}
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 63029222cde4..3dcf3cf81949 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -256,7 +256,9 @@ self: super: {
-       sha256 = "sha256-b7u9GiIAd2xpOrM0MfILHNb6Nt7070lNRIadn2l3DfQ=";
-     })];
-   }) super.ConfigFile;
--
-+}
-+# super.ghc is required to break infinite recursion as Nix is strict in the attrNames
-+// lib.optionalAttrs (pkgs.stdenv.hostPlatform.isAarch64 && lib.versionOlder super.ghc.version "9.6.4") {
-   # The NCG backend for aarch64 generates invalid jumps in some situations,
-   # the workaround on 9.6 is to revert to the LLVM backend (which is used
-   # for these sorts of situations even on 9.2 and 9.4).
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 7bf0431130fb..9d27972bdf98 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -24,6 +24,7 @@ let
-     "ghc948"
-     "ghc96"
-     "ghc963"
-+    "ghc964"
-     "ghc98"
-     "ghc981"
-     "ghcHEAD"
-@@ -278,7 +279,25 @@ in {
-       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-       llvmPackages = pkgs.llvmPackages_15;
-     };
--    ghc96 = compiler.ghc963;
-+    ghc964 = callPackage ../development/compilers/ghc/9.6.4.nix {
-+      bootPkgs =
-+        # For GHC 9.2 no armv7l bindists are available.
-+        if stdenv.hostPlatform.isAarch32 then
-+          packages.ghc928
-+        else if stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isLittleEndian then
-+          packages.ghc928
-+        else
-+          packages.ghc924Binary;
-+      inherit (buildPackages.python3Packages) sphinx;
-+      # Need to use apple's patched xattr until
-+      # https://github.com/xattr/xattr/issues/44 and
-+      # https://github.com/xattr/xattr/issues/55 are solved.
-+      inherit (buildPackages.darwin) xattr autoSignDarwinBinariesHook;
-+      # Support range >= 11 && < 16
-+      buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
-+      llvmPackages = pkgs.llvmPackages_15;
-+    };
-+    ghc96 = compiler.ghc964;
-     ghc981 = callPackage ../development/compilers/ghc/9.8.1.nix {
-       # No bindist packaged for 9.4.* yet
-       bootPkgs = packages.ghc947;
-@@ -421,7 +440,12 @@ in {
-       ghc = bh.compiler.ghc963;
-       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
-     };
--    ghc96 = packages.ghc963;
-+    ghc964 = callPackage ../development/haskell-modules {
-+      buildHaskellPackages = bh.packages.ghc964;
-+      ghc = bh.compiler.ghc964;
-+      compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
-+    };
-+    ghc96 = packages.ghc964;
-     ghc981 = callPackage ../development/haskell-modules {
-       buildHaskellPackages = bh.packages.ghc981;
-       ghc = bh.compiler.ghc981;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index afaa94a23a32..18b0a19a7e46 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -71,6 +71,7 @@ let
-     ghc947
-     ghc948
-     ghc963
-+    ghc964
-     ghc981
-   ];
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pangolin]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/pangolin/default.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283026

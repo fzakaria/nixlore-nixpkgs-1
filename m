@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.thermopro-ble: 0.5.0 -> 0.6.0
-Date: Mon, 22 Jan 2024 21:58:07 +0000
-Message-ID: <279537.closed.1705960687@nixpkgs.nixlore.dev>
-In-Reply-To: <279537@nixpkgs.nixlore.dev>
-References: <279537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dynamodb-local: 2023-12-14 -> 2.2.1
+Date: Mon, 22 Jan 2024 22:00:52 +0000
+Message-ID: <279186.c1904899235@nixpkgs.nixlore.dev>
+In-Reply-To: <279186@nixpkgs.nixlore.dev>
+References: <279186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279537
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279186#issuecomment-1904899235
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> How about moving the update script out of the nix file ?
+
+^^

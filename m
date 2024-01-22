@@ -1,91 +1,107 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.h5io: init at 0.2.1
-Date: Mon, 22 Jan 2024 22:44:00 +0000
-Message-ID: <283019.patch.24e043c62b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.pytest-harvest: init at 1.10.4
+Date: Mon, 22 Jan 2024 22:44:01 +0000
+Message-ID: <283019.patch.2a6418ee03f9@nixpkgs.nixlore.dev>
 In-Reply-To: <283019@nixpkgs.nixlore.dev>
 References: <283019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019/commits/24e043c62b7b8c56516b83baba7d9ac3d74b5715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019/commits/2a6418ee03f9533f9492d9cd48053703e6e14f32
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/h5io/default.nix           | 52 +++++++++++++++++++
+ .../python-modules/pytest-harvest/default.nix | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/h5io/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-harvest/default.nix
 
-diff --git a/pkgs/development/python-modules/h5io/default.nix b/pkgs/development/python-modules/h5io/default.nix
+diff --git a/pkgs/development/python-modules/pytest-harvest/default.nix b/pkgs/development/python-modules/pytest-harvest/default.nix
 new file mode 100644
-index 000000000000..e9f8af129f1c
+index 000000000000..32c195171934
 --- /dev/null
-+++ b/pkgs/development/python-modules/h5io/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/pytest-harvest/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, numpy
-+, h5py
++, setuptools-scm
++, pytest-runner
++, pytest
++, decopatch
++, makefun
++, six
 +, pytestCheckHook
++, numpy
++, pandas
++, tabulate
++, pytest-cases
++, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "h5io";
-+  version = "0.2.1";
++  pname = "pytest-harvest";
++  version = "1.10.4";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "h5io";
-+    repo = "h5io";
-+    rev = "refs/tags/h5io-${version}";
-+    hash = "sha256-3mrHIkfaXq06mMzUwudRO81DWTk0TO/e15IQA5fxxNc=";
++    owner = "smarie";
++    repo = "python-pytest-harvest";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ebzE63d7zt9G9HgbLHaE/USZZpUd3y3vd0kNdT/wWw0=";
 +  };
 +
++  # create file, that is created by setuptools_scm
++  # we disable this file creation as it touches internet
 +  postPatch = ''
-+    substituteInPlace pyproject.toml  \
-+      --replace "--cov-report=" ""  \
-+      --replace "--cov-branch" ""  \
-+      --replace "--cov=h5io" ""
++    echo "version = '${version}'" > pytest_harvest/_version.py
 +  '';
 +
-+  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    setuptools-scm
++    pytest-runner
++  ];
++
++  buildInputs = [ pytest ];
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    h5py
++    decopatch
++    makefun
++    six
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
++    numpy
++    pandas
++    tabulate
++    pytest-cases
 +  ];
 +
-+  pythonImportsCheck = [ "h5io" ];
++  pythonImportsCheck = [ "pytest_harvest" ];
 +
 +  meta = with lib; {
-+    description = "Read and write simple Python objects using HDF5";
-+    homepage = "https://github.com/h5io/h5io";
-+    changelog = "https://github.com/h5io/h5io/releases/tag/${src.rev}";
++    description = "Store data created during your `pytest` tests execution, and retrieve it at the end of the session, e.g. for applicative benchmarking purposes";
++    homepage = "https://github.com/smarie/python-pytest-harvest";
++    changelog = "https://github.com/smarie/python-pytest-harvest/releases/tag/${src.rev}";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ mbalatsko ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8910c18f7895..61ea9f0f1a70 100644
+index 61ea9f0f1a70..ae9513dc021b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5037,6 +5037,8 @@ self: super: with self; {
-     inherit (pkgs) h3;
-   };
+@@ -11528,6 +11528,8 @@ self: super: with self; {
  
-+  h5io = callPackage ../development/python-modules/h5io { };
+   pytest-grpc = callPackage ../development/python-modules/pytest-grpc { };
+ 
++  pytest-harvest = callPackage ../development/python-modules/pytest-harvest { };
 +
-   h5netcdf = callPackage ../development/python-modules/h5netcdf { };
+   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
  
-   h5py = callPackage ../development/python-modules/h5py { };
+   pytest-html = callPackage ../development/python-modules/pytest-html { };

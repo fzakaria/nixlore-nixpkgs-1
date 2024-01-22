@@ -1,28 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Sun, 21 Jan 2024 16:00:32 +0000
-Message-ID: <275195.c1902679427@nixpkgs.nixlore.dev>
-In-Reply-To: <275195@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-datacatalog: 3.17.0 -> 3.17.1
+Date: Mon, 22 Jan 2024 01:35:57 +0000
+Message-ID: <275469.c1902865333@nixpkgs.nixlore.dev>
+In-Reply-To: <275469@nixpkgs.nixlore.dev>
+References: <275469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#issuecomment-1902679427
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275469#issuecomment-1902865333
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 275195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.torchsnapshot
-- python311Packages.torchsnapshot.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
+Already on master.

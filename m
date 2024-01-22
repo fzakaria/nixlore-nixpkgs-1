@@ -1,26 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opentelemetry-cpp: init at 1.13.0
-Date: Mon, 22 Jan 2024 09:57:45 +0000
-Message-ID: <262139.r1836083178@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 22:40:27 +0000
+Message-ID: <262139.merged.1705963227@nixpkgs.nixlore.dev>
 In-Reply-To: <262139@nixpkgs.nixlore.dev>
 References: <262139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139#pullrequestreview-1836083178
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262139
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 262139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- opentelemetry-cpp
-- opentelemetry-cpp.dev
-
-and it also seems to pass now on darwin.
-
-Reviewed-by: panicgh <panicgh@users.noreply.github.com>
+Merged into master as 40827186b0a095c827e612a9301b5f669a6a24ef.

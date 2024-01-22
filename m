@@ -1,15 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: add java bindings
-Date: Mon, 22 Jan 2024 13:50:22 +0000
-Message-ID: <280279.c1904045247@nixpkgs.nixlore.dev>
-In-Reply-To: <280279@nixpkgs.nixlore.dev>
-References: <280279@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Xorg visually freezing in VMware VM
+Date: Mon, 22 Jan 2024 15:34:56 +0000
+Message-ID: <280159.c1904258747@nixpkgs.nixlore.dev>
+In-Reply-To: <280159@nixpkgs.nixlore.dev>
+References: <280159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#issuecomment-1904045247
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280159#issuecomment-1904258747
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@imincik All checks are passing now. This PR is ready from my point of view. Do you mind having another look into this?
+This might be related to #282155
+
+I can workaround that issue by disabling 3d acceleration in my VM. Does that help here?

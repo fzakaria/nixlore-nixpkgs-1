@@ -1,36 +1,15 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_stretchly_1.8.1_=E2=86=92_1.15.1?=
-Date: Mon, 22 Jan 2024 08:32:27 +0000
-Message-ID: <282827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] gitkraken: devendor bundled git
+Date: Mon, 22 Jan 2024 08:33:14 +0000
+Message-ID: <282825.c1903488914@nixpkgs.nixlore.dev>
+In-Reply-To: <282825@nixpkgs.nixlore.dev>
+References: <282825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282827
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282825#issuecomment-1903488914
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: Stretchly
-- Latest released version: 1.15.1
-
-- Current version on the unstable channel:
-- Current version on the stable/release channel:
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@1000101
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/282827
+switch to `pkgs.git` shouldn't have any breaking changes to user, but everything is possible

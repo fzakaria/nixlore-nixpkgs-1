@@ -1,49 +1,117 @@
-From: "pasunboneleve" <pasunboneleve@users.noreply.github.com>
+From: "Daniel Vianna" <1708810+dmvianna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] airbyte: init at 0.50.50
-Date: Mon, 22 Jan 2024 07:04:52 +0000
-Message-ID: <282806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add package.nix for airbyte
+Date: Mon, 22 Jan 2024 07:04:53 +0000
+Message-ID: <282806.patch.94d0aa0edd8c@nixpkgs.nixlore.dev>
+In-Reply-To: <282806@nixpkgs.nixlore.dev>
+References: <282806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282806/commits/94d0aa0edd8cb9a615442af7ed64154a43ee86ff
 X-GitHub-Login: pasunboneleve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a new package: [Airbyte](airbyte.com). It depends on Docker 2.x and can only be run when the docker service is running.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ai/airbyte/package.nix | 92 +++++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ai/airbyte/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282806
-base-commit: 297dbf9e34975d9170a52ba979ffe36d9d3473bb
+diff --git a/pkgs/by-name/ai/airbyte/package.nix b/pkgs/by-name/ai/airbyte/package.nix
+new file mode 100644
+index 000000000000..b3508f8aadcd
+--- /dev/null
++++ b/pkgs/by-name/ai/airbyte/package.nix
+@@ -0,0 +1,92 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchurl
++, docker
++, docker-compose
++, testers
++}:
++
++stdenv.mkDerivation rec {
++  pname = "airbyte";
++  version = "v0.50.44";
++
++  src = fetchFromGitHub {
++    owner = "airbytehq";
++    repo = pname;
++    rev = version;
++    hash = "sha256-0urotetI/y3iuRo00SGuuST3dbdZAzoQPR/Pva2PJKU=";
++  };
++
++  base_github_url = "https://raw.githubusercontent.com/airbytehq/airbyte-platform/${
++    version}/";
++
++  docker-compose-yaml = fetchurl {
++    url = base_github_url + "docker-compose.yaml";
++    hash = "sha256-mYfKGNlKWG3c+Re52VouQa3uJLj5+mA7QY1+Cvnz21A=";
++  };
++
++  docker-compose-debug-yaml = fetchurl {
++    url = base_github_url + "docker-compose.debug.yaml";
++    hash = "sha256-032IYeu96XMCWcArphHL7l4Wol3GHAfMOOO8OanRIgg=";
++  };
++
++  dot-env = fetchurl {
++    url = base_github_url + ".env";
++    hash = "sha256-aNWpaDG1tMlycpGYPEa8FqSJzkxdzzgpUMfZ8W7P+ao=";
++  };
++
++  dot-env-dev = fetchurl {
++    url = base_github_url + ".env.dev";
++    hash = "sha256-wNB9rCyAxVmHgUX1PF/MgSSpAObhTm9cy3U1A8xFVOE=";
++  };
++
++  flags = fetchurl {
++    url = base_github_url + "flags.yml";
++    hash = "sha256-r73o3CTq/A/DeyD89cQ+u/RHqcZtD5HSsC2bomN0Tt0=";
++  };
++
++  temporal-yaml = fetchurl {
++    url = base_github_url + "temporal/dynamicconfig/development.yaml";
++    hash = "sha256-P9lMvBkFHa4PX484ZrB6ciX/kiupJhzw/5FeLrWv6Ew=";
++  };
++
++  passthru.tests.version = testers.testVersion {
++    package = docker-compose;
++    command = ''
++      ${docker}/bin/docker compose version
++    '';
++    version = "2";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    # $out is an automatically generated filepath by nix,
++    # but it's up to you to make it what you need. We'll create a directory at
++    # that filepath, then copy our sources into it.
++    mkdir $out
++    cd $out
++    cp -v $src/run-ab-platform.sh $out
++    cp -v ${docker-compose-yaml} $out/docker-compose.yaml
++    cp -v ${docker-compose-debug-yaml} $out/docker-compose.debug.yaml
++    cp -v ${dot-env} $out/.env
++    cp -v ${dot-env-dev} $out/.env.dev
++    cp -v ${flags} $out/flags.yml
++    mkdir -p temporal/dynamicconfig
++    cp -v ${temporal-yaml} $out/temporal/dynamicconfig/development.yaml
++  '';
++
++  meta = with lib; {
++    homepage = "https://airbyte.com/";
++    description = "Simple & extensible open-source data integration.";
++    longDescription = ''
++      Data integration platform for ETL / ELT data pipelines
++      APIs, databases & files to data warehouses, data lakes & data
++      lakehouses.
++    '';
++    license = licenses.elastic20;
++    maintainers = [ maintainers.dmvianna ];
++    platforms = platforms.linux;
++  };
++}

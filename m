@@ -1,71 +1,48 @@
-From: "Junji Hashimoto" <junji.hashimoto@gree.net>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustPlatform.fetchCargoVendor: Support 'cargo-vendor --no-merge-sources' feature
-Date: Mon, 22 Jan 2024 05:54:19 +0000
-Message-ID: <282798.patch.60fe18631367@nixpkgs.nixlore.dev>
-In-Reply-To: <282798@nixpkgs.nixlore.dev>
-References: <282798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.dparse: fix build
+Date: Mon, 22 Jan 2024 05:57:41 +0000
+Message-ID: <282799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282798/commits/60fe186313677e8dbf04f917a2b4c3d984be4efd
-X-GitHub-Login: junjihashimoto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/rust/fetch-cargo-vendor-util.py | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
+apply https://github.com/pyupio/dparse/pull/69
 
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-index bb70a559fe96..c570e3684c75 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
-@@ -224,6 +224,7 @@ def extract_crate_tarball_contents(tarball_path: Path, crate_out_dir: Path) -> N
- def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
-     lockfile_path = vendor_staging_dir / "Cargo.lock"
-     out_dir.mkdir(exist_ok=True)
-+    (out_dir / "registry").mkdir(exist_ok=True)
-     shutil.copy(lockfile_path, out_dir / "Cargo.lock")
- 
-     cargo_lock_toml = load_toml(lockfile_path)
-@@ -231,7 +232,7 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
- 
-     config_lines = [
-         '[source.vendored-sources]',
--        'directory = "@vendor@"',
-+        'directory = "@vendor@/registry"',
-         '[source.crates-io]',
-         'replace-with = "vendored-sources"',
-     ]
-@@ -246,7 +247,6 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
-         source: str = pkg["source"]
- 
-         dir_name = f"{pkg["name"]}-{pkg["version"]}"
--        crate_out_dir = out_dir / dir_name
- 
-         if source.startswith("git+"):
- 
-@@ -254,6 +254,8 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
- 
-             git_sha_rev = source_info["git_sha_rev"]
-             git_tree = vendor_staging_dir / "git" / git_sha_rev
-+            (out_dir / f"git-{git_sha_rev}").mkdir(exist_ok=True)
-+            crate_out_dir = out_dir / f"git-{git_sha_rev}" / dir_name
- 
-             copy_and_patch_git_crate_subtree(git_tree, pkg["name"], crate_out_dir)
- 
-@@ -272,10 +274,13 @@ def create_vendor(vendor_staging_dir: Path, out_dir: Path) -> None:
-             config_lines.append(f'git = "{source_info["url"]}"')
-             if source_info["type"] is not None:
-                 config_lines.append(f'{source_info["type"]} = "{source_info["value"]}"')
--            config_lines.append('replace-with = "vendored-sources"')
-+            config_lines.append(f'replace-with = "vendored-sources-git-{git_sha_rev}"')
-+            config_lines.append(f'[source.vendored-sources-git-{git_sha_rev}]')
-+            config_lines.append(f'directory = "@vendor@/git-{git_sha_rev}"')
- 
-         elif source.startswith("registry+"):
- 
-+            crate_out_dir = out_dir / "registry" / dir_name
-             filename = f"{pkg["name"]}-{pkg["version"]}.tar.gz"
-             tarball_path = vendor_staging_dir / "tarballs" / filename
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/282799
+base-commit: 5836514c534568510e7c2f3ad358f70af0925088

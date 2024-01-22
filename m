@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: 2.4.0 -> 3.0.0
-Date: Mon, 22 Jan 2024 17:18:26 +0000
-Message-ID: <282602.merged.1705943906@nixpkgs.nixlore.dev>
-In-Reply-To: <282602@nixpkgs.nixlore.dev>
-References: <282602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Netbox 3.7.1
+Date: Mon, 22 Jan 2024 17:24:10 +0000
+Message-ID: <282929.c1904468118@nixpkgs.nixlore.dev>
+In-Reply-To: <282929@nixpkgs.nixlore.dev>
+References: <282929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282602
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282929#issuecomment-1904468118
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7216a0a9a2d206973bb81477fc362f1d5db82c1.
+You can ignore the `pkgs/by-name` check failure, this is not a problem of this PR, the check itself needs to be adjusted. Merging this PR won't be a problem for `pkgs/by-name`.

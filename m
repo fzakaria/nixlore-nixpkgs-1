@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ikos: fix build with GCC 13
-Date: Mon, 22 Jan 2024 04:05:56 +0000
-Message-ID: <281451.merged.1705896356@nixpkgs.nixlore.dev>
-In-Reply-To: <281451@nixpkgs.nixlore.dev>
-References: <281451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 5.6.2 -> 5.8.4
+Date: Mon, 22 Jan 2024 04:45:36 +0000
+Message-ID: <281450.c1903242132@nixpkgs.nixlore.dev>
+In-Reply-To: <281450@nixpkgs.nixlore.dev>
+References: <281450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281451
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281450#issuecomment-1903242132
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as effd2e8a6e88a36ae27d2c33cfa19505e93ad354.
+@wegank, it looks like it worked: https://logs.ofborg.org/?key=nixos/nixpkgs.281450&attempt_id=450c3659-add1-494e-a34e-3a3f4334a0f6

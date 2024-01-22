@@ -1,18 +1,14 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kane50613" <kane50613@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.pywaze: 0.5.1 -> 1.0.0
-Date: Mon, 22 Jan 2024 13:17:02 +0000
-Message-ID: <282898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.0.24 -> 1.0.25
+Date: Mon, 22 Jan 2024 13:17:21 +0000
+Message-ID: <282899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282898
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282899
+X-GitHub-Login: kane50613
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Diff: https://github.com/eifinger/pywaze/compare/refs/tags/v0.5.1...v1.0.0
-
-Changelog: https://github.com/eifinger/pywaze/releases/tag/v1.0.0
 
 ## Description of changes
 
@@ -47,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282898
-base-commit: 62748bdf4286c1b1a3eedb8a5bc4e9198e8c7610
+GitHub: https://github.com/NixOS/nixpkgs/pull/282899
+base-commit: 771b079bb84ac2395f3a24a5663ac8d1495c98d3

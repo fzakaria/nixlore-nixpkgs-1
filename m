@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] keybase: 6.0.2 -> 6.2.4; keybase-gui: 6.0.2 -> 6.2.4; backport to 23.05
-Date: Mon, 22 Jan 2024 21:07:59 +0000
-Message-ID: <279435.merged.1705957679@nixpkgs.nixlore.dev>
-In-Reply-To: <279435@nixpkgs.nixlore.dev>
-References: <279435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parabolic: init at 2023.12.0
+Date: Mon, 22 Jan 2024 21:56:32 +0000
+Message-ID: <279341.c1904892117@nixpkgs.nixlore.dev>
+In-Reply-To: <279341@nixpkgs.nixlore.dev>
+References: <279341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279341#issuecomment-1904892117
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.05 as 9a333eaa80901efe01df07eade2c16d183761fa3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1396

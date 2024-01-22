@@ -1,29 +1,19 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvmPackages_17: unbreak on x86_64-darwin
-Date: Mon, 22 Jan 2024 02:56:29 +0000
-Message-ID: <282727.rc1461303072@nixpkgs.nixlore.dev>
-In-Reply-To: <282727.patch.c086ed061324@nixpkgs.nixlore.dev>
-References: <282727@nixpkgs.nixlore.dev> <282727.patch.c086ed061324@nixpkgs.nixlore.dev>
+Date: Mon, 22 Jan 2024 03:08:15 +0000
+Message-ID: <282727.r1835568034@nixpkgs.nixlore.dev>
+In-Reply-To: <282727@nixpkgs.nixlore.dev>
+References: <282727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282727#discussion_r1461303072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282727#pullrequestreview-1835568034
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
-> @@ -41,12 +41,21 @@ stdenv.mkDerivation rec {
-> [...]
-> +      url = "https://github.com/macports/macports-ports/raw/acd8acb171f1658596ed1cf25da48d5b932e2d19/lang/llvm-17/files/0042-mbstate_t-not-defined.patch";
-> +      hash = "sha256-jo+DYA6zuSv9OH3A0bYwY5TlkWprup4OKQ7rfK1WHBI=";
-> +    })
-> +  ];
-> +
->    postPatch = ''
-> -    cd ../runtimes
-> +    cd runtimes
+https://github.com/llvm/llvm-project/issues/64226 is marked as won't fix due to using an EOL and unsupported build system.
 
-```suggestion
-    cd ../runtimes
-```
+other than that -- minor comment to use `relative = "libcxx";` in fetchpatch so the changes to the copy / past code in {pre,post}Patch can get reverted and thus match the other copies in llvm{15,16,git,etc).
+
+finally, i think this will cause a merge conflict with https://github.com/NixOS/nixpkgs/pull/278945 which is in staging-next -- not sure if it is easier to merge this into staging-next or master and deal with the conflict.

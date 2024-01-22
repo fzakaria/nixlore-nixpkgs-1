@@ -1,42 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] firefox-esr-unwrapped: 115.6.0esr -> 115.7.0esr
-Date: Mon, 22 Jan 2024 21:53:12 +0000
-Message-ID: <283010.patch.ca744ae6d691@nixpkgs.nixlore.dev>
-In-Reply-To: <283010@nixpkgs.nixlore.dev>
-References: <283010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.fm-nvim: init at 2022-10-11
+Date: Mon, 22 Jan 2024 21:53:38 +0000
+Message-ID: <282836.c1904886562@nixpkgs.nixlore.dev>
+In-Reply-To: <282836@nixpkgs.nixlore.dev>
+References: <282836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283010/commits/ca744ae6d691d3a4b17668695561e1999d33f815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282836#issuecomment-1904886562
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/115.7.0/releasenotes/
-https://www.mozilla.org/en-US/security/advisories/mfsa2024-02/
-
-Fixes: CVE-2024-0741, CVE-2024-0742, CVE-2024-0746, CVE-2024-0747,
-       CVE-2024-0749, CVE-2024-0750, CVE-2024-0751, CVE-2024-0753,
-       CVE-2024-0753, CVE-2024-0755
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index c58f50cba7eb..688c9fe0e8ad 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -94,11 +94,11 @@
- 
-   firefox-esr-115 = buildMozillaMach rec {
-     pname = "firefox-esr-115";
--    version = "115.6.0esr";
-+    version = "115.7.0esr";
-     applicationName = "Mozilla Firefox ESR";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "9fe23b5f715e35b788d9c8fefe6b7be8785789b4ae6f5649b05a54221934101c6e1b9580319145f9bcaebfbd00fcc33e97afb63f7d57ba102a6b02c874d324af";
-+      sha512 = "d468d8ef117d76e0660c5359c3becf0502354c61bdaaeb4137d86f52b50143abec2ac4578af69afa5670700b57efff1c7323ca23e3339a9eaaa888dee7e8e922";
-     };
- 
-     meta = {
+I dont necessarily want to become the judge of what plugin deserves to be in nixpkgs or not but I am not convinced by this one and if there is no user, let's avoid the overhead. For future users looking at this post, do you know what plugin your nixvim user ended up using ?

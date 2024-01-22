@@ -1,32 +1,54 @@
-From: "phaer" <hello@phaer.org>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/healthchecks: don't compress in debug mode
+Subject: [PATCH 1/5] haskellPackages.ghc: 9.6.3 -> 9.6.4
 Date: Mon, 22 Jan 2024 14:14:51 +0000
-Message-ID: <282912.patch.55a16a6282d8@nixpkgs.nixlore.dev>
-In-Reply-To: <282912@nixpkgs.nixlore.dev>
-References: <282912@nixpkgs.nixlore.dev>
+Message-ID: <282913.patch.2f8dcca4a9ae@nixpkgs.nixlore.dev>
+In-Reply-To: <282913@nixpkgs.nixlore.dev>
+References: <282913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912/commits/55a16a6282d8a601f30b445ee9169949428f731e
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282913/commits/2f8dcca4a9ae7abcb05bc10c9001e01e180fe233
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/healthchecks.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ doc/languages-frameworks/haskell.section.md | 2 +-
+ pkgs/top-level/haskell-packages.nix         | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/healthchecks.nix b/nixos/modules/services/web-apps/healthchecks.nix
-index 1d439f162313..04b40e6eb8b0 100644
---- a/nixos/modules/services/web-apps/healthchecks.nix
-+++ b/nixos/modules/services/web-apps/healthchecks.nix
-@@ -213,8 +213,7 @@ in
-           preStart = ''
-             ${pkg}/opt/healthchecks/manage.py collectstatic --no-input
-             ${pkg}/opt/healthchecks/manage.py remove_stale_contenttypes --no-input
--            ${pkg}/opt/healthchecks/manage.py compress
--          '';
-+          '' + lib.optionalString (cfg.settings.DEBUG != "True") "${pkg}/opt/healthchecks/manage.py compress";
+diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+index c6e5ae5af0e2..300965a53889 100644
+--- a/doc/languages-frameworks/haskell.section.md
++++ b/doc/languages-frameworks/haskell.section.md
+@@ -110,7 +110,7 @@ Each of those compiler versions has a corresponding attribute set built using
+ it. However, the non-standard package sets are not tested regularly and, as a
+ result, contain fewer working packages. The corresponding package set for GHC
+ 9.4.5 is `haskell.packages.ghc945`. In fact `haskellPackages` is just an alias
+-for `haskell.packages.ghc963`:
++for `haskell.packages.ghc964`:
  
-           serviceConfig = commonConfig // {
-             Restart = "always";
+ ```console
+ $ nix-env -f '<nixpkgs>' -qaP -A haskell.packages.ghc927
+diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
+index e120209597dd..7e3ff411c75e 100644
+--- a/pkgs/top-level/haskell-packages.nix
++++ b/pkgs/top-level/haskell-packages.nix
+@@ -300,7 +300,7 @@ in {
+       buildTargetLlvmPackages = pkgsBuildTarget.llvmPackages_15;
+       llvmPackages = pkgs.llvmPackages_15;
+     };
+-    ghc96 = compiler.ghc963;
++    ghc96 = compiler.ghc964;
+     ghc981 = callPackage ../development/compilers/ghc/9.8.1.nix {
+       bootPkgs =
+         # For GHC 9.6 no armv7l bindists are available.
+@@ -467,7 +467,7 @@ in {
+       ghc = bh.compiler.ghc964;
+       compilerConfig = callPackage ../development/haskell-modules/configuration-ghc-9.6.x.nix { };
+     };
+-    ghc96 = packages.ghc963;
++    ghc96 = packages.ghc964;
+     ghc981 = callPackage ../development/haskell-modules {
+       buildHaskellPackages = bh.packages.ghc981;
+       ghc = bh.compiler.ghc981;

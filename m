@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.holidays: 0.40 -> 0.41
-Date: Mon, 22 Jan 2024 11:52:24 +0000
-Message-ID: <281528.c1903844510@nixpkgs.nixlore.dev>
-In-Reply-To: <281528@nixpkgs.nixlore.dev>
-References: <281528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
+Date: Mon, 22 Jan 2024 12:28:00 +0000
+Message-ID: <281183.c1903903182@nixpkgs.nixlore.dev>
+In-Reply-To: <281183@nixpkgs.nixlore.dev>
+References: <281183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281528#issuecomment-1903844510
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1903903182
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 281528` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@katexochen you're missing a bump for the az-mgmt-compute dependency that's why the self-test of the cli are failing.
 
-  2 packages failed to build:
-
-- python312Packages.holidays
-- python312Packages.holidays.dist
-
-  8 packages built:
-
-- calcure
-- calcure.dist
-- home-assistant-component-tests.holiday
-- home-assistant-component-tests.workday
-- python311Packages.holidays
-- python311Packages.holidays.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
+It needs to be bumped to 30.4.0 and there are also other dependencies that need a bump before the self-test passses.

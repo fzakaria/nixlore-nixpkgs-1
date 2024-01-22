@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ensemble-chorus: fix version format
-Date: Mon, 22 Jan 2024 15:41:12 +0000
-Message-ID: <282930.patch.199c1af5da3b@nixpkgs.nixlore.dev>
-In-Reply-To: <282930@nixpkgs.nixlore.dev>
-References: <282930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] babashka: 1.3.186 -> 1.3.188, buildGraalNativeImage: remove NATIVE_IMAGE_DEPRECATED_BUILDER_SANITATION
+Date: Mon, 22 Jan 2024 15:42:12 +0000
+Message-ID: <282901.c1904274453@nixpkgs.nixlore.dev>
+In-Reply-To: <282901@nixpkgs.nixlore.dev>
+References: <282901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282930/commits/199c1af5da3bebd1e0534fabf16a89c974ad9b16
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282901#issuecomment-1904274453
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ensemble-chorus/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> What about constructing the args to `native-image` dynamically from a call to `env`? Then we'd have the same behavior as currently, but using the `-E` flags.
 
-diff --git a/pkgs/applications/audio/ensemble-chorus/default.nix b/pkgs/applications/audio/ensemble-chorus/default.nix
-index b3255126205a..7fcf412dd593 100644
---- a/pkgs/applications/audio/ensemble-chorus/default.nix
-+++ b/pkgs/applications/audio/ensemble-chorus/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ensemble-chorus";
--  version = "unstable-15-02-2019";
-+  version = "0-unstable-2019-02-15";
- 
-   src = fetchFromGitHub {
-     owner = "jpcima";
+Yes, this would work. Are you interested in working on this @Sohalt ?

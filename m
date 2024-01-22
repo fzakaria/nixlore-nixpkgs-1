@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.blurhash-python: init at 1.2.1
-Date: Sun, 21 Jan 2024 04:34:41 +0000
-Message-ID: <270318.merged.1705811681@nixpkgs.nixlore.dev>
-In-Reply-To: <270318@nixpkgs.nixlore.dev>
-References: <270318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] nixos/mediawiki: use fastcgi.conf file which contains extra parameter, don't assume language of main page
+Date: Mon, 22 Jan 2024 08:36:28 +0000
+Message-ID: <270230.c1903493657@nixpkgs.nixlore.dev>
+In-Reply-To: <270230@nixpkgs.nixlore.dev>
+References: <270230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270318
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270230#issuecomment-1903493657
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce2e3b72e2b183f86ffcc51b8fd70cadbe16305f.
+@SuperSandro2000 should this be merged or closed ?

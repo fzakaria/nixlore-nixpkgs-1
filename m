@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.glean-parser: 10.0.3 -> 11.0.0
-Date: Mon, 22 Jan 2024 23:33:49 +0000
-Message-ID: <275435.closed.1705966429@nixpkgs.nixlore.dev>
-In-Reply-To: <275435@nixpkgs.nixlore.dev>
-References: <275435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
+Date: Mon, 22 Jan 2024 23:35:06 +0000
+Message-ID: <275195.c1905024316@nixpkgs.nixlore.dev>
+In-Reply-To: <275195@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275435
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#issuecomment-1905024316
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build python311Packages.torchrl

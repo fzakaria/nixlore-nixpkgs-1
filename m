@@ -1,116 +1,103 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python311Packages.hishel: init at 0.0.21
-Date: Mon, 22 Jan 2024 09:22:01 +0000
-Message-ID: <282843.patch.ee6a01c985fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python311Packages.githubkit: 0.10.7 -> 0.11.0
+Date: Mon, 22 Jan 2024 09:22:02 +0000
+Message-ID: <282843.patch.fb2e36252a37@nixpkgs.nixlore.dev>
 In-Reply-To: <282843@nixpkgs.nixlore.dev>
 References: <282843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/ee6a01c985fb70f681af7a74d733e91c4ff531a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/fb2e36252a37c9d3ab324a7e80ba0def895b10e1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HTTP Cache implementation for HTTPX and HTTP Core
+Diff: yanyongyu/githubkit@refs/tags/v0.10.7...v0.11.0
 
-https://github.com/karpetrosyan/hishel
+Changelog: https://github.com/yanyongyu/githubkit/releases/tag/v0.11.0
 ---
- .../python-modules/hishel/default.nix         | 74 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/development/python-modules/hishel/default.nix
+ .../python-modules/githubkit/default.nix      | 36 +++++++++++++++----
+ 1 file changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hishel/default.nix b/pkgs/development/python-modules/hishel/default.nix
-new file mode 100644
-index 000000000000..c07b55d765c1
---- /dev/null
-+++ b/pkgs/development/python-modules/hishel/default.nix
-@@ -0,0 +1,74 @@
-+{ lib
-+, anysqlite
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index 1a1a019c36d1..8d8fd8cd6e32 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -1,32 +1,42 @@
+ { lib
+ , anyio
+ , buildPythonPackage
+-, fetchPypi
 +, fetchFromGitHub
-+, hatch-fancy-pypi-readme
-+, hatchling
-+, httpx
-+, pytest-asyncio
++, hishel
+ , httpx
+ , poetry-core
+ , pydantic
+ , pyjwt
 +, pytestCheckHook
-+, pythonOlder
-+, pyyaml
-+, redis
-+, trio
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hishel";
-+  version = "0.0.21";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
+ , pythonOlder
+ , typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "githubkit";
+-  version = "0.10.7";
++  version = "0.11.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-sKikL+761mBP7j+qugHKDQ0hVXT51FV8FYbB3ZJtweA=";
 +  src = fetchFromGitHub {
-+    owner = "karpetrosyan";
-+    repo = "hishel";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-okNNYEq97qb2OoP3N+MvG7o3YADfd6LxP8EaNuWDGOM=";
-+  };
++    owner = "yanyongyu";
++    repo = "githubkit";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-o7u/C9Ylw903Hat4xZdb0YYVtXKSu2WljD9uiLQeFIU=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace "--cov=githubkit --cov-append --cov-report=term-missing" ""
++  '';
 +
-+  nativeBuildInputs = [
-+    hatch-fancy-pypi-readme
-+    hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    httpx
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    redis = [
-+      redis
-+    ];
-+    sqlite = [
-+      anysqlite
-+    ];
-+    yaml = [
-+      pyyaml
-+    ];
-+  };
-+
+   nativeBuildInputs = [
+     poetry-core
+   ];
+ 
+   propagatedBuildInputs = [
++    hishel
+     httpx
+     pydantic
+     typing-extensions
+@@ -48,14 +58,28 @@ buildPythonPackage rec {
+     ];
+     auth = [
+       anyio
+-      pyjwt  
++      pyjwt
+     ];
+   };
+ 
 +  nativeCheckInputs = [
-+    pytest-asyncio
 +    pytestCheckHook
-+    trio
 +  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
 +
-+  pythonImportsCheck = [
-+    "hishel"
-+  ];
-+
+   pythonImportsCheck = [
+     "githubkit"
+   ];
+ 
 +  disabledTests = [
-+    # Tests require a running Redis instance
-+    "test_redis"
++    # Tests require network access
++    "test_graphql"
++    "test_async_graphql"
++    "test_call"
++    "test_async_call"
++    "test_versioned_call"
++    "test_versioned_async_call"
 +  ];
 +
-+  meta = with lib; {
-+    description = "HTTP Cache implementation for HTTPX and HTTP Core";
-+    homepage = "https://github.com/karpetrosyan/hishel";
-+    changelog = "https://github.com/karpetrosyan/hishel/blob/${version}/CHANGELOG.md";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3b0bafbaae09..c9c3efeefcae 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5171,6 +5171,8 @@ self: super: with self; {
- 
-   hiro = callPackage ../development/python-modules/hiro { };
- 
-+  hishel = callPackage ../development/python-modules/hishel { };
-+
-   hist = callPackage ../development/python-modules/hist { };
- 
-   histoprint = callPackage ../development/python-modules/histoprint { };
+   meta = {
+     description = "GitHub SDK for Python";
+     homepage = "https://github.com/yanyongyu/githubkit";

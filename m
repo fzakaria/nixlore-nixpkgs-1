@@ -1,17 +1,19 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Mon, 22 Jan 2024 17:36:21 +0000
-Message-ID: <271483.c1904488657@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Systemd: cosmetic modifications
+Date: Mon, 22 Jan 2024 20:19:29 +0000
+Message-ID: <271085.r1837289646@nixpkgs.nixlore.dev>
+In-Reply-To: <271085@nixpkgs.nixlore.dev>
+References: <271085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-1904488657
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271085#pullrequestreview-1837289646
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This bug is not only affecting NixOS. You can work around the crash by adding pkgsi686Linux.gperftools to systemPackages and then use this launch option within Steam: LD_PRELOAD=$LD_PRELOAD:/run/current-system/sw/lib/libtcmalloc_minimal.so %command%
+Not a big fan of those sorts of changes which take review bandwidth for no real reason, please plan accordingly such changes in the future to minimize review bandwidth for us (ensure it's draft, ping maintainers only when it's really ready), there have been a bunch of changes and I have been personally pinged because we were confused and you don't describe your intents.
 
-Works! I can confirm I got Portal Stories Mel working with this
+Please add your reformatting commit to https://github.com/NixOS/nixpkgs/blob/master/.git-blame-ignore-revs to minimize disruption in the `git blame` output.
+
+Please rename the PR title accordingly to your changes.

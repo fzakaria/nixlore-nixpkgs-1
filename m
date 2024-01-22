@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.libretranslate: 1.5.2 -> 1.5.5
-Date: Mon, 22 Jan 2024 08:27:36 +0000
-Message-ID: <282824.patch.4f0d14e7ea53@nixpkgs.nixlore.dev>
-In-Reply-To: <282824@nixpkgs.nixlore.dev>
-References: <282824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] gitkraken: devendor bundled git
+Date: Mon, 22 Jan 2024 08:28:08 +0000
+Message-ID: <282825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282824/commits/4f0d14e7ea53a32c5f189d48a6abe60c41cf9f73
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282825
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/LibreTranslate/LibreTranslate/compare/refs/tags/v1.5.2...v1.5.5
+Bot-based backport to `release-23.11`, triggered by a label in #273098.
 
-Changelog: https://github.com/LibreTranslate/LibreTranslate/releases/tag/v1.5.5
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/libretranslate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libretranslate/default.nix b/pkgs/development/python-modules/libretranslate/default.nix
-index 396105653730..665e859721c8 100644
---- a/pkgs/development/python-modules/libretranslate/default.nix
-+++ b/pkgs/development/python-modules/libretranslate/default.nix
-@@ -30,7 +30,7 @@
- 
- buildPythonPackage rec {
-   pname = "libretranslate";
--  version = "1.5.2";
-+  version = "1.5.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "LibreTranslate";
-     repo = "LibreTranslate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8bbVpC53wH9GvwwHHlPEYQd/zqMXIqrwixwn4HY6FMg=";
-+    hash = "sha256-ARSe4r99ShPB4LJBrE7G53Ws0/fVKjZxUpGAdhWTsRs=";
-   };
- 
-   pythonRelaxDeps = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/282825
+base-commit: ad0bacf627106fe08900ef0e8e28c0685f2d8ac1

@@ -1,15 +1,19 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cffi: fix missing ffi_prep_closure_loc() on macos < 10.15
-Date: Mon, 22 Jan 2024 02:56:00 +0000
-Message-ID: <280546.c1903014126@nixpkgs.nixlore.dev>
-In-Reply-To: <280546@nixpkgs.nixlore.dev>
-References: <280546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: 0.7.0 -> 0.7.1
+Date: Mon, 22 Jan 2024 07:51:09 +0000
+Message-ID: <280515.c1903431476@nixpkgs.nixlore.dev>
+In-Reply-To: <280515@nixpkgs.nixlore.dev>
+References: <280515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280546#issuecomment-1903014126
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280515#issuecomment-1903431476
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm, but I’d like to get some more eyes on it to make sure.
+After update from 0.6.6, the package fails on x86_64-darwin &ndash; and it would become a blocker for `nixpkgs-unstable`
+https://hydra.nixos.org/job/nixpkgs/staging-next/rav1e.x86_64-darwin
+
+/cc @risicle (the update in PR #277855)
+/cc staging-next PR #281828

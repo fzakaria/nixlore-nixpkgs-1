@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Linux kernels 2024-01-22
-Date: Mon, 22 Jan 2024 12:50:32 +0000
-Message-ID: <282883.c1903942539@nixpkgs.nixlore.dev>
-In-Reply-To: <282883@nixpkgs.nixlore.dev>
-References: <282883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pykoplenti: relax pydantic
+Date: Mon, 22 Jan 2024 12:54:14 +0000
+Message-ID: <282892.c1903949116@nixpkgs.nixlore.dev>
+In-Reply-To: <282892@nixpkgs.nixlore.dev>
+References: <282892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282883#issuecomment-1903942539
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282892#issuecomment-1903949116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test kernel-generic.linux_testing
+Result of `nixpkgs-review pr 282892` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.kostal_plenticore
+- python311Packages.pykoplenti
+- python311Packages.pykoplenti.dist

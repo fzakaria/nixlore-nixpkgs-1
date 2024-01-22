@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] postfix: 3.8.4 -> 3.8.5
-Date: Mon, 22 Jan 2024 10:55:39 +0000
-Message-ID: <282866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: 3.8.4 -> 3.8.5
+Date: Mon, 22 Jan 2024 10:55:40 +0000
+Message-ID: <282866.patch.fb9f7edde1b6@nixpkgs.nixlore.dev>
+In-Reply-To: <282866@nixpkgs.nixlore.dev>
+References: <282866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282866/commits/fb9f7edde1b69ceff6cccd84478d87d9a3bd8ae1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #282855.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes: https://www.postfix.org/announcements/postfix-3.8.5.html
+(cherry picked from commit 4cfdbc7b72c177f5c5a044da10c5483be374bb50)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/282866
-base-commit: d7f206b723e42edb09d9d753020a84b3061a79d8
+ pkgs/servers/mail/postfix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 4278abfb8248..61b69359d3c8 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -25,11 +25,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "postfix";
+-  version = "3.8.4";
++  version = "3.8.5";
+ 
+   src = fetchurl {
+     url = "https://de.postfix.org/ftpmirror/official/${pname}-${version}.tar.gz";
+-    hash = "sha256-b1hIxdi2p9LFrwqfdbC9PxA0UekSWRRkq4Z/3gheYjY=";
++    hash = "sha256-8+gnorLkEDWa0l0xNBlwQ0qwfjYTn5ou+TmBsOxWTIU=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper m4 ];

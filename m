@@ -1,85 +1,139 @@
 From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.pymatreader: init at 0.0.31
-Date: Mon, 22 Jan 2024 22:44:02 +0000
-Message-ID: <283019.patch.ccad08f75e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.mne-python: 1.6.0 -> 1.6.1
+Date: Mon, 22 Jan 2024 22:44:03 +0000
+Message-ID: <283019.patch.a6efe42fe091@nixpkgs.nixlore.dev>
 In-Reply-To: <283019@nixpkgs.nixlore.dev>
 References: <283019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019/commits/ccad08f75e0d7d94131e22cd1e63a706ac02915b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019/commits/a6efe42fe09100bbffd3a00ad1b61d464e4a7e25
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pymatreader/default.nix    | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymatreader/default.nix
+ .../python-modules/mne-python/default.nix     | 67 ++++++++++++-------
+ 1 file changed, 43 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pymatreader/default.nix b/pkgs/development/python-modules/pymatreader/default.nix
-new file mode 100644
-index 000000000000..484797381fa9
---- /dev/null
-+++ b/pkgs/development/python-modules/pymatreader/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitLab
+diff --git a/pkgs/development/python-modules/mne-python/default.nix b/pkgs/development/python-modules/mne-python/default.nix
+index 8a85f487d2d2..c1e1a9561e24 100644
+--- a/pkgs/development/python-modules/mne-python/default.nix
++++ b/pkgs/development/python-modules/mne-python/default.nix
+@@ -1,66 +1,84 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
 +, setuptools
-+, h5py
-+, numpy
-+, scipy
-+, xmltodict
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymatreader";
-+  version = "0.0.31";
++, setuptools-scm
+ , numpy
+ , scipy
+ , pytestCheckHook
+ , pytest-timeout
+-, h5py
++, pytest-harvest
+ , matplotlib
+-, nibabel
+-, pandas
+-, scikit-learn
+ , decorator
+ , jinja2
+ , pooch
+ , tqdm
+-, setuptools
++, packaging
++, importlib-resources
++, lazy-loader
++, h5io
++, pymatreader
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mne-python";
+-  version = "1.6.0";
+-  format = "setuptools";
++  version = "1.6.1";
 +  pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "mne-tools";
+-    repo = pname;
++    repo = "mne-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-OoaXNHGL2svOpNL5GHcVRfQc9GxIRpZRhpZ5Hi1JTzM=";
++    hash = "sha256-U1aMqcUZ3BcwqwOYh/qfG5PhacwBVioAgNc52uaoJL0";
+   };
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml  \
++      --replace "--cov-report=" ""  \
++      --replace "--cov-branch" ""
++  '';
 +
-+  src = fetchFromGitLab {
-+    owner = "obob";
-+    repo = "pymatreader";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-pYObmvqA49sHjpZcwXkN828R/N5CSpmr0OyyxzDiodQ=";
-+  };
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    h5py
-+    numpy
-+    scipy
-+    xmltodict
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "pymatreader" ];
-+
-+  meta = with lib; {
-+    description = "A python package to read all kinds and all versions of Matlab mat files";
-+    homepage = "https://gitlab.com/obob/pymatreader/";
-+    changelog = "https://gitlab.com/obob/pymatreader/-/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ mbalatsko ];
+   propagatedBuildInputs = [
+-    decorator
+-    jinja2
+-    matplotlib
+     numpy
+-    pooch
+     scipy
+-    setuptools
++    matplotlib
+     tqdm
++    pooch
++    decorator
++    packaging
++    jinja2
++    lazy-loader
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    importlib-resources
+   ];
+ 
++  passthru.optional-dependencies = {
++    hdf5 = [
++      h5io
++      pymatreader
++    ];
 +  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae9513dc021b..14d125169578 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10758,6 +10758,8 @@ self: super: with self; {
- 
-   pymatgen = callPackage ../development/python-modules/pymatgen { };
- 
-+  pymatreader = callPackage ../development/python-modules/pymatreader { };
 +
-   pymatting = callPackage ../development/python-modules/pymatting { };
+   nativeCheckInputs = [
+-    h5py
+-    nibabel
+-    pandas
+     pytestCheckHook
+-    scikit-learn
+     pytest-timeout
+-  ];
++    pytest-harvest
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  
-   pymaven-patch = callPackage ../development/python-modules/pymaven-patch { };
+   preCheck = ''
+-    export HOME=$TMP
++    export HOME=$(mktemp -d)
+     export MNE_SKIP_TESTING_DATASET_TESTS=true
+     export MNE_SKIP_NETWORK_TESTS=1
+   '';
+ 
+-  # All tests pass, but Pytest hangs afterwards - probably some thread hasn't terminated
+-  doCheck = false;
+-
+   pythonImportsCheck = [
+     "mne"
+   ];
+@@ -68,6 +86,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Magnetoencephelography and electroencephalography in Python";
+     homepage = "https://mne.tools";
++    changelog = "https://mne.tools/stable/changes/v${version}.html";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bcdarwin ];
+   };

@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.grpc-google-iam-v1: 0.12.7 -> 0.13.0
-Date: Mon, 22 Jan 2024 09:25:50 +0000
-Message-ID: <282075.c1903579081@nixpkgs.nixlore.dev>
-In-Reply-To: <282075@nixpkgs.nixlore.dev>
-References: <282075@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.date-menu-formatter: Not working in Gnome 45
+Date: Mon, 22 Jan 2024 09:26:47 +0000
+Message-ID: <282521.c1903580685@nixpkgs.nixlore.dev>
+In-Reply-To: <282521@nixpkgs.nixlore.dev>
+References: <282521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075#issuecomment-1903579081
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282521#issuecomment-1903580685
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures:
-
-- `libretranslate`: https://github.com/NixOS/nixpkgs/pull/282824
-- `monai-deploy`: https://github.com/NixOS/nixpkgs/pull/282821
-- `monty`: https://github.com/NixOS/nixpkgs/pull/282811
+https://extensions.gnome.org/extension/4655/date-menu-formatter/ the extension does not support Gnome 45 yet

@@ -1,17 +1,15 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve: add street to fix build
-Date: Mon, 22 Jan 2024 08:23:56 +0000
-Message-ID: <279741.r1835868399@nixpkgs.nixlore.dev>
-In-Reply-To: <279741@nixpkgs.nixlore.dev>
-References: <279741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] bcachefs: update comments, release-notes, only use IFS for bcachefs, update bcachefs-tools and module
+Date: Mon, 22 Jan 2024 08:53:52 +0000
+Message-ID: <279852.c1903522276@nixpkgs.nixlore.dev>
+In-Reply-To: <279852@nixpkgs.nixlore.dev>
+References: <279852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279741#pullrequestreview-1835868399
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279852#issuecomment-1903522276
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kristoff3r <kristoff3r@users.noreply.github.com>
+cc @Mic92

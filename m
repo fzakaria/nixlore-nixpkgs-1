@@ -1,24 +1,29 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 3.8.6.50504 -> 3.8.7.50507
+Subject: Re: [PATCH 0/2] python311Packages.stupidartnet: init at 1.4.0, ledfx: 2.0.86 -> 2.0.89
 Date: Mon, 22 Jan 2024 11:58:39 +0000
-Message-ID: <282870.rc1461758526@nixpkgs.nixlore.dev>
-In-Reply-To: <282870.patch.a867b1df05fd@nixpkgs.nixlore.dev>
-References: <282870@nixpkgs.nixlore.dev> <282870.patch.a867b1df05fd@nixpkgs.nixlore.dev>
+Message-ID: <282874.rc1461758527@nixpkgs.nixlore.dev>
+In-Reply-To: <282874.patch.58a7f4684a9b@nixpkgs.nixlore.dev>
+References: <282874@nixpkgs.nixlore.dev> <282874.patch.58a7f4684a9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282870#discussion_r1461758526
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282874#discussion_r1461758527
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-> @@ -47,7 +47,8 @@ let
->      src = fetchurl {
->        # Find a binary from https://www.insynchq.com/downloads/linux#ubuntu.
->        url = "https://cdn.insynchq.com/builds/linux/insync_${version}-lunar_amd64.deb";
-> -      sha256 = "sha256-BxTFtQ1rAsOuhKnH5vsl3zkM7WOd+vjA4LKZGxl4jk0=";
-> +      sha256 = "sha256-Fu3tmnYhcm6xIEnkTtpmMJmEgIUnZdLsAtmIktWdrRs=";
-> +      #sha256 = lib.fakeSha256;
+> diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
+> @@ -5,32 +5,34 @@
+> [...]
+> -      --replace "'rpi-ws281x>=4.3.0; platform_system == \"Linux\"'," "" \
+> -      --replace "sentry-sdk==1.38.0" "sentry-sdk" \
+> -      --replace "~=" ">="
+> -  '';
+> +  pythonRelaxDeps = true;
+> +
+> +  pythonRemoveDeps = [
+> +     # not packaged
 
-this shouldn't be here.
+```suggestion
+    # not packaged
+```

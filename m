@@ -1,15 +1,31 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
-Date: Mon, 22 Jan 2024 10:14:03 +0000
-Message-ID: <282034.c1903664581@nixpkgs.nixlore.dev>
-In-Reply-To: <282034@nixpkgs.nixlore.dev>
-References: <282034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deskreen: init at 2.0.4
+Date: Mon, 22 Jan 2024 10:15:46 +0000
+Message-ID: <282044.rc1461632213@nixpkgs.nixlore.dev>
+In-Reply-To: <282044.patch.790bdc27c7b9@nixpkgs.nixlore.dev>
+References: <282044@nixpkgs.nixlore.dev> <282044.patch.790bdc27c7b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#issuecomment-1903664581
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044#discussion_r1461632213
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @posch
+> diff --git a/pkgs/by-name/de/deskreen/package.nix b/pkgs/by-name/de/deskreen/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +, mesa
+> +, nspr
+> +, nss
+> +, pango
+> +, xorg
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+
+```suggestion
+stdenvNoCC.mkDerivation (finalAttrs: {
+```
+
+You can safely use `stdenvNoCC` since you don't need to compile anything in here.

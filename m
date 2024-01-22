@@ -1,56 +1,30 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/33] nixos/wyoming: fix wyoming under network-online dep fix
-Date: Mon, 22 Jan 2024 05:30:29 +0000
-Message-ID: <282795.patch.1893853127f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/33] nixos/netclient: fix service dependencies on network-online
+Date: Mon, 22 Jan 2024 05:30:30 +0000
+Message-ID: <282795.patch.5cf6d4ff5555@nixpkgs.nixlore.dev>
 In-Reply-To: <282795@nixpkgs.nixlore.dev>
 References: <282795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/1893853127f69c9581c7148beec98673ed3d7d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/5cf6d4ff5555dbc9eb5aef6f8a43eb7b2967916e
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/wyoming/faster-whisper.nix | 1 +
- nixos/modules/services/audio/wyoming/openwakeword.nix   | 1 +
- nixos/modules/services/audio/wyoming/piper.nix          | 1 +
- 3 files changed, 3 insertions(+)
+ nixos/modules/services/networking/netclient.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/audio/wyoming/faster-whisper.nix b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-index dd7f62744cd0..cb1cb372ac56 100644
---- a/nixos/modules/services/audio/wyoming/faster-whisper.nix
-+++ b/nixos/modules/services/audio/wyoming/faster-whisper.nix
-@@ -123,6 +123,7 @@ in
-       nameValuePair "wyoming-faster-whisper-${server}" {
-         inherit (options) enable;
-         description = "Wyoming faster-whisper server instance ${server}";
-+        wants = [ "network-online.target" ];
-         after = [
-           "network-online.target"
-         ];
-diff --git a/nixos/modules/services/audio/wyoming/openwakeword.nix b/nixos/modules/services/audio/wyoming/openwakeword.nix
-index 252f70be2baa..63b0ba698b96 100644
---- a/nixos/modules/services/audio/wyoming/openwakeword.nix
-+++ b/nixos/modules/services/audio/wyoming/openwakeword.nix
-@@ -109,6 +109,7 @@ in
-   config = mkIf cfg.enable {
-     systemd.services."wyoming-openwakeword" = {
-       description = "Wyoming openWakeWord server";
+diff --git a/nixos/modules/services/networking/netclient.nix b/nixos/modules/services/networking/netclient.nix
+index 43b8f07cca04..caa9a46fb89f 100644
+--- a/nixos/modules/services/networking/netclient.nix
++++ b/nixos/modules/services/networking/netclient.nix
+@@ -14,6 +14,7 @@ in
+     environment.systemPackages = [ cfg.package ];
+     systemd.services.netclient = {
+       wantedBy = [ "multi-user.target" ];
 +      wants = [ "network-online.target" ];
-       after = [
-         "network-online.target"
-       ];
-diff --git a/nixos/modules/services/audio/wyoming/piper.nix b/nixos/modules/services/audio/wyoming/piper.nix
-index 2828fdf07892..85adfde6b121 100644
---- a/nixos/modules/services/audio/wyoming/piper.nix
-+++ b/nixos/modules/services/audio/wyoming/piper.nix
-@@ -118,6 +118,7 @@ in
-       nameValuePair "wyoming-piper-${server}" {
-         inherit (options) enable;
-         description = "Wyoming Piper server instance ${server}";
-+        wants = [ "network-online.target" ];
-         after = [
-           "network-online.target"
-         ];
+       after = [ "network-online.target" ];
+       description = "Netclient Daemon";
+       serviceConfig = {

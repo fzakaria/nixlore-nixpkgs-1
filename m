@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ansible-core: 2.15.5 -> 2.16.1
-Date: Mon, 22 Jan 2024 01:57:01 +0000
-Message-ID: <267071.closed.1705888621@nixpkgs.nixlore.dev>
-In-Reply-To: <267071@nixpkgs.nixlore.dev>
-References: <267071@nixpkgs.nixlore.dev>
+Subject: Re: gitkraken: commit graph not rendered
+Date: Mon, 22 Jan 2024 08:27:40 +0000
+Message-ID: <267434.closed.1705912060@nixpkgs.nixlore.dev>
+In-Reply-To: <267434@nixpkgs.nixlore.dev>
+References: <267434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267071
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267434
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

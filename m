@@ -1,47 +1,40 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-23.11]: 274020, 276711, 282715
-Date: Mon, 22 Jan 2024 06:52:44 +0000
-Message-ID: <282805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] changie: 1.16.0 -> 1.16.1
+Date: Mon, 22 Jan 2024 06:52:45 +0000
+Message-ID: <282805.patch.68dd4f196b32@nixpkgs.nixlore.dev>
+In-Reply-To: <282805@nixpkgs.nixlore.dev>
+References: <282805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282805/commits/68dd4f196b32a8a5b62ae09009f321468b10f2ad
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 423bb23f0ca0d2b3c0e555762e0b47b0473b68c1)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
+ pkgs/development/tools/changie/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282805
-base-commit: ad0bacf627106fe08900ef0e8e28c0685f2d8ac1
+diff --git a/pkgs/development/tools/changie/default.nix b/pkgs/development/tools/changie/default.nix
+index 2aca42bbb262..7679541e4174 100644
+--- a/pkgs/development/tools/changie/default.nix
++++ b/pkgs/development/tools/changie/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "changie";
+-  version = "1.16.0";
++  version = "1.16.1";
+ 
+   src = fetchFromGitHub {
+     owner = "miniscruff";
+     repo = "changie";
+     rev = "v${version}";
+-    hash = "sha256-lFe59ITcPJ69x0COV+WlX500Hl96XqWLCz5gJMqX6qQ=";
++    hash = "sha256-NN/ohZPwgvl1ZUqFI06vKfUYs4KG9dtBKSz76+FR6pM=";
+   };
+ 
+   vendorHash = "sha256-JmK7bcS8UYCOUvJGs0PAYPNc8iwvCSFzjLlkBEVUa40=";

@@ -1,51 +1,44 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "stgarf" <stgarf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmg: Fix licensing
-Date: Mon, 22 Jan 2024 03:31:54 +0000
-Message-ID: <282774.patch.0ac780fa944c@nixpkgs.nixlore.dev>
-In-Reply-To: <282774@nixpkgs.nixlore.dev>
-References: <282774@nixpkgs.nixlore.dev>
+Subject: yubikey-manager-qt: support Darwin
+Date: Mon, 22 Jan 2024 03:31:55 +0000
+Message-ID: <282775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282774/commits/0ac780fa944c5416f01e64593c9191514486a446
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282775
+X-GitHub-Login: stgarf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fix meta.license
-- Offer an extra, default-false option to build with license-compromising plugin
-  - Taint meta.license to unfree when used
----
- pkgs/by-name/rm/rmg/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+It's not that the package is out-of-date but it's that it doesn't support the macOS architectures.
 
-diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
-index 8c6f22ea1bed..50436f36b928 100644
---- a/pkgs/by-name/rm/rmg/package.nix
-+++ b/pkgs/by-name/rm/rmg/package.nix
-@@ -20,6 +20,8 @@
- , which
- , xdg-user-dirs
- , zlib
-+# Affects final license
-+, withAngrylionRdpPlus ? false
- }:
- 
- let
-@@ -77,6 +79,7 @@ stdenv.mkDerivation rec {
-     # mupen64plus-input-gca is written in Rust, so we can't build it with
-     # everything else.
-     "-DNO_RUST=ON"
-+    "-DUSE_ANGRYLION=${lib.boolToString withAngrylionRdpPlus}"
-   ];
- 
-   qtWrapperArgs = lib.optionals stdenv.isLinux [
-@@ -90,7 +93,7 @@ stdenv.mkDerivation rec {
-       Rosalie's Mupen GUI is a free and open-source mupen64plus front-end
-       written in C++. It offers a simple-to-use user interface.
-     '';
--    license = licenses.gpl3;
-+    license = if withAngrylionRdpPlus then licenses.unfree else licenses.gpl3Only;
-     platforms = platforms.linux;
-     mainProgram = "RMG";
-     maintainers = with maintainers; [ slam-bert ];
+Precompiled macOS binaries are on the same [releases page](https://developers.yubico.com/yubikey-manager-qt/Releases/) that holds the source code this nix package grabs to compile for Linux.
+
+(I just started using Nix and if I knew how to make this package support multi-arch I'd attach a PR to this issue, sorry, maybe soon though!)
+
+EDIT: Link to [package definition in nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/tools/misc/yubikey-manager-qt/default.nix#L84).
+
+- Package name: yubikey-manager-qt
+- Latest released version: 1.2.5
+
+- Current version on the unstable channel: 1.2.5
+- Current version on the stable/release channel: 1.2.5
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@avdv (maintainer, last commit 4 years ago), @ryantm (his robot last touched the file most recently)
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282775

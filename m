@@ -1,15 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "leo248" <leo248@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.311.0 -> 2.312.0
-Date: Mon, 22 Jan 2024 10:28:20 +0000
-Message-ID: <281958.c1903688530@nixpkgs.nixlore.dev>
-In-Reply-To: <281958@nixpkgs.nixlore.dev>
-References: <281958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deskreen: init at 2.0.4
+Date: Mon, 22 Jan 2024 11:02:46 +0000
+Message-ID: <282044.closed.1705921366@nixpkgs.nixlore.dev>
+In-Reply-To: <282044@nixpkgs.nixlore.dev>
+References: <282044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281958#issuecomment-1903688530
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282044
+X-GitHub-Login: leo248
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/282859
+Closed without merging.

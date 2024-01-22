@@ -1,15 +1,15 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM Hangs, goes black and the keyboard pauses when trying to type in my password (vmware guest)
-Date: Mon, 22 Jan 2024 16:40:47 +0000
-Message-ID: <282155.c1904389187@nixpkgs.nixlore.dev>
-In-Reply-To: <282155@nixpkgs.nixlore.dev>
-References: <282155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/uki: init
+Date: Mon, 22 Jan 2024 16:43:10 +0000
+Message-ID: <282086.merged.1705941790@nixpkgs.nixlore.dev>
+In-Reply-To: <282086@nixpkgs.nixlore.dev>
+References: <282086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282155#issuecomment-1904389187
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282086
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This appears with my VMWare Guest. Disabling GPU Acceleration works around the issue.
+Merged into master as 733c8ee46988f6e805f4faed26e677c8bacab891.

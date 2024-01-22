@@ -1,53 +1,91 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Maksym Balatsko" <maksym.balatsko-ext@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.mne-python: 1.6.0 -> 1.6.1; unbreak
-Date: Mon, 22 Jan 2024 22:43:59 +0000
-Message-ID: <283019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.h5io: init at 0.2.1
+Date: Mon, 22 Jan 2024 22:44:00 +0000
+Message-ID: <283019.patch.24e043c62b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <283019@nixpkgs.nixlore.dev>
+References: <283019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283019/commits/24e043c62b7b8c56516b83baba7d9ac3d74b5715
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.h5io: init at 0.2.1
-python3Packages.pytest-harvest: init at 1.10.4
-python3Packages.pymatreader: init at 0.0.31
-
-## Description of changes
-
-Cherry-pick and lightly update/revise commits from #258422 by @mbalatsko.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/h5io/default.nix           | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/h5io/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283019
-base-commit: 0aafcd61619ef60bd75906abddd812956f761906
+diff --git a/pkgs/development/python-modules/h5io/default.nix b/pkgs/development/python-modules/h5io/default.nix
+new file mode 100644
+index 000000000000..e9f8af129f1c
+--- /dev/null
++++ b/pkgs/development/python-modules/h5io/default.nix
+@@ -0,0 +1,52 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, setuptools
++, numpy
++, h5py
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "h5io";
++  version = "0.2.1";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "h5io";
++    repo = "h5io";
++    rev = "refs/tags/h5io-${version}";
++    hash = "sha256-3mrHIkfaXq06mMzUwudRO81DWTk0TO/e15IQA5fxxNc=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml  \
++      --replace "--cov-report=" ""  \
++      --replace "--cov-branch" ""  \
++      --replace "--cov=h5io" ""
++  '';
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [
++    numpy
++    h5py
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "h5io" ];
++
++  meta = with lib; {
++    description = "Read and write simple Python objects using HDF5";
++    homepage = "https://github.com/h5io/h5io";
++    changelog = "https://github.com/h5io/h5io/releases/tag/${src.rev}";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ mbalatsko ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8910c18f7895..61ea9f0f1a70 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5037,6 +5037,8 @@ self: super: with self; {
+     inherit (pkgs) h3;
+   };
+ 
++  h5io = callPackage ../development/python-modules/h5io { };
++
+   h5netcdf = callPackage ../development/python-modules/h5netcdf { };
+ 
+   h5py = callPackage ../development/python-modules/h5py { };

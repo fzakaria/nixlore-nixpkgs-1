@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.25.2 -> 0.25.4
-Date: Mon, 22 Jan 2024 12:01:10 +0000
-Message-ID: <282881.patch.3bd4b81848cb@nixpkgs.nixlore.dev>
-In-Reply-To: <282881@nixpkgs.nixlore.dev>
-References: <282881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pinecone-client: fix build
+Date: Mon, 22 Jan 2024 12:02:12 +0000
+Message-ID: <282741.r1836307930@nixpkgs.nixlore.dev>
+In-Reply-To: <282741@nixpkgs.nixlore.dev>
+References: <282741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282881/commits/3bd4b81848cbd2f49be38d93a0644a046625f02b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282741#pullrequestreview-1836307930
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b337427c7bfb4a10ecbdd60d5eb0b06fe4cf259)
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 5b5eaee20dc7..7555885ffcab 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.25.2";
-+  version = "0.25.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-308t/yaFFabFC9nr1eN/SMF+uBBnpGaaWiWD0wm/dtI=";
-+    hash = "sha256-M6n7uD1HPG0RA8PqNc7misIM9+w3uoJDjRhRcBQZKZM=";
-   };
- 
--  vendorHash = "sha256-3jjCAsqbD5HUM8972jGBxCiewSLh2aIRE68rpV03KqQ=";
-+  vendorHash = "sha256-HPP1XOOX0YShrsMFwmfJ1CZq9wHjqYSFK+a+b7FEFdc=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+This looks good to me, where you waiting for anything else before marking it as ready for review ?
+
+Reviewed-by: happysalada <happysalada@users.noreply.github.com>

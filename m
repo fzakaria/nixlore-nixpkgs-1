@@ -1,48 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.pykoplenti: relax pydantic
-Date: Mon, 22 Jan 2024 12:50:06 +0000
-Message-ID: <282892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.pykoplenti: refactor
+Date: Mon, 22 Jan 2024 12:50:07 +0000
+Message-ID: <282892.patch.2e9100bd3bc2@nixpkgs.nixlore.dev>
+In-Reply-To: <282892@nixpkgs.nixlore.dev>
+References: <282892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282892/commits/2e9100bd3bc2436a8301519a2b0bc5de88c3227a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246467333)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pykoplenti/default.nix         | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282892
-base-commit: 2ce396c65f8c65516e647ae22f82a2186e392a87
+diff --git a/pkgs/development/python-modules/pykoplenti/default.nix b/pkgs/development/python-modules/pykoplenti/default.nix
+index 99f90e17b028..6e2be0f73672 100644
+--- a/pkgs/development/python-modules/pykoplenti/default.nix
++++ b/pkgs/development/python-modules/pykoplenti/default.nix
+@@ -13,13 +13,13 @@
+ buildPythonPackage rec {
+   pname = "pykoplenti";
+   version = "1.2.2";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "stegm";
+-    repo = pname;
++    repo = "pykoplenti";
+     rev = "refs/tags/v${version}";
+     hash = "sha256-2sGkHCIGo1lzLurvQBmq+16sodAaK8v+mAbIH/Gd3+E=";
+   };
+@@ -28,12 +28,6 @@ buildPythonPackage rec {
+     setuptools
+   ];
+ 
+-  postPatch = ''
+-    # remove with 1.1.0
+-    substituteInPlace setup.cfg \
+-      --replace 'version = unreleased' 'version = ${version}'
+-  '';
+-
+   propagatedBuildInputs = [
+     aiohttp
+     pycryptodome
+@@ -50,11 +44,14 @@ buildPythonPackage rec {
+   # Project has no tests
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "pykoplenti" ];
++  pythonImportsCheck = [
++    "pykoplenti"
++  ];
+ 
+   meta = with lib; {
+     description = "Python REST client API for Kostal Plenticore Inverters";
+     homepage = "https://github.com/stegm/pykoplenti/";
++    changelog = "https://github.com/stegm/pykoplenti/releases/tag/v${version}";
+     license = with licenses; [ asl20 ];
+     maintainers = with maintainers; [ fab ];
+   };

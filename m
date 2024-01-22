@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _9base: mark broken for x86_64-darwin
-Date: Mon, 22 Jan 2024 10:06:15 +0000
-Message-ID: <282643.closed.1705917975@nixpkgs.nixlore.dev>
-In-Reply-To: <282643@nixpkgs.nixlore.dev>
-References: <282643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.nameko: init at 2.4.1
+Date: Mon, 22 Jan 2024 10:06:47 +0000
+Message-ID: <282841.rc1461618066@nixpkgs.nixlore.dev>
+In-Reply-To: <282841.patch.7c95720fd6c7@nixpkgs.nixlore.dev>
+References: <282841@nixpkgs.nixlore.dev> <282841.patch.7c95720fd6c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282643
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282841#discussion_r1461618066
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/nameko/default.nix b/pkgs/development/python-modules/nameko/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    path
+> +    pyyaml
+> +    requests
+> +    setuptools
+> +    six
+> +    werkzeug
+> +    wrapt
+> +  ];
+
+Upstream is mentioning `dnspython` as [runtime requirement](https://github.com/nameko/nameko/blob/master/setup.py#L24C10-L24C19).

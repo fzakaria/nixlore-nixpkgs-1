@@ -1,40 +1,38 @@
-From: "dbrgn" <dbrgn@users.noreply.github.com>
+From: "Danilo Bargen" <mail@dbrgn.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] galerio: init at 1.2.0
-Date: Mon, 22 Jan 2024 23:30:28 +0000
-Message-ID: <283030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dbrgn
+Date: Mon, 22 Jan 2024 23:30:29 +0000
+Message-ID: <283030.patch.a9b5c3ce9013@nixpkgs.nixlore.dev>
+In-Reply-To: <283030@nixpkgs.nixlore.dev>
+References: <283030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283030/commits/a9b5c3ce90132e00fde003955f6aa9b2e6911556
 X-GitHub-Login: dbrgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds a package for [galerio](https://github.com/dbrgn/galerio), a simple generator for self-contained HTML flexbox galleries written in Rust.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283030
-base-commit: a33e3d607c7eb9a9146a3a356800fd27994a1445
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dbed94efca19..e2a5b3cf1a32 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4350,6 +4350,15 @@
+     githubId = 3179832;
+     name = "D. Bohdan";
+   };
++  dbrgn = {
++    email = "nix@dbrgn.ch";
++    github = "dbrgn";
++    githubId = 105168;
++    name = "Danilo B.";
++    keys = [{
++      fingerprint = "20EE 002D 778A E197 EF7D  0D2C B993 FF98 A90C 9AB1";
++    }];
++  };
+   dbrock = {
+     email = "daniel@brockman.se";
+     github = "dbrock";

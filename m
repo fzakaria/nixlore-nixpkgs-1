@@ -1,39 +1,17 @@
-From: "Yaya" <github@uwu.is>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-{web,desktop}: 1.11.54 -> 1.11.55
-Date: Mon, 22 Jan 2024 17:26:05 +0000
-Message-ID: <282956.patch.887bace946b9@nixpkgs.nixlore.dev>
-In-Reply-To: <282956@nixpkgs.nixlore.dev>
-References: <282956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: add -Wno-error=format-overflow if isPower
+Date: Mon, 22 Jan 2024 17:26:24 +0000
+Message-ID: <282607.c1904472012@nixpkgs.nixlore.dev>
+In-Reply-To: <282607@nixpkgs.nixlore.dev>
+References: <282607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282956/commits/887bace946b94231dfea285ab4af1c88559a90c1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282607#issuecomment-1904472012
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.55
-https://github.com/element-hq/element-web/releases/tag/v1.11.55
-(cherry picked from commit 4e6a53c699384e5780995cf9354440e450fb10fc)
----
- .../networking/instant-messengers/element/pin.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Is this a sign of a bigger problem? Can anyone try to execute some of the binaries produced (on riscv or power architectures), to make sure they're not just plain broken?
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 0d20072fc4b7..830c7080925a 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.54";
-+  "version" = "1.11.55";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-lKqcFe73UoGExSK7GGLiknLiRcaP3mIwLzqWdwOKHvQ=";
-+    "desktopSrcHash" = "sha256-Gk6RjhU0vJymz2KmaNJgnuGcSVyJo53iWR3naOx49X4=";
-     "desktopYarnHash" = "0v3j54a2ixik424za0iwj4sf60g934480jyp5lblhg7z8y5xqks8";
--    "webSrcHash" = "sha256-4cAa1QjM3N0xFcwwgFtUMJ2hh9uYDn+BE8tcsIuU4U0=";
--    "webYarnHash" = "13rbll0p4fmmmx3vqdyb5zlxy6zj6sbfklw5v73dacy0j8hzvz2i";
-+    "webSrcHash" = "sha256-dAfPYw3qqj+xY3ZaACsT/Vtp57mag6PJtquxqXZ6F1Q=";
-+    "webYarnHash" = "1aqhdk9mgz5hq7iawjclzfd78wi64kygkklwg6sp6qfv1ayi6b51";
-   };
- }
+I'm booting the resulting systemd on a riscv board and it works fine. Could be just not hitting that code path.

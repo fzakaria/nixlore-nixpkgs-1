@@ -1,38 +1,38 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] udebug: unstable-2023-11-28 -> unstable-2023-12-06
-Date: Mon, 22 Jan 2024 00:44:54 +0000
-Message-ID: <282738.patch.e1eb7578c2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] libubox: unstable-2023-11-28 -> unstable-2023-12-18
+Date: Mon, 22 Jan 2024 00:44:55 +0000
+Message-ID: <282738.patch.b766bb305217@nixpkgs.nixlore.dev>
 In-Reply-To: <282738@nixpkgs.nixlore.dev>
 References: <282738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282738/commits/e1eb7578c2fa76308e8f7b0e9bc500241d92a9ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282738/commits/b766bb305217286b15cf2c96c223d417b92960ff
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ud/udebug/package.nix | 6 +++---
+ pkgs/development/libraries/libubox/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ud/udebug/package.nix b/pkgs/by-name/ud/udebug/package.nix
-index 12de722bf68d..f3233d8baca8 100644
---- a/pkgs/by-name/ud/udebug/package.nix
-+++ b/pkgs/by-name/ud/udebug/package.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/libraries/libubox/default.nix b/pkgs/development/libraries/libubox/default.nix
+index 2bcc5d0498c4..09837cd0c1d8 100644
+--- a/pkgs/development/libraries/libubox/default.nix
++++ b/pkgs/development/libraries/libubox/default.nix
+@@ -2,12 +2,12 @@
  
  stdenv.mkDerivation {
-   pname = "udebug";
+   pname = "libubox";
 -  version = "unstable-2023-11-28";
-+  version = "unstable-2023-12-06";
++  version = "unstable-2023-12-18";
  
    src = fetchgit {
-     url = "https://git.openwrt.org/project/udebug.git";
--    rev = "d49aadabb7a147b99a3e6299a77d7fda4e266091";
--    hash = "sha256-5I50q+oUQ5f82ngKl7bX50J+3pBviNk3iVEChNjt5wY=";
-+    rev = "6d3f51f9fda706f0cf4732c762e4dbe8c21e12cf";
-+    hash = "sha256-5dowoFZn9I2IXMQ3Pz+2Eo3rKfihLzjca84MytQIXcU=";
+     url = "https://git.openwrt.org/project/libubox.git";
+-    rev = "e80dc00ee90c29ef56ae28f414b0e5bb361206e7";
+-    hash = "sha256-R4Yz4C63LQTNBKyNyiLMQHfc5KJBPFldP1trmtEBb9U=";
++    rev = "6339204c212b2c3506554a8842030df5ec6fe9c6";
++    hash = "sha256-QgpORITt6MYgfzUpaI2T0Ge2a0iVHjDhdYI/nZ2HbJ8=";
    };
  
-   buildInputs = [
+   cmakeFlags = [ "-DBUILD_EXAMPLES=OFF" (if with_lua then "-DLUAPATH=${placeholder "out"}/lib/lua" else "-DBUILD_LUA=OFF") ];

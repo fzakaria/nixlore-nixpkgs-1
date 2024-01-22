@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ed: 1.19 -> 1.20
-Date: Mon, 22 Jan 2024 01:12:18 +0000
-Message-ID: <282527.r1835513506@nixpkgs.nixlore.dev>
-In-Reply-To: <282527@nixpkgs.nixlore.dev>
-References: <282527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.12.5-2 -> 1.13.0-2
+Date: Mon, 22 Jan 2024 02:17:21 +0000
+Message-ID: <282409.r1835546402@nixpkgs.nixlore.dev>
+In-Reply-To: <282409@nixpkgs.nixlore.dev>
+References: <282409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282527#pullrequestreview-1835513506
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282409#pullrequestreview-1835546402
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+It works.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

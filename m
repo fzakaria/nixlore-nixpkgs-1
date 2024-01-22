@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.rope: 1.9.0 -> 1.12.0
-Date: Mon, 22 Jan 2024 13:11:48 +0000
-Message-ID: <282897.patch.0c1a7e8a1bb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.rope: drop support for python 3.7
+Date: Mon, 22 Jan 2024 13:11:49 +0000
+Message-ID: <282897.patch.7bb7fc9ab70d@nixpkgs.nixlore.dev>
 In-Reply-To: <282897@nixpkgs.nixlore.dev>
 References: <282897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282897/commits/0c1a7e8a1bb1dbec9191b53207115f674fbae7ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282897/commits/7bb7fc9ab70da4a46f9c9b993c2d46eede895cc3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/rope/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/rope/default.nix b/pkgs/development/python-modules/rope/default.nix
-index c014314685b9..7dce5d12319a 100644
+index 7dce5d12319a..7f479e3246db 100644
 --- a/pkgs/development/python-modules/rope/default.nix
 +++ b/pkgs/development/python-modules/rope/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "rope";
--  version = "1.9.0";
-+  version = "1.12.0";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "1.12.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "python-rope";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-j65C3x3anhH23D4kic5j++r/Ft0RqgZ/jFrNrNHVcXA=";
-+    hash = "sha256-j/9q2S2B3DzmEqMOBLG9iHwnLqZipcPxLaKppysJffA=";
-   };
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   nativeBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "python-rope";

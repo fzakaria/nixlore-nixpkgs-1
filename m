@@ -1,18 +1,15 @@
-From: "charmoniumQ" <charmoniumQ@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: debugpy halts any build at the check phase
-Date: Fri, 19 Jan 2024 20:27:33 +0000
-Message-ID: <262000.c1901066648@nixpkgs.nixlore.dev>
-In-Reply-To: <262000@nixpkgs.nixlore.dev>
-References: <262000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taproot-assets: 0.2.3 -> 0.3.0
+Date: Mon, 22 Jan 2024 21:46:41 +0000
+Message-ID: <262011.c1904876615@nixpkgs.nixlore.dev>
+In-Reply-To: <262011@nixpkgs.nixlore.dev>
+References: <262011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/262000#issuecomment-1901066648
-X-GitHub-Login: charmoniumQ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262011#issuecomment-1904876615
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kira-bruneau Are you able to reproduce an infinite hang during `pytestCheckPhase`:
-```
-nix build --print-build-logs --option substitute false 'nixpkgs#python310Packages.debugpy'
-```
+Closed by #278824.

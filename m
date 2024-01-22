@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pt2-clone: 1.65.1 -> 1.66.1
-Date: Mon, 22 Jan 2024 06:33:00 +0000
-Message-ID: <282802.patch.8dd30bcc6397@nixpkgs.nixlore.dev>
-In-Reply-To: <282802@nixpkgs.nixlore.dev>
-References: <282802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.6.1 -> 2.6.3
+Date: Mon, 22 Jan 2024 06:36:23 +0000
+Message-ID: <282767.c1903350954@nixpkgs.nixlore.dev>
+In-Reply-To: <282767@nixpkgs.nixlore.dev>
+References: <282767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282802/commits/8dd30bcc639732f154030acb85352920dfc1921e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282767#issuecomment-1903350954
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 282767` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
-index b6fa1ce2d0d4..b8775bc23532 100644
---- a/pkgs/applications/audio/pt2-clone/default.nix
-+++ b/pkgs/applications/audio/pt2-clone/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pt2-clone";
--  version = "1.65.1";
-+  version = "1.66.1";
- 
-   src = fetchFromGitHub {
-     owner = "8bitbubsy";
-     repo = "pt2-clone";
-     rev = "v${version}";
--    sha256 = "sha256-0bZGiulLeAZ8bR0lj0Bm7te3T3YhxSOBFgMgWADRkIY=";
-+    sha256 = "sha256-j7VPC1sj1Q+wL2TBgv06uYLPqym8F57HG1SRvj0Ggeo=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package built:
+
+- fastfetch

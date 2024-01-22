@@ -1,22 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-manta: 5.4.1 -> 5.4.2
-Date: Mon, 22 Jan 2024 11:28:29 +0000
-Message-ID: <282868.rc1461726937@nixpkgs.nixlore.dev>
-In-Reply-To: <282868.rc1461716062@nixpkgs.nixlore.dev>
-References: <282868@nixpkgs.nixlore.dev> <282868.rc1461716062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.stupidartnet: init at 1.4.0, ledfx: 2.0.86 -> 2.0.89
+Date: Mon, 22 Jan 2024 11:30:37 +0000
+Message-ID: <282874.c1903810382@nixpkgs.nixlore.dev>
+In-Reply-To: <282874@nixpkgs.nixlore.dev>
+References: <282874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282868#discussion_r1461726937
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282874#issuecomment-1903810382
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/manta/default.nix b/pkgs/tools/admin/manta/default.nix
-> @@ -50,6 +50,7 @@ buildNpmPackage rec {
->    meta = with lib; {
->      description = "Manta Object-Storage Client CLIs and Node.js SDK";
->      homepage = "https://github.com/TritonDataCenter/node-manta";
-> +    changelog = "https://github.com/TritonDataCenter/node-manta/blob/master/CHANGES.md";
+Result of `nixpkgs-review pr 282874` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, good point. Fixed.
+  6 packages built:
+
+- ledfx
+- ledfx.dist
+- python311Packages.stupidartnet
+- python311Packages.stupidartnet.dist
+- python312Packages.stupidartnet
+- python312Packages.stupidartnet.dist

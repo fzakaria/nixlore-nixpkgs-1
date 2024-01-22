@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faraday-cli: 2.1.9 -> 2.1.10
-Date: Mon, 22 Jan 2024 02:38:29 +0000
-Message-ID: <282381.merged.1705891109@nixpkgs.nixlore.dev>
-In-Reply-To: <282381@nixpkgs.nixlore.dev>
-References: <282381@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Mon, 22 Jan 2024 04:29:31 +0000
+Message-ID: <282184.c1903226660@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282381
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1903226660
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cccce637e19577815de54c5ecc3132dff965aee.
+The above seems to suggest that, it is likely that in the past 3 months `jaxlibWithCuda` would not work with CUDA.

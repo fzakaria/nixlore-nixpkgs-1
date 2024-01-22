@@ -1,88 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Mon, 22 Jan 2024 09:18:27 +0000
-Message-ID: <279469.c1903566597@nixpkgs.nixlore.dev>
-In-Reply-To: <279469@nixpkgs.nixlore.dev>
-References: <279469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Insync: bugfix of 3.8.6.50504, and upgrade to 3.8.7.50516
+Date: Mon, 22 Jan 2024 09:19:54 +0000
+Message-ID: <279426.c1903569030@nixpkgs.nixlore.dev>
+In-Reply-To: <279426@nixpkgs.nixlore.dev>
+References: <279426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279469#issuecomment-1903566597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279426#issuecomment-1903569030
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279469` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > @a-n-n-a-l-e-e @tobalr, etc.
+> > Is it good enough for this to be merged?
+> 
+> I don't think the start script is ready. it is hiding the output of commands. `insight start` or `insight start --help` do not behave as expected, eg: no output. and it is non-obvious what the wrapper script is doing as it is not available easily when i try to `cat ./result/bin/insight`. I'd rather see no wrapper script. perhaps, the most is if using `start` without the `--no-daemon` flag print a warning to stderr.
 
-  6 packages failed to build:
+Okay, fair enough. If you would like to suggest a fix, feel free to do so. I will take a stab during the weekend again.
 
-- code-server
-- discourse
-- discourseAllPlugins
-- lv_img_conv
-- sharedown
-- teck-programmer
-
-  61 packages built:
-
-- akkoma-frontends.akkoma-fe
-- balena-cli
-- bat-extras.prettybat
-- commitlint
-- concurrently
-- create-cycle-app
-- documenso
-- elmPackages.elm-doc-preview
-- elmPackages.elm-pages
-- elmPackages.elm-spa
-- emacsPackages.lsp-bridge
-- emojione
-- fast-cli
-- geph.gui
-- graphite-cli
-- homepage-dashboard
-- image_optim
-- imapnotify
-- joplin
-- kiwitalk
-- lemmy-ui
-- lessc
-- lighthouse
-- matrix-appservice-irc
-- mx-puppet-discord
-- nodehun
-- openvscode-server
-- pgrok
-- pgrok.server
-- pm2
-- postcss-cli
-- pot
-- pscid
-- pulp
-- pyright
-- sloc
-- styx
-- styx.lib
-- styx.themes
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- theLoungePlugins.themes.mortified
-- uppy-companion
-- vesktop
-- vimPlugins.coc-clangd
-- vimPlugins.coc-go
-- vimPlugins.coc-markdownlint
-- vimPlugins.coc-metals
-- vimPlugins.coc-pyright
-- vimPlugins.coc-sh
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.rust-lang.rust-analyzer
-- wasm-text-gen
-- wrangler
-- youtube-music
+As it stands, the master branch code is completely broken though, that's why I was pushing for a fix asap.

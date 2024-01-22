@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.54 -> 1.11.55
+Subject: Re: [PATCH 0/1] youplot: init at 0.4.5
 Date: Mon, 22 Jan 2024 17:26:05 +0000
-Message-ID: <282911.c1904471504@nixpkgs.nixlore.dev>
-In-Reply-To: <282911@nixpkgs.nixlore.dev>
-References: <282911@nixpkgs.nixlore.dev>
+Message-ID: <282952.rc1462182496@nixpkgs.nixlore.dev>
+In-Reply-To: <282952@nixpkgs.nixlore.dev>
+References: <282952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282911#issuecomment-1904471504
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282952#discussion_r1462182496
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #282956
+> diff --git a/pkgs/tools/graphics/youplot/default.nix b/pkgs/tools/graphics/youplot/default.nix
+
+Move to `pkgs/by-name/yo/youplot/package.nix`.

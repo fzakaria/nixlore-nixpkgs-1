@@ -1,20 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] winePackages.{stable,unstable,staging}: * -> 9.0; winetricks: 20230212 -> 20240105
-Date: Mon, 22 Jan 2024 23:05:38 +0000
-Message-ID: <281905.c1904986536@nixpkgs.nixlore.dev>
-In-Reply-To: <281905@nixpkgs.nixlore.dev>
-References: <281905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Mon, 22 Jan 2024 23:19:38 +0000
+Message-ID: <281576.rc1462541175@nixpkgs.nixlore.dev>
+In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281905#issuecomment-1904986536
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1462541175
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Could we make wine-staging support overrideAttrs with this too?
-> 
-> isn't that possible with overlays?
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
 
-wine-staging supports & uses overrideDerivation not overrideAttrs currently:
-https://github.com/NixOS/nixpkgs/blob/5d4dd2a3645c048ead9b28a761e7e9d7644c078c/pkgs/applications/emulators/wine/staging.nix#L10
+Cool! @yannham what do you think? Should we keep things comprehensible and try merging the current version?

@@ -1,22 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hensou" <hensou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.monai-deploy: refactor
-Date: Mon, 22 Jan 2024 08:29:23 +0000
-Message-ID: <282821.c1903483411@nixpkgs.nixlore.dev>
-In-Reply-To: <282821@nixpkgs.nixlore.dev>
-References: <282821@nixpkgs.nixlore.dev>
+Subject: Package request: bicep
+Date: Mon, 22 Jan 2024 08:29:43 +0000
+Message-ID: <282826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282821#issuecomment-1903483411
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282826
+X-GitHub-Login: hensou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282821` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  4 packages built:
+Bicep is a declarative language for describing and deploying Azure resources 
 
-- python311Packages.monai-deploy
-- python311Packages.monai-deploy.dist
-- python312Packages.monai-deploy
-- python312Packages.monai-deploy.dist
+It can also be used as an extension of `azure-cli` tool.
+
+**Metadata**
+
+* homepage URL: https://github.com/Azure/bicep
+* source URL: https://github.com/Azure/bicep
+* license: mit
+* platforms: unix, linux, darwin, windows
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282826

@@ -1,35 +1,38 @@
 From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/33] doc/beam: fix suggested dependencies in the service example
-Date: Mon, 22 Jan 2024 05:30:44 +0000
-Message-ID: <282795.patch.a04d7086db4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/33] nixos/samba: order after network-online.target
+Date: Mon, 22 Jan 2024 05:30:45 +0000
+Message-ID: <282795.patch.6be7400b2ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <282795@nixpkgs.nixlore.dev>
 References: <282795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/a04d7086db4db41b1e6bedeb164e50af71c4ae78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795/commits/6be7400b2ad8da306e8292b73d8a9473c40a7d8d
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you require network-online.target (which we really only put in here
-conservatively, it's often not necessary), you want to be ordered after
-it. We can change After=network.target to After=network-online.target,
-because the latter is transitively After the former.
+Reading the commit message on 50df42f0f314ca423ee299b8dc866fc3b189799b,
+depending on network-online.target is definitely intentional and
+potentially fixes real issues.
+
+I *think* sticking it on the target should work fine, because the
+services are brought in by the target, and if the target itself is
+After=, that dependency relation should hold.
 ---
- doc/languages-frameworks/beam.section.md | 2 +-
+ nixos/modules/services/network-filesystems/samba.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-index 1e83d4b93c7c..c03aeb1a3645 100644
---- a/doc/languages-frameworks/beam.section.md
-+++ b/doc/languages-frameworks/beam.section.md
-@@ -237,7 +237,7 @@ in
- {
-   systemd.services.${release_name} = {
-     wantedBy = [ "multi-user.target" ];
--    after = [ "network.target" "postgresql.service" ];
-+    after = [ "network-online.target" "postgresql.service" ];
-     # note that if you are connecting to a postgres instance on a different host
-     # postgresql.service should not be included in the requires.
-     requires = [ "network-online.target" "postgresql.service" ];
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index ef368ddbeefd..412fcc032d10 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -216,7 +216,7 @@ in
+         systemd = {
+           targets.samba = {
+             description = "Samba Server";
+-            after = [ "network.target" ];
++            after = [ "network-online.target" ];
+             wants = [ "network-online.target" ];
+             wantedBy = [ "multi-user.target" ];
+           };

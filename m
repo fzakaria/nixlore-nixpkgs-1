@@ -1,27 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Systemd: cosmetic modifications
-Date: Mon, 22 Jan 2024 15:56:01 +0000
-Message-ID: <271085.rc1462068090@nixpkgs.nixlore.dev>
-In-Reply-To: <271085.rc1460830522@nixpkgs.nixlore.dev>
-References: <271085@nixpkgs.nixlore.dev> <271085.rc1460830522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.zstd: 0.1.0 -> 0.1.1
+Date: Mon, 22 Jan 2024 17:24:33 +0000
+Message-ID: <271522.c1904468763@nixpkgs.nixlore.dev>
+In-Reply-To: <271522@nixpkgs.nixlore.dev>
+References: <271522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271085#discussion_r1462068090
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271522#issuecomment-1904468763
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -820,15 +820,31 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      sysvinit. Other parts include a logging daemon, utilities to control basic
-> +      system configuration like the hostname, date, locale, maintain a list of
-> +      logged-in users and running containers and virtual machines, system
-> +      accounts, runtime directories and settings, and daemons to manage simple
-> +      network configuration, network time synchronization, log forwarding, and
-> +      name resolution.
-> +    '';
-> +    license = with lib.licenses; [ lgpl21Plus ];
-
-Updated.
+I just ran into the same issue on 23.11 (I set `recommendedZstdSettings = true;` in for my nginx config).
+@SuperSandro2000 @RaitoBezarius what do you think about porting it to 23.11?

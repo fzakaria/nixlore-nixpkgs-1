@@ -1,24 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schlichtanders" <schlichtanders@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.lexilang: init at 1.0.1, python311Packages.libretranslate: 1.5.2 -> 1.5.5
-Date: Mon, 22 Jan 2024 08:31:37 +0000
-Message-ID: <282824.c1903486688@nixpkgs.nixlore.dev>
-In-Reply-To: <282824@nixpkgs.nixlore.dev>
-References: <282824@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_stretchly_1.8.1_=E2=86=92_1.15.1?=
+Date: Mon, 22 Jan 2024 08:32:27 +0000
+Message-ID: <282827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282824#issuecomment-1903486688
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282827
+X-GitHub-Login: schlichtanders
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: Stretchly
+- Latest released version: 1.15.1
 
-  6 packages built:
+- Current version on the unstable channel:
+- Current version on the stable/release channel:
 
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- python311Packages.lexilang
-- python311Packages.lexilang.dist
-- python312Packages.lexilang
-- python312Packages.lexilang.dist
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@1000101
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/282827

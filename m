@@ -1,17 +1,19 @@
-From: "danielpza" <danielpza@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq window turns blank after launch
-Date: Mon, 22 Jan 2024 01:11:39 +0000
-Message-ID: <264531.c1902848364@nixpkgs.nixlore.dev>
-In-Reply-To: <264531@nixpkgs.nixlore.dev>
-References: <264531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fstl: 0.9.4 -> 0.10.0
+Date: Mon, 22 Jan 2024 13:40:45 +0000
+Message-ID: <264257.r1836496316@nixpkgs.nixlore.dev>
+In-Reply-To: <264257@nixpkgs.nixlore.dev>
+References: <264257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1902848364
-X-GitHub-Login: danielpza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264257#pullrequestreview-1836496316
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @danielpza are you using Wayland?
+Approved.
 
-yes
+LGTM, thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

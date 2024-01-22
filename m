@@ -1,48 +1,81 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.githubkit: 0.10.7 -> 0.11.0, python311Packages.hishel: init at 0.0.21, python311Packages.anysqlite: init at 0.0.5
-Date: Mon, 22 Jan 2024 09:21:58 +0000
-Message-ID: <282843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.githubkit: add optional-dependencies
+Date: Mon, 22 Jan 2024 09:21:59 +0000
+Message-ID: <282843.patch.95386d1c13d1@nixpkgs.nixlore.dev>
+In-Reply-To: <282843@nixpkgs.nixlore.dev>
+References: <282843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282843/commits/95386d1c13d13fc707bc4ab4165b67d810604ede
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246547850)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/githubkit/default.nix      | 32 +++++++++++++++++--
+ 1 file changed, 30 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282843
-base-commit: 799a18f9eba86d82d2a7f8b3fc79613267ddcacf
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index 85509528bf35..1a1a019c36d1 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -1,9 +1,12 @@
+ { lib
++, anyio
+ , buildPythonPackage
+ , fetchPypi
+-, poetry-core
+ , httpx
++, poetry-core
+ , pydantic
++, pyjwt
++, pythonOlder
+ , typing-extensions
+ }:
+ 
+@@ -12,6 +15,8 @@ buildPythonPackage rec {
+   version = "0.10.7";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
++
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-sKikL+761mBP7j+qugHKDQ0hVXT51FV8FYbB3ZJtweA=";
+@@ -27,11 +32,34 @@ buildPythonPackage rec {
+     typing-extensions
+   ];
+ 
+-  pythonImportsCheck = [ "githubkit" ];
++  passthru.optional-dependencies = {
++    all = [
++      anyio
++      pyjwt
++    ];
++    jwt = [
++      pyjwt
++    ];
++    auth-app = [
++      pyjwt
++    ];
++    auth-oauth-device = [
++      anyio
++    ];
++    auth = [
++      anyio
++      pyjwt  
++    ];
++  };
++
++  pythonImportsCheck = [
++    "githubkit"
++  ];
+ 
+   meta = {
+     description = "GitHub SDK for Python";
+     homepage = "https://github.com/yanyongyu/githubkit";
++    changelog = "https://github.com/yanyongyu/githubkit/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ kranzes ];
+   };

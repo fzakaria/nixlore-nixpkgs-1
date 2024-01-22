@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Mon, 22 Jan 2024 22:33:38 +0000
-Message-ID: <275195.rc1462499453@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1430931140@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1430931140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-bigquery-storage: 2.23.0 -> 2.24.0
+Date: Mon, 22 Jan 2024 23:17:47 +0000
+Message-ID: <275466.c1905002680@nixpkgs.nixlore.dev>
+In-Reply-To: <275466@nixpkgs.nixlore.dev>
+References: <275466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1462499453
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275466#issuecomment-1905002680
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +, pyyaml
-> +, scipy
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "torchrl";
-> +  version = "0.2.1";
-> +  format = "setuptools";
+Result of `nixpkgs-review pr 275466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As mentioned in the comment, the `pyproject.toml` contains "unknown properties" which cause the nix build to crash if we set the format to `pyproject`.
+  2 packages marked as broken and skipped:
+
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+
+  4 packages built:
+
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-storage
+- python311Packages.google-cloud-bigquery-storage.dist
+- python311Packages.google-cloud-bigquery.dist

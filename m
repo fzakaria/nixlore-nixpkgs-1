@@ -1,49 +1,111 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] muparser: 2.2.3 -> 2.3.4, refactor
-Date: Mon, 22 Jan 2024 02:30:54 +0000
-Message-ID: <282760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] muparser: 2.2.3 -> 2.3.4, refactor
+Date: Mon, 22 Jan 2024 02:30:55 +0000
+Message-ID: <282760.patch.fde79b320933@nixpkgs.nixlore.dev>
+In-Reply-To: <282760@nixpkgs.nixlore.dev>
+References: <282760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282760/commits/fde79b3209336da93a9bb93b13478b60ab01aa9f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/beltoforion/muparser/releases/tag/v2.3.4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/muparser/package.nix          | 40 +++++++++++++++++++
+ .../libraries/muparser/default.nix            | 22 ----------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 40 insertions(+), 26 deletions(-)
+ create mode 100644 pkgs/by-name/mu/muparser/package.nix
+ delete mode 100644 pkgs/development/libraries/muparser/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/282760
-base-commit: 6befff6c4526b81fa62520d9da145ff3c07bbdc1
+diff --git a/pkgs/by-name/mu/muparser/package.nix b/pkgs/by-name/mu/muparser/package.nix
+new file mode 100644
+index 000000000000..12d0c6492233
+--- /dev/null
++++ b/pkgs/by-name/mu/muparser/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, llvmPackages
++}:
++
++stdenv.mkDerivation rec {
++  pname = "muparser";
++  version = "2.3.4";
++
++  src = fetchFromGitHub {
++    owner = "beltoforion";
++    repo = "muparser";
++    rev = "v${version}";
++    hash = "sha256-hutmmhw7BHAwbDKBiK+3Yw833GL0rPGlVjlO7XzTii0=";
++  };
++
++  postPatch = ''
++    substituteInPlace muparser.pc.in \
++      --replace "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@" \
++      --replace "\''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@" "@CMAKE_INSTALL_FULL_INCLUDEDIR@"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = lib.optionals stdenv.cc.isClang [
++    llvmPackages.openmp
++  ];
++
++  meta = {
++    description = "An extensible high performance math expression parser library written in C++";
++    homepage = "https://beltoforion.de/en/muparser/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ wegank ];
++    platforms = lib.platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/muparser/default.nix b/pkgs/development/libraries/muparser/default.nix
+deleted file mode 100644
+index 910a25134989..000000000000
+--- a/pkgs/development/libraries/muparser/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{lib, stdenv, fetchurl, unzip, setfile}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "muparser";
+-  version = "2.2.3";
+-  url-version = lib.replaceStrings ["."] ["_"] version;
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/muparser/muparser_v${url-version}.zip";
+-    sha256 = "00l92k231yb49wijzkspa2l58mapn6vh2dlxnlg0pawjjfv33s6z";
+-  };
+-
+-  nativeBuildInputs = [ unzip ];
+-  buildInputs = lib.optionals stdenv.isDarwin [setfile];
+-
+-  meta = {
+-    homepage = "http://muparser.sourceforge.net";
+-    description = "An extensible high performance math expression parser library written in C++";
+-    license = lib.licenses.mit;
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 487409b9396e..ab207e4ca8b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24063,10 +24063,6 @@ with pkgs;
+ 
+   mujoco = callPackage ../applications/science/robotics/mujoco { };
+ 
+-  muparser = callPackage ../development/libraries/muparser {
+-    inherit (darwin.stubs) setfile;
+-  };
+-
+   muparserx = callPackage ../development/libraries/muparserx { };
+ 
+   mutest = callPackage ../development/libraries/mutest { };

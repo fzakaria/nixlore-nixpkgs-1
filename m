@@ -1,109 +1,54 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "mkgvt" <mkgvt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strawberry: 1.0.21 -> 1.0.23
-Date: Tue, 23 Jan 2024 15:23:02 +0000
-Message-ID: <283249.patch.a9fe3c8a1eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <283249@nixpkgs.nixlore.dev>
-References: <283249@nixpkgs.nixlore.dev>
+Subject: Incus can't find zvol_id
+Date: Tue, 23 Jan 2024 15:30:07 +0000
+Message-ID: <283250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283249/commits/a9fe3c8a1eb966f6b48f75c1df6885d33a42b768
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283250
+X-GitHub-Login: mkgvt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/strawberry/default.nix | 16 +++++++++++-----
- pkgs/top-level/all-packages.nix                |  6 +++++-
- 2 files changed, 16 insertions(+), 6 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
-index b9821895d37b..0646099973ff 100644
---- a/pkgs/applications/audio/strawberry/default.nix
-+++ b/pkgs/applications/audio/strawberry/default.nix
-@@ -10,6 +10,7 @@
- , fftw
- , gnutls
- , libcdio
-+, libebur128
- , libmtp
- , libpthreadstubs
- , libtasn1
-@@ -34,21 +35,23 @@
- , gst_all_1
- , withVlc ? true
- , libvlc
-+, nix-update-script
- }:
- 
- let
--  inherit (lib) optionals;
-+  inherit (lib) optionals optionalString;
- 
- in
- stdenv.mkDerivation rec {
-   pname = "strawberry";
--  version = "1.0.21";
-+  version = "1.0.23";
- 
-   src = fetchFromGitHub {
-     owner = "jonaski";
-     repo = pname;
-     rev = version;
--    hash = "sha256-McwnYHaw0LYDeHLDQzfqRIYMV2FoiMdHyOL/EE8/esU=";
-+    hash = "sha256-hzZx530HD7R3JOG6cCsoaW9puYkmu7m5lr+EfobKX7o=";
-+    fetchSubmodules = true;
-   };
- 
-   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
-@@ -64,6 +67,7 @@ stdenv.mkDerivation rec {
-     fftw
-     gnutls
-     libcdio
-+    libebur128
-     libidn2
-     libmtp
-     libpthreadstubs
-@@ -89,7 +93,7 @@ stdenv.mkDerivation rec {
-     gst-plugins-good
-     gst-plugins-bad
-     gst-plugins-ugly
--  ]) ++ lib.optional withVlc libvlc;
-+  ]) ++ optionals withVlc [ libvlc ];
- 
-   nativeBuildInputs = [
-     cmake
-@@ -101,13 +105,15 @@ stdenv.mkDerivation rec {
-     util-linux
-   ];
- 
--  postInstall = lib.optionalString withGstreamer ''
-+  postInstall = optionalString withGstreamer ''
-     qtWrapperArgs+=(
-       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-       --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
-     )
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = with lib; {
-     description = "Music player and music collection organizer";
-     homepage = "https://www.strawberrymusicplayer.org/";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f80f742702fb..460d8d320003 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7806,7 +7806,11 @@ with pkgs;
- 
-   stratis-cli = callPackage ../tools/filesystems/stratis-cli { };
- 
--  strawberry = libsForQt5.callPackage ../applications/audio/strawberry { };
-+  strawberry-qt5 = libsForQt5.callPackage ../applications/audio/strawberry { };
-+
-+  strawberry-qt6 = qt6Packages.callPackage ../applications/audio/strawberry { };
-+
-+  strawberry = strawberry-qt5;
- 
-   schleuder = callPackage ../tools/security/schleuder { };
- 
+Incus fails to find `zvol_id` when launching a VM. (There is no problem launching a container.) It exits with the error message:
+```
+Error: Failed instance creation: Failed creating instance from image: exec: "zvol_id": executable file not found in $PATH
+```
+Lines 1815-1824 of incus/internal/server/storage/drivers/driver_zfs_volumes.go in the [Incus source code](https://github.com/lxc/incus) looks for it at `/lib/udev/zvol_id` or in the path. I think it means that there is a fixup that isn't being done.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `incus launch images:ubuntu/22.04/desktop test --vm --console=vga` (The specific image doesn't seem to matter.)
+2. Wait while the VM is created... It exits with the error message above.
+3. Verify that `zvol_id` is installed at `ls $(readlink $(which zfs) | sed 's:/bin.*::')/lib/udev/zvol_id` just not being found.
+
+### Expected behavior
+
+Launching a VM should work as expected without the error message.
+
+### Notify maintainers
+
+@adamcstephens
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.7, NixOS, 23.11 (Tapir), 23.11.20231217.1e2e384`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283250

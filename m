@@ -1,47 +1,61 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python311Packages.dvclive: 3.5.1 -> 3.41.1
-Date: Tue, 23 Jan 2024 09:27:07 +0000
-Message-ID: <283167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python311Packages.dvc-render: refactor
+Date: Tue, 23 Jan 2024 09:27:08 +0000
+Message-ID: <283167.patch.819a5315ceec@nixpkgs.nixlore.dev>
+In-Reply-To: <283167@nixpkgs.nixlore.dev>
+References: <283167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/819a5315ceeced916bcd6100c5ffe30429c60127
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/dvc-render/default.nix | 4 ++--
+ pkgs/development/python-modules/dvc/default.nix        | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283167
-base-commit: 3022ccf1883a14bf0b50d8c04c986b7ee7f142ab
+diff --git a/pkgs/development/python-modules/dvc-render/default.nix b/pkgs/development/python-modules/dvc-render/default.nix
+index a4527cd1b6c5..c70f5bf21dcd 100644
+--- a/pkgs/development/python-modules/dvc-render/default.nix
++++ b/pkgs/development/python-modules/dvc-render/default.nix
+@@ -16,13 +16,13 @@
+ buildPythonPackage rec {
+   pname = "dvc-render";
+   version = "1.0.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "iterative";
+-    repo = pname;
++    repo = "dvc-render";
+     rev = "refs/tags/${version}";
+     hash = "sha256-OrfepQuLBNa5m3Sy4NzFOArtFFvaNtNNVJ8DNN3yT6s=";
+   };
+diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
+index 33cddb5b0e99..c4fc1b7c78c0 100644
+--- a/pkgs/development/python-modules/dvc/default.nix
++++ b/pkgs/development/python-modules/dvc/default.nix
+@@ -58,7 +58,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "dvc";
+-  version = "3.40.1";
++  version = "3.41.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -67,7 +67,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = "dvc";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-ik2WVq7cXhOc9kwBep38HELgvj0CGLtpx5EzzdJzAsc=";
++    hash = "sha256-j4UkPHav97s5GAuR9yYWaI1ObfKcsyozlTDC9jeBfK4=";
+   };
+ 
+   pythonRelaxDeps = [

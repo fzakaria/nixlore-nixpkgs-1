@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sameboy: 0.16.1 -> 0.16.2
-Date: Tue, 23 Jan 2024 01:21:41 +0000
-Message-ID: <283053.patch.1b129dca8531@nixpkgs.nixlore.dev>
-In-Reply-To: <283053@nixpkgs.nixlore.dev>
-References: <283053@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] microsoft-edge: 120.0.2210.77 -> 120.0.2210.144
+Date: Tue, 23 Jan 2024 01:22:10 +0000
+Message-ID: <283054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283053/commits/1b129dca8531fc03116181be5991f74aff893fce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283054
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/sameboy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #278145.
 
-diff --git a/pkgs/applications/emulators/sameboy/default.nix b/pkgs/applications/emulators/sameboy/default.nix
-index 910a70de37f3..94c9b9562864 100644
---- a/pkgs/applications/emulators/sameboy/default.nix
-+++ b/pkgs/applications/emulators/sameboy/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sameboy";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitHub {
-     owner = "LIJI32";
-     repo = "SameBoy";
-     rev = "v${version}";
--    sha256 = "sha256-0B9wN6CTx4T3P7RomOrz/bRdp/YGknPqmwWByAbGHvI=";
-+    sha256 = "sha256-KEbwug/cwGLS/uhY1rKasLJWaKtiYYzdZvbAU2orfbI=";
-   };
- 
-   enableParallelBuilding = true;
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283054
+base-commit: 7b708ba0aed2f10d712a44dd5d1582234d662b17

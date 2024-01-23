@@ -1,63 +1,60 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] lxc: remove with lib
-Date: Tue, 23 Jan 2024 17:47:07 +0000
-Message-ID: <283269.patch.e660cca0ca57@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] incus-unwrapped: 0.2 -> 0.3
+Date: Tue, 23 Jan 2024 17:47:08 +0000
+Message-ID: <283269.patch.079294b8a3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <283269@nixpkgs.nixlore.dev>
 References: <283269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283269/commits/e660cca0ca57a4e36a03b2c2c8c46bdcbac8b622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283269/commits/079294b8a3e27618715d97a6e4b58aee42927bbe
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/lxc/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/by-name/in/incus-unwrapped/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
-index c09baefa7927..4192de0cfeab 100644
---- a/pkgs/os-specific/linux/lxc/default.nix
-+++ b/pkgs/os-specific/linux/lxc/default.nix
-@@ -6,7 +6,6 @@
- , libcap ? null, systemd ? null
- }:
+diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
+index 90ffed9e1e97..907b8ce29197 100644
+--- a/pkgs/by-name/in/incus-unwrapped/package.nix
++++ b/pkgs/by-name/in/incus-unwrapped/package.nix
+@@ -16,16 +16,16 @@
  
--with lib;
- stdenv.mkDerivation rec {
-   pname = "lxc";
-   version = "4.0.12";
-@@ -48,10 +47,10 @@ stdenv.mkDerivation rec {
-     "--disable-api-docs"
-     "--with-init-script=none"
-     "--with-distro=nixos" # just to be sure it is "unknown"
--  ] ++ optional (libapparmor != null) "--enable-apparmor"
--    ++ optional (libselinux != null) "--enable-selinux"
--    ++ optional (libseccomp != null) "--enable-seccomp"
--    ++ optional (libcap != null) "--enable-capabilities"
-+  ] ++ lib.optional (libapparmor != null) "--enable-apparmor"
-+    ++ lib.optional (libselinux != null) "--enable-selinux"
-+    ++ lib.optional (libseccomp != null) "--enable-seccomp"
-+    ++ lib.optional (libcap != null) "--enable-capabilities"
-     ++ [
-     "--disable-examples"
-     "--enable-python"
-@@ -90,7 +89,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     homepage = "https://linuxcontainers.org/";
-     description = "Userspace tools for Linux Containers, a lightweight virtualization system";
--    license = licenses.lgpl21Plus;
-+    license = lib.licenses.lgpl21Plus;
+ buildGoModule rec {
+   pname = "incus-unwrapped";
+-  version = "0.2";
++  version = "0.3.0";
  
-     longDescription = ''
-       LXC is the userspace control package for Linux Containers, a
-@@ -100,7 +99,7 @@ stdenv.mkDerivation rec {
-       mechanisms to Linux’s existing process management infrastructure.
-     '';
- 
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-     maintainers = lib.teams.lxc.members;
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "incus";
+-    rev = "refs/tags/incus-${version}";
+-    hash = "sha256-WhprzGzTeB8sEMMTYN5j1Zrwg0GiGLlXTqCkcPq0XVo=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-oPBrIN4XUc9GnBszEWAAnEcNahV4hfB48XSKvkpq5Kk=";
    };
- }
+ 
+-  vendorHash = "sha256-4fxQHtvRULTyKJTGdo42qwWQUSIWqbqOO1Wf8daBP/s=";
++  vendorHash = "sha256-TwrHWjBd6Hn7CQMxFhHobopeefCvYeDz8fAPYmTKV9M=";
+ 
+   postPatch = ''
+     substituteInPlace internal/usbid/load.go \
+@@ -36,6 +36,7 @@ buildGoModule rec {
+     "cmd/incus-agent"
+     "cmd/incus-migrate"
+     "cmd/lxd-to-incus"
++    "test/mini-oidc"
+   ];
+ 
+   nativeBuildInputs = [
+@@ -84,7 +85,7 @@ buildGoModule rec {
+ 
+     updateScript = nix-update-script {
+        extraArgs = [
+-        "-vr" "incus-\(.*\)"
++        "-vr" "v\(.*\)"
+        ];
+      };
+   };

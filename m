@@ -1,51 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python311Packages.dvclive: 3.5.1 -> 3.41.1
-Date: Tue, 23 Jan 2024 12:58:06 +0000
-Message-ID: <283167.c1906005082@nixpkgs.nixlore.dev>
-In-Reply-To: <283167@nixpkgs.nixlore.dev>
-References: <283167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.10.0 -> 9.11.1
+Date: Tue, 23 Jan 2024 13:03:06 +0000
+Message-ID: <283202.c1906018076@nixpkgs.nixlore.dev>
+In-Reply-To: <283202@nixpkgs.nixlore.dev>
+References: <283202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167#issuecomment-1906005082
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283202#issuecomment-1906018076
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@nicolas-goudry greetings !
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.reconplogger
-- python312Packages.reconplogger.dist
-
-  28 packages built:
-
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-render
-- python311Packages.dvc-render.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.jsonargparse
-- python311Packages.jsonargparse.dist
-- python311Packages.logmatic-python
-- python311Packages.logmatic-python.dist
-- python311Packages.reconplogger
-- python311Packages.reconplogger.dist
-- python311Packages.typeshed-client
-- python311Packages.typeshed-client.dist
-- python312Packages.dvc-render
-- python312Packages.dvc-render.dist
-- python312Packages.jsonargparse
-- python312Packages.jsonargparse.dist
-- python312Packages.logmatic-python
-- python312Packages.logmatic-python.dist
-- python312Packages.typeshed-client
-- python312Packages.typeshed-client.dist
+ is there a release notes link, if so please add it to git commit and PR, something like 63d379b04bcc365dc7e9bcb8938871e2df86ce5f

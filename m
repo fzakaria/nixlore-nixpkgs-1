@@ -1,34 +1,26 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/libewf-legacy/default.nix
-Date: Tue, 23 Jan 2024 12:01:05 +0000
-Message-ID: <283201.patch.38cf34f03ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <283201@nixpkgs.nixlore.dev>
-References: <283201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nordic: unstable-2023-10-17 -> 2.2.0-unstable-2024-01-20
+Date: Tue, 23 Jan 2024 12:01:15 +0000
+Message-ID: <283181.rc1463168841@nixpkgs.nixlore.dev>
+In-Reply-To: <283181.rc1463150351@nixpkgs.nixlore.dev>
+References: <283181@nixpkgs.nixlore.dev> <283181.rc1463150351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283201/commits/38cf34f03ab4e86b9421b45747d48ed36ede53d8
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283181#discussion_r1463168841
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-(cherry picked from commit ff55b5d7e194f0cbd4c7200202934ffd4069e420)
----
- pkgs/development/libraries/libewf-legacy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
+> @@ -8,72 +8,72 @@
+>  , jdupes
+>  }:
+>  
+> -stdenv.mkDerivation rec {
+> +stdenvNoCC.mkDerivation rec {
+>    pname = "nordic";
+> -  version = "unstable-2023-10-17";
+> +  version = "unstable-2024-01-20";
 
-diff --git a/pkgs/development/libraries/libewf-legacy/default.nix b/pkgs/development/libraries/libewf-legacy/default.nix
-index dd167b909f1b..4cfbceb0089c 100644
---- a/pkgs/development/libraries/libewf-legacy/default.nix
-+++ b/pkgs/development/libraries/libewf-legacy/default.nix
-@@ -10,8 +10,8 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "20140814";
-   pname = "libewf-ewf";
-+  version = "20140814";
- 
-   src = fetchurl {
-     url = "https://github.com/libyal/libewf-legacy/releases/download/${version}/libewf-${version}.tar.gz";
+this is first time I am interacting with you, very much impressed with your contribution to nixpkgs :heart:

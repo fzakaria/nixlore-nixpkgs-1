@@ -1,50 +1,47 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddnet: 17.4.2 -> 18.0.1
-Date: Tue, 23 Jan 2024 09:45:59 +0000
-Message-ID: <283171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddnet: 17.4.2 -> 18.0.1
+Date: Tue, 23 Jan 2024 09:46:00 +0000
+Message-ID: <283171.patch.eb4d2a35c271@nixpkgs.nixlore.dev>
+In-Reply-To: <283171@nixpkgs.nixlore.dev>
+References: <283171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283171/commits/eb4d2a35c2711f0171691abc6898fd880c19cd3c
 X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-+ https://github.com/ddnet/ddnet/compare/17.4.2...18.0.1
-+ https://ddnet.org/downloads/#18.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/ddnet/ddnet/compare/17.4.2...18.0.1
+https://ddnet.org/downloads/#18.0
 ---
+ pkgs/games/ddnet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283171
-base-commit: 8075b4a1759ee800bfeb201ad8a0feed9e9fa751
+diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+index d94b7ae62b85..796074a0d50c 100644
+--- a/pkgs/games/ddnet/default.nix
++++ b/pkgs/games/ddnet/default.nix
+@@ -35,19 +35,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "17.4.2";
++  version = "18.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-cu6EmCaT8nMCcXUwvZdWog/4bvHQo9+DZHDHRvun2E4=";
++    hash = "sha256-CgmFljI9/S544Hm9J4CEqvNgepPM02JgJZJ5HX1d3wU=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+     inherit src;
+-    hash = "sha256-O4ORWuTlmEMsTpMEhnauNfXOKWfg8hB32rZKRe8Nmp4=";
++    hash = "sha256-oGZOgSPMnrzwEyUvXqdfquCWCFslPfD9C0vT8mILI+s=";
+   };
+ 
+   nativeBuildInputs = [

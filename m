@@ -1,61 +1,65 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] f3d: unbreak with autoPatchelfHook
-Date: Tue, 23 Jan 2024 01:14:07 +0000
-Message-ID: <283052.patch.eaf845cf05cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] f3d: build manpage
+Date: Tue, 23 Jan 2024 01:14:08 +0000
+Message-ID: <283052.patch.e5970be7e321@nixpkgs.nixlore.dev>
 In-Reply-To: <283052@nixpkgs.nixlore.dev>
 References: <283052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283052/commits/eaf845cf05cbbda06bc94866feb3db4e053638fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283052/commits/e5970be7e321f05c34dacf62353c26e27f93955d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/f3d/default.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/applications/graphics/f3d/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 90dc732c0306..7cfd8030189e 100644
+index 7cfd8030189e..38b829659ba8 100644
 --- a/pkgs/applications/graphics/f3d/default.nix
 +++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -1,4 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, vtk_9
-+, autoPatchelfHook
-+, libX11
-+, libGL
-+, Cocoa
-+, OpenGL
-+}:
- 
- stdenv.mkDerivation rec {
+@@ -2,6 +2,8 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
++, help2man
++, gzip
+ , vtk_9
+ , autoPatchelfHook
+ , libX11
+@@ -14,6 +16,8 @@ stdenv.mkDerivation rec {
    pname = "f3d";
-@@ -11,7 +21,11 @@ stdenv.mkDerivation rec {
-     hash = "sha256-3Pg8uvrUGPKPmsn24q5HPMg9dgvukAXBgSVTW0NiCME=";
-   };
+   version = "2.2.1";
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    # https://github.com/f3d-app/f3d/pull/1217
-+    autoPatchelfHook
-+  ];
++  outputs = [ "out" "man" ];
++
+   src = fetchFromGitHub {
+     owner = "f3d-app";
+     repo = "f3d";
+@@ -23,18 +27,22 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     cmake
++    help2man
++    gzip
+     # https://github.com/f3d-app/f3d/pull/1217
+     autoPatchelfHook
+   ];
  
    buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
  
-@@ -30,9 +44,5 @@ stdenv.mkDerivation rec {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bcdarwin ];
-     platforms = with platforms; unix;
--    # As of 2024-01-20, this fails with:
--    # error while loading shared libraries: libvtkInteractionWidgets.so.1: cannot open shared object file: No such file or directory
--    # Tracking issue: https://github.com/NixOS/nixpkgs/issues/262328
--    broken = true;
-   };
- }
+-  # conflict between VTK and Nixpkgs;
+-  # see https://github.com/NixOS/nixpkgs/issues/89167
+   cmakeFlags = [
++    # conflict between VTK and Nixpkgs;
++    # see https://github.com/NixOS/nixpkgs/issues/89167
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_BINDIR=bin"
++
++    "-DF3D_LINUX_GENERATE_MAN=ON"
+   ];
+ 
+   meta = with lib; {

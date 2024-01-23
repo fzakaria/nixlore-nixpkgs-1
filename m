@@ -1,45 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python311Packages.dvc-render: 1.0.0 -> 1.0.1
-Date: Tue, 23 Jan 2024 09:27:09 +0000
-Message-ID: <283167.patch.249c4bf19ec6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python311Packages.typeshed-client: init at 2.4.0
+Date: Tue, 23 Jan 2024 09:27:10 +0000
+Message-ID: <283167.patch.b1770afd23a7@nixpkgs.nixlore.dev>
 In-Reply-To: <283167@nixpkgs.nixlore.dev>
 References: <283167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/249c4bf19ec6ac5e26d277445505adf0ca2f2fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/b1770afd23a7a1ebb4e5bccd8d34dfb3a58a4341
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc-render/compare/refs/tags/1.0.0...1.0.1
+Retrieve information from typeshed and other typing stubs
 
-Changelog: https://github.com/iterative/dvc-render/releases/tag/1.0.1
+https://github.com/JelleZijlstra/typeshed_client
 ---
- pkgs/development/python-modules/dvc-render/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../typeshed-client/default.nix               | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typeshed-client/default.nix
 
-diff --git a/pkgs/development/python-modules/dvc-render/default.nix b/pkgs/development/python-modules/dvc-render/default.nix
-index c70f5bf21dcd..fc0a13004970 100644
---- a/pkgs/development/python-modules/dvc-render/default.nix
-+++ b/pkgs/development/python-modules/dvc-render/default.nix
-@@ -15,16 +15,16 @@
+diff --git a/pkgs/development/python-modules/typeshed-client/default.nix b/pkgs/development/python-modules/typeshed-client/default.nix
+new file mode 100644
+index 000000000000..03877756e572
+--- /dev/null
++++ b/pkgs/development/python-modules/typeshed-client/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, importlib-resources
++, pytestCheckHook
++, pythonOlder
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "typeshed-client";
++  version = "2.4.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "JelleZijlstra";
++    repo = "typeshed_client";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-g3FECKebKeM3JPWem6+Y9T27PcAxVxj1SiBd5siLSJ4=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    importlib-resources
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "typeshed_client"
++  ];
++
++  pytestFlagsArray = [
++    "tests/test.py"
++  ];
++
++  meta = with lib; {
++    description = "Retrieve information from typeshed and other typing stubs";
++    homepage = "https://github.com/JelleZijlstra/typeshed_client";
++    changelog = "https://github.com/JelleZijlstra/typeshed_client/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 427b753a922c..8c6152194880 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15554,6 +15554,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "dvc-render";
--  version = "1.0.0";
-+  version = "1.0.1";
-   pyproject = true;
+   typesentry = callPackage ../development/python-modules/typesentry { };
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
++  typeshed-client = callPackage ../development/python-modules/typeshed-client { };
++
+   typesystem = callPackage ../development/python-modules/typesystem { };
  
-   src = fetchFromGitHub {
-     owner = "iterative";
-     repo = "dvc-render";
-     rev = "refs/tags/${version}";
--    hash = "sha256-OrfepQuLBNa5m3Sy4NzFOArtFFvaNtNNVJ8DNN3yT6s=";
-+    hash = "sha256-7rmmhf6Y6teoHR8u1+Ce1Xq0rdtC1/MWLXb282OOEnc=";
-   };
- 
-   nativeBuildInputs = [
+   typical = callPackage ../development/python-modules/typical { };

@@ -1,17 +1,15 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unleash-client-haskell: Jailbreak
-Date: Tue, 23 Jan 2024 07:34:39 +0000
-Message-ID: <281720.c1905450660@nixpkgs.nixlore.dev>
-In-Reply-To: <281720@nixpkgs.nixlore.dev>
-References: <281720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inetutils: set priority lower than util-linux
+Date: Tue, 23 Jan 2024 08:17:55 +0000
+Message-ID: <281985.c1905511746@nixpkgs.nixlore.dev>
+In-Reply-To: <281985@nixpkgs.nixlore.dev>
+References: <281985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281720#issuecomment-1905450660
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281985#issuecomment-1905511746
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess this isn't very clear from the documentation, but you should use the package's full attribute name: `haskellPackages.unleash-client-haskell: jailbreak`
-
-Sorry about that. Fixed.
+Seems like the new ofborg run went fine

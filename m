@@ -1,71 +1,47 @@
-From: "Trent Small" <sixstring982@gmail.com>
+From: "xbz-24" <xbz-24@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.middleware: init at 0.0.1
-Date: Tue, 23 Jan 2024 23:16:35 +0000
-Message-ID: <283334.patch.edd9580600c7@nixpkgs.nixlore.dev>
-In-Reply-To: <283334@nixpkgs.nixlore.dev>
-References: <283334@nixpkgs.nixlore.dev>
+Subject: boost183 linker error, depends on icu74
+Date: Tue, 23 Jan 2024 23:17:10 +0000
+Message-ID: <283335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283334/commits/edd9580600c7cac431eb3ee86fc5abbe087a8fc9
-X-GitHub-Login: Sixstring982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283335
+X-GitHub-Login: xbz-24
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/middleware/default.nix      | 32 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/middleware/default.nix
+### Describe the bug
+I am trying to make use of boost183 package because the boost182 package doesnt have features like concurrent_flat_map that I was trying to test, when I try to run my code using cmake, ninja and gcc,  I get the following linker error
 
-diff --git a/pkgs/development/ocaml-modules/middleware/default.nix b/pkgs/development/ocaml-modules/middleware/default.nix
-new file mode 100644
-index 000000000000..2cdef2e5a3c4
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/middleware/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildDunePackage
-+, fetchurl
-+, alcotest
-+}:
-+
-+buildDunePackage rec {
-+  pname = "middleware";
-+  version = "0.0.1";
-+
-+  minimalOCamlVersion = "4.14.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/skolemlabs/middleware/releases/download/${version}/${pname}-${version}.tbz";
-+    hash = "sha256-zhLEGvyZiKrdBKWcEbB4PHvYzBlkrp1Ldnon0mP2Ypg=";
-+  };
-+
-+  checkInputs = [
-+    alcotest
-+  ];
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Composable stacked functions, which can respond to inner calls";
-+    homepage = "https://github.com/skolemlabs/middleware";
-+    changelog = "https://github.com/skolemlabs/middleware/blob/${version}/CHANGES.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sixstring982 ];
-+  };
-+}
-+
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1a5bcf2fbb04..64cfb8aa5166 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1068,6 +1068,8 @@ let
- 
-     mezzo = callPackage ../development/compilers/mezzo { };
- 
-+    middleware = callPackage ../development/ocaml-modules/middleware { };
-+
-     mimic = callPackage ../development/ocaml-modules/mimic { };
- 
-     mimic-happy-eyeballs = callPackage ../development/ocaml-modules/mimic/happy-eyeballs.nix { };
+```
+/nix/store/xdqs45iclhp9dz8zz9pvn5zivjbhid1a-binutils-2.40/bin/ld: warning: libicudata.so.74, needed by /usr/lib/libboost_graph.so.1.83.0, not found (try using -rpath or -rpath-link)
+/nix/store/xdqs45iclhp9dz8zz9pvn5zivjbhid1a-binutils-2.40/bin/ld: warning: libicui18n.so.74, needed by /usr/lib/libboost_graph.so.1.83.0, not found (try using -rpath or -rpath-link)
+/nix/store/xdqs45iclhp9dz8zz9pvn5zivjbhid1a-binutils-2.40/bin/ld: /usr/lib/libicuuc.so: undefined reference to `icudt74_dat'
+``` 
+
+For what I see, boost183 is dependant of icu74, and after nix-locating the .so I realised latest icu package available in nixpkgs unstable is 73.2
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. ... add boost183 to your shell.nix or flake.nix
+2. ... try to use it 
+3. ...
+
+### Expected behavior
+I was expecting to make use of boost183, but it depends on icu74 for what I can see
+I am making use of latest icu package available in nixpkgs, which is 73.2
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/68678258/d3b4ecb1-34b5-4934-a987-e734a164072a)
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@hjones2199 am I missing something here?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283335

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vopono: 0.10.7 -> 0.10.8
-Date: Tue, 23 Jan 2024 19:44:45 +0000
-Message-ID: <282405.c1906807069@nixpkgs.nixlore.dev>
-In-Reply-To: <282405@nixpkgs.nixlore.dev>
-References: <282405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-docs: 0.16.0 -> 0.17.0
+Date: Tue, 23 Jan 2024 19:53:50 +0000
+Message-ID: <282495.merged.1706039630@nixpkgs.nixlore.dev>
+In-Reply-To: <282495@nixpkgs.nixlore.dev>
+References: <282495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282405#issuecomment-1906807069
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282495
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3324
+Merged into master as 97f2b81fed91cb2d716789c81c3efb01463bcd79.

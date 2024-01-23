@@ -1,72 +1,89 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python311Packages.std-uritemplate: init at 0.0.50
-Date: Tue, 23 Jan 2024 23:22:36 +0000
-Message-ID: <283337.patch.4e8af51c761b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python311Packages.microsoft-kiota-abstractions: init at 1.0.0
+Date: Tue, 23 Jan 2024 23:22:37 +0000
+Message-ID: <283337.patch.af02ab928fab@nixpkgs.nixlore.dev>
 In-Reply-To: <283337@nixpkgs.nixlore.dev>
 References: <283337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283337/commits/4e8af51c761b651804786db3b327aeff31db8de0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283337/commits/af02ab928fab75f5f2ffe4b0f64c90b3596730c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../std-uritemplate/default.nix               | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/std-uritemplate/default.nix
+ .../microsoft-kiota-abstractions/default.nix  | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
 
-diff --git a/pkgs/development/python-modules/std-uritemplate/default.nix b/pkgs/development/python-modules/std-uritemplate/default.nix
+diff --git a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
 new file mode 100644
-index 000000000000..c4e6cd999c81
+index 000000000000..8335e24367d2
 --- /dev/null
-+++ b/pkgs/development/python-modules/std-uritemplate/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, poetry-core
++, fetchFromGitHub
++, flit-core
++, opentelemetry-api
++, opentelemetry-sdk
++, std-uritemplate
++, pytest-asyncio
++, pytest-mock
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "std-uritemplate";
-+  version = "0.0.50";
++  pname = "microsoft-kiota-abstractions";
++  version = "1.0.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "std_uritemplate";
-+    inherit version;
-+    hash = "sha256-ZeMNxtZm+rltW4pD9/46lHEVFdExSL7b5N02T3AYk+k=";
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "kiota-abstractions-python";
++    rev = "v${version}";
++    hash = "sha256-lIhVBEZsxq6VnldlgpEknfF3/sOnATCYzvY4V6wZCz4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    flit-core
 +  ];
 +
-+  pythonImportsCheck = [ "stduritemplate" ];
++  propagatedBuildInputs = [
++    opentelemetry-api
++    opentelemetry-sdk
++    std-uritemplate
++  ];
 +
-+  # tests not shipped on PyPI, no tags on GitHub
-+  doCheck = false;
++  pythonImportsCheck = [ "kiota_abstractions" ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    description = "Std-uritemplate implementation for Python";
-+    homepage = "https://github.com/andreaTP/std-uritemplate";
-+    license = lib.licenses.asl20;
++    changelog = "https://github.com/microsoft/kiota-abstractions-python/blob/${src.rev}/CHANGELOG.md";
++    description = "Abstractions library for Kiota generated Python clients";
++    homepage = "https://github.com/microsoft/kiota-abstractions-python";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27ed55d001ea..b0ba1ceaf3e9 100644
+index b0ba1ceaf3e9..151a27718120 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13834,6 +13834,8 @@ self: super: with self; {
+@@ -7032,6 +7032,8 @@ self: super: with self; {
  
-   statsmodels = callPackage ../development/python-modules/statsmodels { };
+   microdata = callPackage ../development/python-modules/microdata { };
  
-+  std-uritemplate = callPackage ../development/python-modules/std-uritemplate { };
++  microsoft-kiota-abstractions = callPackage ../development/python-modules/microsoft-kiota-abstractions { };
 +
-   std2 = callPackage ../development/python-modules/std2 { };
+   midiutil = callPackage ../development/python-modules/midiutil { };
  
-   stdiomask = callPackage ../development/python-modules/stdiomask { };
+   mido = callPackage ../development/python-modules/mido { };

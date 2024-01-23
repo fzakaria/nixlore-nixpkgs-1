@@ -1,18 +1,18 @@
 From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
-Date: Tue, 23 Jan 2024 00:48:04 +0000
-Message-ID: <279927.c1905094740@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 00:49:35 +0000
+Message-ID: <279927.c1905096007@nixpkgs.nixlore.dev>
 In-Reply-To: <279927@nixpkgs.nixlore.dev>
 References: <279927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1905094740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1905096007
 X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 279927 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true;  }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 279927` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package marked as broken and skipped:
 

@@ -1,27 +1,25 @@
 From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/33] nixos: fix some remaining consequences of network-online.target dep fix
-Date: Tue, 23 Jan 2024 01:55:47 +0000
-Message-ID: <282795.rc1462637279@nixpkgs.nixlore.dev>
-In-Reply-To: <282795.rc1462530920@nixpkgs.nixlore.dev>
-References: <282795@nixpkgs.nixlore.dev> <282795.rc1462530920@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 01:56:40 +0000
+Message-ID: <282795.rc1462637755@nixpkgs.nixlore.dev>
+In-Reply-To: <282795.rc1462533793@nixpkgs.nixlore.dev>
+References: <282795@nixpkgs.nixlore.dev> <282795.rc1462533793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795#discussion_r1462637279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282795#discussion_r1462637755
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/goss.nix b/nixos/tests/goss.nix
-> @@ -28,7 +28,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
->          };
->          group.root.exists = true;
->          kernel-param."kernel.ostype".value = "Linux";
-> -        service.goss = {
-> +        service."systemd-journald" = {
+> diff --git a/nixos/tests/mediamtx.nix b/nixos/tests/mediamtx.nix
+> @@ -23,6 +23,8 @@ import ./make-test-python.nix ({ pkgs, lib, ...} :
+>            DynamicUser = true;
+>            Restart = "on-failure";
+>            RestartSec = "1s";
+> +          # restart service without going through failed/inactive state that confuses wait_for_unit
+> +          RestartMode = "direct";
 
-The shape of the failure is goss reporting that some service is not running. journald should be started very very early and is definitely enabled, so this was trying to make the whole thing more deterministic, in case systemd didn't acknowledge goss as running or something. Nevertheless it *still* would fail without the sleep.
+It needs to restart because the rtsp stream broker in the middle doesn't have its sockets up immediately, so it will have a few false starts on connecting to the stream broker.
 
-This makes absolutely no sense, because the monitor here is simply invoking systemctl, which, I simply have no idea why it is not working, basically, and why it fixes itself later in boot. This change and the delay should be enough to make this not happen anymore, but I have no idea why it was happening in the first place. https://github.com/goss-org/goss/blob/4e36e8fb52d999e418be7d72f14bad1bfbd65737/system/service_systemd.go#L75
-
-AFAICT this is not my regression, and it at best just exposes a test that was flakey for bizarre reasons already.
+We could probably try harder, but shrug. This works.

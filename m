@@ -1,15 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi-full: 20.1 -> 20.2
-Date: Tue, 23 Jan 2024 07:49:48 +0000
-Message-ID: <283137.closed.1705996188@nixpkgs.nixlore.dev>
-In-Reply-To: <283137@nixpkgs.nixlore.dev>
-References: <283137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.6.1 -> 0.6.2
+Date: Tue, 23 Jan 2024 07:52:43 +0000
+Message-ID: <283116.r1838055191@nixpkgs.nixlore.dev>
+In-Reply-To: <283116@nixpkgs.nixlore.dev>
+References: <283116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283137
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283116#pullrequestreview-1838055191
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: exi <exi@users.noreply.github.com>

@@ -1,49 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 69/88] trezor-suite: fix build
-Date: Tue, 23 Jan 2024 14:04:18 +0000
-Message-ID: <283222.patch.46a89fa81e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 70/88] tusk: fix build
+Date: Tue, 23 Jan 2024 14:04:19 +0000
+Message-ID: <283222.patch.787a7b293355@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/46a89fa81e1875ccf4e9c47459666940e85b26a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/787a7b2933558a0b8c72efb4aeca7be0bb5b2685
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/blockchains/trezor-suite/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/office/tusk/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index d662de853647..ec8fa04f8686 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -9,7 +9,6 @@
- let
-   pname = "trezor-suite";
-   version = "24.1.2";
--  name = "${pname}-${version}";
- 
-   suffix = {
-     aarch64-linux = "linux-arm64";
-@@ -25,16 +24,15 @@ let
-   };
- 
-   appimageContents = appimageTools.extractType2 {
--    inherit name src;
-+    inherit pname version src;
-   };
- 
- in
- 
- appimageTools.wrapType2 rec {
--  inherit name src;
-+  inherit pname version src;
- 
+diff --git a/pkgs/applications/office/tusk/default.nix b/pkgs/applications/office/tusk/default.nix
+index 52bb3eff49b7..15fdf530ae5f 100644
+--- a/pkgs/applications/office/tusk/default.nix
++++ b/pkgs/applications/office/tusk/default.nix
+@@ -34,7 +34,6 @@ in appimageTools.wrapType2 rec {
+   multiArch = false; # no 32bit needed
+   extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
    extraInstallCommands = ''
--    mv $out/bin/${name} $out/bin/${pname}
-     mkdir -p $out/bin $out/share/${pname} $out/share/${pname}/resources
- 
-     cp -a ${appimageContents}/locales/ $out/share/${pname}
+-    mv $out/bin/{${pname}-${version},${pname}}
+     mkdir "$out/share"
+     ln -s "${desktopItem}/share/applications" "$out/share/"
+   '';

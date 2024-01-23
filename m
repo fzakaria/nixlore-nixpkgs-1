@@ -1,31 +1,36 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 65/88] simplex-chat-desktop: fix build
-Date: Tue, 23 Jan 2024 14:04:14 +0000
-Message-ID: <283222.patch.bb8b8ab0fca1@nixpkgs.nixlore.dev>
+Subject: [PATCH 66/88] sonixd: fix build
+Date: Tue, 23 Jan 2024 14:04:15 +0000
+Message-ID: <283222.patch.85c4a5bd7f55@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/bb8b8ab0fca15acebdf87807457aa5ae93f4cbd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/85c4a5bd7f5576aaf707bf3fd12d5ab4261344ac
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simplex-chat-desktop/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/audio/sonixd/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-index 510762572c25..95335eb1f7e3 100644
---- a/pkgs/by-name/si/simplex-chat-desktop/package.nix
-+++ b/pkgs/by-name/si/simplex-chat-desktop/package.nix
-@@ -27,8 +27,6 @@ in appimageTools.wrapType2 {
-     ];
+diff --git a/pkgs/applications/audio/sonixd/default.nix b/pkgs/applications/audio/sonixd/default.nix
+index d13c398eabd8..cf400afd145f 100644
+--- a/pkgs/applications/audio/sonixd/default.nix
++++ b/pkgs/applications/audio/sonixd/default.nix
+@@ -16,8 +16,6 @@ appimageTools.wrapType2 rec {
+   inherit pname version src;
  
-     extraInstallCommands = ''
--      mv $out/bin/${pname}-${version} $out/bin/${pname}
+   extraInstallCommands = ''
+-    mv $out/bin/${pname}-${version} $out/bin/${pname}
 -
-       install --mode=444 -D ${appimageContents}/chat.simplex.app.desktop --target-directory=$out/share/applications
-       substituteInPlace $out/share/applications/chat.simplex.app.desktop \
-         --replace 'Exec=simplex' 'Exec=${pname}'
+     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
+@@ -32,4 +30,3 @@ appimageTools.wrapType2 rec {
+     platforms = [ "x86_64-linux" ];
+   };
+ }
+-

@@ -1,44 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/88] electron-mail: fix build
-Date: Tue, 23 Jan 2024 14:03:29 +0000
-Message-ID: <283222.patch.56f6cd831f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/88] electronplayer: fix build
+Date: Tue, 23 Jan 2024 14:03:30 +0000
+Message-ID: <283222.patch.67366d172564@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/56f6cd831f4ee9d6b759a3ee70f8a7c875745fe8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/67366d1725643c8b4b48803ddc6ff6b8fcd5f33d
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/electron-mail/default.nix        | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../applications/video/electronplayer/electronplayer.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/electron-mail/default.nix b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-index a7b51585e3a0..6881e5205698 100644
---- a/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/electron-mail/default.nix
-@@ -3,19 +3,17 @@
+diff --git a/pkgs/applications/video/electronplayer/electronplayer.nix b/pkgs/applications/video/electronplayer/electronplayer.nix
+index 15f5b60a09a6..2e63ae0a0adc 100644
+--- a/pkgs/applications/video/electronplayer/electronplayer.nix
++++ b/pkgs/applications/video/electronplayer/electronplayer.nix
+@@ -2,21 +2,18 @@
  let
-   pname = "electron-mail";
-   version = "5.1.8";
--  name = "ElectronMail-${version}";
+   pname = "electronplayer";
+   version = "2.0.8";
+-  name = "${pname}-${version}";
  
+   #TODO: remove the -rc4 from the tag in the url when possible
    src = fetchurl {
-     url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
-     sha256 = "sha256-btqlxFrQUyb728i99IE65A9jwEFNvJ5b6zji0kwwATU=";
+-    url = "https://github.com/oscartbeaumont/ElectronPlayer/releases/download/v${version}-rc4/${name}.AppImage";
++    url = "https://github.com/oscartbeaumont/ElectronPlayer/releases/download/v${version}-rc4/${pname}-${version}.AppImage";
+     sha256 = "wAsmSFdbRPnYnDyWQSbtyj+GLJLN7ibksUE7cegfkhI=";
    };
  
--  appimageContents = appimageTools.extract { inherit name src; };
-+  appimageContents = appimageTools.extract { inherit pname version src; };
+-  appimageContents = appimageTools.extractType2 { inherit name src; };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
  in appimageTools.wrapType2 {
 -  inherit name src;
 +  inherit pname version src;
  
    extraInstallCommands = ''
 -    mv $out/bin/${name} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+-
+     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
      substituteInPlace $out/share/applications/${pname}.desktop \
-       --replace 'Exec=AppRun' 'Exec=${pname}'
+       --replace 'Exec=AppRun' 'Exec=ElectronPlayer'

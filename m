@@ -1,36 +1,15 @@
-From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_rgbds_0.6.1_=E2=86=92_0.7.0?=
-Date: Tue, 23 Jan 2024 18:32:58 +0000
-Message-ID: <283282@nixpkgs.nixlore.dev>
+Subject: Re: Rusticl broken: "GLIBC_2.38 not found"
+Date: Tue, 23 Jan 2024 18:42:03 +0000
+Message-ID: <283259.c1906698620@nixpkgs.nixlore.dev>
+In-Reply-To: <283259@nixpkgs.nixlore.dev>
+References: <283259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283282
-X-GitHub-Login: itsvic-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283259#issuecomment-1906698620
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: rgbds
-- Latest released version: 0.7.0
-
-- Current version on the unstable channel: 0.6.1
-- Current version on the stable/release channel: 0.6.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@meithecatte @matthewbauer
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/283282
+Aaaaah, the problem was that I tried running clinfo via `nix-shell -p clinfo`. The system is built with flakes, but nix-shell still uses the old channels that hadn't been updated in months. `sudo nix-channel --update` fixed it.

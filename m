@@ -1,140 +1,101 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] slurm: build and split out libpmi2
-Date: Tue, 23 Jan 2024 03:09:24 +0000
-Message-ID: <283071.patch.9a26abf0a5e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] openmpi: build with slurm's libpmi2 support
+Date: Tue, 23 Jan 2024 03:09:25 +0000
+Message-ID: <283071.patch.5d6dc3da8857@nixpkgs.nixlore.dev>
 In-Reply-To: <283071@nixpkgs.nixlore.dev>
 References: <283071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/9a26abf0a5e4c99b4615ac81695df707796d30b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/5d6dc3da885703afc8e7397aa260b2332ba0dae8
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes https://github.com/NixOS/nixpkgs/issues/280406
-
-(cherry picked from commit 3e987310efb88fa6e87eff2277800cd0cffee9c3)
+(cherry picked from commit c4e512f51da9f668870d994fa9c2200b8c135454)
 ---
- pkgs/servers/computing/slurm/default.nix | 80 ++++++++++++++++++++----
- 1 file changed, 68 insertions(+), 12 deletions(-)
+ .../development/libraries/openmpi/default.nix | 48 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 08fdbcebb016..47e4407f3f25 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -10,6 +10,7 @@
- # enable internal X11 support via libssh2
- , enableX11 ? true
- , enableGtk2 ? false, gtk2
-+, buildPackages
+diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+index a8bd8acacd59..1d0136b741f1 100644
+--- a/pkgs/development/libraries/openmpi/default.nix
++++ b/pkgs/development/libraries/openmpi/default.nix
+@@ -16,6 +16,10 @@
+ 
+ # Enable Fortran support
+ , fortranSupport ? true
++
++, withPmi ? "slurm"
++
++, slurm
  }:
  
  stdenv.mkDerivation rec {
-@@ -26,13 +27,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-dfCQKKw44bD5d7Sv7e40Qm3df9Mzz7WvmWf7SP8R1KQ=";
-   };
+@@ -41,6 +45,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "man" ];
  
--  outputs = [ "out" "dev" ];
--
--  patches = [
--    # increase string length to allow for full
--    # path of 'echo' in nix store
--    ./common-env-echo.patch
--  ];
-+  outputs = [ "out" "lib" "dev" "doc" ];
+   buildInputs = [ zlib ]
++    ++ lib.optionals (withPmi == "slurm") [ (lib.getLib slurm) ]
+     ++ lib.optionals stdenv.isLinux [ libnl numactl pmix ucx ucc ]
+     ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
+     ++ [ libevent hwloc ]
+@@ -51,21 +56,35 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
+     ++ lib.optionals fortranSupport [ gfortran ];
  
-   prePatch = ''
-     substituteInPlace src/common/env.c \
-@@ -49,12 +44,32 @@ stdenv.mkDerivation rec {
-         --replace '"/usr/bin/xauth"' '"${xorg.xauth}/bin/xauth"'
-   '');
- 
-+  patches = [
-+    # increase string length to allow for full
-+    # path of 'echo' in nix store
-+    ./common-env-echo.patch
-+  ];
+-  configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
+-    ++ lib.optional (!fortranSupport) "--disable-mpi-fortran"
+-    ++ lib.optionals stdenv.isLinux  [
++  configureFlags =
++    [
++      # UCX support is recommended to use with cuda for the most robust OpenMPI build
++      # https://github.com/openucx/ucx
++      # https://www.open-mpi.org/faq/?category=buildcuda
++      (lib.withFeature true "ucc")
++      (lib.withFeature true "ucx")
 +
-+  # Install the plugins into the same output as the binaries
-+  # when splitting libpmi2 out.
-+  postPatch = ''
-+    substituteInPlace src/common/Makefile.{am,in} \
-+      --replace \
-+        'default_plugin_path = \"$(pkglibdir)\"' \
-+        "default_plugin_path = \\\"''${!outputBin}/lib/slurm\\\""
-+  '';
++      (lib.enableFeature (!cudaSupport) "mca-dso")
++      (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
++      (lib.withFeatureAs cudaSupport "cuda-libdir" (lib.getLib cudaPackages.cuda_cudart))
++      (lib.enableFeature cudaSupport "dlopen")
++      (lib.enableFeature cudaSupport "mca-dso") # Consider specifying the list of "components"
 +
-   # nixos test fails to start slurmd with 'undefined symbol: slurm_job_preempt_mode'
-   # https://groups.google.com/forum/#!topic/slurm-devel/QHOajQ84_Es
-   # this doesn't fix tests completely at least makes slurmd to launch
-   hardeningDisable = [ "bindnow" ];
- 
--  nativeBuildInputs = [ pkg-config libtool python3 perl ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    libtool
-+    python3
-+    perl
-+  ];
-   buildInputs = [
-     curl python3 munge pam
-     libmysqlclient ncurses lz4 rdma-core
-@@ -83,12 +98,53 @@ stdenv.mkDerivation rec {
- 
- 
-   preConfigure = ''
--    patchShebangs ./doc/html/shtml2html.py
--    patchShebangs ./doc/man/man2html.py
-+   # We're going to move the internal libraries that cause cyclic dependencies to $out,
-+   # and only keep things like libpmi2 in $lib:
-+   export NIX_LDFLAGS="-rpath ''${!outputLib}/lib/slurm -rpath ''${!outputBin}/lib/slurm ''${NIX_LDFLAGS-}"
-+
-+    while IFS= read -r -d ''$'\0' path ; do
-+      patchShebangs "$path"
-+    done < <( find -print0 -iname '*.py' -or -iname '*.sh')
-   '';
- 
--  postInstall = ''
--    rm -f $out/lib/*.la $out/lib/slurm/*.la
-+  makeFlags = [
-+    # Build scripts reference /usr/lib/perl otherwise
-+    "perlpath=${lib.getExe buildPackages.perl}"
-+  ];
-+
-+  installTargets = [
-+    "install-recursive"
-+    "install-contrib" # libpmi2
-+    "PAM_DIR=${placeholder "out"}/lib/security"
-+  ];
-+
-+  # At the time of writing, the primary motivation for splitting out $lib is to
-+  # expose `libpmi2.so`, which we do. Several of the produced DSOs, however,
-+  # contain references to $out (the absolute paths to $out/bin/srun, the path
-+  # to $out/sbin, etc). These are cyclic references which Nix refuses to put in
-+  # the store, so we move them back to $out.
-+  outputBinReferences = [
-+    "lib/libpmi.so*"
-+    "lib/libslurm.so*"
-+    "lib/slurm/libslurmfull.so*"
-+    "lib/slurm/libslurm_pmi.so*"
-+    "lib/slurm/mpi_pmi2.so*"
-+  ];
-+
-+  # Note that the libtool (.la) files contain a ton of references, but we put
-+  # them in a separate output so they don't affect the $out's runtime closure
-+  # size
-+  preFixup = ''
-+    moveToOutput 'lib/slurm' "''${!outputBin}"
-+    while read -r -d' ' pattern || [[ -n "$pattern" ]] ; do
-+      echo "moveToOutput \"$pattern\" \"''${!outputBin}\"" >&2
-+      moveToOutput "$pattern" "''${!outputBin}"
-+    done <<< "$outputBinReferences"
-+
-+    moveToOutput '**/*.la' "''${!outputDev}"
-+
-+    moveToOutput share/doc/ "''${!outputDoc}"
-+    moveToOutput share/man/ "''${!outputMan}"
-   '';
++      (lib.withFeatureAs stdenv.isLinux "pmix" (lib.getDev pmix))
++      (lib.withFeatureAs stdenv.isLinux "pmix-libdir" "${lib.getLib pmix}/lib")
++    ]
++    ++ lib.optionals (!fortranSupport) [ "--disable-mpi-fortran" ]
++    ++ lib.optionals stdenv.isLinux [
+       "--with-libnl=${lib.getDev libnl}"
+-      "--with-pmix=${lib.getDev pmix}"
+-      "--with-pmix-libdir=${pmix}/lib"
+       "--enable-mpi-cxx"
+-    ] ++ lib.optional enableSGE "--with-sge"
+-    ++ lib.optional enablePrefix "--enable-mpirun-prefix-by-default"
+-    # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
+-    # https://github.com/openucx/ucx
+-    # https://www.open-mpi.org/faq/?category=buildcuda
+-    ++ lib.optionals cudaSupport [ "--with-cuda=${cudaPackages.cuda_cudart}" "--enable-dlopen" ]
+-    ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
+-    ;
++    ]
++    ++ lib.optionals enableSGE [ "--with-sge" ]
++    ++ lib.optionals (withPmi == "slurm") [ "--with-pmi=${lib.getDev slurm}" ]
++    ++ lib.optionals enablePrefix [ "--enable-mpirun-prefix-by-default" ]
++    ++ lib.optionals fabricSupport [
++      "--with-psm2=${lib.getDev libpsm2}"
++      "--with-libfabric=${lib.getDev libfabric}"
++    ];
  
    enableParallelBuilding = true;
+ 
+@@ -99,6 +118,9 @@ stdenv.mkDerivation rec {
+   };
+ 
+   meta = with lib; {
++    broken = let noneOf = builtins.all (x: !x) ; in noneOf [
++      (builtins.elem withPmi [ "slurm" ])
++    ];
+     homepage = "https://www.open-mpi.org/";
+     description = "Open source MPI-3 implementation";
+     longDescription = "The Open MPI Project is an open source MPI-3 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";

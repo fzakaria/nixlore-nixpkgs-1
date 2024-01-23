@@ -2,14 +2,14 @@ From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qt6 lrelease not found
 Date: Tue, 23 Jan 2024 17:25:55 +0000
-Message-ID: <283188.c1906564399@nixpkgs.nixlore.dev>
+Message-ID: <283188.closed.1706030755@nixpkgs.nixlore.dev>
 In-Reply-To: <283188@nixpkgs.nixlore.dev>
 References: <283188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188#issuecomment-1906564399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/214765
+Closed.

@@ -1,27 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] c-periphery: init at 2.4.2
-Date: Tue, 23 Jan 2024 13:45:36 +0000
-Message-ID: <282375.rc1463306220@nixpkgs.nixlore.dev>
-In-Reply-To: <282375.rc1460640196@nixpkgs.nixlore.dev>
-References: <282375@nixpkgs.nixlore.dev> <282375.rc1460640196@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 13:46:30 +0000
+Message-ID: <282375.c1906089218@nixpkgs.nixlore.dev>
+In-Reply-To: <282375@nixpkgs.nixlore.dev>
+References: <282375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282375#discussion_r1463306220
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282375#issuecomment-1906089218
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c-/c-periphery/package.nix b/pkgs/by-name/c-/c-periphery/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  postPatch = ''
-> +    substituteInPlace src/libperiphery.pc.in \
-> +      --replace '=''${prefix}/' '=' \
-> +      --replace '=''${exec_prefix}/' '='
-> +  '';
-> +
-> +  nativeBuildInputs = [ cmake ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Indeed, usually it's useful for dynamic libraries to reduce the size of a closure. But here we have static one.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3320

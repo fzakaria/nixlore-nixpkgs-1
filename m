@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 23 Jan 2024 13:00:56 +0000
-Message-ID: <275195.rc1463250362@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.rc1463038620@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.rc1463038620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.1
+Date: Tue, 23 Jan 2024 14:38:58 +0000
+Message-ID: <275284.c1906191851@nixpkgs.nixlore.dev>
+In-Reply-To: <275284@nixpkgs.nixlore.dev>
+References: <275284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1463250362
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275284#issuecomment-1906191851
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +    # TypeError: _FlakyPlugin._make_test_flaky() got an unexpected keyword argument 'reruns'
-> +    "test_parallel_env_transform_consistency"
-> +
-> +    # mujoco.FatalError: an OpenGL platform library has not been loaded into this process, this most likely means that a valid OpenGL context has not been created before mjr_makeContext was called
-> +    "test_vecenvs_env"
-> +
-> +    # ValueError: Can't write images with one color channel.
-> +    "test_log_video"
+It should be good to go! Thank you for the review.
 
-We are using `tensorboard==2.15.1` though.
+If it would happen that this particular CMake version create problems, there is 3.28.2 coming out in a few days. It has merged some regression fixes.

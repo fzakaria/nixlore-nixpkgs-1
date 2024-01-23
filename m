@@ -1,27 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libinput doesn't automatically get disabled when enabling synaptics in configuration.nix
-Date: Tue, 23 Jan 2024 08:37:09 +0000
-Message-ID: <283166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] lazymc: init at 0.2.10
+Date: Tue, 23 Jan 2024 08:37:37 +0000
+Message-ID: <283097.merged.1705999057@nixpkgs.nixlore.dev>
+In-Reply-To: <283097@nixpkgs.nixlore.dev>
+References: <283097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283166
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283097
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-
-A clear and concise description of what the bug is.
-in configuration.nix you can't declare "services.xserver.synaptics.enable = true" without also declaring "services.xserver.libinput.enable = false".
-
-**Expected behavior**
-
-I expected for nix to automatically turn off 
-
-**Additional context**
-
-I had libinput enabled in my configuration and was attempting to switch over to synaptics.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/283166
+Merged into release-23.11 as 025a1da5e44fd5d141ff1c2bb27791d7485def53.

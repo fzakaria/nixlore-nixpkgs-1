@@ -1,31 +1,30 @@
-From: "heijligen" <heijligen@users.noreply.github.com>
+From: "FalseDev" <FalseDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Move Ada packages into own namespace
-Date: Tue, 23 Jan 2024 09:16:56 +0000
-Message-ID: <283123.rc1462957973@nixpkgs.nixlore.dev>
-In-Reply-To: <283123.rc1462934799@nixpkgs.nixlore.dev>
-References: <283123@nixpkgs.nixlore.dev> <283123.rc1462934799@nixpkgs.nixlore.dev>
+Subject: Package request: obsidian-export
+Date: Tue, 23 Jan 2024 09:17:59 +0000
+Message-ID: <283164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123#discussion_r1462957973
-X-GitHub-Login: heijligen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283164
+X-GitHub-Login: FalseDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
-> @@ -1,29 +1,46 @@
-> [...]
-> +   };
-> +
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "gnatprove";
-> +
-> +  version = "fsf-${gnat_version}";
+**Project description**
 
-My intention was to have the branch name in the package name to make clear on which gcc version this gnatprove is based.
-For the last 3 versions (11.2, 12, 13) there where no additional commits later on that branch.
+**Metadata**
 
-What do you think of `gnatprove-fsf-13_12db22e854`? So including the short hash of that commit?
-Or `gnatprove-fsf-12_2022-05-25` with the date?
+* homepage URL: https://github.com/zoni/obsidian-export/
+* source URL: https://github.com/zoni/obsidian-export/
+* license: mit
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283164

@@ -1,24 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonobus: 1.7.0 -> 1.7.2
-Date: Tue, 23 Jan 2024 11:30:19 +0000
-Message-ID: <274919.rc1463133470@nixpkgs.nixlore.dev>
-In-Reply-To: <274919.rc1433628424@nixpkgs.nixlore.dev>
-References: <274919@nixpkgs.nixlore.dev> <274919.rc1433628424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumber: init at 2.5.2
+Date: Tue, 23 Jan 2024 17:22:37 +0000
+Message-ID: <274767.rc1463666660@nixpkgs.nixlore.dev>
+In-Reply-To: <274767.rc1434992922@nixpkgs.nixlore.dev>
+References: <274767@nixpkgs.nixlore.dev> <274767.rc1434992922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274919#discussion_r1463133470
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274767#discussion_r1463666660
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/sonobus/default.nix b/pkgs/applications/audio/sonobus/default.nix
-> @@ -56,6 +56,15 @@ stdenv.mkDerivation rec {
->      libXrandr
->    ];
->  
-> +  env.NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isLinux "-rpath ${lib.makeLibraryPath ([
+> diff --git a/pkgs/by-name/pl/plumber/package.nix b/pkgs/by-name/pl/plumber/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  preCheck = ''
+> +    export HOME="$(mktemp -d)"
+> +  '';
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/streamdal/plumber/options.VERSION=${version}"
 
-sorry for late reply,  I just tried and without NIX_LDFLAGS -rpath  sonobus doesn't even start for me.
-
-how about we make it use `finalAttrs.runtimeDependencies` ?
+I took this from the upstream Makefile. It also does not work there and I'm not sure why, tried some alternatives, i.e, just options.VERSION but also didn't work, though seems to me both should work just fine. :(

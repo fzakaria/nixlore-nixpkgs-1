@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] free42: 3.1.2 -> 3.1.3
-Date: Tue, 23 Jan 2024 11:10:05 +0000
-Message-ID: <283187.patch.714fe33c3c8f@nixpkgs.nixlore.dev>
-In-Reply-To: <283187@nixpkgs.nixlore.dev>
-References: <283187@nixpkgs.nixlore.dev>
+Subject: qt6 lrelease not found
+Date: Tue, 23 Jan 2024 11:13:44 +0000
+Message-ID: <283188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283187/commits/714fe33c3c8f397697ca68ef38b73240619f47c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/free42/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Building `mpc-qt` (see #280943) fails because `lrelease` cannot be found. The build systems expects it in `qtbase`, but it is provided by `qttools`.
 
-diff --git a/pkgs/by-name/fr/free42/package.nix b/pkgs/by-name/fr/free42/package.nix
-index 445b116a3aa4..6bb9d765b841 100644
---- a/pkgs/by-name/fr/free42/package.nix
-+++ b/pkgs/by-name/fr/free42/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "free42";
--  version = "3.1.2";
-+  version = "3.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "thomasokken";
-     repo = "free42";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v7Qi0ZRLXEoZqnbIiHTkvsftwMi9vUhgH7wOtHN84nU=";
-+    hash = "sha256-bOW5OyWaWblH2/2O3jNxaTjJEPZw86dTFJdexdlVLPs=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. checkout #280943
+2. build `mpc-qt`
+
+### Expected behavior
+A successful build of `mpc-qt`.
+
+### Notify maintainers
+@milahu
+@NickCao
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.git.56e9d11d2023`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283188

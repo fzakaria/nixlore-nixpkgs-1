@@ -1,17 +1,15 @@
-From: "ARelaxedScholar" <ARelaxedScholar@users.noreply.github.com>
+From: "nate-moo" <nate-moo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JACK applications can no longer connect to pipewire with JACK support
-Date: Mon, 22 Jan 2024 20:50:35 +0000
-Message-ID: <265128.c1904784373@nixpkgs.nixlore.dev>
-In-Reply-To: <265128@nixpkgs.nixlore.dev>
-References: <265128@nixpkgs.nixlore.dev>
+Subject: Re: `blender-hip` Cycles doesn't recognize GPU
+Date: Tue, 23 Jan 2024 04:12:26 +0000
+Message-ID: <265371.c1905261625@nixpkgs.nixlore.dev>
+In-Reply-To: <265371@nixpkgs.nixlore.dev>
+References: <265371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265128#issuecomment-1904784373
-X-GitHub-Login: ARelaxedScholar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265371#issuecomment-1905261625
+X-GitHub-Login: nate-moo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just noticed that this wasn't closed yet, this is to say I was able to reproduce the issue on gnome. Using pw-jack reaper worked for me as well.
-
-Not too sure how to fix it.
+I am still having this issue with kernel 6.6.8, and blender-hip package. I have checked rocminfo and it came up with the CPU and GPU. Blender crashes when launched through the terminal so I cant collect any crash logs that way.

@@ -1,41 +1,51 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] lxcfs: remove with lib
-Date: Tue, 23 Jan 2024 17:47:04 +0000
-Message-ID: <283269.patch.1e3b55c8d4bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] nixos/lxcfs: remove with lib
+Date: Tue, 23 Jan 2024 17:47:05 +0000
+Message-ID: <283269.patch.1ebb8ecc8a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <283269@nixpkgs.nixlore.dev>
 References: <283269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283269/commits/1e3b55c8d4bb369c91a67dc0290a93e1429f696d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283269/commits/1ebb8ecc8a9ca762649264d3dd643a30d5a4e7d0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/lxcfs/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ nixos/modules/virtualisation/lxcfs.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/lxcfs/default.nix b/pkgs/os-specific/linux/lxcfs/default.nix
-index 445d7cbd8f02..28777d36e6be 100644
---- a/pkgs/os-specific/linux/lxcfs/default.nix
-+++ b/pkgs/os-specific/linux/lxcfs/default.nix
-@@ -2,7 +2,6 @@
- , util-linux, makeWrapper
- , enableDebugBuild ? config.lxcfs.enableDebugBuild or false }:
+diff --git a/nixos/modules/virtualisation/lxcfs.nix b/nixos/modules/virtualisation/lxcfs.nix
+index cdef31ad5f79..b2eaec774a65 100644
+--- a/nixos/modules/virtualisation/lxcfs.nix
++++ b/nixos/modules/virtualisation/lxcfs.nix
+@@ -2,8 +2,6 @@
+ 
+ { config, lib, pkgs, ... }:
  
 -with lib;
- stdenv.mkDerivation rec {
-   pname = "lxcfs";
-   version = "4.0.12";
-@@ -48,8 +47,8 @@ stdenv.mkDerivation rec {
-     description = "FUSE filesystem for LXC";
-     homepage = "https://linuxcontainers.org/lxcfs";
-     changelog = "https://linuxcontainers.org/lxcfs/news/";
--    license = licenses.asl20;
--    platforms = platforms.linux;
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-     maintainers = lib.teams.lxc.members;
+-
+ let
+   cfg = config.virtualisation.lxc.lxcfs;
+ in {
+@@ -14,8 +12,8 @@ in {
+   ###### interface
+   options.virtualisation.lxc.lxcfs = {
+     enable =
+-      mkOption {
+-        type = types.bool;
++      lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = lib.mdDoc ''
+           This enables LXCFS, a FUSE filesystem for LXC.
+@@ -29,7 +27,7 @@ in {
    };
- }
+ 
+   ###### implementation
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.lxcfs = {
+       description = "FUSE filesystem for LXC";
+       wantedBy = [ "multi-user.target" ];

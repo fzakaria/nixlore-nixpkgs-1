@@ -1,73 +1,110 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speakersafetyd: init at 0.1.9
+Subject: [PATCH 1/1] mangayomi: init at 0.1.61
 Date: Tue, 23 Jan 2024 11:21:53 +0000
-Message-ID: <283192.patch.c08c7f5c9330@nixpkgs.nixlore.dev>
-In-Reply-To: <283192@nixpkgs.nixlore.dev>
-References: <283192@nixpkgs.nixlore.dev>
+Message-ID: <283193.patch.f94206f49d6e@nixpkgs.nixlore.dev>
+In-Reply-To: <283193@nixpkgs.nixlore.dev>
+References: <283193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283192/commits/c08c7f5c9330dbcd0ec7fe6edc4b5e2e43eb5c46
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283193/commits/f94206f49d6ecf56e00647fd62cab56174d549d2
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1cded2d081b615330348ca2171f519a8e082258a)
 ---
- pkgs/by-name/sp/speakersafetyd/package.nix | 47 ++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/sp/speakersafetyd/package.nix
+ pkgs/by-name/ma/mangayomi/package.nix | 85 +++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mangayomi/package.nix
 
-diff --git a/pkgs/by-name/sp/speakersafetyd/package.nix b/pkgs/by-name/sp/speakersafetyd/package.nix
+diff --git a/pkgs/by-name/ma/mangayomi/package.nix b/pkgs/by-name/ma/mangayomi/package.nix
 new file mode 100644
-index 000000000000..4351ae55176e
+index 000000000000..76387ab73f95
 --- /dev/null
-+++ b/pkgs/by-name/sp/speakersafetyd/package.nix
-@@ -0,0 +1,47 @@
-+{ stdenv
-+, lib
-+, rustPlatform
-+, fetchCrate
-+, pkg-config
-+, alsa-lib
-+, rust
++++ b/pkgs/by-name/ma/mangayomi/package.nix
+@@ -0,0 +1,85 @@
++{ lib
++, stdenv
++, fetchzip
++
++, autoPatchelfHook
++, copyDesktopItems
++, makeDesktopItem
++, makeWrapper
++, wrapGAppsHook
++
++, gtk3
++, webkitgtk_4_1
++, libsoup
++, mpv-unwrapped
++, xdg-user-dirs
++, gnome
 +}:
 +
-+rustPlatform.buildRustPackage rec {
-+  pname = "speakersafetyd";
-+  version = "0.1.9";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mangayomi";
++  version = "0.1.61";
 +
-+  src = fetchCrate {
-+    inherit pname version;
-+    hash = "sha256-I1fL1U4vqKxPS1t6vujMTdi/JAAOCcPkvUqv6FqkId4=";
++  src = fetchzip {
++    url = "https://github.com/kodjodevf/mangayomi/releases/download/v${finalAttrs.version}/Mangayomi-v${finalAttrs.version}-linux.zip";
++    hash = "sha256-BdbSiKWPajEYSWzK9dLS6AA8dW3bdnO6mEPVqD78HRE=";
++    stripRoot = false;
 +  };
-+  cargoHash = "sha256-Adwct+qFhUsOIao8XqNK2zcn13DBlQNA+X4aRFeIAXM=";
 +
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ alsa-lib ];
-+
-+  postPatch = ''
-+    substituteInPlace speakersafetyd.service --replace "/usr" "$out"
-+    substituteInPlace Makefile --replace "target/release" "target/${rust.lib.toRustTargetSpec stdenv.hostPlatform}/$cargoBuildType"
-+    # creating files in /var does not make sense in a nix package
-+    substituteInPlace Makefile --replace 'install -dDm0755 $(DESTDIR)/$(VARDIR)/lib/speakersafetyd/blackbox' ""
-+  '';
-+
-+  installFlags = [
-+    "BINDIR=$(out)/bin"
-+    "UNITDIR=$(out)/lib/systemd/system"
-+    "UDEVDIR=$(out)/lib/udev/rules.d"
-+    "SHAREDIR=$(out)/share"
-+    "TMPFILESDIR=$(out)/lib/tmpfiles.d"
++  nativeBuildInputs = [
++    autoPatchelfHook
++    copyDesktopItems
++    makeWrapper
 +  ];
 +
-+  dontCargoInstall = true;
++  buildInputs = [
++    gtk3
++    webkitgtk_4_1
++    libsoup
++    mpv-unwrapped
++  ];
 +
-+  meta = with lib; {
-+    description = "A userspace daemon written in Rust that implements an analogue of the Texas Instruments Smart Amp speaker protection model";
-+    homepage = "https://github.com/AsahiLinux/speakersafetyd";
-+    maintainers = with maintainers; [ yuka ];
-+    license = licenses.mit;
-+    platforms = platforms.linux;
++  desktopItems = [
++    (makeDesktopItem {
++      name = "mangayomi";
++      exec = "mangayomi %u";
++      icon = "mangayomi";
++      desktopName = "Mangayomi";
++      comment = finalAttrs.meta.description;
++      categories = [ "Utility" ];
++      terminal = false;
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/mangayomi
++    cp -r * $out/share/mangayomi
++
++    install -Dm644 data/flutter_assets/assets/app_icons/icon-red.png $out/share/pixmaps/mangayomi.png
++
++    makeWrapper $out/share/mangayomi/mangayomi $out/bin/mangayomi \
++        --prefix LD_LIBRARY_PATH : $out/share/mangayomi/lib \
++        --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs gnome.zenity ]}
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    patchelf $out/share/mangayomi/lib/libmedia_kit_{native_event_loop,video_plugin}.so \
++        --replace-needed libmpv.so.1 libmpv.so
++  '';
++
++  meta = {
++    changelog = "https://github.com/kodjodevf/mangayomi/releases/tag/v${finalAttrs.version}";
++    description = "Free and open source application for reading manga and watching anime";
++    downloadPage = "https://github.com/kodjodevf/mangayomi/releases";
++    homepage = "https://github.com/kodjodevf/mangayomi";
++    license = lib.licenses.asl20;
++    mainProgram = "mangayomi";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 +  };
-+}
++})

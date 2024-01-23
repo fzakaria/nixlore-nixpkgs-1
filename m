@@ -1,19 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent update causes VLC to segfault
-Date: Tue, 23 Jan 2024 09:54:23 +0000
-Message-ID: <283083.c1905686732@nixpkgs.nixlore.dev>
-In-Reply-To: <283083@nixpkgs.nixlore.dev>
-References: <283083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nginxModules.zstd: 0.1.0 -> 0.1.1
+Date: Tue, 23 Jan 2024 10:02:35 +0000
+Message-ID: <283174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283083#issuecomment-1905686732
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283174
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> zsh: segmentation fault (core dumped)  ./result/bin/cvlc
+Bot-based backport to `release-23.11`, triggered by a label in #271522.
 
-Can you check coredumpctl for more details?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Can you check if something like https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-429656641 applies to your system?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283174
+base-commit: 456adbe57eabf134b385055a82cda44e161bd8ac

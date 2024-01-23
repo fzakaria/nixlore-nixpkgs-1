@@ -1,51 +1,94 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitqlient: 1.5.0 -> 1.6.2
-Date: Tue, 23 Jan 2024 19:40:19 +0000
-Message-ID: <283292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitqlient: refactor to fetch submodules
+Date: Tue, 23 Jan 2024 19:40:20 +0000
+Message-ID: <283292.patch.00679f46fbd9@nixpkgs.nixlore.dev>
+In-Reply-To: <283292@nixpkgs.nixlore.dev>
+References: <283292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283292/commits/00679f46fbd90c6e46412551c7739dcdeb7c8ba1
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to version [1.6.2](https://github.com/francescmm/GitQlient/releases)
-
-Fixes https://github.com/NixOS/nixpkgs/issues/283267
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitqlient/default.nix  | 52 ++-----------------
+ 1 file changed, 5 insertions(+), 47 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283292
-base-commit: edcff388a08f24b62dd09a27e86eb0c4313eb798
+diff --git a/pkgs/applications/version-management/gitqlient/default.nix b/pkgs/applications/version-management/gitqlient/default.nix
+index 2c1ccb76dd73..2a24608a938d 100644
+--- a/pkgs/applications/version-management/gitqlient/default.nix
++++ b/pkgs/applications/version-management/gitqlient/default.nix
+@@ -6,52 +6,17 @@
+ , gitUpdater
+ }:
+ 
+-let
++mkDerivation rec {
+   pname = "gitqlient";
+   version = "1.5.0";
+ 
+-  main_src = fetchFromGitHub {
++  src = fetchFromGitHub {
+     owner = "francescmm";
+-    repo = pname;
++    repo = "gitqlient";
+     rev = "v${version}";
+-    sha256 = "sha256-Mq29HbmPABrRIJjWC5AAKIOKbGngeJdkZkWeJw8BFuw=";
+-  };
+-  aux_src = fetchFromGitHub rec {
+-    owner = "francescmm";
+-    repo = "AuxiliarCustomWidgets";
+-    rev = "835f538b4a79e4d6bb70eef37a32103e7b2a1fd1";
+-    sha256 = "sha256-b1gb/7UcLS6lI92dBfTenGXA064t4dZufs3S9lu/lQA=";
+-    name = repo;
+-  };
+-  qlogger_src = fetchFromGitHub rec {
+-    owner = "francescmm";
+-    repo = "QLogger";
+-    rev = "d1ed24e080521a239d5d5e2c2347fe211f0f3e4f";
+-    sha256 = "sha256-NVlFYmm7IIkf8LhQrAYXil9kH6DFq1XjOEHQiIWmER4=";
+-    name = repo;
+-  };
+-  qpinnabletab_src = fetchFromGitHub rec {
+-    owner = "francescmm";
+-    repo = "QPinnableTabWidget";
+-    rev = "cc937794e910d0452f0c07b4961c6014a7358831";
+-    sha256 = "sha256-2KzzBv/s2t665axeBxWrn8aCMQQArQLlUBOAlVhU+wE=";
+-    name = repo;
++    fetchSubmodules = true;
++    hash = "sha256-KUuJiuktiPi++W7QpccLqswFh5HaKmtf1WkXQGqWAH4=";
+   };
+-  git_src = fetchFromGitHub rec {
+-    owner = "francescmm";
+-    repo = "git";
+-    rev = "b62750f4da4b133faff49e6f53950d659b18c948";
+-    sha256 = "sha256-4FqA+kkHd0TqD6ZuB4CbJ+IhOtQG9uWN+qhSAT0dXGs=";
+-    name = repo;
+-  };
+-in
+-
+-mkDerivation rec {
+-  inherit pname version;
+-
+-  srcs = [ main_src aux_src qlogger_src qpinnabletab_src git_src ];
+-
+-  sourceRoot = main_src.name;
+ 
+   nativeBuildInputs = [
+     qmake
+@@ -61,13 +26,6 @@ mkDerivation rec {
+     qtwebengine
+   ];
+ 
+-  postUnpack = ''
+-    for dep in AuxiliarCustomWidgets QPinnableTabWidget QLogger git; do
+-      rmdir "${main_src.name}/src/$dep"
+-      ln -sf "../../$dep" "${main_src.name}/src/$dep"
+-    done
+-  '';
+-
+   qmakeFlags = [
+     "GitQlient.pro"
+   ];

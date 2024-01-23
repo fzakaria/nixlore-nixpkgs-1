@@ -1,598 +1,435 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins: update on 2024-01-26
-Date: Tue, 23 Jan 2024 11:15:49 +0000
-Message-ID: <283190.patch.f31fc97ba3cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.nvim-treesitter: update grammars
+Date: Tue, 23 Jan 2024 11:15:50 +0000
+Message-ID: <283190.patch.f1fb07eca83c@nixpkgs.nixlore.dev>
 In-Reply-To: <283190@nixpkgs.nixlore.dev>
 References: <283190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190/commits/f31fc97ba3cc25f03284719fabbd2b20b96c93f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190/commits/f1fb07eca83cbccb164a6475abc9e5d31f29073d
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/generated.nix         | 216 +++++++++---------
- 1 file changed, 108 insertions(+), 108 deletions(-)
+ .../vim/plugins/nvim-treesitter/generated.nix | 177 +++++++-----------
+ 1 file changed, 66 insertions(+), 111 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index bb898eea38f5..457760728ebc 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -29,12 +29,12 @@ final: prev:
- 
-   ChatGPT-nvim = buildVimPlugin {
-     pname = "ChatGPT.nvim";
--    version = "2024-01-19";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "jackMort";
-       repo = "ChatGPT.nvim";
--      rev = "5e8f9004ee88d6c02fe428031d3b598d5dfc7cf2";
--      sha256 = "126m8cwasm4c6rhc8gnslqh2q08fn6gsw2sk57jdiflrsvhl9vzc";
-+      rev = "4e34343cd01e796c235f5760e59f99a025711efa";
-+      sha256 = "1bpnb8w3bg2zv25pq3jmynz2zq9wa7a3dkicxnqcby0gp4850p3n";
-     };
-     meta.homepage = "https://github.com/jackMort/ChatGPT.nvim/";
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index 185681984e58..f8be6968a70a 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -95,12 +95,12 @@
    };
-@@ -185,12 +185,12 @@ final: prev:
- 
-   LeaderF = buildVimPlugin {
-     pname = "LeaderF";
--    version = "2024-01-19";
-+    version = "2024-01-26";
+   bash = buildGrammar {
+     language = "bash";
+-    version = "0.0.0+rev=f7239f6";
++    version = "0.0.0+rev=7331995";
      src = fetchFromGitHub {
-       owner = "Yggdroot";
-       repo = "LeaderF";
--      rev = "43e6c0467ef73107f9f6f02ac967dbc359a8d438";
--      sha256 = "1p1a9ppsw5f27qsqmr8wvnbamag8w9xbh4dmpwrfk96ap7flndjz";
-+      rev = "ed30de54a43ffa2e02b41b86efaa30b8ec8556ff";
-+      sha256 = "1zj19xz50xdvqlb8li45mdv1s7irxisckijx2r6xl79ykdm998jb";
+       owner = "tree-sitter";
+       repo = "tree-sitter-bash";
+-      rev = "f7239f638d3dc16762563a9027faeee518ce1bd9";
+-      hash = "sha256-+Mpks0FyQLl26TX63J6WhaAl/QDUR1k9wSUY5SFwL+w=";
++      rev = "7331995b19b8f8aba2d5e26deb51d2195c18bc94";
++      hash = "sha256-VP7rJfE/k8KV1XN1w5f0YKjCnDMYU1go/up0zj1mabM=";
      };
-     meta.homepage = "https://github.com/Yggdroot/LeaderF/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-bash";
    };
-@@ -305,12 +305,12 @@ final: prev:
- 
-   SchemaStore-nvim = buildVimPlugin {
-     pname = "SchemaStore.nvim";
--    version = "2024-01-24";
-+    version = "2024-01-26";
+@@ -172,12 +172,12 @@
+   };
+   c = buildGrammar {
+     language = "c";
+-    version = "0.0.0+rev=34f4c7e";
++    version = "0.0.0+rev=212a80f";
      src = fetchFromGitHub {
-       owner = "b0o";
-       repo = "SchemaStore.nvim";
--      rev = "0550c6d5754dd2a183efc9c238f5524b68860e21";
--      sha256 = "1hd1qnkjbl38k9ivzqxf3j74yyh1gd56r5nz7nmzf8b5yyjkc0ws";
-+      rev = "3de0cf898d0d771533ea7fb02a09a448bc10b1e5";
-+      sha256 = "1xb68qknfym3rwjkxc17l07cjv0yp9wjzh3p7hgi25rsnndf5cll";
+       owner = "tree-sitter";
+       repo = "tree-sitter-c";
+-      rev = "34f4c7e751f4d661be3e23682fe2631d6615141d";
+-      hash = "sha256-VqTe0teQalt35HG8b2RDPOEJyqgViqUf43MQKdhEcUM=";
++      rev = "212a80f86452bb1316324fa0db730cf52f29e05a";
++      hash = "sha256-Etl4s29YSOxiqPo4Z49N6zIYqNpIsdk/Qd0jR8jdvW4=";
      };
-     meta.homepage = "https://github.com/b0o/SchemaStore.nvim/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-c";
    };
-@@ -955,12 +955,12 @@ final: prev:
- 
-   barbar-nvim = buildVimPlugin {
-     pname = "barbar.nvim";
--    version = "2023-12-18";
-+    version = "2024-01-25";
+@@ -304,12 +304,12 @@
+   };
+   cpp = buildGrammar {
+     language = "cpp";
+-    version = "0.0.0+rev=3deebb6";
++    version = "0.0.0+rev=a714740";
      src = fetchFromGitHub {
-       owner = "romgrk";
-       repo = "barbar.nvim";
--      rev = "4ba9ac54f0c5d82131905160afff94172e3325e6";
--      sha256 = "0cfhcwb8w4h63dj3r1zi7ikqjs78isgvy2lgqw35k8camw4jlqkr";
-+      rev = "c3ab0dbfe143ffb89a245e5b530f5349d6bb64e1";
-+      sha256 = "11sxc50l7b0wd70xnqn0b91sc79rjrn4ga4gwgr7qvw4qciflgd7";
+       owner = "tree-sitter";
+       repo = "tree-sitter-cpp";
+-      rev = "3deebb663506a06e179e0dd739d2b23e158f4157";
+-      hash = "sha256-IN4svBz8TiDi6ADLEFgKfuY68GxIX5nG3nvtPRFt4Eo=";
++      rev = "a71474021410973b29bfe99440d57bcd750246b1";
++      hash = "sha256-UrQ48CoUMSHmlHzOMu22c9N4hxJtHL2ZYRabYjf5byA=";
      };
-     meta.homepage = "https://github.com/romgrk/barbar.nvim/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-cpp";
    };
-@@ -2071,12 +2071,12 @@ final: prev:
- 
-   codeium-vim = buildVimPlugin {
-     pname = "codeium.vim";
--    version = "2024-01-18";
-+    version = "2024-01-26";
+@@ -326,12 +326,12 @@
+   };
+   csv = buildGrammar {
+     language = "csv";
+-    version = "0.0.0+rev=cda48a5";
++    version = "0.0.0+rev=6c19574";
      src = fetchFromGitHub {
-       owner = "Exafunction";
-       repo = "codeium.vim";
--      rev = "a1c3d6b369a18514d656dac149de807becacbdf7";
--      sha256 = "1d1m30wrjm3s18672j97ypbky59mppn8af3vl0db7pf4c7bv2vbv";
-+      rev = "36721243b0e937217bd843fa21c5b285a7e68ae2";
-+      sha256 = "003rlqnwj6rq785h3s5h78znfsizi4kv4w98i4y22zwylk9prxas";
+       owner = "amaanq";
+       repo = "tree-sitter-csv";
+-      rev = "cda48a5e890b30619da5bc3ff55be1b1d3d08c8d";
+-      hash = "sha256-K4tOYdI68fXnWbvSat50FL/jDSb8f6gtZOhE6qKPLyg=";
++      rev = "6c1957405bd6f7751b050f61367f1094fab91444";
++      hash = "sha256-ISG+FgauEfuH5+uCxQWA1h9/HTaWR3eJcn+k2c51dYs=";
      };
-     meta.homepage = "https://github.com/Exafunction/codeium.vim/";
+     location = "csv";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-csv";
+@@ -383,12 +383,12 @@
    };
-@@ -2384,12 +2384,12 @@ final: prev:
- 
-   copilot-vim = buildVimPlugin {
-     pname = "copilot.vim";
--    version = "2024-01-23";
-+    version = "2024-01-25";
+   devicetree = buildGrammar {
+     language = "devicetree";
+-    version = "0.0.0+rev=6b53bfd";
++    version = "0.0.0+rev=53b4137";
      src = fetchFromGitHub {
-       owner = "github";
-       repo = "copilot.vim";
--      rev = "a8142d44602f1b3f7b5c03c52b55f8f5d3453bf0";
--      sha256 = "08s0n9fyndjkri4lnpdg8hin4ykibxdkl8v3fgpglr944vs7cpff";
-+      rev = "22fd9542e3c47552abab5e685fefd760e4f405b2";
-+      sha256 = "0zl2lhh3szlx39pcb67qmh1srj98ad1q8q53j158d81rbng42fdj";
+       owner = "joelspadin";
+       repo = "tree-sitter-devicetree";
+-      rev = "6b53bfdb20a54727bfe344aa40907351a298f75c";
+-      hash = "sha256-KaLaRfFFVNFrQmKv6G33r4H00hNkHvyTo4Aj9sBkW4s=";
++      rev = "53b4137bd37e726116ea918139767f982a1584d8";
++      hash = "sha256-eHH6PiOR1xlIYFY2OcnvVVQanfAuJMkbsvDy9Wjm80U=";
      };
-     meta.homepage = "https://github.com/github/copilot.vim/";
+     meta.homepage = "https://github.com/joelspadin/tree-sitter-devicetree";
    };
-@@ -2408,12 +2408,12 @@ final: prev:
- 
-   coq-thirdparty = buildVimPlugin {
-     pname = "coq.thirdparty";
--    version = "2024-01-12";
-+    version = "2024-01-26";
+@@ -414,17 +414,6 @@
+     };
+     meta.homepage = "https://github.com/the-mikedavis/tree-sitter-diff";
+   };
+-  disassembly = buildGrammar {
+-    language = "disassembly";
+-    version = "0.0.0+rev=0229c02";
+-    src = fetchFromGitHub {
+-      owner = "ColinKennedy";
+-      repo = "tree-sitter-disassembly";
+-      rev = "0229c0211dba909c5d45129ac784a3f4d49c243a";
+-      hash = "sha256-IM3HzOhJmbb334PZ8q+r2EMi5Bv/rLoy+llPN0aghr8=";
+-    };
+-    meta.homepage = "https://github.com/ColinKennedy/tree-sitter-disassembly";
+-  };
+   dockerfile = buildGrammar {
+     language = "dockerfile";
+     version = "0.0.0+rev=33e22c3";
+@@ -506,12 +495,12 @@
+   };
+   elixir = buildGrammar {
+     language = "elixir";
+-    version = "0.0.0+rev=511ea5e";
++    version = "0.0.0+rev=11426c5";
      src = fetchFromGitHub {
-       owner = "ms-jpq";
-       repo = "coq.thirdparty";
--      rev = "99393e405c28883e92e39ad6cdb41120ecfb6f32";
--      sha256 = "0jkim8sxi66ra1xdlhlz3b04jh0whrgs43wyw7hdckwjvmn354hp";
-+      rev = "fcccc6bc80a89b652736f97142da839cb4169ef8";
-+      sha256 = "1w1qzlsp53gqjcc952zm9914ssa1yc4hmc0zkm19ppqgvx3fv0ny";
+       owner = "elixir-lang";
+       repo = "tree-sitter-elixir";
+-      rev = "511ea5e0088779e4bdd76e12963ab9a5fe99983a";
+-      hash = "sha256-gF+bhfaN45KmGGhLa4i2K8LiBLxY8n5fw2m6kYzx5xo=";
++      rev = "11426c5fd20eef360d5ecaf10729191f6bc5d715";
++      hash = "sha256-/tfxskct2GByqFmmWJ4IZNREpNGvDqz2kbIyLRveGrs=";
      };
-     meta.homepage = "https://github.com/ms-jpq/coq.thirdparty/";
+     meta.homepage = "https://github.com/elixir-lang/tree-sitter-elixir";
    };
-@@ -2432,12 +2432,12 @@ final: prev:
- 
-   coq_nvim = buildVimPlugin {
-     pname = "coq_nvim";
--    version = "2024-01-03";
-+    version = "2024-01-26";
+@@ -748,12 +737,12 @@
+   };
+   gleam = buildGrammar {
+     language = "gleam";
+-    version = "0.0.0+rev=58b7cac";
++    version = "0.0.0+rev=62c5388";
      src = fetchFromGitHub {
-       owner = "ms-jpq";
-       repo = "coq_nvim";
--      rev = "4337cb19c7bd922fa9b374456470a753dc1618d4";
--      sha256 = "1a13hb39hmpk2pgq615b32kd94arj22rppags99dxg02vz9ngsp8";
-+      rev = "0e097feb18eca61068b8c4a5c6a4f45c04f47c24";
-+      sha256 = "06m7pb9j3axf598jchfcmh1gjxvx3l5vna0qsb6fgah3z099z9xd";
+       owner = "gleam-lang";
+       repo = "tree-sitter-gleam";
+-      rev = "58b7cac8fc14c92b0677c542610d8738c373fa81";
+-      hash = "sha256-VtuGsa8jKndxlyJKy9UHfZXvAgr63Q0iwceXKfEUAYE=";
++      rev = "62c5388a7badb4e29315690358267a76a734bf83";
++      hash = "sha256-Mxjifj5eIyw6rKPMAuhEt6bXTeHX2fDeJ1VaiZ70vgE=";
      };
-     meta.homepage = "https://github.com/ms-jpq/coq_nvim/";
+     meta.homepage = "https://github.com/gleam-lang/tree-sitter-gleam";
    };
-@@ -3070,12 +3070,12 @@ final: prev:
- 
-   dressing-nvim = buildVimPlugin {
-     pname = "dressing.nvim";
--    version = "2024-01-21";
-+    version = "2024-01-25";
+@@ -1001,12 +990,12 @@
+   };
+   html = buildGrammar {
+     language = "html";
+-    version = "0.0.0+rev=949b780";
++    version = "0.0.0+rev=d742025";
      src = fetchFromGitHub {
-       owner = "stevearc";
-       repo = "dressing.nvim";
--      rev = "42d767b04c50a6966c9633e3968bc65c0c2f2bfc";
--      sha256 = "0zd2wswd1x83qgs9d6bsh7k5nmdniqd4ba0x4w3qdndp27nafcz9";
-+      rev = "0e88293ce3459f4bb310125f3366304af6dc7990";
-+      sha256 = "1m7fjra1dp2s825wpzy9xk49mqq8bzm9zbid75jfnv2d4dmfbi9z";
+       owner = "tree-sitter";
+       repo = "tree-sitter-html";
+-      rev = "949b78051835564bca937565241e5e337d838502";
+-      hash = "sha256-njOFN1I+Ezg6N6v/FMPk0FKnlPnvfHijqISxex6fO40=";
++      rev = "d742025fa2d8e6100f134a6ea990443aa1f074b3";
++      hash = "sha256-ZpUruxwi9S+gUy/k0DkhDGWLc65XppUhD0NeVVItYg4=";
      };
-     meta.homepage = "https://github.com/stevearc/dressing.nvim/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-html";
    };
-@@ -3167,12 +3167,12 @@ final: prev:
- 
-   efmls-configs-nvim = buildVimPlugin {
-     pname = "efmls-configs-nvim";
--    version = "2024-01-10";
-+    version = "2024-01-26";
+@@ -1177,12 +1166,12 @@
+   };
+   kconfig = buildGrammar {
+     language = "kconfig";
+-    version = "0.0.0+rev=2ba709d";
++    version = "0.0.0+rev=aaba009";
      src = fetchFromGitHub {
-       owner = "creativenull";
-       repo = "efmls-configs-nvim";
--      rev = "5372981bc8785facefb51cd50cb0888d1129a291";
--      sha256 = "08d67vm14jqkvrds247wy81mhfvfki5vl3fg7lp8s6aafs1y576d";
-+      rev = "00f922e261519ffba7ea1c6a71adcb2319b093cb";
-+      sha256 = "1zfkimg9279r8n267cgzyq4fnrm236sh5rlckw6qg9f74v675zp5";
+       owner = "amaanq";
+       repo = "tree-sitter-kconfig";
+-      rev = "2ba709d40caa6c1f68b26e55ff7a53e343154cfd";
+-      hash = "sha256-36x4t+HPuj+QEmOetlE3JowaAXP6eUhvkx9pZduBWgA=";
++      rev = "aaba009ba9d7881f0f81742da588ae70b572316d";
++      hash = "sha256-yjw1fr4utQHIrP/CA4df2adhpm+xrkvobZ5ZF5tjjEI=";
      };
-     meta.homepage = "https://github.com/creativenull/efmls-configs-nvim/";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-kconfig";
    };
-@@ -3457,12 +3457,12 @@ final: prev:
- 
-   flatten-nvim = buildVimPlugin {
-     pname = "flatten.nvim";
--    version = "2024-01-22";
-+    version = "2024-01-25";
+@@ -1309,12 +1298,12 @@
+   };
+   luadoc = buildGrammar {
+     language = "luadoc";
+-    version = "0.0.0+rev=d82b430";
++    version = "0.0.0+rev=990926b";
      src = fetchFromGitHub {
-       owner = "willothy";
-       repo = "flatten.nvim";
--      rev = "a999f1abd8fa9f8e2447a65726f9f44288c26f3f";
--      sha256 = "1c3r5sqqkdbgb8y1gm0pqdjqyk5gp2x7p9905b5ic6kw451vs4vg";
-+      rev = "b6b9323a70c5b9d38438e80293092b53bf4b2b53";
-+      sha256 = "09c2v57dlkb0x9a0kdzkryxvlaw36ky6sl54r383j1kgc4hmz6h1";
+       owner = "amaanq";
+       repo = "tree-sitter-luadoc";
+-      rev = "d82b43018a6b22d70b264ed8713be1c4daf9b0e0";
+-      hash = "sha256-x1VyDzIAozcCBO6pukhwUjZ5JiZVq2+5CMWE2XXf6Fw=";
++      rev = "990926b13488a4bc0fc0804fc0f8400b5b0a1fb4";
++      hash = "sha256-LU8zF6gM8tlwfbdUy/tlg5ubhyFKUrwF/vU8NPXlOGQ=";
      };
-     meta.homepage = "https://github.com/willothy/flatten.nvim/";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-luadoc";
    };
-@@ -3685,12 +3685,12 @@ final: prev:
- 
-   fzf-lua = buildVimPlugin {
-     pname = "fzf-lua";
--    version = "2024-01-20";
-+    version = "2024-01-25";
+@@ -1331,12 +1320,12 @@
+   };
+   luau = buildGrammar {
+     language = "luau";
+-    version = "0.0.0+rev=e5f7a02";
++    version = "0.0.0+rev=6953cd4";
      src = fetchFromGitHub {
-       owner = "ibhagwan";
-       repo = "fzf-lua";
--      rev = "36195a230246fc44e8144ee0b454fc022ac5326b";
--      sha256 = "0v86khin5ac4x3w8sw9ffmg9nz7gqclycaxi5dpsm3r13imgkiym";
-+      rev = "91bae3b16142e8276f98ef557b8360e55b4a7b05";
-+      sha256 = "1xyyr9yrvw92f47k3sa6s0i9qh5rwp8b5vws78963xxc85gg3vv4";
+       owner = "amaanq";
+       repo = "tree-sitter-luau";
+-      rev = "e5f7a020967407f73959592decdb147bb5fc30bb";
+-      hash = "sha256-5Tnqt4PA3xX2Gk0CvlzVpWXI3OcqzsIJov4Kn0EWN+w=";
++      rev = "6953cd4fa5967c9aa3c769b4e4c7e69c904b9fa9";
++      hash = "sha256-QGJgbwDSgkiiE7yt6HHkGH2t3ZNoY1+0VieX7Ccn/Z4=";
      };
-     meta.homepage = "https://github.com/ibhagwan/fzf-lua/";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-luau";
    };
-@@ -3853,12 +3853,12 @@ final: prev:
- 
-   gitsigns-nvim = buildNeovimPlugin {
-     pname = "gitsigns.nvim";
--    version = "2024-01-23";
-+    version = "2024-01-25";
+@@ -1388,12 +1377,12 @@
+   };
+   matlab = buildGrammar {
+     language = "matlab";
+-    version = "0.0.0+rev=79d8b25";
++    version = "0.0.0+rev=6071891";
      src = fetchFromGitHub {
-       owner = "lewis6991";
-       repo = "gitsigns.nvim";
--      rev = "300a306da9973e81c2c06460f71fd7a079df1f36";
--      sha256 = "1vy1p2cgcmfwzgfd011pnvib2vp1zgwv2kp59xlb0v3jxl8rnsvj";
-+      rev = "0a2a93f687ec051292943a4d139366332ac93688";
-+      sha256 = "0ikagilg1n60vgdsphv3wy1krhcqwqsp0myp5l6j3whi0h1h2vhv";
+       owner = "acristoffers";
+       repo = "tree-sitter-matlab";
+-      rev = "79d8b25f57b48f83ae1333aff6723b83c9532e37";
+-      hash = "sha256-DCAMxQqWHM54yzNzF1FjaU0+vETbLhfSZXNq+62DzhE=";
++      rev = "6071891a8c39600203eba20513666cf93b4d650a";
++      hash = "sha256-H6eCCZtE1MbSpHyvdcVbG3piBijM499imiNDIhCoTJA=";
      };
-     meta.homepage = "https://github.com/lewis6991/gitsigns.nvim/";
+     meta.homepage = "https://github.com/acristoffers/tree-sitter-matlab";
    };
-@@ -4164,12 +4164,12 @@ final: prev:
- 
-   haskell-tools-nvim = buildNeovimPlugin {
-     pname = "haskell-tools.nvim";
--    version = "2024-01-21";
-+    version = "2024-01-25";
+@@ -1645,47 +1634,35 @@
+   };
+   perl = buildGrammar {
+     language = "perl";
+-    version = "0.0.0+rev=a30394f";
++    version = "0.0.0+rev=9c0cea7";
      src = fetchFromGitHub {
-       owner = "MrcJkb";
-       repo = "haskell-tools.nvim";
--      rev = "24f1ff1ac9f6ad71ba2535d491e6d21e700a6f8b";
--      sha256 = "0h7nijxgmwh75nmsim9bzx5qc0sawqj3v1iwzjkkqas05rmnjbjp";
-+      rev = "7cf1de7824d7fe39f83df83e49f20f721463625e";
-+      sha256 = "0yl2mpvd4iqlqspg6xc37phgz1m6c4i7vz5qyq0i170wz97f4r8m";
+       owner = "tree-sitter-perl";
+       repo = "tree-sitter-perl";
+-      rev = "a30394f61b607f48c841c6e085d5219f23872816";
+-      hash = "sha256-3aWBh5jKXUYXxOv+RKyEpwJVOoP7QuaRQZHw0yOy6tQ=";
++      rev = "9c0cea7720f65a5e832c4d924356d7793f519e36";
++      hash = "sha256-HRhUyt2PHP+NiYqoY8iTrO/9F5iZLv4pNYHA7ZjCZmE=";
      };
-     meta.homepage = "https://github.com/MrcJkb/haskell-tools.nvim/";
+     meta.homepage = "https://github.com/tree-sitter-perl/tree-sitter-perl";
    };
-@@ -4355,12 +4355,12 @@ final: prev:
- 
-   hover-nvim = buildVimPlugin {
-     pname = "hover.nvim";
--    version = "2024-01-24";
-+    version = "2024-01-26";
+   php = buildGrammar {
+     language = "php";
+-    version = "0.0.0+rev=dc8bd41";
++    version = "0.0.0+rev=b569a5f";
      src = fetchFromGitHub {
-       owner = "lewis6991";
-       repo = "hover.nvim";
--      rev = "060ea7f5a7b28be87689e2b3d940baf6efc2da04";
--      sha256 = "1ql2c34h294mmlwl44q3gd3a1v60iplvx9l9lyhzp8k5ddc8c4i0";
-+      rev = "4d04667cf3d6b22379e02ccef6a2fdc6e8837d56";
-+      sha256 = "066c7gjkgp9gj0kcg7vjik3sgzbfrbjm2j6fwcssh1vy9lgx12wk";
+       owner = "tree-sitter";
+       repo = "tree-sitter-php";
+-      rev = "dc8bd4150401f6c08591414f2a5480b7f2a874c8";
+-      hash = "sha256-gQGj6qKjyAie6RgHZl1nVUiELDyR+/iIzFMQQ/obus8=";
++      rev = "b569a5f2c0d592e67430520d1a0e1f765d83ceb0";
++      hash = "sha256-ScPFOsPVy5We1MePbf0fpyMlnqVad1dszj7uyCdi3Og=";
      };
-     meta.homepage = "https://github.com/lewis6991/hover.nvim/";
+     location = "php";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-php";
    };
-@@ -5532,12 +5532,12 @@ final: prev:
- 
-   mason-nvim = buildVimPlugin {
-     pname = "mason.nvim";
--    version = "2024-01-22";
-+    version = "2024-01-25";
+-  php_only = buildGrammar {
+-    language = "php_only";
+-    version = "0.0.0+rev=dc8bd41";
+-    src = fetchFromGitHub {
+-      owner = "tree-sitter";
+-      repo = "tree-sitter-php";
+-      rev = "dc8bd4150401f6c08591414f2a5480b7f2a874c8";
+-      hash = "sha256-gQGj6qKjyAie6RgHZl1nVUiELDyR+/iIzFMQQ/obus8=";
+-    };
+-    location = "php_only";
+-    meta.homepage = "https://github.com/tree-sitter/tree-sitter-php";
+-  };
+   phpdoc = buildGrammar {
+     language = "phpdoc";
+-    version = "0.0.0+rev=67db260";
++    version = "0.0.0+rev=915a527";
      src = fetchFromGitHub {
-       owner = "williamboman";
-       repo = "mason.nvim";
--      rev = "9c9416817c9f4e6f333c749327a1ed5355cfab61";
--      sha256 = "146p31z37kixchad2rrdndx6wmnfb354i34qhwwjc6xg5jqc1x9i";
-+      rev = "dcd0ea30ccfc7d47e879878d1270d6847a519181";
-+      sha256 = "0lc0vyzgg1c296lbdzzp489wz8hg8qaca24w2qqifcsprd7bfyj4";
+       owner = "claytonrcarter";
+       repo = "tree-sitter-phpdoc";
+-      rev = "67db260cf4e99a02283ae26b808d59b86d42dc0f";
+-      hash = "sha256-IMj5xL1SB1JYI0hweIq+kSXkoeWBqAzAu/35FO2xi+U=";
++      rev = "915a527d5aafa81b31acf67fab31b0ac6b6319c0";
++      hash = "sha256-DYNJ/i+VBuTOxuphJn4nklTLfV7GuNP1RCCuf5qAYR4=";
      };
-     meta.homepage = "https://github.com/williamboman/mason.nvim/";
+     meta.homepage = "https://github.com/claytonrcarter/tree-sitter-phpdoc";
    };
-@@ -5556,12 +5556,12 @@ final: prev:
- 
-   material-nvim = buildVimPlugin {
-     pname = "material.nvim";
--    version = "2024-01-22";
-+    version = "2024-01-25";
+@@ -1744,17 +1721,6 @@
+     };
+     meta.homepage = "https://github.com/amaanq/tree-sitter-pony";
+   };
+-  printf = buildGrammar {
+-    language = "printf";
+-    version = "0.0.0+rev=0469630";
+-    src = fetchFromGitHub {
+-      owner = "ObserverOfTime";
+-      repo = "tree-sitter-printf";
+-      rev = "04696305caceab64a78e3a749774718d87ba85a1";
+-      hash = "sha256-MWrKImt7+E4LYsrSMKIEifXmb6MeuiNxy3pt1DCCLBQ=";
+-    };
+-    meta.homepage = "https://github.com/ObserverOfTime/tree-sitter-printf";
+-  };
+   prisma = buildGrammar {
+     language = "prisma";
+     version = "0.0.0+rev=eca2596";
+@@ -1812,12 +1778,12 @@
+   };
+   psv = buildGrammar {
+     language = "psv";
+-    version = "0.0.0+rev=cda48a5";
++    version = "0.0.0+rev=6c19574";
      src = fetchFromGitHub {
-       owner = "marko-cerovac";
-       repo = "material.nvim";
--      rev = "7cf05c682044a528510cc41135d83f52e4356f15";
--      sha256 = "1y7906y3c88sxcy4fccjvigy5vmxxllr45c6kg8w55404jaavhvi";
-+      rev = "22a92aae1bba52cb8d34771e41e132ed0634bef5";
-+      sha256 = "1kasj3k48pwd66649x4p5xw62li699qlr6505ihp7w3a674pql93";
+       owner = "amaanq";
+       repo = "tree-sitter-csv";
+-      rev = "cda48a5e890b30619da5bc3ff55be1b1d3d08c8d";
+-      hash = "sha256-K4tOYdI68fXnWbvSat50FL/jDSb8f6gtZOhE6qKPLyg=";
++      rev = "6c1957405bd6f7751b050f61367f1094fab91444";
++      hash = "sha256-ISG+FgauEfuH5+uCxQWA1h9/HTaWR3eJcn+k2c51dYs=";
      };
-     meta.homepage = "https://github.com/marko-cerovac/material.nvim/";
+     location = "psv";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-csv";
+@@ -2066,23 +2032,23 @@
    };
-@@ -5736,12 +5736,12 @@ final: prev:
- 
-   monokai-pro-nvim = buildVimPlugin {
-     pname = "monokai-pro.nvim";
--    version = "2024-01-23";
-+    version = "2024-01-26";
+   rust = buildGrammar {
+     language = "rust";
+-    version = "0.0.0+rev=e0e8b6d";
++    version = "0.0.0+rev=79456e6";
      src = fetchFromGitHub {
-       owner = "loctvl842";
-       repo = "monokai-pro.nvim";
--      rev = "c2fe71f5b47ff5042053dc74cf8a849d662f2275";
--      sha256 = "00p0y008w07c5yd3aqczxiidl0x269fsblg3lnjd4xxshjhpdsp9";
-+      rev = "f3200bf058202089315c09a5060f386fe8ce94e9";
-+      sha256 = "0314vv2jwhj2gb039jkp7hv3qy6v6c98jm4gprl686cqbfpw76qb";
+       owner = "tree-sitter";
+       repo = "tree-sitter-rust";
+-      rev = "e0e8b6de6e4aa354749c794f5f36a906dcccda74";
+-      hash = "sha256-egTxBuliboYbl+5N6Jdt960EMLByVmLqSmQLps3rEok=";
++      rev = "79456e6080f50fc1ca7c21845794308fa5d35a51";
++      hash = "sha256-57CuGp7gP+AVYIR3HbMXnmmSAbtlpWrOHRYpMbmWfds=";
      };
-     meta.homepage = "https://github.com/loctvl842/monokai-pro.nvim/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-rust";
    };
-@@ -6060,12 +6060,12 @@ final: prev:
- 
-   neoconf-nvim = buildVimPlugin {
-     pname = "neoconf.nvim";
--    version = "2024-01-22";
-+    version = "2024-01-26";
+   scala = buildGrammar {
+     language = "scala";
+-    version = "0.0.0+rev=45b5ba0";
++    version = "0.0.0+rev=0c63ada";
      src = fetchFromGitHub {
-       owner = "folke";
-       repo = "neoconf.nvim";
--      rev = "cfc29315288515849aa54c05828d49f01f033b66";
--      sha256 = "0h642cscysznr4rxzch4kq99l7f2kgdxyiibws844w1wsail1zqx";
-+      rev = "bf04719b3b25ba5f6a059c0a10ee67e5996bdc4c";
-+      sha256 = "04gb0vjqg9i16v06k9709c0znj0il884mnl3s7b9j00gc0srpdg6";
+       owner = "tree-sitter";
+       repo = "tree-sitter-scala";
+-      rev = "45b5ba0e749a8477a8fd2666f082f352859bdc3c";
+-      hash = "sha256-tH2STGmCaVHDL4fOh8whPmiHbwKu8ZxjS4wDt+qVjjs=";
++      rev = "0c63ada18d34ac83eec6c7a2fba9a47e65cda48a";
++      hash = "sha256-Ii2XCz4Vo467r6nOkO5pWoO004aqwl5TRlOsT3ONDs0=";
      };
-     meta.homepage = "https://github.com/folke/neoconf.nvim/";
+     meta.homepage = "https://github.com/tree-sitter/tree-sitter-scala";
    };
-@@ -6084,12 +6084,12 @@ final: prev:
- 
-   neodev-nvim = buildVimPlugin {
-     pname = "neodev.nvim";
--    version = "2024-01-25";
-+    version = "2024-01-26";
+@@ -2322,12 +2288,12 @@
+   };
+   swift = buildGrammar {
+     language = "swift";
+-    version = "0.0.0+rev=1c58633";
++    version = "0.0.0+rev=f1a48a3";
      src = fetchFromGitHub {
-       owner = "folke";
-       repo = "neodev.nvim";
--      rev = "3408a4daeca5ff8f41cb2c668b6d8fcc665f793a";
--      sha256 = "18rgw2jlwyyc586ajrrkhgj6ddnz784ijjxjk73007icdsychyh6";
-+      rev = "64b2a51b02c6f2ae177c745e4d8bc801a339fe09";
-+      sha256 = "1m13w64h0nglkf368wm9wdln7w5fvvz0x8c718lwyfskrmsij6q5";
+       owner = "alex-pinkus";
+       repo = "tree-sitter-swift";
+-      rev = "1c586339fb00014b23d6933f2cc32b588a226f3b";
+-      hash = "sha256-bFJfPIc8H133yASZe9chgtJEBuNQ7oWm6/6Yu6jWwhI=";
++      rev = "f1a48a33a7ceaf8817f7a340ea4ef1b549ffa176";
++      hash = "sha256-koMsIPFCvmJ/zIPOcv/ZSyXQSBjbFhGBq8r3IXCPWdQ=";
      };
-     meta.homepage = "https://github.com/folke/neodev.nvim/";
+     generate = true;
+     meta.homepage = "https://github.com/alex-pinkus/tree-sitter-swift";
+@@ -2390,12 +2356,12 @@
    };
-@@ -6425,8 +6425,8 @@ final: prev:
+   templ = buildGrammar {
+     language = "templ";
+-    version = "0.0.0+rev=a3ef3d8";
++    version = "0.0.0+rev=c3baaab";
      src = fetchFromGitHub {
-       owner = "rouge8";
-       repo = "neotest-rust";
--      rev = "d945ccc5041ff02b86313cc5d02affd39f8e1c3f";
--      sha256 = "00194ldhg9m2w5mr0wzcvz7d7icjb2ym0plqzhh4yga0iipqsdvb";
-+      rev = "392b54e18174b8c69eba779f94a9fd0b318d383e";
-+      sha256 = "1sg41hfgrjc0nc1qn4rddgipq1s5gdnc1i5i4wijkjvyd7cw5nhy";
+       owner = "vrischmann";
+       repo = "tree-sitter-templ";
+-      rev = "a3ef3d8e73515b196d30adf9ee5115f057f7a2c6";
+-      hash = "sha256-henVqdcvCURqjiueaipB2YVLhh3gbVqFiLMfvGS3t6M=";
++      rev = "c3baaab33f1f1032eedd3613cd932284975bd21f";
++      hash = "sha256-7YMHGcDR4Wd2FolFnh2fZ3M65L5E5BLAoJyMuRsh7Uo=";
      };
-     meta.homepage = "https://github.com/rouge8/neotest-rust/";
+     meta.homepage = "https://github.com/vrischmann/tree-sitter-templ";
    };
-@@ -6613,12 +6613,12 @@ final: prev:
- 
-   nightfox-nvim = buildVimPlugin {
-     pname = "nightfox.nvim";
--    version = "2024-01-24";
-+    version = "2024-01-26";
+@@ -2479,12 +2445,12 @@
+   };
+   tsv = buildGrammar {
+     language = "tsv";
+-    version = "0.0.0+rev=cda48a5";
++    version = "0.0.0+rev=6c19574";
      src = fetchFromGitHub {
-       owner = "EdenEast";
-       repo = "nightfox.nvim";
--      rev = "7e9487875dc5f69a2fd6f60d3a3ef4fb457b57c1";
--      sha256 = "0yzx95mkgq37hylc9ksca7bds0ny06x8hphin28k4pnwi0vqcf3s";
-+      rev = "9aef9ff0e41c43fe9d9dbb3cd5f1ce20e0d18cfa";
-+      sha256 = "1dhpfvqjn8hrz4iw60zxl7m7m6f7k3dd28mclk15gqw4ryqrilc9";
+       owner = "amaanq";
+       repo = "tree-sitter-csv";
+-      rev = "cda48a5e890b30619da5bc3ff55be1b1d3d08c8d";
+-      hash = "sha256-K4tOYdI68fXnWbvSat50FL/jDSb8f6gtZOhE6qKPLyg=";
++      rev = "6c1957405bd6f7751b050f61367f1094fab91444";
++      hash = "sha256-ISG+FgauEfuH5+uCxQWA1h9/HTaWR3eJcn+k2c51dYs=";
      };
-     meta.homepage = "https://github.com/EdenEast/nightfox.nvim/";
+     location = "tsv";
+     meta.homepage = "https://github.com/amaanq/tree-sitter-csv";
+@@ -2704,12 +2670,12 @@
    };
-@@ -7608,12 +7608,12 @@ final: prev:
- 
-   nvim-spectre = buildVimPlugin {
-     pname = "nvim-spectre";
--    version = "2023-12-20";
-+    version = "2024-01-26";
+   wing = buildGrammar {
+     language = "wing";
+-    version = "0.0.0+rev=9c3a40d";
++    version = "0.0.0+rev=ee58533";
      src = fetchFromGitHub {
-       owner = "nvim-pack";
-       repo = "nvim-spectre";
--      rev = "d8906855f1949ac97b1e77aaf8d3fe12ed158ddc";
--      sha256 = "1kmw61gli562d4r4vsf2fpxa09pi6a0brcdzly02n7xcan4l7bc4";
-+      rev = "d958cc3ea8b3fb2f0922dff6177630a40751a3a9";
-+      sha256 = "04h19s1hn042jspxrcmyyj48nr753rc03dgrjdzh1jglhwhm49sf";
+       owner = "winglang";
+       repo = "wing";
+-      rev = "9c3a40d7e51c2963b19d1f7614f9b551cad66bb6";
+-      hash = "sha256-4L6vx4MHTuTx/5DKKWSVRygCRHI/y9YYbMs/ejAjZXw=";
++      rev = "ee58533169c654b8d7fd47fde01241e528674d8a";
++      hash = "sha256-HhOWVBM4SNHgN48wgWARBo6Rd3T9Y1DC91gVm1EzvUo=";
      };
-     meta.homepage = "https://github.com/nvim-pack/nvim-spectre/";
-   };
-@@ -7692,24 +7692,24 @@ final: prev:
- 
-   nvim-treesitter = buildVimPlugin {
-     pname = "nvim-treesitter";
--    version = "2024-01-25";
-+    version = "2024-01-19";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter";
--      rev = "cc908cfcd7258b2e5c1a9c583e2f3feda0caf23b";
--      sha256 = "0xp9gfcdpxbxf09s449w5dxpkbw5hin6fxzb67kfz18k7fhnwfrw";
-+      rev = "f197a15b0d1e8d555263af20add51450e5aaa1f0";
-+      sha256 = "0n18i41mgaw54b5y2j7lrqsc9hfhdl1rl0hx9jcy1028sa5a436c";
+     location = "libs/tree-sitter-wing";
+     generate = true;
+@@ -2771,17 +2737,6 @@
      };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter/";
+     meta.homepage = "https://github.com/Philipp-M/tree-sitter-yuck";
    };
- 
-   nvim-treesitter-context = buildVimPlugin {
-     pname = "nvim-treesitter-context";
--    version = "2024-01-24";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "nvim-treesitter";
-       repo = "nvim-treesitter-context";
--      rev = "2972717355a18d5599e9162f48d6e3e584068bf9";
--      sha256 = "136yqfbgcjzy0k99h5zjrfdkcy5xpdqwdkvvc6x0ff4sw4mq0kgj";
-+      rev = "9c06b115abc57c99cf0aa81dc29490f5001f57a1";
-+      sha256 = "138f5pgl2llmngj7z1nz8r7zv724dmmygw0jqyz2f8ql55g966a2";
-     };
-     meta.homepage = "https://github.com/nvim-treesitter/nvim-treesitter-context/";
-   };
-@@ -7908,12 +7908,12 @@ final: prev:
- 
-   obsidian-nvim = buildVimPlugin {
-     pname = "obsidian.nvim";
--    version = "2024-01-25";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "epwalsh";
-       repo = "obsidian.nvim";
--      rev = "5f469faab7bebc1ee30942eeebfdfdcbd7f2b411";
--      sha256 = "1abrd8zs1cmdw08m3vxlc6j2ay7kvchl53zx052lqps07is3b6ny";
-+      rev = "194f9fc798ac0f73dbac2e83fc3d5c99b8f70e78";
-+      sha256 = "1zvnbqxlwc0k80m6rwqlimj8cs74nh15zfingcslybvz5zw3fpcf";
-     };
-     meta.homepage = "https://github.com/epwalsh/obsidian.nvim/";
-   };
-@@ -8029,12 +8029,12 @@ final: prev:
- 
-   onedarkpro-nvim = buildVimPlugin {
-     pname = "onedarkpro.nvim";
--    version = "2024-01-24";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "onedarkpro.nvim";
--      rev = "e39ebd1d8062acd11b2bc0cfef8ce6d88d26c4f9";
--      sha256 = "1vaafhvfzcg1g2llb1swazfjy24safc57lkyxd6f0cdh0hxiykx6";
-+      rev = "734ac0315d1c7b9cb7f3b0dbf0eae525dcab47f0";
-+      sha256 = "1x5jnh89xqfq1gpisxshg8h8rk7gm2vj89y4w0a2ydidl4bs2r47";
-     };
-     meta.homepage = "https://github.com/olimorris/onedarkpro.nvim/";
-   };
-@@ -8113,12 +8113,12 @@ final: prev:
- 
-   orgmode = buildVimPlugin {
-     pname = "orgmode";
--    version = "2024-01-24";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "nvim-orgmode";
-       repo = "orgmode";
--      rev = "bd2a65179c814b40ca3073a282507a6a4f2355c1";
--      sha256 = "0biqfp0azb2y66zvqlp8y037c4raxhlnwvn89vdpp26d6isyzf93";
-+      rev = "ab045e3084d5987e8939d25d69b09baaf762278c";
-+      sha256 = "1qa5zfgbkm3kaz2v4r8m0vi6w4d9mfzn5ph3m6cwxgj9p7f0il1k";
-     };
-     meta.homepage = "https://github.com/nvim-orgmode/orgmode/";
-   };
-@@ -8715,12 +8715,12 @@ final: prev:
- 
-   refactoring-nvim = buildVimPlugin {
-     pname = "refactoring.nvim";
--    version = "2024-01-22";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "theprimeagen";
-       repo = "refactoring.nvim";
--      rev = "f4546284059f7dc01f65be93d03f6c850fd2aba1";
--      sha256 = "190438nnqw9nra3vrrpcfw2nib3s2jzld6iyd1kniarlggid4fwd";
-+      rev = "7922030464c65a59718b164a0f4ca49bc70c3d1d";
-+      sha256 = "1yhvnsj3i6sd3hmrjmps9nkbi9yhpmlqgnbh1qhrwm9d5kx58ii2";
-     };
-     meta.homepage = "https://github.com/theprimeagen/refactoring.nvim/";
-   };
-@@ -8775,12 +8775,12 @@ final: prev:
- 
-   rest-nvim = buildNeovimPlugin {
-     pname = "rest.nvim";
--    version = "2024-01-24";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "rest-nvim";
-       repo = "rest.nvim";
--      rev = "3035cab370f806651704d5af5d18cbf0b0be0840";
--      sha256 = "0v04cc7mgzk7l8dznjqx7vaghh66c2x32zy0kjvwhyb64n07zwxv";
-+      rev = "2d7bd3d398940ce2692941e6cd052c072207b9f9";
-+      sha256 = "1bqqql4s2i69zg18w67qgpc4jyvsfia0sncvfq6y8sp91r95h60d";
-     };
-     meta.homepage = "https://github.com/rest-nvim/rest.nvim/";
-   };
-@@ -8899,8 +8899,8 @@ final: prev:
-     src = fetchFromGitHub {
-       owner = "mrcjkb";
-       repo = "rustaceanvim";
--      rev = "87fc16de1360cda02470824a17e0073967bf29f1";
--      sha256 = "0j3kysif91m3dldk5fwh8r4qxsakr6yk1q6iyi9wajnqdkgxkzcy";
-+      rev = "961bab3bfed68b2910be8ef98ad889a3c0cc72e0";
-+      sha256 = "09wn3r887riy9n80gbbkika4mngd1hmykbridhq6rmbhscmns2ff";
-     };
-     meta.homepage = "https://github.com/mrcjkb/rustaceanvim/";
-   };
-@@ -10583,12 +10583,12 @@ final: prev:
- 
-   unison = buildVimPlugin {
-     pname = "unison";
--    version = "2024-01-24";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "unisonweb";
-       repo = "unison";
--      rev = "2ab2ef5142b390e99b2280a4b45b24295f58169f";
--      sha256 = "1si3aixiwbb80wwdqx5i51h4sqsvvd75bnc0kv6sijc04gl10fj7";
-+      rev = "750e35c1225eb827c1ba68becd9fcef15748d075";
-+      sha256 = "1dm8zmscxajhyc96c96ds3z5cr82dsyrgp3vandcqawh1b79g0c1";
-     };
-     meta.homepage = "https://github.com/unisonweb/unison/";
-   };
-@@ -12768,12 +12768,12 @@ final: prev:
- 
-   vim-illuminate = buildVimPlugin {
-     pname = "vim-illuminate";
--    version = "2023-10-06";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "RRethy";
-       repo = "vim-illuminate";
--      rev = "3bd2ab64b5d63b29e05691e624927e5ebbf0fb86";
--      sha256 = "0x3li63dijw9z4imbajpxbrclw32649810bsnx5cawrqgbc7kl99";
-+      rev = "97c1265ff0b67064b6cfdc15bafc50202a537ae2";
-+      sha256 = "1lx67qjzdcz6nslkr52xprsvb01b62wn7x965a2kkklgzwb6xjzj";
-     };
-     meta.homepage = "https://github.com/RRethy/vim-illuminate/";
-   };
-@@ -13037,8 +13037,8 @@ final: prev:
-     src = fetchFromGitHub {
-       owner = "NoahTheDuke";
-       repo = "vim-just";
--      rev = "6d95cd79c40d82d26f2ca887494d01e8a7e90d6e";
--      sha256 = "06sx968r78nx7nmlrh8m9f45l0wpq251p7097r7ygxjn3da3l5rq";
-+      rev = "2759080411bd6587ee249468ddb93b9ef1baae42";
-+      sha256 = "0x7qyr082jr790fabm1l9j04yghv7a0zfbk3b9wag97zpr52ahwn";
-     };
-     meta.homepage = "https://github.com/NoahTheDuke/vim-just/";
-   };
-@@ -14606,12 +14606,12 @@ final: prev:
- 
-   vim-slime = buildVimPlugin {
-     pname = "vim-slime";
--    version = "2024-01-25";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "jpalardy";
-       repo = "vim-slime";
--      rev = "4174e7505019c37f754af0717b2c8b75a80193f2";
--      sha256 = "1zfjy48s4w2b7sjpgb97sy7blwbf3d91z51id4pnzdi23dzcs5g0";
-+      rev = "d9e81b40cd78d8bf7e0c4542fe7182eb802b4ecd";
-+      sha256 = "1n1m6llxckc8hq8j7j18axsmdd9si0px0z9fxfhwwha8p4jzdys7";
-     };
-     meta.homepage = "https://github.com/jpalardy/vim-slime/";
-   };
-@@ -16229,12 +16229,12 @@ final: prev:
- 
-   catppuccin-nvim = buildVimPlugin {
-     pname = "catppuccin-nvim";
--    version = "2024-01-23";
-+    version = "2024-01-26";
-     src = fetchFromGitHub {
-       owner = "catppuccin";
-       repo = "nvim";
--      rev = "bc1f2151f23227ba02ac203c2c59ad693352a741";
--      sha256 = "0qs9s2qc3xmam66ix6blg1n4wfx6847i2ls824a75a5xr73yx15x";
-+      rev = "afab7ec2a79c7127627dede79c0018b6e45663d0";
-+      sha256 = "0i51fyjndwn6dgf00di0ay5qvyg2ily3598sx45f9yya3i6gdgbf";
-     };
-     meta.homepage = "https://github.com/catppuccin/nvim/";
-   };
-@@ -16265,12 +16265,12 @@ final: prev:
- 
-   embark-vim = buildVimPlugin {
-     pname = "embark-vim";
--    version = "2024-01-14";
-+    version = "2024-01-25";
-     src = fetchFromGitHub {
-       owner = "embark-theme";
-       repo = "vim";
--      rev = "54dd8727a871421530bb07f3629dadab24b02183";
--      sha256 = "0qxskx7lvf91zg7fr32j5vm6v4vf1r51zq9flsdx6fvvlmaqbkry";
-+      rev = "b6ae3f52c17ebf67d60d58da52e26786d304fe07";
-+      sha256 = "1s65szqxcnghm1mcqislx5qch2irzpykbmy5dvsv4b6r28zi526j";
-     };
-     meta.homepage = "https://github.com/embark-theme/vim/";
-   };
+-  zathurarc = buildGrammar {
+-    language = "zathurarc";
+-    version = "0.0.0+rev=b47016d";
+-    src = fetchFromGitHub {
+-      owner = "Freed-Wu";
+-      repo = "tree-sitter-zathurarc";
+-      rev = "b47016df5688ef91ad4532138b6210c7944d6483";
+-      hash = "sha256-Na0Z8mRdXYwAnw3wyc978aoQjF/m49IYsnQx3AG8kOc=";
+-    };
+-    meta.homepage = "https://github.com/Freed-Wu/tree-sitter-zathurarc";
+-  };
+   zig = buildGrammar {
+     language = "zig";
+     version = "0.0.0+rev=0d08703";

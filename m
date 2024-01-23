@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ct/tasks.nix: revert migration hack, invoke lib/tests/release.nix from single CT entry point
-Date: Tue, 23 Jan 2024 05:17:27 +0000
-Message-ID: <271819.closed.1705987047@nixpkgs.nixlore.dev>
-In-Reply-To: <271819@nixpkgs.nixlore.dev>
-References: <271819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.27.9
+Date: Tue, 23 Jan 2024 09:51:36 +0000
+Message-ID: <271629.r1838328660@nixpkgs.nixlore.dev>
+In-Reply-To: <271629@nixpkgs.nixlore.dev>
+References: <271629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271819
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271629#pullrequestreview-1838328660
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

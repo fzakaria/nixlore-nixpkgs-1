@@ -1,29 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
-Date: Tue, 23 Jan 2024 15:40:55 +0000
-Message-ID: <282034.rc1463487395@nixpkgs.nixlore.dev>
-In-Reply-To: <282034.rc1463326775@nixpkgs.nixlore.dev>
-References: <282034@nixpkgs.nixlore.dev> <282034.rc1463326775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
+Date: Tue, 23 Jan 2024 15:44:48 +0000
+Message-ID: <281858.rc1463493322@nixpkgs.nixlore.dev>
+In-Reply-To: <281858.rc1462147185@nixpkgs.nixlore.dev>
+References: <281858@nixpkgs.nixlore.dev> <281858.rc1462147185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#discussion_r1463487395
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#discussion_r1463493322
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-> @@ -46,6 +52,26 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -166,7 +169,74 @@ let
 > [...]
-> +  '';
-> +
-> +  postFixup = ''
-> +    # The build info (parameters to ./configure) are hardcoded
-> +    # into the library. This clears all references to $dev/include.
-> +    remove-references-to -t $dev $(readlink -f $out/lib/libpmix.so)
-> +
-> +    # Fix compiler to the one pmix was built with
+> +        let
+> +          cryptographySrc = fetchPypi {
+> +            inherit (old) pname;
+> +            version = cryptographyOverrideVersion;
+> +            hash = "sha256-KAPy+LHpX2FEGZJsfm9V2CivxhTKXtYVQ4d65mjMNHI=";
+> +          };
+> +        in
+> +        {
 
-This is the same logic as in openmpi, which was introduced here: https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059427.
-The original just says "gcc", which would work in most cases. However, fixing the compiler at build time guarantees that your whatever build with the wrapper is build with the same compiler version as pmix (unless you chose to deliberately override the compiler).
-The fact that you use `targetPackages` instead of just `stdenv.cc` is supposed to make it cross compiler proof. Although I have never tried to cross build any of the packages of the MPI ecosystem.
+I see, you added `rec`. That works, `.drv` is unchanged. I was scared first to add the `rec` here because if forgotten, it will take `ceph`'s `src`, but I guess one will notice that rather quickly.

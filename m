@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "szucsitg" <szucsitg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomplate: 3.11.6 -> 3.11.7
-Date: Tue, 23 Jan 2024 14:22:00 +0000
-Message-ID: <283136.merged.1706019720@nixpkgs.nixlore.dev>
-In-Reply-To: <283136@nixpkgs.nixlore.dev>
-References: <283136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81: patch for libxml2.12
+Date: Tue, 23 Jan 2024 14:22:39 +0000
+Message-ID: <283175.c1906160923@nixpkgs.nixlore.dev>
+In-Reply-To: <283175@nixpkgs.nixlore.dev>
+References: <283175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283136
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283175#issuecomment-1906160923
+X-GitHub-Login: szucsitg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e80a6da9d2a327bbdf584ff0f1ff49d701fbd9de.
+it seems to be more stuff is broken because of libxml issues, I'm trying to figure out how to patch them, but this very unfamiliar territory for me.

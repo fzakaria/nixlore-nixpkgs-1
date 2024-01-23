@@ -1,39 +1,63 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dolibarr: add package option
-Date: Tue, 23 Jan 2024 00:11:47 +0000
-Message-ID: <264661.c1905059848@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 01:21:38 +0000
+Message-ID: <264661.c1905122291@nixpkgs.nixlore.dev>
 In-Reply-To: <264661@nixpkgs.nixlore.dev>
 References: <264661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264661#issuecomment-1905059848
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264661#issuecomment-1905122291
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm snipping because I don't have time to engage on all points here, and I will focus on the interesting part.
+> I don't have time to engage on all points here
 
-> > adding an option like package looks trivial, but we had many instances of subtle issues because the way to construct the final package requires final tweaks and touchups inside the NixOS module and passing naively a naked package can destroy that final processing phase
-> 
-> > I strongly disagree with the fact this is not the reviewers' duty to ping related people for every PR regarding a NixOS module, except if such people declined to be pinged.
-> 
-> I still think it is fine for **trivial** module PRs to be reviewed and merged without noticing its maintainers. You fail to change my opinion because your argument about "tweaks and touchups" does not make sense to me.
-> 
-> I do not understand what those issues are and why this PR causes them. Could you elaborate that? After this PR is applied, if the value of the `package` option is default, isn't this module is equivalent to the old one? And if they are equivalent, all those "tweaks and touchups" you mention do not matter.
-> 
-> I will probably change my opinion if you help me understand your argument about "tweaks and touchups" more.
+Thanks for your time.
 
-Here's an example of a non-trivial module with non-trivial package options which require tweaks and touchups because you need to select the right kernel variant accordingly: https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/tasks/filesystems/zfs.nix#L213-L225.
+> Here's an example of a non-trivial module with non-trivial package options which require tweaks and touchups because you need to select the right kernel variant accordingly: https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/tasks/filesystems/zfs.nix#L213-L225.
 
-There's many more such packages where there are tweaks and touchups applied to some package, to create a PHP environment, to create a Python environment, to create a software with plugins, etc.
+> There's many more such packages where there are tweaks and touchups applied to some package, to create a PHP environment, to create a Python environment, to create a software with plugins, etc.
 
-Creating a package option may seem trivial, but this is dependent on the people who know about it to say whether this will not create issues, otherwise, you are just pushing the churn on the maintainer who will have to pick the pieces.
+> Creating a package option may seem trivial, but this is dependent on the people who know about it to say whether this will not create issues, otherwise, you are just pushing the churn on the maintainer who will have to pick the pieces.
 
-To be clear, this mention **do** matter because I do not know if you literally merged this without any message or nothing to explain for the maintainer what did you look into. This is explicitly in the CONTRIBUTING guide.
+I thought you were talking about this specific change to this specific module.  Does those above apply to this specific change?  I do not think so.
 
-FYI, this is the first time in my years of contributing to nixpkgs that I have to debate over this, I am surprised that we don't share this common understanding, and you are saying that there are potentially other people not sharing it. I guess, either I don't see it because I usually work on areas which obviously require maintainer expertise or there's a change in culture. In either case, I could propose a change to CONTRIBUTING in that sense. But the concept of a maintainer is to maintain something and to be pinged when there's a relevant change on something.
+To be clear, I merge this without pinging related people because I am sure this PR is equivalent (definition can be found [here][eq-def]) and does not cause breakages.
 
-I did the PR to CI a long time ago to support this: https://github.com/NixOS/ofborg/pull/641 — I cannot shoulder the whole CI mechanism to make it pass, unfortunately.
 
-Feel free to reach out to me over private if you prefer to finish this discussion in private, different handles are available in my maintainer entry.
+> To be clear, this mention do matter because I do not know if you literally merged this without any message or nothing to explain for the maintainer what did you look into.
+
+When reviewing this PR on 2023-11-01 (the same day as h7x4 did his review), I think I have done it right.
+1. I checked the whole module to ensure that this change is equivalent (definition can be found [here][eq-def]).
+2. I also noticed the format of commit message and PR title is wrong, so I changed the PR title.  I did not comment about commit message format because h7x4 already did that.
+3. I noticed that `mkPackageOptionMD` should be used but I did not comment because h7x4 already did that.
+4. I added the backport label because this PR was valid to be backported and backporting is requested by the author.
+5. I subscribed to this PR so that this PR can be merged in time after requested changes were made.
+
+I will state what I have reviewed clearly in the future.  Thanks for pointing out that.
+
+> This is explicitly in the CONTRIBUTING guide.
+
+Thanks for the pointer.  I have read that guide but forgotten this one:
+
+> Ensure that the module maintainers are notified.
+
+Since pinging maintainers are written in the doc, I will do that for trivial PRs as well in the future.  Sorry for not notifying you in this PR.
+
+BTW, I suggest adding yourself to the `maintainers` of this module.
+
+> But the concept of a maintainer is to maintain something and to be pinged when there's a relevant change on something
+
+I agree.  As I said above, I seldom ping related people for trivial PRs nowadays to save my time because some (or many?) maintainers are just not responsive.
+
+> I did the PR to CI a long time ago to support this: https://github.com/NixOS/ofborg/pull/641 — I cannot shoulder the whole CI mechanism to make it pass, unfortunately.
+
+Good to know that there is a PR for this.  I may help in the future.
+
+> Feel free to reach out to me over private if you prefer to finish this discussion in private
+
+Thanks.  However, I prefer openness and transparence.
+
+[eq-def]: https://github.com/NixOS/nixpkgs/pull/264661#issuecomment-1905047677

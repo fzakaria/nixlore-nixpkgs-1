@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.podman: 4.8.2 -> 4.9.0
-Date: Tue, 23 Jan 2024 04:40:45 +0000
-Message-ID: <283090.patch.83edba3eb94d@nixpkgs.nixlore.dev>
-In-Reply-To: <283090@nixpkgs.nixlore.dev>
-References: <283090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .github/CODEOWNERS
+Date: Tue, 23 Jan 2024 04:51:08 +0000
+Message-ID: <283091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283090/commits/83edba3eb94d1182d37d08b0867e6f3ff2efbd47
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283091
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/podman/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I enjoyed doing major overhaul work on these parts of the codebase, but the unfortunate reality is that they are upstream of a *ton* of nixpkgs code.  The current nixpkgs development model encourages the insertion of lots of random stuff into upstream packages by downstream development.  This means that the more stuff is downstream of your work, the faster it will bitrot inside nixpkgs.  I've tried to take responsibility for cleaning up these cruft accmulations.
 
-diff --git a/pkgs/development/python-modules/podman/default.nix b/pkgs/development/python-modules/podman/default.nix
-index 3279c4212cee..e3174a0a93ac 100644
---- a/pkgs/development/python-modules/podman/default.nix
-+++ b/pkgs/development/python-modules/podman/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "podman";
--  version = "4.8.2";
-+  version = "4.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "containers";
-     repo = "podman-py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XJ+KD3HM+Sygq8Oxht80G9DnZadvR3fFyXrJsWny65g=";
-+    hash = "sha256-fLuWOfv4kW5a9h658s8pBgXsBfcYdkXNp9+bWtgKHv8=";
-   };
- 
-   nativeBuildInputs = [
+Unfortunately this means that my first interaction with most people is either pushing back against the cruft or cleaning it up (which often feels like a revert).
+
+I try to be polite, and certainly need to try harder, but it will always be the case that this puts me in a position where my **first** interaction with most people is at least mildly negative.
+
+I don't want to be in this position anymore.
+
+It is not a good way to win popularity contests.  It also interacts badly with the way various committees form their opinions: they mostly [seem to tally the number of times they've heard somebody's name in a negative context](https://github.com/NixOS/nixpkgs/issues/50105#issuecomment-1903519843), without a weighting factor or even a denominator.
+
+- https://github.com/NixOS/nixpkgs/pull/282210
+- https://github.com/NixOS/nixpkgs/pull/282220
+- https://github.com/NixOS/nixpkgs/issues/282862
+
+---
+
+Stepping back, I think we're operating way, way, way beyond the design limits of the Nix language.  It shouldn't take this many people to do what we're doing.  Guix covers almost as much ground as we do with 1/10th the developers -- and IMHO Scheme is a step *backward* from Nix.
+
+A smaller, lower-churn dev team would mean not having such frequent cases of "Hey this is our very first interaction.  I need to point out the mess you made, hope you clean it up, and then if not clean it up myself".  It's way easier to have those sorts of discussions in a diplomatic way when you have history with the other person.  Having that be your very first interaction with multiple different people is extremely draining.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283091
+base-commit: 694767ccd272f919c7b285080dd93cb420536b31

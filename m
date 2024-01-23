@@ -1,39 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/88] onlyoffice-bin_7_5: fix build
-Date: Tue, 23 Jan 2024 14:04:01 +0000
-Message-ID: <283222.patch.41b3707e8913@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/88] openlens: fix build
+Date: Tue, 23 Jan 2024 14:04:02 +0000
+Message-ID: <283222.patch.69d34648b289@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/41b3707e891399f76118d10fbb76ff5701d41140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/69d34648b289ae0fc48bc1637163e091ebdf1690
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/onlyoffice-bin/7_5.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/openlens/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/office/onlyoffice-bin/7_5.nix b/pkgs/applications/office/onlyoffice-bin/7_5.nix
-index 33744bb3831e..15bb2cf8e3b8 100644
---- a/pkgs/applications/office/onlyoffice-bin/7_5.nix
-+++ b/pkgs/applications/office/onlyoffice-bin/7_5.nix
-@@ -166,7 +166,7 @@ in
- # Curl still needs to be in runtimeLibs because the library is used directly in other parts of the code.
- # Fonts are also discovered by looking in /usr/share/fonts, so adding fonts to targetPkgs will include them
- buildFHSEnv {
--  name = derivation.name;
-+  inherit (derivation) pname version;
- 
-   targetPkgs = pkgs': [
-     curl
-@@ -177,7 +177,6 @@ buildFHSEnv {
-   runScript = "/bin/onlyoffice-desktopeditors";
+diff --git a/pkgs/applications/networking/cluster/openlens/default.nix b/pkgs/applications/networking/cluster/openlens/default.nix
+index cc6bc6dc0a19..ef6dfea2d667 100644
+--- a/pkgs/applications/networking/cluster/openlens/default.nix
++++ b/pkgs/applications/networking/cluster/openlens/default.nix
+@@ -19,8 +19,6 @@ appimageTools.wrapType2 {
+   unshareIpc = false;
  
    extraInstallCommands = ''
--    mv $out/bin/$name $out/bin/onlyoffice-desktopeditors
-     mkdir -p $out/share
-     ln -s ${derivation}/share/icons $out/share
-     cp -r ${derivation}/share/applications $out/share
+-    mv $out/bin/${pname}-${version} $out/bin/${pname}
+-
+     install -m 444 -D ${appimageContents}/open-lens.desktop $out/share/applications/${pname}.desktop
+     install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/512x512/apps/open-lens.png \
+        $out/share/icons/hicolor/512x512/apps/${pname}.png

@@ -1,30 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/88] todoist-electron: fix build
-Date: Tue, 23 Jan 2024 14:03:10 +0000
-Message-ID: <283222.patch.a266eb69053e@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/88] mendeley: fix build
+Date: Tue, 23 Jan 2024 14:03:11 +0000
+Message-ID: <283222.patch.8d4b3137b1a9@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/a266eb69053ef044131f7accde275323a48074e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/8d4b3137b1a907bed79f87aaef0de4054e68cf38
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/todoist-electron/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/applications/office/mendeley/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/todoist-electron/default.nix b/pkgs/applications/misc/todoist-electron/default.nix
-index d9306ce7d187..abe4439c91aa 100644
---- a/pkgs/applications/misc/todoist-electron/default.nix
-+++ b/pkgs/applications/misc/todoist-electron/default.nix
-@@ -28,7 +28,6 @@ in appimageTools.wrapAppImage {
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index 81857f99f37d..b6e1118db5ff 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -23,7 +23,7 @@ in appimageTools.wrapType2 {
+   inherit pname version src;
  
    extraInstallCommands = ''
-     # Add desktop convencience stuff
--    mv $out/bin/{${pname}-*,${pname}}
-     install -Dm444 ${appimageContents}/todoist.desktop -t $out/share/applications
-     install -Dm444 ${appimageContents}/todoist.png -t $out/share/pixmaps
-     substituteInPlace $out/share/applications/todoist.desktop \
+-    mv $out/bin/$name $out/bin/${executableName}
++    mv $out/bin/$pname $out/bin/${executableName}
+     install -m 444 -D ${appimageContents}/${executableName}.desktop $out/share/applications/${executableName}.desktop
+     ${imagemagick}/bin/convert ${appimageContents}/${executableName}.png -resize 512x512 ${pname}_512.png
+     install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${executableName}.png

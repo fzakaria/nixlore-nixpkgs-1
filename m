@@ -1,15 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.yappi: 1.4.0 -> 1.6.0
-Date: Tue, 23 Jan 2024 10:17:30 +0000
-Message-ID: <272621.merged.1706005050@nixpkgs.nixlore.dev>
-In-Reply-To: <272621@nixpkgs.nixlore.dev>
-References: <272621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
+Date: Tue, 23 Jan 2024 21:54:12 +0000
+Message-ID: <272991.r1840008797@nixpkgs.nixlore.dev>
+In-Reply-To: <272991@nixpkgs.nixlore.dev>
+References: <272991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272621
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#pullrequestreview-1840008797
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 628bbaf6c51cefd61ca6448fb692d589d2a7cac5.
+Approved.
+
+https://github.com/alsa-project/alsa-ucm-conf/issues/346
+LGTM
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

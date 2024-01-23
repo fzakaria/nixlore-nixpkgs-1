@@ -1,33 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/88] jbrowse: fix build
-Date: Tue, 23 Jan 2024 14:03:39 +0000
-Message-ID: <283222.patch.33d446320dd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/88] jetbrains-toolbox: fix build
+Date: Tue, 23 Jan 2024 14:03:40 +0000
+Message-ID: <283222.patch.cb6574aac0ba@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/33d446320dd9080880f5b173bb2338cae38bbc21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/cb6574aac0ba666017372ca787939dc75ed09d23
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/biology/jbrowse/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/misc/jetbrains-toolbox/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/science/biology/jbrowse/default.nix b/pkgs/applications/science/biology/jbrowse/default.nix
-index 3ed6a885aa75..a5d995ef2ba2 100644
---- a/pkgs/applications/science/biology/jbrowse/default.nix
-+++ b/pkgs/applications/science/biology/jbrowse/default.nix
-@@ -19,9 +19,7 @@ appimageTools.wrapType2 {
-   unshareIpc = false;
+diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+index ca8394e0dbdb..44ac66ff5481 100644
+--- a/pkgs/applications/misc/jetbrains-toolbox/default.nix
++++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
+@@ -54,7 +54,7 @@ stdenv.mkDerivation {
+     runHook preInstall
  
-   extraInstallCommands = ''
--    mkdir -p $out/bin
--    mv $out/bin/jbrowse-${version} $out/bin/jbrowse-desktop
--
-+    mv $out/bin/jbrowse $out/bin/jbrowse-desktop
-     install -m 444 -D ${appimageContents}/jbrowse-desktop.desktop $out/share/applications/jbrowse-desktop.desktop
-     install -m 444 -D ${appimageContents}/jbrowse-desktop.png \
-        $out/share/icons/hicolor/512x512/apps/jbrowse-desktop.png
+     install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
+-    makeWrapper ${appimage}/bin/${pname}-${version} $out/bin/${pname} \
++    makeWrapper ${appimage}/bin/${pname} $out/bin/${pname} \
+       --append-flags "--update-failed" \
+       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
+ 

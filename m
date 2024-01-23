@@ -1,15 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opentofu: plugins not found due to missing registry override
-Date: Tue, 23 Jan 2024 16:01:28 +0000
-Message-ID: <283015.c1906380290@nixpkgs.nixlore.dev>
-In-Reply-To: <283015@nixpkgs.nixlore.dev>
-References: <283015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "desktopToDarwinBundle: use imagemagick_light"
+Date: Tue, 23 Jan 2024 16:09:15 +0000
+Message-ID: <282764.merged.1706026155@nixpkgs.nixlore.dev>
+In-Reply-To: <282764@nixpkgs.nixlore.dev>
+References: <282764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283015#issuecomment-1906380290
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282764
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-opentofu seems to use its own registry by default rather than terraform's
+Merged into staging-next as 4b679cb90a8053896326c68115d98d561c929662.

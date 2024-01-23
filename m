@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publicsuffix-list: unstable-2023-02-16 -> 0-unstable-2024-01-07
-Date: Tue, 23 Jan 2024 13:29:37 +0000
-Message-ID: <282496.c1906060787@nixpkgs.nixlore.dev>
-In-Reply-To: <282496@nixpkgs.nixlore.dev>
-References: <282496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c-periphery: init at 2.4.2
+Date: Tue, 23 Jan 2024 13:45:36 +0000
+Message-ID: <282375.rc1463306220@nixpkgs.nixlore.dev>
+In-Reply-To: <282375.rc1460640196@nixpkgs.nixlore.dev>
+References: <282375@nixpkgs.nixlore.dev> <282375.rc1460640196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282496#issuecomment-1906060787
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282375#discussion_r1463306220
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build publicsuffix-list
+> diff --git a/pkgs/by-name/c-/c-periphery/package.nix b/pkgs/by-name/c-/c-periphery/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    substituteInPlace src/libperiphery.pc.in \
+> +      --replace '=''${prefix}/' '=' \
+> +      --replace '=''${exec_prefix}/' '='
+> +  '';
+> +
+> +  nativeBuildInputs = [ cmake ];
+
+Indeed, usually it's useful for dynamic libraries to reduce the size of a closure. But here we have static one.

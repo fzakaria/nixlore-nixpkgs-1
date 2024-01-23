@@ -1,15 +1,25 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] streamlink-twitch-gui-bin: add meta.mainProgram
-Date: Tue, 23 Jan 2024 07:18:54 +0000
-Message-ID: <282676.merged.1705994334@nixpkgs.nixlore.dev>
-In-Reply-To: <282676@nixpkgs.nixlore.dev>
-References: <282676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geekbench: 6.2.0 -> 6.3.0
+Date: Tue, 23 Jan 2024 07:23:44 +0000
+Message-ID: <282939.r1838013390@nixpkgs.nixlore.dev>
+In-Reply-To: <282939@nixpkgs.nixlore.dev>
+References: <282939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282676
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282939#pullrequestreview-1838013390
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b557c429cae0160fb1c60a56e3cd08f01e03d2cb.
+Changes requested.
+
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/282939
+
+1 package built:
+geekbench
+```
+
+LGTM, but please squash into one commit.

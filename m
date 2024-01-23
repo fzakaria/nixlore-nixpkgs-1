@@ -1,15 +1,15 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] relnotes: init at 0.1.2
-Date: Mon, 22 Jan 2024 23:31:07 +0000
-Message-ID: <277438.c1905018511@nixpkgs.nixlore.dev>
-In-Reply-To: <277438@nixpkgs.nixlore.dev>
-References: <277438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.gflanguages: 0.5.13 -> 5.0.4
+Date: Tue, 23 Jan 2024 00:01:53 +0000
+Message-ID: <277204.c1905050004@nixpkgs.nixlore.dev>
+In-Reply-To: <277204@nixpkgs.nixlore.dev>
+References: <277204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277438#issuecomment-1905018511
-X-GitHub-Login: david-r-cox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277204#issuecomment-1905050004
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`x86_64-linux` fails with https://github.com/sfackler/rust-openssl/issues/1663
+`python310Packages` isn't build by Hydra any more, should be safe to close.

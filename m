@@ -1,102 +1,66 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clisp: fix build
-Date: Tue, 23 Jan 2024 00:18:34 +0000
-Message-ID: <283037.patch.725f7de27051@nixpkgs.nixlore.dev>
-In-Reply-To: <283037@nixpkgs.nixlore.dev>
-References: <283037@nixpkgs.nixlore.dev>
+Subject: `magma` build failure on x86_64-linux as of `98d778f0`
+Date: Tue, 23 Jan 2024 00:20:29 +0000
+Message-ID: <283038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283037/commits/725f7de270510172cb75725f0ae177448efd3f85
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283038
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this patch, the following build error occurs for me on NixOS:
+
+## Issue description
+Build of `magma` failed on x86_64-linux as of 98d778f0151f93ea9bf58c17917cc41dc9f535ac. This is currently breaking `python3Packages.wandb`.
 
 ```
-$ nix-build -A clisp --check
-<snipped>
-Running phase: buildPhase
-build flags: SHELL=/nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash
-ln -s ../src/.gdbinit .gdbinit
-rm -f build-aux
-ln -s ../src/build-aux build-aux
-mkdir -p gllib
-test -f gllib/Makefile || sh config.status gllib/Makefile depfiles
-cd gllib && make CFLAGS="-g -O2 -no-integrated-cpp -W -Wswitch -Wcomment -Wpointer-arith -Wreturn-type -Wmissing-declarations -Wimplicit -Wno-sign-compare -Wno-format-nonliteral -Wno-shift-negative-value -O -fwrapv -pthread -fno-strict-aliasing -DNO_ASM -DENABLE_UNICODE -DMULTITHREAD -DPOSIX_THREADS -DDYNAMIC_FFI -DDYNAMIC_MODULES  -fPIC -DPIC " top_srcdir="/build/source/src"
-make[1]: Entering directory '/build/source/builddir/gllib'
- cd /build/source/src && /nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash /build/source/src/build-aux/missing automake-1.16 --gnits gllib/Makefile
-/build/source/src/build-aux/missing: line 81: automake-1.16: command not found
-WARNING: 'automake-1.16' is missing on your system.
-         You should only need it if you modified 'Makefile.am' or
-         'configure.ac' or m4 files included by 'configure.ac'.
-         The 'automake' program is part of the GNU Automake package:
-         <https://www.gnu.org/software/automake>
-         It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-         <https://www.gnu.org/software/autoconf>
-         <https://www.gnu.org/software/m4/>
-         <https://www.perl.org/>
-make[1]: *** [Makefile:1333: ../../src/gllib/Makefile.in] Error 127
-make[1]: Leaving directory '/build/source/builddir/gllib'
-make: *** [Makefile:648: gllib/libgnu.a] Error 2
+error: builder for '/nix/store/pbsidzrp3apddiydhzds7m8hh3zsiczj-magma-2.7.2.drv' failed with exit code 1;
+       last 10 log lines:
+       > FAILED: CMakeFiles/magma.dir/control/abs.cpp.o
+       > /nix/store/kp1ds8v0igyma875qf08fi26i4vxv7k2-gcc-wrapper-12.3.0/bin/c++  -I/build/magma-2.7.2/build/include -I/build/magma-2.7.2/include -I/build/magma-2.7.2/control -I/build/magma-2.7.2/magmablas -I/build/magma-2.7.2/sparse/include -I/build/magma-2.7.2/sparse/control -I/build/magma-2.7.2/testing -std=c++11 -fopenmp -Wall -Wno-unused-function -O3 -DNDEBUG -MD -MT CMakeFiles/magma.dir/control/abs.cpp.o -MF CMakeFiles/magma.dir/control/abs.cpp.o.d -o CMakeFiles/magma.dir/control/abs.cpp.o -c /build/magma-2.7.2/control/abs.cpp
+       > In file included from /build/magma-2.7.2/include/magma_lapack.h:14,
+       >                  from /build/magma-2.7.2/control/magma_internal.h:64,
+       >                  from /build/magma-2.7.2/control/abs.cpp:8:
+       > /build/magma-2.7.2/include/magma_mangling.h:32:10: error: #error "One of ADD_, NOCHANGE, or UPCASE must be defined to set how Fortran functions are name mangled. For example, in MAGMA, add -DADD_ to CFLAGS, FFLAGS, etc. in make.inc. If using CMake, it defines MAGMA_GLOBAL instead."
+       >    32 |         #error "One of ADD_, NOCHANGE, or UPCASE must be defined to set how Fortran functions are name mangled. For example, in MAGMA, add -DADD_ to CFLAGS, FFLAGS, etc. in make.inc. If using CMake, it defines MAGMA_GLOBAL instead."
+       >       |          ^~~~~
+       > [7/3430] Building CXX object CMakeFiles/magma.dir/control/constants.cpp.o
+       > ninja: build stopped: subcommand failed.
+       For full logs, run 'nix log /nix/store/pbsidzrp3apddiydhzds7m8hh3zsiczj-magma-2.7.2.drv'.
+error: 1 dependencies of derivation '/nix/store/cfv8602mp11cs1z58v3z4wnkq4blajmg-python3.11-torch-2.1.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/11j9azay3m8dmqnkg4nap32pnhj1mjpc-python3.11-wandb-0.16.0.drv' failed to build
 ```
 
-This message was also reproduced by @2xsaiko on their NAS machine.
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/7619045263)
 
-I don't know why this error sometimes occurs and sometimes does not.
-On my Ubuntu machines, this error does not occur, and instead it does this:
+python3Packages.wandb maintainers cc: @samuela
+magma maintainers cc: @connorbaker
+Other cc: n/a
 
+### Steps to reproduce
+1. Checkout nixpkgs at commit 98d778f0151f93ea9bf58c17917cc41dc9f535ac
+2. Run `nix-build -A magma`
+
+## Technical details
 ```
-Running phase: buildPhase
-build flags: SHELL=/nix/store/q8qq40xg2grfh9ry1d9x4g7lq4ra7n81-bash-5.2-p21/bin/bash
-ln -s ../src/.gdbinit .gdbinit
-rm -f build-aux
-ln -s ../src/build-aux build-aux
-mkdir -p gllib
-test -f gllib/Makefile || sh config.status gllib/Makefile depfiles
-cd gllib && make CFLAGS="-g -O2 -no-integrated-cpp -W -Wswitch -Wcomment -Wpointer-arith -Wreturn-type -Wmissing-declarations -Wimplicit -Wno-sign-compare -Wno-format-nonliteral -Wno-shift-negative-value -O -fwrapv -pthread -fno-strict-aliasing -DNO_ASM -DENABLE_UNICODE -DMULTITHREAD -DPOSIX_THREADS -DDYNAMIC_FFI -DDYNAMIC_MODULES  -fPIC -DPIC " top_srcdir="/build/source/src"
-make[1]: Entering directory '/build/source/builddir/gllib'
-make[2]: Entering directory '/build/source/builddir'
-make[2]: Nothing to be done for 'am--refresh'.
-make[2]: Leaving directory '/build/source/builddir'
-cd .. && make  am--refresh
-make[2]: Entering directory '/build/source/builddir'
-make[2]: Nothing to be done for 'am--refresh'.
-make[2]: Leaving directory '/build/source/builddir'
-<snipped>
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.2.0-1018-azure, Ubuntu, 22.04.3 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nix/store/ikf487a0fs41s20x64jhgv2a2rl40zf3-source`
 ```
 
-In any case, these changes work successfully on all platforms I've tested them on:
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
 
-1. NixOS
-2. Ubuntu 22.04
-3. MacOS x86_64
-4. MacOS aarch64
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/7619045263) that created this issue.
+- Internal tags: 2427997510741765930 638081069158869953
 
-(cherry picked from commit baed870448c01b07b2799401ce546ed80cc99693)
 ---
- pkgs/development/interpreters/clisp/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/clisp/default.nix b/pkgs/development/interpreters/clisp/default.nix
-index 127541c727ec..0ff0f6a49816 100644
---- a/pkgs/development/interpreters/clisp/default.nix
-+++ b/pkgs/development/interpreters/clisp/default.nix
-@@ -58,7 +58,7 @@ stdenv.mkDerivation {
-   };
- 
-   strictDeps = true;
--  nativeBuildInputs = lib.optionals stdenv.isDarwin [ autoconf269 automake libtool ];
-+  nativeBuildInputs = [ autoconf269 automake libtool ];
-   buildInputs = [libsigsegv]
-   ++ lib.optional (gettext != null) gettext
-   ++ lib.optional (ncurses != null) ncurses
-@@ -81,6 +81,7 @@ stdenv.mkDerivation {
-   postPatch = ''
-     sed -e 's@9090@64237@g' -i tests/socket.tst
-     sed -i 's@/bin/pwd@${coreutils}&@' src/clisp-link.in
-+    sed -i 's@1\.16\.2@${automake.version}@' src/aclocal.m4
-     find . -type f | xargs sed -e 's/-lICE/-lXau &/' -i
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/283038

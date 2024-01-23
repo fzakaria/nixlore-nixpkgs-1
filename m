@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix wyoming missing network-online.target
-Date: Tue, 23 Jan 2024 21:40:11 +0000
-Message-ID: <282692.c1906964663@nixpkgs.nixlore.dev>
-In-Reply-To: <282692@nixpkgs.nixlore.dev>
-References: <282692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cc-wrapper: add `trivialautovarinit` hardening flag support
+Date: Tue, 23 Jan 2024 21:43:29 +0000
+Message-ID: <282638.c1906968916@nixpkgs.nixlore.dev>
+In-Reply-To: <282638@nixpkgs.nixlore.dev>
+References: <282638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692#issuecomment-1906964663
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282638#issuecomment-1906968916
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm locking and closing this pull request, because through the rebase you inadvertently requested many maintainers for review, which subscribed them to update notifications, resulting in unnecessary spam inside everyone's inbox. While we can remove their review requests, we sadly cannot unsubscribe anyone.
-
-Please create a new pull request and for the next time remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+It does feel like we're going to have to bite the bullet at some point and document all the hardening flags. Really, it would be nice to be able to just direct people at the compiler/linker documentation for the equivalent options - but that is often rather brief documentation that often doesn't really explain the full security relevance of the options. Guess we could link to sections of https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html

@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.58.0 -> 3.59.0
-Date: Tue, 23 Jan 2024 09:29:23 +0000
-Message-ID: <283141.c1905644445@nixpkgs.nixlore.dev>
-In-Reply-To: <283141@nixpkgs.nixlore.dev>
-References: <283141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deb: 2.0.0 -> 2.0.4
+Date: Tue, 23 Jan 2024 09:29:25 +0000
+Message-ID: <283148.r1838278454@nixpkgs.nixlore.dev>
+In-Reply-To: <283148@nixpkgs.nixlore.dev>
+References: <283148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283141#issuecomment-1905644445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283148#pullrequestreview-1838278454
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283141` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.adafruit-platformdetect
-- python311Packages.adafruit-platformdetect.dist
-- python312Packages.adafruit-platformdetect
-- python312Packages.adafruit-platformdetect.dist
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

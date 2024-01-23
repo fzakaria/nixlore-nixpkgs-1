@@ -1,22 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.podman: 4.8.2 -> 4.9.0
-Date: Tue, 23 Jan 2024 18:30:27 +0000
-Message-ID: <283277.c1906675382@nixpkgs.nixlore.dev>
-In-Reply-To: <283277@nixpkgs.nixlore.dev>
-References: <283277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pydeps: 1.12.17 -> 1.12.18
+Date: Tue, 23 Jan 2024 18:30:31 +0000
+Message-ID: <283276.c1906675502@nixpkgs.nixlore.dev>
+In-Reply-To: <283276@nixpkgs.nixlore.dev>
+References: <283276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283277#issuecomment-1906675382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283276#issuecomment-1906675502
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283277` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 283276` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages built:
 
-- python311Packages.podman
-- python311Packages.podman.dist
-- python312Packages.podman
-- python312Packages.podman.dist
+- pydeps (python311Packages.pydeps)
+- pydeps.dist (python311Packages.pydeps.dist)
+- python312Packages.pydeps
+- python312Packages.pydeps.dist

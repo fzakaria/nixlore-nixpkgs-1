@@ -1,12 +1,12 @@
 From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/aria2: implement 'rpcSecretFile'
-Date: Tue, 23 Jan 2024 22:34:51 +0000
-Message-ID: <276306.rc1464076797@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 22:42:31 +0000
+Message-ID: <276306.rc1464082496@nixpkgs.nixlore.dev>
 In-Reply-To: <276306.patch.d3a146519683@nixpkgs.nixlore.dev>
 References: <276306@nixpkgs.nixlore.dev> <276306.patch.d3a146519683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276306#discussion_r1464076797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276306#discussion_r1464082496
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,11 @@ Content-Transfer-Encoding: 8bit
 >          cp -f "${settingsFile}" "${settingsDir}/aria2.conf"
 > +        echo "rpc-secret=$(cat ${escapeShellArg cfg.rpcSecretFile})" >> "${settingsDir}/aria2.conf"
 
-Could you pass the secret via systemd `LoadCredential`? The `aria2` user might not have the ability to read it.
+Note: It might be worth to replace `${settingsDir}` with `$RUNTIME_DIRECTORY` and to set
+
+```
+RuntimeDirectory = "aria2";
+RuntimeDirectoryMode = "0700";
+```
+
+systemd will clean up the file when the service shut down.

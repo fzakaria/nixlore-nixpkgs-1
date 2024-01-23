@@ -1,28 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.heudiconv: 1.0.0 -> 1.0.1
-Date: Tue, 23 Jan 2024 08:34:46 +0000
-Message-ID: <283066.rc1462905123@nixpkgs.nixlore.dev>
-In-Reply-To: <283066.patch.933958493635@nixpkgs.nixlore.dev>
-References: <283066@nixpkgs.nixlore.dev> <283066.patch.933958493635@nixpkgs.nixlore.dev>
+Subject: libinput doesn't automatically get disabled when enabling synaptics in configuration.nix
+Date: Tue, 23 Jan 2024 08:37:09 +0000
+Message-ID: <283166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283066#discussion_r1462905123
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283166
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-> @@ -19,14 +19,14 @@
->  
->  buildPythonPackage rec {
->    pname = "heudiconv";
-> -  version = "1.0.0";
-> +  version = "1.0.1";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+**Describe the bug**
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
+A clear and concise description of what the bug is.
+in configuration.nix you can't declare "services.xserver.synaptics.enable = true" without also declaring "services.xserver.libinput.enable = false".
+
+**Expected behavior**
+
+I expected for nix to automatically turn off 
+
+**Additional context**
+
+I had libinput enabled in my configuration and was attempting to switch over to synaptics.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283166

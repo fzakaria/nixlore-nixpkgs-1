@@ -1,144 +1,80 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chrome-remote-desktop: init at 120.0.6099.24
-Date: Tue, 23 Jan 2024 19:08:08 +0000
-Message-ID: <283285.patch.89d07dc481b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/chrome-remote-desktop: init
+Date: Tue, 23 Jan 2024 19:08:09 +0000
+Message-ID: <283285.patch.e1c8a3c61708@nixpkgs.nixlore.dev>
 In-Reply-To: <283285@nixpkgs.nixlore.dev>
 References: <283285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283285/commits/89d07dc481b49634acd546f6f6a311acd9968dbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283285/commits/e1c8a3c6170851dd9cb33c3fc2db3c1fe18a6de3
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the work from this Gist by @sepiabrown:
-https://gist.github.com/sepiabrown/0dbca7da5610055991ad04bbeb461fed
-
-And also from AUR package:
-https://aur.archlinux.org/packages/chrome-remote-desktop
 ---
- .../ch/chrome-remote-desktop/package.nix      | 114 ++++++++++++++++++
- 1 file changed, 114 insertions(+)
- create mode 100644 pkgs/by-name/ch/chrome-remote-desktop/package.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../programs/chrome-remote-desktop.nix        | 42 +++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/programs/chrome-remote-desktop.nix
 
-diff --git a/pkgs/by-name/ch/chrome-remote-desktop/package.nix b/pkgs/by-name/ch/chrome-remote-desktop/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2552ca6fa0f5..b9577cfb3853 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -157,6 +157,7 @@
+   ./programs/ccache.nix
+   ./programs/cdemu.nix
+   ./programs/cfs-zen-tweaks.nix
++  ./programs/chrome-remote-desktop.nix
+   ./programs/chromium.nix
+   ./programs/clash-verge.nix
+   ./programs/cnping.nix
+diff --git a/nixos/modules/programs/chrome-remote-desktop.nix b/nixos/modules/programs/chrome-remote-desktop.nix
 new file mode 100644
-index 000000000000..60fc3252ef5e
+index 000000000000..cd541d9e0a4d
 --- /dev/null
-+++ b/pkgs/by-name/ch/chrome-remote-desktop/package.nix
-@@ -0,0 +1,114 @@
-+{ stdenvNoCC
-+, lib
-+, autoPatchelfHook
-+, dpkg
-+, fetchurl
-+, glib
-+, gtk3
-+, libdrm
-+, libutempter
-+, mesa
-+, nss
-+, pam
-+, python3
-+, shadow
-+, xorg
-+}:
++++ b/nixos/modules/programs/chrome-remote-desktop.nix
+@@ -0,0 +1,42 @@
++{ lib, config, pkgs, ... }:
 +
 +let
-+  replacePrefix = "/opt/google/chrome-remote-desktop";
++  cfg = config.programs.chrome-remote-desktop;
 +in
-+stdenvNoCC.mkDerivation rec {
-+  name = "chrome-remote-desktop";
-+  # Get the latest version from:
-+  # https://dl.google.com/linux/chrome-remote-desktop/deb/dists/stable/main/binary-amd64/Packages
-+  version = "120.0.6099.24";
-+  src = fetchurl {
-+    url = "https://dl.google.com/linux/chrome-remote-desktop/deb/pool/main/c/chrome-remote-desktop/chrome-remote-desktop_${version}_amd64.deb";
-+    hash = "sha256-HA1sMR/v3b7u1GaCTzqdAV4Ov5mrRoYU4vPdyEYnX2Y=";
++{
++  options.programs.chrome-remote-desktop = {
++    enable = lib.mkEnableOption "Chrome Remote Desktop";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
++  config = lib.mkIf cfg.enable {
++    environment = {
++      etc = {
++        "chromium/native-messaging-hosts/com.google.chrome.remote_assistance.json".source = "${pkgs.chrome-remote-desktop}/etc/opt/chrome/native-messaging-hosts/com.google.chrome.remote_assistance.json";
++        "chromium/native-messaging-hosts/com.google.chrome.remote_desktop.json".source = "${pkgs.chrome-remote-desktop}/etc/opt/chrome/native-messaging-hosts/com.google.chrome.remote_desktop.json";
++      };
++      systemPackages = [ pkgs.chrome-remote-desktop ];
++    };
 +
-+  buildInputs = [
-+    glib
-+    gtk3
-+    libdrm
-+    libutempter
-+    mesa
-+    nss
-+    pam
-+    xorg.libX11
-+    xorg.libXdamage
-+    xorg.libXext
-+    xorg.libXfixes
-+    xorg.libXrandr
-+    xorg.libXtst
-+  ];
++    security = {
++      wrappers.crd-user-session = {
++        setuid = true;
++        owner = "root";
++        group = "root";
++        source = "${pkgs.chrome-remote-desktop}/opt/google/chrome-remote-desktop/user-session";
++      };
 +
-+  dontBuild = true;
-+  dontConfigure = true;
++      pam.services.chrome-remote-desktop.text = ''
++        auth        required    pam_unix.so
++        account     required    pam_unix.so
++        password    required    pam_unix.so
++        session     required    pam_unix.so
++      '';
++    };
 +
-+  unpackPhase = ''
-+    runHook preUnpack
++    users.groups.chrome-remote-desktop = { };
 +
-+    ${dpkg}/bin/dpkg -x $src $out
-+
-+    runHook postUnpack
-+  '';
-+
-+  patchPhase = ''
-+    runHook prePatch
-+
-+    sed \
-+      -e '/^.*sudo_command =/ s/"gksudo .*"/"pkexec"/' \
-+      -e '/^.*command =/ s/s -- sh -c/s sh -c/' \
-+      -i $out/opt/google/chrome-remote-desktop/chrome-remote-desktop
-+
-+    substituteInPlace $out/lib/systemd/system/chrome-remote-desktop@.service \
-+      --replace /opt/google/chrome-remote-desktop/chrome-remote-desktop '${placeholder "out"}/bin/chrome-remote-desktop'
-+
-+    substituteInPlace $out/etc/opt/chrome/native-messaging-hosts/com.google.chrome.remote_desktop.json \
-+      --replace ${replacePrefix}/native-messaging-host $out/${replacePrefix}/native-messaging-host \
-+      --replace ${replacePrefix}/remote-assistance-host $out/${replacePrefix}/remote-assistance-host
-+
-+    substituteInPlace $out/${replacePrefix}/chrome-remote-desktop \
-+      --replace /usr/bin/python3 ${python3.withPackages (ps: with ps; [ psutil pyxdg packaging ])}/bin/python3 \
-+      --replace '"Xvfb"' '"${xorg.xorgserver}/bin/Xvfb"' \
-+      --replace '"Xorg"' '"${xorg.xorgserver}/bin/Xorg"' \
-+      --replace '"xrandr"' '"${xorg.xrandr}/bin/xrandr"' \
-+      --replace /usr/lib/xorg/modules ${xorg.xorgserver}/lib/xorg/modules \
-+      --replace xdpyinfo ${xorg.xdpyinfo}/bin/xdpyinfo \
-+      --replace /usr/bin/sudo /run/wrappers/bin/sudo \
-+      --replace /usr/bin/pkexec /run/wrappers/bin/pkexec \
-+      --replace /usr/bin/gpasswd ${shadow}/bin/gpasswd \
-+      --replace /usr/bin/groupadd ${shadow}/bin/groupadd
-+
-+    runHook postPatch
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    for i in "$out/opt/google/chrome-remote-desktop/"*; do
-+      if [[ ! -x "$i" ]]; then
-+        continue
-+      fi
-+      ln -s "$i" "$out/bin/"
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Access your computer or share your screen with others using your phone, tablet, or another device";
-+    homepage = "https://remotedesktop.google.com/";
-+    platforms = [ "x86_64-linux" ];
-+    license = with lib.licenses; [ unfree ];
-+    mainProgram = "chrome-remote-desktop";
-+    maintainers = with lib.maintainers; [ thiagokokada ];
++    systemd.packages = [
++      pkgs.chrome-remote-desktop
++    ];
 +  };
 +}

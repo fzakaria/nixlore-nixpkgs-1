@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpv-cheatsheet: init at 0.30.0.2
-Date: Tue, 23 Jan 2024 21:28:19 +0000
-Message-ID: <274831.c1906947384@nixpkgs.nixlore.dev>
-In-Reply-To: <274831@nixpkgs.nixlore.dev>
-References: <274831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plumber: init at 2.5.2
+Date: Tue, 23 Jan 2024 22:07:58 +0000
+Message-ID: <274767.merged.1706047678@nixpkgs.nixlore.dev>
+In-Reply-To: <274767@nixpkgs.nixlore.dev>
+References: <274767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274831#issuecomment-1906947384
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274767
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added some reviewers which I found in the history of the `scripts/` directory.
+Merged into master as 77e1de249ce14aef607e18130a9f266e2cf358d0.

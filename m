@@ -1,26 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic: unstable-2023-10-17 -> 2.2.0-unstable-2024-01-20
-Date: Tue, 23 Jan 2024 11:59:42 +0000
-Message-ID: <283181.rc1463167240@nixpkgs.nixlore.dev>
-In-Reply-To: <283181.rc1463150351@nixpkgs.nixlore.dev>
-References: <283181@nixpkgs.nixlore.dev> <283181.rc1463150351@nixpkgs.nixlore.dev>
+Subject: Re: qt6 lrelease not found
+Date: Tue, 23 Jan 2024 11:59:43 +0000
+Message-ID: <283188.c1905889337@nixpkgs.nixlore.dev>
+In-Reply-To: <283188@nixpkgs.nixlore.dev>
+References: <283188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283181#discussion_r1463167240
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188#issuecomment-1905889337
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-> @@ -8,72 +8,72 @@
->  , jdupes
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenvNoCC.mkDerivation rec {
->    pname = "nordic";
-> -  version = "unstable-2023-10-17";
-> +  version = "unstable-2024-01-20";
-
-Done.
+@romildo is this issue about building 23.12 ? Not against it, just a bit unusual since it hasn't been merged yet

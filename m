@@ -1,27 +1,15 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crawl: 1.29.0 -> 1.31.0
-Date: Tue, 23 Jan 2024 09:33:07 +0000
-Message-ID: <282456.rc1462979768@nixpkgs.nixlore.dev>
-In-Reply-To: <282456.rc1462955611@nixpkgs.nixlore.dev>
-References: <282456@nixpkgs.nixlore.dev> <282456.rc1462955611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [23.11] argocd: 2.9.1 -> 2.9.5
+Date: Tue, 23 Jan 2024 10:01:31 +0000
+Message-ID: <282388.merged.1706004091@nixpkgs.nixlore.dev>
+In-Reply-To: <282388@nixpkgs.nixlore.dev>
+References: <282388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282456#discussion_r1462979768
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282388
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/crawl/default.nix b/pkgs/games/crawl/default.nix
-> @@ -1,63 +1,114 @@
-> [...]
-> -                    AppKit AudioUnit CoreAudio ForceFeedback Carbon IOKit OpenGL
-> -                   ]
-> -                ));
-> +    ++ (with python3.pkgs; [ pyyaml ])
-> +    ++ lib.optionals tileMode [ libpng SDL2 SDL2_image freetype libGLU libGL ]
-> +    ++ lib.optional enableSound SDL2_mixer
-> +    ++ (lib.optionals stdenv.isDarwin (
-> +    assert (lib.assertMsg (darwin != null) "Must have darwin frameworks available for darwin builds");
-
-Thank you so much! I applied all of your recommendations.
+Merged into release-23.11 as 456adbe57eabf134b385055a82cda44e161bd8ac.

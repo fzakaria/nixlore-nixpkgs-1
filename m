@@ -1,29 +1,32 @@
 From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/zammad: refactor package, module and nixos-test
-Date: Tue, 23 Jan 2024 14:02:08 +0000
-Message-ID: <277456.rc1463328793@nixpkgs.nixlore.dev>
-In-Reply-To: <277456.patch.79facd2bb623@nixpkgs.nixlore.dev>
-References: <277456@nixpkgs.nixlore.dev> <277456.patch.79facd2bb623@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 14:06:17 +0000
+Message-ID: <277456.rc1463334453@nixpkgs.nixlore.dev>
+In-Reply-To: <277456.patch.f41f218e0df5@nixpkgs.nixlore.dev>
+References: <277456@nixpkgs.nixlore.dev> <277456.patch.f41f218e0df5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277456#discussion_r1463328793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277456#discussion_r1463334453
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/misc/zammad/default.nix b/pkgs/applications/networking/misc/zammad/default.nix
-> @@ -149,9 +137,11 @@ stdenv.mkDerivation {
+> diff --git a/nixos/modules/services/development/zammad.nix b/nixos/modules/services/development/zammad.nix
+> @@ -281,54 +294,51 @@ in
 > [...]
-> -    cp ${databaseConfig} $out/config/database.yml
-> -    cp ${secretsConfig} $out/config/secrets.yml
-> -    sed -i -e "s|info|debug|" $out/config/environments/production.rb
-> +    rm -rf $out/config/database.yml $out/config/secrets.yml $out/tmp $out/log
-> +    ln -s ${dataDir}/config/database.yml $out/config/database.yml
-> +    ln -s ${dataDir}/config/secrets.yml $out/config/secrets.yml
-> +    ln -s ${dataDir}/tmp $out/tmp
-> +    ln -s ${dataDir}/log $out/log
+> -                  --command "SELECT COUNT(*) FROM pg_class c \
+> -                            JOIN pg_namespace s ON s.oid = c.relnamespace \
+> -                            WHERE s.nspname NOT IN ('pg_catalog', 'pg_toast', 'information_schema') \
+> -                              AND s.nspname NOT LIKE 'pg_temp%';" | sed -n 3p` -eq 0 ]; then
+> +        # needed for cleanup
+> +        shopt -s extglob
+> +
+> +        # cleanup state directory from module before refactoring
 
-If I understand correctly, we are symlinking these so that *at runtime* they point to the *dataDir*. They don't have to exist at build time at all.
+"before refactoring" is not going to be clear looking at this code outside the context of the PR.
+```suggestion
+        # cleanup state directory from an earlier version of this module
+```
 
-I think it's worth putting a comment explaining what's going on. It took me a few attempts to figure it out.
+But is this even necessary? Are the extra files hurting anything? If not, I would remove this to simplify the module. Otherwise, I wonder if we can phase it out after a certain amount of time.

@@ -1,60 +1,213 @@
-From: "heijligen" <heijligen@users.noreply.github.com>
+From: "Thomas Heijligen" <src@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Move Ada packages into own namespace
-Date: Tue, 23 Jan 2024 06:55:20 +0000
-Message-ID: <283123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] gnatprove: Rename spark2014
+Date: Tue, 23 Jan 2024 06:55:21 +0000
+Message-ID: <283123.patch.eb69af0a8cd3@nixpkgs.nixlore.dev>
+In-Reply-To: <283123@nixpkgs.nixlore.dev>
+References: <283123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123/commits/eb69af0a8cd3f553af13ff823b87be7351ced87f
 X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
-Ada dependencies need to be build with the same compiler as the main project. There is currently no possibility to use a specific gnat version and the prebuild packages.
+Gnatprove is the tool distributed out of the spark2014 repository.
+AdaCore, the developer behind it, distribute it under the name gnatprove
+in the Ada alire package repository [0].
+Rename the package to keep in line with other distribution channels.
 
-Also spark2014 (gnatprove) is currently only available in version `fsf-12`. To build the newer `fsf-13` version all ada dependencies musst be build with gnat-13.
-
-## Description of changes
-- Move all ada packages into ada-modules
-- Add the `gnatPackages` namespace for ada packages
-- Rename `spark2014` to `gnatprove` (same as AdaCores alire [package](https://alire.ada.dev/crates/gnatprove.html))
-- Make the `src` of `gnatprove` dependent on the gnat version
-- Add `gnat12Packages` and `gnat13Packages` as version specific versions
-
-## Options
-- I'm open to become maintainer of the ada stuff
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[0] https://alire.ada.dev/crates/gnatprove
 ---
+ .../libraries/ada/gnatprove/default.nix       | 67 +++++++++++++++++++
+ .../libraries/ada/spark2014/default.nix       | 67 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  8 +--
+ 4 files changed, 72 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/development/libraries/ada/gnatprove/default.nix
+ delete mode 100644 pkgs/development/libraries/ada/spark2014/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283123
-base-commit: d84bc094157717ae1e12cd4a738df4bf532e9d7e
+diff --git a/pkgs/development/libraries/ada/gnatprove/default.nix b/pkgs/development/libraries/ada/gnatprove/default.nix
+new file mode 100644
+index 000000000000..ce0f3cc432c1
+--- /dev/null
++++ b/pkgs/development/libraries/ada/gnatprove/default.nix
+@@ -0,0 +1,67 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, gnat12
++, gnatcoll-core
++, gprbuild
++, python3
++, ocamlPackages
++, makeWrapper
++}:
++
++stdenv.mkDerivation rec {
++  pname = "gnatprove";
++  version = "unstable-2022-05-25";
++
++  src = fetchFromGitHub {
++    owner = "AdaCore";
++    repo = "spark2014";
++    # commit on fsf-12 branch
++    rev = "ab34e07080a769b63beacc141707b5885c49d375";
++    sha256 = "sha256-7pe3eWitpxmqzjW6qEIEuN0qr2IR+kJ7Ssc9pTBcCD8=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    gnat12
++    gprbuild
++    python3
++    ocamlPackages.ocaml
++    makeWrapper
++  ];
++
++  buildInputs = [
++    gnatcoll-core
++    ocamlPackages.camlzip
++    ocamlPackages.findlib
++    ocamlPackages.menhir
++    ocamlPackages.menhirLib
++    ocamlPackages.num
++    ocamlPackages.yojson
++    ocamlPackages.zarith
++  ];
++
++  postPatch = ''
++    # gnat2why/gnat_src points to the GNAT sources
++    tar xf ${gnat12.cc.src} gcc-${gnat12.cc.version}/gcc/ada
++    mv gcc-${gnat12.cc.version}/gcc/ada gnat2why/gnat_src
++  '';
++
++  configurePhase = ''
++    make setup
++  '';
++
++  installPhase = ''
++    make install-all
++    cp -a ./install/. $out
++  '';
++
++  meta = with lib; {
++    description = "a software development technology specifically designed for engineering high-reliability applications";
++    homepage = "https://github.com/AdaCore/spark2014";
++    maintainers = [ maintainers.jiegec ];
++    license = licenses.gpl3;
++    platforms = platforms.all;
++  };
++}
++
+diff --git a/pkgs/development/libraries/ada/spark2014/default.nix b/pkgs/development/libraries/ada/spark2014/default.nix
+deleted file mode 100644
+index a52a5ac63f71..000000000000
+--- a/pkgs/development/libraries/ada/spark2014/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub
+-, gnat12
+-, gnatcoll-core
+-, gprbuild
+-, python3
+-, ocamlPackages
+-, makeWrapper
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "spark2014";
+-  version = "unstable-2022-05-25";
+-
+-  src = fetchFromGitHub {
+-    owner = "AdaCore";
+-    repo = "spark2014";
+-    # commit on fsf-12 branch
+-    rev = "ab34e07080a769b63beacc141707b5885c49d375";
+-    sha256 = "sha256-7pe3eWitpxmqzjW6qEIEuN0qr2IR+kJ7Ssc9pTBcCD8=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    gnat12
+-    gprbuild
+-    python3
+-    ocamlPackages.ocaml
+-    makeWrapper
+-  ];
+-
+-  buildInputs = [
+-    gnatcoll-core
+-    ocamlPackages.camlzip
+-    ocamlPackages.findlib
+-    ocamlPackages.menhir
+-    ocamlPackages.menhirLib
+-    ocamlPackages.num
+-    ocamlPackages.yojson
+-    ocamlPackages.zarith
+-  ];
+-
+-  postPatch = ''
+-    # gnat2why/gnat_src points to the GNAT sources
+-    tar xf ${gnat12.cc.src} gcc-${gnat12.cc.version}/gcc/ada
+-    mv gcc-${gnat12.cc.version}/gcc/ada gnat2why/gnat_src
+-  '';
+-
+-  configurePhase = ''
+-    make setup
+-  '';
+-
+-  installPhase = ''
+-    make install-all
+-    cp -a ./install/. $out
+-  '';
+-
+-  meta = with lib; {
+-    description = "a software development technology specifically designed for engineering high-reliability applications";
+-    homepage = "https://github.com/AdaCore/spark2014";
+-    maintainers = [ maintainers.jiegec ];
+-    license = licenses.gpl3;
+-    platforms = platforms.all;
+-  };
+-}
+-
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5a44235de0c3..445659c7e560 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1016,6 +1016,7 @@ mapAliases ({
+   spark2 = throw "'spark2' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_2_4 = throw "'spark_2_4' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_3_1 = throw "'spark_3_1' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
++  spark2014 = gnatprove; # Added 2024-02-25
+ 
+   # Added 2020-02-10
+   sourceHanSansPackages = {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 022bc915b18d..05c3088fa5db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16075,6 +16075,10 @@ with pkgs;
+     bintools = bintoolsDualAs;
+   });
+ 
++  gnatprove = callPackage ../development/libraries/ada/gnatprove {
++    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
++  };
++
+   gnu-smalltalk = callPackage ../development/compilers/gnu-smalltalk { };
+ 
+   gccgo = wrapCC (gcc.cc.override {
+@@ -17930,10 +17934,6 @@ with pkgs;
+ 
+   sparkleshare = callPackage ../applications/version-management/sparkleshare { };
+ 
+-  spark2014 = callPackage ../development/libraries/ada/spark2014 {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
+-  };
+-
+   spidermonkey_78 = callPackage ../development/interpreters/spidermonkey/78.nix {
+     inherit (darwin) libobjc;
+   };

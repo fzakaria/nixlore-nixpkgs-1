@@ -1,30 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/88] polypane: fix build
-Date: Tue, 23 Jan 2024 14:04:06 +0000
-Message-ID: <283222.patch.120e5534e37b@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/88] protonup-qt: fix build
+Date: Tue, 23 Jan 2024 14:04:07 +0000
+Message-ID: <283222.patch.8dd810d79197@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/120e5534e37b1b179b9b25fe5bd6de8967e79a74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/8dd810d791975577ff42ed23d6f2eb68e3fd77d2
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/polypane/default.nix | 1 -
+ pkgs/applications/misc/protonup-qt/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/polypane/default.nix b/pkgs/applications/networking/browsers/polypane/default.nix
-index cf963ab31785..6b0f919ea155 100644
---- a/pkgs/applications/networking/browsers/polypane/default.nix
-+++ b/pkgs/applications/networking/browsers/polypane/default.nix
-@@ -20,7 +20,6 @@ in appimageTools.wrapType2 {
-   extraPkgs = pkgs: appimageTools.defaultFhsEnvArgs.multiPkgs pkgs ++ [ pkgs.bash ];
+diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
+index 24cc1f5438ec..3a32e36ca896 100644
+--- a/pkgs/applications/misc/protonup-qt/default.nix
++++ b/pkgs/applications/misc/protonup-qt/default.nix
+@@ -12,7 +12,6 @@ appimageTools.wrapType2 {
+   inherit pname version src;
  
    extraInstallCommands = ''
--    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
-     install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
-     install -m 444 -D ${appimageContents}/${pname}.png \
-       $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    mv $out/bin/{${pname}-${version},${pname}}
+     mkdir -p $out/share/{applications,pixmaps}
+     cp ${appimageContents}/net.davidotek.pupgui2.desktop $out/share/applications/${pname}.desktop
+     cp ${appimageContents}/net.davidotek.pupgui2.png $out/share/pixmaps/${pname}.png

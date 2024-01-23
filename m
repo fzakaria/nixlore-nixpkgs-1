@@ -1,54 +1,47 @@
-From: "mkgvt" <mkgvt@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incus can't find zvol_id
-Date: Tue, 23 Jan 2024 15:30:07 +0000
-Message-ID: <283250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns-tools: remove myself as maintainer
+Date: Tue, 23 Jan 2024 15:33:59 +0000
+Message-ID: <283251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283250
-X-GitHub-Login: mkgvt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283251
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Incus fails to find `zvol_id` when launching a VM. (There is no problem launching a container.) It exits with the error message:
-```
-Error: Failed instance creation: Failed creating instance from image: exec: "zvol_id": executable file not found in $PATH
-```
-Lines 1815-1824 of incus/internal/server/storage/drivers/driver_zfs_volumes.go in the [Incus source code](https://github.com/lxc/incus) looks for it at `/lib/udev/zvol_id` or in the path. I think it means that there is a fixup that isn't being done.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `incus launch images:ubuntu/22.04/desktop test --vm --console=vga` (The specific image doesn't seem to matter.)
-2. Wait while the VM is created... It exits with the error message above.
-3. Verify that `zvol_id` is installed at `ls $(readlink $(which zfs) | sed 's:/bin.*::')/lib/udev/zvol_id` just not being found.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-
-Launching a VM should work as expected without the error message.
-
-### Notify maintainers
-
-@adamcstephens
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.7, NixOS, 23.11 (Tapir), 23.11.20231217.1e2e384`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283250
+GitHub: https://github.com/NixOS/nixpkgs/pull/283251
+base-commit: 624b8aefb3cc727abdfa2f7ad326053d1890a3f3

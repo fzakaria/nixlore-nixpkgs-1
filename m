@@ -1,17 +1,36 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "itsvic-dev" <itsvic-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 1.20.0 -> 1.20.1
-Date: Tue, 23 Jan 2024 18:32:38 +0000
-Message-ID: <283257.r1839620030@nixpkgs.nixlore.dev>
-In-Reply-To: <283257@nixpkgs.nixlore.dev>
-References: <283257@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rgbds_0.6.1_=E2=86=92_0.7.0?=
+Date: Tue, 23 Jan 2024 18:32:58 +0000
+Message-ID: <283282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283257#pullrequestreview-1839620030
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283282
+X-GitHub-Login: itsvic-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: rgbds
+- Latest released version: 0.7.0
 
-Reviewed-by: bzizou <bzizou@users.noreply.github.com>
+- Current version on the unstable channel: 0.6.1
+- Current version on the stable/release channel: 0.6.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@meithecatte @matthewbauer
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283282

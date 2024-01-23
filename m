@@ -1,30 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/88] joplin-desktop: fix build
-Date: Tue, 23 Jan 2024 14:03:41 +0000
-Message-ID: <283222.patch.c04eb74be9c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/88] keet: fix build
+Date: Tue, 23 Jan 2024 14:03:42 +0000
+Message-ID: <283222.patch.92850bd841e4@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/c04eb74be9c86b1dfbf9d705137cbe0884d7254c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/92850bd841e4034c55f0ba7dec2674097818a66f
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/joplin-desktop/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../applications/networking/instant-messengers/keet/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 47c9856260cf..6ef4bbeeaae0 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -51,7 +51,6 @@ let
-     multiArch = false; # no 32bit needed
-     extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
-     extraInstallCommands = ''
--      mv $out/bin/{${pname}-${version},${pname}}
-       source "${makeWrapper}/nix-support/setup-hook"
-       wrapProgram $out/bin/${pname} \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"
+diff --git a/pkgs/applications/networking/instant-messengers/keet/default.nix b/pkgs/applications/networking/instant-messengers/keet/default.nix
+index 557078cd8b50..c49442e38370 100644
+--- a/pkgs/applications/networking/instant-messengers/keet/default.nix
++++ b/pkgs/applications/networking/instant-messengers/keet/default.nix
+@@ -14,8 +14,6 @@ in appimageTools.wrapType2 {
+   inherit src pname version;
+ 
+   extraInstallCommands = ''
+-    mv $out/bin/${pname}-${version} $out/bin/${pname}
+-
+     install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/${pname}.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'

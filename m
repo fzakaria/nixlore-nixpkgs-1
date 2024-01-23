@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel-watcher: 0.23.1 -> 0.24.0
-Date: Tue, 23 Jan 2024 01:05:43 +0000
-Message-ID: <279898.c1905109353@nixpkgs.nixlore.dev>
-In-Reply-To: <279898@nixpkgs.nixlore.dev>
-References: <279898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Tue, 23 Jan 2024 01:49:44 +0000
+Message-ID: <279927.rc1462634204@nixpkgs.nixlore.dev>
+In-Reply-To: <279927.patch.de87abd74ba2@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev> <279927.patch.de87abd74ba2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279898#issuecomment-1905109353
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#discussion_r1462634204
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bazel-watcher bazel-watcher.passthru.tests
+> diff --git a/pkgs/development/python-modules/face-recognition/default.nix b/pkgs/development/python-modules/face-recognition/default.nix
+> @@ -36,6 +38,9 @@ buildPythonPackage rec {
+>      pytestCheckHook
+>    ];
+>  
+> +  # Disables tests when running with cuda due to https://github.com/NixOS/nixpkgs/issues/225912
+> +  doCheck = !config.cudaSupport;
+
+Note for future: I think it's more flexible to expose a passthru in `dlib` and test that intead of the global `config`, because one might override `dlib = prev.dlib.override { cudaSupport = true; }` specifically. But this is good enough as it is IMO

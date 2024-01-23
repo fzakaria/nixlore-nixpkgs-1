@@ -1,13 +1,13 @@
-From: "vmoens" <vmoens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 23 Jan 2024 11:37:31 +0000
-Message-ID: <275195.rc1463142342@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 13:00:56 +0000
+Message-ID: <275195.rc1463250362@nixpkgs.nixlore.dev>
 In-Reply-To: <275195.rc1463038620@nixpkgs.nixlore.dev>
 References: <275195@nixpkgs.nixlore.dev> <275195.rc1463038620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1463142342
-X-GitHub-Login: vmoens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1463250362
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # ValueError: Can't write images with one color channel.
 > +    "test_log_video"
 
-I guess it appears only here because it's a versioning issue? 
-But making tensorboard logger robust to 1d image seems to be the right thing to do, I can make a patch for that too.
+We are using `tensorboard==2.15.1` though.

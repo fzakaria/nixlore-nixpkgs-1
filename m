@@ -1,38 +1,32 @@
-From: "Gabriel Arazas" <foodogsquared@foodogsquared.one>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moar: 1.23.0 -> 1.23.3
-Date: Tue, 23 Jan 2024 15:45:56 +0000
-Message-ID: <283255.patch.2a2beb5e7bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <283255@nixpkgs.nixlore.dev>
-References: <283255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
+Date: Tue, 23 Jan 2024 15:46:18 +0000
+Message-ID: <283071.rc1463495559@nixpkgs.nixlore.dev>
+In-Reply-To: <283071.patch.1dbe55c93fe9@nixpkgs.nixlore.dev>
+References: <283071@nixpkgs.nixlore.dev> <283071.patch.1dbe55c93fe9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283255/commits/2a2beb5e7bf69c345ece7f875fdfed04da297888
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1463495559
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+> @@ -51,19 +56,29 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ lib.optionals fortranSupport [ gfortran ];
+>  
+> -  configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
+> +  configureFlags =
+> +    [
+> +      "--with-ucc=${lib.getDev ucc}"
+> +      "--with-ucx=${lib.getDev ucx}"
+> +      "--with-ucx-libdir=${lib.getLib ucx}/lib"
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index e5d949a2e4a6..26ee78a443ec 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "moar";
--  version = "1.23.0";
-+  version = "1.23.3";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tnFJKHrK1QlACYsiLlc5EX3du4H+nekEaeV+7wUsx48=";
-+    hash = "sha256-uun0HI56Y/NEDDcmVVz064wIYdn9oBKksL1ZacQbGEM=";
-   };
- 
-   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+This is not needed. configure picks it up automatically. `ompi_info` output:
+```
+MCA coll: ucc (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+MCA osc: ucx (MCA v2.1.0, API v3.0.0, Component v4.1.6)
+MCA pml: ucx (MCA v2.1.0, API v2.0.0, Component v4.1.6)
+```

@@ -1,15 +1,33 @@
-From: "matt-snider" <matt-snider@users.noreply.github.com>
+From: "jab" <jab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdt-language-server
-Date: Tue, 23 Jan 2024 21:31:49 +0000
-Message-ID: <283304.c1906953542@nixpkgs.nixlore.dev>
-In-Reply-To: <283304@nixpkgs.nixlore.dev>
-References: <283304@nixpkgs.nixlore.dev>
+Subject: Package request: await
+Date: Tue, 23 Jan 2024 21:36:30 +0000
+Message-ID: <283313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283304#issuecomment-1906953542
-X-GitHub-Login: matt-snider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283313
+X-GitHub-Login: jab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@britter There is already PR #279285 which was just merged so I think this should be closed unless you want to update it to just add the install hooks
+**Project description**
+
+"28Kb, small memory footprint, single binary that run list of commands in parallel and waits for their termination"
+
+
+**Metadata**
+
+* homepage URL: https://await-cli.app
+* source URL: https://github.com/slavaGanzin/await
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283313

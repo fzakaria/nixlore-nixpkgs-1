@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.labgrid: 23.0.4 -> 23.0.5, fix build
-Date: Tue, 23 Jan 2024 08:18:28 +0000
-Message-ID: <282984.rc1462874442@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 08:20:45 +0000
+Message-ID: <282984.rc1462878162@nixpkgs.nixlore.dev>
 In-Reply-To: <282984.rc1462868027@nixpkgs.nixlore.dev>
 References: <282984@nixpkgs.nixlore.dev> <282984.rc1462868027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282984#discussion_r1462874442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282984#discussion_r1462878162
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -, pyserial
 > +, pyserial-labgrid
 
-Oh, nice. I'll put `pyserial-labgrid` in `pythonRemoveDeps` then.
+Done.

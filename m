@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "massix" <massix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] op-geth: 1.101305.0 -> 1.101305.1
-Date: Tue, 23 Jan 2024 13:50:25 +0000
-Message-ID: <283154.merged.1706017825@nixpkgs.nixlore.dev>
-In-Reply-To: <283154@nixpkgs.nixlore.dev>
-References: <283154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotube: init at 3.4.0
+Date: Tue, 23 Jan 2024 13:52:04 +0000
+Message-ID: <283156.c1906104704@nixpkgs.nixlore.dev>
+In-Reply-To: <283156@nixpkgs.nixlore.dev>
+References: <283156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283154
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283156#issuecomment-1906104704
+X-GitHub-Login: massix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76a4ed26a36594d626db5530f3946382fa1db36d.
+As discussed in #200120 I'm closing my PR and keeping theirs.

@@ -1,151 +1,155 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] python311Packages.jsonargparse: init at 4.27.2
-Date: Tue, 23 Jan 2024 09:27:13 +0000
-Message-ID: <283167.patch.aa724f811637@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python311Packages.dvclive: 3.5.1 -> 3.41.1
+Date: Tue, 23 Jan 2024 09:27:14 +0000
+Message-ID: <283167.patch.595185b2d326@nixpkgs.nixlore.dev>
 In-Reply-To: <283167@nixpkgs.nixlore.dev>
 References: <283167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/aa724f81163725b54a06623d191de6d4c064c5ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/595185b2d3267e60da5e97ea120a2ca5ac98c0d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to mplement minimal boilerplate CLIs derived from various sources
+Diff: https://github.com/iterative/dvclive/compare/refs/tags/3.5.1...3.41.1
 
-https://github.com/omni-us/jsonargparse
+Changelog: https://github.com/iterative/dvclive/releases/tag/3.41.1
 ---
- .../python-modules/jsonargparse/default.nix   | 109 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 111 insertions(+)
- create mode 100644 pkgs/development/python-modules/jsonargparse/default.nix
+ .../python-modules/dvclive/default.nix        | 90 ++++++++++++++++++-
+ 1 file changed, 87 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-new file mode 100644
-index 000000000000..afe6f4220904
---- /dev/null
-+++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -0,0 +1,109 @@
-+{ lib
-+, argcomplete
-+, attrs
-+, buildPythonPackage
-+, docstring-parser
-+, fetchFromGitHub
-+, fsspec
-+, jsonnet
-+, jsonschema
-+, omegaconf
-+, pydantic
-+, pytest-subtests
-+, pytestCheckHook
-+, pythonOlder
-+, pyyaml
-+, reconplogger
-+, requests
-+, responses
-+, ruyaml
-+, setuptools
-+, types-pyyaml
-+, types-requests
-+, typeshed-client
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "jsonargparse";
-+  version = "4.27.2";
+diff --git a/pkgs/development/python-modules/dvclive/default.nix b/pkgs/development/python-modules/dvclive/default.nix
+index 67f70fffb3e0..f657ab37083c 100644
+--- a/pkgs/development/python-modules/dvclive/default.nix
++++ b/pkgs/development/python-modules/dvclive/default.nix
+@@ -1,21 +1,39 @@
+ { lib
+ , buildPythonPackage
++, datasets
+ , dvc
++, dvc-render
+ , dvc-studio-client
++, fastai
+ , fetchFromGitHub
+ , funcy
++, gto
++, jsonargparse
++, lightgbm
++, lightning
++, matplotlib
++, mmcv
++, numpy
++, optuna
++, pandas
++, pillow
+ , pytestCheckHook
+ , pythonOlder
+ , ruamel-yaml
++, scikit-learn
+ , scmrepo
+ , setuptools-scm
+ , tabulate
++, tensorflow
++, torch
++, transformers
++, xgboost
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "dvclive";
+-  version = "3.5.1";
+-  format = "pyproject";
++  version = "3.41.1";
 +  pyproject = true;
-+
-+  disabled = pythonOlder "3.11";
-+
-+  src = fetchFromGitHub {
-+    owner = "omni-us";
-+    repo = "jsonargparse";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-qvc0HpwgYXDayA0q0D598rCb+I3LuaPm2tmmd0E3rrk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pyyaml
-+  ];
-+
+ 
+   disabled = pythonOlder "3.8";
+ 
+@@ -23,7 +41,7 @@ buildPythonPackage rec {
+     owner = "iterative";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-QsA8HZ6wIWKvtQ+f3nyRKKZRNJS56eZ1sKw+KNHxfXc=";
++    hash = "sha256-PbgazRK3+CoJISh1ZXGjxDfbKHY/XqSvVrkpycvPi7c=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,12 +50,78 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     dvc
++    dvc-render
+     dvc-studio-client
+     funcy
++    gto
+     ruamel-yaml
+     scmrepo
+   ];
+ 
 +  passthru.optional-dependencies = {
 +    all = [
-+      argcomplete
-+      fsspec
-+      jsonnet
-+      jsonschema
-+      omegaconf
-+      ruyaml
-+      docstring-parser
-+      typeshed-client
-+      requests
++      jsonargparse
++      lightgbm
++      lightning
++      matplotlib
++      mmcv
++      numpy
++      optuna
++      pandas
++      pillow
++      scikit-learn
++      tensorflow
++      torch
++      transformers
++      xgboost
++    ] ++ jsonargparse.optional-dependencies.signatures;
++    image = [
++      numpy
++      pillow
 +    ];
-+    argcomplete = [
-+      argcomplete
++    sklearn = [
++      scikit-learn
 +    ];
-+    fsspec = [
-+      fsspec
++    plots = [
++      pandas
++      scikit-learn
++      numpy
 +    ];
-+    jsonnet = [
-+      jsonnet
-+      # jsonnet-binary
++    markdown = [
++      matplotlib
 +    ];
-+    jsonschema = [
-+      jsonschema
++    mmcv = [
++      mmcv
 +    ];
-+    omegaconf = [
-+      omegaconf
++    tf = [
++      tensorflow
 +    ];
-+    reconplogger = [
-+      reconplogger
++    xgb = [
++      xgboost
 +    ];
-+    ruyaml = [
-+      ruyaml
++    lgbm = [
++      lightgbm
 +    ];
-+    signatures = [
-+      docstring-parser
-+      typeshed-client
++    huggingface = [
++      datasets
++      transformers
 +    ];
-+    urls = [
-+      requests
++    # catalyst = [
++    #   catalyst
++    # ];
++    fastai = [
++      fastai
++    ];
++    lightning = [
++      lightning
++      torch
++      jsonargparse
++    ] ++ jsonargparse.optional-dependencies.signatures;
++    optuna = [
++      optuna
 +    ];
 +  };
 +
-+  nativeCheckInputs = [
-+    pytest-subtests
-+    pytestCheckHook
-+    types-pyyaml
-+    types-requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "jsonargparse"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to mplement minimal boilerplate CLIs derived from various sources";
-+    homepage = "https://github.com/omni-us/jsonargparse";
-+    changelog = "https://github.com/omni-us/jsonargparse/blob/${version}/CHANGELOG.rst";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 61692adc1a50..5711081cf69e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5875,6 +5875,8 @@ self: super: with self; {
+   # Circular dependency with dvc
+   doCheck = false;
  
-   json5 = callPackage ../development/python-modules/json5 { };
- 
-+  jsonargparse = callPackage ../development/python-modules/jsonargparse { };
-+
-   jsonconversion = callPackage ../development/python-modules/jsonconversion { };
- 
-   jsondate = callPackage ../development/python-modules/jsondate { };

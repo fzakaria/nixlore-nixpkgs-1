@@ -1,31 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/88] osu-lazer-bin: fix build
-Date: Tue, 23 Jan 2024 14:04:03 +0000
-Message-ID: <283222.patch.495dc42cc6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/88] p3x-onenote: fix build
+Date: Tue, 23 Jan 2024 14:04:04 +0000
+Message-ID: <283222.patch.79f86296481e@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/495dc42cc6dc96e88060f6eb3e5d6ec74b4e97e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/79f86296481ec2d4e15cae630cee347f5f39d45d
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/osu-lazer/bin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/office/p3x-onenote/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
-index 996c6b7f6810..465f9397a707 100644
---- a/pkgs/games/osu-lazer/bin.nix
-+++ b/pkgs/games/osu-lazer/bin.nix
-@@ -64,7 +64,7 @@ else appimageTools.wrapType2 {
-       contents = appimageTools.extract { inherit pname version src; };
-     in
-     ''
--      mv -v $out/bin/${pname}-${version} $out/bin/osu\!
-+      mv -v $out/bin/${pname} $out/bin/osu\!
-       install -m 444 -D ${contents}/osu\!.desktop -t $out/share/applications
-       for i in 16 32 48 64 96 128 256 512 1024; do
-         install -D ${contents}/osu\!.png $out/share/icons/hicolor/''${i}x$i/apps/osu\!.png
+diff --git a/pkgs/applications/office/p3x-onenote/default.nix b/pkgs/applications/office/p3x-onenote/default.nix
+index 29e4f90a957f..609edfa4a5d2 100644
+--- a/pkgs/applications/office/p3x-onenote/default.nix
++++ b/pkgs/applications/office/p3x-onenote/default.nix
+@@ -1,8 +1,9 @@
+ { lib, stdenv, appimageTools, desktop-file-utils, fetchurl }:
+ 
+ let
++  pname = "p3x-onenote";
+   version = "2023.4.117";
+-  name = "p3x-onenote-${version}";
++  #name = "p3x-onenote-${version}";
+ 
+   plat = {
+     aarch64-linux = "-arm64";
+@@ -22,18 +23,17 @@ let
+   };
+ 
+   appimageContents = appimageTools.extractType2 {
+-    inherit name src;
++    inherit pname version src;
+   };
+ in
+ appimageTools.wrapType2 rec {
+-  inherit name src;
++  inherit pname version src;
+ 
+   extraInstallCommands = ''
+     mkdir -p $out/share/pixmaps $out/share/licenses/p3x-onenote
+     cp ${appimageContents}/p3x-onenote.png $out/share/pixmaps/
+     cp ${appimageContents}/p3x-onenote.desktop $out
+     cp ${appimageContents}/LICENSE.electron.txt $out/share/licenses/p3x-onenote/LICENSE
+-    mv $out/bin/${name} $out/bin/p3x-onenote
+ 
+     ${desktop-file-utils}/bin/desktop-file-install --dir $out/share/applications \
+       --set-key Exec --set-value $out/bin/p3x-onenote \

@@ -1,20 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.1.67 -> 3.1.69
-Date: Tue, 23 Jan 2024 16:07:54 +0000
-Message-ID: <283245.c1906393931@nixpkgs.nixlore.dev>
-In-Reply-To: <283245@nixpkgs.nixlore.dev>
-References: <283245@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 23.11: gcc12 always first in PATH when `nix-shell -p gcc11` or `nix-shell -p gcc13`
+Date: Tue, 23 Jan 2024 16:09:52 +0000
+Message-ID: <283248.c1906397670@nixpkgs.nixlore.dev>
+In-Reply-To: <283248@nixpkgs.nixlore.dev>
+References: <283248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283245#issuecomment-1906393931
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283248#issuecomment-1906397670
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Interestingly, `nix-shell -p` always pulls in a gcc:
 
-  2 packages built:
+https://github.com/NixOS/nix/blob/master/src/nix-build/nix-build.cc#L276
 
-- checkov
-- checkov.dist
+> `joined << "{...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) \"shell\" { buildInputs = [ ";`
+
+Nevertheless, something must have changed in the last couple of weeks.

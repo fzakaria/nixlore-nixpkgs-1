@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pe-bear: 0.6.7 -> 0.6.7.3
-Date: Tue, 23 Jan 2024 16:27:06 +0000
-Message-ID: <282705.merged.1706027226@nixpkgs.nixlore.dev>
-In-Reply-To: <282705@nixpkgs.nixlore.dev>
-References: <282705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bonsai: refactor derivation and move to pkgs/by-name
+Date: Tue, 23 Jan 2024 16:47:25 +0000
+Message-ID: <283049.c1906486755@nixpkgs.nixlore.dev>
+In-Reply-To: <283049@nixpkgs.nixlore.dev>
+References: <283049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282705
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283049#issuecomment-1906486755
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b2ff894301d2e246c4426351b2cab04655a5349.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1397

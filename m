@@ -1,19 +1,15 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvim-treesitter markdown grammar update caused highlighting issue
-Date: Tue, 23 Jan 2024 10:05:59 +0000
-Message-ID: <282614.c1905708015@nixpkgs.nixlore.dev>
-In-Reply-To: <282614@nixpkgs.nixlore.dev>
-References: <282614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-openstackclient: 6.3.0 -> 6.4.0
+Date: Tue, 23 Jan 2024 10:07:46 +0000
+Message-ID: <282845.merged.1706004466@nixpkgs.nixlore.dev>
+In-Reply-To: <282845@nixpkgs.nixlore.dev>
+References: <282845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282614#issuecomment-1905708015
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282845
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been fixed already but update has not hit nixos.
-
-I know they just ran the generator 3 days ago but they really need to run it again.
-
-lazy.nvim got a really helpful update for nix and colorschemes need the treesitter update
+Merged into master as 04c4acda5c3a055b35e16203660d03e625bedc39.

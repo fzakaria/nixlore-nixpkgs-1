@@ -1,26 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordic: unstable-2023-10-17 -> 2.2.0-unstable-2024-01-20
-Date: Tue, 23 Jan 2024 12:01:15 +0000
-Message-ID: <283181.rc1463168841@nixpkgs.nixlore.dev>
-In-Reply-To: <283181.rc1463150351@nixpkgs.nixlore.dev>
-References: <283181@nixpkgs.nixlore.dev> <283181.rc1463150351@nixpkgs.nixlore.dev>
+Subject: Re: qt6 lrelease not found
+Date: Tue, 23 Jan 2024 12:04:23 +0000
+Message-ID: <283188.c1905896631@nixpkgs.nixlore.dev>
+In-Reply-To: <283188@nixpkgs.nixlore.dev>
+References: <283188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283181#discussion_r1463168841
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188#issuecomment-1905896631
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/nordic/default.nix b/pkgs/data/themes/nordic/default.nix
-> @@ -8,72 +8,72 @@
->  , jdupes
->  }:
->  
-> -stdenv.mkDerivation rec {
-> +stdenvNoCC.mkDerivation rec {
->    pname = "nordic";
-> -  version = "unstable-2023-10-17";
-> +  version = "unstable-2024-01-20";
+> @romildo is this issue about building 23.12 ? Not against it, just a bit unusual since it hasn't been merged yet
 
-this is first time I am interacting with you, very much impressed with your contribution to nixpkgs :heart:
+It is about updating mpc-qt to version 23.12, which migrated to qt6. The mentioned PR fails to build due to the issue reported here. Therefore this issue has to be fixed before mpc-qt can be updated in the nixpkgs repository.

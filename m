@@ -1,17 +1,17 @@
-From: "tennox" <tennox@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] s6-overlay: init at 3.1.6.2
-Date: Tue, 23 Jan 2024 14:25:15 +0000
-Message-ID: <283230.c1906165707@nixpkgs.nixlore.dev>
-In-Reply-To: <283230@nixpkgs.nixlore.dev>
-References: <283230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipcat: 0.16.2 -> 0.16.3
+Date: Tue, 23 Jan 2024 14:26:03 +0000
+Message-ID: <283183.r1838924001@nixpkgs.nixlore.dev>
+In-Reply-To: <283183@nixpkgs.nixlore.dev>
+References: <283183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283230#issuecomment-1906165707
-X-GitHub-Login: tennox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283183#pullrequestreview-1838924001
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I'm not sure whom to ask, pinging skaware packages' maintainers (as that's somehow related)...
-maybe you could give some feedback?
-@pmahoney @Profpatsch
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

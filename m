@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iotop-c: add meta.mainProgram
-Date: Tue, 23 Jan 2024 02:46:23 +0000
-Message-ID: <283029.merged.1705977983@nixpkgs.nixlore.dev>
-In-Reply-To: <283029@nixpkgs.nixlore.dev>
-References: <283029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-deny: 0.14.3 -> 0.14.7
+Date: Tue, 23 Jan 2024 02:48:51 +0000
+Message-ID: <283051.merged.1705978131@nixpkgs.nixlore.dev>
+In-Reply-To: <283051@nixpkgs.nixlore.dev>
+References: <283051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283051
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19213042721e3fd88fb9f1f4d9b63f367d28b4ae.
+Merged into release-23.11 as 74c3d9e1e7b0eef015d1a4d93acbd1666a5387b7.

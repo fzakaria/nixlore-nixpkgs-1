@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss_latest: 3.96.1 -> 3.97
-Date: Tue, 23 Jan 2024 23:33:03 +0000
-Message-ID: <283203.c1907090275@nixpkgs.nixlore.dev>
-In-Reply-To: <283203@nixpkgs.nixlore.dev>
-References: <283203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak.plugins.keycloak-restrict-client-auth: init at 23.0.0
+Date: Tue, 23 Jan 2024 23:51:55 +0000
+Message-ID: <283205.r1840138969@nixpkgs.nixlore.dev>
+In-Reply-To: <283205@nixpkgs.nixlore.dev>
+References: <283205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283203#issuecomment-1907090275
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283205#pullrequestreview-1840138969
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #283339
+Approved.
+
+LGTM, build and deployed on my keycloak (aarch64-linux)
+
+Reviewed-by: kloenk <kloenk@users.noreply.github.com>

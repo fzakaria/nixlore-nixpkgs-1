@@ -1,41 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-license: 0.5.1 -> 0.6.0
-Date: Tue, 23 Jan 2024 09:51:30 +0000
-Message-ID: <283173.patch.48d81dce4a24@nixpkgs.nixlore.dev>
-In-Reply-To: <283173@nixpkgs.nixlore.dev>
-References: <283173@nixpkgs.nixlore.dev>
+Subject: Re: Recent update causes VLC to segfault
+Date: Tue, 23 Jan 2024 09:54:23 +0000
+Message-ID: <283083.c1905686732@nixpkgs.nixlore.dev>
+In-Reply-To: <283083@nixpkgs.nixlore.dev>
+References: <283083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283173/commits/48d81dce4a243b112cfd48db9c3182368085dfc1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283083#issuecomment-1905686732
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 60ab60bdda8211df2c77ee08d5f40524bc34a433)
----
- pkgs/development/tools/rust/cargo-license/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> zsh: segmentation fault (core dumped)  ./result/bin/cvlc
 
-diff --git a/pkgs/development/tools/rust/cargo-license/default.nix b/pkgs/development/tools/rust/cargo-license/default.nix
-index 085286a7eb0b..c6bb649866b8 100644
---- a/pkgs/development/tools/rust/cargo-license/default.nix
-+++ b/pkgs/development/tools/rust/cargo-license/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-license";
--  version = "0.5.1";
-+  version = "0.6.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-M/QGM8jPLrDIoF1TVYDoVcHni1qaRCyZwHlYgia24Ro=";
-+    sha256 = "sha256-hBlyRk23gRfKdYuVnrFoDE883S32X9DFvTIsR2zfJck=";
-   };
- 
--  cargoSha256 = "sha256-2m+ornrQQzijyF30uQ6xpEiid6r6I1wTa8nn6Q0wNKo=";
-+  cargoHash = "sha256-4P2kR+Jxki62IdUKpMNL7hzBQWci2tKWrQXV5rkMXkw=";
- 
-   meta = with lib; {
-     description = "Cargo subcommand to see license of dependencies";
+Can you check coredumpctl for more details?
+
+Can you check if something like https://github.com/NixOS/nixpkgs/issues/45508#issuecomment-429656641 applies to your system?

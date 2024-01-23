@@ -1,156 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chickenPackages.chickenEggs: update
-Date: Tue, 23 Jan 2024 22:26:24 +0000
-Message-ID: <283204.c1907024847@nixpkgs.nixlore.dev>
-In-Reply-To: <283204@nixpkgs.nixlore.dev>
-References: <283204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.10.0 -> 9.11.1
+Date: Tue, 23 Jan 2024 22:26:34 +0000
+Message-ID: <283202.c1907025045@nixpkgs.nixlore.dev>
+In-Reply-To: <283202@nixpkgs.nixlore.dev>
+References: <283202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283204#issuecomment-1907024847
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283202#issuecomment-1907025045
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283204` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+They usually provide stable links for release notes on their help site
 
-  20 packages marked as broken and skipped:
-
-- chickenPackages_5.chickenEggs.F-operator
-- chickenPackages_5.chickenEggs.chickadee
-- chickenPackages_5.chickenEggs.coops-utils
-- chickenPackages_5.chickenEggs.dust
-- chickenPackages_5.chickenEggs.hyde
-- chickenPackages_5.chickenEggs.ipfs
-- chickenPackages_5.chickenEggs.lsp-server
-- chickenPackages_5.chickenEggs.multipart-form-data
-- chickenPackages_5.chickenEggs.pandoc
-- chickenPackages_5.chickenEggs.pseudo-meta-egg-info
-- chickenPackages_5.chickenEggs.pyffi
-- chickenPackages_5.chickenEggs.qwiki
-- chickenPackages_5.chickenEggs.salmonella-diff
-- chickenPackages_5.chickenEggs.salmonella-feeds
-- chickenPackages_5.chickenEggs.salmonella-html-report
-- chickenPackages_5.chickenEggs.sourcehut
-- chickenPackages_5.chickenEggs.svnwiki2html
-- chickenPackages_5.chickenEggs.topham
-- chickenPackages_5.chickenEggs.transducers
-- chickenPackages_5.chickenEggs.transmission
-
-  115 packages built:
-
-- chickenPackages_5.chickenEggs.acetone
-- chickenPackages_5.chickenEggs.amb
-- chickenPackages_5.chickenEggs.apropos
-- chickenPackages_5.chickenEggs.awful
-- chickenPackages_5.chickenEggs.awful-main
-- chickenPackages_5.chickenEggs.awful-postgresql
-- chickenPackages_5.chickenEggs.awful-salmonella-tar
-- chickenPackages_5.chickenEggs.awful-sql-de-lite
-- chickenPackages_5.chickenEggs.awful-sqlite3
-- chickenPackages_5.chickenEggs.awful-sse
-- chickenPackages_5.chickenEggs.awful-ssl
-- chickenPackages_5.chickenEggs.awful-static-pages
-- chickenPackages_5.chickenEggs.binary-search
-- chickenPackages_5.chickenEggs.blob-utils
-- chickenPackages_5.chickenEggs.bloom-filter
-- chickenPackages_5.chickenEggs.breadline
-- chickenPackages_5.chickenEggs.brev
-- chickenPackages_5.chickenEggs.brev-separate
-- chickenPackages_5.chickenEggs.call-table-generics
-- chickenPackages_5.chickenEggs.check-errors
-- chickenPackages_5.chickenEggs.chicken-update
-- chickenPackages_5.chickenEggs.clucker
-- chickenPackages_5.chickenEggs.coin-change
-- chickenPackages_5.chickenEggs.comic-snarfer
-- chickenPackages_5.chickenEggs.condition-utils
-- chickenPackages_5.chickenEggs.csm
-- chickenPackages_5.chickenEggs.cst
-- chickenPackages_5.chickenEggs.define-er-syntax
-- chickenPackages_5.chickenEggs.define-options
-- chickenPackages_5.chickenEggs.directory-utils
-- chickenPackages_5.chickenEggs.dwim-sort
-- chickenPackages_5.chickenEggs.estraier-client
-- chickenPackages_5.chickenEggs.fix-me-now
-- chickenPackages_5.chickenEggs.gemini
-- chickenPackages_5.chickenEggs.gemini-client
-- chickenPackages_5.chickenEggs.geminih
-- chickenPackages_5.chickenEggs.gemrefinder
-- chickenPackages_5.chickenEggs.generalized-arrays
-- chickenPackages_5.chickenEggs.geo-utils
-- chickenPackages_5.chickenEggs.getopt-utils
-- chickenPackages_5.chickenEggs.henrietta-cache
-- chickenPackages_5.chickenEggs.hmac
-- chickenPackages_5.chickenEggs.http-client
-- chickenPackages_5.chickenEggs.http-session
-- chickenPackages_5.chickenEggs.intarweb
-- chickenPackages_5.chickenEggs.ioctl
-- chickenPackages_5.chickenEggs.json-rpc
-- chickenPackages_5.chickenEggs.json-utils
-- chickenPackages_5.chickenEggs.levenshtein
-- chickenPackages_5.chickenEggs.list-utils
-- chickenPackages_5.chickenEggs.locale
-- chickenPackages_5.chickenEggs.make-tests
-- chickenPackages_5.chickenEggs.match-generics
-- chickenPackages_5.chickenEggs.md5
-- chickenPackages_5.chickenEggs.message-digest
-- chickenPackages_5.chickenEggs.message-digest-primitive
-- chickenPackages_5.chickenEggs.message-digest-type
-- chickenPackages_5.chickenEggs.message-digest-utils
-- chickenPackages_5.chickenEggs.minissh
-- chickenPackages_5.chickenEggs.mistie
-- chickenPackages_5.chickenEggs.moremacros
-- chickenPackages_5.chickenEggs.mosquitto
-- chickenPackages_5.chickenEggs.nanosleep
-- chickenPackages_5.chickenEggs.oauth
-- chickenPackages_5.chickenEggs.openssl
-- chickenPackages_5.chickenEggs.pastiche
-- chickenPackages_5.chickenEggs.pkg-config
-- chickenPackages_5.chickenEggs.posix-utils
-- chickenPackages_5.chickenEggs.preserve
-- chickenPackages_5.chickenEggs.quasiwalk
-- chickenPackages_5.chickenEggs.redis
-- chickenPackages_5.chickenEggs.remote-mailbox
-- chickenPackages_5.chickenEggs.rest-bind
-- chickenPackages_5.chickenEggs.ripemd
-- chickenPackages_5.chickenEggs.salmonella
-- chickenPackages_5.chickenEggs.scheme-indent
-- chickenPackages_5.chickenEggs.sendfile
-- chickenPackages_5.chickenEggs.sexpc
-- chickenPackages_5.chickenEggs.sha1
-- chickenPackages_5.chickenEggs.sha2
-- chickenPackages_5.chickenEggs.simple-logger
-- chickenPackages_5.chickenEggs.spiffy
-- chickenPackages_5.chickenEggs.spiffy-cgi-handlers
-- chickenPackages_5.chickenEggs.spiffy-cookies
-- chickenPackages_5.chickenEggs.spiffy-directory-listing
-- chickenPackages_5.chickenEggs.spiffy-request-vars
-- chickenPackages_5.chickenEggs.spiffy-sexpr-log
-- chickenPackages_5.chickenEggs.spiffy-uri-match
-- chickenPackages_5.chickenEggs.sql-de-lite
-- chickenPackages_5.chickenEggs.sqlite3
-- chickenPackages_5.chickenEggs.srfi-113
-- chickenPackages_5.chickenEggs.srfi-134
-- chickenPackages_5.chickenEggs.srfi-174
-- chickenPackages_5.chickenEggs.srfi-19
-- chickenPackages_5.chickenEggs.srfi-209
-- chickenPackages_5.chickenEggs.srfi-27
-- chickenPackages_5.chickenEggs.srfi-29
-- chickenPackages_5.chickenEggs.srfi-41
-- chickenPackages_5.chickenEggs.srfi-45
-- chickenPackages_5.chickenEggs.srfi-67
-- chickenPackages_5.chickenEggs.stack
-- chickenPackages_5.chickenEggs.string-utils
-- chickenPackages_5.chickenEggs.strse
-- chickenPackages_5.chickenEggs.svgpath
-- chickenPackages_5.chickenEggs.synch
-- chickenPackages_5.chickenEggs.test-new-egg
-- chickenPackages_5.chickenEggs.thread-utils
-- chickenPackages_5.chickenEggs.tiger-hash
-- chickenPackages_5.chickenEggs.timed-resource
-- chickenPackages_5.chickenEggs.tiny-prolog
-- chickenPackages_5.chickenEggs.uuid-lib
-- chickenPackages_5.chickenEggs.ws-client
-- chickenPackages_5.chickenEggs.xj
-- chickenPackages_5.chickenEggs.xml-rpc
-- chickenPackages_5.chickenEggs.zshbrev
+Example link (for future commits):
+https://help.gitkraken.com/gitkraken-client/current/#version-9-11-1

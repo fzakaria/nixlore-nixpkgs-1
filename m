@@ -1,26 +1,20 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpremote: 1.20.0 -> 1.22.1
-Date: Tue, 23 Jan 2024 23:31:18 +0000
-Message-ID: <283299.r1840121687@nixpkgs.nixlore.dev>
-In-Reply-To: <283299@nixpkgs.nixlore.dev>
-References: <283299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nss_latest: 3.96.1 -> 3.97
+Date: Tue, 23 Jan 2024 23:33:02 +0000
+Message-ID: <283339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283299#pullrequestreview-1840121687
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283339
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #283203.
 
-LGTM
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Result of `nixpkgs-review pr 283299` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- mpremote
-- mpremote.dist
-
-Reviewed-by: 999eagle <999eagle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283339
+base-commit: 547c924c5407c76196554ceaa35048e14e381481

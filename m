@@ -1,42 +1,31 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: and testVersion
-Date: Tue, 23 Jan 2024 09:28:12 +0000
-Message-ID: <283168.patch.5db0147c5f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <283168@nixpkgs.nixlore.dev>
-References: <283168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aesedb: 0.1.4 -> 0.1.6
+Date: Tue, 23 Jan 2024 09:29:09 +0000
+Message-ID: <283143.c1905644035@nixpkgs.nixlore.dev>
+In-Reply-To: <283143@nixpkgs.nixlore.dev>
+References: <283143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283168/commits/5db0147c5f6f010119f1992cb1048e048ef0454a
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283143#issuecomment-1905644035
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 283143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index fee62a7fd981..62c18f959670 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, stdenv }:
-+{ lib, buildGoModule, fetchFromGitHub, stdenv, testers, earthly }:
- 
- buildGoModule rec {
-   pname = "earthly";
-@@ -39,6 +39,13 @@ buildGoModule rec {
-     mv $out/bin/debugger $out/bin/earthly-debugger
-   '';
- 
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      package = earthly;
-+      version = "v${version}";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Build automation for the container era";
-     homepage = "https://earthly.dev/";
+  2 packages failed to build:
+
+- netexec
+- netexec.dist
+
+  8 packages built:
+
+- crackmapexec
+- crackmapexec.dist
+- python311Packages.aesedb
+- python311Packages.aesedb.dist
+- python311Packages.lsassy
+- python311Packages.lsassy.dist
+- python311Packages.pypykatz
+- python311Packages.pypykatz.dist

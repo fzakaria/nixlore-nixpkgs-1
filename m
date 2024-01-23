@@ -1,17 +1,25 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] config.services.fwknopd: new service
-Date: Tue, 23 Jan 2024 22:08:30 +0000
-Message-ID: <281877.c1907001727@nixpkgs.nixlore.dev>
-In-Reply-To: <281877@nixpkgs.nixlore.dev>
-References: <281877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polypane: 17.0.0 -> 17.1.0
+Date: Tue, 23 Jan 2024 22:10:54 +0000
+Message-ID: <282028.r1840033881@nixpkgs.nixlore.dev>
+In-Reply-To: <282028@nixpkgs.nixlore.dev>
+References: <282028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281877#issuecomment-1907001727
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282028#pullrequestreview-1840033881
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 @AndersonTorres, implemented your suggestions, thanks folks!
+Approved.
 
-Also redone the config generator in the `lib.generators.toINI` style.
+Looks ok.
+
+Result of `nixpkgs-review pr 282028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- polypane
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

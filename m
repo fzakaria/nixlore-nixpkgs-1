@@ -1,27 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Tue, 23 Jan 2024 00:24:42 +0000
-Message-ID: <275195.rc1462584380@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.google-cloud-resource-manager: 1.10.4 -> 1.11.0
+Date: Tue, 23 Jan 2024 01:08:26 +0000
+Message-ID: <275501.c1905111598@nixpkgs.nixlore.dev>
+In-Reply-To: <275501@nixpkgs.nixlore.dev>
+References: <275501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1462584380
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275501#issuecomment-1905111598
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-> @@ -0,0 +1,163 @@
-> [...]
-> +    "torchrl"
-> +  ];
-> +
-> +  # We have to delete the source because otherwise it is used instead of the installed package.
-> +  preCheck = ''
-> +    rm -rf torchrl
-> +
-> +    export XDG_RUNTIME_DIR=$(mktemp -d)
-
-No need to change this, but I still don't know why prefer this over `$TMPDIR`
+@ofborg build python311Packages.google-cloud-resource-manager python311Packages.google-cloud-resource-manager.passthru.tests

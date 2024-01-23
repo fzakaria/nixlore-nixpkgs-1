@@ -1,15 +1,20 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 4.5.1 -> 4.5.2
-Date: Tue, 23 Jan 2024 00:16:18 +0000
-Message-ID: <282991.merged.1705968978@nixpkgs.nixlore.dev>
-In-Reply-To: <282991@nixpkgs.nixlore.dev>
-References: <282991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] clisp: fix build
+Date: Tue, 23 Jan 2024 00:18:33 +0000
+Message-ID: <283037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282991
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283037
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 73652eca2e27591dd72a1d62b86b071e29a8d4c7.
+Bot-based backport to `release-23.11`, triggered by a label in #273677.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283037
+base-commit: 7b708ba0aed2f10d712a44dd5d1582234d662b17

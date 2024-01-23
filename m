@@ -1,30 +1,36 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RobbieBuxton" <RobbieBuxton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Mon, 22 Jan 2024 22:36:15 +0000
-Message-ID: <279790.rc1462503291@nixpkgs.nixlore.dev>
-In-Reply-To: <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
-References: <279790@nixpkgs.nixlore.dev> <279790.patch.d37cc3f3e6c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: use cuda and blas properly
+Date: Tue, 23 Jan 2024 00:05:14 +0000
+Message-ID: <279927.c1905053491@nixpkgs.nixlore.dev>
+In-Reply-To: <279927@nixpkgs.nixlore.dev>
+References: <279927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1462503291
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279927#issuecomment-1905053491
+X-GitHub-Login: RobbieBuxton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/powersploit/package.nix b/pkgs/by-name/po/powersploit/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  };
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/share/powersploit
-> +    cp -a * $out/share/powersploit
-> +
+Result of `nixpkgs-review pr 279927 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true;  }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1460956819 made a bunch of files executable, none of which have a shebang
-```suggestion
-    find $out/share -type f -exec chmod -x {} \;
-```
+  1 package marked as broken and skipped:
+
+- python312Packages.openturns
+
+  14 packages built:
+
+- dlib
+- openturns
+- php81Extensions.pdlib
+- php82Extensions.pdlib
+- php83Extensions.pdlib
+- python311Packages.dlib
+- python311Packages.dlib.dist
+- python311Packages.face-recognition
+- python311Packages.face-recognition.dist
+- python311Packages.openturns
+- python312Packages.dlib
+- python312Packages.dlib.dist
+- python312Packages.face-recognition
+- python312Packages.face-recognition.dist

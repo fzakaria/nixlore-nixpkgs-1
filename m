@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinput: 1.24.0 -> 1.25.0
-Date: Tue, 23 Jan 2024 11:13:58 +0000
-Message-ID: <281178.merged.1706008438@nixpkgs.nixlore.dev>
-In-Reply-To: <281178@nixpkgs.nixlore.dev>
-References: <281178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] speakersafetyd: init at 0.1.9
+Date: Tue, 23 Jan 2024 11:21:53 +0000
+Message-ID: <281305.c1905834311@nixpkgs.nixlore.dev>
+In-Reply-To: <281305@nixpkgs.nixlore.dev>
+References: <281305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281178
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281305#issuecomment-1905834311
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 496556a2a8370706314a04c593cb40a41fb817af.
+Successfully created backport PR for `release-23.11`:
+- #283192

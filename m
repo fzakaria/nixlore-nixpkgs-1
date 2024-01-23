@@ -1,17 +1,17 @@
-From: "yannham" <yannham@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Tue, 23 Jan 2024 11:39:10 +0000
-Message-ID: <281576.rc1463144450@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build with GCC 13 by using fmt_8 -> fmt_9. Fixes #281027
+Date: Tue, 23 Jan 2024 12:00:50 +0000
+Message-ID: <281858.c1905891066@nixpkgs.nixlore.dev>
+In-Reply-To: <281858@nixpkgs.nixlore.dev>
+References: <281858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1463144450
-X-GitHub-Login: yannham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1905891066
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+> Is there an upstream issue about supporting cryptography 41?
 
-@SomeoneSerge I was ready to change it if it turned out not to be the right approach, but I personally find the current solution simpler and without action at a distance. So if you're ok with it I'm all in for merging in that state :slightly_smiling_face:
+Yes, in https://github.com/NixOS/nixpkgs/pull/281858#issuecomment-1899358602, I'll add it as a code comment to make it more obvious.

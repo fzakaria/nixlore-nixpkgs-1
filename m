@@ -1,27 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3packages.openai-triton-no-cuda not importable
-Date: Tue, 23 Jan 2024 14:58:57 +0000
-Message-ID: <283235.c1906231209@nixpkgs.nixlore.dev>
-In-Reply-To: <283235@nixpkgs.nixlore.dev>
-References: <283235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpart: 1.5.1 -> 1.6.0
+Date: Tue, 23 Jan 2024 15:00:21 +0000
+Message-ID: <283216.r1839007256@nixpkgs.nixlore.dev>
+In-Reply-To: <283216@nixpkgs.nixlore.dev>
+References: <283216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283235#issuecomment-1906231209
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283216#pullrequestreview-1839007256
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Regarding ptxas: I see that ptxas is explicitly removed from triton via a patch in nixpkgs. I do not know why
+Approved.
 
-Because `ptxas` is unfree and if we kept it we couldn't have Hydra build and cache the package
-
->  via a patch in nixpkgs
-
-Actually, there should've been a patch merged upstream to make cuda-free usage easier, I don't recall what happened to it at this point.
-
-> triton requires both setuptools and ptxas during import
-
-This sounds wrong, possibly an issue upstream. I think it shouldn't ask for `setuptools` even though triton does do compilation at runtime.
-
-Similarly, there have been patches to make ptxas optional, so it shouldn't be required at import time, only when using cuda-specific features.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

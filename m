@@ -1,27 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
-Date: Tue, 23 Jan 2024 16:12:54 +0000
-Message-ID: <283071.rc1463535732@nixpkgs.nixlore.dev>
-In-Reply-To: <283071.patch.0a06b6d7084b@nixpkgs.nixlore.dev>
-References: <283071@nixpkgs.nixlore.dev> <283071.patch.0a06b6d7084b@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 23.11: gcc12 always first in PATH when `nix-shell -p gcc11` or `nix-shell -p gcc13`
+Date: Tue, 23 Jan 2024 16:13:06 +0000
+Message-ID: <283248.c1906403586@nixpkgs.nixlore.dev>
+In-Reply-To: <283248@nixpkgs.nixlore.dev>
+References: <283248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1463535732
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283248#issuecomment-1906403586
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-> @@ -29,21 +42,38 @@ stdenv.mkDerivation  rec {
-> [...]
-> +    [
-> +      perl
-> +      openssh
-> +      hwloc
-> +    ]
-> +    ++ lib.optionals withSlurm [
-> +      (lib.getLib slurm)
-> +      (lib.getDev slurm)
-
-Do you really need both? `slurm` is not enough?
+nix-shell uses stdenv which pulls the default gcc.  That's never changed in the history.

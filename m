@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ThatLurker" <ThatLurker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dual-function-keys: 1.4.0 -> 1.5.0
-Date: Tue, 23 Jan 2024 00:43:59 +0000
-Message-ID: <275026.merged.1705970639@nixpkgs.nixlore.dev>
-In-Reply-To: <275026@nixpkgs.nixlore.dev>
-References: <275026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yle-dl: 20220425 -> 20240130
+Date: Tue, 23 Jan 2024 07:41:25 +0000
+Message-ID: <274866.c1905459422@nixpkgs.nixlore.dev>
+In-Reply-To: <274866@nixpkgs.nixlore.dev>
+References: <274866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275026
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274866#issuecomment-1905459422
+X-GitHub-Login: ThatLurker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0aafcd61619ef60bd75906abddd812956f761906.
+> Thanks for your contribution!
+> 
+> Please [adjust](https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions) your commit message.
+
+@gepbird I did the requested changes.

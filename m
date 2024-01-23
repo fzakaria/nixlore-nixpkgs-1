@@ -1,45 +1,25 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: move darwinSdkVersion to hostPlatform
-Date: Tue, 23 Jan 2024 06:45:22 +0000
-Message-ID: <283120.patch.9a1126f9bc40@nixpkgs.nixlore.dev>
-In-Reply-To: <283120@nixpkgs.nixlore.dev>
-References: <283120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien-common: Fix rpyc version requirement
+Date: Tue, 23 Jan 2024 06:48:51 +0000
+Message-ID: <283067.rc1462795008@nixpkgs.nixlore.dev>
+In-Reply-To: <283067.rc1462777008@nixpkgs.nixlore.dev>
+References: <283067@nixpkgs.nixlore.dev> <283067.rc1462777008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283120/commits/9a1126f9bc402691f8f079545c943f4d74800d71
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283067#discussion_r1462795008
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wamr/default.nix          | 2 +-
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -38,6 +38,13 @@ buildPythonPackage rec {
+>      appdirs
+>    ];
+>  
+> +  # Temporarily fix rpyc version requirement before upstream switch to latest
+> +  # See: https://github.com/linien-org/pyrp3/pull/10#pullrequestreview-1585887668
 
-diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-index 56f8274828ca..b71410f24d6d 100644
---- a/pkgs/development/interpreters/wamr/default.nix
-+++ b/pkgs/development/interpreters/wamr/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = lib.optionals stdenv.isDarwin [
--    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.targetPlatform.darwinSdkVersion}"
-+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinSdkVersion}"
-   ];
- 
-   sourceRoot = let
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 564c5c60eb51..068c04b4c89e 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -204,7 +204,7 @@ qtModule {
-   ] ++ lib.optionals enableProprietaryCodecs [
-     "-DQT_FEATURE_webengine_proprietary_codecs=ON"
-   ] ++ lib.optionals stdenv.isDarwin [
--    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.targetPlatform.darwinSdkVersion}"
-+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.hostPlatform.darwinSdkVersion}"
-   ];
- 
-   propagatedBuildInputs = [
+> In anycase, I'm thinking of perhaps introducing a `rpyc4` package instead as the issue is with the compatibility with the server Python, which currently uses a a Python version which supports only rpyc4... That's what upstream tried to explain in [linien-org/pyrp3#10 (comment)](https://github.com/linien-org/pyrp3/pull/10#discussion_r1302816237)
+
+Understood. Will disregard this PR now.

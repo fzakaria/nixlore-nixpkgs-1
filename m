@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "desktopToDarwinBundle: use imagemagick_light"
-Date: Tue, 23 Jan 2024 16:09:15 +0000
-Message-ID: <282764.merged.1706026155@nixpkgs.nixlore.dev>
-In-Reply-To: <282764@nixpkgs.nixlore.dev>
-References: <282764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pe-bear: 0.6.7 -> 0.6.7.3
+Date: Tue, 23 Jan 2024 16:27:06 +0000
+Message-ID: <282705.merged.1706027226@nixpkgs.nixlore.dev>
+In-Reply-To: <282705@nixpkgs.nixlore.dev>
+References: <282705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282764
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282705
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4b679cb90a8053896326c68115d98d561c929662.
+Merged into master as 4b2ff894301d2e246c4426351b2cab04655a5349.

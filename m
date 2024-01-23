@@ -1,71 +1,47 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] why3: move the OCaml library to its own dev output
-Date: Tue, 23 Jan 2024 05:53:44 +0000
-Message-ID: <283101.patch.fc9bf3f31e15@nixpkgs.nixlore.dev>
-In-Reply-To: <283101@nixpkgs.nixlore.dev>
-References: <283101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11]: yazi: 0.1.5 -> 0.2.2
+Date: Tue, 23 Jan 2024 05:54:14 +0000
+Message-ID: <283102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283101/commits/fc9bf3f31e15657978200e81ef3d9e9f75e581ad
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283102
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/easycrypt/default.nix | 3 ++-
- pkgs/applications/science/logic/why3/default.nix      | 7 +++++++
- pkgs/development/tools/analysis/frama-c/default.nix   | 2 +-
- 3 files changed, 10 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
-index 36ff9f2046f8..2869bcd6e1e3 100644
---- a/pkgs/applications/science/logic/easycrypt/default.nix
-+++ b/pkgs/applications/science/logic/easycrypt/default.nix
-@@ -22,11 +22,12 @@ stdenv.mkDerivation rec {
-     batteries
-     dune-build-info
-     inifiles
-+    why3
-     yojson
-     zarith
-   ];
- 
--  propagatedBuildInputs = [ why3 ];
-+  propagatedBuildInputs = [ why3.out ];
- 
-   strictDeps = true;
- 
-diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
-index 758d11e4252a..1676ca4c2a4f 100644
---- a/pkgs/applications/science/logic/why3/default.nix
-+++ b/pkgs/applications/science/logic/why3/default.nix
-@@ -55,8 +55,15 @@ stdenv.mkDerivation rec {
-     (lib.enableFeature ideSupport "ide")
-   ];
- 
-+  outputs = [ "out" "dev" ];
-+
-   installTargets = [ "install" "install-lib" ];
- 
-+  postInstall = ''
-+    mkdir -p $dev/lib
-+    mv $out/lib/ocaml $dev/lib/
-+  '';
-+
-   passthru.withProvers = callPackage ./with-provers.nix {};
- 
-   meta = with lib; {
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index 0ff3e6ad1af6..1bf477cf3d16 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -20,7 +20,7 @@ let
-     ppx_deriving_yojson
-     ppx_import
-     stdlib-shims
--    why3
-+    why3.dev
-     re
-     result
-     seq
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283102
+base-commit: 74c3d9e1e7b0eef015d1a4d93acbd1666a5387b7

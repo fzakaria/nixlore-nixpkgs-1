@@ -1,20 +1,17 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: 0.23.0 -> 0.24.0
-Date: Tue, 23 Jan 2024 08:34:18 +0000
-Message-ID: <282869.c1905554049@nixpkgs.nixlore.dev>
-In-Reply-To: <282869@nixpkgs.nixlore.dev>
-References: <282869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.24.2 -> 2.24.4
+Date: Tue, 23 Jan 2024 08:35:58 +0000
+Message-ID: <283016.r1838164053@nixpkgs.nixlore.dev>
+In-Reply-To: <283016@nixpkgs.nixlore.dev>
+References: <283016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282869#issuecomment-1905554049
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283016#pullrequestreview-1838164053
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
+Reviewed-by: shyim <shyim@users.noreply.github.com>

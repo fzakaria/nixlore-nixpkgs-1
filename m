@@ -1,17 +1,17 @@
-From: "posch" <posch@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
-Date: Tue, 23 Jan 2024 09:20:46 +0000
-Message-ID: <282034.c1905629906@nixpkgs.nixlore.dev>
-In-Reply-To: <282034@nixpkgs.nixlore.dev>
-References: <282034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naproche: unstable-2023-07-11 -> unstable-2024-01-18
+Date: Tue, 23 Jan 2024 10:29:53 +0000
+Message-ID: <281821.r1838408030@nixpkgs.nixlore.dev>
+In-Reply-To: <281821@nixpkgs.nixlore.dev>
+References: <281821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#issuecomment-1905629906
-X-GitHub-Login: posch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281821#pullrequestreview-1838408030
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we merge this or do you have more comments?
+Approved.
 
-I have no objections.
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>

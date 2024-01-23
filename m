@@ -1,23 +1,27 @@
-From: "willjr" <willjr@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: facetimehd
-Date: Mon, 22 Jan 2024 22:46:18 +0000
-Message-ID: <280306.c1904962697@nixpkgs.nixlore.dev>
-In-Reply-To: <280306@nixpkgs.nixlore.dev>
-References: <280306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 5.4.2 -> 5.4.4
+Date: Tue, 23 Jan 2024 00:53:54 +0000
+Message-ID: <280495.rc1462603581@nixpkgs.nixlore.dev>
+In-Reply-To: <280495.patch.dbd66e11cc09@nixpkgs.nixlore.dev>
+References: <280495@nixpkgs.nixlore.dev> <280495.patch.dbd66e11cc09@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280306#issuecomment-1904962697
-X-GitHub-Login: willjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280495#discussion_r1462603581
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for reporting this @jmc-figueira. Looks like there's a patch at [patjak/facetimehd#28](https://github.com/patjak/facetimehd/issues/28) that might fix this.
+> diff --git a/pkgs/by-name/si/simplex-chat-desktop/package.nix b/pkgs/by-name/si/simplex-chat-desktop/package.nix
+> @@ -1,15 +1,19 @@
+> [...]
+>    src = fetchurl {
+>      url = "https://github.com/simplex-chat/simplex-chat/releases/download/v${version}/simplex-desktop-x86_64.AppImage";
+> -    hash = "sha256-t9wFOKGmy/mGFtETv1EkturAM4Swq1q/zoegpQ7dcrc=";
+> +    hash = "sha256-FvYC4UioPij8t48CkFxuxJedOOPOf7Gw8cFj99Eyfbo=";
+> +  } // {
+> +    # To help nix-update generating correct Diff url:
+> +    rev = "refs/tags/v${version}";
+>    };
 
-I'm not sure I can see a patch for @jmc-figueira's (and my) [build error](https://github.com/NixOS/nixpkgs/issues/280306#issue-2077038794)?
-
-i.e. the issue you mentioned looks like it's suggesting a firmware update, rather than a missing a kernel header file during compilation?
-
-> Unfortunately, my macbook is gathering dust somewhere, and I can only try to make time this weekend to find it and get it up to date with a fix.
-> 
-> In the meantime, happy to review a PR if you manage to get the patch to work.
+This looks too hacky. Does `gitUpdater` with `url` and `rev-prefix` work?

@@ -1,19 +1,23 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3packages.openai-triton-no-cuda not importable
-Date: Tue, 23 Jan 2024 15:53:25 +0000
-Message-ID: <283235.c1906363922@nixpkgs.nixlore.dev>
-In-Reply-To: <283235@nixpkgs.nixlore.dev>
-References: <283235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umockdev: enable strictDeps
+Date: Tue, 23 Jan 2024 15:57:31 +0000
+Message-ID: <283252.rc1463512432@nixpkgs.nixlore.dev>
+In-Reply-To: <283252.patch.ded8c868f688@nixpkgs.nixlore.dev>
+References: <283252@nixpkgs.nixlore.dev> <283252.patch.ded8c868f688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283235#issuecomment-1906363922
-X-GitHub-Login: phiadaarr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283252#discussion_r1463512432
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your quick reply, @SomeoneSerge, highly appreciated :)
+> diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
+> @@ -59,10 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    nativeCheckInputs = [
+>      python3
+> -    which
+> +    systemdMinimal
 
-I am ready to put work into this. What would you recommend to solve this issue going forward? It would be great if you could provide some pointers to issues/merge requests (maybe also upstream) with past attempts at this.
-
-Also some advice on how to practically develop a patch for triton & nixpkgs practically would be highly appreciated. My approach would be to fork both triton and nixpkgs, push changes to my triton fork, adapt the reference in nixpkgs locally, calculate the sha256sum and then build with `nix-build -A python3Packages.openai-triton`. This is a rather tedious process. Is there a simpler way? Many thanks!
+Maybe we should patch it in https://github.com/martinpitt/umockdev/blob/6a1d57a80a511c8a6cc8a0756673d4f5f0f53146/src/umockdev-record.vala#L226 so that it works at runtime?

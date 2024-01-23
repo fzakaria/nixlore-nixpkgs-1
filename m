@@ -1,27 +1,21 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
-Date: Tue, 23 Jan 2024 15:42:17 +0000
-Message-ID: <283071.rc1463489431@nixpkgs.nixlore.dev>
-In-Reply-To: <283071.patch.0a06b6d7084b@nixpkgs.nixlore.dev>
-References: <283071@nixpkgs.nixlore.dev> <283071.patch.0a06b6d7084b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/corectrl: add package option
+Date: Tue, 23 Jan 2024 15:44:14 +0000
+Message-ID: <283059.r1839152056@nixpkgs.nixlore.dev>
+In-Reply-To: <283059@nixpkgs.nixlore.dev>
+References: <283059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1463489431
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283059#pullrequestreview-1839152056
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mpich/tests/default.nix b/pkgs/development/libraries/mpich/tests/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ mpi ];
-> +
-> +  passthru = {
-> +    inherit mpi;
-> +  };
-> +
-> +  meta.mainProgram = "cpi";
+Changes requested.
 
-Please add and change the description here. This helps to tell what the test is good for.
+Diff itself lgtm now.
+But as per our https://github.com/NixOS/nixpkgs/blob/aa6c8ae3a62ce1b2888d5a9fa8e726a4dcaa6c31/CONTRIBUTING.md#commit-conventions you will need to squash your two commits into a single one titled `nixos/corectrl: add package option`.
+
+I'll mark your PR as draft until you are done.
+This is to prevent accidental mass-pings if the rebase is going sideways (happens from time to time)

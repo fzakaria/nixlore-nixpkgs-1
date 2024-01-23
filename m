@@ -1,15 +1,16 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regripper: init at unstable-2023-07-23
-Date: Tue, 23 Jan 2024 02:07:19 +0000
-Message-ID: <278373.c1905162363@nixpkgs.nixlore.dev>
-In-Reply-To: <278373@nixpkgs.nixlore.dev>
-References: <278373@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ytmdl
+Date: Tue, 23 Jan 2024 05:08:04 +0000
+Message-ID: <278376.c1905301872@nixpkgs.nixlore.dev>
+In-Reply-To: <278376@nixpkgs.nixlore.dev>
+References: <278376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278373#issuecomment-1905162363
-X-GitHub-Login: zakame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278376#issuecomment-1905301872
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @D3vil0p3r and @stigtsp for your contributions! 🎉 🚀
+This should be fixed with the last merge of staging-next
+https://hydra.nixos.org/build/247285651

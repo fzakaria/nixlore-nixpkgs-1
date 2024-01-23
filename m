@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: patch for libxml2.12
-Date: Tue, 23 Jan 2024 10:08:28 +0000
-Message-ID: <283175.c1905712198@nixpkgs.nixlore.dev>
-In-Reply-To: <283175@nixpkgs.nixlore.dev>
-References: <283175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graalvm-ce: 21.0.1 -> 21.0.2
+Date: Tue, 23 Jan 2024 10:17:50 +0000
+Message-ID: <283078.r1838384134@nixpkgs.nixlore.dev>
+In-Reply-To: <283078@nixpkgs.nixlore.dev>
+References: <283078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283175#issuecomment-1905712198
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283078#pullrequestreview-1838384134
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi !
+Approved.
 
-Thanks for your contribution!
-
-I'll leave it to @jtojnar
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

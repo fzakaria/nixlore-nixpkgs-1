@@ -1,52 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python311Packages.logmatic-python: init at 0.1.7
-Date: Tue, 23 Jan 2024 09:27:11 +0000
-Message-ID: <283167.patch.b0de35af031b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python311Packages.reconplogger: init at 4.13.0
+Date: Tue, 23 Jan 2024 09:27:12 +0000
+Message-ID: <283167.patch.3835e47059ee@nixpkgs.nixlore.dev>
 In-Reply-To: <283167@nixpkgs.nixlore.dev>
 References: <283167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/b0de35af031b4282ac99919384f029a18704d819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167/commits/3835e47059eee32eaf5ef0eb03fce90e8c9b8ab4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python helpers to send logs to Logmatic.io
+Module to ease the standardization of logging within omni:us
 
-https://github.com/logmatic/logmatic-python
+https://github.com/omni-us/reconplogger
 ---
- .../logmatic-python/default.nix               | 44 +++++++++++++++++++
+ .../python-modules/reconplogger/default.nix   | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/logmatic-python/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reconplogger/default.nix
 
-diff --git a/pkgs/development/python-modules/logmatic-python/default.nix b/pkgs/development/python-modules/logmatic-python/default.nix
+diff --git a/pkgs/development/python-modules/reconplogger/default.nix b/pkgs/development/python-modules/reconplogger/default.nix
 new file mode 100644
-index 000000000000..24416041f7b2
+index 000000000000..e6791dddb1d6
 --- /dev/null
-+++ b/pkgs/development/python-modules/logmatic-python/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/reconplogger/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, python-json-logger
++, flask
++, logmatic-python
++, pytestCheckHook
 +, pythonOlder
++, pyyaml
++, requests
 +, setuptools
++, testfixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "logmatic-python";
-+  version = "0.1.7";
++  pname = "reconplogger";
++  version = "4.13.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "logmatic";
-+    repo = "logmatic-python";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-UYKm00KhXnPQDkKJVm7s0gOwZ3GNY07O0oKbzPhAdVE=";
++    owner = "omni-us";
++    repo = "reconplogger";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-eqo26u99nTO/8kgG9nqeVArWJiwP4wqkcisAju8vOPs=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,33 +59,47 @@ index 000000000000..24416041f7b2
 +  ];
 +
 +  propagatedBuildInputs = [
-+    python-json-logger
++    logmatic-python
++    pyyaml
 +  ];
 +
-+  # Only functional tests, no unit tests
-+  doCheck = false;
++  passthru.optional-dependencies = {
++    all = [
++      flask
++      requests
++    ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    testfixtures
++  ];
 +
 +  pythonImportsCheck = [
-+    "logmatic"
++    "reconplogger"
++  ];
++
++  pytestFlagsArray = [
++    "reconplogger_tests.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Python helpers to send logs to Logmatic.io";
-+    homepage = "https://github.com/logmatic/logmatic-python";
++    description = "Module to ease the standardization of logging within omni:us";
++    homepage = "https://github.com/omni-us/reconplogger";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8c6152194880..530673e6fac8 100644
+index 530673e6fac8..61692adc1a50 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6641,6 +6641,8 @@ self: super: with self; {
+@@ -12464,6 +12464,8 @@ self: super: with self; {
  
-   logilab-constraint = callPackage ../development/python-modules/logilab/constraint.nix { };
+   recommonmark = callPackage ../development/python-modules/recommonmark { };
  
-+  logmatic-python = callPackage ../development/python-modules/logmatic-python { };
++  reconplogger = callPackage ../development/python-modules/reconplogger { };
 +
-   logster = callPackage ../development/python-modules/logster { };
+   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
  
-   loguru = callPackage ../development/python-modules/loguru { };
+   recurring-ical-events = callPackage ../development/python-modules/recurring-ical-events { };

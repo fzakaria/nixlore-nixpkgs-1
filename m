@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "eyeinsky" <eyeinsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xsimd: disable on PowerPC (no Altivec, build fails)
-Date: Tue, 23 Jan 2024 06:46:59 +0000
-Message-ID: <279475.closed.1705992419@nixpkgs.nixlore.dev>
-In-Reply-To: <279475@nixpkgs.nixlore.dev>
-References: <279475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] keybase: 6.0.2 -> 6.2.4; keybase-gui: 6.0.2 -> 6.2.4; backport to 23.05
+Date: Tue, 23 Jan 2024 11:13:18 +0000
+Message-ID: <279435.c1905821014@nixpkgs.nixlore.dev>
+In-Reply-To: <279435@nixpkgs.nixlore.dev>
+References: <279435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279475
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279435#issuecomment-1905821014
+X-GitHub-Login: eyeinsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@NickCao Thanks! Since I was doing 23.11 backport anyway, did this one as well. Maybe helps someone who hasn't upgraded yet.

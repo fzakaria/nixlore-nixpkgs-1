@@ -1,15 +1,15 @@
-From: "massix" <massix@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: init at 3.4.0
-Date: Tue, 23 Jan 2024 13:52:04 +0000
-Message-ID: <283156.closed.1706017924@nixpkgs.nixlore.dev>
-In-Reply-To: <283156@nixpkgs.nixlore.dev>
-References: <283156@nixpkgs.nixlore.dev>
+Subject: Re: qt6 lrelease not found
+Date: Tue, 23 Jan 2024 13:53:55 +0000
+Message-ID: <283188.c1906108000@nixpkgs.nixlore.dev>
+In-Reply-To: <283188@nixpkgs.nixlore.dev>
+References: <283188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283156
-X-GitHub-Login: massix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188#issuecomment-1906108000
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We've been having this issue for long: https://github.com/NixOS/nixpkgs/issues/214765. The current fix is just to patch individual packages and hope qmake fade out one day.

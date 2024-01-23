@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.awscrt: 0.19.19 -> 0.20.2
-Date: Tue, 23 Jan 2024 11:47:25 +0000
-Message-ID: <283197.patch.642076e9a4d6@nixpkgs.nixlore.dev>
-In-Reply-To: <283197@nixpkgs.nixlore.dev>
-References: <283197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] bankstown-lv2: init at 1.1.0
+Date: Tue, 23 Jan 2024 11:48:53 +0000
+Message-ID: <283198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283197/commits/642076e9a4d69571c44b2370dd0e3f6560fe9add
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283198
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awscrt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #281307.
 
-diff --git a/pkgs/development/python-modules/awscrt/default.nix b/pkgs/development/python-modules/awscrt/default.nix
-index dc499f2bcb6c..81a6fa7acfef 100644
---- a/pkgs/development/python-modules/awscrt/default.nix
-+++ b/pkgs/development/python-modules/awscrt/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "awscrt";
--  version = "0.19.19";
-+  version = "0.20.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HBURU13uFGpsJqOC7T6tViWaEFs7fX2CNVOuVn0Djf4=";
-+    hash = "sha256-vnfu0gWfE0eC501VG4Wqlv73CMbThAhmQxtiwO6vwsU=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283198
+base-commit: 9d8199ab9a5589272067cd4c9df422b8655cd0cd

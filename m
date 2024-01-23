@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: fix desktop item name
-Date: Tue, 23 Jan 2024 20:00:58 +0000
-Message-ID: <282586.closed.1706040058@nixpkgs.nixlore.dev>
-In-Reply-To: <282586@nixpkgs.nixlore.dev>
-References: <282586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [master] haskell.compiler.ghc96: 9.6.3 -> 9.6.4
+Date: Tue, 23 Jan 2024 20:05:01 +0000
+Message-ID: <283025.merged.1706040301@nixpkgs.nixlore.dev>
+In-Reply-To: <283025@nixpkgs.nixlore.dev>
+References: <283025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282586
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283025
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 0e756e65d5b1134e1364a731b583e233385ac7ae.

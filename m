@@ -1,20 +1,15 @@
-From: "thenbe" <thenbe@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thonny: add dependency dbus-next
-Date: Tue, 23 Jan 2024 01:56:15 +0000
-Message-ID: <282511.c1905152926@nixpkgs.nixlore.dev>
-In-Reply-To: <282511@nixpkgs.nixlore.dev>
-References: <282511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fanficfare: 4.29.0 -> 4.30.0
+Date: Tue, 23 Jan 2024 01:58:12 +0000
+Message-ID: <282501.merged.1705975092@nixpkgs.nixlore.dev>
+In-Reply-To: <282501@nixpkgs.nixlore.dev>
+References: <282501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282511#issuecomment-1905152926
-X-GitHub-Login: thenbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282501
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 282511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- thonny
-- thonny.dist
+Merged into master as 16cad9294bb35072e3f86b49fa8224fda68150a4.

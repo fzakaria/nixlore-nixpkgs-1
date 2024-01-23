@@ -1,109 +1,85 @@
 From: "GetPsyched" <priyanshu@getpsyched.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] banana-cursor: move to the new by-name convention
-Date: Tue, 23 Jan 2024 11:54:19 +0000
-Message-ID: <283199.patch.ac50329e42a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] banana-cursor: refactor to build from source and update meta
+Date: Tue, 23 Jan 2024 11:54:20 +0000
+Message-ID: <283199.patch.1eaac5791b38@nixpkgs.nixlore.dev>
 In-Reply-To: <283199@nixpkgs.nixlore.dev>
 References: <283199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283199/commits/ac50329e42a7fa86d410b1c18fecb11b99ea42ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283199/commits/1eaac5791b383754f65ac848c9eebe5e10996b46
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/banana-cursor/package.nix | 31 +++++++++++++++++++++++
- pkgs/data/icons/banana-cursor/default.nix | 31 -----------------------
- pkgs/top-level/all-packages.nix           |  2 --
- 3 files changed, 31 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/by-name/ba/banana-cursor/package.nix
- delete mode 100644 pkgs/data/icons/banana-cursor/default.nix
+ pkgs/by-name/ba/banana-cursor/package.nix | 43 ++++++++++++++++-------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
 
 diff --git a/pkgs/by-name/ba/banana-cursor/package.nix b/pkgs/by-name/ba/banana-cursor/package.nix
-new file mode 100644
-index 000000000000..b89213c6d6fb
---- /dev/null
+index b89213c6d6fb..8467221c8de3 100644
+--- a/pkgs/by-name/ba/banana-cursor/package.nix
 +++ b/pkgs/by-name/ba/banana-cursor/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+stdenvNoCC.mkDerivation rec {
-+  pname = "banana-cursor";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "ful1e5";
-+    repo = "banana-cursor";
-+    rev = "v${version}";
-+    sha256 = "sha256-PI7381xf/GctQTnfcE0W3M3z2kqbX4VexMf17C61hT8=";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/share/icons
-+    mv themes/Banana $out/share/icons
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ful1e5/banana-cursor";
-+    description = "The banana cursor theme";
-+    license = licenses.gpl3;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ yrd ];
-+  };
-+}
-diff --git a/pkgs/data/icons/banana-cursor/default.nix b/pkgs/data/icons/banana-cursor/default.nix
-deleted file mode 100644
-index b89213c6d6fb..000000000000
---- a/pkgs/data/icons/banana-cursor/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
+@@ -1,31 +1,50 @@
 -{
 -  lib,
 -  stdenvNoCC,
 -  fetchFromGitHub,
--}:
++{ fetchFromGitHub
++, lib
++, stdenvNoCC
++
++, # build deps
++  clickgen
++, python3Packages
+ }:
 -stdenvNoCC.mkDerivation rec {
--  pname = "banana-cursor";
--  version = "1.0.0";
--
--  src = fetchFromGitHub {
--    owner = "ful1e5";
--    repo = "banana-cursor";
++
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "banana-cursor";
+   version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ful1e5";
+     repo = "banana-cursor";
 -    rev = "v${version}";
--    sha256 = "sha256-PI7381xf/GctQTnfcE0W3M3z2kqbX4VexMf17C61hT8=";
--  };
--
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-PI7381xf/GctQTnfcE0W3M3z2kqbX4VexMf17C61hT8=";
+   };
+ 
 -  dontBuild = true;
--
--  installPhase = ''
--    mkdir -p $out/share/icons
++  nativeBuildInputs = [
++    clickgen
++    python3Packages.attrs
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    ctgen build.toml -p x11 -o $out
++
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/share/icons
 -    mv themes/Banana $out/share/icons
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/ful1e5/banana-cursor";
++    mv $out/Banana $out/share/icons
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
++    description = "The Banana Cursor";
+     homepage = "https://github.com/ful1e5/banana-cursor";
 -    description = "The banana cursor theme";
 -    license = licenses.gpl3;
 -    platforms = platforms.linux;
--    maintainers = with maintainers; [ yrd ];
--  };
++    license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ yrd ];
++    platforms = platforms.linux;
+   };
 -}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0465b1f328d0..e71d6ea04ed6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29053,8 +29053,6 @@ with pkgs;
- 
-   bakoma_ttf = callPackage ../data/fonts/bakoma-ttf { };
- 
--  banana-cursor = callPackage ../data/icons/banana-cursor { };
--
-   barlow = callPackage ../data/fonts/barlow { };
- 
-   base16-schemes = callPackage ../data/themes/base16-schemes { };
++})

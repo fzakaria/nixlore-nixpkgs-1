@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] cargo-license: 0.5.1 -> 0.6.0
-Date: Tue, 23 Jan 2024 09:51:29 +0000
-Message-ID: <283173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-license: 0.5.1 -> 0.6.0
+Date: Tue, 23 Jan 2024 09:51:30 +0000
+Message-ID: <283128.c1905681786@nixpkgs.nixlore.dev>
+In-Reply-To: <283128@nixpkgs.nixlore.dev>
+References: <283128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283128#issuecomment-1905681786
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283128.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283173
-base-commit: e3154eccbb0c8236cc44ff9bb41218e4e26fb4ad
+Successfully created backport PR for `release-23.11`:
+- #283173

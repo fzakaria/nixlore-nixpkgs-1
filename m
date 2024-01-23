@@ -1,17 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Extensions.blackfire: 1.92.6 -> 1.92.8
-Date: Tue, 23 Jan 2024 07:59:06 +0000
-Message-ID: <283076.r1838065700@nixpkgs.nixlore.dev>
-In-Reply-To: <283076@nixpkgs.nixlore.dev>
-References: <283076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.12.11 -> 3.12.12
+Date: Tue, 23 Jan 2024 08:00:47 +0000
+Message-ID: <283099.merged.1705996847@nixpkgs.nixlore.dev>
+In-Reply-To: <283099@nixpkgs.nixlore.dev>
+References: <283099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283076#pullrequestreview-1838065700
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283099
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Merged into master as a0b6f17c095b3d490ef62b27f9a08a21925ab52e.

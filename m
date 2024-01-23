@@ -1,74 +1,27 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bkcrack: 1.6.0 -> 1.6.1
-Date: Tue, 23 Jan 2024 08:57:15 +0000
-Message-ID: <283158.patch.3904424ff0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <283158@nixpkgs.nixlore.dev>
-References: <283158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Move Ada packages into own namespace
+Date: Tue, 23 Jan 2024 08:58:45 +0000
+Message-ID: <283123.rc1462934799@nixpkgs.nixlore.dev>
+In-Reply-To: <283123.patch.941ec05a1225@nixpkgs.nixlore.dev>
+References: <283123@nixpkgs.nixlore.dev> <283123.patch.941ec05a1225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283158/commits/3904424ff0cc8cb790a5e91f190cd18332f6d3af
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123#discussion_r1462934799
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bkcrack/default.nix | 26 +++++++++++++++++--------
- 1 file changed, 18 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
+> @@ -1,29 +1,46 @@
+> [...]
+> +   };
+> +
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gnatprove";
+> +
+> +  version = "fsf-${gnat_version}";
 
-diff --git a/pkgs/tools/security/bkcrack/default.nix b/pkgs/tools/security/bkcrack/default.nix
-index 6345cbdc9602..afc18759c78d 100644
---- a/pkgs/tools/security/bkcrack/default.nix
-+++ b/pkgs/tools/security/bkcrack/default.nix
-@@ -2,33 +2,43 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, nix-update-script
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "bkcrack";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "kimci86";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-VfPRX9lOPyen8CujiBtTCbD5e7xd9X2OQ1uZ6JWKwtY=";
-+    repo = "bkcrack";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-x7JK7+DcD2uSWZRTJQPGCcF2mHBlu6FwYUbuYzbvD+s=";
-   };
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   nativeBuildInputs = [ cmake ];
- 
-+  cmakeFlags = [
-+    "-DBKCRACK_BUILD_TESTING=${if finalAttrs.doCheck then "ON" else "OFF"}"
-+  ];
-+
-   postInstall = ''
--    mkdir -p $out/bin $out/share/licenses/bkcrack
-+    mkdir -p $out/bin $out/share/doc/bkcrack $out/share/licenses/bkcrack
-     mv $out/bkcrack $out/bin/
-     mv $out/license.txt $out/share/licenses/bkcrack
--    rm -r $out/example $out/tools $out/readme.md
-+    mv $out/example $out/tools $out/readme.md $out/share/doc/bkcrack
-   '';
- 
-+  doCheck = true;
-+
-   meta = with lib; {
-     description = "Crack legacy zip encryption with Biham and Kocher's known plaintext attack";
-     homepage = "https://github.com/kimci86/bkcrack";
-     license = licenses.zlib;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ erdnaxe ];
-+    mainProgram = "bkcrack";
-   };
--}
-+})
+I am unsure whether it is a great idea to set the version without date. E.g. if some day we want to bump the git revision, the version remains unchanged.

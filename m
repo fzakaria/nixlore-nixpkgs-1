@@ -1,51 +1,31 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "John Chadwick" <john@jchw.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: also unset PYTHONSAFEPATH in python wrapper
-Date: Tue, 23 Jan 2024 05:18:43 +0000
-Message-ID: <283095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: also unset PYTHONSAFEPATH in python wrapper
+Date: Tue, 23 Jan 2024 05:18:44 +0000
+Message-ID: <283095.patch.a55b396e056a@nixpkgs.nixlore.dev>
+In-Reply-To: <283095@nixpkgs.nixlore.dev>
+References: <283095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283095/commits/a55b396e056a14bdb3f60151599488da8ff8b7d4
 X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As of https://github.com/ms-jpq/chadtree/commit/d0c6bdd9588fe8514b5ba270e8b7c8d55e42fd05, CHADtree sets both `PYTHONPATH` and `PYTHONSAFEPATH`. This breaks the `PYTHONPATH` for the Neovim-wrapped Python interpreter. Since `PYTHONSAFEPATH` is brand new I don't think there's any real chance this will break anything.
-
-This fixes CHADtree which stopped working after #281796 / 02cf44d84292d34122ff71ba7567c7eb6513a5ec.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283095
-base-commit: f52a5610dd6d4efd349111e06338a595960892ea
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 29146a769843..3ff760b21885 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -102,7 +102,7 @@ let
+           --replace 'Name=Neovim' 'Name=Neovim wrapper'
+       ''
+       + lib.optionalString finalAttrs.withPython3 ''
+-        makeWrapper ${python3Env.interpreter} $out/bin/nvim-python3 --unset PYTHONPATH
++        makeWrapper ${python3Env.interpreter} $out/bin/nvim-python3 --unset PYTHONPATH --unset PYTHONSAFEPATH
+       ''
+       + lib.optionalString (finalAttrs.rubyEnv != null) ''
+         ln -s ${finalAttrs.rubyEnv}/bin/neovim-ruby-host $out/bin/nvim-ruby

@@ -1,42 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mpc-qt: 23.02 -> 23.12
-Date: Tue, 23 Jan 2024 12:50:44 +0000
-Message-ID: <280943.c1905993801@nixpkgs.nixlore.dev>
-In-Reply-To: <280943@nixpkgs.nixlore.dev>
-References: <280943@nixpkgs.nixlore.dev>
+Subject: Re: Switch `umockdev` to `strictDeps = true;`
+Date: Tue, 23 Jan 2024 14:46:36 +0000
+Message-ID: <280697.c1906206490@nixpkgs.nixlore.dev>
+In-Reply-To: <280697@nixpkgs.nixlore.dev>
+References: <280697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280943#issuecomment-1905993801
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280697#issuecomment-1906206490
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo this builds after applying this patch
+`umockdev-record` and the test for `umockdev-run` both use `udevadm` to get information about devices, which is not currently provided by any input. Adding `systemdMinimal` (which provides `udevadm`) to the check inputs makes this build without errors, even with `strictDeps`. Since `umockdev-record` (a binary output) needs `udevadm`, `systemdMinimal` should probably also be in the regular build inputs.
 
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-280943/nixpkgs]$ git diff
-diff --git a/pkgs/applications/video/mpc-qt/default.nix b/pkgs/applications/video/mpc-qt/default.nix
-index 522fcf7754a5..9bb23b548e3f 100644
---- a/pkgs/applications/video/mpc-qt/default.nix
-+++ b/pkgs/applications/video/mpc-qt/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , qmake
- , qttools
-+, qtbase
- , mpv
- , wrapQtAppsHook
- , gitUpdater
-@@ -35,6 +36,10 @@ stdenv.mkDerivation rec {
-     substituteInPlace lconvert.pri --replace "qtPrepareTool(LCONVERT, lconvert)" "qtPrepareTool(LCONVERT, lconvert, , , ${qttools}/bin)"
-   '';
- 
-+  postConfigure = ''
-+    substituteInPlace Makefile --replace ${qtbase}/bin/lrelease ${qttools.dev}/bin/lrelease
-+  '';
-+
-   qmakeFlags = [
-     "MPCQT_VERSION=${version}"
-   ];
-```
+(just stumbled across this randomly and thought I'd try to find out what's up)

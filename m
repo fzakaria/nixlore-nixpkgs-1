@@ -1,15 +1,15 @@
-From: "bzmrgonz" <bzmrgonz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stirling PDF
-Date: Tue, 23 Jan 2024 16:01:24 +0000
-Message-ID: <282169.c1906380151@nixpkgs.nixlore.dev>
-In-Reply-To: <282169@nixpkgs.nixlore.dev>
-References: <282169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.rapidfuzz: 3.6.0 -> 3.6.1
+Date: Tue, 23 Jan 2024 16:08:24 +0000
+Message-ID: <282512.merged.1706026104@nixpkgs.nixlore.dev>
+In-Reply-To: <282512@nixpkgs.nixlore.dev>
+References: <282512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282169#issuecomment-1906380151
-X-GitHub-Login: bzmrgonz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282512
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See if this helps you.. https://discourse.nixos.org/t/overriding-the-jdk-for-gradle-in-a-nix-flake/36541/2   or this discussion from the top (concerning java apps)... https://github.com/NixOS/nixpkgs/issues/278518
+Merged into staging-next as 815eff41eeae1897aaeb0beccb57a84281a955f5.

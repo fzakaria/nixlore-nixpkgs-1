@@ -1,23 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umockdev: enable strictDeps
-Date: Tue, 23 Jan 2024 21:25:42 +0000
-Message-ID: <283252.rc1464013379@nixpkgs.nixlore.dev>
-In-Reply-To: <283252.rc1463512432@nixpkgs.nixlore.dev>
-References: <283252@nixpkgs.nixlore.dev> <283252.rc1463512432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 9.10.0 -> 9.11.1
+Date: Tue, 23 Jan 2024 21:47:37 +0000
+Message-ID: <283202.r1839999374@nixpkgs.nixlore.dev>
+In-Reply-To: <283202@nixpkgs.nixlore.dev>
+References: <283202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283252#discussion_r1464013379
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283202#pullrequestreview-1839999374
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-> @@ -59,10 +59,13 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    nativeCheckInputs = [
->      python3
-> -    which
-> +    systemdMinimal
+Approved.
 
-I guess most of the packages tested with the help of umockdev already depend on systemd. But patching it here explicitly might be nicer in case there is an exception to this.
+i couldnt find any stable link either, oh well
+
+![image](https://github.com/NixOS/nixpkgs/assets/12160/3bac6b3e-9034-4caf-8b46-49c1ba2f1961)
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

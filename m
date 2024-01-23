@@ -1,15 +1,17 @@
-From: "ThatLurker" <ThatLurker@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_yle-dl_20220425_=E2=86=92_20231214?=
-Date: Tue, 23 Jan 2024 08:22:39 +0000
-Message-ID: <282981.closed.1705998159@nixpkgs.nixlore.dev>
-In-Reply-To: <282981@nixpkgs.nixlore.dev>
-References: <282981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile-extras: 0.23.0 -> 0.24.0
+Date: Tue, 23 Jan 2024 08:26:41 +0000
+Message-ID: <282869.r1838137045@nixpkgs.nixlore.dev>
+In-Reply-To: <282869@nixpkgs.nixlore.dev>
+References: <282869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282981
-X-GitHub-Login: ThatLurker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282869#pullrequestreview-1838137045
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>

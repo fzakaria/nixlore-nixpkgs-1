@@ -1,17 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
-Date: Tue, 23 Jan 2024 19:33:42 +0000
-Message-ID: <282034.rc1463897854@nixpkgs.nixlore.dev>
-In-Reply-To: <282034.rc1463329833@nixpkgs.nixlore.dev>
-References: <282034@nixpkgs.nixlore.dev> <282034.rc1463329833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-23.11] gnutls: 3.8.2 -> 3.8.3
+Date: Tue, 23 Jan 2024 19:45:43 +0000
+Message-ID: <281775.merged.1706039143@nixpkgs.nixlore.dev>
+In-Reply-To: <281775@nixpkgs.nixlore.dev>
+References: <281775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#discussion_r1463897854
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281775
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-
-I am open to replacing it, preferably with a simple patch (or substituteInPlace). The current solution will also not just break silently.
+Merged into staging-23.11 as aec8bc5a012fa21a1d6dc987d0f0b60b3e38609f.

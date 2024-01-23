@@ -1,19 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firewalld-gui: 2.0.2 -> 2.1.0
-Date: Tue, 23 Jan 2024 15:40:54 +0000
-Message-ID: <279106.r1839143800@nixpkgs.nixlore.dev>
-In-Reply-To: <279106@nixpkgs.nixlore.dev>
-References: <279106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] firefox-{devedition,beta}{-bin}-unwrapped: {121.0b9, 119.0b6, 118.0b9} -> 122.0b6
+Date: Tue, 23 Jan 2024 16:25:54 +0000
+Message-ID: <279153.c1906430831@nixpkgs.nixlore.dev>
+In-Reply-To: <279153@nixpkgs.nixlore.dev>
+References: <279153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279106#pullrequestreview-1839143800
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279153#issuecomment-1906430831
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Simple version bump.
-
-Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
+Unfortunately, FF 123 ist now beta

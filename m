@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.stupidartnet: init at 1.4.0, ledfx: 2.0.86 -> 2.0.89
-Date: Tue, 23 Jan 2024 18:33:55 +0000
-Message-ID: <282874.rc1463805082@nixpkgs.nixlore.dev>
-In-Reply-To: <282874.rc1461758527@nixpkgs.nixlore.dev>
-References: <282874@nixpkgs.nixlore.dev> <282874.rc1461758527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bonsai: refactor derivation and move to pkgs/by-name
+Date: Tue, 23 Jan 2024 18:37:24 +0000
+Message-ID: <283049.merged.1706035044@nixpkgs.nixlore.dev>
+In-Reply-To: <283049@nixpkgs.nixlore.dev>
+References: <283049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282874#discussion_r1463805082
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283049
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ledfx/default.nix b/pkgs/applications/audio/ledfx/default.nix
-> @@ -5,32 +5,34 @@
-> [...]
-> -      --replace "'rpi-ws281x>=4.3.0; platform_system == \"Linux\"'," "" \
-> -      --replace "sentry-sdk==1.38.0" "sentry-sdk" \
-> -      --replace "~=" ">="
-> -  '';
-> +  pythonRelaxDeps = true;
-> +
-> +  pythonRemoveDeps = [
-> +     # not packaged
-
-Thanks, fixed.
+Merged into master as edcff388a08f24b62dd09a27e86eb0c4313eb798.

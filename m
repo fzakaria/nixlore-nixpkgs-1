@@ -1,50 +1,50 @@
-From: "vkleen" <vkleen@users.noreply.github.com>
+From: "Viktor Kleen" <viktor@kleen.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_8.libllvm: Prevent allocator segfaults on PowerPC
-Date: Tue, 23 Jan 2024 14:11:25 +0000
-Message-ID: <283226@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_8.libllvm: Prevent allocator segfaults on PowerPC
+Date: Tue, 23 Jan 2024 14:11:26 +0000
+Message-ID: <283226.patch.62508dbb1ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <283226@nixpkgs.nixlore.dev>
+References: <283226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283226/commits/62508dbb1ed0a895fecc2bea8369557cffb9d182
 X-GitHub-Login: vkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-LLVM 9 introduced a fix to LLVM's memory allocator on PowerPC. The underlying issue causes memory segmentation faults on at least `powerpc64le-linux` in LLVM 8. Since the commit fixing the problem applies cleanly to the affected LLVM version, I added it as a patch.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [x] powerpc64le-linux
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+LLVM 9 introduced a fix to LLVM's memory allocator on PowerPC.
+The underlying issue causes memory segmentation faults on at least
+`powerpc64le-linux` in LLVM 8. Since the commit fixing the problem
+applies cleanly to the affected LLVM versions, I added it as a patch.
 ---
+ pkgs/development/compilers/llvm/8/llvm/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283226
-base-commit: d4434f05b3fd9985ef1f8c67e2fae86b6b53cbab
+diff --git a/pkgs/development/compilers/llvm/8/llvm/default.nix b/pkgs/development/compilers/llvm/8/llvm/default.nix
+index 7cef04347429..da1d20b0c23f 100644
+--- a/pkgs/development/compilers/llvm/8/llvm/default.nix
++++ b/pkgs/development/compilers/llvm/8/llvm/default.nix
+@@ -117,7 +117,8 @@ in stdenv.mkDerivation (rec {
+       relative = "llvm";
+       hash = "sha256-XPbvNJ45SzjMGlNUgt/IgEvM2dHQpDOe6woUJY+nUYA=";
+     })
+-  ] ++ lib.optionals enablePolly [
++  ]
++  ++ lib.optionals enablePolly [
+     ./gnu-install-dirs-polly.patch
+     # Add missing isl header includess required to build LLVM 8 + Polly with clang 16.
+     (fetchpatch {
+@@ -127,7 +128,12 @@ in stdenv.mkDerivation (rec {
+       extraPrefix = "tools/polly/lib/External/ppcg/";
+       stripLen = 1;
+     })
+-  ];
++  ]
++  ++ lib.optional stdenv.targetPlatform.isPower (fetchpatch {
++    url = "https://github.com/llvm/llvm-project/commit/009d08f313c46915930ca617946033a487933b73.patch";
++    hash = "sha256-THvD8riHt3iqC+dHfNwFxOEe+i6/bsCMbvQSzvteXQY=";
++    relative = "llvm";
++  });
+ 
+   postPatch = optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/modules/AddLLVM.cmake \

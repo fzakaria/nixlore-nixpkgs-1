@@ -1,93 +1,40 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] mpich: add cpi build as a passthru test
-Date: Tue, 23 Jan 2024 03:09:29 +0000
-Message-ID: <283071.patch.0a06b6d7084b@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] apptainer: build an image with an MPI sample as a test
+Date: Tue, 23 Jan 2024 03:09:30 +0000
+Message-ID: <283071.patch.206d75798e04@nixpkgs.nixlore.dev>
 In-Reply-To: <283071@nixpkgs.nixlore.dev>
 References: <283071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/0a06b6d7084b6e28823e911162208cba321177b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/206d75798e04eb5bf9ec6e3e9ef7e15327a5c2ef
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17dd38f46978cf7d0ed6780b298c5fb31f548e49)
+(cherry picked from commit c920deb49a83cf504b251588e9e2210a674ff407)
 ---
- pkgs/development/libraries/mpich/default.nix  |  3 +++
- .../libraries/mpich/tests/CMakeLists.txt      | 10 +++++++
- .../libraries/mpich/tests/default.nix         | 27 +++++++++++++++++++
- 3 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/libraries/mpich/tests/CMakeLists.txt
- create mode 100644 pkgs/development/libraries/mpich/tests/default.nix
+ .../virtualization/singularity/generic.nix             | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index 38a060570e61..e6a66e48855d 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  callPackage,
-   perl,
-   gfortran,
-   openssh,
-@@ -110,6 +111,8 @@ stdenv.mkDerivation  rec {
-     sed -i 's:FC="gfortran":FC=${gfortran}/bin/gfortran:' $out/bin/mpifort
-   '';
- 
-+  passthru.tests.samples = callPackage ./tests { };
-+
-   meta = with lib; {
-     broken =
-       let
-diff --git a/pkgs/development/libraries/mpich/tests/CMakeLists.txt b/pkgs/development/libraries/mpich/tests/CMakeLists.txt
-new file mode 100644
-index 000000000000..72e0718abf13
---- /dev/null
-+++ b/pkgs/development/libraries/mpich/tests/CMakeLists.txt
-@@ -0,0 +1,10 @@
-+cmake_minimum_required(VERSION 3.17)
-+project(mpich-tests LANGUAGES C)
-+find_package(MPI REQUIRED)
-+
-+add_executable(cpi ./cpi.c)
-+add_executable(cpi-asan ./cpi.c)
-+
-+target_link_libraries(cpi PRIVATE MPI::MPI_C)
-+target_link_libraries(cpi-asan PRIVATE MPI::MPI_C -fsanitize=address)
-+install(TARGETS cpi cpi-asan)
-diff --git a/pkgs/development/libraries/mpich/tests/default.nix b/pkgs/development/libraries/mpich/tests/default.nix
-new file mode 100644
-index 000000000000..c3719a89cdda
---- /dev/null
-+++ b/pkgs/development/libraries/mpich/tests/default.nix
-@@ -0,0 +1,27 @@
-+{
-+  stdenv,
-+  cmake,
-+  mpi,
-+  mpich,
-+}:
-+stdenv.mkDerivation {
-+  pname = "${mpich.pname}-samples-${mpi.pname}";
-+  inherit (mpich) version src;
-+
-+  # Interacting with autotools is cumbersome, so we build a small subset of
-+  # examples using CMake instead.
-+  postPatch = ''
-+    cd examples
-+    cat ${./CMakeLists.txt} > CMakeLists.txt
-+  '';
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ mpi ];
-+
-+  passthru = {
-+    inherit mpi;
-+  };
-+
-+  # A simple MPI program that approximates Pi
-+  meta.mainProgram = "cpi";
-+}
+diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
+index 85992e2abce9..2a3065baa3b3 100644
+--- a/pkgs/applications/virtualization/singularity/generic.nix
++++ b/pkgs/applications/virtualization/singularity/generic.nix
+@@ -280,6 +280,16 @@ in
+         contents = [ hello cowsay ];
+         singularity = finalAttrs.finalPackage;
+       };
++      image-mpich-samples = callPackage
++        ({ singularity-tools, mpich }:
++          singularity-tools.buildImage {
++            name = mpich.tests.samples.name;
++            contents = [ mpich.tests.samples ];
++            memSize = 4096;
++            diskSize = 4096;
++            singularity = finalAttrs.finalPackage;
++          })
++        { };
+     };
+     gpuChecks = lib.optionalAttrs (projectName == "apptainer") {
+       # Should be in tests, but Ofborg would skip image-hello-cowsay because

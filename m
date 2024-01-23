@@ -1,31 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/88] fluent-reader: fix build
-Date: Tue, 23 Jan 2024 14:03:33 +0000
-Message-ID: <283222.patch.db35ecd6bb25@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/88] framesh: fix build
+Date: Tue, 23 Jan 2024 14:03:34 +0000
+Message-ID: <283222.patch.f5c4d114e586@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/db35ecd6bb2501b069001a754356a082ad75d10d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/f5c4d114e5869f545008fa38a6e29d25ae2ff870
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/feedreaders/fluent-reader/default.nix            | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/blockchains/framesh/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/fluent-reader/default.nix b/pkgs/applications/networking/feedreaders/fluent-reader/default.nix
-index dd351ce1a27f..623eb99aa216 100644
---- a/pkgs/applications/networking/feedreaders/fluent-reader/default.nix
-+++ b/pkgs/applications/networking/feedreaders/fluent-reader/default.nix
-@@ -14,8 +14,6 @@ in appimageTools.wrapType2 {
+diff --git a/pkgs/applications/blockchains/framesh/default.nix b/pkgs/applications/blockchains/framesh/default.nix
+index 68eaf2a1adff..b1a163129b36 100644
+--- a/pkgs/applications/blockchains/framesh/default.nix
++++ b/pkgs/applications/blockchains/framesh/default.nix
+@@ -16,7 +16,6 @@ appimageTools.wrapType2 {
    inherit pname version src;
  
    extraInstallCommands = ''
--    mv $out/bin/${pname}-${version} $out/bin/${pname}
--
-     mkdir -p $out/share/${pname}
-     cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
-     install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
+-    ln -s $out/bin/${pname}-${version} $out/bin/${pname}
+     install -m 444 -D ${appimageContents}/frame.desktop $out/share/applications/frame.desktop
+     install -m 444 -D ${appimageContents}/frame.png \
+       $out/share/icons/hicolor/512x512/apps/frame.png

@@ -1,20 +1,50 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] f3d: 2.2.1 -> 2.3.0, unbreak
+Subject: [PATCH 1/1] microsoft-edge: 120.0.2210.77 -> 120.0.2210.144
 Date: Tue, 23 Jan 2024 01:22:11 +0000
-Message-ID: <283052.c1905122735@nixpkgs.nixlore.dev>
-In-Reply-To: <283052@nixpkgs.nixlore.dev>
-References: <283052@nixpkgs.nixlore.dev>
+Message-ID: <283054.patch.3799d163decb@nixpkgs.nixlore.dev>
+In-Reply-To: <283054@nixpkgs.nixlore.dev>
+References: <283054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283052#issuecomment-1905122735
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283054/commits/3799d163decb08a2d9e4b11671991e2acdbaabfe
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283052` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+(cherry picked from commit 97b2b4452e5139c21af21daa8140d9bb78d8e750)
+---
+ .../networking/browsers/microsoft-edge/default.nix   | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-  2 packages built:
-
-- f3d
-- f3d.man
+diff --git a/pkgs/applications/networking/browsers/microsoft-edge/default.nix b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+index d9dea8f312ec..ae312d92368c 100644
+--- a/pkgs/applications/networking/browsers/microsoft-edge/default.nix
++++ b/pkgs/applications/networking/browsers/microsoft-edge/default.nix
+@@ -1,20 +1,20 @@
+ {
+   stable = import ./browser.nix {
+     channel = "stable";
+-    version = "120.0.2210.77";
++    version = "120.0.2210.144";
+     revision = "1";
+-    hash = "sha256-mSIx/aYutmA/hGycNapvm8/BnADtXA6NRlMmns+yM5k=";
++    hash = "sha256-O/7LdopcMfSYx8cg9BNDU6KxbPfnF9rYXD7Q6jugBLU=";
+   };
+   beta = import ./browser.nix {
+     channel = "beta";
+-    version = "121.0.2277.4";
++    version = "121.0.2277.71";
+     revision = "1";
+-    hash = "sha256-Qn0H5JUMZUASqfaJfM1cpKj9E6XHjArvZ3jE+GpREOs=";
++    hash = "sha256-PsfUZJ5ftHxSFGaXjzFMEff7Czfq88yL31mqNkFilNM=";
+   };
+   dev = import ./browser.nix {
+     channel = "dev";
+-    version = "121.0.2277.4";
++    version = "122.0.2348.0";
+     revision = "1";
+-    hash = "sha256-41hOoZANy5hWrHAzxZGLX69apNMoAn7PiarWl6wicPA=";
++    hash = "sha256-Vsnrc43d70fLDncMeQeYhZJhnYex2LsIV1U2KPlkP9U=";
+   };
+ }

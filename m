@@ -1,87 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rust.envVars: use wrapped LLD for aarch64 musl
-Date: Tue, 23 Jan 2024 14:57:15 +0000
-Message-ID: <283239.patch.3bf20e5bf80e@nixpkgs.nixlore.dev>
-In-Reply-To: <283239@nixpkgs.nixlore.dev>
-References: <283239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plymouth: improving documentation of logo option
+Date: Tue, 23 Jan 2024 14:58:06 +0000
+Message-ID: <283240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283239/commits/3bf20e5bf80ebf221cf500412e6df2cb0601aaee
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283240
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The unwrapped version doesn't know where to look for libraries, so
-this is required to e.g. build anything that uses openssl-sys with
-OPENSSL_NO_VENDOR.  A randomly chosen example package that's fixed by
-this change is pkgsStatic.gitoxide.
----
- pkgs/build-support/rust/lib/default.nix     | 5 +++--
- pkgs/development/compilers/rust/1_75.nix    | 2 +-
- pkgs/development/compilers/rust/default.nix | 5 ++++-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
-index 4958a42fcdd9..e09f913bfbd3 100644
---- a/pkgs/build-support/rust/lib/default.nix
-+++ b/pkgs/build-support/rust/lib/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , pkgsBuildHost
-+, pkgsBuildTarget
- , pkgsTargetTarget
- }:
- 
-@@ -24,7 +25,7 @@ rec {
-     cxxForHost = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-     linkerForHost = if shouldUseLLD stdenv.targetPlatform
-       && !stdenv.cc.bintools.isLLVM
--      then "${pkgsBuildHost.lld}/bin/ld.lld"
-+      then "${pkgsBuildHost.llvmPackages.bintools}/bin/${stdenv.cc.targetPrefix}ld.lld"
-       else ccForHost;
- 
-     # Unfortunately we must use the dangerous `pkgsTargetTarget` here
-@@ -35,7 +36,7 @@ rec {
-     cxxForTarget = "${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}c++";
-     linkerForTarget = if shouldUseLLD pkgsTargetTarget.stdenv.targetPlatform
-       && !pkgsTargetTarget.stdenv.cc.bintools.isLLVM # whether stdenv's linker is lld already
--      then "${pkgsBuildHost.lld}/bin/ld.lld"
-+      then "${pkgsBuildTarget.llvmPackages.bintools}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}ld.lld"
-       else ccForTarget;
- 
-     rustBuildPlatform = stdenv.buildPlatform.rust.rustcTarget;
-diff --git a/pkgs/development/compilers/rust/1_75.nix b/pkgs/development/compilers/rust/1_75.nix
-index d41a263c8a29..2ca1e2d294bc 100644
---- a/pkgs/development/compilers/rust/1_75.nix
-+++ b/pkgs/development/compilers/rust/1_75.nix
-@@ -56,4 +56,4 @@ import ./default.nix {
-   rustcPatches = [ ];
- }
- 
--(builtins.removeAttrs args [ "pkgsBuildTarget" "llvmPackages_17" "llvm_17"])
-+(builtins.removeAttrs args [ "llvmPackages_17" "llvm_17"])
-diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
-index f00c469cd19c..31501e668c89 100644
---- a/pkgs/development/compilers/rust/default.nix
-+++ b/pkgs/development/compilers/rust/default.nix
-@@ -16,6 +16,7 @@
- , CoreFoundation, Security, SystemConfiguration
- , pkgsBuildBuild
- , pkgsBuildHost
-+, pkgsBuildTarget
- , pkgsTargetTarget
- , makeRustPlatform
- , wrapRustcWith
-@@ -23,7 +24,9 @@
- 
- let
-   # Use `import` to make sure no packages sneak in here.
--  lib' = import ../../../build-support/rust/lib { inherit lib stdenv pkgsBuildHost pkgsTargetTarget; };
-+  lib' = import ../../../build-support/rust/lib {
-+    inherit lib stdenv pkgsBuildHost pkgsBuildTarget pkgsTargetTarget;
-+  };
-   # Allow faster cross compiler generation by reusing Build artifacts
-   fastCross = (stdenv.buildPlatform == stdenv.hostPlatform) && (stdenv.hostPlatform != stdenv.targetPlatform);
- in
+Made it clear that the default `nixos-icons` comes from global packages and the logo is assumed to be a PNG file.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283240
+base-commit: a587a6a35772f2b1692e87333c9d94ad477a4fd0

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bluskript" <bluskript@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spotify-player: 0.15.2 -> 0.16.2
-Date: Mon, 22 Jan 2024 21:51:03 +0000
-Message-ID: <273106.closed.1705960263@nixpkgs.nixlore.dev>
-In-Reply-To: <273106@nixpkgs.nixlore.dev>
-References: <273106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vrc-get: 1.3.0 -> 1.5.2
+Date: Tue, 23 Jan 2024 02:13:56 +0000
+Message-ID: <273192.r1837744533@nixpkgs.nixlore.dev>
+In-Reply-To: <273192@nixpkgs.nixlore.dev>
+References: <273192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273106
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273192#pullrequestreview-1837744533
+X-GitHub-Login: bluskript
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: bluskript <bluskript@users.noreply.github.com>

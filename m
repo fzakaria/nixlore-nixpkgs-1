@@ -1,31 +1,30 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/88] jetbrains-toolbox: fix build
-Date: Tue, 23 Jan 2024 14:03:40 +0000
-Message-ID: <283222.patch.cb6574aac0ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/88] joplin-desktop: fix build
+Date: Tue, 23 Jan 2024 14:03:41 +0000
+Message-ID: <283222.patch.c04eb74be9c8@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/cb6574aac0ba666017372ca787939dc75ed09d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/c04eb74be9c86b1dfbf9d705137cbe0884d7254c
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/jetbrains-toolbox/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/joplin-desktop/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/jetbrains-toolbox/default.nix b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-index ca8394e0dbdb..44ac66ff5481 100644
---- a/pkgs/applications/misc/jetbrains-toolbox/default.nix
-+++ b/pkgs/applications/misc/jetbrains-toolbox/default.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation {
-     runHook preInstall
- 
-     install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
--    makeWrapper ${appimage}/bin/${pname}-${version} $out/bin/${pname} \
-+    makeWrapper ${appimage}/bin/${pname} $out/bin/${pname} \
-       --append-flags "--update-failed" \
-       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [icu]}
- 
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 47c9856260cf..6ef4bbeeaae0 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -51,7 +51,6 @@ let
+     multiArch = false; # no 32bit needed
+     extraPkgs = appimageTools.defaultFhsEnvArgs.multiPkgs;
+     extraInstallCommands = ''
+-      mv $out/bin/{${pname}-${version},${pname}}
+       source "${makeWrapper}/nix-support/setup-hook"
+       wrapProgram $out/bin/${pname} \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations}}"

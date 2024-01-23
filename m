@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_why3:_1.7.0_=E2=86=92_1.7.1_&_related_fixes_&_i?= =?utf-8?q?mprovements?=
-Date: Tue, 23 Jan 2024 09:27:32 +0000
-Message-ID: <283101.c1905641308@nixpkgs.nixlore.dev>
-In-Reply-To: <283101@nixpkgs.nixlore.dev>
-References: <283101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.23 -> 1.34.25
+Date: Tue, 23 Jan 2024 09:27:45 +0000
+Message-ID: <283152.c1905641663@nixpkgs.nixlore.dev>
+In-Reply-To: <283152@nixpkgs.nixlore.dev>
+References: <283152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283101#issuecomment-1905641308
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283152#issuecomment-1905641663
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed. Thanks. Should be fixed now.
+Result of `nixpkgs-review pr 283152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.pykoplenti: relax pydantic
-Date: Tue, 23 Jan 2024 22:57:25 +0000
-Message-ID: <282892.merged.1706050645@nixpkgs.nixlore.dev>
-In-Reply-To: <282892@nixpkgs.nixlore.dev>
-References: <282892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
+Date: Tue, 23 Jan 2024 23:03:02 +0000
+Message-ID: <282912.c1907063393@nixpkgs.nixlore.dev>
+In-Reply-To: <282912@nixpkgs.nixlore.dev>
+References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282892
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#issuecomment-1907063393
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ced8e5d19ead31b7480d235b4c8367531394bc.
+> turning the question around, why wouldn't one expect this package to build on macOS?
+
+Because maintainer time is finite :) I am happy if it works on macOS, I just can't commit to investing much time into that myself. So in the context of this PR: Did 2.1 run on darwin?

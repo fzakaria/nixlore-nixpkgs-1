@@ -1,174 +1,50 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: pin to stable release
-Date: Tue, 23 Jan 2024 13:36:03 +0000
-Message-ID: <283190.c1906071314@nixpkgs.nixlore.dev>
-In-Reply-To: <283190@nixpkgs.nixlore.dev>
-References: <283190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezor-suite: 23.12.3 -> 24.1.2
+Date: Tue, 23 Jan 2024 13:37:15 +0000
+Message-ID: <283219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190#issuecomment-1906071314
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283219
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+- version update
+- supersedes https://github.com/NixOS/nixpkgs/pull/283186
 
-- lua54Packages.sqlite
+## Things done
 
-  152 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- lua51Packages.sqlite
-- lua52Packages.sqlite
-- lua53Packages.sqlite
-- luajitPackages.sqlite
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.LazyVim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.autosave-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.better-escape-nvim
-- vimPlugins.bufferline-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-tabnine
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.codeium-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.copilot-vim
-- vimPlugins.crates-nvim
-- vimPlugins.debugprint-nvim
-- vimPlugins.denops-vim
-- vimPlugins.diffview-nvim
-- vimPlugins.dracula-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.edgy-nvim
-- vimPlugins.firenvim
-- vimPlugins.flatten-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.git-blame-nvim
-- vimPlugins.git-conflict-nvim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.gruvbox-community
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.image-nvim
-- vimPlugins.jellybeans-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.lush-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.material-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.monokai-pro-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.neotest-rust
-- vimPlugins.nfnl
-- vimPlugins.nightfly
-- vimPlugins.nightfox-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-docs-view
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.ollama-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.otter-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.playground
-- vimPlugins.plenary-nvim
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.rest-nvim
-- vimPlugins.roslyn-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.sg-nvim
-- vimPlugins.ssr
-- vimPlugins.startup-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.todo-comments-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.undotree
-- vimPlugins.unison
-- vimPlugins.vifm-vim
-- vimPlugins.vim-addon-local-vimrc
-- vimPlugins.vim-exchange
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-go
-- vimPlugins.vim-indent-object
-- vimPlugins.vim-lsp
-- vimPlugins.vim-ninja-feet
-- vimPlugins.vim-pluto
-- vimPlugins.vim-solarized8
-- vimPlugins.vim-terraform
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-wayland-clipboard
-- vimPlugins.vim-zettel
-- vimPlugins.vimwiki
-- vimPlugins.vscode-nvim
-- vimPlugins.wiki-vim
-- vimPlugins.zen-mode-nvim
-- vimPlugins.zenbones-nvim
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283219
+base-commit: a95d98f05a5da6cf66bef2584cf7a70b474d4518

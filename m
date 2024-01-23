@@ -1,36 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spring-boot-cli: 3.2.1 -> 3.2.2
-Date: Tue, 23 Jan 2024 12:35:33 +0000
-Message-ID: <283210.patch.4069aa5a1bea@nixpkgs.nixlore.dev>
-In-Reply-To: <283210@nixpkgs.nixlore.dev>
-References: <283210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml-c4: unstable-2022-08-21 -> 2.8.0
+Date: Tue, 23 Jan 2024 12:37:14 +0000
+Message-ID: <283150.rc1463222007@nixpkgs.nixlore.dev>
+In-Reply-To: <283150.rc1463117405@nixpkgs.nixlore.dev>
+References: <283150@nixpkgs.nixlore.dev> <283150.rc1463117405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283210/commits/4069aa5a1bea9aec9fff56635a1d77b5538b7941
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283150#discussion_r1463222007
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/spring-boot-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/plantuml/plantuml-c4.nix b/pkgs/tools/misc/plantuml/plantuml-c4.nix
+> @@ -12,8 +12,8 @@
+>  
+>  let
+>    c4-lib = fetchzip {
+> -    url = "https://github.com/plantuml-stdlib/C4-PlantUML/archive/88a3f99150c6ff7953c4a99b184d03412ffdedb1.zip";
+> -    sha256 = "sha256-vk4YWdGb47OsI9mApGTQ7OfELRZdBouzKfUZq3kchcM=";
+> +    url = "https://github.com/plantuml-stdlib/C4-PlantUML/archive/refs/tags/v2.8.0.zip";
+> +    sha256 = "sha256-pGtTFg7HcAFYPrjd+CAaxS4C6Cqaj94aq45v3NpiAxM=";
 
-diff --git a/pkgs/development/tools/spring-boot-cli/default.nix b/pkgs/development/tools/spring-boot-cli/default.nix
-index a2fe5608860b..5e92ac17f7bc 100644
---- a/pkgs/development/tools/spring-boot-cli/default.nix
-+++ b/pkgs/development/tools/spring-boot-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "spring-boot-cli";
--  version = "3.2.1";
-+  version = "3.2.2";
- 
-   src = fetchzip {
-     url = "mirror://maven/org/springframework/boot/${finalAttrs.pname}/${finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}-bin.zip";
--    hash = "sha256-hZexasMid9yZqTyX7LouTg44rG7WO/KU+CmAtSdpc2Q=";
-+    hash = "sha256-Jlczhy4Nfquhrm+SO/MRfBsHrHRHDkU4TUTTPTH7aVk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+Thanks for the hint, changed the second occurrence as well: https://github.com/NixOS/nixpkgs/commit/0061010fbc50cff2a9c9c0abe3b7de03093806e8#diff-9de1fe7c42caf79351ddb7ada270e1d0a82c30535f6836e507e1ea1f3c134b94R21

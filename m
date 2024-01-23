@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incus can't find zvol_id
-Date: Tue, 23 Jan 2024 17:25:33 +0000
-Message-ID: <283250.c1906563786@nixpkgs.nixlore.dev>
-In-Reply-To: <283250@nixpkgs.nixlore.dev>
-References: <283250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svdtools: 0.3.8 -> 0.3.9
+Date: Tue, 23 Jan 2024 17:25:43 +0000
+Message-ID: <283092.merged.1706030743@nixpkgs.nixlore.dev>
+In-Reply-To: <283092@nixpkgs.nixlore.dev>
+References: <283092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283250#issuecomment-1906563786
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283092
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While that path does appear to be hardcoded in Incus, I'm not able to recreate the error on my zfs storage pool.
-
-Can you provide more information about your storage setup, including the output of `incus storage info <pool-name>`
+Merged into master as 8cdea9a68d28e11417cebb6c27e1c71a6f9b96a9.

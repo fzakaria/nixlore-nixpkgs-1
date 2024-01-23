@@ -1,101 +1,62 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] openmpi: build with slurm's libpmi2 support
-Date: Tue, 23 Jan 2024 03:09:25 +0000
-Message-ID: <283071.patch.5d6dc3da8857@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] mpich: nixfmt the arguments
+Date: Tue, 23 Jan 2024 03:09:26 +0000
+Message-ID: <283071.patch.416e868ce6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <283071@nixpkgs.nixlore.dev>
 References: <283071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/5d6dc3da885703afc8e7397aa260b2332ba0dae8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071/commits/416e868ce6e7211ff9fc963780aaaa3588f702a2
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c4e512f51da9f668870d994fa9c2200b8c135454)
 ---
- .../development/libraries/openmpi/default.nix | 48 ++++++++++++++-----
- 1 file changed, 35 insertions(+), 13 deletions(-)
+ pkgs/development/libraries/mpich/default.nix | 36 +++++++++++++-------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index a8bd8acacd59..1d0136b741f1 100644
---- a/pkgs/development/libraries/openmpi/default.nix
-+++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -16,6 +16,10 @@
+diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
+index d3bc279506f9..80ab2aa5e8f9 100644
+--- a/pkgs/development/libraries/mpich/default.nix
++++ b/pkgs/development/libraries/mpich/default.nix
+@@ -1,16 +1,26 @@
+-{ stdenv, lib, fetchurl, perl, gfortran
+-, openssh, hwloc, python3
+-# either libfabric or ucx work for ch4backend on linux. On darwin, neither of
+-# these libraries currently build so this argument is ignored on Darwin.
+-, ch4backend
+-# Process managers to build (`--with-pm`),
+-# cf. https://github.com/pmodels/mpich/blob/b80a6d7c24defe7cdf6c57c52430f8075a0a41d6/README.vin#L562-L586
+-, withPm ? [ "hydra" "gforker" ]
+-, pmix
+-# PMIX support is likely incompatible with process managers (`--with-pm`)
+-# https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1432601476
+-, pmixSupport ? false
+-} :
++{
++  stdenv,
++  lib,
++  fetchurl,
++  perl,
++  gfortran,
++  openssh,
++  hwloc,
++  python3,
++  # either libfabric or ucx work for ch4backend on linux. On darwin, neither of
++  # these libraries currently build so this argument is ignored on Darwin.
++  ch4backend,
++  # Process managers to build (`--with-pm`),
++  # cf. https://github.com/pmodels/mpich/blob/b80a6d7c24defe7cdf6c57c52430f8075a0a41d6/README.vin#L562-L586
++  withPm ? [
++    "hydra"
++    "gforker"
++  ],
++  pmix,
++  # PMIX support is likely incompatible with process managers (`--with-pm`)
++  # https://github.com/NixOS/nixpkgs/pull/274804#discussion_r1432601476
++  pmixSupport ? false,
++}:
  
- # Enable Fortran support
- , fortranSupport ? true
-+
-+, withPmi ? "slurm"
-+
-+, slurm
- }:
- 
- stdenv.mkDerivation rec {
-@@ -41,6 +45,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "man" ];
- 
-   buildInputs = [ zlib ]
-+    ++ lib.optionals (withPmi == "slurm") [ (lib.getLib slurm) ]
-     ++ lib.optionals stdenv.isLinux [ libnl numactl pmix ucx ucc ]
-     ++ lib.optionals cudaSupport [ cudaPackages.cuda_cudart ]
-     ++ [ libevent hwloc ]
-@@ -51,21 +56,35 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals cudaSupport [ cudaPackages.cuda_nvcc ]
-     ++ lib.optionals fortranSupport [ gfortran ];
- 
--  configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
--    ++ lib.optional (!fortranSupport) "--disable-mpi-fortran"
--    ++ lib.optionals stdenv.isLinux  [
-+  configureFlags =
-+    [
-+      # UCX support is recommended to use with cuda for the most robust OpenMPI build
-+      # https://github.com/openucx/ucx
-+      # https://www.open-mpi.org/faq/?category=buildcuda
-+      (lib.withFeature true "ucc")
-+      (lib.withFeature true "ucx")
-+
-+      (lib.enableFeature (!cudaSupport) "mca-dso")
-+      (lib.withFeatureAs cudaSupport "cuda" (lib.getDev cudaPackages.cuda_cudart))
-+      (lib.withFeatureAs cudaSupport "cuda-libdir" (lib.getLib cudaPackages.cuda_cudart))
-+      (lib.enableFeature cudaSupport "dlopen")
-+      (lib.enableFeature cudaSupport "mca-dso") # Consider specifying the list of "components"
-+
-+      (lib.withFeatureAs stdenv.isLinux "pmix" (lib.getDev pmix))
-+      (lib.withFeatureAs stdenv.isLinux "pmix-libdir" "${lib.getLib pmix}/lib")
-+    ]
-+    ++ lib.optionals (!fortranSupport) [ "--disable-mpi-fortran" ]
-+    ++ lib.optionals stdenv.isLinux [
-       "--with-libnl=${lib.getDev libnl}"
--      "--with-pmix=${lib.getDev pmix}"
--      "--with-pmix-libdir=${pmix}/lib"
-       "--enable-mpi-cxx"
--    ] ++ lib.optional enableSGE "--with-sge"
--    ++ lib.optional enablePrefix "--enable-mpirun-prefix-by-default"
--    # TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build
--    # https://github.com/openucx/ucx
--    # https://www.open-mpi.org/faq/?category=buildcuda
--    ++ lib.optionals cudaSupport [ "--with-cuda=${cudaPackages.cuda_cudart}" "--enable-dlopen" ]
--    ++ lib.optionals fabricSupport [ "--with-psm2=${lib.getDev libpsm2}" "--with-libfabric=${lib.getDev libfabric}" ]
--    ;
-+    ]
-+    ++ lib.optionals enableSGE [ "--with-sge" ]
-+    ++ lib.optionals (withPmi == "slurm") [ "--with-pmi=${lib.getDev slurm}" ]
-+    ++ lib.optionals enablePrefix [ "--enable-mpirun-prefix-by-default" ]
-+    ++ lib.optionals fabricSupport [
-+      "--with-psm2=${lib.getDev libpsm2}"
-+      "--with-libfabric=${lib.getDev libfabric}"
-+    ];
- 
-   enableParallelBuilding = true;
- 
-@@ -99,6 +118,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   meta = with lib; {
-+    broken = let noneOf = builtins.all (x: !x) ; in noneOf [
-+      (builtins.elem withPmi [ "slurm" ])
-+    ];
-     homepage = "https://www.open-mpi.org/";
-     description = "Open source MPI-3 implementation";
-     longDescription = "The Open MPI Project is an open source MPI-3 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
+ let
+   withPmStr = if withPm != [ ] then builtins.concatStringsSep ":" withPm else "no";

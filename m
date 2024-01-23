@@ -1,164 +1,68 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: pin to stable release
-Date: Tue, 23 Jan 2024 17:15:24 +0000
-Message-ID: <283190.c1906545828@nixpkgs.nixlore.dev>
-In-Reply-To: <283190@nixpkgs.nixlore.dev>
-References: <283190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtwebengine: disable signing on x86_64-darwin
+Date: Tue, 23 Jan 2024 17:15:55 +0000
+Message-ID: <283114.c1906546922@nixpkgs.nixlore.dev>
+In-Reply-To: <283114@nixpkgs.nixlore.dev>
+References: <283114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190#issuecomment-1906545828
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283114#issuecomment-1906546922
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283190` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 283114` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  31 packages marked as broken and skipped:
 
-- lua54Packages.sqlite
+- anki
+- anki.dist
+- anki.doc
+- anki.man
+- calibre
+- cutterPlugins.rz-ghidra
+- librealsenseWithCuda
+- librealsenseWithCuda.dev
+- mnemosyne
+- mnemosyne.dist
+- python311Packages.numbaWithCuda
+- python311Packages.numbaWithCuda.dist
+- python311Packages.pycuda
+- python311Packages.pycuda.dist
+- python311Packages.pynvml
+- python311Packages.pynvml.dist
+- python311Packages.pyrealsense2WithCuda
+- python311Packages.pyrealsense2WithCuda.dev
+- python311Packages.theanoWithCuda
+- python311Packages.theanoWithCuda.dist
+- python312Packages.pycuda
+- python312Packages.pycuda.dist
+- python312Packages.pynvml
+- python312Packages.pynvml.dist
+- python312Packages.pyrealsense2WithCuda
+- python312Packages.pyrealsense2WithCuda.dev
+- truecrack-cuda
+- unbook
+- xgboostWithCuda
+- zapzap
+- zapzap.dist
 
-  142 packages built:
+  1 package failed to build:
 
-- lua51Packages.sqlite
-- luaPackages.sqlite (lua52Packages.sqlite)
-- lua53Packages.sqlite
-- luajitPackages.sqlite
-- vimPlugins.ChatGPT-nvim
-- vimPlugins.LazyVim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.aerial-nvim
-- vimPlugins.autosave-nvim
-- vimPlugins.better-escape-nvim
-- vimPlugins.bufferline-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.cmp-clippy
-- vimPlugins.cmp-copilot
-- vimPlugins.cmp-dictionary
-- vimPlugins.cmp-fuzzy-buffer
-- vimPlugins.cmp-fuzzy-path
-- vimPlugins.cmp-npm
-- vimPlugins.cmp-pandoc-nvim
-- vimPlugins.cmp-tabnine
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.cmp-vimwiki-tags
-- vimPlugins.codeium-nvim
-- vimPlugins.compiler-explorer-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.conform-nvim
-- vimPlugins.copilot-vim
-- vimPlugins.crates-nvim
-- vimPlugins.debugprint-nvim
-- vimPlugins.denops-vim
-- vimPlugins.diffview-nvim
-- vimPlugins.dracula-nvim
-- vimPlugins.dressing-nvim
-- vimPlugins.dropbar-nvim
-- vimPlugins.edgy-nvim
-- vimPlugins.firenvim
-- vimPlugins.flatten-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.flutter-tools-nvim
-- vimPlugins.fuzzy-nvim
-- vimPlugins.fzf-lua
-- vimPlugins.git-blame-nvim
-- vimPlugins.git-conflict-nvim
-- vimPlugins.gitlinker-nvim
-- vimPlugins.gruvbox-community
-- vimPlugins.harpoon
-- vimPlugins.harpoon2
-- vimPlugins.jellybeans-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lazy-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lir-nvim
-- vimPlugins.lsp-zero-nvim
-- vimPlugins.lspsaga-nvim
-- vimPlugins.mason-lspconfig-nvim
-- vimPlugins.mason-nvim
-- vimPlugins.mason-tool-installer-nvim
-- vimPlugins.material-nvim
-- vimPlugins.mini-nvim
-- vimPlugins.molten-nvim
-- vimPlugins.monokai-pro-nvim
-- vimPlugins.multicursors-nvim
-- vimPlugins.neo-tree-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.neogit
-- vimPlugins.neorg
-- vimPlugins.neotest
-- vimPlugins.neotest-rust
-- vimPlugins.nfnl
-- vimPlugins.nightfly
-- vimPlugins.nightfox-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.none-ls-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvchad
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-coverage
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-docs-view
-- vimPlugins.nvim-highlite
-- vimPlugins.nvim-lint
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-navbuddy
-- vimPlugins.nvim-navic
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.obsidian-nvim
-- vimPlugins.octo-nvim
-- vimPlugins.oil-nvim
-- vimPlugins.ollama-nvim
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.orgmode
-- vimPlugins.otter-nvim
-- vimPlugins.overseer-nvim
-- vimPlugins.playground
-- vimPlugins.rainbow-delimiters-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.roslyn-nvim
-- vimPlugins.sg-nvim
-- vimPlugins.ssr
-- vimPlugins.startup-nvim
-- vimPlugins.telescope-cheat-nvim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-native-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-media-files-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-undo-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.telescope-zoxide
-- vimPlugins.todo-comments-nvim
-- vimPlugins.toggleterm-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.typescript-tools-nvim
-- vimPlugins.undotree
-- vimPlugins.unison
-- vimPlugins.vifm-vim
-- vimPlugins.vim-addon-local-vimrc
-- vimPlugins.vim-exchange
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-go
-- vimPlugins.vim-indent-object
-- vimPlugins.vim-lsp
-- vimPlugins.vim-ninja-feet
-- vimPlugins.vim-pluto
-- vimPlugins.vim-solarized8
-- vimPlugins.vim-terraform
-- vimPlugins.vim-visual-multi
-- vimPlugins.vim-wayland-clipboard
-- vimPlugins.vim-zettel
-- vimPlugins.vimwiki
-- vimPlugins.vscode-nvim
-- vimPlugins.wiki-vim
-- vimPlugins.zen-mode-nvim
-- vimPlugins.zenbones-nvim
+- zeal-qt6
+
+  12 packages built:
+
+- cutter
+- python311Packages.pyqt6-webengine
+- python311Packages.pyqt6-webengine.dev
+- python311Packages.pyqt6-webengine.dist
+- qlog
+- qt6.qtwebengine (qt6Packages.qtwebengine ,yuzuPackages.qtwebengine)
+- qt6.qtwebengine.dev (qt6Packages.qtwebengine.dev ,yuzuPackages.qtwebengine.dev)
+- qutebrowser
+- qutebrowser.dist
+- retext
+- retext.dist
+- stellarium

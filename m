@@ -1,34 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.23 -> 1.34.25
-Date: Tue, 23 Jan 2024 09:31:06 +0000
-Message-ID: <283151.c1905647376@nixpkgs.nixlore.dev>
-In-Reply-To: <283151@nixpkgs.nixlore.dev>
-References: <283151@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_why3:_1.7.0_=E2=86=92_1.7.1_&_related_fixes_&_i?= =?utf-8?q?mprovements?=
+Date: Tue, 23 Jan 2024 09:31:42 +0000
+Message-ID: <283101.r1838283767@nixpkgs.nixlore.dev>
+In-Reply-To: <283101@nixpkgs.nixlore.dev>
+References: <283101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283151#issuecomment-1905647376
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283101#pullrequestreview-1838283767
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283151` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  16 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+Reviewed-by: wegank <wegank@users.noreply.github.com>

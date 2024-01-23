@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opentofu: plugins not found due to missing registry override
-Date: Tue, 23 Jan 2024 14:01:32 +0000
-Message-ID: <283015.c1906122165@nixpkgs.nixlore.dev>
-In-Reply-To: <283015@nixpkgs.nixlore.dev>
-References: <283015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.sphinxemoji: Fix missing propagated dependency on "setuptools"
+Date: Tue, 23 Jan 2024 14:02:10 +0000
+Message-ID: <282672.c1906123359@nixpkgs.nixlore.dev>
+In-Reply-To: <282672@nixpkgs.nixlore.dev>
+References: <282672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283015#issuecomment-1906122165
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282672#issuecomment-1906123359
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A workaround is to specify the full path of the plugin, e.g. `source = "registry.terraform.io/hashicorp/nomad"`.
-
-Then I would propose this as a solution (instead of just a workaround).
+@SuperSandro2000 Can you please review this?

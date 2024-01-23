@@ -1,82 +1,49 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlib: 1.3 -> 1.3.1
-Date: Tue, 23 Jan 2024 10:21:48 +0000
-Message-ID: <283179.patch.5c5f9bf22166@nixpkgs.nixlore.dev>
-In-Reply-To: <283179@nixpkgs.nixlore.dev>
-References: <283179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat-unwrapped: 4.2.0 -> 4.2.1
+Date: Tue, 23 Jan 2024 10:25:18 +0000
+Message-ID: <283180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283179/commits/5c5f9bf221661b0de5e53806a34ed4a36fbc0523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283180
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/madler/zlib/releases/tag/v1.3.1
----
- pkgs/development/libraries/minizip/default.nix |  8 --------
- pkgs/development/libraries/zlib/default.nix    | 11 ++++++++---
- 2 files changed, 8 insertions(+), 11 deletions(-)
+Changes: https://weechat.org/files/releasenotes/ReleaseNotes-devel.html#v4.2.1
 
-diff --git a/pkgs/development/libraries/minizip/default.nix b/pkgs/development/libraries/minizip/default.nix
-index 74493a06b526..586dd113f1d1 100644
---- a/pkgs/development/libraries/minizip/default.nix
-+++ b/pkgs/development/libraries/minizip/default.nix
-@@ -4,14 +4,6 @@ stdenv.mkDerivation {
-   pname = "minizip";
-   inherit (zlib) src version;
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-45853.patch";
--      url = "https://github.com/madler/zlib/commit/73331a6a0481067628f065ffe87bb1d8f787d10c.patch";
--      hash = "sha256-yayfe1g9HsvgMN28WF/MYkH7dGMX4PsK53FcnfL3InM=";
--    })
--  ];
--
-   patchFlags = [ "-p3" ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index 9fccef25da17..687fb3598444 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -9,6 +9,7 @@
- # If false, and if `{ static = true; }`, the .a stays in the main output.
- , splitStaticOutput ? shared && static
- , testers
-+, minizip
- }:
- 
- # Without either the build will actually still succeed because the build
-@@ -24,7 +25,7 @@ assert splitStaticOutput -> static;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zlib";
--  version = "1.3";
-+  version = "1.3.1";
- 
-   src = let
-     inherit (finalAttrs) version;
-@@ -35,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # Stable archive path, but captcha can be encountered, causing hash mismatch.
-       "https://www.zlib.net/fossils/zlib-${version}.tar.gz"
-     ];
--    hash = "sha256-/wukwpIBPbwnUws6geH5qBPNOd4Byl4Pi/NVcC76WT4=";
-+    hash = "sha256-mpOyt9/ax3zrpaVYpYDnRmfdb+3kWFuR7vtg8Dty3yM=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-@@ -128,7 +129,11 @@ stdenv.mkDerivation (finalAttrs: {
-     "SHARED_MODE=1"
-   ];
- 
--  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  passthru.tests = {
-+    pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    # uses `zlib` derivation:
-+    inherit minizip;
-+  };
- 
-   meta = with lib; {
-     homepage = "https://zlib.net";
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283180
+base-commit: b18fb3ac366ce18c18434391eec8b76a2b409ce8

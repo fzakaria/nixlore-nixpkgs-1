@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "sudoforge" <sudoforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
-Date: Tue, 23 Jan 2024 14:03:31 +0000
-Message-ID: <282034.rc1463330747@nixpkgs.nixlore.dev>
-In-Reply-To: <282034.rc1463329833@nixpkgs.nixlore.dev>
-References: <282034@nixpkgs.nixlore.dev> <282034.rc1463329833@nixpkgs.nixlore.dev>
+Subject: Re: trezor-suite fails to see device
+Date: Tue, 23 Jan 2024 14:19:30 +0000
+Message-ID: <281975.c1906155244@nixpkgs.nixlore.dev>
+In-Reply-To: <281975@nixpkgs.nixlore.dev>
+References: <281975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#discussion_r1463330747
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1906155244
+X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
+If I connect and unlock my device prior to opening `trezor-suite`, **yes, the page shows a connected device**:
+```
+$ curl -s http://127.0.0.1:21325/status/ |  htmlq -- '.inner-container > p'
+<p>Connected devices: 1</p>
+```
+If I open `trezor-suite`, and **then** connect and unlock my device, **no, the page does not show a connected device**:
+```
+$ curl -s http://127.0.0.1:21325/status/ |  htmlq -- '.inner-container > p'
+<p>Connected devices: 0</p>
+```
+---
 
-I'll try to run nixpkgs-review though
+In both cases, no session is started, and `trezor-suite` sits at the "Connect a device" screen.

@@ -1,25 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] geekbench: 6.2.0 -> 6.3.0
-Date: Tue, 23 Jan 2024 07:23:44 +0000
-Message-ID: <282939.r1838013390@nixpkgs.nixlore.dev>
-In-Reply-To: <282939@nixpkgs.nixlore.dev>
-References: <282939@nixpkgs.nixlore.dev>
+Subject: Re: nvim-treesitter markdown grammar update caused highlighting issue
+Date: Tue, 23 Jan 2024 07:58:07 +0000
+Message-ID: <282614.c1905480254@nixpkgs.nixlore.dev>
+In-Reply-To: <282614@nixpkgs.nixlore.dev>
+References: <282614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282939#pullrequestreview-1838013390
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282614#issuecomment-1905480254
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/282939
-
-1 package built:
-geekbench
-```
-
-LGTM, but please squash into one commit.
+hmmmm will do. ill check it out. does this happen for you?

@@ -1,110 +1,173 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangayomi: init at 0.1.61
-Date: Tue, 23 Jan 2024 11:21:53 +0000
-Message-ID: <283193.patch.f94206f49d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <283193@nixpkgs.nixlore.dev>
-References: <283193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: pin to stable release
+Date: Tue, 23 Jan 2024 11:24:30 +0000
+Message-ID: <283190.c1905838491@nixpkgs.nixlore.dev>
+In-Reply-To: <283190@nixpkgs.nixlore.dev>
+References: <283190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283193/commits/f94206f49d6ecf56e00647fd62cab56174d549d2
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190#issuecomment-1905838491
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangayomi/package.nix | 85 +++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/ma/mangayomi/package.nix
+Result of `nixpkgs-review pr 283190` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ma/mangayomi/package.nix b/pkgs/by-name/ma/mangayomi/package.nix
-new file mode 100644
-index 000000000000..76387ab73f95
---- /dev/null
-+++ b/pkgs/by-name/ma/mangayomi/package.nix
-@@ -0,0 +1,85 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+
-+, autoPatchelfHook
-+, copyDesktopItems
-+, makeDesktopItem
-+, makeWrapper
-+, wrapGAppsHook
-+
-+, gtk3
-+, webkitgtk_4_1
-+, libsoup
-+, mpv-unwrapped
-+, xdg-user-dirs
-+, gnome
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mangayomi";
-+  version = "0.1.61";
-+
-+  src = fetchzip {
-+    url = "https://github.com/kodjodevf/mangayomi/releases/download/v${finalAttrs.version}/Mangayomi-v${finalAttrs.version}-linux.zip";
-+    hash = "sha256-BdbSiKWPajEYSWzK9dLS6AA8dW3bdnO6mEPVqD78HRE=";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
-+    makeWrapper
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    webkitgtk_4_1
-+    libsoup
-+    mpv-unwrapped
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "mangayomi";
-+      exec = "mangayomi %u";
-+      icon = "mangayomi";
-+      desktopName = "Mangayomi";
-+      comment = finalAttrs.meta.description;
-+      categories = [ "Utility" ];
-+      terminal = false;
-+    })
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/mangayomi
-+    cp -r * $out/share/mangayomi
-+
-+    install -Dm644 data/flutter_assets/assets/app_icons/icon-red.png $out/share/pixmaps/mangayomi.png
-+
-+    makeWrapper $out/share/mangayomi/mangayomi $out/bin/mangayomi \
-+        --prefix LD_LIBRARY_PATH : $out/share/mangayomi/lib \
-+        --prefix PATH : ${lib.makeBinPath [ xdg-user-dirs gnome.zenity ]}
-+
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    patchelf $out/share/mangayomi/lib/libmedia_kit_{native_event_loop,video_plugin}.so \
-+        --replace-needed libmpv.so.1 libmpv.so
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/kodjodevf/mangayomi/releases/tag/v${finalAttrs.version}";
-+    description = "Free and open source application for reading manga and watching anime";
-+    downloadPage = "https://github.com/kodjodevf/mangayomi/releases";
-+    homepage = "https://github.com/kodjodevf/mangayomi";
-+    license = lib.licenses.asl20;
-+    mainProgram = "mangayomi";
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+  };
-+})
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  151 packages built:
+
+- lua51Packages.sqlite
+- lua52Packages.sqlite
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.autosave-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.better-escape-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.codeium-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-vim
+- vimPlugins.crates-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.diffview-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.dressing-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.edgy-nvim
+- vimPlugins.firenvim
+- vimPlugins.flatten-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.git-conflict-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.harpoon
+- vimPlugins.harpoon2
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.image-nvim
+- vimPlugins.jellybeans-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lush-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-rust
+- vimPlugins.nfnl
+- vimPlugins.nightfly
+- vimPlugins.nightfox-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-docs-view
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.scala
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.ssr
+- vimPlugins.startup-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.todo-comments-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.undotree
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-addon-local-vimrc
+- vimPlugins.vim-exchange
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-indent-object
+- vimPlugins.vim-lsp
+- vimPlugins.vim-ninja-feet
+- vimPlugins.vim-pluto
+- vimPlugins.vim-solarized8
+- vimPlugins.vim-terraform
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-wayland-clipboard
+- vimPlugins.vim-zettel
+- vimPlugins.vimwiki
+- vimPlugins.vscode-nvim
+- vimPlugins.wiki-vim
+- vimPlugins.zen-mode-nvim
+- vimPlugins.zenbones-nvim

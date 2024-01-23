@@ -1,13 +1,13 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bankstown-lv2: init at 1.1.0
-Date: Tue, 23 Jan 2024 11:25:40 +0000
-Message-ID: <281307.rc1463128608@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 11:28:10 +0000
+Message-ID: <281307.rc1463131246@nixpkgs.nixlore.dev>
 In-Reply-To: <281307.rc1460463320@nixpkgs.nixlore.dev>
 References: <281307@nixpkgs.nixlore.dev> <281307.rc1460463320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281307#discussion_r1463128608
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281307#discussion_r1463131246
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    lv2
 > +  ];
 
-That it doesn't require lv2 doesn't mean it should not have lv2 as an input.
-But in this case it indeed does not link against lv2, and the output doesn't reference lv2.
-So we can drop the dependency.
-Thanks
+True, that was phrased a bit poorly by me. I meant that it does not link against it and merely uses vendored headers to provide the needed C-API to be loadable as an lv2 plugin. Thanks for change and for having a look again yourself :)

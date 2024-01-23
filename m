@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ThatLurker" <ThatLurker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.labgrid: 23.0.4 -> 23.0.5, fix build
-Date: Tue, 23 Jan 2024 08:20:45 +0000
-Message-ID: <282984.rc1462878162@nixpkgs.nixlore.dev>
-In-Reply-To: <282984.rc1462868027@nixpkgs.nixlore.dev>
-References: <282984@nixpkgs.nixlore.dev> <282984.rc1462868027@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_yle-dl_20220425_=E2=86=92_20231214?=
+Date: Tue, 23 Jan 2024 08:22:39 +0000
+Message-ID: <282981.closed.1705998159@nixpkgs.nixlore.dev>
+In-Reply-To: <282981@nixpkgs.nixlore.dev>
+References: <282981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282984#discussion_r1462878162
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282981
+X-GitHub-Login: ThatLurker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/labgrid/default.nix b/pkgs/development/python-modules/labgrid/default.nix
-> @@ -6,13 +6,15 @@
-> [...]
->  , lib
->  , mock
-> +, openssh
->  , packaging
->  , pexpect
->  , psutil
-> -, pyserial
-> +, pyserial-labgrid
-
-Done.
+Closed.

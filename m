@@ -1,19 +1,22 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zammad: refactor package, module and nixos-test
-Date: Tue, 23 Jan 2024 14:06:46 +0000
-Message-ID: <277456.r1838823932@nixpkgs.nixlore.dev>
-In-Reply-To: <277456@nixpkgs.nixlore.dev>
-References: <277456@nixpkgs.nixlore.dev>
+Subject: Re: services.nginx.virtualHosts with forceSSL=true are open to a (minor) host-injection attack
+Date: Tue, 23 Jan 2024 15:08:59 +0000
+Message-ID: <277271.c1906251338@nixpkgs.nixlore.dev>
+In-Reply-To: <277271@nixpkgs.nixlore.dev>
+References: <277271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277456#pullrequestreview-1838823932
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277271#issuecomment-1906251338
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Should prob be like in HTTP -> HTTPS redirects that Certbot sets up:
 
-This is a clever change. I like that it leaves more things in the nix store rather than copied into runtime directories.
+```nginx   
+    if ($host = example.com) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
 
-Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
+```

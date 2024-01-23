@@ -1,51 +1,38 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compressFirmwareXz: fix links to directories
-Date: Tue, 23 Jan 2024 06:20:06 +0000
-Message-ID: <283110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compressFirmwareXz: fix links to directories
+Date: Tue, 23 Jan 2024 06:20:07 +0000
+Message-ID: <283110.patch.14f83d5c6f98@nixpkgs.nixlore.dev>
+In-Reply-To: <283110@nixpkgs.nixlore.dev>
+References: <283110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283110/commits/14f83d5c6f98a93b7cce1d0a90b24aa9908ea57e
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Only add the `.xz` suffix to links if link target is a regular file. This breaks if the target is a directory.
+Only add the `.xz` suffix to links if link target is a regular file.
+This breaks if the target is a directory.
 
 Fixes #283005.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/kernel/compress-firmware-xz.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283110
-base-commit: 98ad610d60e0693181d73cf718b325ba8fffebf0
+diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+index cfb06a5c0f15..a69b31bb3bd0 100644
+--- a/pkgs/build-support/kernel/compress-firmware-xz.nix
++++ b/pkgs/build-support/kernel/compress-firmware-xz.nix
+@@ -15,6 +15,10 @@ runCommand "${firmware.name}-xz" args ''
+           sh -c 'xz -9c -T1 -C crc32 --lzma2=dict=2MiB "${firmware}/$1" > "$1.xz"' --)
+   (cd ${firmware} && find lib/firmware -type l) | while read link; do
+       target="$(readlink "${firmware}/$link")"
+-      ln -vs -- "''${target/^${firmware}/$out}.xz" "$out/$link.xz"
++      if [ -f $target ]; then
++        ln -vs -- "''${target/^${firmware}/$out}.xz" "$out/$link.xz"
++      else
++        ln -vs -- "''${target/^${firmware}/$out}" "$out/$link"
++      fi
+   done
+ ''

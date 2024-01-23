@@ -1,48 +1,45 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/88] beeper: fix build
-Date: Tue, 23 Jan 2024 14:03:18 +0000
-Message-ID: <283222.patch.495a2a60d64f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/88] betterdiscord-installer: fix build
+Date: Tue, 23 Jan 2024 14:03:19 +0000
+Message-ID: <283222.patch.0c83ba225c06@nixpkgs.nixlore.dev>
 In-Reply-To: <283222@nixpkgs.nixlore.dev>
 References: <283222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/495a2a60d64f5fa7022c79661a064e59183109c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283222/commits/0c83ba225c06eecd5feee468e6b08bca3bb1107e
 X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/beeper/default.nix         | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/tools/misc/betterdiscord-installer/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index 02069fd22c1b..20a00f7cd795 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -12,7 +12,6 @@
+diff --git a/pkgs/tools/misc/betterdiscord-installer/default.nix b/pkgs/tools/misc/betterdiscord-installer/default.nix
+index f064f5227bf9..bb2d88a64e60 100644
+--- a/pkgs/tools/misc/betterdiscord-installer/default.nix
++++ b/pkgs/tools/misc/betterdiscord-installer/default.nix
+@@ -2,20 +2,17 @@
  let
-   pname = "beeper";
-   version = "3.93.36";
+   pname = "betterdiscord-installer";
+   version = "1.0.0-beta";
 -  name = "${pname}-${version}";
+ 
    src = fetchurl {
-     url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.93.36-build-2401269p8vcb695-x86_64.AppImage";
-     hash = "sha256-3pOOAI4/BWdbWfPweRx5I2KRi9VOgJ5vcQ89FTJhPak=";
-@@ -26,7 +25,7 @@ let
+     url = "https://github.com/BetterDiscord/Installer/releases/download/v${version}/Betterdiscord-Linux.AppImage";
+     sha256 = "103acb11qmvjmf6g9lgsfm5jyahfwfdqw0x9w6lmv1hzwbs26dsr";
    };
- in
- stdenvNoCC.mkDerivation rec {
--  inherit name pname version;
-+  inherit pname version;
  
-   src = appimage;
+-  appimageContents = appimageTools.extract { inherit name src; };
++  appimageContents = appimageTools.extract { inherit pname version src; };
+ in appimageTools.wrapType2 {
+-  inherit name src;
++  inherit pname version src;
  
-@@ -35,8 +34,6 @@ stdenvNoCC.mkDerivation rec {
-   installPhase = ''
-     runHook preInstall
- 
--    mv bin/${name} bin/${pname}
+   extraInstallCommands = ''
+-    mv $out/bin/${name} $out/bin/${pname}
 -
-     mkdir -p $out/
-     cp -r bin $out/bin
- 
+     install -m 444 -D ${appimageContents}/betterdiscord.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/betterdiscord.desktop \
+       --replace 'Exec=AppRun' 'Exec=${pname}'

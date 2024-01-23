@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Noah Fontes" <noah@noahfontes.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] keepass-keepassrpc: 1.14.0 -> 1.16.0
-Date: Tue, 23 Jan 2024 06:00:20 +0000
-Message-ID: <283104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepass-keepassrpc: 1.14.0 -> 1.16.0
+Date: Tue, 23 Jan 2024 06:00:21 +0000
+Message-ID: <283104.patch.3dc793497910@nixpkgs.nixlore.dev>
+In-Reply-To: <283104@nixpkgs.nixlore.dev>
+References: <283104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283104/commits/3dc793497910b5718774850d214388ae081972eb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #280563.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit fac5d654556d977e53ebf3905eb1a5345e78632f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283104
-base-commit: 74c3d9e1e7b0eef015d1a4d93acbd1666a5387b7
+ pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix b/pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix
+index 2690db2d9fbf..09331665a7f8 100644
+--- a/pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix
++++ b/pkgs/applications/misc/keepass-plugins/keepassrpc/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, buildEnv, fetchurl, mono }:
+ 
+ let
+-  version = "1.14.0";
++  version = "1.16.0";
+   drv = stdenv.mkDerivation {
+     pname = "keepassrpc";
+     inherit version;
+     src = fetchurl {
+       url    = "https://github.com/kee-org/keepassrpc/releases/download/v${version}/KeePassRPC.plgx";
+-      sha256 = "1c410cc93c0252e7cfdb02507b8172c13e18d12c97f08630b721d897dc9b8b24";
++      hash   = "sha256-p5dYluCrXAKhBhlm6sQ3QQE3gLMJzEZsHXwGnVeXFos=";
+     };
+ 
+     meta = with lib; {

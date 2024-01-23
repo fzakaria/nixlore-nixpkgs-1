@@ -1,51 +1,194 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/version: add ANSI_COLOR
-Date: Tue, 23 Jan 2024 07:31:17 +0000
-Message-ID: <283133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/version: add ANSI_COLOR
+Date: Tue, 23 Jan 2024 07:31:18 +0000
+Message-ID: <283133.patch.fef44499ce6f@nixpkgs.nixlore.dev>
+In-Reply-To: <283133@nixpkgs.nixlore.dev>
+References: <283133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283133/commits/fef44499ce6f93079dbb274beb645411ff95229c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Ages ago, some application (I don't remember what it was) was crashing because `ANSI_COLOR` wasn't set in `/etc/os-release`. That field is optional according to the spec and obviously the application(s) in question should be fixed, but there is no harm in adding it in anyway.
-
-I have no idea what happened with #282520 - I have rebased PRs in the past without this issue. Apologies to all involved and thanks for limiting the damage @drupol.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/misc/version.nix | 146 +++++++++++++++++----------------
+ 1 file changed, 76 insertions(+), 70 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283133
-base-commit: e7c61397a647635a155b502f9732402959ec53f2
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index c929c3b37285..79b95ac654d5 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -5,34 +5,39 @@ let
+   opt = options.system.nixos;
+ 
+   inherit (lib)
+-    concatStringsSep mapAttrsToList toLower
++    concatStringsSep mapAttrsToList toLower optionalString
+     literalExpression mkRenamedOptionModule mkDefault mkOption trivial types;
+ 
+   needsEscaping = s: null != builtins.match "[a-zA-Z0-9]+" s;
+   escapeIfNecessary = s: if needsEscaping s then s else ''"${lib.escape [ "\$" "\"" "\\" "\`" ] s}"'';
+   attrsToText = attrs:
+-    concatStringsSep "\n" (
+-      mapAttrsToList (n: v: ''${n}=${escapeIfNecessary (toString v)}'') attrs
+-    ) + "\n";
+-
+-  osReleaseContents = {
+-    NAME = "${cfg.distroName}";
+-    ID = "${cfg.distroId}";
+-    VERSION = "${cfg.release} (${cfg.codeName})";
+-    VERSION_CODENAME = toLower cfg.codeName;
+-    VERSION_ID = cfg.release;
+-    BUILD_ID = cfg.version;
+-    PRETTY_NAME = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
+-    LOGO = "nix-snowflake";
+-    HOME_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/";
+-    DOCUMENTATION_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/learn.html";
+-    SUPPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://nixos.org/community.html";
+-    BUG_REPORT_URL = lib.optionalString (cfg.distroId == "nixos") "https://github.com/NixOS/nixpkgs/issues";
+-    IMAGE_ID = lib.optionalString (config.system.image.id != null) config.system.image.id;
+-    IMAGE_VERSION = lib.optionalString (config.system.image.version != null) config.system.image.version;
+-  } // lib.optionalAttrs (cfg.variant_id != null) {
+-    VARIANT_ID = cfg.variant_id;
+-  };
++    concatStringsSep "\n"
++      (mapAttrsToList (n: v: ''${n}=${escapeIfNecessary (toString v)}'') attrs)
++    + "\n";
++
++  osReleaseContents =
++    let
++      isNixos = cfg.distroId == "nixos";
++    in
++    {
++      NAME = "${cfg.distroName}";
++      ID = "${cfg.distroId}";
++      VERSION = "${cfg.release} (${cfg.codeName})";
++      VERSION_CODENAME = toLower cfg.codeName;
++      VERSION_ID = cfg.release;
++      BUILD_ID = cfg.version;
++      PRETTY_NAME = "${cfg.distroName} ${cfg.release} (${cfg.codeName})";
++      LOGO = "nix-snowflake";
++      HOME_URL = optionalString isNixos "https://nixos.org/";
++      DOCUMENTATION_URL = optionalString isNixos "https://nixos.org/learn.html";
++      SUPPORT_URL = optionalString isNixos "https://nixos.org/community.html";
++      BUG_REPORT_URL = optionalString isNixos "https://github.com/NixOS/nixpkgs/issues";
++      ANSI_COLOR = optionalString isNixos "1;34";
++      IMAGE_ID = optionalString (config.system.image.id != null) config.system.image.id;
++      IMAGE_VERSION = optionalString (config.system.image.version != null) config.system.image.version;
++    } // lib.optionalAttrs (cfg.variant_id != null) {
++      VARIANT_ID = cfg.variant_id;
++    };
+ 
+   initrdReleaseContents = (removeAttrs osReleaseContents [ "BUILD_ID" ]) // {
+     PRETTY_NAME = "${osReleaseContents.PRETTY_NAME} (Initrd)";
+@@ -56,60 +61,61 @@ in
+   };
+ 
+   options.system = {
++    nixos = {
++      version = mkOption {
++        internal = true;
++        type = types.str;
++        description = lib.mdDoc "The full NixOS version (e.g. `16.03.1160.f2d4ee1`).";
++      };
+ 
+-    nixos.version = mkOption {
+-      internal = true;
+-      type = types.str;
+-      description = lib.mdDoc "The full NixOS version (e.g. `16.03.1160.f2d4ee1`).";
+-    };
+-
+-    nixos.release = mkOption {
+-      readOnly = true;
+-      type = types.str;
+-      default = trivial.release;
+-      description = lib.mdDoc "The NixOS release (e.g. `16.03`).";
+-    };
++      release = mkOption {
++        readOnly = true;
++        type = types.str;
++        default = trivial.release;
++        description = lib.mdDoc "The NixOS release (e.g. `16.03`).";
++      };
+ 
+-    nixos.versionSuffix = mkOption {
+-      internal = true;
+-      type = types.str;
+-      default = trivial.versionSuffix;
+-      description = lib.mdDoc "The NixOS version suffix (e.g. `1160.f2d4ee1`).";
+-    };
++      versionSuffix = mkOption {
++        internal = true;
++        type = types.str;
++        default = trivial.versionSuffix;
++        description = lib.mdDoc "The NixOS version suffix (e.g. `1160.f2d4ee1`).";
++      };
+ 
+-    nixos.revision = mkOption {
+-      internal = true;
+-      type = types.nullOr types.str;
+-      default = trivial.revisionWithDefault null;
+-      description = lib.mdDoc "The Git revision from which this NixOS configuration was built.";
+-    };
++      revision = mkOption {
++        internal = true;
++        type = types.nullOr types.str;
++        default = trivial.revisionWithDefault null;
++        description = lib.mdDoc "The Git revision from which this NixOS configuration was built.";
++      };
+ 
+-    nixos.codeName = mkOption {
+-      readOnly = true;
+-      type = types.str;
+-      default = trivial.codeName;
+-      description = lib.mdDoc "The NixOS release code name (e.g. `Emu`).";
+-    };
++      codeName = mkOption {
++        readOnly = true;
++        type = types.str;
++        default = trivial.codeName;
++        description = lib.mdDoc "The NixOS release code name (e.g. `Emu`).";
++      };
+ 
+-    nixos.distroId = mkOption {
+-      internal = true;
+-      type = types.str;
+-      default = "nixos";
+-      description = lib.mdDoc "The id of the operating system";
+-    };
++      distroId = mkOption {
++        internal = true;
++        type = types.str;
++        default = "nixos";
++        description = lib.mdDoc "The id of the operating system";
++      };
+ 
+-    nixos.distroName = mkOption {
+-      internal = true;
+-      type = types.str;
+-      default = "NixOS";
+-      description = lib.mdDoc "The name of the operating system";
+-    };
++      distroName = mkOption {
++        internal = true;
++        type = types.str;
++        default = "NixOS";
++        description = lib.mdDoc "The name of the operating system";
++      };
+ 
+-    nixos.variant_id = mkOption {
+-      type = types.nullOr (types.strMatching "^[a-z0-9._-]+$");
+-      default = null;
+-      description = lib.mdDoc "A lower-case string identifying a specific variant or edition of the operating system";
+-      example = "installer";
++      variant_id = mkOption {
++        type = types.nullOr (types.strMatching "^[a-z0-9._-]+$");
++        default = null;
++        description = lib.mdDoc "A lower-case string identifying a specific variant or edition of the operating system";
++        example = "installer";
++      };
+     };
+ 
+     image = {

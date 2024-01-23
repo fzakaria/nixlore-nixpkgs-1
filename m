@@ -1,49 +1,47 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlTestHook: add postgresqlExtraSettings variable
-Date: Tue, 23 Jan 2024 04:06:10 +0000
-Message-ID: <283080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlTestHook: add postgresqlExtraSettings variable
+Date: Tue, 23 Jan 2024 04:06:11 +0000
+Message-ID: <283080.patch.70b51d8d1721@nixpkgs.nixlore.dev>
+In-Reply-To: <283080@nixpkgs.nixlore.dev>
+References: <283080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283080/commits/70b51d8d17216ef6c4fdd073254899f1e8858bc9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-Add `postgresqlExtraSettings` to allow to setup the `postgresql.conf`. This would be useful in cases where we need to set `shared_preload_libraries`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add `postgresqlExtraSettings` to allow to setup the `postgresql.conf`.
+This would be useful in cases where we need to set
+`shared_preload_libraries`.
 ---
+ doc/hooks/postgresql-test-hook.section.md                       | 1 +
+ .../setup-hooks/postgresql-test-hook/postgresql-test-hook.sh    | 2 ++
+ 2 files changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283080
-base-commit: 694767ccd272f919c7b285080dd93cb420536b31
+diff --git a/doc/hooks/postgresql-test-hook.section.md b/doc/hooks/postgresql-test-hook.section.md
+index 8b37ca1e4b3e..59d7f7a644c9 100644
+--- a/doc/hooks/postgresql-test-hook.section.md
++++ b/doc/hooks/postgresql-test-hook.section.md
+@@ -45,6 +45,7 @@ Bash-only variables:
+  - `postgresqlTestSetupCommands`: bash commands to run after database start, defaults to running `$postgresqlTestSetupSQL` as database administrator.
+  - `postgresqlEnableTCP`: set to `1` to enable TCP listening. Flaky; not recommended.
+  - `postgresqlStartCommands`: defaults to `pg_ctl start`.
++ - `postgresqlExtraSettings`: Additional configuration to add to `postgresql.conf`
+ 
+ ## Hooks {#sec-postgresqlTestHook-hooks}
+ 
+diff --git a/pkgs/build-support/setup-hooks/postgresql-test-hook/postgresql-test-hook.sh b/pkgs/build-support/setup-hooks/postgresql-test-hook/postgresql-test-hook.sh
+index 3eec67d60feb..d09153b2d644 100644
+--- a/pkgs/build-support/setup-hooks/postgresql-test-hook/postgresql-test-hook.sh
++++ b/pkgs/build-support/setup-hooks/postgresql-test-hook/postgresql-test-hook.sh
+@@ -56,6 +56,8 @@ EOF
+   echo 'initializing postgresql'
+   initdb -U postgres
+ 
++  echo "$postgresqlExtraSettings" >>"$PGDATA/postgresql.conf"
++
+   # Move the socket
+   echo "unix_socket_directories = '$NIX_BUILD_TOP/run/postgresql'" >>"$PGDATA/postgresql.conf"
+ 

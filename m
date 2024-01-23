@@ -1,19 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
-Date: Tue, 23 Jan 2024 14:49:26 +0000
-Message-ID: <281576.rc1463396217@nixpkgs.nixlore.dev>
-In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
-References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pmix: split outputs to out and dev
+Date: Tue, 23 Jan 2024 15:01:09 +0000
+Message-ID: <282034.rc1463413903@nixpkgs.nixlore.dev>
+In-Reply-To: <282034.rc1463326775@nixpkgs.nixlore.dev>
+References: <282034@nixpkgs.nixlore.dev> <282034.rc1463326775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1463396217
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282034#discussion_r1463413903
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
+> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
+> @@ -46,6 +52,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +  '';
+> +
+> +  postFixup = ''
+> +    # The build info (parameters to ./configure) are hardcoded
+> +    # into the library. This clears all references to $dev/include.
+> +    remove-references-to -t $dev $(readlink -f $out/lib/libpmix.so)
+> +
+> +    # Fix compiler to the one pmix was built with
 
-Well, my thinking rn is as follows: short-term I like straightforward-ness^1 of your current implementation, mid-term we should understand hooks and phases (better consistency, plus tools like `nom` understand them out of the box), and it might be nice to replace long-term setup hook systems with something simpler
-
-^1: Well I only really find it straightforward when compared to hooks
+What do you suggest instead?

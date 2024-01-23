@@ -1,18 +1,15 @@
-From: "boustanihani" <boustanihani@users.noreply.github.com>
+From: "techyporcupine" <techyporcupine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Tilde (Text Editor for the Terminal)
-Date: Tue, 23 Jan 2024 00:33:03 +0000
-Message-ID: <283042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Fix wyoming missing network-online.target
+Date: Tue, 23 Jan 2024 00:34:50 +0000
+Message-ID: <282692.c1905080690@nixpkgs.nixlore.dev>
+In-Reply-To: <282692@nixpkgs.nixlore.dev>
+References: <282692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283042
-X-GitHub-Login: boustanihani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282692#issuecomment-1905080690
+X-GitHub-Login: techyporcupine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package request: Tilde (Text Editor for the Terminal)
-
-https://github.com/gphalkes/tilde
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/283042
+Would it be fine for me to completely close and recreate this PR? I did a couple things wrong when making it (specifically doing it all from GitHub web). Unless there is a way I can make this PR use a different branch.

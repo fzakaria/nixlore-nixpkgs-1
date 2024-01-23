@@ -1,33 +1,38 @@
-From: "Thomas Heijligen" <src@posteo.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] release-notes: Add Ada / gnatPackages changes
-Date: Tue, 23 Jan 2024 06:55:26 +0000
-Message-ID: <283123.patch.6c1c4224ea1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] gprbuild: prevent cross compiled gprbuild-boot being pulled in
+Date: Tue, 23 Jan 2024 06:55:27 +0000
+Message-ID: <283123.patch.474a3efb18bc@nixpkgs.nixlore.dev>
 In-Reply-To: <283123@nixpkgs.nixlore.dev>
 References: <283123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123/commits/6c1c4224ea1e9dcf1ebc203bccb9e0fd34a6c7c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123/commits/474a3efb18bc6d309378a13226d921678ef63140
 X-GitHub-Login: heijligen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Building a cross-compiled gprbuild-boot would obviously not succeed.
+This change is kind of academic since we don't really have a working Ada
+cross-compiler in nixpkgs, but helps verifying changes to the
+gnatPackages infrastructure.
 ---
- nixos/doc/manual/release-notes/rl-2405.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/ada-modules/gprbuild/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index ac3d2b69a4a2..093d25f93665 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -173,6 +173,10 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+diff --git a/pkgs/development/ada-modules/gprbuild/default.nix b/pkgs/development/ada-modules/gprbuild/default.nix
+index aad115701263..fcb358d5fb5f 100644
+--- a/pkgs/development/ada-modules/gprbuild/default.nix
++++ b/pkgs/development/ada-modules/gprbuild/default.nix
+@@ -54,7 +54,10 @@ stdenv.mkDerivation {
+   # link gprconfig_kb db from gprbuild-boot into build dir,
+   # the install process copies its contents to $out
+   preInstall = ''
+-    ln -sf ${gprbuild-boot}/share/gprconfig share/gprconfig
++    # Use PATH to discover spliced gprbuild-boot from buildPackages,
++    # since path interpolation would give us gprbuild-boot from pkgsHostTarget
++    gprbuild_boot="$(dirname "$(type -p gprbuild)")/.."
++    ln -sf "$gprbuild_boot/share/gprconfig" share/gprconfig
+   '';
  
- - The `cudaPackages` package scope has been updated to `cudaPackages_12`.
- 
-+- Ada packages (libraries and tools) have been moved into the `gnatPackages` scope. `gnatPackages` uses the default GNAT compiler, `gnat12Packages` and `gnat13Packages` use the respective matching compiler version.
-+
-+- `spark2014` has been renamed to `gnatprove`. A version of `gnatprove` matching different GNAT versions is available from the different `gnatPackages` sets.
-+
- - `services.resolved.fallbackDns` can now be used to disable the upstream fallback servers entirely by setting it to an empty list. To get the previous behaviour of the upstream defaults set it to null, the new default, instead.
- 
- - `xxd` has been moved from `vim` default output to its own output to reduce closure size. The canonical way to reference it across all platforms is `unixtools.xxd`.
+   # no need for the install script

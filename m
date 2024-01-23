@@ -1,27 +1,19 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trezor-suite fails to see device
-Date: Tue, 23 Jan 2024 14:19:30 +0000
-Message-ID: <281975.c1906155244@nixpkgs.nixlore.dev>
-In-Reply-To: <281975@nixpkgs.nixlore.dev>
-References: <281975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: generalize and refactor setup hooks
+Date: Tue, 23 Jan 2024 14:49:26 +0000
+Message-ID: <281576.rc1463396217@nixpkgs.nixlore.dev>
+In-Reply-To: <281576.rc1457602266@nixpkgs.nixlore.dev>
+References: <281576@nixpkgs.nixlore.dev> <281576.rc1457602266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1906155244
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281576#discussion_r1463396217
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I connect and unlock my device prior to opening `trezor-suite`, **yes, the page shows a connected device**:
-```
-$ curl -s http://127.0.0.1:21325/status/ |  htmlq -- '.inner-container > p'
-<p>Connected devices: 1</p>
-```
-If I open `trezor-suite`, and **then** connect and unlock my device, **no, the page does not show a connected device**:
-```
-$ curl -s http://127.0.0.1:21325/status/ |  htmlq -- '.inner-container > p'
-<p>Connected devices: 0</p>
-```
----
+> diff --git a/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh b/pkgs/development/cuda-modules/setup-hooks/auto-fix-elf-files.sh
 
-In both cases, no session is started, and `trezor-suite` sits at the "Connect a device" screen.
+Well, my thinking rn is as follows: short-term I like straightforward-ness^1 of your current implementation, mid-term we should understand hooks and phases (better consistency, plus tools like `nom` understand them out of the box), and it might be nice to replace long-term setup hook systems with something simpler
+
+^1: Well I only really find it straightforward when compared to hooks

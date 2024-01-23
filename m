@@ -1,19 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] f3d: 2.2.1 -> 2.3.0, unbreak
-Date: Tue, 23 Jan 2024 01:15:27 +0000
-Message-ID: <283052.c1905117454@nixpkgs.nixlore.dev>
-In-Reply-To: <283052@nixpkgs.nixlore.dev>
-References: <283052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.scikit-hep-testdata: 0.4.35 -> 0.4.37
+Date: Tue, 23 Jan 2024 01:20:19 +0000
+Message-ID: <283039.merged.1705972819@nixpkgs.nixlore.dev>
+In-Reply-To: <283039@nixpkgs.nixlore.dev>
+References: <283039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283052#issuecomment-1905117454
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283039
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@defini-tiv @bcdarwin please test
-
-```
-nix run github:NixOS/nixpkgs/refs/pull/283052/merge#f3d
-```
+Merged into master as 87dc5782747be7f21a3cee89b452dd78d929480d.

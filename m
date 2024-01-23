@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docuseal: init at 2.1.7
-Date: Mon, 22 Jan 2024 21:46:48 +0000
-Message-ID: <266880.c1904876761@nixpkgs.nixlore.dev>
-In-Reply-To: <266880@nixpkgs.nixlore.dev>
-References: <266880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: convert cc-wrapper.sh to cc-wrapper.nix
+Date: Tue, 23 Jan 2024 05:00:21 +0000
+Message-ID: <266838.closed.1705986021@nixpkgs.nixlore.dev>
+In-Reply-To: <266838@nixpkgs.nixlore.dev>
+References: <266838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266880#issuecomment-1904876761
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266838
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-somehow it no longer builds when updating. will have to investigate this.
+Closed without merging.

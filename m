@@ -1,24 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] nixos/pam: remove pam_cgfs
-Date: Tue, 23 Jan 2024 18:45:59 +0000
-Message-ID: <283283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.py-serializable: 0.17.1 -> 1.0.0
+Date: Tue, 23 Jan 2024 18:47:41 +0000
+Message-ID: <283284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283283
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283284
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CHangelog: https://github.com/madpah/serializable/releases/tag/v1.0.0
+
 ## Description of changes
 
-pam_cgfs is a cgroups-v1 pam module. This is no longer necessary since
-cgroups-v2 has long replaced v1.
-
-This is actually already broken since the LXC 5.0 upgrade done recently isn't currently packaging this file. Instead of fixing the package, let's remove the unnecessary pam module instead.
-```
-Jan 23 13:47:12 blank sudo[1665982]: PAM unable to dlopen(/nix/store/42q0cynlr3z2acsk67vjrczna2a6k0a6-lxc-5.0.3/lib/security/pam_cgfs.so): /nix/store/42q0cynlr3z2acsk67vjrczna2a6k0a6-lxc-5.0.3/lib/security/pam_cgfs.so: cannot open shared object file: No such file or directory
-```
 ## Things done
 
 - Built on platform(s)
@@ -50,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283283
-base-commit: e78f177a8a7a79d6c7e1fcfe509901e87658ec63
+GitHub: https://github.com/NixOS/nixpkgs/pull/283284
+base-commit: edcff388a08f24b62dd09a27e86eb0c4313eb798

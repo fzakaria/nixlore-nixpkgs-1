@@ -1,59 +1,44 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yazi: 0.1.5 -> 0.2.1
-Date: Tue, 23 Jan 2024 05:54:15 +0000
-Message-ID: <283102.patch.755a841dbf1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yazi: 0.2.1 -> 0.2.2
+Date: Tue, 23 Jan 2024 05:54:16 +0000
+Message-ID: <283102.patch.cd564ba77eda@nixpkgs.nixlore.dev>
 In-Reply-To: <283102@nixpkgs.nixlore.dev>
 References: <283102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283102/commits/755a841dbf1a46a28208dea6aa5753e478e64a6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283102/commits/cd564ba77edaaadd62848561084ce90fb8418b88
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 023a55f825a38a1bd939b4d8300c4b86a3f3c7fa)
+(cherry picked from commit 637f9c7a1a98004af91ebd01bea549d6ca237dd9)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/file-managers/yazi/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/applications/file-managers/yazi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
-index cd0476c1e00d..de04ffaa57cd 100644
+index de04ffaa57cd..05a4c1932916 100644
 --- a/pkgs/applications/file-managers/yazi/default.nix
 +++ b/pkgs/applications/file-managers/yazi/default.nix
-@@ -31,16 +31,18 @@
+@@ -31,16 +31,16 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "yazi";
--  version = "0.1.5";
-+  version = "0.2.1";
+-  version = "0.2.1";
++  version = "0.2.2";
  
    src = fetchFromGitHub {
      owner = "sxyazi";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-FhKrq4N32uJRHGc0qRl+CIVNRW597jACcTFEgj8hiSE=";
-+    hash = "sha256-XdN2oP5c2lK+bR3i+Hwd4oOlccMQisbzgevHsZ8YbSQ=";
+-    hash = "sha256-XdN2oP5c2lK+bR3i+Hwd4oOlccMQisbzgevHsZ8YbSQ=";
++    hash = "sha256-XF5zCFXiViFsRPqI6p1Z7093NSWrGmcoyWcGEagIoEA=";
    };
  
--  cargoHash = "sha256-YUymZhDp1Pjm+W6m8Vmh2AgMCdaNt6TQQpiJwSg/gPw=";
-+  cargoHash = "sha256-0JNKlzmMS5wcTW0faTnhFgNK2VHXixNnMx6ZS3eKbPA=";
-+
-+  env.YAZI_GEN_COMPLETIONS = true;
+-  cargoHash = "sha256-0JNKlzmMS5wcTW0faTnhFgNK2VHXixNnMx6ZS3eKbPA=";
++  cargoHash = "sha256-9fXHpq5lXG9Gup1dZPlXiNilbP79fJ3Jp3+ZD7mAzP4=";
  
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ Foundation ];
-@@ -62,9 +64,9 @@ rustPlatform.buildRustPackage rec {
-       wrapProgram $out/bin/yazi \
-          --prefix PATH : "${makeBinPath runtimePaths}"
-       installShellCompletion --cmd yazi \
--        --bash ./config/completions/yazi.bash \
--        --fish ./config/completions/yazi.fish \
--        --zsh  ./config/completions/_yazi
-+        --bash ./yazi-config/completions/yazi.bash \
-+        --fish ./yazi-config/completions/yazi.fish \
-+        --zsh  ./yazi-config/completions/_yazi
-     '';
+   env.YAZI_GEN_COMPLETIONS = true;
  
-   passthru.updateScript = nix-update-script { };

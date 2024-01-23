@@ -1,15 +1,16 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcap: init at 2.0
-Date: Tue, 23 Jan 2024 15:32:34 +0000
-Message-ID: <282133.c1906309839@nixpkgs.nixlore.dev>
-In-Reply-To: <282133@nixpkgs.nixlore.dev>
-References: <282133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.scipy: 1.11.4 -> 1.12.0
+Date: Tue, 23 Jan 2024 15:36:46 +0000
+Message-ID: <282506.c1906326850@nixpkgs.nixlore.dev>
+In-Reply-To: <282506@nixpkgs.nixlore.dev>
+References: <282506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#issuecomment-1906309839
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282506#issuecomment-1906326850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@DavHau: `python3Packages.scikit-learn` needs to react to this somehow I guess?
+https://hydra.nixos.org/build/247211840/nixlog/1/tail

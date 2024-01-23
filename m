@@ -1,108 +1,29 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appimageTools.wrapAppImage: preserve pname and version
-Date: Tue, 23 Jan 2024 13:58:02 +0000
-Message-ID: <280492.c1906115391@nixpkgs.nixlore.dev>
-In-Reply-To: <280492@nixpkgs.nixlore.dev>
-References: <280492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use new tmpfiles API
+Date: Tue, 23 Jan 2024 20:51:57 +0000
+Message-ID: <280373.rc1463976616@nixpkgs.nixlore.dev>
+In-Reply-To: <280373.patch.f5d513c5738e@nixpkgs.nixlore.dev>
+References: <280373@nixpkgs.nixlore.dev> <280373.patch.f5d513c5738e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280492#issuecomment-1906115391
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280373#discussion_r1463976616
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280492` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/charybdis.nix b/nixos/modules/services/networking/charybdis.nix
+> @@ -81,9 +81,9 @@ in
+>          gid = config.ids.gids.ircd;
+>        };
+>  
+> -      systemd.tmpfiles.rules = [
+> -        "d ${cfg.statedir} - ${cfg.user} ${cfg.group} - -"
+> -      ];
+> +      systemd.tmpfiles.settings.${cfg.statedir}.d = {
 
-  90 packages built:
+Missing `10-charybdis`?
 
-- Sylk
-- altair
-- anytype
-- arduino-ci
-- arduino-cli
-- arduino-ide
-- badlion-client
-- bazecor
-- beekeeper-studio
-- beeper
-- betterdiscord-installer
-- bloomrpc
-- bootstrap-studio
-- buttercup-desktop
-- caido
-- caprine-bin
-- chrysalis
-- cider
-- codux
-- cozy-drive
-- crypto-org-wallet
-- devdocs-desktop
-- electron-mail
-- electronplayer
-- firefly-desktop
-- flexoptix-app
-- fluent-reader
-- framesh
-- fspy
-- hamsket
-- hifile
-- immersed-vr
-- irccloud
-- jbrowse
-- jetbrains-toolbox
-- joplin-desktop
-- keet
-- lbry
-- ledger-live-desktop
-- lens
-- listen1
-- losslesscut-bin
-- lunar-client
-- lunatask
-- marktext
-- mathpix-snipping-tool
-- mendeley
-- mobilecoin-wallet
-- mockoon
-- molotov
-- motrix
-- mqttx
-- museeks
-- mycrypto
-- neo4j-desktop
-- notable
-- notesnook
-- notion-app-enhanced
-- nuclear
-- onlyoffice-bin_7_5
-- openlens
-- osu-lazer-bin
-- p3x-onenote
-- plexamp
-- polypane
-- protonup-qt
-- pureref
-- radicle-upstream
-- rambox
-- raven-reader
-- remnote
-- requestly
-- session-desktop
-- simplex-chat-desktop
-- sonixd
-- spacedrive
-- station
-- timeular
-- todoist-electron
-- trezor-suite
-- tusk
-- upscayl
-- via
-- vial
-- wootility
-- xlights
-- ytmdesktop
-- zecwallet-lite
-- zettlr
-- zulip
+```suggestion
+      systemd.tmpfiles.settings."10-charybdis".${cfg.statedir}.d = {
+```

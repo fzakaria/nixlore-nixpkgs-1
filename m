@@ -1,49 +1,109 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strawberry: 1.0.21 -> 1.0.23
-Date: Tue, 23 Jan 2024 15:23:01 +0000
-Message-ID: <283249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strawberry: 1.0.21 -> 1.0.23
+Date: Tue, 23 Jan 2024 15:23:02 +0000
+Message-ID: <283249.patch.a9fe3c8a1eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <283249@nixpkgs.nixlore.dev>
+References: <283249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283249/commits/a9fe3c8a1eb966f6b48f75c1df6885d33a42b768
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump. Also allow building a qt6 version.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/strawberry/default.nix | 16 +++++++++++-----
+ pkgs/top-level/all-packages.nix                |  6 +++++-
+ 2 files changed, 16 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283249
-base-commit: 4401a926cb8ce2dcae60f35dc71eeb32e8f8f581
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+index b9821895d37b..0646099973ff 100644
+--- a/pkgs/applications/audio/strawberry/default.nix
++++ b/pkgs/applications/audio/strawberry/default.nix
+@@ -10,6 +10,7 @@
+ , fftw
+ , gnutls
+ , libcdio
++, libebur128
+ , libmtp
+ , libpthreadstubs
+ , libtasn1
+@@ -34,21 +35,23 @@
+ , gst_all_1
+ , withVlc ? true
+ , libvlc
++, nix-update-script
+ }:
+ 
+ let
+-  inherit (lib) optionals;
++  inherit (lib) optionals optionalString;
+ 
+ in
+ stdenv.mkDerivation rec {
+   pname = "strawberry";
+-  version = "1.0.21";
++  version = "1.0.23";
+ 
+   src = fetchFromGitHub {
+     owner = "jonaski";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-McwnYHaw0LYDeHLDQzfqRIYMV2FoiMdHyOL/EE8/esU=";
++    hash = "sha256-hzZx530HD7R3JOG6cCsoaW9puYkmu7m5lr+EfobKX7o=";
++    fetchSubmodules = true;
+   };
+ 
+   # the big strawberry shown in the context menu is *very* much in your face, so use the grey version instead
+@@ -64,6 +67,7 @@ stdenv.mkDerivation rec {
+     fftw
+     gnutls
+     libcdio
++    libebur128
+     libidn2
+     libmtp
+     libpthreadstubs
+@@ -89,7 +93,7 @@ stdenv.mkDerivation rec {
+     gst-plugins-good
+     gst-plugins-bad
+     gst-plugins-ugly
+-  ]) ++ lib.optional withVlc libvlc;
++  ]) ++ optionals withVlc [ libvlc ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -101,13 +105,15 @@ stdenv.mkDerivation rec {
+     util-linux
+   ];
+ 
+-  postInstall = lib.optionalString withGstreamer ''
++  postInstall = optionalString withGstreamer ''
+     qtWrapperArgs+=(
+       --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
+       --prefix GIO_EXTRA_MODULES : "${glib-networking.out}/lib/gio/modules"
+     )
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Music player and music collection organizer";
+     homepage = "https://www.strawberrymusicplayer.org/";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f80f742702fb..460d8d320003 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7806,7 +7806,11 @@ with pkgs;
+ 
+   stratis-cli = callPackage ../tools/filesystems/stratis-cli { };
+ 
+-  strawberry = libsForQt5.callPackage ../applications/audio/strawberry { };
++  strawberry-qt5 = libsForQt5.callPackage ../applications/audio/strawberry { };
++
++  strawberry-qt6 = qt6Packages.callPackage ../applications/audio/strawberry { };
++
++  strawberry = strawberry-qt5;
+ 
+   schleuder = callPackage ../tools/security/schleuder { };
+ 

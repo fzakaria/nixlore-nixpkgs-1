@@ -1,49 +1,116 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jabref: 5.11 -> 5.12
-Date: Tue, 23 Jan 2024 04:40:09 +0000
-Message-ID: <283089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jabref: 5.11 -> 5.12
+Date: Tue, 23 Jan 2024 04:40:10 +0000
+Message-ID: <283089.patch.d5300aa760a6@nixpkgs.nixlore.dev>
+In-Reply-To: <283089@nixpkgs.nixlore.dev>
+References: <283089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283089/commits/d5300aa760a62f77705d9f939e9a26c7f0317218
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also added a patch to help jabref connect to libreoffice.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/jabref/default.nix | 34 ++++++++++++---------
+ 1 file changed, 19 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283089
-base-commit: 694767ccd272f919c7b285080dd93cb420536b31
+diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+index e2f918bfdd50..282e62584cff 100644
+--- a/pkgs/applications/office/jabref/default.nix
++++ b/pkgs/applications/office/jabref/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchurl
+ , fetchFromGitHub
+-, fetchpatch
+ , wrapGAppsHook
+ , makeDesktopItem
+ , copyDesktopItems
+@@ -22,16 +21,20 @@ let
+       pin = "2.2.1-20230117.075740-16";
+     };
+   };
++  jackson-datatype-jsr310 = fetchurl {
++    url = "https://repo1.maven.org/maven2/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar";
++    hash = "sha256-vqHXgAnrxOXVSRij967F2p+9CfZiwZGiF//PN+hSfF4=";
++  };
+ in
+ stdenv.mkDerivation rec {
+-  version = "5.11";
++  version = "5.12";
+   pname = "jabref";
+ 
+   src = fetchFromGitHub {
+     owner = "JabRef";
+     repo = "jabref";
+     rev = "v${version}";
+-    hash = "sha256-MTnM4QHTFXJt/T8SOWwHlZ1CuegSGjpT3qDaMRi5n18=";
++    hash = "sha256-+ltd9hItmMkEpKzX6TFfFy5fiOkLBK/tQNsh8OVDeoc=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -51,7 +54,7 @@ stdenv.mkDerivation rec {
+ 
+   deps = stdenv.mkDerivation {
+     pname = "${pname}-deps";
+-    inherit src version patches postPatch;
++    inherit src version postPatch;
+ 
+     nativeBuildInputs = [ gradle perl ];
+     buildPhase = ''
+@@ -61,26 +64,20 @@ stdenv.mkDerivation rec {
+     '';
+     # perl code mavenizes pathes (com.squareup.okio/okio/1.13.0/a9283170b7305c8d92d25aff02a6ab7e45d06cbe/okio-1.13.0.jar -> com/squareup/okio/okio/1.13.0/okio-1.13.0.jar)
+     installPhase = ''
+-      find $GRADLE_USER_HOME/caches/modules-2 -type f -regex '.*\.\(jar\|pom\)' \
++      find $GRADLE_USER_HOME/caches/modules-2/ -type f -regex '.*\.\(jar\|pom\)' \
+         | perl -pe 's#(.*/([^/]+)/([^/]+)/([^/]+)/[0-9a-f]{30,40}/([^/\s]+))$# ($x = $2) =~ tr|\.|/|; "install -Dm444 $1 \$out/$x/$3/$4/''${\($5 =~ s/-jvm//r)}" #e' \
+         | sh
+       mv $out/com/tobiasdiez/easybind/${versionReplace.easybind.pin} \
+         $out/com/tobiasdiez/easybind/${versionReplace.easybind.snapshot}
++      # This is used but not cached by Gradle.
++      cp ${jackson-datatype-jsr310} $out/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.15.3/jackson-datatype-jsr310-2.15.3.jar
+     '';
+     # Don't move info to share/
+     forceShare = [ "dummy" ];
+     outputHashMode = "recursive";
+-    outputHash = "sha256-sMbAv122EcLPOqbEVKowfxp9B71iJaccLRlKS75b3Xc=";
++    outputHash = "sha256-baP/zNgcc6oYwwbWvT7ontULcKKCw0rTQRkdZMgcWfY=";
+   };
+ 
+-  patches = [
+-    # Use JavaFX 21
+-    (fetchpatch {
+-      url = "https://github.com/JabRef/jabref/commit/2afd1f622a3ab85fc2cf5fa879c5a4d41c245eca.patch";
+-      hash = "sha256-cs7TSSnEY4Yf5xrqMOpfIA4jVdzM3OQQV/anQxJyy64=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Pin the version
+     substituteInPlace build.gradle \
+@@ -92,6 +89,13 @@ stdenv.mkDerivation rec {
+       --replace 'VERSION_CHECK_ENABLED, Boolean.TRUE' \
+         'VERSION_CHECK_ENABLED, Boolean.FALSE'
+ 
++    # Find OpenOffice/LibreOffice binary
++    substituteInPlace src/main/java/org/jabref/logic/openoffice/OpenOfficePreferences.java \
++      --replace '/usr' '/run/current-system/sw'
++
++    # Don't fetch predatory sources. These source are fetched from online webpages.
++    sed -i -e '/new PJSource/,/);/c);' src/main/java/org/jabref/logic/journals/predatory/PredatoryJournalListCrawler.java
++
+     # Add back downloadDependencies task for deps download which is removed upstream in https://github.com/JabRef/jabref/pull/10326
+     cat <<EOF >> build.gradle
+     task downloadDependencies {
+@@ -152,7 +156,7 @@ stdenv.mkDerivation rec {
+     runHook preInstall
+ 
+     install -dm755 $out/share/java/jabref
+-    install -Dm644 LICENSE.md $out/share/licenses/jabref/LICENSE.md
++    install -Dm644 LICENSE $out/share/licenses/jabref/LICENSE
+     install -Dm644 src/main/resources/icons/jabref.svg $out/share/pixmaps/jabref.svg
+ 
+     # script to support browser extensions

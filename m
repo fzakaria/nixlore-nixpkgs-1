@@ -1,15 +1,15 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Tue, 23 Jan 2024 22:27:19 +0000
-Message-ID: <264621.c1907025810@nixpkgs.nixlore.dev>
+Date: Tue, 23 Jan 2024 23:39:09 +0000
+Message-ID: <264621.c1907095449@nixpkgs.nixlore.dev>
 In-Reply-To: <264621@nixpkgs.nixlore.dev>
 References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1907025810
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1907095449
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased on a very current staging just now to resolve a simple conflict. I haven't built these packages yet because I don't feel like building the entire world at the moment. I'll wait a couple days for the cache and try again
+As I haven't check this before an update 😒 I am currently rebuilding it.

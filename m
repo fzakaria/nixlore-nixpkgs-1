@@ -1,40 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thermald: 2.5.4 -> 2.5.6
-Date: Tue, 23 Jan 2024 06:29:17 +0000
-Message-ID: <283113.patch.39c00e2428bb@nixpkgs.nixlore.dev>
-In-Reply-To: <283113@nixpkgs.nixlore.dev>
-References: <283113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linien-common: Fix rpyc version requirement
+Date: Tue, 23 Jan 2024 06:32:45 +0000
+Message-ID: <283067.rc1462782691@nixpkgs.nixlore.dev>
+In-Reply-To: <283067.rc1462777008@nixpkgs.nixlore.dev>
+References: <283067@nixpkgs.nixlore.dev> <283067.rc1462777008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283113/commits/39c00e2428bbbd3b03a64e0347395d29fab90057
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283067#discussion_r1462782691
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/thermald/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/linien-common/default.nix b/pkgs/development/python-modules/linien-common/default.nix
+> @@ -38,6 +38,13 @@ buildPythonPackage rec {
+>      appdirs
+>    ];
+>  
+> +  # Temporarily fix rpyc version requirement before upstream switch to latest
+> +  # See: https://github.com/linien-org/pyrp3/pull/10#pullrequestreview-1585887668
 
-diff --git a/pkgs/tools/system/thermald/default.nix b/pkgs/tools/system/thermald/default.nix
-index 193287b022d2..1b96a33cdd33 100644
---- a/pkgs/tools/system/thermald/default.nix
-+++ b/pkgs/tools/system/thermald/default.nix
-@@ -18,7 +18,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "thermald";
--  version = "2.5.4";
-+  version = "2.5.6";
- 
-   outputs = [ "out" "devdoc" ];
- 
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     owner = "intel";
-     repo = "thermal_daemon";
-     rev = "v${version}";
--    sha256 = "sha256-5UILKdv+HhilY+NsbMwqqvYjbM3mAeec/lX+CGY0CPE=";
-+    sha256 = "sha256-7QoHq3NtBtGJ/ihiAkGWBng9mP+NAUiNX03Fb4T11cg=";
-   };
- 
-   nativeBuildInputs = [
+Oh now I see that on branch `master`, it doesn't build, due to the version requirement not met... I wonder how come `hydra-check python310Packages.linien-common` shows differently...
+
+In anycase, I'm thinking of perhaps introducing a `rpyc4` package instead as the issue is with the compatibility with the server Python, which currently uses a a Python version which supports only rpyc4... That's what upstream tried to explain in https://github.com/linien-org/pyrp3/pull/10#discussion_r1302816237

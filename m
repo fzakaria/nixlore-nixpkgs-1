@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 23.12.3 -> 24.1.2
-Date: Tue, 23 Jan 2024 13:40:42 +0000
-Message-ID: <283219.merged.1706017242@nixpkgs.nixlore.dev>
-In-Reply-To: <283219@nixpkgs.nixlore.dev>
-References: <283219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] trezor-suite: 23.12.3 -> 24.1.2
+Date: Tue, 23 Jan 2024 13:41:14 +0000
+Message-ID: <283220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283219
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283220
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a4b2aa7a4e27a8849cf0182f34081d54045ab7c.
+Bot-based backport to `release-23.11`, triggered by a label in #283219.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283220
+base-commit: 55437b635379c606bb001f12f6073db6b3bf8683

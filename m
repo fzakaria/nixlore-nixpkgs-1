@@ -1,15 +1,51 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qt6 lrelease not found
-Date: Tue, 23 Jan 2024 12:55:07 +0000
-Message-ID: <283188.c1906000464@nixpkgs.nixlore.dev>
-In-Reply-To: <283188@nixpkgs.nixlore.dev>
-References: <283188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python311Packages.dvclive: 3.5.1 -> 3.41.1
+Date: Tue, 23 Jan 2024 12:58:06 +0000
+Message-ID: <283167.c1906005082@nixpkgs.nixlore.dev>
+In-Reply-To: <283167@nixpkgs.nixlore.dev>
+References: <283167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283188#issuecomment-1906000464
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283167#issuecomment-1906005082
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you have provided information that its regarding an issue that is related to a PR, while I think its ok, in the future please make it ( somehow) even more obvious, also please consider using https://discourse.nixos.org/ for asking help regarding issues that are not related to production issues
+Result of `nixpkgs-review pr 283167` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.reconplogger
+- python312Packages.reconplogger.dist
+
+  28 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-render
+- python311Packages.dvc-render.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python311Packages.logmatic-python
+- python311Packages.logmatic-python.dist
+- python311Packages.reconplogger
+- python311Packages.reconplogger.dist
+- python311Packages.typeshed-client
+- python311Packages.typeshed-client.dist
+- python312Packages.dvc-render
+- python312Packages.dvc-render.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist
+- python312Packages.logmatic-python
+- python312Packages.logmatic-python.dist
+- python312Packages.typeshed-client
+- python312Packages.typeshed-client.dist

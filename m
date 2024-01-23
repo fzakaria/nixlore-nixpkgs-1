@@ -1,79 +1,51 @@
-From: "exi" <exi@wthack.de>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dovecot: Do not include sieve_extensions and sieve_global_extensions if they are the default value
+Subject: [PATCH 0/1] compressFirmwareXz: fix links to directories
 Date: Tue, 23 Jan 2024 06:20:06 +0000
-Message-ID: <283109.patch.125869357ece@nixpkgs.nixlore.dev>
-In-Reply-To: <283109@nixpkgs.nixlore.dev>
-References: <283109@nixpkgs.nixlore.dev>
+Message-ID: <283110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283109/commits/125869357ece590e35089239ea46daec30664967
-X-GitHub-Login: exi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283110
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting them to empty string will disable the default behaviour, leading to missing extensions.
-Also set the defaults to null to make them explicitly overridable with
-empty lists.
----
- nixos/modules/services/mail/dovecot.nix | 29 +++++++++++++++----------
- 1 file changed, 17 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index 8d298de6945b..0633ab26cb5d 100644
---- a/nixos/modules/services/mail/dovecot.nix
-+++ b/nixos/modules/services/mail/dovecot.nix
-@@ -489,17 +489,17 @@ in
-       };
- 
-       extensions = mkOption {
--        default = [];
-+        default = null;
-         description = "Sieve extensions for use in user scripts";
-         example = [ "notify" "imapflags" "vnd.dovecot.filter" ];
--        type = types.listOf types.str;
-+        type = types.nullOr (types.listOf types.str);
-       };
- 
-       globalExtensions = mkOption {
--        default = [];
-+        default = null;
-         example = [ "vnd.dovecot.environment" ];
-         description = "Sieve extensions for use in global scripts";
--        type = types.listOf types.str;
-+        type = types.nullOr (types.listOf types.str);
-       };
- 
-       scripts = mkOption {
-@@ -541,18 +541,23 @@ in
-         perProtocol.imap.enable = [ "imap_quota" ];
-       };
- 
--      sieve.plugins =
--        optional (cfg.imapsieve.mailbox != []) "sieve_imapsieve"
--        ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
--
--      sieve.globalExtensions = optional (cfg.sieve.pipeBins != []) "vnd.dovecot.pipe";
-+      sieve = {
-+        plugins =
-+          optional (cfg.imapsieve.mailbox != []) "sieve_imapsieve"
-+          ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
-+      } // optionalAttrs (cfg.sieve.pipeBins != []) { globalExtensions = "vnd.dovecot.pipe"; };
- 
-       pluginSettings = lib.mapAttrs (n: lib.mkDefault) ({
-         sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
--        sieve_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions);
--        sieve_global_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions);
-         sieve_pipe_bin_dir = sievePipeBinScriptDirectory;
--      } // sieveScriptSettings // imapSieveMailboxSettings);
-+      } // optionalAttrs
-+             (cfg.sieve.extensions != null)
-+             { sieve_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions); }
-+        // optionalAttrs
-+             (cfg.sieve.globalExtensions != null)
-+             { sieve_global_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions); }
-+        // sieveScriptSettings
-+        // imapSieveMailboxSettings);
-     };
- 
-     users.users = {
+Only add the `.xz` suffix to links if link target is a regular file. This breaks if the target is a directory.
+
+Fixes #283005.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283110
+base-commit: 98ad610d60e0693181d73cf718b325ba8fffebf0

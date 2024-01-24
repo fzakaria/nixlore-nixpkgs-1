@@ -1,15 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
-Date: Wed, 24 Jan 2024 11:57:52 +0000
-Message-ID: <283447.c1907985225@nixpkgs.nixlore.dev>
-In-Reply-To: <283447@nixpkgs.nixlore.dev>
-References: <283447@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 11:59:42 +0000
+Message-ID: <283447.rc1464812278@nixpkgs.nixlore.dev>
+In-Reply-To: <283447.rc1464792072@nixpkgs.nixlore.dev>
+References: <283447@nixpkgs.nixlore.dev> <283447.rc1464792072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1907985225
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#discussion_r1464812278
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me, leaving this open for a bit to give others the chance to have a look.
+> diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
+> @@ -80,18 +65,11 @@ in
+> [...]
+> -              inherit (cfg) port;
+> -              ip = cfg.address;
+> -              name = cfg.erlang_node_name;
+> -              sname = cfg.erlang_node_short_name;
+> -            } // cfg.options);
+> -          in
+> -            "${cfg.package}/bin/livebook server ${args}";
+> +        EnvironmentFile = optional (cfg.environment != null) cfg.environmentFile;
+
+> I'd go further and say we shouldn't have both `environment` and `environmentFile`.
+
+I don't agree, cf. [my comment above](https://github.com/NixOS/nixpkgs/pull/283447#discussion_r1464803951). I think they can serve different purposes at the same time.

@@ -1,17 +1,19 @@
-From: "majewsky" <majewsky@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/portunus: add seedSettings option
-Date: Mon, 22 Jan 2024 10:14:15 +0000
-Message-ID: <279050.r1836115659@nixpkgs.nixlore.dev>
-In-Reply-To: <279050@nixpkgs.nixlore.dev>
-References: <279050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.PortMidi: more generic fix for ALSA plugin load path issue
+Date: Wed, 24 Jan 2024 20:05:25 +0000
+Message-ID: <279041.c1908833448@nixpkgs.nixlore.dev>
+In-Reply-To: <279041@nixpkgs.nixlore.dev>
+References: <279041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279050#pullrequestreview-1836115659
-X-GitHub-Login: majewsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041#issuecomment-1908833448
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I am looking at this because this is Haskell related, but this is outside my comfort zone.
 
-Reviewed-by: majewsky <majewsky@users.noreply.github.com>
+@zeuner can you maybe add a few lines here or to the commit message what this wrapper is for and how it is solving your problem. My expectation is, that if we put this new attribute undocumented into nixpkgs you might be the only user.
+
+I also would kindly request the alsa lib maintainer @L-as for their opinion.

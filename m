@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pomegranate: 1.0.0 -> 0.14.8
-Date: Wed, 24 Jan 2024 09:50:06 +0000
-Message-ID: <282436.c1907776233@nixpkgs.nixlore.dev>
-In-Reply-To: <282436@nixpkgs.nixlore.dev>
-References: <282436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.scipy: 1.11.4 -> 1.12.0
+Date: Wed, 24 Jan 2024 09:50:55 +0000
+Message-ID: <282506.c1907777577@nixpkgs.nixlore.dev>
+In-Reply-To: <282506@nixpkgs.nixlore.dev>
+References: <282506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282436#issuecomment-1907776233
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282506#issuecomment-1907777577
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-282436-to-release-23.11 origin/release-23.11
-cd .worktree/backport-282436-to-release-23.11
-git switch --create backport-282436-to-release-23.11
-git cherry-pick -x 93ccb53d87411544be45692fd8662f83982f4809
-```
+It's still failing the same for me.  (x86_64 NixOS, two different machines)

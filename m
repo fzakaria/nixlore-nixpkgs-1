@@ -1,24 +1,17 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.session-wizard: add at 1.2.0
-Date: Wed, 24 Jan 2024 17:23:01 +0000
-Message-ID: <282816.rc1465301296@nixpkgs.nixlore.dev>
-In-Reply-To: <282816.rc1464002110@nixpkgs.nixlore.dev>
-References: <282816@nixpkgs.nixlore.dev> <282816.rc1464002110@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 17:24:06 +0000
+Message-ID: <282816.r1841974400@nixpkgs.nixlore.dev>
+In-Reply-To: <282816@nixpkgs.nixlore.dev>
+References: <282816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282816#discussion_r1465301296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282816#pullrequestreview-1841974400
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -548,6 +548,39 @@ in rec {
->      '';
->    };
->  
-> +  session-wizard = mkTmuxPlugin rec {
-> +    pluginName = "session-wizard";
-> +    # rtpFilePath = "session-wizard.tmux";
+Approved.
 
-Amending and pushing is fine, don't worry.
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

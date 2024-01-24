@@ -1,13 +1,13 @@
-From: "mandos" <mandos@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.session-wizard: add at 1.2.0
-Date: Wed, 24 Jan 2024 16:57:28 +0000
-Message-ID: <282816.rc1465265151@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 17:23:01 +0000
+Message-ID: <282816.rc1465301296@nixpkgs.nixlore.dev>
 In-Reply-To: <282816.rc1464002110@nixpkgs.nixlore.dev>
 References: <282816@nixpkgs.nixlore.dev> <282816.rc1464002110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282816#discussion_r1465265151
-X-GitHub-Login: mandos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282816#discussion_r1465301296
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    pluginName = "session-wizard";
 > +    # rtpFilePath = "session-wizard.tmux";
 
-Sorry, it's not dead code, it's my mistake. I don't know what is normal flow so I amended it and push forced.
+Amending and pushing is fine, don't worry.

@@ -1,80 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.django-maintenance-mode: refactor
-Date: Wed, 24 Jan 2024 20:05:42 +0000
-Message-ID: <283587.patch.6d054914ed2a@nixpkgs.nixlore.dev>
-In-Reply-To: <283587@nixpkgs.nixlore.dev>
-References: <283587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.aiocomelit: 0.7.3 -> 0.7.4
+Date: Wed, 24 Jan 2024 20:07:12 +0000
+Message-ID: <283588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283587/commits/6d054914ed2a14fc8b6ebce7abc474b9d277209b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283588
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-maintenance-mode/default.nix       | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+Diff: https://github.com/chemelli74/aiocomelit/compare/refs/tags/v0.7.3...v0.7.4
 
-diff --git a/pkgs/development/python-modules/django-maintenance-mode/default.nix b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-index e6940c53b430..9cd0950d2547 100644
---- a/pkgs/development/python-modules/django-maintenance-mode/default.nix
-+++ b/pkgs/development/python-modules/django-maintenance-mode/default.nix
-@@ -1,33 +1,29 @@
- { lib
--, fetchFromGitHub
--, fetchpatch
- , buildPythonPackage
- , django
--, python-fsutil
-+, fetchFromGitHub
- , python
-+, python-fsutil
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "django-maintenance-mode";
-   version = "0.19.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "fabiocaccamo";
--    repo = pname;
-+    repo = "django-maintenance-mode";
-     rev = "refs/tags/${version}";
-     hash = "sha256-NAm3xMcHePTYxysihYj48bk7r9ykEtPcxPjSEju/zMM=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "fix-broken-test.patch";
--      url = "https://github.com/fabiocaccamo/django-maintenance-mode/commit/68cde8d9ceef00eeaa2068f420698c1c562fa9fc.patch";
--      hash = "sha256-K/zYYkcnmWGc7Knz4l9PgvUtT0IccPRXc3UFriC1ldc=";
--    })
-+  nativeBuildInputs = [
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
-@@ -43,11 +39,15 @@ buildPythonPackage rec {
-     runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [
-+    "maintenance_mode"
-+  ];
-+
-   meta = with lib; {
-     description = "Shows a 503 error page when maintenance-mode is on";
-     homepage = "https://github.com/fabiocaccamo/django-maintenance-mode";
-     changelog = "https://github.com/fabiocaccamo/django-maintenance-mode/releases/tag/${version}";
--    maintainers = with maintainers; [ mrmebelman ];
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ mrmebelman ];
-   };
- }
+Changelog: https://github.com/chemelli74/aiocomelit/blob/0.7.4/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283588
+base-commit: 31787848d1820cfe1991c112621d577476c23d2e

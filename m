@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeekscript: 1.2.1 -> 1.2.8
-Date: Wed, 24 Jan 2024 15:21:28 +0000
-Message-ID: <282812.merged.1706109688@nixpkgs.nixlore.dev>
-In-Reply-To: <282812@nixpkgs.nixlore.dev>
-References: <282812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghauri: 1.1.8 -> 1.3
+Date: Wed, 24 Jan 2024 15:22:04 +0000
+Message-ID: <282999.r1841654597@nixpkgs.nixlore.dev>
+In-Reply-To: <282999@nixpkgs.nixlore.dev>
+References: <282999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282999#pullrequestreview-1841654597
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bcb9d2681c563b455033bb6112200509fc0676f.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

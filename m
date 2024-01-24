@@ -1,66 +1,35 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "Claudio" <claudio.bley@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] bazel_6: Add sigtool and set up codesign allocate appropriately
-Date: Wed, 24 Jan 2024 11:15:17 +0000
-Message-ID: <283480.patch.a75d0a734f0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] bazel_6: Enable local networking for tests on Darwin
+Date: Wed, 24 Jan 2024 11:15:18 +0000
+Message-ID: <283480.patch.4f857cd1de7c@nixpkgs.nixlore.dev>
 In-Reply-To: <283480@nixpkgs.nixlore.dev>
 References: <283480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480/commits/a75d0a734f0df8280d2b7ddec23050a1b8fa903b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480/commits/4f857cd1de7ce8d4b8db568c6a405a8a62bbf1b1
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/build-managers/bazel/bazel_6/default.nix       | 9 ++++++---
- pkgs/top-level/all-packages.nix                          | 2 +-
- 2 files changed, 7 insertions(+), 4 deletions(-)
+ .../tools/build-managers/bazel/bazel_6/default.nix          | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-index f73316b1582f..885182847f95 100644
+index 885182847f95..0e08fe4d737c 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-@@ -8,7 +8,7 @@
- # updater
- , python3, writeScript
- # Apple dependencies
--, cctools, libcxx, CoreFoundation, CoreServices, Foundation
-+, cctools, libcxx, CoreFoundation, CoreServices, Foundation, sigtool
- # Allow to independently override the jdks used to build and run respectively
- , buildJdk, runJdk
- , runtimeShell
-@@ -424,7 +424,10 @@ stdenv.mkDerivation rec {
-       export NIX_CFLAGS_COMPILE+=" -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions"
- 
-       # don't use system installed Xcode to run clang, use Nix clang instead
--      sed -i -E "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
-+      sed -i -E \
-+        -e "s;/usr/bin/xcrun (--sdk macosx )?clang;${stdenv.cc}/bin/clang $NIX_CFLAGS_COMPILE $(bazelLinkFlags) -framework CoreFoundation;g" \
-+        -e "s;/usr/bin/codesign;CODESIGN_ALLOCATE=${cctools}/bin/${cctools.targetPrefix}codesign_allocate ${sigtool}/bin/codesign;" \
-+        -e "s;env -i codesign;env -i CODESIGN_ALLOCATE=${cctools}/bin/${cctools.targetPrefix}codesign_allocate ${sigtool}/bin/codesign;" \
-         scripts/bootstrap/compile.sh \
-         tools/osx/BUILD
- 
-@@ -578,7 +581,7 @@ stdenv.mkDerivation rec {
-     which
-     zip
-     python3.pkgs.absl-py   # Needed to build fish completion
--  ] ++ lib.optionals (stdenv.isDarwin) [ cctools libcxx CoreFoundation CoreServices Foundation ];
-+  ] ++ lib.optionals (stdenv.isDarwin) [ cctools libcxx sigtool CoreFoundation CoreServices Foundation ];
- 
-   # Bazel makes extensive use of symlinks in the WORKSPACE.
-   # This causes problems with infinite symlinks if the build output is in the same location as the
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e82227fd83fd..55b079713909 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18265,7 +18265,7 @@ with pkgs;
-   };
- 
-   bazel_6 = darwin.apple_sdk_11_0.callPackage ../development/tools/build-managers/bazel/bazel_6 {
--    inherit (darwin) cctools;
-+    inherit (darwin) cctools sigtool;
-     inherit (darwin.apple_sdk_11_0.frameworks) CoreFoundation CoreServices Foundation;
-     buildJdk = jdk11_headless;
-     runJdk = jdk11_headless;
+@@ -310,7 +310,11 @@ stdenv.mkDerivation rec {
+       bazelTest = { name, bazelScript, workspaceDir, bazelPkg, buildInputs ? [] }:
+         let
+           be = extracted bazelPkg;
+-        in runLocal name { inherit buildInputs; } (
++        in runLocal name {
++          inherit buildInputs;
++          # Necessary for the tests to pass on Darwin with sandbox enabled.
++          __darwinAllowLocalNetworking = true;
++        } (
+           # skip extraction caching on Darwin, because nobody knows how Darwin works
+           (lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+             # set up home with pre-unpacked bazel

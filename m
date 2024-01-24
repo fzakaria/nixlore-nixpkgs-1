@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] narsil: init at 1.3.0-49-gc042b573a
-Date: Wed, 24 Jan 2024 08:30:29 +0000
-Message-ID: <282484.c1907632405@nixpkgs.nixlore.dev>
-In-Reply-To: <282484@nixpkgs.nixlore.dev>
-References: <282484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pomegranate: 1.0.0 -> 0.14.8
+Date: Wed, 24 Jan 2024 09:10:01 +0000
+Message-ID: <282436.r1840832840@nixpkgs.nixlore.dev>
+In-Reply-To: <282436@nixpkgs.nixlore.dev>
+References: <282436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282484#issuecomment-1907632405
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282436#pullrequestreview-1840832840
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1402
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

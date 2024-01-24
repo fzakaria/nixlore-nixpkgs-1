@@ -1,17 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nginx.virtualHosts with forceSSL=true are open to a (minor) host-injection attack
-Date: Wed, 24 Jan 2024 13:23:39 +0000
-Message-ID: <277271.c1908115573@nixpkgs.nixlore.dev>
-In-Reply-To: <277271@nixpkgs.nixlore.dev>
-References: <277271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Vym: update
+Date: Wed, 24 Jan 2024 16:47:12 +0000
+Message-ID: <277540.merged.1706114832@nixpkgs.nixlore.dev>
+In-Reply-To: <277540@nixpkgs.nixlore.dev>
+References: <277540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277271#issuecomment-1908115573
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277540
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, since this only redirects from http:// to https:// to itself, i.e. the Host: header value it received, I'm not sure if it can be exploited in any meaningful way, unless im missing something ofc. 
-
-Presumably the format of $host is validated by nginx to prevent injection of header values and stuff like that.
+Merged into master as 3dd2163bcf5d95ad13d5052865f0802a6a5d306f.

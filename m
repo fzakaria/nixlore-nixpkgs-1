@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_22: 1.22rc1 -> 1.22rc2
-Date: Wed, 24 Jan 2024 23:09:55 +0000
-Message-ID: <283548.merged.1706137795@nixpkgs.nixlore.dev>
-In-Reply-To: <283548@nixpkgs.nixlore.dev>
-References: <283548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzdb: init at 0-unstable-2020-02-26
+Date: Wed, 24 Jan 2024 23:09:56 +0000
+Message-ID: <283290.r1842566434@nixpkgs.nixlore.dev>
+In-Reply-To: <283290@nixpkgs.nixlore.dev>
+References: <283290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283548
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#pullrequestreview-1842566434
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3353a928afe371e02555b8a2f7734139952304a2.
+Changes requested.
+
+Change the title and commit message accordingly

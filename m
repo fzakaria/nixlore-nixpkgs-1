@@ -1,51 +1,42 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] autobrr: add package/module/test for autobrr
-Date: Wed, 24 Jan 2024 04:40:03 +0000
-Message-ID: <283389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python311Packages.msgraph-core: 0.2.2 -> 1.0.0
+Date: Wed, 24 Jan 2024 04:41:33 +0000
+Message-ID: <283337.c1907365989@nixpkgs.nixlore.dev>
+In-Reply-To: <283337@nixpkgs.nixlore.dev>
+References: <283337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283389
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283337#issuecomment-1907365989
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Result of `nixpkgs-review pr 283337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Adds autobrr to nixpkgs and as a NixOS module. I based this off of borgstad's pull request [#239107](https://github.com/NixOS/nixpkgs/pull/239107), attempting to implement the reviewers' feedback. Closes [#224560](https://github.com/NixOS/nixpkgs/issues/224560).
+  4 packages marked as broken and skipped:
 
-Many thanks in advance for your feedback :).
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- python312Packages.microsoft-kiota-abstractions
+- python312Packages.microsoft-kiota-abstractions.dist
 
-## Things done
+  2 packages blacklisted:
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
----
+  12 packages built:
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283389
-base-commit: b88a0374a9353443f2776e0114718ef9dfaf0767
+- python311Packages.microsoft-kiota-abstractions
+- python311Packages.microsoft-kiota-abstractions.dist
+- python311Packages.microsoft-kiota-authentication-azure
+- python311Packages.microsoft-kiota-authentication-azure.dist
+- python311Packages.microsoft-kiota-http
+- python311Packages.microsoft-kiota-http.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.std-uritemplate
+- python311Packages.std-uritemplate.dist
+- python312Packages.std-uritemplate
+- python312Packages.std-uritemplate.dist

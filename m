@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Live555 updates
-Date: Wed, 24 Jan 2024 01:54:41 +0000
-Message-ID: <280963.c1907219984@nixpkgs.nixlore.dev>
-In-Reply-To: <280963@nixpkgs.nixlore.dev>
-References: <280963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bufisk: init at 0.1.0
+Date: Wed, 24 Jan 2024 03:11:39 +0000
+Message-ID: <281052.merged.1706065899@nixpkgs.nixlore.dev>
+In-Reply-To: <281052@nixpkgs.nixlore.dev>
+References: <281052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963#issuecomment-1907219984
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281052
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep!
+Merged into master as fb9c8290e6c046d47479c721cfbb399566f5a0ba.

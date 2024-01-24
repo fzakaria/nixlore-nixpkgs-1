@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsclite: move binaries, polkit, systemd files to out, move libraries to lib
-Date: Wed, 24 Jan 2024 11:56:44 +0000
-Message-ID: <283452.c1907983566@nixpkgs.nixlore.dev>
-In-Reply-To: <283452@nixpkgs.nixlore.dev>
-References: <283452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.7 -> 0.6.9
+Date: Wed, 24 Jan 2024 11:57:06 +0000
+Message-ID: <283455.c1907984138@nixpkgs.nixlore.dev>
+In-Reply-To: <283455@nixpkgs.nixlore.dev>
+References: <283455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283452#issuecomment-1907983566
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283455#issuecomment-1907984138
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think I can test this on my complete nixos config due to the amounts of rebuilds :/
+Backport depends on #283490

@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccemux: update hash for a `.jar` upstream file
-Date: Wed, 24 Jan 2024 01:01:28 +0000
-Message-ID: <283323.merged.1706058088@nixpkgs.nixlore.dev>
-In-Reply-To: <283323@nixpkgs.nixlore.dev>
-References: <283323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-compliance: 1.3.45 -> 1.3.46
+Date: Wed, 24 Jan 2024 01:04:07 +0000
+Message-ID: <283310.r1840208392@nixpkgs.nixlore.dev>
+In-Reply-To: <283310@nixpkgs.nixlore.dev>
+References: <283310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283323
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283310#pullrequestreview-1840208392
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 463de728cbc8b263a005878f902f8f43d325da7c.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

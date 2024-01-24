@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages.cuda-samples: move out of pkgs/test
-Date: Wed, 24 Jan 2024 15:39:49 +0000
-Message-ID: <279703.closed.1706110789@nixpkgs.nixlore.dev>
-In-Reply-To: <279703@nixpkgs.nixlore.dev>
-References: <279703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/filesystems: set `system.fsPackages` for sshfs
+Date: Wed, 24 Jan 2024 21:04:41 +0000
+Message-ID: <279923.merged.1706130281@nixpkgs.nixlore.dev>
+In-Reply-To: <279923@nixpkgs.nixlore.dev>
+References: <279923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279703
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279923
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 65f1d643032cb47e9ca92c5c7d82c1d6f51b5969.

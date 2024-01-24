@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.17.1 -> 1.17.2
-Date: Wed, 24 Jan 2024 12:45:32 +0000
-Message-ID: <283446.merged.1706100332@nixpkgs.nixlore.dev>
-In-Reply-To: <283446@nixpkgs.nixlore.dev>
-References: <283446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
+Date: Wed, 24 Jan 2024 12:46:40 +0000
+Message-ID: <283447.c1908056808@nixpkgs.nixlore.dev>
+In-Reply-To: <283447@nixpkgs.nixlore.dev>
+References: <283447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283446
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1908056808
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf792a51c8e0ea815c5734fef8734648d1d2d1e1.
+> We used to add Elixir to the PATH through `wrapProgram` and we also added some Rebar3 path. It looks like we need to add those to the service now.
+
+I don't understand why Rebar3 is needed. Is it just an extra precaution, or is there something I am not aware of?

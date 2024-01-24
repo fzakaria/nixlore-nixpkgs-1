@@ -1,53 +1,52 @@
-From: "pranavsetpal" <pranavsetpal@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sage(math): cannot install optional packages
-Date: Wed, 24 Jan 2024 22:22:25 +0000
-Message-ID: <283620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] payloadsallthethings: init at 3.0-unstable-2024-01-21
+Date: Wed, 24 Jan 2024 22:23:15 +0000
+Message-ID: <283621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283620
-X-GitHub-Login: pranavsetpal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283621
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Running `sage -i <name_of_package>` normally installs an optional package (https://doc.sagemath.org/html/en/reference/spkg/#optional-packages), but it returns
-```
-Error: unknown option: -i
-```instead.
+## Description of changes
+PayloadsAllTheThings - A list of useful payloads and bypass for Web Application Security and Pentest/CTF.
 
-### Steps To Reproduce
-1. Install Sage
-2. Run `sage -i`
+See:
+- https://github.com/swisskyrepo/PayloadsAllTheThings
+- https://repology.org/project/payloadsallthethings/information
 
-### Expected behavior
-The optional package should install.
+## Things done
 
-### Additional context
-I'm currently running sage 10.2 from master, but the same thing happened on sage 10.0 as well. I looked through `nixpkgs/.../sage` and didn't find any explicit code to remove this functionality, so I'm a little confused why it's not available.
-Ideally this behavior should be declarative, either how `nvim-treesitter` packages can be installed with `nvim-treesitter.withPlugins`, or via nixos options or package overrides. (This might be considered a feature request, but seeing as I found no explicit mention to not include it, I've set this as a bug right now)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@timokau @7c6f434c @omasanori @collares
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283620
+GitHub: https://github.com/NixOS/nixpkgs/pull/283621
+base-commit: 5439ec8bd13937e3964ca663b5b30decd32bc876

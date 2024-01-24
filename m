@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.7 -> 0.6.9
-Date: Wed, 24 Jan 2024 11:57:06 +0000
-Message-ID: <283455.c1907984138@nixpkgs.nixlore.dev>
-In-Reply-To: <283455@nixpkgs.nixlore.dev>
-References: <283455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
+Date: Wed, 24 Jan 2024 11:57:52 +0000
+Message-ID: <283447.c1907985225@nixpkgs.nixlore.dev>
+In-Reply-To: <283447@nixpkgs.nixlore.dev>
+References: <283447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283455#issuecomment-1907984138
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1907985225
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport depends on #283490
+This looks good to me, leaving this open for a bit to give others the chance to have a look.

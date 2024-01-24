@@ -1,19 +1,27 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gow: init at unstable-2023-10-26
-Date: Wed, 24 Jan 2024 18:26:07 +0000
-Message-ID: <283553.r1842099399@nixpkgs.nixlore.dev>
-In-Reply-To: <283553@nixpkgs.nixlore.dev>
-References: <283553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: enable darwin support
+Date: Wed, 24 Jan 2024 18:26:28 +0000
+Message-ID: <283346.rc1465376545@nixpkgs.nixlore.dev>
+In-Reply-To: <283346.rc1465090046@nixpkgs.nixlore.dev>
+References: <283346@nixpkgs.nixlore.dev> <283346.rc1465090046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283553#pullrequestreview-1842099399
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283346#discussion_r1465376545
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
+> @@ -15,13 +22,17 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [ libpcap libseccomp ];
+> +  buildInputs = [
+> +    libpcap
+> +  ] ++ lib.meta.availableOn stdenv.hostPlatform libseccomp [
 
-LGTM
+> The sandbox code in sniffglue is configured through `#[cfg(target_os = "linux")]`
 
-Reviewed-by: GetPsyched <GetPsyched@users.noreply.github.com>
+You convinced me, `isLinux` is better in this case.

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ricochet-refresh: init at 3.0.18
-Date: Wed, 24 Jan 2024 10:14:06 +0000
-Message-ID: <281283.merged.1706091246@nixpkgs.nixlore.dev>
-In-Reply-To: <281283@nixpkgs.nixlore.dev>
-References: <281283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kavita: 0.7.1.4 -> 0.7.13
+Date: Wed, 24 Jan 2024 12:13:51 +0000
+Message-ID: <281236.c1908009256@nixpkgs.nixlore.dev>
+In-Reply-To: <281236@nixpkgs.nixlore.dev>
+References: <281236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281283
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281236#issuecomment-1908009256
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea6f3c43ed486f304366a013647aef8a59d2559d.
+Note: https://github.com/Kareadita/Kavita/releases/tag/v0.7.13 is latest

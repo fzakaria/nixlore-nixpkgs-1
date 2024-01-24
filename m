@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: split pgo profile generation into separate drv
-Date: Wed, 24 Jan 2024 21:42:04 +0000
-Message-ID: <283585.c1908962786@nixpkgs.nixlore.dev>
-In-Reply-To: <283585@nixpkgs.nixlore.dev>
-References: <283585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] c2ffi: unstable-2021-06-15 -> 0-unstable-2023-11-18
+Date: Wed, 24 Jan 2024 21:44:43 +0000
+Message-ID: <283608.c1908966054@nixpkgs.nixlore.dev>
+In-Reply-To: <283608@nixpkgs.nixlore.dev>
+References: <283608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283585#issuecomment-1908962786
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283608#issuecomment-1908966054
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if I want this split up into two derivations, given that we want only one final output, and the other one is essentially intermediate garbage.
-
-Splitting them up would make more sense, if we could e.g. reuse the first build result more than once. But we can't, since most if not all changes will affect both derivations.
+build [segfaults](https://logs.ofborg.org/?key=nixos/nixpkgs.283608&attempt_id=4bfe08a5-4f69-4166-a4aa-99e7e2bb5f21) on darwin.

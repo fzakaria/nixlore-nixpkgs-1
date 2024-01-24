@@ -1,49 +1,17 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "sigprof" <sigprof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
-Date: Wed, 24 Jan 2024 18:26:47 +0000
-Message-ID: <282184.c1908693598@nixpkgs.nixlore.dev>
-In-Reply-To: <282184@nixpkgs.nixlore.dev>
-References: <282184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-desktop: 4.14.8 -> 4.14.9
+Date: Wed, 24 Jan 2024 19:40:41 +0000
+Message-ID: <282126.c1908799215@nixpkgs.nixlore.dev>
+In-Reply-To: <282126@nixpkgs.nixlore.dev>
+References: <282126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1908693598
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282126#issuecomment-1908799215
+X-GitHub-Login: sigprof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is one problem though, if I have the following overlay:
+Is a backport to nixos-23.11 planned for the latest telegram-desktop updates?
 
-```nix
-final: prev: {
-  cudaPackagesGoogle = prev.cudaPackages_12;
-  
-  pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-    (python-final: python-prev: {
-      jax = python-prev.jax.override {
-        jaxlib = python-final.jaxlib-bin;
-      };
-    })
-  ];
-}
-```
-
-`jaxlib` is ok, but `jax` will fail to build because of test failures.
-
-See the log: 
-[jax_build_test_failures.txt](https://github.com/NixOS/nixpkgs/files/14042368/jax_build_test_failures.txt)
-
-
-Note that all the failures seem to be related to:
-
-```console
-      if len(platforms) == 1:
-        rule = platform_rules.get(platforms[0], default_rule)
-        if rule is None:
->         raise NotImplementedError(
-            f"MLIR translation rule for primitive '{description}' not "
-            f"found for platform {platforms[0]}")
-E         NotImplementedError: MLIR translation rule for primitive 'coo_spmv' not found for platform cpu
-```
-
-I suspect this is jax tests that should run on CUDA but incorrectly ran on cpu - but I am not sure.
+Currently on nixos-23.11 I'm seeing that some channels don't show that they have new messages until I actually open them (then after some seconds I see the new messages appearing in the channel).  However, the count on the badge of the unread folder seems to be updated properly (but the folder also does not show all channels which have new messages).  Not sure whether this is because of some bugs in the older telegram-desktop version, or because of some general telegram-desktop bug (the Android version connected to the same WiFi router shows new messages without any problems).

@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.appthreat-vulnerability-db: 5.5.8 -> 5.5.10
-Date: Wed, 24 Jan 2024 22:05:12 +0000
-Message-ID: <283582.c1908991538@nixpkgs.nixlore.dev>
-In-Reply-To: <283582@nixpkgs.nixlore.dev>
-References: <283582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: drop LLVM11
+Date: Wed, 24 Jan 2024 22:05:49 +0000
+Message-ID: <283591.c1908992327@nixpkgs.nixlore.dev>
+In-Reply-To: <283591@nixpkgs.nixlore.dev>
+References: <283591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283582#issuecomment-1908991538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283591#issuecomment-1908992327
+X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Please be aware that if you remove LLVM 11, you will need to disable Terra on Linux ARM due to this outstanding issue: https://github.com/terralang/terra/issues/597
 
-  2 packages failed to build:
-
-- dep-scan
-- dep-scan.dist
-
-  4 packages built:
-
-- appthreat-depscan
-- appthreat-depscan.dist
-- python311Packages.appthreat-vulnerability-db
-- python311Packages.appthreat-vulnerability-db.dist
+On every system other than Linux ARM, Terra can go up to LLVM 17 if needed, but the Linux ARM bug keeps that platform on LLVM 11.

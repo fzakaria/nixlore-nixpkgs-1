@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sip: 6.8.0 -> 6.8.1
-Date: Wed, 24 Jan 2024 02:59:49 +0000
-Message-ID: <281180.merged.1706065189@nixpkgs.nixlore.dev>
-In-Reply-To: <281180@nixpkgs.nixlore.dev>
-References: <281180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell: 8.0.35 -> 8.0.36
+Date: Wed, 24 Jan 2024 03:11:58 +0000
+Message-ID: <281482.merged.1706065918@nixpkgs.nixlore.dev>
+In-Reply-To: <281482@nixpkgs.nixlore.dev>
+References: <281482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281180
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281482
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 0d074a5af9f178dc9cf4af48df47489fa64d0945.
+Merged into master as a7fd93a95f55d640d714a81ebb661799c0db7dd4.

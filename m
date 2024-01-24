@@ -1,15 +1,27 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] besu: Use jemalloc & add tests
-Date: Wed, 24 Jan 2024 14:08:58 +0000
-Message-ID: <282523.c1908196390@nixpkgs.nixlore.dev>
-In-Reply-To: <282523@nixpkgs.nixlore.dev>
-References: <282523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bullshit: init at 0-unstable-2018-05-28
+Date: Wed, 24 Jan 2024 14:22:44 +0000
+Message-ID: <282418.rc1464987639@nixpkgs.nixlore.dev>
+In-Reply-To: <282418.rc1461126556@nixpkgs.nixlore.dev>
+References: <282418@nixpkgs.nixlore.dev> <282418.rc1461126556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282523#issuecomment-1908196390
-X-GitHub-Login: rolfschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282418#discussion_r1464987639
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been issues with the Darwin-based test for jemalloc. Unfortunately, I don't have access to a Mac computer. I have added some debug output to the test and will check later on, what the ofBorg evaluation yields.
+> diff --git a/pkgs/by-name/bu/bullshit/package.nix b/pkgs/by-name/bu/bullshit/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  fixupPhase = ''
+> +    runHook preFixup
+> +    patchShebangs $out/bin/bullshit
+> +    substituteInPlace $out/bin/bullshit \
+> +        --replace /usr/lib/bullshit $out/share/wordlists/bullshit.txt \
+> +        --replace awk '${gawk}/bin/awk'
+> +    runHook postFixup
+> +  '';
+
+I do not think it was. But I don't get why you'd want to move it to the patch phase. All of these seem like fixups to me?

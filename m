@@ -1,19 +1,17 @@
-From: "360ied" <360ied@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lzlib: 1.13 -> 1.14, plzip: 1.10 -> 1.11
-Date: Wed, 24 Jan 2024 14:53:17 +0000
-Message-ID: <283407.r1841571562@nixpkgs.nixlore.dev>
-In-Reply-To: <283407@nixpkgs.nixlore.dev>
-References: <283407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] printrun: 2.0.0 -> 2.0.1
+Date: Wed, 24 Jan 2024 14:54:40 +0000
+Message-ID: <283401.r1841577165@nixpkgs.nixlore.dev>
+In-Reply-To: <283401@nixpkgs.nixlore.dev>
+References: <283401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283407#pullrequestreview-1841571562
-X-GitHub-Login: 360ied
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283401#pullrequestreview-1841577165
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-looks good to me
-
-Reviewed-by: 360ied <360ied@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

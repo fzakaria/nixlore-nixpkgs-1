@@ -1,15 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.kaggle: 1.6.1 -> 1.6.3
-Date: Wed, 24 Jan 2024 09:28:01 +0000
-Message-ID: <283367.merged.1706088481@nixpkgs.nixlore.dev>
-In-Reply-To: <283367@nixpkgs.nixlore.dev>
-References: <283367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.regress: Add libiconv on Darwin
+Date: Wed, 24 Jan 2024 09:36:34 +0000
+Message-ID: <283403.r1840909288@nixpkgs.nixlore.dev>
+In-Reply-To: <283403@nixpkgs.nixlore.dev>
+References: <283403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283403#pullrequestreview-1840909288
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a965b28d8049191456e44a1911ffacc62ddc8595.
+Approved.
+
+LGTM, thanks for your contribution!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

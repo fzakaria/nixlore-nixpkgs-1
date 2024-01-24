@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphw00f: 1.1.8 -> 1.1.15
-Date: Wed, 24 Jan 2024 11:35:55 +0000
-Message-ID: <282988.merged.1706096155@nixpkgs.nixlore.dev>
-In-Reply-To: <282988@nixpkgs.nixlore.dev>
-References: <282988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] healthchecks: 2.10 -> 3.3
+Date: Wed, 24 Jan 2024 11:36:57 +0000
+Message-ID: <282912.c1907954283@nixpkgs.nixlore.dev>
+In-Reply-To: <282912@nixpkgs.nixlore.dev>
+References: <282912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282988
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282912#issuecomment-1907954283
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7387250854d022e721ac2cb3be38550b8cd2c50f.
+@n8henrie The ofborg test on aarch64-linux failed in https://github.com/NixOS/nixpkgs/pull/282912/checks?check_run_id=20794046357 . But nice it works for you, so just the darwin thing to figure out

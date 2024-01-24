@@ -1,24 +1,34 @@
-From: "trzpiot" <trzpiot@users.noreply.github.com>
+From: "wrdls" <wrdls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: mark broken for Darwin
-Date: Wed, 24 Jan 2024 15:28:29 +0000
-Message-ID: <283524.rc1465092072@nixpkgs.nixlore.dev>
-In-Reply-To: <283524.rc1465086341@nixpkgs.nixlore.dev>
-References: <283524@nixpkgs.nixlore.dev> <283524.rc1465086341@nixpkgs.nixlore.dev>
+Subject: Package request: kubefwd
+Date: Wed, 24 Jan 2024 15:33:22 +0000
+Message-ID: <283525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283524#discussion_r1465092072
-X-GitHub-Login: trzpiot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283525
+X-GitHub-Login: wrdls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-> @@ -32,7 +32,8 @@
->  , libbgcode
->  , heatshrink
->  , catch2
-> -, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
-> +, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-> +, systemd
+**Project description**
 
-Yeah, you're right. Autoformat on commit. :smile:
+Kubernetes port forwarding for local development.
+
+kubefwd is a command line utility built to port forward multiple [services](https://kubernetes.io/docs/concepts/services-networking/service/) within one or more [namespaces](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/) on one or more Kubernetes clusters. kubefwd uses the same port exposed by the service and forwards it from a loopback IP address on your local workstation. kubefwd temporally adds domain entries to your /etc/hosts file with the service names it forwards.
+
+**Metadata**
+
+* homepage URL: https://github.com/txn2/kubefwd
+* source URL: https://github.com/txn2/kubefwd
+* license: Apache License 2.0
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283525

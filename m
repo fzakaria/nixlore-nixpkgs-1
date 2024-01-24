@@ -1,15 +1,68 @@
-From: "hugosenari" <hugosenari@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python311Packages.cupy_12.2.0_=E2=86=92_13.?= =?utf-8?q?0.0?=
-Date: Wed, 24 Jan 2024 23:35:29 +0000
-Message-ID: <282814.c1909100878@nixpkgs.nixlore.dev>
-In-Reply-To: <282814@nixpkgs.nixlore.dev>
-References: <282814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] Electron updates
+Date: Wed, 24 Jan 2024 23:45:52 +0000
+Message-ID: <282654.c1909110323@nixpkgs.nixlore.dev>
+In-Reply-To: <282654@nixpkgs.nixlore.dev>
+References: <282654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282814#issuecomment-1909100878
-X-GitHub-Login: hugosenari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282654#issuecomment-1909110323
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#282839
+Result of `nixpkgs-review pr 282654` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  50 packages built:
+
+- authy
+- bilibili
+- bitwarden
+- camunda-modeler
+- deltachat-desktop
+- drawio
+- drawio-headless
+- electron (electron_27)
+- electron_26
+- electron_28
+- element-desktop
+- element-desktop-wayland
+- freetube
+- headset
+- heroic
+- heroic-unwrapped
+- itch
+- jitsi-meet-electron
+- mattermost-desktop
+- micropad
+- nix-tour
+- open-stage-control
+- pandoc-drawio-filter
+- pandoc-drawio-filter.dist
+- pocket-casts
+- podman-desktop
+- pritunl-client
+- python310Packages.mkdocs-drawio-exporter
+- python310Packages.mkdocs-drawio-exporter.dist
+- python311Packages.mkdocs-drawio-exporter
+- python311Packages.mkdocs-drawio-exporter.dist
+- redisinsight
+- revolt-desktop
+- sharedown
+- standardnotes
+- stretchly
+- super-productivity
+- teams-for-linux
+- terra-station
+- thedesk
+- threema-desktop
+- tutanota-desktop
+- uhk-agent
+- uhk-udev-rules
+- uivonim
+- vesktop
+- vieb
+- webcord
+- webcord-vencord
+- webtorrent_desktop

@@ -1,41 +1,74 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mknudsen" <mknudsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenvAdapters.useLibsFrom: consider reverting or changing the interface
-Date: Wed, 24 Jan 2024 14:52:21 +0000
-Message-ID: <283517@nixpkgs.nixlore.dev>
+Subject: curl on macOS does not resolve IPv6 addresses
+Date: Wed, 24 Jan 2024 14:52:43 +0000
+Message-ID: <283518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283517
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283518
+X-GitHub-Login: mknudsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+### Describe the bug
 
-The PR https://github.com/NixOS/nixpkgs/pull/275947 introduced a new attribute in `stdenvAdapters`, the experimental adapter `useLibsFrom = stdenvForLibs: stdenvForCC: ...` that constructs a stdenv with the former argument's "standard libraries" (chiefly libstdc++) and the latter's compilers and tools. The intended use case is using older toolchains (`gcc12Stdenv`) to build shared libraries to be loaded in processes that may require a newer libstdc++ (one from the "default" `stdenv`, e.g. gcc13). The particular form of the adapter is a result of a brief exchange on Matrix, not a product of thoughtful consideration or any reasonable review process.
+I installed curl through nix and tried to request a website through IPv6:
 
-#### Impossible promises
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+nix-shell -p curl
+this path will be fetched (0.05 MiB download, 0.25 MiB unpacked):
+  /nix/store/frzkl4i1iyhy07949nrgqi2a6p9h0nmn-curl-8.4.0-dev
+copying path '/nix/store/frzkl4i1iyhy07949nrgqi2a6p9h0nmn-curl-8.4.0-dev' from 'https://cache.nixos.org'...
 
-As explicated in https://github.com/NixOS/nixpkgs/issues/282356, for this to actually work in non-trivial settings we'd need to be able to compose multiple cc-wrappers (in particular, through their `cc` and `gccForLibs` arguments). This may not actually be trivial to implement, in which case the new adapter is dangerous (it's promising something we couldn't provide).
+[nix-shell:~]$ curl -6 www.heise.de
+curl: (6) Could not resolve host: www.heise.de
+```
+### Expected behavior
 
-#### Leaky interfaces
+A working HTTP request, like the mac os provided curl delivers:
+```
+➜  ~ /usr/bin/curl --version
+curl 8.4.0 (x86_64-apple-darwin23.0) libcurl/8.4.0 (SecureTransport) LibreSSL/3.3.6 zlib/1.2.12 nghttp2/1.55.1
+Release-Date: 2023-10-11
+Protocols: dict file ftp ftps gopher gophers http https imap imaps ldap ldaps mqtt pop3 pop3s rtsp smb smbs smtp smtps telnet tftp
+Features: alt-svc AsynchDNS GSS-API HSTS HTTP2 HTTPS-proxy IPv6 Kerberos Largefile libz MultiSSL NTLM NTLM_WB SPNEGO SSL threadsafe UnixSockets
+➜  ~ /usr/bin/curl -6 www.heise.de
+<html>
+<head><title>301 Moved Permanently</title></head>
+<body>
+<center><h1>301 Moved Permanently</h1></center>
+<hr><center>nginx</center>
+</body>
+</html>
+```
+### Additional context
 
-Additionally, the "adapter" interface is expressed in terms of wrapped values: it doesn't accept e.g. `ccForLibs` or a (made up name, meaning to refer either to `libcxx` or `gcc.cc.lib`) `cxxStdlib` as is, but only boxed inside a stdenv. The same applies to the `cc-wrapper` itself: it takes two different inputs, `libcxx` and `gccForLibs`, that impact the same aspect of the wrapper and may be specified individually or simultaneously. In the latter case, inferring the priorities requires consulting with the documentation.
+Running on macOS 14.2.1 (23C71).
 
-It may be a revealing symptom that downstream expressions are sometimes tempted to inspect the `cc-wrapper` for their needs, e.g. to infer which implementation of the c++ standard library is being used, or whether the shared libraries' location is expected to be prefixed with the platform's "triple". A more frequent and innocuous need is to infer whether the wrapper contains a gcc or a clang. We should perhaps set (document) explicit boundaries so that `cc-wrapper` may be treated as a black box, and one with the minimal surface. It's likely OK to ask `cc.isClang`. On the other hand, a downstream package trying to directly access the c++ standard library might signal that we need to expose a more constraint tool (possibly `useLibsFrom` is one).
+### Notify maintainers
 
-Some possibly motivating examples:
+@lovek323
 
-- https://github.com/NixOS/nixpkgs/pull/282236
-- https://github.com/NixOS/nixpkgs/pull/282221
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+➜  ~ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.15.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
 
-#### Rigid interfaces
+Add a :+1: [reaction] to [issues you find important].
 
-The current interface might be too rigid. Example: the current form of `useLibsFrom` allows one to specify which library to use both and build- and run-times. We couldn't express e.g. a requirement like "use the oldest available libc/libstdc++ with a slightly less old gcc, but then put the newest possible libstdc++ in the runpaths". I don't know if this is a valid use-case (why not also use the oldest possible gcc?), but if it were we'd fail to accommodate it.
-
-## Notify the maintainers
-
-I've no experience with the wrapper or with stdenv, so I'm hoping for some advice here. @RaitoBezarius had dropped some comments on the matter before, even though this probably isn't his main area of interest. I understand @Ericson2314, @trofi, @aszlig, and @a-n-n-a-l-e-e have been deeply involved with these subsystems, if any of you have the time? Naturally, ideas from @amjoseph-nixpkgs would be very welcome
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283517
+GitHub: https://github.com/NixOS/nixpkgs/issues/283518

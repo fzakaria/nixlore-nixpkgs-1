@@ -1,78 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pcsclite: polkit policy actions not registered
-Date: Wed, 24 Jan 2024 10:01:20 +0000
-Message-ID: <280826.c1907797278@nixpkgs.nixlore.dev>
-In-Reply-To: <280826@nixpkgs.nixlore.dev>
-References: <280826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] man-pages: 5.13 -> 6.05.01; install in parallel
+Date: Wed, 24 Jan 2024 10:08:05 +0000
+Message-ID: <280608.c1907809169@nixpkgs.nixlore.dev>
+In-Reply-To: <280608@nixpkgs.nixlore.dev>
+References: <280608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280826#issuecomment-1907797278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280608#issuecomment-1907809169
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created #283452 to make the outputs a lot more expected by moving the udev file and the systemd service to the out output and the libraries to the lib output:
+Result of `nixpkgs-review pr 280608` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
- result
-├──  bin
-│   └──  pcscd
-├──  lib
-│   └──  systemd
-│       └──  system
-│           ├──  pcscd.service
-│           └──  pcscd.socket
-├──  sbin
-│   └──  pcscd
-└──  share
-    └──  polkit-1
-        └──  actions
-            └──  org.debian.pcsc-lite.policy
- result-dev
-├──  bin
-│   └──  pcsc-spy
-├──  include
-│   └──  PCSC
-│       ├──  debuglog.h
-│       ├──  ifdhandler.h
-│       ├──  pcsclite.h
-│       ├──  reader.h
-│       ├──  winscard.h
-│       └──  wintypes.h
-├──  lib
-│   └──  pkgconfig
-│       └──  libpcsclite.pc
-└──  nix-support
-    └──  propagated-build-inputs
- result-doc
-└──  share
-    └──  doc
-        └──  pcsc-lite
-            ├──  install_spy.sh
-            ├──  README.polkit
-            └──  uninstall_spy.sh
- result-lib
-└──  lib
-    ├──  libpcsclite.la
-    ├──  libpcsclite.so
-    ├──  libpcsclite.so.1
-    ├──  libpcsclite.so.1.0.0
-    ├──  libpcscspy.la
-    ├──  libpcscspy.so
-    ├──  libpcscspy.so.0
-    └──  libpcscspy.so.0.0.0
- result-man
-└──  share
-    └──  man
-        ├──  man1
-        │   └──  pcsc-spy.1.gz
-        ├──  man5
-        │   └──  reader.conf.5.gz
-        └──  man8
-            └──  pcscd.8.gz
-```
+  1 package built:
 
-I didn't test it yet, so it is still in draft.
-
-If someone could verify that it doesn't break security keys again, that would be great and then please undraft it, otherwise I do it in the evening.
+- man-pages

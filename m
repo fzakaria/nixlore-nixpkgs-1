@@ -1,40 +1,31 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yanic: init at 1.5.0
-Date: Wed, 24 Jan 2024 19:57:36 +0000
-Message-ID: <283528.rc1465470101@nixpkgs.nixlore.dev>
-In-Reply-To: <283528.rc1465435116@nixpkgs.nixlore.dev>
-References: <283528@nixpkgs.nixlore.dev> <283528.rc1465435116@nixpkgs.nixlore.dev>
+Subject: Re: stdenvAdapters.useLibsFrom: consider reverting or changing the interface
+Date: Wed, 24 Jan 2024 20:03:21 +0000
+Message-ID: <283517.c1908830618@nixpkgs.nixlore.dev>
+In-Reply-To: <283517@nixpkgs.nixlore.dev>
+References: <283517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283528#discussion_r1465470101
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283517#issuecomment-1908830618
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    rev = "v${version}";
-> +    sha256 = "sha256-++tF6nTFIDeqWSqlBDXw/zEfl5YYa4ufzVZaUG2c8Zo=";
-> +  };
-> +
-> +  vendorHash = "sha256-D9V53/+C/+iv1U4kVrYWzJ8iD0MA1QcR8f5ifejFhLo=";
-> +
-> +  meta = with lib; {
-> +    description = "A Tool to collect and aggregate respondd data";
+> Silly question: why not use the default compiler and libstdc++ / libc++ that comes with it?
 
-funny, i didn't even realize that i matched an existing phase existing this closely
+The intent is to use the old compiler, but omit the old libstdc++ from the closure and from the runpaths. Keeping only the newest libstdc++ at runtime is important for shared libraries, e.g. for native python extensions.
 
----
+There are two use-cases: 1) intermittent breakages like e.g. tensorflow and openvino right now (I didn't scan for more, but historically there have been many) which are usually fixed with a bunch of includes, but it's a burden for the maintainer to find those and prepare the patches; 2) variants of packages that consistently require the older toolchain, e.g. using cuda's compiler driver.
 
-I'm fine with changing it, just not sure about this due to:
+> Using a single default library is much simpler
 
-> - meta.description must:
-> - ...
-> - Not start with the package name.
->   - More generally, it should not refer to the package name.
+👍🏻 This is exactly the intended usage. The issue is that if we keep an "adapter", it should do something sensible outside those intended use-cases...
 
-Source: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+> libc++ vs libstdc++ play: do you want to allow libc++ override against libstdc++ toolchain or the vice versa?
 
-With yanic beeing an abreviation of "Yet another node info collector" it would then kinda start with the package name.
+My understanding is that `libcxx` is more or less a replacement for `libstdc++`, so only one should be used at a time? I don't know how handle libc++ generally, but I want the general solution restricted to `.*linux` and libstdc++ lead to always using the newest libstdc++ at runtime.
+
+> or turning into an unconditional error
+
+I think it's still in early stages and shouldn't have metastasized 😆

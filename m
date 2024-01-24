@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Fl1tzi" <Fl1tzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-desktop: 4.14.8 -> 4.14.9
-Date: Wed, 24 Jan 2024 19:45:21 +0000
-Message-ID: <282126.c1908805961@nixpkgs.nixlore.dev>
-In-Reply-To: <282126@nixpkgs.nixlore.dev>
-References: <282126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: optional XWayland and Systemd
+Date: Wed, 24 Jan 2024 20:56:50 +0000
+Message-ID: <282410.rc1465528045@nixpkgs.nixlore.dev>
+In-Reply-To: <282410.rc1463061210@nixpkgs.nixlore.dev>
+References: <282410@nixpkgs.nixlore.dev> <282410.rc1463061210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282126#issuecomment-1908805961
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282410#discussion_r1465528045
+X-GitHub-Login: Fl1tzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is a backport to nixos-23.11 planned for the latest telegram-desktop updates?
+> diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
+> @@ -57,10 +73,16 @@ rustPlatform.buildRustPackage {
+> [...]
+> +      --prefix LD_LIBRARY_PATH : ${
+> +        lib.makeLibraryPath [
+> +          xorg.libX11
+> +          xorg.libXcursor
+> +          xorg.libXi
+> +          xorg.libXrandr
+> +        ]
+> +      } \
 
-Backport in https://github.com/NixOS/nixpkgs/pull/283577
+Do you have a reference implementation for this? I'm not yet aware of this method.

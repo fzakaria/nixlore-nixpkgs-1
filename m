@@ -1,49 +1,72 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hobbes: fix build with stdenv
-Date: Wed, 24 Jan 2024 23:45:53 +0000
-Message-ID: <283626@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hobbes: fix build with stdenv
+Date: Wed, 24 Jan 2024 23:45:54 +0000
+Message-ID: <283626.patch.9689b6d75550@nixpkgs.nixlore.dev>
+In-Reply-To: <283626@nixpkgs.nixlore.dev>
+References: <283626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283626/commits/9689b6d7555001b8b0a99ee7dd036f9d07f5ea3f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added some missing headers. Tested against GCC 13 and Clang 16.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/hobbes/default.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283626
-base-commit: ae60060400294ccc1080d1a1b599e89278d7db20
+diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+index 5c3eb84b2d5a..26177e84748c 100644
+--- a/pkgs/development/tools/hobbes/default.nix
++++ b/pkgs/development/tools/hobbes/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, llvmPackages_10
+ , fetchFromGitHub
+ , cmake
+ , llvm_12
+@@ -10,9 +9,9 @@
+ , libxml2
+ , python3
+ }:
+-llvmPackages_10.stdenv.mkDerivation {
++stdenv.mkDerivation {
+   pname = "hobbes";
+-  version = "unstable-2023-06-03";
++  version = "0-unstable-2023-06-03";
+ 
+   src = fetchFromGitHub {
+     owner = "morganstanley";
+@@ -25,6 +24,8 @@ llvmPackages_10.stdenv.mkDerivation {
+   # currently failing with "I don't know how to decode the primitive type: b'bool'"
+   postPatch = ''
+     rm test/Python.C
++    sed -i "13i #include <cstdint>" include/hobbes/util/array.H
++    sed -i "15i #include <signal.h>" lib/hobbes/ipc/prepl.C
+   '';
+ 
+   nativeBuildInputs = [
+@@ -40,11 +41,19 @@ llvmPackages_10.stdenv.mkDerivation {
+     python3
+   ];
+ 
+-  doCheck = true;
++  env.NIX_CFLAGS_COMPILE = toString ([
++    "-Wno-error=deprecated-copy"
++    "-Wno-error=mismatched-new-delete"
++  ] ++ lib.optionals stdenv.cc.isGNU [
++    "-Wno-error=dangling-reference"
++  ] ++ lib.optionals stdenv.cc.isClang [
++    "-Wno-error=unused-private-field"
++  ]);
++
++  doCheck = !stdenv.isDarwin;
+   checkTarget = "test";
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "A language and an embedded JIT compiler";
+     longDescription = ''
+       Hobbes is a a language, embedded compiler, and runtime for efficient

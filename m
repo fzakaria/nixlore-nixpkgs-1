@@ -1,90 +1,93 @@
 From: "P." <d.ol.rod@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.better-exceptions: init at 0.3.3-unstable-2023-01-04
-Date: Wed, 24 Jan 2024 15:34:21 +0000
-Message-ID: <283526.patch.84f42ae04790@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.pytest-archon: init at 0.0.6-unstable-2023-12-18
+Date: Wed, 24 Jan 2024 15:34:22 +0000
+Message-ID: <283526.patch.819da7de92a2@nixpkgs.nixlore.dev>
 In-Reply-To: <283526@nixpkgs.nixlore.dev>
 References: <283526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283526/commits/84f42ae04790d655faa269bae497940fe97e55d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283526/commits/819da7de92a2ede8ebbec9e83729945ede3e1fbf
 X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../better-exceptions/default.nix             | 40 ++++++++++++++++---
- 1 file changed, 34 insertions(+), 6 deletions(-)
+ .../python-modules/pytest-archon/default.nix  | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-archon/default.nix
 
-diff --git a/pkgs/development/python-modules/better-exceptions/default.nix b/pkgs/development/python-modules/better-exceptions/default.nix
-index 00495274c199..e1ae4529c7ea 100644
---- a/pkgs/development/python-modules/better-exceptions/default.nix
-+++ b/pkgs/development/python-modules/better-exceptions/default.nix
-@@ -1,25 +1,54 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, setuptools  
+diff --git a/pkgs/development/python-modules/pytest-archon/default.nix b/pkgs/development/python-modules/pytest-archon/default.nix
+new file mode 100644
+index 000000000000..5b2172c70dd3
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-archon/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
 +, setuptools
++, setuptools-scm
++, pytest
 +, pytestCheckHook
- }:
- 
--buildPythonPackage rec {
++}:
++
 +buildPythonPackage {
-   pname = "better-exceptions";
--  version = "0.2.1";
-+  version = "0.3.3-unstable-2023-01-04";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Qix-";
-     repo = "better-exceptions";
--    rev = version;
--    hash = "";
-+    rev = "f7f1476e57129dc74d241b4377b0df39c37bc8a7";
-+    hash = "sha256-c8m4VLD+PDayzhdIURXUHVwf4HrfjXYNUjftThGzm9g=";
-   };
- 
-   nativeBuildInputs = [
-     setuptools
-   ];
- 
++  pname = "pytest-archon";
++  # According to Pypi, it is 0.0.6
++  # Using the recommended naming, I get Invalid version: '0.0.6-unstable-2023-12-18'
++  version = "0.0.6";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jwbargsten";
++    repo = "pytest-archon";
++    rev = "ac5a8763d4fd85f2079f0b8340831fc3e70834e4";
++    hash = "sha256-ZKs7ifqgazEywszPGxkcPCf2WD2tEpEsbh8kHN/PL7s=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    pytest
++  ];
++
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  disabledTestPaths = [
-+    # ValueError: Cause error
-+    "test/test_chaining.py"
-+    # TypeError: unsupported operand type(s) for +: 'int' and 'str'
-+    "test/test_encoding.py"
-+    # IndentationError: unexpected indent
-+    "test/test_indentation_error.py"
-+    # SyntaxError: invalid syntax
-+    "test/test_syntax_error.py"
-+    # TypeError: unsupported operand type(s) for +: 'int' and 'str'
-+    "test/test_truncating.py"
-+    # TypeError: unsupported operand type(s) for +: 'int' and 'str'
-+    "test/test_truncating_disabled.py"
-+  ];
++  pythonImportsCheck = [ "pytest_archon" ];
 +
-+  disabledTests = [
-+    # TypeError: unsupported operand type(s) for +: 'int' and 'str'
-+    "test_add"
-+  ];
++  meta = {
++    description = "Rule your architecture like a real developer";
++    homepage = "https://github.com/jwbargsten/pytest-archon";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2936cd7202a1..b54319cebace 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1451,6 +1451,8 @@ self: super: with self; {
+ 
+   betterproto = callPackage ../development/python-modules/betterproto { };
+ 
++  better-exceptions = callPackage ../development/python-modules/better-exceptions { };
 +
-+  # Some check files need to be disabled because of various errors, same with some tests.
-+  # After disabling and running the build, no tests are collected
-+  doCheck = false;
+   beziers = callPackage ../development/python-modules/beziers { };
+ 
+   bibtexparser = callPackage ../development/python-modules/bibtexparser { };
+@@ -11449,6 +11451,8 @@ self: super: with self; {
+ 
+   pytest-ansible = callPackage ../development/python-modules/pytest-ansible { };
+ 
++  pytest-archon = callPackage ../development/python-modules/pytest-archon { };
 +
-   pythonImportsCheck = [
-     "better_exceptions"
-   ];
-@@ -27,7 +56,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Pretty and useful exceptions in Python, automatically";
-     homepage = "https://github.com/Qix-/better-exceptions";
--    changelog = "https://github.com/Qix-/better-exceptions/releases/tag/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ wolfangaukang ];
-   };
+   pytest-arraydiff = callPackage ../development/python-modules/pytest-arraydiff { };
+ 
+   pytest-astropy = callPackage ../development/python-modules/pytest-astropy { };

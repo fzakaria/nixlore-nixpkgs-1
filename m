@@ -1,13 +1,13 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
-Date: Wed, 24 Jan 2024 15:21:30 +0000
-Message-ID: <277565.rc1465080183@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 16:12:46 +0000
+Message-ID: <277565.rc1465170419@nixpkgs.nixlore.dev>
 In-Reply-To: <277565.rc1457215866@nixpkgs.nixlore.dev>
 References: <277565@nixpkgs.nixlore.dev> <277565.rc1457215866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1465080183
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1465170419
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,13 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/stenzek/duckstation/blob/master/scripts/appimage/apprun-hooks/default-to-x11.sh
 > +  # Can't avoid the double wrapping, the binary wrapper from qtWrapperArgs doesn't support --run
 
-So, I'll reiterate the points:
-- This wrapping is done to match upstream's behavior. The AppImages have Wayland as an opt-in (and not opt-out) because they think that the Wayland experience on PCSX2/DuckStation isn't good enough for it to be the default. See `https://github.com/PCSX2/pcsx2/pull/10179`. It is important to respect this when making a package of their program.
-- So, if I have to do the above while not double wrapping, then I need to "revert" #225881's behavior (that is, make `wrapQtAppsHook` use `makeWrapper` instead of `makeBinaryWrapper`). I don't know how to do that.
+I read the small words.
+And, seriously, the "no one said this to me before" is a bad argument, especially in a codebase with sudden changes like Nixpkgs.
 
-Also, no one said anything [when I did the same thing on PCSX2](https://github.com/NixOS/nixpkgs/pull/273330).
+> Also instead of adding a new magic variable which does things, why can't we tell people to just export QT_QPA_PLATFORM=xcb for duckstation? That would avoid the problem entirely.
+
+I think it would be a serious problem of usability. Yes, we Nixpkgs users are usually a well-informed people, however things like "extra preparation steps" are too much to require, since
+
+1. Other distros rarely worry about those things
+2. export variables can affect more than the running program, breaking one of the main flagships of Nixpkgs - the sandbox
+3. it is easy to forget to undo the exports, or even why they were made in the first place

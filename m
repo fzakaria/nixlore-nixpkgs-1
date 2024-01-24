@@ -1,19 +1,23 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 32-bit Source games do not launch properly
-Date: Wed, 24 Jan 2024 16:12:29 +0000
-Message-ID: <271483.c1908451777@nixpkgs.nixlore.dev>
-In-Reply-To: <271483@nixpkgs.nixlore.dev>
-References: <271483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] appimageTools.wrapAppImage: remove version from `pname`
+Date: Wed, 24 Jan 2024 19:10:36 +0000
+Message-ID: <271071.rc1465423288@nixpkgs.nixlore.dev>
+In-Reply-To: <271071.rc1465144143@nixpkgs.nixlore.dev>
+References: <271071@nixpkgs.nixlore.dev> <271071.rc1465144143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271483#issuecomment-1908451777
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271071#discussion_r1465423288
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jh-devv You are correct. As the config comments mention, it's something that I do so that gamemode is enabled whenever Steam is running without needing to fiddle with individual game launch options.
-> 
-> I specifically want the behavior you mention because I view it as a convenience. It is not necessary to do this to fix TF2 or use gamemode and I am sorry for having inadvertently implied otherwise.
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -29,20 +26,19 @@
+>  , ...
+>  } @ args:
+>  
+> -assert (pname != null || version != null) -> (name == null && pname != null); # You must declare either a name or pname + version (preferred).
+> +assert (!args ? pname || !args ? version) -> (args ? name); # You must provide name if pname or version (preferred) is missing.
 
-No problem! The help ya provided with TF2 is cool though, I got it working finally!!
+the expression `!args ? pname || !args ? version` (equivalent to `!(args ? pname && args ? version)`) will be false if either pname or version is missing, so the comment as-is seems accurate to me.

@@ -1,21 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "tcurdt" <tcurdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [NixOS 23.11] Podman DNS resolution failure
-Date: Wed, 24 Jan 2024 07:52:00 +0000
-Message-ID: <272480.c1907579816@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 10:28:57 +0000
+Message-ID: <272480.c1907845416@nixpkgs.nixlore.dev>
 In-Reply-To: <272480@nixpkgs.nixlore.dev>
 References: <272480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272480#issuecomment-1907579816
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272480#issuecomment-1907845416
+X-GitHub-Login: tcurdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, we can modify the firewall rule to use a wildcard like `podman+` to cover all interfaces starting with the prefix podman. However, the user can set arbitrary interface names for interfaces created at runtime. So I don't think we can fix every case here.
+I guess the question for me is:
+Why has my install `podman1` instead of `podman0`.
+I didn't configure it that way. The problem should go away (for me) if it was `podman0`.
+Can I change that? How?
 
-That's also why I thought the default interface case is enough for a convenient automatic firewall opening. If the user has more interfaces, the firewall configuration needs to be set accordingly.
+I guess opening the fw could be done dynamically (via systemd? during startup?).
+Really not a fan of that idea though.
 
-Any thoughts on how to proceed? Maybe add some documentation?
-
-Regarding nftables, since AFAIK there isn't yet a composable way to add new firewall rules I don't think we can solve that in the podman module itself.
+If this needs to be configured it needs to be very prominent in the documentation.

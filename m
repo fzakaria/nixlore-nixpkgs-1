@@ -1,47 +1,198 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Soundux: remove
-Date: Wed, 24 Jan 2024 09:08:00 +0000
-Message-ID: <283439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] soundux: remove
+Date: Wed, 24 Jan 2024 09:08:01 +0000
+Message-ID: <283439.patch.b16369585558@nixpkgs.nixlore.dev>
+In-Reply-To: <283439@nixpkgs.nixlore.dev>
+References: <283439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283439/commits/b1636958555851f246edcf6f63e2dc692234eb99
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Upstream has not had a release since 2021, nor any development activity on the main branch, and now bitrot is causing problems with this package in nixpkgs.  The build is currently broken, and while the build error looks easy to fix with a patch to just add a `#include`, there is also a deprecation warning around one of the WebKit functions used, which will be non-trivial to fix when this function is eventually removed.  There is also the not unlikely possibility of breakages around PipeWire as that API changes while this package gets no maintenance from upstream.  Hence my decision to remove this from nixpkgs, along with dependencies that were added for Soundux and have no other dependants.
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/soundux/default.nix | 144 --------------------
+ pkgs/top-level/aliases.nix                  |   1 +
+ pkgs/top-level/all-packages.nix             |   4 -
+ 3 files changed, 1 insertion(+), 148 deletions(-)
+ delete mode 100644 pkgs/applications/audio/soundux/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283439
-base-commit: 4ee752288b1c98d7a01ffaddc71d937e63671f18
+diff --git a/pkgs/applications/audio/soundux/default.nix b/pkgs/applications/audio/soundux/default.nix
+deleted file mode 100644
+index ea9ea3322b55..000000000000
+--- a/pkgs/applications/audio/soundux/default.nix
++++ /dev/null
+@@ -1,144 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, makeBinaryWrapper
+-, pipewire
+-, libpulseaudio
+-, libappindicator
+-, libstartup_notification
+-, openssl
+-, libwnck
+-, pcre
+-, util-linux
+-, libselinux
+-, libsepol
+-, libthai
+-, libdatrie
+-, xorg
+-, libxkbcommon
+-, libepoxy
+-, dbus
+-, at-spi2-core
+-, nlohmann_json
+-, fancypp
+-, httplib
+-, semver-cpp
+-, webkitgtk
+-, yt-dlp
+-, ffmpeg
+-, lsb-release
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "soundux";
+-  version = "0.2.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "Soundux";
+-    repo = "Soundux";
+-    rev = version;
+-    sha256 = "sha256-aSCsg6nJt6F+6O7UeXnvYva0vllTfsxK/cjaeOhObZY=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeBinaryWrapper
+-  ];
+-
+-  buildInputs = [
+-    pipewire
+-    libpulseaudio
+-    libappindicator
+-    openssl
+-    libwnck
+-    pcre
+-    util-linux
+-    libselinux
+-    libsepol
+-    libthai
+-    libdatrie
+-    xorg.libXdmcp
+-    xorg.libXtst
+-    xorg.libXres
+-    libxkbcommon
+-    libepoxy
+-    dbus
+-    at-spi2-core
+-    nlohmann_json
+-    fancypp
+-    httplib
+-    semver-cpp
+-    libstartup_notification
+-    webkitgtk
+-    yt-dlp
+-    ffmpeg
+-  ];
+-
+-  postPatch = ''
+-    # cannot be overwritten with variables
+-    substituteInPlace CMakeLists.txt \
+-      --replace "set(CMAKE_INSTALL_PREFIX \"/opt/soundux\" CACHE PATH \"Install path prefix, prepended onto install directories.\" FORCE)" "" \
+-      --replace "/usr/share" "$out/usr/share"
+-    substituteInPlace src/ui/impl/webview/webview.cpp \
+-      --replace "/usr/share/pixmaps/soundux.png" "$out/share/pixmaps/soundux.png"
+-  '';
+-
+-  # We need to append /opt to our CMAKE_INSTALL_PREFIX
+-  dontAddPrefix = true;
+-
+-  preConfigure = ''
+-    # This needs to be set in preConfigure to access the $prefix variable
+-    export cmakeFlags="-DCMAKE_INSTALL_PREFIX=$prefix/opt $cmakeFlags"
+-
+-    # Replace some fetched submodules with symlinks nix packages.
+-    rm -rf \
+-      lib/json \
+-      lib/fancypp \
+-      lib/lib-httplib \
+-      lib/semver
+-
+-    ln -s ${nlohmann_json} lib/json
+-    ln -s ${fancypp} lib/fancypp
+-    ln -s ${httplib} lib/lib-httplib
+-    ln -s ${semver-cpp} lib/semver
+-  '';
+-
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated-declarations" ];
+-
+-  # Somehow some of the install destination paths in the build system still
+-  # gets transformed to point to /var/empty/share, even though they are at least
+-  # relative to the nix output directory with our earlier patching.
+-  postInstall = ''
+-    mv "$out/var/empty/share" "$out"
+-    rm -rf "$out/var"
+-    mkdir "$out/bin"
+-    ln -s "$out/opt/soundux" "$out/bin"
+-    substituteInPlace "$out/share/applications/soundux.desktop" \
+-      --replace "/opt/soundux/soundux" "soundux"
+-  '';
+-
+-  postFixup = let
+-    rpaths = lib.makeLibraryPath [libwnck pipewire libpulseaudio];
+-  in ''
+-    # Wnck, PipeWire, and PulseAudio are dlopen-ed by Soundux, so they do
+-    # not end up on the RPATH during the build process.
+-    patchelf --add-rpath "${rpaths}" "$out/opt/soundux-${version}"
+-
+-    # Work around upstream bug https://github.com/Soundux/Soundux/issues/435
+-    wrapProgram "$out/bin/soundux" \
+-      --set WEBKIT_DISABLE_COMPOSITING_MODE 1 \
+-      --prefix PATH : ${lib.makeBinPath [ yt-dlp ffmpeg lsb-release ]} \
+-  '';
+-
+-  meta = with lib; {
+-    description = "A cross-platform soundboard.";
+-    homepage = "https://soundux.rocks/";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ aidalgol ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 98c3c66e780f..8b9b82cea402 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -967,6 +967,7 @@ mapAliases ({
+   solr_8 = throw "'solr' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-03-16
+   solr = throw "'solr' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2023-03-16
+   soundOfSorting = sound-of-sorting; # Added 2023-07-07
++  soundux = throw "'soundux' has been removed, as it is unmaintained."; # Added on 2024-02-14
+   spark2 = throw "'spark2' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_2_4 = throw "'spark_2_4' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+   spark_3_1 = throw "'spark_3_1' is no longer supported nixpkgs, please use 'spark'"; # Added 2023-05-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 547fe2fa6972..4b4d1b8461fa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26874,10 +26874,6 @@ with pkgs;
+ 
+   pulseeffects-legacy = callPackage ../applications/audio/pulseeffects-legacy { };
+ 
+-  soundux = callPackage ../applications/audio/soundux {
+-    yt-dlp = yt-dlp.override { withAlias = true; };
+-  };
+-
+   tomcat_connectors = callPackage ../servers/http/apache-modules/tomcat-connectors { };
+ 
+   tomcat-native = callPackage ../servers/http/tomcat/tomcat-native.nix { };

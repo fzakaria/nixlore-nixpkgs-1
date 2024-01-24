@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf-make: 0.18.0 -> 0.21.0
-Date: Wed, 24 Jan 2024 17:23:54 +0000
-Message-ID: <283361.c1908593147@nixpkgs.nixlore.dev>
-In-Reply-To: <283361@nixpkgs.nixlore.dev>
-References: <283361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rmfuse: fix build
+Date: Wed, 24 Jan 2024 17:25:37 +0000
+Message-ID: <283397.c1908595974@nixpkgs.nixlore.dev>
+In-Reply-To: <283397@nixpkgs.nixlore.dev>
+References: <283397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283361#issuecomment-1908593147
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283397#issuecomment-1908595974
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#283545
+I can do it on the weekend, however my plan was to wait for an actual release that supports the current version to avoid adding packages to nixpkgs that might get unmaintained soonish

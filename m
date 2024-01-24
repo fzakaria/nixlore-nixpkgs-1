@@ -1,17 +1,25 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] djhtml: 3.0.5 -> 3.0.6
-Date: Wed, 24 Jan 2024 14:46:10 +0000
-Message-ID: <283511.r1841553933@nixpkgs.nixlore.dev>
-In-Reply-To: <283511@nixpkgs.nixlore.dev>
-References: <283511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: enable darwin support
+Date: Wed, 24 Jan 2024 14:47:04 +0000
+Message-ID: <283346.rc1465023779@nixpkgs.nixlore.dev>
+In-Reply-To: <283346.patch.80823874927a@nixpkgs.nixlore.dev>
+References: <283346@nixpkgs.nixlore.dev> <283346.patch.80823874927a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283511#pullrequestreview-1841553933
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283346#discussion_r1465023779
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
+> @@ -15,13 +22,17 @@ rustPlatform.buildRustPackage rec {
+>  
+>    nativeBuildInputs = [ pkg-config ];
+>  
+> -  buildInputs = [ libpcap libseccomp ];
+> +  buildInputs = [
+> +    libpcap
+> +  ] ++ lib.optionals stdenv.isLinux [
 
-Reviewed-by: Tom-Hubrecht <Tom-Hubrecht@users.noreply.github.com>
+`lib.meta.availableOn stdenv.hostPlatform libseccomp` is more appropriate.

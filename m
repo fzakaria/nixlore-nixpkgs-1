@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kalgebra: init at 23.08.3
-Date: Wed, 24 Jan 2024 05:00:25 +0000
-Message-ID: <271424.c1907378655@nixpkgs.nixlore.dev>
-In-Reply-To: <271424@nixpkgs.nixlore.dev>
-References: <271424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] toml-cli: init at 0.2.3
+Date: Wed, 24 Jan 2024 05:28:45 +0000
+Message-ID: <271082.c1907404114@nixpkgs.nixlore.dev>
+In-Reply-To: <271082@nixpkgs.nixlore.dev>
+References: <271082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271424#issuecomment-1907378655
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271082#issuecomment-1907404114
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #283395
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1400

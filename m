@@ -1,32 +1,52 @@
-From: "Ray Foss" <ray@vblip.com>
+From: "starsep" <starsep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docs(google-cloud-sdk-gce): Clarify which package you should use in description.
-Date: Wed, 24 Jan 2024 16:23:06 +0000
-Message-ID: <283536.patch.4c7269096f8d@nixpkgs.nixlore.dev>
-In-Reply-To: <283536@nixpkgs.nixlore.dev>
-References: <283536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gol: init at 0.2.0
+Date: Wed, 24 Jan 2024 16:30:55 +0000
+Message-ID: <283537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283536/commits/4c7269096f8dffc75e8e66834db56ae41c6d77f7
-X-GitHub-Login: FossPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283537
+X-GitHub-Login: starsep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These two packages are confusing to the user... I had to look at the code to figure out that this package is only used in GCE hosts and is a dependency to the package you should really use... google-cloud-sdk
----
- pkgs/tools/admin/google-cloud-sdk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
+gol is command-line utility for creating and managing Geographic Object Libraries
+https://docs.geodesk.com/gol
+https://github.com/clarisma/gol-tool
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
-index f354dde039c8..d10dcfef95e3 100644
---- a/pkgs/tools/admin/google-cloud-sdk/default.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
-@@ -117,7 +117,7 @@ in stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Tools for the google cloud platform";
--    longDescription = "The Google Cloud SDK. This package has the programs: gcloud, gsutil, and bq";
-+    longDescription = "The Google Cloud SDK for GCE hosts. Used by `google-cloud-sdk` only on GCE guests";
-     sourceProvenance = with sourceTypes; [
-       fromSource
-       binaryNativeCode  # anthoscli and possibly more
+Closes #239241
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283537
+base-commit: 9b27c7246185a54a9e9e7fdc087e6f251ea926f8

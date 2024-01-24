@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeium: 1.6.23 -> 1.6.26
-Date: Wed, 24 Jan 2024 12:41:10 +0000
-Message-ID: <283411.c1908048941@nixpkgs.nixlore.dev>
-In-Reply-To: <283411@nixpkgs.nixlore.dev>
-References: <283411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
+Date: Wed, 24 Jan 2024 12:41:33 +0000
+Message-ID: <283447.c1908049499@nixpkgs.nixlore.dev>
+In-Reply-To: <283447@nixpkgs.nixlore.dev>
+References: <283447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283411#issuecomment-1908048941
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1908049499
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283411` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- codeium
-- emacsPackages.codeium
+You're right, I can reproduce on my own machine. Will fix.

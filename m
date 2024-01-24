@@ -1,49 +1,59 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "Bruno Bzeznik" <Bruno.Bzeznik@imag.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gsc: init at 1.3
-Date: Wed, 24 Jan 2024 08:24:48 +0000
-Message-ID: <283431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gsc: init at 1.3
+Date: Wed, 24 Jan 2024 08:24:49 +0000
+Message-ID: <283431.patch.a64183fc085d@nixpkgs.nixlore.dev>
+In-Reply-To: <283431@nixpkgs.nixlore.dev>
+References: <283431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283431/commits/a64183fc085dc06c7d7c16e8d2a7227f80b8130c
 X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-GSC is the Guide Star Catalog, often used as a reference for stars positions in astronomy tools (for example, it is used as an external dependency of Ekos simulators into Kstars)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gs/gsc/package.nix | 34 +++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/gs/gsc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283431
-base-commit: 18e637f1ab4cbda134c49c7f21460688302ed1d8
+diff --git a/pkgs/by-name/gs/gsc/package.nix b/pkgs/by-name/gs/gsc/package.nix
+new file mode 100644
+index 000000000000..87f8fdcc5623
+--- /dev/null
++++ b/pkgs/by-name/gs/gsc/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  stdenv,
++  fetchgit,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gsc";
++  version = "1.3";
++
++  src = fetchgit {
++    url = "https://git.launchpad.net/gsc";
++    rev = "dc6a7bee9ef8bd0732e06e350239ee5fce6c49e9";
++    sha256 = "sha256-cub3XtdUWokNZmri5v7EkhwGrWfP0wxbRnJ337ldQnY=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  preConfigure = "
++    substituteInPlace gsc.c --replace '/usr/share/GSC' \\
++      '${placeholder "out"}/share/GSC'
++  ";
++
++  cmakeFlags = [ "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}" ];
++
++  meta = with lib; {
++    homepage = "https://gsss.stsci.edu/Catalogs/Catalogs.htm";
++    description = "Hubble Guide Stars Catalog";
++    platforms = platforms.all;
++    license = licenses.unfree;
++    maintainers = with maintainers; [ bzizou ];
++  };
++})

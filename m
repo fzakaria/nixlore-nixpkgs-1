@@ -1,30 +1,20 @@
-From: "DS" <commits@sidhion.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: add missing attribute to example in dockerTools
-Date: Wed, 24 Jan 2024 04:59:17 +0000
-Message-ID: <283394.patch.ad83240aadba@nixpkgs.nixlore.dev>
-In-Reply-To: <283394@nixpkgs.nixlore.dev>
-References: <283394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] kalgebra: init at 23.08.3
+Date: Wed, 24 Jan 2024 05:00:24 +0000
+Message-ID: <283395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283394/commits/ad83240aadba865b2a4ef5f997b4cac46d22cb16
-X-GitHub-Login: DanielSidhion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283395
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/images/dockertools.section.md | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-23.11`, triggered by a label in #271424.
 
-diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
-index e732e0472926..0114f039a643 100644
---- a/doc/build-helpers/images/dockertools.section.md
-+++ b/doc/build-helpers/images/dockertools.section.md
-@@ -676,6 +676,7 @@ If our package sets `includeStorePaths` to `false`, we'll end up with only the f
- dockerTools.streamLayeredImage {
-   name = "hello";
-   contents = [ hello ];
-+  includeStorePaths = false;
- }
- ```
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283395
+base-commit: 547c924c5407c76196554ceaa35048e14e381481

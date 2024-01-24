@@ -1,27 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trzpiot" <trzpiot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: enable darwin support
-Date: Wed, 24 Jan 2024 15:27:06 +0000
-Message-ID: <283346.rc1465090046@nixpkgs.nixlore.dev>
-In-Reply-To: <283346.patch.80823874927a@nixpkgs.nixlore.dev>
-References: <283346@nixpkgs.nixlore.dev> <283346.patch.80823874927a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prusa-slicer: mark broken for Darwin
+Date: Wed, 24 Jan 2024 15:28:29 +0000
+Message-ID: <283524.rc1465092072@nixpkgs.nixlore.dev>
+In-Reply-To: <283524.rc1465086341@nixpkgs.nixlore.dev>
+References: <283524@nixpkgs.nixlore.dev> <283524.rc1465086341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283346#discussion_r1465090046
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283524#discussion_r1465092072
+X-GitHub-Login: trzpiot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
-> @@ -15,13 +22,17 @@ rustPlatform.buildRustPackage rec {
->  
->    nativeBuildInputs = [ pkg-config ];
->  
-> -  buildInputs = [ libpcap libseccomp ];
-> +  buildInputs = [
-> +    libpcap
-> +  ] ++ lib.meta.availableOn stdenv.hostPlatform libseccomp [
+> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+> @@ -32,7 +32,8 @@
+>  , libbgcode
+>  , heatshrink
+>  , catch2
+> -, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
+> +, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
+> +, systemd
 
-```suggestion
-  ] ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform libseccomp) [
-```
+Yeah, you're right. Autoformat on commit. :smile:

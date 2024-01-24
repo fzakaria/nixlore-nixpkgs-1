@@ -1,15 +1,15 @@
-From: "haru02w" <haru02w@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia-vaapi-driver
-Date: Wed, 24 Jan 2024 01:49:45 +0000
-Message-ID: <282716.c1907215562@nixpkgs.nixlore.dev>
-In-Reply-To: <282716@nixpkgs.nixlore.dev>
-References: <282716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-runner: 2.311.0 -> 2.312.0
+Date: Wed, 24 Jan 2024 01:57:02 +0000
+Message-ID: <282859.merged.1706061422@nixpkgs.nixlore.dev>
+In-Reply-To: <282859@nixpkgs.nixlore.dev>
+References: <282859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282716#issuecomment-1907215562
-X-GitHub-Login: haru02w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282859
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My nix-store was corrupted. In the live iso, I mounted the partitions of the system, ran `sudo rm -Rf /nix` and `nixos-install --flake repo#target`, and reboot. Everything is working now
+Merged into master as 81301c8f56cd8c08f6600f12fd5d72df77f87c8c.

@@ -1,76 +1,47 @@
-From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Gnucash: Since Last Run - Status Change Issue
-Date: Wed, 24 Jan 2024 21:17:51 +0000
-Message-ID: <283602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unison-ucm: 0.5.13 -> 0.5.14
+Date: Wed, 24 Jan 2024 21:25:21 +0000
+Message-ID: <283603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283602
-X-GitHub-Login: Zonsopkomst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283603
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After last rebuild, when I attempt to change the status of a transaction (for example 'Reminder' to 'To-Create') the correct transaction's status either does not occur, or a change to the status occurs on a different transaction.  It does not appear consistent as it occurs with some, but not others.
+## Description of changes
 
-Thanks for your help.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Start Gnucash, attempt to change Since Last Run... transaction status.  Above issue occurs.
-
-### Expected behavior
-The transaction status should change to 'Reminder,' 'To-Create,' or 'Postponed' based on what is selected.
-
-### Screenshots
-![image](https://github.com/NixOS/nixpkgs/assets/73287303/b1fbd32c-9c8c-4707-a895-317fa24621cb)
-
-### Additional context
-None
-
-### Notify maintainers
-@domenkozar 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these 9 paths will be fetched (0.89 MiB download, 10.54 MiB unpacked):
-  /nix/store/kmjsaxkgqvv02x6lzqf06yi8fxffj050-ed-1.19
-  /nix/store/h5pshzq92r2xcv6w1p10cmkar4nyv0xp-file-5.45
-  /nix/store/azkk9647ivcaa29fpb8viwj879q7yjw4-gnu-config-2023-07-31
-  /nix/store/9dh2csn531by6b1vr9jv85v4k17xwkid-gnumake-4.4.1
-  /nix/store/kajzlkh8kydmflf8ir8iid9ig0zrd90n-nix-info
-  /nix/store/pinwlz7294p37d2sbkdpjildzxii42vv-patch-2.7.6
-  /nix/store/znqwpxy9jlxcgi2ms2hga0ch87bbbr9g-patchelf-0.15.0
-  /nix/store/bbxdw4rgwwl3gnajri82yidr1nlsfskf-stdenv-linux
-  /nix/store/6g3mnziija245czxdqvs4k4sc6lad0sw-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/azkk9647ivcaa29fpb8viwj879q7yjw4-gnu-config-2023-07-31' from 'https://cache.nixos.org'...
-copying path '/nix/store/kajzlkh8kydmflf8ir8iid9ig0zrd90n-nix-info' from 'https://cache.nixos.org'...
-copying path '/nix/store/kmjsaxkgqvv02x6lzqf06yi8fxffj050-ed-1.19' from 'https://cache.nixos.org'...
-copying path '/nix/store/h5pshzq92r2xcv6w1p10cmkar4nyv0xp-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/9dh2csn531by6b1vr9jv85v4k17xwkid-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/znqwpxy9jlxcgi2ms2hga0ch87bbbr9g-patchelf-0.15.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/6g3mnziija245czxdqvs4k4sc6lad0sw-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/pinwlz7294p37d2sbkdpjildzxii42vv-patch-2.7.6' from 'https://cache.nixos.org'...
-copying path '/nix/store/bbxdw4rgwwl3gnajri82yidr1nlsfskf-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.74, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(zonsopkomst): `"nixos"`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283602
+GitHub: https://github.com/NixOS/nixpkgs/pull/283603
+base-commit: 17696cd06f00f28f2d425d09090dbaf72892126d

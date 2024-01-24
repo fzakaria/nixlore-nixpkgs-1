@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.8.2 -> 1.8.4
-Date: Wed, 24 Jan 2024 19:27:28 +0000
-Message-ID: <283243.merged.1706124448@nixpkgs.nixlore.dev>
-In-Reply-To: <283243@nixpkgs.nixlore.dev>
-References: <283243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.3 -> 1.3.1
+Date: Wed, 24 Jan 2024 20:01:33 +0000
+Message-ID: <283179.c1908828245@nixpkgs.nixlore.dev>
+In-Reply-To: <283179@nixpkgs.nixlore.dev>
+References: <283179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283243
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283179#issuecomment-1908828245
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 55d51e71dcecdb1f980234bc2392da0bb9691187.
+Fixed `minizip`, added to `passthru.tests` and undrafted. Ready for review.

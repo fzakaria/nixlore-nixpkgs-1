@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.systems.inspect: deprecate isEfi
-Date: Tue, 23 Jan 2024 04:58:54 +0000
-Message-ID: <264297.closed.1705985934@nixpkgs.nixlore.dev>
-In-Reply-To: <264297@nixpkgs.nixlore.dev>
-References: <264297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
+Date: Wed, 24 Jan 2024 17:11:55 +0000
+Message-ID: <264410.c1908573316@nixpkgs.nixlore.dev>
+In-Reply-To: <264410@nixpkgs.nixlore.dev>
+References: <264410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264297
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#issuecomment-1908573316
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi! Did you test and make sure it works? I've bought a elan 04f3:0c4b and it prompts `enroll retry scan` forever and fprintd log has `[efd_check_ac_noise_result] efd_get_finger return -8`. I'm also doubting if `libfprint2-tod1-*` can be used together with libfprint-1.

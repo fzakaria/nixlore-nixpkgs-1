@@ -1,51 +1,288 @@
-From: "p-rintz" <p-rintz@users.noreply.github.com>
+From: "Philipp Rintz" <git@rintz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pupdate: rename from pocket-updater-utility
-Date: Wed, 24 Jan 2024 21:27:30 +0000
-Message-ID: <283604@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pupdate:_2.43.1_=E2=86=92_3.0.0,_rename_from_pocket?= =?utf-8?q?-updater-utility?=
+Date: Wed, 24 Jan 2024 21:27:31 +0000
+Message-ID: <283604.patch.3bb249f858b5@nixpkgs.nixlore.dev>
+In-Reply-To: <283604@nixpkgs.nixlore.dev>
+References: <283604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283604/commits/3bb249f858b534feef964669c02b0f995ecbf21c
 X-GitHub-Login: p-rintz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Project renamed itself in the 3.0.0 update.
-
-Changelog: https://github.com/mattpannella/pupdate/releases/tag/3.0.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pu/pupdate/add-runtime-identifier.patch   | 24 +++++++
+ pkgs/by-name/pu/pupdate/deps.nix              | 10 +++
+ pkgs/by-name/pu/pupdate/package.nix           | 64 +++++++++++++++++++
+ .../add-runtime-identifier.patch              | 24 -------
+ .../games/pocket-updater-utility/default.nix  | 64 -------------------
+ .../games/pocket-updater-utility/deps.nix     | 10 ---
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 -
+ 8 files changed, 99 insertions(+), 100 deletions(-)
+ create mode 100644 pkgs/by-name/pu/pupdate/add-runtime-identifier.patch
+ create mode 100644 pkgs/by-name/pu/pupdate/deps.nix
+ create mode 100644 pkgs/by-name/pu/pupdate/package.nix
+ delete mode 100644 pkgs/tools/games/pocket-updater-utility/add-runtime-identifier.patch
+ delete mode 100644 pkgs/tools/games/pocket-updater-utility/default.nix
+ delete mode 100644 pkgs/tools/games/pocket-updater-utility/deps.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283604
-base-commit: 36bbe3e0375ff5aa9149b5c029959ed1ce038856
+diff --git a/pkgs/by-name/pu/pupdate/add-runtime-identifier.patch b/pkgs/by-name/pu/pupdate/add-runtime-identifier.patch
+new file mode 100644
+index 000000000000..c70aaad58966
+--- /dev/null
++++ b/pkgs/by-name/pu/pupdate/add-runtime-identifier.patch
+@@ -0,0 +1,24 @@
++From f56083d95304752c45cc569fe42c3b0d7a2430bd Mon Sep 17 00:00:00 2001
++From: Philipp Rintz <git@rintz.net>
++Date: Wed, 24 Jan 2024 22:11:50 +0100
++Subject: [PATCH] uncommited
++
++---
++ pupdate.csproj | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/pupdate.csproj b/pupdate.csproj
++index a6f59a8..0563137 100644
++--- a/pupdate.csproj
+++++ b/pupdate.csproj
++@@ -12,6 +12,7 @@
++     <Authors>Matt Pannella</Authors>
++     <Product>Pupdate</Product>
++     <RepositoryUrl>https://github.com/mattpannella/pocket-updater-utility</RepositoryUrl>
+++    <RuntimeIdentifier>@RuntimeIdentifier@</RuntimeIdentifier>
++   </PropertyGroup>
++   <ItemGroup>
++     <PackageReference Include="CommandLineParser" Version="2.9.1" />
++-- 
++2.40.1
++
+diff --git a/pkgs/by-name/pu/pupdate/deps.nix b/pkgs/by-name/pu/pupdate/deps.nix
+new file mode 100644
+index 000000000000..eea7ea49accb
+--- /dev/null
++++ b/pkgs/by-name/pu/pupdate/deps.nix
+@@ -0,0 +1,10 @@
++# This file was automatically generated by passthru.fetch-deps.
++# Please dont edit it manually, your changes might get overwritten!
++
++{ fetchNuGet }: [
++  (fetchNuGet { pname = "CommandLineParser"; version = "2.9.1"; sha256 = "1sldkj8lakggn4hnyabjj1fppqh50fkdrr1k99d4gswpbk5kv582"; })
++  (fetchNuGet { pname = "ConsoleMenu-simple"; version = "2.6.1"; sha256 = "1vbi77schslq3nsardm4v8mrk0zi0phczwm2np1bl9z7c84h5cym"; })
++  (fetchNuGet { pname = "Crc32.NET"; version = "1.2.0"; sha256 = "0qaj3192k1vfji87zf50rhydn5mrzyzybrs2k4v7ap29k8i0vi5h"; })
++  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
++  (fetchNuGet { pname = "NETStandard.Library"; version = "2.0.0"; sha256 = "1bc4ba8ahgk15m8k4nd7x406nhi0kwqzbgjk2dmw52ss553xz7iy"; })
++]
+diff --git a/pkgs/by-name/pu/pupdate/package.nix b/pkgs/by-name/pu/pupdate/package.nix
+new file mode 100644
+index 000000000000..00e61e9f0140
+--- /dev/null
++++ b/pkgs/by-name/pu/pupdate/package.nix
+@@ -0,0 +1,64 @@
++{ pkgs
++, stdenv
++, lib
++, fetchFromGitHub
++, buildDotnetModule
++, dotnetCorePackages
++, openssl
++, zlib
++, hostPlatform
++, nix-update-script
++}:
++
++buildDotnetModule rec {
++  pname = "pupdate";
++  version = "3.0.0";
++
++  src = fetchFromGitHub {
++    owner = "mattpannella";
++    repo = "${pname}";
++    rev = "${version}";
++    hash = "sha256-Lr3orYOSzFQCLduBhp2MtGbgiKtFB1CgP/iMMySSvEk=";
++  };
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    zlib
++    openssl
++  ];
++
++  # See https://github.com/NixOS/nixpkgs/pull/196648/commits/0fb17c04fe34ac45247d35a1e4e0521652d9c494
++  patches = [ ./add-runtime-identifier.patch ];
++  postPatch = ''
++    substituteInPlace pupdate.csproj \
++      --replace @RuntimeIdentifier@ "${dotnetCorePackages.systemToDotnetRid hostPlatform.system}"
++  '';
++
++  projectFile = "pupdate.csproj";
++
++  nugetDeps = ./deps.nix;
++
++  selfContainedBuild = true;
++
++  executables = [ "pupdate" ];
++
++  dotnetFlags = [
++    "-p:PackageRuntime=${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}"
++  ];
++
++  dotnet-sdk = dotnetCorePackages.sdk_6_0;
++  dotnet-runtime = dotnetCorePackages.runtime_6_0;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/mattpannella/pupdate";
++    description = "Pupdate - A thing for updating your Analogue Pocket ";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ p-rintz ];
++    mainProgram = "pupdate";
++  };
++}
+diff --git a/pkgs/tools/games/pocket-updater-utility/add-runtime-identifier.patch b/pkgs/tools/games/pocket-updater-utility/add-runtime-identifier.patch
+deleted file mode 100644
+index 38d5dcd3af16..000000000000
+--- a/pkgs/tools/games/pocket-updater-utility/add-runtime-identifier.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-From c9ca58262045b82537bd8284d426c91582cc7ed7 Mon Sep 17 00:00:00 2001
+-From: Philipp Rintz <git@rintz.net>
+-Date: Thu, 28 Sep 2023 21:22:18 +0200
+-Subject: [PATCH] uncommited
+-
+----
+- pocket_updater.csproj | 1 +
+- 1 file changed, 1 insertion(+)
+-
+-diff --git a/pocket_updater.csproj b/pocket_updater.csproj
+-index 30f77d5..ad6bf69 100644
+---- a/pocket_updater.csproj
+-+++ b/pocket_updater.csproj
+-@@ -12,6 +12,7 @@
+-     <Authors>Matt Pannella</Authors>
+-     <Product>Analogue Pocket Updater Utility</Product>
+-     <RepositoryUrl>https://github.com/mattpannella/pocket-updater-utility</RepositoryUrl>
+-+    <RuntimeIdentifier>@RuntimeIdentifier@</RuntimeIdentifier>
+-   </PropertyGroup>
+-   <ItemGroup>
+-     <PackageReference Include="CommandLineParser" Version="2.9.1" />
+--- 
+-2.40.1
+-
+diff --git a/pkgs/tools/games/pocket-updater-utility/default.nix b/pkgs/tools/games/pocket-updater-utility/default.nix
+deleted file mode 100644
+index a5ad85fcadac..000000000000
+--- a/pkgs/tools/games/pocket-updater-utility/default.nix
++++ /dev/null
+@@ -1,64 +0,0 @@
+-{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
+-, stdenv ? pkgs.stdenv
+-, lib ? pkgs.lib
+-, fetchFromGitHub ? pkgs.fetchFromGitHub
+-, buildDotnetModule ? pkgs.buildDotnetModule
+-, dotnetCorePackages ? pkgs.dotnetCorePackages
+-, openssl ? pkgs.openssl
+-, zlib ? pkgs.zlib
+-, hostPlatform ? stdenv.hostPlatform
+-, nix-update-script ? stdenv.nix-update-script
+-}:
+-
+-buildDotnetModule rec {
+-  pname = "pocket-updater-utility";
+-  version = "2.43.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "mattpannella";
+-    repo = "${pname}";
+-    rev = "${version}";
+-    hash = "sha256-ur7BEsG4MIEcdiRt5BkK4GCa7aVkrh2Djd10KhaWf3U=";
+-  };
+-
+-  buildInputs = [
+-    stdenv.cc.cc.lib
+-    zlib
+-    openssl
+-  ];
+-
+-  # See https://github.com/NixOS/nixpkgs/pull/196648/commits/0fb17c04fe34ac45247d35a1e4e0521652d9c494
+-  patches = [ ./add-runtime-identifier.patch ];
+-  postPatch = ''
+-    substituteInPlace pocket_updater.csproj \
+-      --replace @RuntimeIdentifier@ "${dotnetCorePackages.systemToDotnetRid hostPlatform.system}"
+-  '';
+-
+-  projectFile = "pocket_updater.csproj";
+-
+-  nugetDeps = ./deps.nix;
+-
+-  selfContainedBuild = true;
+-
+-  executables = [ "pocket_updater" ];
+-
+-  dotnetFlags = [
+-    "-p:PackageRuntime=${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}"
+-  ];
+-
+-  dotnet-sdk = dotnetCorePackages.sdk_6_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_6_0;
+-
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/mattpannella/pocket-updater-utility";
+-    description = "Analogue Pocket Updater Utility";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ p-rintz ];
+-    mainProgram = "pocket_updater";
+-  };
+-}
+diff --git a/pkgs/tools/games/pocket-updater-utility/deps.nix b/pkgs/tools/games/pocket-updater-utility/deps.nix
+deleted file mode 100644
+index eea7ea49accb..000000000000
+--- a/pkgs/tools/games/pocket-updater-utility/deps.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-# This file was automatically generated by passthru.fetch-deps.
+-# Please dont edit it manually, your changes might get overwritten!
+-
+-{ fetchNuGet }: [
+-  (fetchNuGet { pname = "CommandLineParser"; version = "2.9.1"; sha256 = "1sldkj8lakggn4hnyabjj1fppqh50fkdrr1k99d4gswpbk5kv582"; })
+-  (fetchNuGet { pname = "ConsoleMenu-simple"; version = "2.6.1"; sha256 = "1vbi77schslq3nsardm4v8mrk0zi0phczwm2np1bl9z7c84h5cym"; })
+-  (fetchNuGet { pname = "Crc32.NET"; version = "1.2.0"; sha256 = "0qaj3192k1vfji87zf50rhydn5mrzyzybrs2k4v7ap29k8i0vi5h"; })
+-  (fetchNuGet { pname = "Microsoft.NETCore.Platforms"; version = "1.1.0"; sha256 = "08vh1r12g6ykjygq5d3vq09zylgb84l63k49jc4v8faw9g93iqqm"; })
+-  (fetchNuGet { pname = "NETStandard.Library"; version = "2.0.0"; sha256 = "1bc4ba8ahgk15m8k4nd7x406nhi0kwqzbgjk2dmw52ss553xz7iy"; })
+-]
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 98c3c66e780f..ef73e8e36a3e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -831,6 +831,7 @@ mapAliases ({
+   pinentry_qt = throw "'pinentry_qt' has been renamed to/replaced by 'pinentry-qt'"; # Converted to throw 2023-09-10
+   pinentry_qt5 = pinentry-qt; # Added 2020-02-11
+   PlistCpp = plistcpp; # Added 2024-01-05
++  pocket-updater-utility = pupdate; # Added 2024-01-25
+   poetry2nix = throw "poetry2nix is now maintained out-of-tree. Please use https://github.com/nix-community/poetry2nix/"; # Added 2023-10-26
+   prayer = throw "prayer has been removed from nixpkgs"; # Added 2023-11-09
+   privacyidea = throw "privacyidea has been removed from nixpkgs"; # Added 2023-10-31
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32b6cc46bb5d..9675c346c733 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2011,8 +2011,6 @@ with pkgs;
+ 
+   pferd = callPackage ../tools/misc/pferd { };
+ 
+-  pocket-updater-utility = callPackage ../tools/games/pocket-updater-utility { };
+-
+   polygon-cli = callPackage ../tools/networking/polygon-cli { };
+ 
+   pricehist = python3Packages.callPackage ../tools/misc/pricehist { };

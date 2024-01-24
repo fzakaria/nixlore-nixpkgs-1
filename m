@@ -1,13 +1,13 @@
-From: "shard77" <shard77@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Wed, 24 Jan 2024 23:16:48 +0000
-Message-ID: <279790.rc1465658964@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 23:17:34 +0000
+Message-ID: <279790.rc1465659409@nixpkgs.nixlore.dev>
 In-Reply-To: <279790.rc1465657539@nixpkgs.nixlore.dev>
 References: <279790@nixpkgs.nixlore.dev> <279790.rc1465657539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1465658964
-X-GitHub-Login: shard77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279790#discussion_r1465659409
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "powersploit";
 > +  version = "unstable-2020-08-22";
 
-Alright, thanks, @kirillrdy should the commit and PR messages be updated accordingly?
+yes

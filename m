@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Wed, 24 Jan 2024 12:38:22 +0000
-Message-ID: <275195.rc1464855212@nixpkgs.nixlore.dev>
-In-Reply-To: <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
-References: <275195@nixpkgs.nixlore.dev> <275195.patch.22f14055afdf@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 13:36:29 +0000
+Message-ID: <275195.rc1464924208@nixpkgs.nixlore.dev>
+In-Reply-To: <275195.rc1464855212@nixpkgs.nixlore.dev>
+References: <275195@nixpkgs.nixlore.dev> <275195.rc1464855212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1464855212
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1464924208
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "test_vecenvs_env"
 > +
 
-@SomeoneSerge I guess that it is expected that the tests relying on OpenGL fail in the build environment, right ?
+We may use `llvmpipe`? Like we are using `lavapipe` for `vulkan-cts`.

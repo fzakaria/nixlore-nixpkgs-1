@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yanic: init at 1.5.0
-Date: Wed, 24 Jan 2024 18:15:56 +0000
-Message-ID: <283528.r1842082470@nixpkgs.nixlore.dev>
-In-Reply-To: <283528@nixpkgs.nixlore.dev>
-References: <283528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gow: init at unstable-2023-10-26
+Date: Wed, 24 Jan 2024 18:16:01 +0000
+Message-ID: <283553.r1842079979@nixpkgs.nixlore.dev>
+In-Reply-To: <283553@nixpkgs.nixlore.dev>
+References: <283553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283528#pullrequestreview-1842082470
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283553#pullrequestreview-1842079979
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Changes requested.

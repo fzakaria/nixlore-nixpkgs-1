@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] make-derivation.nix: lib.warn if drv.__spliced missing
-Date: Tue, 23 Jan 2024 19:53:53 +0000
-Message-ID: <263082.c1906819763@nixpkgs.nixlore.dev>
-In-Reply-To: <263082@nixpkgs.nixlore.dev>
-References: <263082@nixpkgs.nixlore.dev>
+Subject: Re: Nftables firewall blocks requests to dnsmasq DHCP
+Date: Wed, 24 Jan 2024 08:45:17 +0000
+Message-ID: <263359.c1907654845@nixpkgs.nixlore.dev>
+In-Reply-To: <263359@nixpkgs.nixlore.dev>
+References: <263359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263082#issuecomment-1906819763
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263359#issuecomment-1907654845
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kjeremy I think this PR was closed in in the light of https://github.com/NixOS/nixpkgs-committers/issues/60#issuecomment-1902682831. While not necessary, Adam chose to closed some of their open PRs (which is of cause okay if they like to do so).
+The proposed workarounds only apply to the default network. As soon as a new network is created, it receives a new interface name which then has to be added manually to `configuration.nix`. A better solution is clearly needed.

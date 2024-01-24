@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rodarima" <rodarima@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ventoy: 1.0.96 -> 1.0.97
-Date: Wed, 24 Jan 2024 10:29:33 +0000
-Message-ID: <283464.patch.dd9db4a8d5dd@nixpkgs.nixlore.dev>
-In-Reply-To: <283464@nixpkgs.nixlore.dev>
-References: <283464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic: Pass hostPlatform.gcc attribute
+Date: Wed, 24 Jan 2024 10:30:23 +0000
+Message-ID: <283460.rc1464698872@nixpkgs.nixlore.dev>
+In-Reply-To: <283460.rc1464684374@nixpkgs.nixlore.dev>
+References: <283460@nixpkgs.nixlore.dev> <283460.rc1464684374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283464/commits/dd9db4a8d5ddc0fada3abca922bd616baef2f8a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283460#discussion_r1464698872
+X-GitHub-Login: rodarima
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/cd-dvd/ventoy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -272,6 +272,7 @@ let
+>            if stdenv.isLinux
+>            then makeMuslParsedPlatform stdenv.hostPlatform.parsed
+>            else stdenv.hostPlatform.parsed;
+> +        gcc = lib.optionalAttrs (stdenv.hostPlatform ? gcc) stdenv.hostPlatform.gcc;
+>        } // lib.optionalAttrs (stdenv.hostPlatform.system == "powerpc64-linux") {
+>          gcc.abi = "elfv2";
 
-diff --git a/pkgs/tools/cd-dvd/ventoy/default.nix b/pkgs/tools/cd-dvd/ventoy/default.nix
-index f7b90e6e252d..878bbb8718b1 100644
---- a/pkgs/tools/cd-dvd/ventoy/default.nix
-+++ b/pkgs/tools/cd-dvd/ventoy/default.nix
-@@ -50,7 +50,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ventoy";
--  version = "1.0.96";
-+  version = "1.0.97";
- 
-   src =
-     let
-@@ -58,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "https://github.com/ventoy/Ventoy/releases/download/v${version}/ventoy-${version}-linux.tar.gz";
--      hash = "sha256-eUpxfJQ0u3bpAXTUCKlMO/ViwKcBI59YFKJ3xGzSdcg=";
-+      hash = "sha256-E2ipCCydsllY5UB+9JhDItkNO7AJBTN9S9QWeOBsEVA=";
-     };
- 
-   patches = [
+> This will not merge correctly on ppc
+
+Ups, I'll move the // to the gcc attribute instead.
+
+> maybe we should inherit all the values of the platform
+
+I don't know the consecuences of that, so I only wanted to do the minimal changes that fix the current problem. I assume for other pkgs* sets some similar fix should be done.

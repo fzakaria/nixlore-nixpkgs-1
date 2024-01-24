@@ -1,49 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.haskell-scope-highlighting-nvim: init at 2023-04-29
-Date: Wed, 24 Jan 2024 10:31:50 +0000
-Message-ID: <283465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.haskell-scope-highlighting-nvim: init at 2023-04-29
+Date: Wed, 24 Jan 2024 10:31:51 +0000
+Message-ID: <283465.patch.93176b2d379d@nixpkgs.nixlore.dev>
+In-Reply-To: <283465@nixpkgs.nixlore.dev>
+References: <283465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283465/commits/93176b2d379d7519b3b804bb319d708545269a08
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add vim plugin [haskell-scope-highlighting.nvim](https://github.com/kiyoon/haskell-scope-highlighting.nvim).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  |  4 ++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283465
-base-commit: a33e3d607c7eb9a9146a3a356800fd27994a1445
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index f6c75e02213c..7143caeba8d3 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -16419,5 +16419,17 @@ final: prev:
+     meta.homepage = "https://github.com/jhradilek/vim-snippets/";
+   };
+ 
++  haskell-scope-highlighting-nvim = buildVimPlugin {
++    pname = "haskell-scope-highlighting-nvim";
++    version = "2023-04-29";
++    src = fetchFromGitHub {
++      owner = "kiyoon";
++      repo = "haskell-scope-highlighting.nvim";
++      rev = "ffeda85bae909816cbbf9d061aea9115cf8166f2";
++      sha256 = "sha256-f0y6rU0IqN8RZ7d1iyvHot2zLQ0yt4JOZhpdhlGZrqc=";
++    };
++    meta.homepage = "https://github.com/kiyoon/haskell-scope-highlighting.nvim/";
++  };
++
+ 
+ }
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 8029960ffcd2..784db453b1fd 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -670,6 +670,10 @@
+     dependencies = with self; [ plenary-nvim ];
+   };
+ 
++  haskell-scope-highlighting-nvim = super.haskell-scope-highlighting-nvim.overrideAttrs {
++    dependencies = with self; [ nvim-treesitter ];
++  };
++
+   hex-nvim = super.hex-nvim.overrideAttrs {
+     postPatch = ''
+       substituteInPlace lua/hex.lua --replace xxd ${xxd}/bin/xxd
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 878f0521ef62..9acb3dfde6f4 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -347,6 +347,7 @@ https://github.com/m4xshen/hardtime.nvim/,HEAD,
+ https://git.sr.ht/~sircmpwn/hare.vim,HEAD,
+ https://github.com/ThePrimeagen/harpoon/,master,
+ https://github.com/ThePrimeagen/harpoon/,harpoon2,harpoon2
++https://github.com/kiyoon/haskell-scope-highlighting.nvim/,HEAD,
+ https://github.com/MrcJkb/haskell-tools.nvim/,HEAD,
+ https://github.com/neovimhaskell/haskell-vim/,,
+ https://github.com/wenzel-hoffman/haskell-with-unicode.vim/,HEAD,

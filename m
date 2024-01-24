@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] khal: override urwid
-Date: Wed, 24 Jan 2024 22:33:54 +0000
-Message-ID: <283495.merged.1706135634@nixpkgs.nixlore.dev>
-In-Reply-To: <283495@nixpkgs.nixlore.dev>
-References: <283495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzdb: init at 0-unstable-2020-02-26
+Date: Wed, 24 Jan 2024 22:34:06 +0000
+Message-ID: <283290.r1842511380@nixpkgs.nixlore.dev>
+In-Reply-To: <283290@nixpkgs.nixlore.dev>
+References: <283290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283495
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#pullrequestreview-1842511380
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27faaf70d7aecd758c19c305166a9aadf424fc2e.
+Changes requested.
+
+Some code to change

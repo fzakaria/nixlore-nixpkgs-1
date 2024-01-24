@@ -1,17 +1,15 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Wed, 24 Jan 2024 02:14:40 +0000
-Message-ID: <264621.c1907235537@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] icu: 73.2 -> 74.1
+Date: Wed, 24 Jan 2024 17:20:19 +0000
+Message-ID: <264932.c1908587283@nixpkgs.nixlore.dev>
+In-Reply-To: <264932@nixpkgs.nixlore.dev>
+References: <264932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1907235537
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264932#issuecomment-1908587283
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As I haven't check this before an update 😒 I am currently rebuilding it.
-
-If you don't want to build irrelevant things from source, use my other branch with the same name but add "-cp" at the end. It has a single cherry picked commit to fix the merge conflict, instead of pulling the very latest staging like my PR does
+Yeah this is an intended failure. This is a case where it makes sense to refactor into `icuVersions.*` (like `nixVersions.*`), instead of exposing each version individually in the top-level packages (though you'll want backwards compatibility aliases).

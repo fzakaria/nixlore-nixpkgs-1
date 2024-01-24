@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
-Date: Wed, 24 Jan 2024 14:32:29 +0000
-Message-ID: <277565.rc1465002319@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 15:21:30 +0000
+Message-ID: <277565.rc1465080183@nixpkgs.nixlore.dev>
 In-Reply-To: <277565.rc1457215866@nixpkgs.nixlore.dev>
 References: <277565@nixpkgs.nixlore.dev> <277565.rc1457215866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1465002319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1465080183
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  # https://github.com/stenzek/duckstation/blob/master/scripts/appimage/apprun-hooks/default-to-x11.sh
 > +  # Can't avoid the double wrapping, the binary wrapper from qtWrapperArgs doesn't support --run
 
-Double wrapping is really bad as the program thinks that it was started as .name-wrapped which really is the name of the first wrapper after the other one was applied on top. 
+So, I'll reiterate the points:
+- This wrapping is done to match upstream's behavior. The AppImages have Wayland as an opt-in (and not opt-out) because they think that the Wayland experience on PCSX2/DuckStation isn't good enough for it to be the default. See `https://github.com/PCSX2/pcsx2/pull/10179`. It is important to respect this when making a package of their program.
+- So, if I have to do the above while not double wrapping, then I need to "revert" #225881's behavior (that is, make `wrapQtAppsHook` use `makeWrapper` instead of `makeBinaryWrapper`). I don't know how to do that.
 
-Also instead of adding a new magic variable which does things, why can't we tell people to just export QT_QPA_PLATFORM=xcb for duckstation? That would avoid the problem entirely.
+Also, no one said anything [when I did the same thing on PCSX2](https://github.com/NixOS/nixpkgs/pull/273330).

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.indexed-gzip: 1.8.5 -> 1.8.7
-Date: Wed, 24 Jan 2024 14:38:42 +0000
-Message-ID: <283385.merged.1706107122@nixpkgs.nixlore.dev>
-In-Reply-To: <283385@nixpkgs.nixlore.dev>
-References: <283385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsass: 0.28.0 -> 0.28.8
+Date: Wed, 24 Jan 2024 14:39:51 +0000
+Message-ID: <283374.r1841539185@nixpkgs.nixlore.dev>
+In-Reply-To: <283374@nixpkgs.nixlore.dev>
+References: <283374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283374#pullrequestreview-1841539185
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5227b57cf43208c61f56a4781d007465087e6965.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

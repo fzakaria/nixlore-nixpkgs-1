@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "RaHoni" <RaHoni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] icu: 73.2 -> 74.1
-Date: Wed, 24 Jan 2024 17:22:04 +0000
-Message-ID: <264932.c1908590083@nixpkgs.nixlore.dev>
-In-Reply-To: <264932@nixpkgs.nixlore.dev>
-References: <264932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneVPL for intel gpus
+Date: Wed, 24 Jan 2024 17:53:33 +0000
+Message-ID: <264621.c1908642682@nixpkgs.nixlore.dev>
+In-Reply-To: <264621@nixpkgs.nixlore.dev>
+References: <264621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264932#issuecomment-1908590083
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1908642682
+X-GitHub-Login: RaHoni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and note that this is a partial duplicate with https://github.com/NixOS/nixpkgs/pull/283359, which puts icu74 into `pkgs/by-name`, which wouldn't be necessary with the refactoring suggested above.
+@evanrichter Thanks for the Tip since in the normal branch blueZ won't compile I switched to the Cherry Picked version. While I am still not abel to use av1 qsv with ffmpeg the compile of your Branch still works.

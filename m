@@ -1,36 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Steinhagen" <Steinhagen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
-Date: Wed, 24 Jan 2024 16:12:46 +0000
-Message-ID: <277565.rc1465170419@nixpkgs.nixlore.dev>
-In-Reply-To: <277565.rc1457215866@nixpkgs.nixlore.dev>
-References: <277565@nixpkgs.nixlore.dev> <277565.rc1457215866@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Moneydance
+Date: Wed, 24 Jan 2024 16:28:50 +0000
+Message-ID: <277931.c1908486699@nixpkgs.nixlore.dev>
+In-Reply-To: <277931@nixpkgs.nixlore.dev>
+References: <277931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1465170419
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277931#issuecomment-1908486699
+X-GitHub-Login: Steinhagen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-> @@ -110,14 +89,28 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        vulkan-loader
-> +      ] ++ cubeb.passthru.backendLibs);
-> +    in [
-> +      "--prefix LD_LIBRARY_PATH : ${libPath}"
-> +    ];
-> +
-> +  # https://github.com/stenzek/duckstation/blob/master/scripts/appimage/apprun-hooks/default-to-x11.sh
-> +  # Can't avoid the double wrapping, the binary wrapper from qtWrapperArgs doesn't support --run
+Hi! Excellent work packaging it! Regarding your problems, here are my 2 cents:
 
-I read the small words.
-And, seriously, the "no one said this to me before" is a bad argument, especially in a codebase with sudden changes like Nixpkgs.
+1. Moneydance doesn't have stable download URLs AFAICT. I'm going to open a ticket with them to see if they can help me with that.
 
-> Also instead of adding a new magic variable which does things, why can't we tell people to just export QT_QPA_PLATFORM=xcb for duckstation? That would avoid the problem entirely.
+I don't know if there is something you can do about. The same issue can be found with other packages, like the Yandex browser where they keep only 1 deb version, so the recipe must be updated every time a new version gets pushed upstream. That is how the upstream does things and having to rely on other 3rd parties that stores multiple versions might not be secure enough for some users.
 
-I think it would be a serious problem of usability. Yes, we Nixpkgs users are usually a well-informed people, however things like "extra preparation steps" are too much to require, since
+2. Something about the JRE and JavaFX, explained in my rant in the commit message. That's going to be a bit more complicated. I'm hoping someone on NixOS Discourse will have some pointers.
 
-1. Other distros rarely worry about those things
-2. export variables can affect more than the running program, breaking one of the main flagships of Nixpkgs - the sandbox
-3. it is easy to forget to undo the exports, or even why they were made in the first place
+I think a good idea for this would be to create a PR (if you'd like to upstream your work), and see if the current solution is good enough.

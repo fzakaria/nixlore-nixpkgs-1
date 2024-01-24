@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
-Date: Wed, 24 Jan 2024 16:53:01 +0000
-Message-ID: <283071.rc1465256645@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 16:54:54 +0000
+Message-ID: <283071.rc1465260566@nixpkgs.nixlore.dev>
 In-Reply-To: <283071.rc1465249947@nixpkgs.nixlore.dev>
 References: <283071@nixpkgs.nixlore.dev> <283071.rc1465249947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1465256645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1465260566
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pmixSupport ? false,
 > +  withPmilib ? "slurm",
 
-Alternatively, there's also a `--with-pmi`, which could also take `"slurm"`. On one hand, mirroring the upstream configuration options is a sane default. OTOH, upstream seems to maintain a variety of options that do the same or related things and potentially conflict with each other. We should expose the bare minimum that we can truly guarantee to work, plus a way to disable all of our heuristics and do the ad hoc job in an override
-
-https://github.com/pmodels/mpich/blob/c2f04da1b3371b0e85c77761649adfa30a0f5269/configure.ac#L1524-L1527
+<del>Notably, when we pass both `pmix` and `slurm.lib` to `buildInputs` there are two paths that provide `libpmi2.so`</del> no there aren't

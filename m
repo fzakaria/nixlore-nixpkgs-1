@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] knot-dns: 3.3.3 -> 3.3.4
-Date: Wed, 24 Jan 2024 14:57:24 +0000
-Message-ID: <283510.merged.1706108244@nixpkgs.nixlore.dev>
-In-Reply-To: <283510@nixpkgs.nixlore.dev>
-References: <283510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kail: 0.17.3 -> 0.17.4
+Date: Wed, 24 Jan 2024 14:57:42 +0000
+Message-ID: <283386.merged.1706108262@nixpkgs.nixlore.dev>
+In-Reply-To: <283386@nixpkgs.nixlore.dev>
+References: <283386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283510
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283386
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as ef0a037a2cb9a5a024abd6cc348b9f486fac782e.
+Merged into master as 62c99965877475ad0dbb19ae6d8d7608a31ffcdb.

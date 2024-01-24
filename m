@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crayor1" <crayor1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scip: 0.3.2 -> 0.3.3
-Date: Wed, 24 Jan 2024 10:16:03 +0000
-Message-ID: <283458.patch.b27237a9c244@nixpkgs.nixlore.dev>
-In-Reply-To: <283458@nixpkgs.nixlore.dev>
-References: <283458@nixpkgs.nixlore.dev>
+Subject: Package request: keylime
+Date: Wed, 24 Jan 2024 10:16:08 +0000
+Message-ID: <283459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283458/commits/b27237a9c244962446012e202ad3413d1436ea13
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283459
+X-GitHub-Login: crayor1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/scip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description** 
 
-diff --git a/pkgs/development/tools/misc/scip/default.nix b/pkgs/development/tools/misc/scip/default.nix
-index d960292641fe..176ddccbe34e 100644
---- a/pkgs/development/tools/misc/scip/default.nix
-+++ b/pkgs/development/tools/misc/scip/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "scip";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "sourcegraph";
-     repo = "scip";
-     rev = "v${version}";
--    hash = "sha256-lZ3W2Z69P5QQN+PgF9+Apj/uEXWaTS+5QOg17m1mGPU=";
-+    hash = "sha256-aSApi6fEKQP5bpuda2Zz6i/5xkyH+mxch803toJsZm8=";
-   };
- 
-   vendorHash = "sha256-3Tq2cexcxHjaH6WIz2hneE1QeBSGoMINBncKbqxODxQ=";
+keylime provides a remote attestation implementation working with a TPM
+can be used to check integrity of a Linux system
+uses TPM quotes, measured boot log and Linux IMA log
+communicates over the TCP/IP network for performing attestation
+
+Package Verifier, Registrar, Agent and Tenant
+
+**Metadata**
+
+* homepage URL: https://keylime.dev/
+* source URL: https://github.com/keylime/
+* license: apache2.0
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283459

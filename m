@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 23.35.27191.9 -> 23.43.27642.18
-Date: Wed, 24 Jan 2024 12:16:25 +0000
-Message-ID: <283311.merged.1706098585@nixpkgs.nixlore.dev>
-In-Reply-To: <283311@nixpkgs.nixlore.dev>
-References: <283311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] khal: override urwid
+Date: Wed, 24 Jan 2024 12:16:44 +0000
+Message-ID: <283495.c1908013435@nixpkgs.nixlore.dev>
+In-Reply-To: <283495@nixpkgs.nixlore.dev>
+References: <283495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283311
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283495#issuecomment-1908013435
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a26e82d881a7e664111d4137e0d79185996e5e55.
+Result of `nixpkgs-review pr 283495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- khal
+- khal.dist

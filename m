@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-knot-exporter: 3.3.2 -> 3.3.3
-Date: Wed, 24 Jan 2024 00:17:18 +0000
-Message-ID: <283352.patch.5ef91c205f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <283352@nixpkgs.nixlore.dev>
-References: <283352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtl8812au: fix build by bumping to unstable-2024-01-19
+Date: Wed, 24 Jan 2024 00:31:34 +0000
+Message-ID: <283325.r1840168953@nixpkgs.nixlore.dev>
+In-Reply-To: <283325@nixpkgs.nixlore.dev>
+References: <283325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283352/commits/5ef91c205f5c03ce9bdb485318c0697c1ea28aec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283325#pullrequestreview-1840168953
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/knot-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/monitoring/prometheus/knot-exporter.nix b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-index 8b2573db4f77..9e6dafb029dc 100644
---- a/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/knot-exporter.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "knot-exporter";
--  version = "3.3.2";
-+  version = "3.3.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "knot_exporter";
-     inherit version;
--    hash = "sha256-/TBzq9MhYb664TsSD46Ep7gOkLBmmPSK9d89xlgvbSw=";
-+    hash = "sha256-A7WRwWwcfgrkR5ixEaDCcCdJ1J8/zeG5aFCBnFbD3Qo=";
-   };
- 
-   nativeBuildInputs = [
+Diff: https://github.com/morrownr/8812au-20210629/compare/b5f4e6e894eca8fea38661e2fc22a2570e0274ad...3b921c0beda8583c1d2d1b0b7e4692d11e7ea772
+
+Result of `nixpkgs-review pr 283325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- linuxKernel.packages.linux_4_19.rtl8812au
+- linuxPackages_4_19_hardened.rtl8812au (linuxKernel.packages.linux_4_19_hardened.rtl8812au)
+- linuxKernel.packages.linux_5_10.rtl8812au
+- linuxPackages_5_10_hardened.rtl8812au (linuxKernel.packages.linux_5_10_hardened.rtl8812au)
+- linuxKernel.packages.linux_5_15.rtl8812au
+- linuxPackages_5_15_hardened.rtl8812au (linuxKernel.packages.linux_5_15_hardened.rtl8812au)
+- linuxKernel.packages.linux_5_4.rtl8812au
+- linuxPackages_5_4_hardened.rtl8812au (linuxKernel.packages.linux_5_4_hardened.rtl8812au)
+- linuxPackages.rtl8812au (linuxKernel.packages.linux_6_1.rtl8812au)
+- linuxPackages_hardened.rtl8812au (linuxPackages_6_1_hardened.rtl8812au)
+- linuxKernel.packages.linux_6_5.rtl8812au
+- linuxPackages_6_5_hardened.rtl8812au (linuxKernel.packages.linux_6_5_hardened.rtl8812au)
+- linuxKernel.packages.linux_6_6.rtl8812au
+- linuxPackages_6_6_hardened.rtl8812au (linuxKernel.packages.linux_6_6_hardened.rtl8812au)
+- linuxPackages_latest.rtl8812au (linuxKernel.packages.linux_6_7.rtl8812au)
+- linuxPackages_latest-libre.rtl8812au (linuxKernel.packages.linux_latest_libre.rtl8812au)
+- linuxPackages-libre.rtl8812au (linuxKernel.packages.linux_libre.rtl8812au)
+- linuxPackages_lqx.rtl8812au (linuxKernel.packages.linux_lqx.rtl8812au)
+- linuxPackages_xanmod.rtl8812au (linuxKernel.packages.linux_xanmod.rtl8812au)
+- linuxPackages_xanmod_latest.rtl8812au (linuxKernel.packages.linux_xanmod_latest.rtl8812au ,linuxPackages_xanmod_stable.rtl8812au)
+- linuxPackages_zen.rtl8812au (linuxKernel.packages.linux_zen.rtl8812au)
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,48 +1,32 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knot-dns: 3.3.3 -> 3.3.4
-Date: Wed, 24 Jan 2024 09:17:34 +0000
-Message-ID: <283442.patch.a72644f12857@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/knot: allow specifying the `clear` section
+Date: Wed, 24 Jan 2024 09:17:35 +0000
+Message-ID: <283442.patch.7f979aeb86f2@nixpkgs.nixlore.dev>
 In-Reply-To: <283442@nixpkgs.nixlore.dev>
 References: <283442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283442/commits/a72644f12857fe0720b193e11b31a0957cbbbff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283442/commits/7f979aeb86f2b3a31e02f06ce25496ebaaa2db38
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.3.4
+It was added in 3.3.4.  I'm not sure if it will be useful with NixOS
+services, but I added it in the usual way anyway.
 ---
- pkgs/servers/dns/knot-dns/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/services/networking/knot.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index 41da27f2baa1..9e73c026b3f1 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+index d4bd81629c97..94c32586736a 100644
+--- a/nixos/modules/services/networking/knot.nix
++++ b/nixos/modules/services/networking/knot.nix
+@@ -44,6 +44,7 @@ let
+         ++ [ (sec_list_fa "id" nix_def "template") ]
+         ++ [ (sec_list_fa "domain" nix_def "zone") ]
+         ++ [ (sec_plain nix_def "include") ]
++        ++ [ (sec_plain nix_def "clear") ]
+       );
  
- stdenv.mkDerivation rec {
-   pname = "knot-dns";
--  version = "3.3.3";
-+  version = "3.3.4";
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
--    sha256 = "aab40aab2acd735c500f296bacaa5c84ff0488221a4068ce9946e973beacc5ae";
-+    sha256 = "2a771b43ce96b6b48d53b29f2086528732e6ac067bc71a3be934f859d1302fc0";
-   };
- 
-   outputs = [ "bin" "out" "dev" ];
-@@ -46,9 +46,7 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  CFLAGS = [ "-O2" "-DNDEBUG" ]
--    # https://gitlab.nic.cz/knot/knot-dns/-/issues/909
--    ++ lib.optional stdenv.isDarwin "-D__APPLE_USE_RFC_3542";
-+  CFLAGS = [ "-O2" "-DNDEBUG" ];
- 
-   doCheck = true;
-   checkFlags = [ "V=1" ]; # verbose output in case some test fails
+     # A plain section contains directly attributes (we don't really check that ATM).

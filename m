@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] Electron updates
-Date: Wed, 24 Jan 2024 18:39:48 +0000
-Message-ID: <282654.r1842125357@nixpkgs.nixlore.dev>
-In-Reply-To: <282654@nixpkgs.nixlore.dev>
-References: <282654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.14.3 -> 0.14.5
+Date: Wed, 24 Jan 2024 18:47:57 +0000
+Message-ID: <282619.c1908724468@nixpkgs.nixlore.dev>
+In-Reply-To: <282619@nixpkgs.nixlore.dev>
+References: <282619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282654#pullrequestreview-1842125357
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282619#issuecomment-1908724468
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Why was this closed?

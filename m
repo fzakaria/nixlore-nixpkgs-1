@@ -1,55 +1,73 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "Carter Ison" <carter@isons.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sway-contrib: unstable-2023-06-30 -> 0-unstable-2024-01-20
-Date: Wed, 24 Jan 2024 04:26:53 +0000
-Message-ID: <283388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sway-contrib: refactor
+Date: Wed, 24 Jan 2024 04:26:54 +0000
+Message-ID: <283388.patch.b8884eba6486@nixpkgs.nixlore.dev>
+In-Reply-To: <283388@nixpkgs.nixlore.dev>
+References: <283388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283388/commits/b8884eba64861cad66514a46e4f8c84502350025
 X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream doesn't have a changelog that I could see.
-
-More scripts have been added to the repo (which as of now are not packaged), along with updates to the existing ones.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC: @evils
-
-Planning on doing more testing tomorrow when I'm back at the desktop. :+1:
-
+Use 'stdenvNoCC', factor out unneeded 'rec's, include existing meta
+attributes.
 ---
+ pkgs/applications/misc/sway-contrib/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283388
-base-commit: c33213823590ca56d8c7aadb125dd62ab3d139ac
+diff --git a/pkgs/applications/misc/sway-contrib/default.nix b/pkgs/applications/misc/sway-contrib/default.nix
+index df5ad07b1c5a..85093baa51bd 100644
+--- a/pkgs/applications/misc/sway-contrib/default.nix
++++ b/pkgs/applications/misc/sway-contrib/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv
++{ lib, stdenvNoCC
+ , fetchFromGitHub
+ , coreutils
+ , makeWrapper
+@@ -31,7 +31,7 @@ let
+ in
+ {
+ 
+-grimshot = stdenv.mkDerivation rec {
++grimshot = stdenvNoCC.mkDerivation {
+   inherit version src;
+ 
+   pname = "grimshot";
+@@ -70,7 +70,7 @@ grimshot = stdenv.mkDerivation rec {
+     fi
+   '';
+ 
+-  meta = with lib; {
++  meta = with lib; meta // {
+     description = "A helper for screenshots within sway";
+     maintainers = with maintainers; [ evils ];
+     mainProgram = "grimshot";
+@@ -78,11 +78,12 @@ grimshot = stdenv.mkDerivation rec {
+ };
+ 
+ 
+-inactive-windows-transparency = python3Packages.buildPythonApplication rec {
+-  inherit version src;
+-
++inactive-windows-transparency = let
+   # long name is long
+   lname = "inactive-windows-transparency";
++in python3Packages.buildPythonApplication {
++  inherit version src;
++
+   pname = "sway-${lname}";
+ 
+   format = "other";
+@@ -95,7 +96,7 @@ inactive-windows-transparency = python3Packages.buildPythonApplication rec {
+     install -Dm 0755 $src/${lname}.py $out/bin/${lname}.py
+   '';
+ 
+-  meta = with lib; {
++  meta = with lib; meta // {
+     description = "It makes inactive sway windows transparent";
+     mainProgram = "${lname}.py";
+     maintainers = with maintainers; [

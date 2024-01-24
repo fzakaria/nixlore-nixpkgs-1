@@ -1,91 +1,49 @@
-From: "Radik Islamov" <vizid1337@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] objection init at 1.11.0
-Date: Wed, 24 Jan 2024 20:07:49 +0000
-Message-ID: <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
-In-Reply-To: <283590@nixpkgs.nixlore.dev>
-References: <283590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] treewide: drop LLVM11
+Date: Wed, 24 Jan 2024 20:09:52 +0000
+Message-ID: <283591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590/commits/2a71a15790481b403953567ace0e3261d88c5bbb
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283591
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/objection/package.nix | 66 +++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/ob/objection/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
-new file mode 100644
-index 000000000000..49fba4d9a535
---- /dev/null
-+++ b/pkgs/by-name/ob/objection/package.nix
-@@ -0,0 +1,66 @@
-+{ lib, python3Packages, fetchFromGitHub, frida-tools, litecli }:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "objection";
-+  version = "1.11.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "sensepost";
-+    repo = "objection";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-UXzQP34g0CzFHwJ6dVsKC8vUbUQnGwPA3Os6Oj1Rfp4=";
-+  };
-+
-+  nativeBuildInputs = with python3Packages; [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    frida-python
-+    prompt-toolkit
-+    click
-+    tabulate
-+    semver
-+    delegator-py
-+    requests
-+    flask
-+    pygments
-+
-+    # need for update check
-+    # https://github.com/sensepost/objection/blob/master/objection/utils/update_checker.py#L7C20-L7C26
-+    setuptools
-+
-+    frida-tools
-+    litecli
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "semver"
-+  ];
-+
-+  # i can't figure out how to fix tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "frida"
-+    "prompt_toolkit"
-+    "click"
-+    "tabulate"
-+    "semver"
-+    "delegator"
-+    "requests"
-+    "flask"
-+    "pygments"
-+    "litecli"
-+    "pkg_resources"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Runtime mobile exploration";
-+    homepage = "https://github.com/sensepost/objection";
-+    changelog = "https://github.com/sensepost/objection/releases/tag/${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ vizid ];
-+  };
-+}
+unpin llvm11 from freshbootstraptools and drop LLVM11. i have a PR in review to  update the bootstrap-tools for darwin which should be merged soonish https://github.com/NixOS/nixpkgs/pull/295557
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283591
+base-commit: 0b369088d7534278bd67cf848fe30b786895faf3

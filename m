@@ -1,38 +1,25 @@
-From: "Olivia Crain" <olivia@olivia.dev>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fftwQuad: Mark unsupported on aarch64
-Date: Wed, 24 Jan 2024 18:08:21 +0000
-Message-ID: <283554.patch.94847c9734c6@nixpkgs.nixlore.dev>
-In-Reply-To: <283554@nixpkgs.nixlore.dev>
-References: <283554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gow: init at unstable-2023-10-26
+Date: Wed, 24 Jan 2024 18:14:22 +0000
+Message-ID: <283553.rc1465363791@nixpkgs.nixlore.dev>
+In-Reply-To: <283553.r1842079979@nixpkgs.nixlore.dev>
+References: <283553@nixpkgs.nixlore.dev> <283553.r1842079979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283554/commits/94847c9734c654abd493546e3643c6fb86c0eb11
-X-GitHub-Login: oliviacrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283553#discussion_r1465363791
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/onlinedocs/gcc/Floating-Types.html
-https://fftw.org/fftw3_doc/Precision.html
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -42065,4 +42065,6 @@ with pkgs;
+>    insulator2 = callPackage ../applications/misc/insulator2 {};
+>  
+>    animdl = python3Packages.callPackage ../applications/video/animdl { };
+> +
+> +  gow = callPackage ../by-name/go/gow { };
 
-Building fftw with quad precision requires libquadmath via gfortran. On
-aarch64, libquadmath is not supported due to GCC's __float128 type not
-being supported on that platform.
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/fftw/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/development/libraries/fftw/default.nix b/pkgs/development/libraries/fftw/default.nix
-index 7c06a346e4bb..86cdb8107eb2 100644
---- a/pkgs/development/libraries/fftw/default.nix
-+++ b/pkgs/development/libraries/fftw/default.nix
-@@ -85,5 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
-       }.${precision}
-     ];
-     platforms = platforms.unix;
-+    # quad-precision requires libquadmath from gfortran, but libquadmath is not supported on aarch64
-+    badPlatforms = lib.optionals (precision == "quad-precision") platforms.aarch64;
-   };
- })
+When using the new `by-name` convention, you don't need to add the package to this file unless it requires some explicit arguments and/or different call namespace.
+```suggestion
+```

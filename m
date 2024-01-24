@@ -1,42 +1,46 @@
-From: "Filip Czaplicki" <github@starsep.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gol: update 0.1.9 -> 0.2.0
-Date: Wed, 24 Jan 2024 16:30:58 +0000
-Message-ID: <283537.patch.a369e8a54d1c@nixpkgs.nixlore.dev>
-In-Reply-To: <283537@nixpkgs.nixlore.dev>
-References: <283537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-loki,promtail: 2.9.3 -> 2.9.4
+Date: Wed, 24 Jan 2024 16:43:20 +0000
+Message-ID: <283538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283537/commits/a369e8a54d1c329f61139bc8b7d3b94dd486f6dd
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283538
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/go/gol/package.nix b/pkgs/by-name/go/gol/package.nix
-index bb0a407ad6af..050fee242f6c 100644
---- a/pkgs/by-name/go/gol/package.nix
-+++ b/pkgs/by-name/go/gol/package.nix
-@@ -2,16 +2,16 @@
- 
- maven.buildMavenPackage rec {
-   pname = "gol";
--  version = "0.1.9";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "clarisma";
-     repo = "gol-tool";
-     rev = version;
--    hash = "sha256-UeuLXYGTmoAlrDm8c/Ibgi2q7G5MZJV3gGS+o5W3iOI=";
-+    hash = "sha256-F/tMRD+nWn/fRPX7cTan371zlOTxh7oR98wREmokULo=";
-   };
- 
--  mvnHash = "sha256-GWGhx0pbojQhYshmrJ2sXMJJt4mhd3XBwAfzy9dCSMs=";
-+  mvnHash = "sha256-b0nkp23gv4kejac/xrvm3xWo3Z8if7zveNUHBg7ZBm4=";
-   mvnParameters = "compile assembly:single -Dmaven.test.skip=true";
- 
-   nativeBuildInputs = [ makeWrapper ];
+https://github.com/grafana/loki/releases/tag/v2.9.4
+
+changelog: https://github.com/grafana/loki/blob/v2.9.4/CHANGELOG.md
+
+diff: https://github.com/grafana/loki/compare/v2.9.3...v2.9.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283538
+base-commit: 5cd2baa57a9ff2d84f2615700434fa04f3067fdb

@@ -1,17 +1,26 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Wed, 24 Jan 2024 23:23:45 +0000
-Message-ID: <275195.r1842578750@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 23:39:07 +0000
+Message-ID: <275195.c1909104037@nixpkgs.nixlore.dev>
 In-Reply-To: <275195@nixpkgs.nixlore.dev>
 References: <275195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#pullrequestreview-1842578750
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#issuecomment-1909104037
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 275195` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: samuela <samuela@users.noreply.github.com>
+  8 packages built:
+
+- python311Packages.ale-py
+- python311Packages.ale-py.dist
+- python311Packages.tensordict
+- python311Packages.tensordict.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.ale-py
+- python312Packages.ale-py.dist

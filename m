@@ -1,52 +1,57 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: compile with harfbuzz
-Date: Wed, 24 Jan 2024 15:35:05 +0000
-Message-ID: <283527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: compile with harfbuzz
+Date: Wed, 24 Jan 2024 15:35:06 +0000
+Message-ID: <283527.patch.bb6e8320e5fa@nixpkgs.nixlore.dev>
+In-Reply-To: <283527@nixpkgs.nixlore.dev>
+References: <283527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283527/commits/bb6e8320e5fac91f1443f51944a47b30bc1a538f
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Enables building ffmpeg with harfbuzz, which is needed for the drawtext filter.
-It already contains fontconfig, freetype, and fribidi. Harfbuzz is the last missing piece.
-
-I've tested this with `ffmpeg-headless`, and it works fine.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Needed for the drawtext filter on 6.1+
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283527
-base-commit: bb07433975c9c7617295005136ac0980ad424825
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 89893d32ef5d..a44501fea081 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -49,6 +49,7 @@
+ , withGme ? withFullDeps # Game Music Emulator
+ , withGnutls ? withHeadlessDeps
+ , withGsm ? withFullDeps # GSM de/encoder
++, withHarfbuzz ? withHeadlessDeps && lib.versionAtLeast version "6.1" # Needed for drawtext filter
+ , withIconv ? withHeadlessDeps
+ , withJack ? withFullDeps && !stdenv.isDarwin # Jack audio
+ , withLadspa ? withFullDeps # LADSPA audio filtering
+@@ -201,6 +202,7 @@
+ , game-music-emu
+ , gnutls
+ , gsm
++, harfbuzz
+ , intel-media-sdk
+ , ladspaH
+ , lame
+@@ -482,6 +484,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withGme "libgme")
+     (enableFeature withGnutls "gnutls")
+     (enableFeature withGsm "libgsm")
++  ] ++ optionals (versionAtLeast finalAttrs.version "6.1") [
++    (enableFeature withHarfbuzz "libharfbuzz")
++  ] ++ [
+     (enableFeature withIconv "iconv")
+     (enableFeature withJack "libjack")
+     (enableFeature withLadspa "ladspa")
+@@ -598,6 +603,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withGme [ game-music-emu ]
+   ++ optionals withGnutls [ gnutls ]
+   ++ optionals withGsm [ gsm ]
++  ++ optionals withHarfbuzz [ harfbuzz ]
+   ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
+   ++ optionals withJack [ libjack2 ]
+   ++ optionals withLadspa [ ladspaH ]

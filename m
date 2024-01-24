@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.moderngl: 5.9.0 -> 5.10.0
-Date: Wed, 24 Jan 2024 10:49:27 +0000
-Message-ID: <283472.patch.c63b6c4d615b@nixpkgs.nixlore.dev>
-In-Reply-To: <283472@nixpkgs.nixlore.dev>
-References: <283472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/tests/gitlab: download even more RAM
+Date: Wed, 24 Jan 2024 10:54:45 +0000
+Message-ID: <283473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283472/commits/c63b6c4d615b645d2cc2d20b73c689575f2a6551
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283473
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/moderngl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #275153.
 
-diff --git a/pkgs/development/python-modules/moderngl/default.nix b/pkgs/development/python-modules/moderngl/default.nix
-index 917e688d23cd..f2ff8760f02e 100644
---- a/pkgs/development/python-modules/moderngl/default.nix
-+++ b/pkgs/development/python-modules/moderngl/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "moderngl";
--  version = "5.9.0";
-+  version = "5.10.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-R7yZYSwhSJuhL1Qcna4k526KSSgzBk6P7p6zuumlZJo=";
-+    hash = "sha256-EZyNNk3ePNjRwJ8jftSRZhe6dZlUoZUt9GlOUe5PZRE=";
-   };
- 
-   buildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283473
+base-commit: f9bddebf545581d6b3a13199771647dd657fa4d1

@@ -1,13 +1,13 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
-Date: Wed, 24 Jan 2024 11:59:42 +0000
-Message-ID: <283447.rc1464812278@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 11:59:50 +0000
+Message-ID: <283447.rc1464812422@nixpkgs.nixlore.dev>
 In-Reply-To: <283447.rc1464792072@nixpkgs.nixlore.dev>
 References: <283447@nixpkgs.nixlore.dev> <283447.rc1464792072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#discussion_r1464812278
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#discussion_r1464812422
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -            "${cfg.package}/bin/livebook server ${args}";
 > +        EnvironmentFile = optional (cfg.environment != null) cfg.environmentFile;
 
-> I'd go further and say we shouldn't have both `environment` and `environmentFile`.
-
-I don't agree, cf. [my comment above](https://github.com/NixOS/nixpkgs/pull/283447#discussion_r1464803951). I think they can serve different purposes at the same time.
+I don't have a strong opinion either way on this, I'm happy for both of you to reach the compromise that works best for everyone.

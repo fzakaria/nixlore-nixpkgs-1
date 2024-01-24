@@ -1,27 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bullshit: init at 0-unstable-2018-05-28
-Date: Wed, 24 Jan 2024 03:44:13 +0000
-Message-ID: <282418.rc1464260792@nixpkgs.nixlore.dev>
-In-Reply-To: <282418.rc1461126556@nixpkgs.nixlore.dev>
-References: <282418@nixpkgs.nixlore.dev> <282418.rc1461126556@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Wed, 24 Jan 2024 04:14:07 +0000
+Message-ID: <282184.c1907348710@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282418#discussion_r1464260792
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1907348710
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bullshit/package.nix b/pkgs/by-name/bu/bullshit/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +    patchShebangs $out/bin/bullshit
-> +    substituteInPlace $out/bin/bullshit \
-> +        --replace /usr/lib/bullshit $out/share/wordlists/bullshit.txt \
-> +        --replace awk '${gawk}/bin/awk'
-> +    runHook postFixup
-> +  '';
+> Sorry if I did not make it clear. jaxlib-bin can be successfully built on my system. The problem is similar to jaxlib, as it cannot be used with CUDA. It just prompts a different error.
 
-Was this merged?
+Yup, totally with you there. Now if jaxlib-bin didn't build successfully that'd be an easier fix... Debugging with jaxlib-bin can be convenient since it offers "known-good" binaries to work with.
+
+> Based on [this](https://github.com/tensorflow/tensorflow/blob/master/third_party/xla/third_party/tsl/third_party/gpus/cuda_configure.bzl#L731), I think the here should be 11.0. And it turns out that [here](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/development/python-modules/jaxlib/bin.nix#L184) we already have patchelf for cudatoolkit.lib, which contains libcudart.so.11.0.
+
+Hmm, ok this is where `LD_DEBUG=libs` output ought to point the way. But looking through the logs you posted earlier it, I'm not able to find the string `libcudart` anywhere... Would you mind posting the `LD_DEBUG=libs` logs for the `jaxlib-bin` version?
+
+OOC how did you come to conclude that libcudart.so.<version> is the failing lookup? It's a perfectly sensible conclusion since just about every CUDA package ever has to load it, but just curious re your methodology.

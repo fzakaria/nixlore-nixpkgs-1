@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mandos" <mandos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghauri: 1.1.8 -> 1.3
-Date: Wed, 24 Jan 2024 15:22:10 +0000
-Message-ID: <282999.merged.1706109730@nixpkgs.nixlore.dev>
-In-Reply-To: <282999@nixpkgs.nixlore.dev>
-References: <282999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tmuxPlugins.session-wizard: add at 1.2.0
+Date: Wed, 24 Jan 2024 16:57:28 +0000
+Message-ID: <282816.rc1465265151@nixpkgs.nixlore.dev>
+In-Reply-To: <282816.rc1464002110@nixpkgs.nixlore.dev>
+References: <282816@nixpkgs.nixlore.dev> <282816.rc1464002110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282816#discussion_r1465265151
+X-GitHub-Login: mandos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a9817cec77098cfdcbb9ad82dbb92651987a84.
+> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+> @@ -548,6 +548,39 @@ in rec {
+>      '';
+>    };
+>  
+> +  session-wizard = mkTmuxPlugin rec {
+> +    pluginName = "session-wizard";
+> +    # rtpFilePath = "session-wizard.tmux";
+
+Sorry, it's not dead code, it's my mistake. I don't know what is normal flow so I amended it and push forced.

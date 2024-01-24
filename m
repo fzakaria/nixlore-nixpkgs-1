@@ -1,15 +1,16 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyenphase: 1.17.0 -> 1.18.0
-Date: Wed, 24 Jan 2024 09:26:26 +0000
-Message-ID: <283384.merged.1706088386@nixpkgs.nixlore.dev>
-In-Reply-To: <283384@nixpkgs.nixlore.dev>
-References: <283384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knot-dns: 3.3.3 -> 3.3.4
+Date: Wed, 24 Jan 2024 09:26:45 +0000
+Message-ID: <283442.c1907725068@nixpkgs.nixlore.dev>
+In-Reply-To: <283442@nixpkgs.nixlore.dev>
+References: <283442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283384
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283442#issuecomment-1907725068
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 864a779d2f0cb5dc063c9dcf323fccacc02cd650.
+`nixosTests.kea` was broken by PR #258680
+https://hydra.nixos.org/build/247114488

@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-knot-exporter: 3.3.2 -> 3.3.3
-Date: Wed, 24 Jan 2024 01:42:44 +0000
-Message-ID: <283352.merged.1706060564@nixpkgs.nixlore.dev>
-In-Reply-To: <283352@nixpkgs.nixlore.dev>
-References: <283352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.middleware: init at 0.0.1
+Date: Wed, 24 Jan 2024 01:44:34 +0000
+Message-ID: <283334.rc1464200323@nixpkgs.nixlore.dev>
+In-Reply-To: <283334.patch.edd9580600c7@nixpkgs.nixlore.dev>
+References: <283334@nixpkgs.nixlore.dev> <283334.patch.edd9580600c7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283352
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283334#discussion_r1464200323
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d533e493ece5b54b00f7afb7101652a07d01a26d.
+> diff --git a/pkgs/development/ocaml-modules/middleware/default.nix b/pkgs/development/ocaml-modules/middleware/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  pname = "middleware";
+> +  version = "0.0.1";
+> +
+> +  minimalOCamlVersion = "4.14.0";
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/skolemlabs/middleware/releases/download/${version}/${pname}-${version}.tbz";
+> +    hash = "sha256-nkINT+Fe9pDUgS8/u8hhqA8MJdCsHbzxVewTyvv6F8k=";
+
+Are you sure about the hash?

@@ -1,19 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: pin to stable release
-Date: Wed, 24 Jan 2024 17:41:58 +0000
-Message-ID: <283190.r1842009851@nixpkgs.nixlore.dev>
-In-Reply-To: <283190@nixpkgs.nixlore.dev>
-References: <283190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
+Date: Wed, 24 Jan 2024 17:43:40 +0000
+Message-ID: <283071.rc1465327953@nixpkgs.nixlore.dev>
+In-Reply-To: <283071.rc1463495559@nixpkgs.nixlore.dev>
+References: <283071@nixpkgs.nixlore.dev> <283071.rc1463495559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190#pullrequestreview-1842009851
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1465327953
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
+> @@ -51,19 +56,29 @@ stdenv.mkDerivation rec {
+> [...]
+>      ++ lib.optionals fortranSupport [ gfortran ];
+>  
+> -  configureFlags = lib.optional (!cudaSupport) "--disable-mca-dso"
+> +  configureFlags =
+> +    [
+> +      "--with-ucc=${lib.getDev ucc}"
+> +      "--with-ucx=${lib.getDev ucx}"
+> +      "--with-ucx-libdir=${lib.getLib ucx}/lib"
 
-lgtm, idk if they will keep pinning every neovim release, maybe in the future we can just follow the [breaking changes](https://github.com/nvim-treesitter/nvim-treesitter/issues/2293) and pin accordingly, do you have any insights on what's the plan upstream? @teto
-
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Also the comment below, `# TODO: add UCX support, which is recommended to use with cuda for the most robust OpenMPI build`

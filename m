@@ -1,49 +1,145 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] moe: 1.13 -> 1.14
-Date: Wed, 24 Jan 2024 14:58:41 +0000
-Message-ID: <283519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] moe: migrate to by-name
+Date: Wed, 24 Jan 2024 14:58:42 +0000
+Message-ID: <283519.patch.e1fda1ae4261@nixpkgs.nixlore.dev>
+In-Reply-To: <283519@nixpkgs.nixlore.dev>
+References: <283519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283519/commits/e1fda1ae4261365d2f49f552b5aac816ca146027
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/283231
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/moe/default.nix | 49 -----------------------
+ pkgs/by-name/mo/moe/package.nix           | 49 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 -
+ 3 files changed, 49 insertions(+), 51 deletions(-)
+ delete mode 100644 pkgs/applications/editors/moe/default.nix
+ create mode 100644 pkgs/by-name/mo/moe/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283519
-base-commit: 73f6621a3713fc01c09d2e237bf1cc877be45cfe
+diff --git a/pkgs/applications/editors/moe/default.nix b/pkgs/applications/editors/moe/default.nix
+deleted file mode 100644
+index 9d0724f1997b..000000000000
+--- a/pkgs/applications/editors/moe/default.nix
++++ /dev/null
+@@ -1,49 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, lzip
+-, ncurses
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "moe";
+-  version = "1.13";
+-
+-  src = fetchurl {
+-    url = "mirror://gnu/moe/moe-${finalAttrs.version}.tar.lz";
+-    hash = "sha256-Q6VXvFEvidbHGOX0ECnP46BVaCYg642+zmMC80omFGs=";
+-  };
+-
+-  prePatch = ''
+-    substituteInPlace window_vector.cc --replace \
+-      "insert( 0U, 1," \
+-      "insert( 0U, 1U,"
+-  '';
+-
+-  nativeBuildInputs = [
+-    lzip
+-  ];
+-
+-  buildInputs = [
+-    ncurses
+-  ];
+-
+-  meta = {
+-    homepage = "https://www.gnu.org/software/moe/";
+-    description = "A small, 8-bit clean editor";
+-    longDescription = ''
+-      GNU moe is a powerful, 8-bit clean, console text editor for ISO-8859 and
+-      ASCII character encodings. It has a modeless, user-friendly interface,
+-      online help, multiple windows, unlimited undo/redo capability, unlimited
+-      line length, unlimited buffers, global search/replace (on all buffers at
+-      once), block operations, automatic indentation, word wrapping, file name
+-      completion, directory browser, duplicate removal from prompt histories,
+-      delimiter matching, text conversion from/to UTF-8, romanization, etc.
+-    '';
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ AndersonTorres ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "moe";
+-  };
+-})
+-# TODO: a configurable, global moerc file
+diff --git a/pkgs/by-name/mo/moe/package.nix b/pkgs/by-name/mo/moe/package.nix
+new file mode 100644
+index 000000000000..9d0724f1997b
+--- /dev/null
++++ b/pkgs/by-name/mo/moe/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchurl
++, lzip
++, ncurses
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "moe";
++  version = "1.13";
++
++  src = fetchurl {
++    url = "mirror://gnu/moe/moe-${finalAttrs.version}.tar.lz";
++    hash = "sha256-Q6VXvFEvidbHGOX0ECnP46BVaCYg642+zmMC80omFGs=";
++  };
++
++  prePatch = ''
++    substituteInPlace window_vector.cc --replace \
++      "insert( 0U, 1," \
++      "insert( 0U, 1U,"
++  '';
++
++  nativeBuildInputs = [
++    lzip
++  ];
++
++  buildInputs = [
++    ncurses
++  ];
++
++  meta = {
++    homepage = "https://www.gnu.org/software/moe/";
++    description = "A small, 8-bit clean editor";
++    longDescription = ''
++      GNU moe is a powerful, 8-bit clean, console text editor for ISO-8859 and
++      ASCII character encodings. It has a modeless, user-friendly interface,
++      online help, multiple windows, unlimited undo/redo capability, unlimited
++      line length, unlimited buffers, global search/replace (on all buffers at
++      once), block operations, automatic indentation, word wrapping, file name
++      completion, directory browser, duplicate removal from prompt histories,
++      delimiter matching, text conversion from/to UTF-8, romanization, etc.
++    '';
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    platforms = lib.platforms.unix;
++    mainProgram = "moe";
++  };
++})
++# TODO: a configurable, global moerc file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70421bfffb60..dec7eec4c38a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32128,8 +32128,6 @@ with pkgs;
+ 
+   mi2ly = callPackage ../applications/audio/mi2ly { };
+ 
+-  moe =  callPackage ../applications/editors/moe { };
+-
+   molsketch = libsForQt5.callPackage ../applications/editors/molsketch { };
+ 
+   multiviewer-for-f1 = callPackage ../applications/video/multiviewer-for-f1 { };

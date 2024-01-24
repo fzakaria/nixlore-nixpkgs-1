@@ -1,94 +1,55 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `-iframework` flag added to cross-compiler (gcc)
-Date: Wed, 24 Jan 2024 10:38:18 +0000
-Message-ID: <283466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lzwolf: fix the build against `gcc-13`
+Date: Wed, 24 Jan 2024 10:38:56 +0000
+Message-ID: <283467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283466
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283467
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using `nixpkgs` with the `crossSystem.config = "riscv32-linux-gnu";` option on a `aarch64-darwin` machine, the `iframework` flag is added while the cross-compiler doesn't support it.
+Without the change build fails against `gcc-13` on `master` as https://hydra.nixos.org/build/246520454:
 
-My original question on Nix's Discourse is [here](https://discourse.nixos.org/t/risc-v-cross-compilation-on-aarch64-darwin/38721)
+    In file included from /build/source/src/actor.h:40,
+                     from /build/source/src/g_blake/a_smartanim.cpp:36:
+    /build/source/src/gamemap.h:255:64: error: 'std::uint16_t' has not been declared
+      255 |                 void                    OperateConcession(std::uint16_t concession);
+          |                                                                ^~~~~~~~
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get a shell with this flake:
-```nix
-{
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/release-23.11";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
+## Description of changes
 
-  outputs = {
-    nixpkgs,
-    flake-utils,
-    ...
-  }:
-    flake-utils.lib.eachDefaultSystem (system: let
-      pkgs = import nixpkgs {inherit system;};
-      riscv64Pkgs =
-        (import nixpkgs {
-          inherit system;
-          crossSystem.config = "riscv32-linux-gnu";
-        })
-        .buildPackages;
-    in {
-      devShells.default = pkgs.mkShell {
-        buildInputs = with riscv64Pkgs; [
-          gcc
-        ];
-      };
-    });
-}
-```
-2. Try compiling something with `gcc`, here was the dummy file I used.
-```c
-#include <stdio.h>
+## Things done
 
-int i;
-int main() {
-  printf("hello");
-  return 0;
-}
-```
-```console
-$ riscv32-linux-gnu-gcc main.c
-riscv32-linux-gnu-gcc: error: unrecognized command-line option ‘-iframework’
-```
-### Expected behavior
-`gcc`'s wrapper shouldn't give it the `iframework` flag in this case. The compilation should work.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-This section is probably what caused it.
-https://github.com/NixOS/nixpkgs/blob/a33e3d607c7eb9a9146a3a356800fd27994a1445/pkgs/build-support/cc-wrapper/setup-hook.sh#L66C1-L78C2
-Maybe a better mechanism to also detect whether the target is `*-darwin` would solve this problem ?
-
-### Notify maintainers
-@risicle (There's no "maintainer" in the offending shell script, and you're last one in the commit history)
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.2.0, macOS 14.2.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.19.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283466
+GitHub: https://github.com/NixOS/nixpkgs/pull/283467
+base-commit: a33e3d607c7eb9a9146a3a356800fd27994a1445

@@ -1,27 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dune3d: init at 1.0.0
-Date: Tue, 23 Jan 2024 18:24:55 +0000
-Message-ID: <276931.rc1463769406@nixpkgs.nixlore.dev>
-In-Reply-To: <276931.rc1463196632@nixpkgs.nixlore.dev>
-References: <276931@nixpkgs.nixlore.dev> <276931.rc1463196632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] azure-cli: immutable command index & add extensions
+Date: Wed, 24 Jan 2024 09:12:48 +0000
+Message-ID: <276695.rc1464567967@nixpkgs.nixlore.dev>
+In-Reply-To: <276695.patch.aacf05daec31@nixpkgs.nixlore.dev>
+References: <276695@nixpkgs.nixlore.dev> <276695.patch.aacf05daec31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276931#discussion_r1463769406
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276695#discussion_r1464567967
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/du/dune3d/package.nix b/pkgs/by-name/du/dune3d/package.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/tools/admin/azure-cli/default.nix b/pkgs/tools/admin/azure-cli/default.nix
+> @@ -17,6 +21,47 @@ let
 > [...]
+> +        changelog = "https://github.com/Azure/azure-cli-extensions/blob/main/src/${pname}/HISTORY.rst";
+> +        license = lib.licenses.mit;
+> +      };
+> +    };
 > +
-> +  CASROOT = opencascade-occt;
+> +  extensions = import ./extensions.nix { inherit mkAzExtension; };
 > +
-> +  meta = with lib; {
-> +    description = "3D CAD application";
-> +    homepage = "https://dune3d.org";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ _0x4A6F ];
+> +  extensionDir = stdenv.mkDerivation {
 
-Thanks, you are welcome.
+I would use `stdenvNoCC` since no compilation is required here.

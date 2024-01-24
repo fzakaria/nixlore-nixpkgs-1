@@ -1,23 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: Moneydance
-Date: Wed, 24 Jan 2024 16:28:50 +0000
-Message-ID: <277931.c1908486699@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 17:09:29 +0000
+Message-ID: <277931.c1908568203@nixpkgs.nixlore.dev>
 In-Reply-To: <277931@nixpkgs.nixlore.dev>
 References: <277931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277931#issuecomment-1908486699
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277931#issuecomment-1908568203
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Excellent work packaging it! Regarding your problems, here are my 2 cents:
+Thanks very much. I was actually able to get the second problem sorted ([commit](https://github.com/lucasbergman/home-config/commit/aaef10eb0de0ac7b1eebb085f9f7b8f179f5543a))! I'll ask the Moneydance people about stable URLs (perhaps they have some in their pocket that aren't exposed publicly?), but to your point, even if this is the best we can do, it's much better than nothing.
 
-1. Moneydance doesn't have stable download URLs AFAICT. I'm going to open a ticket with them to see if they can help me with that.
-
-I don't know if there is something you can do about. The same issue can be found with other packages, like the Yandex browser where they keep only 1 deb version, so the recipe must be updated every time a new version gets pushed upstream. That is how the upstream does things and having to rely on other 3rd parties that stores multiple versions might not be secure enough for some users.
-
-2. Something about the JRE and JavaFX, explained in my rant in the commit message. That's going to be a bit more complicated. I'm hoping someone on NixOS Discourse will have some pointers.
-
-I think a good idea for this would be to create a PR (if you'd like to upstream your work), and see if the current solution is good enough.
+I'll give you a shout if/when I try to push upstream. If you want to mess with what I have in the meantime, please feel free.

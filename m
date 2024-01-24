@@ -1,46 +1,44 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-loki,promtail: 2.9.3 -> 2.9.4
-Date: Wed, 24 Jan 2024 16:43:20 +0000
-Message-ID: <283538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-loki,promtail: 2.9.3 -> 2.9.4
+Date: Wed, 24 Jan 2024 16:43:21 +0000
+Message-ID: <283538.patch.16bcff9241e6@nixpkgs.nixlore.dev>
+In-Reply-To: <283538@nixpkgs.nixlore.dev>
+References: <283538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283538/commits/16bcff9241e62aa8942d006ec631aa2b0009e7de
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 https://github.com/grafana/loki/releases/tag/v2.9.4
 
 changelog: https://github.com/grafana/loki/blob/v2.9.4/CHANGELOG.md
 
 diff: https://github.com/grafana/loki/compare/v2.9.3...v2.9.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283538
-base-commit: 5cd2baa57a9ff2d84f2615700434fa04f3067fdb
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 00f6fbe7da9f..65f8c348b13c 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -8,14 +8,14 @@
+ }:
+ 
+ buildGoModule rec {
+-  version = "2.9.3";
++  version = "2.9.4";
+   pname = "grafana-loki";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "loki";
+     rev = "v${version}";
+-    hash = "sha256-9EUlznnZczgHXUy784830FvUS6OwaFf7FmUJGeWeXP0=";
++    hash = "sha256-uT3rMvSW1eTBhXboA71QeIvuYvc017TxoGG3z3G4K4Y=";
+   };
+ 
+   vendorHash = null;

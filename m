@@ -1,49 +1,54 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "Sibi Prabakaran" <sibi@psibi.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minijinja init at 1.0.12
-Date: Wed, 24 Jan 2024 11:11:21 +0000
-Message-ID: <283478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minijinja: init at 1.0.12
+Date: Wed, 24 Jan 2024 11:11:22 +0000
+Message-ID: <283478.patch.837e599dfa28@nixpkgs.nixlore.dev>
+In-Reply-To: <283478@nixpkgs.nixlore.dev>
+References: <283478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283478/commits/837e599dfa28465431400b5797e39a1b9934b13d
 X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-minijinja-cli is a tool to process Jinja2 files.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mi/minijinja/package.nix | 29 +++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/mi/minijinja/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283478
-base-commit: 6620368452ee323f30cdebc00152cc4d49510617
+diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
+new file mode 100644
+index 000000000000..6f005cf411a6
+--- /dev/null
++++ b/pkgs/by-name/mi/minijinja/package.nix
+@@ -0,0 +1,29 @@
++{ lib, rustPlatform, fetchFromGitHub }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "minijinja";
++  version = "1.0.12";
++
++  src = fetchFromGitHub {
++    owner = "mitsuhiko";
++    repo = "minijinja";
++    rev = version;
++    hash = "sha256-v5YTPcUiCUQvTURqgKepdOjKZ5rFLr+mF7X+s5GvxdM=";
++  };
++
++  cargoHash = "sha256-OhfrlT2DZU3ahH9PKqpEK8f34J2E6zNUai3hYBPg7v4=";
++
++  # The tests relies on the presence of network connection
++  doCheck = false;
++
++  cargoBuildFlags = "--bin minijinja-cli";
++
++  meta = with lib; {
++    description = "Command Line Utility to render MiniJinja/Jinja2 templates";
++    homepage = "https://github.com/mitsuhiko/minijinja";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ psibi ];
++    changelog = "https://github.com/mitsuhiko/minijinja/blob/${version}/CHANGELOG.md";
++    mainProgram = "minijinja-cli";
++  };
++}

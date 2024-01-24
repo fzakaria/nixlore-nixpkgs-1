@@ -1,27 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] khal: override urwid
-Date: Wed, 24 Jan 2024 22:48:37 +0000
-Message-ID: <283495.rc1465635097@nixpkgs.nixlore.dev>
-In-Reply-To: <283495.patch.001dfac4c865@nixpkgs.nixlore.dev>
-References: <283495@nixpkgs.nixlore.dev> <283495.patch.001dfac4c865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] sunvox: 2.1c -> 2.1.1c
+Date: Wed, 24 Jan 2024 22:51:01 +0000
+Message-ID: <283542.r1842531771@nixpkgs.nixlore.dev>
+In-Reply-To: <283542@nixpkgs.nixlore.dev>
+References: <283542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283495#discussion_r1465635097
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283542#pullrequestreview-1842531771
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
-> @@ -6,27 +6,49 @@
-> [...]
->      hash = "sha256-yI33pB/t+UISvSbLUzmsZqBxLF6r8R3j9iPNeosKcYw=";
->    };
->  
->    nativeBuildInputs = [
->      glibcLocales
->      installShellFiles
->    ] ++ (with python3.pkgs; [
-> +    setuptools
+Approved.
 
-redundant if you also have setuptools-scm
+`src` for 2.1c is dead, and we'll start saving them to archive.org with 2.1.1c. So I think it's better to backport this and have *a* working `sunvox` on stable.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python311Packages.torchrl: init at 0.2.1
-Date: Wed, 24 Jan 2024 13:36:29 +0000
-Message-ID: <275195.rc1464924208@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 15:39:38 +0000
+Message-ID: <275195.rc1465110281@nixpkgs.nixlore.dev>
 In-Reply-To: <275195.rc1464855212@nixpkgs.nixlore.dev>
 References: <275195@nixpkgs.nixlore.dev> <275195.rc1464855212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1464924208
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275195#discussion_r1465110281
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "test_vecenvs_env"
 > +
 
-We may use `llvmpipe`? Like we are using `lavapipe` for `vulkan-cts`.
+@NickCao would you mind opening a follow-up PR or pushing to this branch? Enabling the test sounds desirable, but not strictly necessary?

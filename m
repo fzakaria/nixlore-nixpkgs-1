@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vvvvvv: 2.3.6 -> 2.4
-Date: Wed, 24 Jan 2024 20:17:34 +0000
-Message-ID: <280240.c1908852130@nixpkgs.nixlore.dev>
-In-Reply-To: <280240@nixpkgs.nixlore.dev>
-References: <280240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jdt-language-server: move to `pkgs/by-name`, set `passthru.updateScript`
+Date: Wed, 24 Jan 2024 21:30:38 +0000
+Message-ID: <280251.merged.1706131838@nixpkgs.nixlore.dev>
+In-Reply-To: <280251@nixpkgs.nixlore.dev>
+References: <280251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280240#issuecomment-1908852130
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280251
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3328
+Merged into master as 06324f03cf8f4f0b2011e1b1f294307a3048de87.

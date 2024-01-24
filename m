@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folly: 2023.02.27.00 -> 2024.01.29.00
-Date: Wed, 24 Jan 2024 22:32:32 +0000
-Message-ID: <282958.c1909021523@nixpkgs.nixlore.dev>
-In-Reply-To: <282958@nixpkgs.nixlore.dev>
-References: <282958@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: khal
+Date: Wed, 24 Jan 2024 22:33:55 +0000
+Message-ID: <282910.closed.1706135635@nixpkgs.nixlore.dev>
+In-Reply-To: <282910@nixpkgs.nixlore.dev>
+References: <282910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282958#issuecomment-1909021523
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282910
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Massive rebuild appears to be because of `folly` -> `watchman` -> `pywatchman` -> `django`
+Closed.

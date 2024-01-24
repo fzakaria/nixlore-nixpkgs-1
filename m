@@ -1,26 +1,30 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gow: init at unstable-2023-10-26
-Date: Wed, 24 Jan 2024 18:27:44 +0000
-Message-ID: <283553.rc1465377833@nixpkgs.nixlore.dev>
-In-Reply-To: <283553.patch.e9318a03a805@nixpkgs.nixlore.dev>
-References: <283553@nixpkgs.nixlore.dev> <283553.patch.e9318a03a805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yanic: init at 1.5.0
+Date: Wed, 24 Jan 2024 18:29:48 +0000
+Message-ID: <283528.rc1465382193@nixpkgs.nixlore.dev>
+In-Reply-To: <283528.patch.a83e82c4e9b0@nixpkgs.nixlore.dev>
+References: <283528@nixpkgs.nixlore.dev> <283528.patch.a83e82c4e9b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283553#discussion_r1465377833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283528#discussion_r1465382193
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gow/package.nix b/pkgs/by-name/go/gow/package.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, buildGoModule, fetchFromGitHub }:
-> +
+> diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
 > +buildGoModule rec {
-> +  pname = "gow";
-> +  version = "unstable-2023-08-26";
+> +  pname = "yanic";
+> +  version = "1.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "FreifunkBremen";
+> +    repo = "yanic";
+> +    rev = "c19c1aed1b237480895e50f0bd50e6ff3758fadd";
 
-Typo, October is the 10th month. 
+Do it on the release tag for readability
 ```suggestion
-  version = "unstable-2023-10-26";
+    rev = "v${version}";
 ```

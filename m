@@ -1,8 +1,8 @@
 From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add FSMRMP font package
-Date: Wed, 24 Jan 2024 22:23:30 +0000
-Message-ID: <277602.closed.1706135010@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 22:27:54 +0000
+Message-ID: <277602.reopened.1706135274@nixpkgs.nixlore.dev>
 In-Reply-To: <277602@nixpkgs.nixlore.dev>
 References: <277602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

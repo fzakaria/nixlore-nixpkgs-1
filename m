@@ -1,51 +1,207 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtractor: 0.9.25 -> 0.9.38
-Date: Wed, 24 Jan 2024 00:09:05 +0000
-Message-ID: <283350@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtractor: 0.9.25 -> 0.9.38
+Date: Wed, 24 Jan 2024 00:09:06 +0000
+Message-ID: <283350.patch.fbad97cf0c22@nixpkgs.nixlore.dev>
+In-Reply-To: <283350@nixpkgs.nixlore.dev>
+References: <283350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283350/commits/fbad97cf0c220a9429e6fadab97f041bcde851b7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://qtractor.org/qtractor-downloads.html#Downloads
-
-Closes #264784.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/qtractor/default.nix | 79 -------------------
+ pkgs/by-name/qt/qtractor/package.nix         | 81 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 81 insertions(+), 81 deletions(-)
+ delete mode 100644 pkgs/applications/audio/qtractor/default.nix
+ create mode 100644 pkgs/by-name/qt/qtractor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283350
-base-commit: e81467f581f3283171e58bde727a2d8aa10647b8
+diff --git a/pkgs/applications/audio/qtractor/default.nix b/pkgs/applications/audio/qtractor/default.nix
+deleted file mode 100644
+index 71d628d322e4..000000000000
+--- a/pkgs/applications/audio/qtractor/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ alsa-lib
+-, aubio
+-, cmake
+-, dssi
+-, fetchurl
+-, flac
+-, libjack2
+-, ladspaH
+-, ladspaPlugins
+-, liblo
+-, libmad
+-, libsamplerate
+-, libsndfile
+-, libtool
+-, libvorbis
+-, lilv
+-, lv2
+-, mkDerivation
+-, opusfile
+-, pkg-config
+-, qttools
+-, qtbase
+-, rubberband
+-, serd
+-, sord
+-, sratom
+-, lib
+-, suil
+-}:
+-
+-mkDerivation rec {
+-  pname = "qtractor";
+-  version = "0.9.25";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-cKXHH7rugTJ5D7MDJmr/fX6p209wyGMQvSLbv5T0KXU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    libtool
+-    pkg-config
+-    qttools
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    aubio
+-    dssi
+-    flac
+-    libjack2
+-    ladspaH
+-    ladspaPlugins
+-    liblo
+-    libmad
+-    libsamplerate
+-    libsndfile
+-    libtool
+-    libvorbis
+-    lilv
+-    lv2
+-    opusfile
+-    qtbase
+-    rubberband
+-    serd
+-    sord
+-    sratom
+-    suil
+-  ];
+-
+-  meta = with lib; {
+-    description = "Audio/MIDI multi-track sequencer";
+-    homepage = "https://qtractor.sourceforge.io";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ goibhniu ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/qt/qtractor/package.nix b/pkgs/by-name/qt/qtractor/package.nix
+new file mode 100644
+index 000000000000..a19e84467f8d
+--- /dev/null
++++ b/pkgs/by-name/qt/qtractor/package.nix
+@@ -0,0 +1,81 @@
++{ lib
++, alsa-lib
++, aubio
++, cmake
++, dssi
++, fetchurl
++, flac
++, libjack2
++, ladspaH
++, ladspaPlugins
++, liblo
++, libmad
++, libsamplerate
++, libsndfile
++, libtool
++, libvorbis
++, lilv
++, lv2
++, opusfile
++, pkg-config
++, qt6
++, rubberband
++, serd
++, stdenv
++, sord
++, sratom
++, suil
++}:
++
++stdenv.mkDerivation rec {
++  pname = "qtractor";
++  version = "0.9.38";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/qtractor/qtractor-${version}.tar.gz";
++    hash = "sha256-aAUOz9gztk9ynQYRq+mniUk++rM6Rdne9U1QM7jKPcU=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    libtool
++    pkg-config
++    qt6.qttools
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    aubio
++    dssi
++    flac
++    libjack2
++    ladspaH
++    ladspaPlugins
++    liblo
++    libmad
++    libsamplerate
++    libsndfile
++    libtool
++    libvorbis
++    lilv
++    lv2
++    opusfile
++    qt6.qtbase
++    qt6.qtsvg
++    rubberband
++    serd
++    sord
++    sratom
++    suil
++  ];
++
++  meta = with lib; {
++    description = "Audio/MIDI multi-track sequencer";
++    homepage = "https://qtractor.sourceforge.io";
++    license = licenses.gpl2Plus;
++    mainProgram = "qtractor";
++    maintainers = with maintainers; [ goibhniu ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79239e00c3e1..37ddfdf154b3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34875,8 +34875,6 @@ with pkgs;
+ 
+   qtpass = libsForQt5.callPackage ../applications/misc/qtpass { };
+ 
+-  qtractor = libsForQt5.callPackage ../applications/audio/qtractor { };
+-
+   quantomatic = callPackage ../applications/science/physics/quantomatic { };
+ 
+   quassel = libsForQt5.callPackage ../applications/networking/irc/quassel {

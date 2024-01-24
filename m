@@ -1,28 +1,28 @@
 From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fancypp: remove
-Date: Wed, 24 Jan 2024 09:08:02 +0000
-Message-ID: <283439.patch.c10bfe287635@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] semver-cpp: remove
+Date: Wed, 24 Jan 2024 09:08:03 +0000
+Message-ID: <283439.patch.0540536e0b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <283439@nixpkgs.nixlore.dev>
 References: <283439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283439/commits/c10bfe287635e31cb9dfd75daf14f5692b2f25c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283439/commits/0540536e0b9bdf306156cc6f78af50e7745eaf86
 X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/fancypp/default.nix | 31 -------------------
+ .../libraries/semver-cpp/default.nix          | 31 -------------------
  pkgs/top-level/aliases.nix                    |  1 +
  pkgs/top-level/all-packages.nix               |  2 --
  3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/libraries/fancypp/default.nix
+ delete mode 100644 pkgs/development/libraries/semver-cpp/default.nix
 
-diff --git a/pkgs/development/libraries/fancypp/default.nix b/pkgs/development/libraries/fancypp/default.nix
+diff --git a/pkgs/development/libraries/semver-cpp/default.nix b/pkgs/development/libraries/semver-cpp/default.nix
 deleted file mode 100644
-index f93ab77c63de..000000000000
---- a/pkgs/development/libraries/fancypp/default.nix
+index 966f170eaad0..000000000000
+--- a/pkgs/development/libraries/semver-cpp/default.nix
 +++ /dev/null
 @@ -1,31 +0,0 @@
 -{ lib
@@ -31,14 +31,14 @@ index f93ab77c63de..000000000000
 -}:
 -
 -stdenvNoCC.mkDerivation rec {
--  pname = "fancypp";
--  version = "unstable-2021-04-08";
+-  pname = "semver-cpp";
+-  version = "0.3.0";
 -
 -  src = fetchFromGitHub {
--    owner = "Curve";
--    repo = "fancypp";
--    rev = "ede7f712a08f7c66ff4a5590ad94a477c48850a5";
--    sha256 = "sha256-E2JsQnvrqrZFYo+xBJr7xDCoPnRQftqUjjBpZzFvIic=";
+-    owner = "Neargye";
+-    repo = "semver";
+-    rev = "v${version}";
+-    sha256 = "sha256-nRWmY/GJtSkPJIW7i7/eIr/YtfyvYhJVZBRIDXUC7xg=";
 -  };
 -
 -  # Header-only library.
@@ -50,34 +50,34 @@ index f93ab77c63de..000000000000
 -  '';
 -
 -  meta = with lib; {
--    description = "Tiny C++ Library for terminal colors and more!";
--    homepage = "https://github.com/Curve/fancypp";
+-    description = "Semantic Versioning for modern C++";
+-    homepage = "https://github.com/Neargye/semver";
 -    maintainers = with maintainers; [ aidalgol ];
 -    license = licenses.mit;
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 8b9b82cea402..40b99c7df1a5 100644
+index 40b99c7df1a5..f2adb4c80f31 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -271,6 +271,7 @@ mapAliases ({
- 
-   ### F ###
- 
-+  fancypp = throw "'fancypp' was removed because it and its dependants are unmaintained"; # Added 2024-02-14
-   faustStk = faustPhysicalModeling; # Added 2023-05-16
-   fastnlo = fastnlo-toolkit; # Added 2021-04-24
-   fastnlo_toolkit = fastnlo-toolkit; # Added 2024-01-03
+@@ -948,6 +948,7 @@ mapAliases ({
+   schildichat-desktop-wayland = schildichat-web;
+   sdlmame = throw "'sdlmame' has been renamed to/replaced by 'mame'"; # Converted to throw 2023-09-10
+   searx = throw "'searx' has been removed as it is unmaintained. Please switch to searxng"; # Added 2023-10-03
++  semver-cpp = throw "'semver-cpp' was removed because no packages in nixpkgs use it anymore"; # Added 2024-02-14
+   session-desktop-appimage = session-desktop;
+   setupcfg2nix = throw "'setupcfg2nix' has been removed. Please switch to buildPythonPackage"; # Added 2023-12-12
+   sequoia = sequoia-sq; # Added 2023-06-26
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b4d1b8461fa..f5010ad910b8 100644
+index f5010ad910b8..8870da5e9506 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -21135,8 +21135,6 @@ with pkgs;
-   factor-lang-scope = callPackage ../development/compilers/factor-lang/scope.nix { };
-   factor-lang = factor-lang-scope.interpreter;
+@@ -24938,8 +24938,6 @@ with pkgs;
  
--  fancypp = callPackage ../development/libraries/fancypp { };
+   seasocks = callPackage ../development/libraries/seasocks { };
+ 
+-  semver-cpp = callPackage ../development/libraries/semver-cpp { };
 -
-   far2l = callPackage ../applications/misc/far2l {
-     inherit (darwin.apple_sdk.frameworks) IOKit Carbon Cocoa AudioToolbox OpenGL System;
-   };
+   serd = callPackage ../development/libraries/serd { };
+ 
+   serf = callPackage ../development/libraries/serf { };

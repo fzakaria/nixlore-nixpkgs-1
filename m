@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.2.3 -> 4.2.4
-Date: Wed, 24 Jan 2024 21:28:04 +0000
-Message-ID: <283535.c1908945496@nixpkgs.nixlore.dev>
-In-Reply-To: <283535@nixpkgs.nixlore.dev>
-References: <283535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-workbench: 8.0.34 -> 8.0.36
+Date: Wed, 24 Jan 2024 21:41:00 +0000
+Message-ID: <283499.merged.1706132460@nixpkgs.nixlore.dev>
+In-Reply-To: <283499@nixpkgs.nixlore.dev>
+References: <283499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283535#issuecomment-1908945496
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283499
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #283605
+Merged into master as 27fefb2f6d6fb523a4df8ebc3f0dbf02c2027a74.

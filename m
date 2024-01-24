@@ -1,116 +1,49 @@
-From: "Ben Gamari" <ben@smart-cactus.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghc/hadrian: Respect patches
-Date: Wed, 24 Jan 2024 01:47:22 +0000
-Message-ID: <283364.patch.17cbd62a7172@nixpkgs.nixlore.dev>
-In-Reply-To: <283364@nixpkgs.nixlore.dev>
-References: <283364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aseprite.skia: unpin icu58
+Date: Wed, 24 Jan 2024 01:56:04 +0000
+Message-ID: <283365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283364/commits/17cbd62a717254999c9bc2a1368008f04a0c6360
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283365
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/common-hadrian.nix        | 6 +++++-
- .../haskell/hadrian/disable-hyperlinked-source.patch     | 4 ++--
- pkgs/development/tools/haskell/hadrian/hadrian.nix       | 9 ++++-----
- pkgs/development/tools/haskell/hadrian/make-hadrian.nix  | 3 ++-
- 4 files changed, 13 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index f4d2a279a678..5e9525049751 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -148,11 +148,15 @@
-     inherit rev;
-   })
- 
-+  # Patches applied to both GHC and Hadrian.
-+, patches ? []
-+
-   # GHC's build system hadrian built from the GHC-to-build's source tree
-   # using our bootstrap GHC.
- , hadrian ? import ../../tools/haskell/hadrian/make-hadrian.nix { inherit bootPkgs lib; } {
-     ghcSrc = ghcSrc;
-     ghcVersion = version;
-+    inherit patches;
-     userSettings = hadrianUserSettings;
-     # Disable haddock generating pretty source listings to stay under 3GB on aarch64-linux
-     enableHyperlinkedSource =
-@@ -277,7 +281,7 @@ stdenv.mkDerivation ({
-     # elimination on aarch64-darwin. (see
-     # https://github.com/NixOS/nixpkgs/issues/140774 for details).
-     ./Cabal-at-least-3.6-paths-fix-cycle-aarch64-darwin.patch
--  ];
-+  ] ++ patches;
- 
-   postPatch = ''
-     patchShebangs --build .
-diff --git a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-index 72010f85cddc..103871bb65e1 100644
---- a/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-+++ b/pkgs/development/tools/haskell/hadrian/disable-hyperlinked-source.patch
-@@ -1,7 +1,7 @@
- diff --git a/hadrian/src/Settings/Builders/Haddock.hs b/hadrian/src/Settings/Builders/Haddock.hs
- index 902b2f85e2..429a441c3b 100644
----- a/src/Settings/Builders/Haddock.hs
--+++ b/src/Settings/Builders/Haddock.hs
-+--- a/hadrian/src/Settings/Builders/Haddock.hs
-++++ b/hadrian/src/Settings/Builders/Haddock.hs
- @@ -57,7 +57,6 @@ haddockBuilderArgs = mconcat
-              , arg $ "--odir=" ++ takeDirectory output
-              , arg $ "--dump-interface=" ++ output
-diff --git a/pkgs/development/tools/haskell/hadrian/hadrian.nix b/pkgs/development/tools/haskell/hadrian/hadrian.nix
-index 1be21d6f4519..68587550419e 100644
---- a/pkgs/development/tools/haskell/hadrian/hadrian.nix
-+++ b/pkgs/development/tools/haskell/hadrian/hadrian.nix
-@@ -9,6 +9,7 @@
-   # GHC source tree to build hadrian from
- , ghcSrc
- , ghcVersion
-+, patches ? []
-   # Customization
- , userSettings ? null
- , enableHyperlinkedSource
-@@ -18,15 +19,13 @@ mkDerivation {
-   pname = "hadrian";
-   version = ghcVersion;
-   src = ghcSrc;
--  postUnpack = ''
--    sourceRoot="$sourceRoot/hadrian"
--  '';
--  patches = lib.optionals (!enableHyperlinkedSource) [
-+  patches = patches ++ lib.optionals (!enableHyperlinkedSource) [
-     ./disable-hyperlinked-source.patch
-   ];
-   # Overwrite UserSettings.hs with a provided custom one
-   postPatch = lib.optionalString (userSettings != null) ''
--    install -m644 "${writeText "UserSettings.hs" userSettings}" src/UserSettings.hs
-+    install -m644 "${writeText "UserSettings.hs" userSettings}" hadrian/src/UserSettings.hs
-+    cd hadrian
-   '';
-   configureFlags = [
-     # avoid QuickCheck dep which needs shared libs / TH
-diff --git a/pkgs/development/tools/haskell/hadrian/make-hadrian.nix b/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-index 6aa30cb9e60c..8bcc1d0d83b9 100644
---- a/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-+++ b/pkgs/development/tools/haskell/hadrian/make-hadrian.nix
-@@ -29,6 +29,7 @@
-   # These are passed on to the actual package expressions.
-   ghcSrc
- , ghcVersion
-+, patches
-   # Contents of a non-default UserSettings.hs to use when building hadrian, if any.
-   # Should be a string or null.
- , userSettings ? null
-@@ -50,7 +51,7 @@ let
- in
- 
- callPackage' ./hadrian.nix ({
--  inherit userSettings enableHyperlinkedSource;
-+  inherit userSettings enableHyperlinkedSource patches;
- } // lib.optionalAttrs (lib.versionAtLeast ghcVersion "9.9") {
-   # Starting with GHC 9.9 development, additional in tree packages are required
-   # to build hadrian. (Hackage-released conditional dependencies are handled
+No need to pin ICU to 58. In fact, MacPorts is even [building this with ICU 74.2](https://ports.macports.org/port/Aseprite/details/).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283365
+base-commit: 81301c8f56cd8c08f6600f12fd5d72df77f87c8c

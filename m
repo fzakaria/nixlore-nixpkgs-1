@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-pagetoc: 0.1.8 -> 0.1.9
-Date: Wed, 24 Jan 2024 09:58:59 +0000
-Message-ID: <283453.patch.1f72e3773f2a@nixpkgs.nixlore.dev>
-In-Reply-To: <283453@nixpkgs.nixlore.dev>
-References: <283453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.19.1 -> 0.20.0
+Date: Wed, 24 Jan 2024 10:01:25 +0000
+Message-ID: <283438.r1840972610@nixpkgs.nixlore.dev>
+In-Reply-To: <283438@nixpkgs.nixlore.dev>
+References: <283438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283453/commits/1f72e3773f2ac94270b8ee3ad67636c0198fb75e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283438#pullrequestreview-1840972610
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/mdbook-pagetoc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/mdbook-pagetoc/default.nix b/pkgs/tools/text/mdbook-pagetoc/default.nix
-index 5e9738c1c140..acfec960829a 100644
---- a/pkgs/tools/text/mdbook-pagetoc/default.nix
-+++ b/pkgs/tools/text/mdbook-pagetoc/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-pagetoc";
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "slowsage";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-yFgzgppGX3moLt7X4Xa6Cqs7v5OYJMjXKTV0sqRFL3o=";
-+    hash = "sha256-g7UaQZzIdpv4hZgEtoJ6fyPgA9yQPw3LiATwngjHnWE=";
-   };
- 
--  cargoHash = "sha256-U5KNkUXqCU3cVYOqap19aYpaTyY91kGaGxcW8oxsUxI=";
-+  cargoHash = "sha256-qSsZaXneGW6zspgy8wHFZvRyTexy6VdySleZv0ieBsI=";
- 
-   meta = with lib; {
-     description = "Table of contents for mdbook (in sidebar)";
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>

@@ -1,35 +1,65 @@
 From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add herbetom
-Date: Wed, 24 Jan 2024 15:41:41 +0000
-Message-ID: <283528.patch.aaaa1aaa767d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yanic: init at 1.5.0
+Date: Wed, 24 Jan 2024 15:41:42 +0000
+Message-ID: <283528.patch.a83e82c4e9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <283528@nixpkgs.nixlore.dev>
 References: <283528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283528/commits/aaaa1aaa767d767379e274dae38505a25b886ad6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283528/commits/a83e82c4e9b02f3686b66701915cd35ef1a5e358
 X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: h7x4 <h7x4@nani.wtf>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ya/yanic/package.nix | 39 +++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yanic/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8d1584235d84..83672f4a6f12 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7432,6 +7432,12 @@
-     githubId = 1401179;
-     name = "Guanpeng Xu";
-   };
-+  herbetom = {
-+    email = "nixos@tomherbers.de";
-+    github = "herbetom";
-+    githubId = 15121114;
-+    name = "Tom Herbers";
+diff --git a/pkgs/by-name/ya/yanic/package.nix b/pkgs/by-name/ya/yanic/package.nix
+new file mode 100644
+index 000000000000..f2cbbaa73901
+--- /dev/null
++++ b/pkgs/by-name/ya/yanic/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "yanic";
++  version = "1.5.0";
++
++  src = fetchFromGitHub {
++    owner = "FreifunkBremen";
++    repo = "yanic";
++    rev = "v${version}";
++    sha256 = "sha256-++tF6nTFIDeqWSqlBDXw/zEfl5YYa4ufzVZaUG2c8Zo=";
 +  };
-   hexa = {
-     email = "hexa@darmstadt.ccc.de";
-     matrix = "@hexa:lossy.network";
++
++  vendorHash = "sha256-D9V53/+C/+iv1U4kVrYWzJ8iD0MA1QcR8f5ifejFhLo=";
++
++  ldflags = [ "-s" "-w" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installShellCompletion --cmd yanic \
++      --bash <($out/bin/yanic completion bash) \
++      --fish <($out/bin/yanic completion fish) \
++      --zsh <($out/bin/yanic completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A tool to collect and aggregate respondd data";
++    homepage = "https://github.com/FreifunkBremen/yanic";
++    changelog = "https://github.com/FreifunkBremen/yanic/releases/tag/${src.rev}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ herbetom ];
++    mainProgram = "yanic";
++  };
++}

@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bufisk: init at 0.1.0
-Date: Wed, 24 Jan 2024 03:11:39 +0000
-Message-ID: <281052.merged.1706065899@nixpkgs.nixlore.dev>
-In-Reply-To: <281052@nixpkgs.nixlore.dev>
-References: <281052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pontos: 23.12.1 -> 24.1.2
+Date: Wed, 24 Jan 2024 11:55:26 +0000
+Message-ID: <281053.r1841202943@nixpkgs.nixlore.dev>
+In-Reply-To: <281053@nixpkgs.nixlore.dev>
+References: <281053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281052
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281053#pullrequestreview-1841202943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb9c8290e6c046d47479c721cfbb399566f5a0ba.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

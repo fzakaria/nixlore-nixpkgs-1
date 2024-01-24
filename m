@@ -1,49 +1,46 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/clevis: clairify secret creation
-Date: Wed, 24 Jan 2024 05:01:06 +0000
-Message-ID: <283396@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/clevis: clairify secret creation
+Date: Wed, 24 Jan 2024 05:01:07 +0000
+Message-ID: <283396.patch.c37de24b780b@nixpkgs.nixlore.dev>
+In-Reply-To: <283396@nixpkgs.nixlore.dev>
+References: <283396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283396/commits/c37de24b780b7a872edad483f317ad9a54c9ca8f
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I had trouble setting up clevis because of a trailing newline in the JWE using the provided examples.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/clevis.md | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283396
-base-commit: 19f815760d1785594aa5009043c7708caebffdb9
+diff --git a/nixos/modules/system/boot/clevis.md b/nixos/modules/system/boot/clevis.md
+index 91eb728a919e..dcbf55de60a8 100644
+--- a/nixos/modules/system/boot/clevis.md
++++ b/nixos/modules/system/boot/clevis.md
+@@ -14,20 +14,20 @@ JWE files have to be created through the clevis command line. 3 types of policie
+ 
+ Secrets are pinned against the presence of a TPM2 device, for example:
+ ```
+-echo hi | clevis encrypt tpm2 '{}' > hi.jwe
++echo -n hi | clevis encrypt tpm2 '{}' > hi.jwe
+ ```
+ 2) Tang policies
+ 
+ Secrets are pinned against the presence of a Tang server, for example:
+ ```
+-echo hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
++echo -n hi | clevis encrypt tang '{"url": "http://tang.local"}' > hi.jwe
+ ```
+ 
+ 3) Shamir Secret Sharing
+ 
+ Using Shamir's Secret Sharing ([sss](https://en.wikipedia.org/wiki/Shamir%27s_secret_sharing)), secrets are pinned using a combination of the two preceding policies. For example:
+ ```
+-echo hi | clevis encrypt sss \
++echo -n hi | clevis encrypt sss \
+ '{"t": 2, "pins": {"tpm2": {"pcr_ids": "0"}, "tang": {"url": "http://tang.local"}}}' \
+ > hi.jwe
+ ```

@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyxt: 3.11.0 -> 3.11.1
-Date: Wed, 24 Jan 2024 13:06:53 +0000
-Message-ID: <283470.merged.1706101613@nixpkgs.nixlore.dev>
-In-Reply-To: <283470@nixpkgs.nixlore.dev>
-References: <283470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tor-browser: 13.0.8 -> 13.0.9, mullvad-browser: 13.0.7 -> 13.0.9
+Date: Wed, 24 Jan 2024 13:07:43 +0000
+Message-ID: <283289.r1841335122@nixpkgs.nixlore.dev>
+In-Reply-To: <283289@nixpkgs.nixlore.dev>
+References: <283289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283470
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283289#pullrequestreview-1841335122
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3babb26934afc6af883b7a0eccfc79ffc9e74da7.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hpp-fcl: 2.4.0 -> 2.4.1
-Date: Wed, 24 Jan 2024 07:11:07 +0000
-Message-ID: <283413.patch.49685c5435bc@nixpkgs.nixlore.dev>
-In-Reply-To: <283413@nixpkgs.nixlore.dev>
-References: <283413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: add passthru.tests
+Date: Wed, 24 Jan 2024 07:11:43 +0000
+Message-ID: <283368.rc1464408038@nixpkgs.nixlore.dev>
+In-Reply-To: <283368.patch.a04e0bd8a84a@nixpkgs.nixlore.dev>
+References: <283368@nixpkgs.nixlore.dev> <283368.patch.a04e0bd8a84a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283413/commits/49685c5435bcc2bfd55895f9e7b6109a783c9992
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283368#discussion_r1464408038
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/hpp-fcl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+> @@ -1,4 +1,15 @@
+> [...]
+> +, iptables
+> +, shadow
+> +, procps
+> +, nixosTests
+> +}:
+>  
+>  let
+>    version = "1.58.0";
 
-diff --git a/pkgs/development/libraries/hpp-fcl/default.nix b/pkgs/development/libraries/hpp-fcl/default.nix
-index 98748de393d5..c91d3cbaac4f 100644
---- a/pkgs/development/libraries/hpp-fcl/default.nix
-+++ b/pkgs/development/libraries/hpp-fcl/default.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hpp-fcl";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "humanoid-path-planner";
-     repo = finalAttrs.pname;
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-qeAO1FV28L2nbQ/2mDeLMuWS2+FexQ1ORCtt+ztWHj0=";
-+    hash = "sha256-Suow6dvDZI0uS/CkzfkWIxYjn+i4Fbyd2EnqlxM2gMY=";
-   };
- 
-   strictDeps = true;
+We would need a rebase since 1.58.2 is merged:
+- https://github.com/NixOS/nixpkgs/pull/283357

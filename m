@@ -1,73 +1,95 @@
 From: "Philip Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] sgx-sdk: add 'phlip9' as maintainer of sgx packages
-Date: Wed, 24 Jan 2024 06:08:00 +0000
-Message-ID: <283405.patch.fd3978c1646a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] sgx-sdk: disable mtime in bundled zip file for reproducible builds
+Date: Wed, 24 Jan 2024 06:08:01 +0000
+Message-ID: <283405.patch.9dd20575b391@nixpkgs.nixlore.dev>
 In-Reply-To: <283405@nixpkgs.nixlore.dev>
 References: <283405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283405/commits/fd3978c1646aaa947ffb6377c1e6d045b613df6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283405/commits/9dd20575b3915ffddbac50f5df35024bc8449d6d
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix | 2 +-
- pkgs/os-specific/linux/sgx/psw/default.nix               | 2 +-
- pkgs/os-specific/linux/sgx/sdk/default.nix               | 2 +-
- pkgs/os-specific/linux/sgx/ssl/default.nix               | 2 +-
- 4 files changed, 4 insertions(+), 4 deletions(-)
+Context:
 
-diff --git a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-index f784020329dd..c21f8ea8a644 100644
---- a/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-+++ b/pkgs/os-specific/linux/sgx/azure-dcap-client/default.nix
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Interfaces between SGX SDKs and the Azure Attestation SGX Certification Cache";
-     homepage = "https://github.com/microsoft/azure-dcap-client";
--    maintainers = with maintainers; [ trundle veehaitch ];
-+    maintainers = with maintainers; [ phlip9 trundle veehaitch ];
-     platforms = [ "x86_64-linux" ];
-     license = [ licenses.mit ];
-   };
+The `aesm_service` binary depends on a vendored library called
+`CppMicroServices`. At build time, this lib creates and then bundles
+service resources into a zip file and then embeds this zip into the
+binary. Without changes, the `aesm_service` will be different after every
+build because the embedded zip file contents have different modified times.
+
+All credits to @haraldh for this patch <3
+---
+ pkgs/os-specific/linux/sgx/psw/default.nix    |  2 +-
+ .../sgx/sdk/cppmicroservices-no-mtime.patch   | 26 +++++++++++++++++++
+ pkgs/os-specific/linux/sgx/sdk/default.nix    |  9 +++++++
+ 3 files changed, 36 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/sgx/sdk/cppmicroservices-no-mtime.patch
+
 diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
-index ab175654de72..57bf3b095c7b 100644
+index 57bf3b095c7b..42e00071d810 100644
 --- a/pkgs/os-specific/linux/sgx/psw/default.nix
 +++ b/pkgs/os-specific/linux/sgx/psw/default.nix
-@@ -181,7 +181,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Intel SGX Architectural Enclave Service Manager";
-     homepage = "https://github.com/intel/linux-sgx";
--    maintainers = with maintainers; [ veehaitch citadelcore ];
-+    maintainers = with maintainers; [ phlip9 veehaitch citadelcore ];
-     platforms = [ "x86_64-linux" ];
-     license = with licenses; [ bsd3 ];
-   };
+@@ -14,7 +14,7 @@
+ , debug ? false
+ }:
+ stdenv.mkDerivation rec {
+-  inherit (sgx-sdk) version versionTag src;
++  inherit (sgx-sdk) patches src version versionTag;
+   pname = "sgx-psw";
+ 
+   postUnpack =
+diff --git a/pkgs/os-specific/linux/sgx/sdk/cppmicroservices-no-mtime.patch b/pkgs/os-specific/linux/sgx/sdk/cppmicroservices-no-mtime.patch
+new file mode 100644
+index 000000000000..019f58927152
+--- /dev/null
++++ b/pkgs/os-specific/linux/sgx/sdk/cppmicroservices-no-mtime.patch
+@@ -0,0 +1,26 @@
++diff --git a/external/CppMicroServices/framework/src/bundle/BundleResourceContainer.cpp b/external/CppMicroServices/framework/src/bundle/BundleResourceContainer.cpp
++index aee499e9..13fa89d4 100644
++--- a/external/CppMicroServices/framework/src/bundle/BundleResourceContainer.cpp
+++++ b/external/CppMicroServices/framework/src/bundle/BundleResourceContainer.cpp
++@@ -105,7 +105,7 @@ bool BundleResourceContainer::GetStat(int index,
++                    const_cast<mz_zip_archive*>(&m_ZipArchive), index)
++                    ? true
++                    : false;
++-    stat.modifiedTime = zipStat.m_time;
+++    stat.modifiedTime = 0;
++     stat.crc32 = zipStat.m_crc32;
++     // This will limit the size info from uint64 to uint32 on 32-bit
++     // architectures. We don't care because we assume resources > 2GB
++diff --git a/external/CppMicroServices/third_party/miniz.c b/external/CppMicroServices/third_party/miniz.c
++index 6b0ebd7a..fa2aebca 100644
++--- a/external/CppMicroServices/third_party/miniz.c
+++++ b/external/CppMicroServices/third_party/miniz.c
++@@ -170,7 +170,7 @@
++ // If MINIZ_NO_TIME is specified then the ZIP archive functions will not be able to get the current time, or
++ // get/set file times, and the C run-time funcs that get/set times won't be called.
++ // The current downside is the times written to your archives will be from 1979.
++-//#define MINIZ_NO_TIME
+++#define MINIZ_NO_TIME
++
++ // Define MINIZ_NO_ARCHIVE_APIS to disable all ZIP archive API's.
++ //#define MINIZ_NO_ARCHIVE_APIS
 diff --git a/pkgs/os-specific/linux/sgx/sdk/default.nix b/pkgs/os-specific/linux/sgx/sdk/default.nix
-index 26046219932c..2f6d0a728361 100644
+index 2f6d0a728361..67489ee3c07c 100644
 --- a/pkgs/os-specific/linux/sgx/sdk/default.nix
 +++ b/pkgs/os-specific/linux/sgx/sdk/default.nix
-@@ -279,7 +279,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Intel SGX SDK for Linux built with IPP Crypto Library";
-     homepage = "https://github.com/intel/linux-sgx";
--    maintainers = with maintainers; [ sbellem arturcygan veehaitch ];
-+    maintainers = with maintainers; [ phlip9 sbellem arturcygan veehaitch ];
-     platforms = [ "x86_64-linux" ];
-     license = with licenses; [ bsd3 ];
-   };
-diff --git a/pkgs/os-specific/linux/sgx/ssl/default.nix b/pkgs/os-specific/linux/sgx/ssl/default.nix
-index 2758080f34b8..88e9481fa035 100644
---- a/pkgs/os-specific/linux/sgx/ssl/default.nix
-+++ b/pkgs/os-specific/linux/sgx/ssl/default.nix
-@@ -74,7 +74,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Cryptographic library for Intel SGX enclave applications based on OpenSSL";
-     homepage = "https://github.com/intel/intel-sgx-ssl";
--    maintainers = with maintainers; [ trundle veehaitch ];
-+    maintainers = with maintainers; [ phlip9 trundle veehaitch ];
-     platforms = [ "x86_64-linux" ];
-     license = [ licenses.bsd3 licenses.openssl ];
-   };
+@@ -49,6 +49,15 @@ stdenv.mkDerivation rec {
+     # and applies some patches to the in-repo git submodules. This patch removes
+     # the parts that download things, since we can't do that inside the sandbox.
+     ./disable-downloads.patch
++
++    # This patch disable mtime in bundled zip file for reproducible builds.
++    #
++    # Context: The `aesm_service` binary depends on a vendored library called
++    # `CppMicroServices`. At build time, this lib creates and then bundles
++    # service resources into a zip file and then embeds this zip into the
++    # binary. Without changes, the `aesm_service` will be different after every
++    # build because the embedded zip file contents have different modified times.
++    ./cppmicroservices-no-mtime.patch
+   ];
+ 
+   postPatch = ''

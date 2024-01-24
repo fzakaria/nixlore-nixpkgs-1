@@ -1,52 +1,40 @@
-From: "Wanten" <WantenMN@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fcitx5-custom-pinyin-dictionary: init at 20240101
-Date: Wed, 24 Jan 2024 11:17:14 +0000
-Message-ID: <283481.patch.36846fb098d7@nixpkgs.nixlore.dev>
-In-Reply-To: <283481@nixpkgs.nixlore.dev>
-References: <283481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.linien-common: fix build by using rpyc4
+Date: Wed, 24 Jan 2024 11:17:33 +0000
+Message-ID: <283482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283481/commits/36846fb098d77b7618216d8bc86492dd3b35b614
-X-GitHub-Login: WantenMN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283482
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../package.nix                               | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/fc/fcitx5-custom-pinyin-dictionary/package.nix
+###### Motivation for this change
 
-diff --git a/pkgs/by-name/fc/fcitx5-custom-pinyin-dictionary/package.nix b/pkgs/by-name/fc/fcitx5-custom-pinyin-dictionary/package.nix
-new file mode 100644
-index 000000000000..bbdcd7f2c7af
---- /dev/null
-+++ b/pkgs/by-name/fc/fcitx5-custom-pinyin-dictionary/package.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchurl, stdenv }:
-+
-+stdenv.mkDerivation {
-+  pname = "fcitx5-custom-pinyin-dictionary";
-+  version = "20240101";
-+
-+  src = fetchurl {
-+    url = "https://github.com/wuhgit/CustomPinyinDictionary/releases/download/assets/CustomPinyinDictionary_Fcitx_20240101.tar.gz";
-+    hash = "sha256-8rgPHf4JvndWVUbSoOxMZAHrjRmzdGRJciplXnPCw3M=";
-+  };
-+
-+  unpackPhase = ''
-+    tar -xf $src
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fcitx5/pinyin/dictionaries/
-+    cp CustomPinyinDictionary_Fcitx.dict $out/share/fcitx5/pinyin/dictionaries/
-+  '';
-+
-+  meta = with lib; {
-+    description = "Custom Pinyin Dictionary for Fcitx. Please log out or reboot to apply the dictionary changes.";
-+    homepage = " https://github.com/wuhgit/CustomPinyinDictionary ";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ Wanten ];
-+  };
-+}
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283482
+base-commit: cf792a51c8e0ea815c5734fef8734648d1d2d1e1

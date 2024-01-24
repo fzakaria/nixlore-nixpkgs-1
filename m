@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mgba: 0.10.2 -> 0.10.3
-Date: Wed, 24 Jan 2024 03:42:55 +0000
-Message-ID: <282463.c1907303247@nixpkgs.nixlore.dev>
-In-Reply-To: <282463@nixpkgs.nixlore.dev>
-References: <282463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bullshit: init at 0-unstable-2018-05-28
+Date: Wed, 24 Jan 2024 03:44:13 +0000
+Message-ID: <282418.rc1464260792@nixpkgs.nixlore.dev>
+In-Reply-To: <282418.rc1461126556@nixpkgs.nixlore.dev>
+References: <282418@nixpkgs.nixlore.dev> <282418.rc1461126556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282463#issuecomment-1907303247
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282418#discussion_r1464260792
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bu/bullshit/package.nix b/pkgs/by-name/bu/bullshit/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  fixupPhase = ''
+> +    runHook preFixup
+> +    patchShebangs $out/bin/bullshit
+> +    substituteInPlace $out/bin/bullshit \
+> +        --replace /usr/lib/bullshit $out/share/wordlists/bullshit.txt \
+> +        --replace awk '${gawk}/bin/awk'
+> +    runHook postFixup
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3325
+Was this merged?

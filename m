@@ -1,16 +1,24 @@
 From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
-Date: Wed, 24 Jan 2024 10:19:58 +0000
-Message-ID: <278605.c1907830114@nixpkgs.nixlore.dev>
-In-Reply-To: <278605@nixpkgs.nixlore.dev>
-References: <278605@nixpkgs.nixlore.dev>
+Date: Wed, 24 Jan 2024 10:21:31 +0000
+Message-ID: <278605.rc1464685549@nixpkgs.nixlore.dev>
+In-Reply-To: <278605.patch.3ff38271a9ca@nixpkgs.nixlore.dev>
+References: <278605@nixpkgs.nixlore.dev> <278605.patch.3ff38271a9ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#issuecomment-1907830114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#discussion_r1464685549
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The game shortcuts created by Ryujinx point to `Ryujinx.sh`. Meaning that they don't work.
-Should probably just install https://github.com/Ryujinx/Ryujinx/blob/master/distribution/linux/Ryujinx.sh.
+> diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
+> @@ -113,7 +113,7 @@ buildDotnetModule rec {
+>      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+>  
+>      substituteInPlace $out/share/applications/Ryujinx.desktop \
+> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
+> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx %f"
+
+(After installing Ryujinx.sh)
+Is there any point in keeping the `substituteInPlace`?

@@ -1,60 +1,136 @@
-From: "Claudio Bley" <claudio.bley@gmail.com>
+From: "Claudio" <claudio.bley@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] bazel_6: Skip building the execlog parser on darwin
-Date: Wed, 24 Jan 2024 11:15:15 +0000
-Message-ID: <283480.patch.bccdc6751f9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] bazel_6: Add patch for system sleep on Darwin
+Date: Wed, 24 Jan 2024 11:15:16 +0000
+Message-ID: <283480.patch.bb8574ddb813@nixpkgs.nixlore.dev>
 In-Reply-To: <283480@nixpkgs.nixlore.dev>
 References: <283480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480/commits/bccdc6751f9cbb7817721059757b560e0dfa3ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283480/commits/bb8574ddb8133749379974353b7584fed5109c2b
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails with:
-```
-       > ERROR: /private/var/tmp/_bazel__nixbld1/e8e960336b6dc72b41250252f59936ca/external/remote_java_tools/java_tools/zlib/BUILD.bazel:18:11: Compiling java_tools/zlib/uncompr.c [for tool] failed: The include path '/nix/store/z0nnwdh4p692yvf3qgwgj3bn78w99q6y-python3-3.11.6/include' references a path outside of the execution root.
-       > ERROR: /private/var/tmp/_bazel__nixbld1/e8e960336b6dc72b41250252f59936ca/external/remote_java_tools/java_tools/zlib/BUILD.bazel:18:11: Compiling java_tools/zlib/zutil.c [for tool] failed: The include path '/nix/store/z0nnwdh4p692yvf3qgwgj3bn78w99q6y-python3-3.11.6/include' references a path outside of the execution root.
-       > Target //src/tools/execlog:parser_deploy.jar failed to build
-```
----
- .../tools/build-managers/bazel/bazel_6/default.nix    | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+This re-uses the same patch as bazel_7 which indeed is also necessary here, since
+otherwise building bazel_6 failed with
 
+```
+FATAL: CHECK failed: (success) == (0):
+```
+
+at https://github.com/bazelbuild/bazel/blob/d839db66ee86bc906a9789e99d11e0b85aba20be/src/main/native/darwin/sleep_prevention_jni.cc#L39
+---
+ .../bazel/bazel_6/darwin_sleep.patch          | 56 +++++++++++++++++++
+ .../build-managers/bazel/bazel_6/default.nix  | 21 +++++++
+ .../build-managers/bazel/bazel_7/default.nix  |  2 +-
+ 3 files changed, 78 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/build-managers/bazel/bazel_6/darwin_sleep.patch
+
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/darwin_sleep.patch b/pkgs/development/tools/build-managers/bazel/bazel_6/darwin_sleep.patch
+new file mode 100644
+index 000000000000..731ede89388a
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/darwin_sleep.patch
+@@ -0,0 +1,56 @@
++diff --git a/src/main/native/darwin/sleep_prevention_jni.cc b/src/main/native/darwin/sleep_prevention_jni.cc
++index 67c35b201e..e50a58320e 100644
++--- a/src/main/native/darwin/sleep_prevention_jni.cc
+++++ b/src/main/native/darwin/sleep_prevention_jni.cc
++@@ -33,31 +33,13 @@ static int g_sleep_state_stack = 0;
++ static IOPMAssertionID g_sleep_state_assertion = kIOPMNullAssertionID;
++ 
++ int portable_push_disable_sleep() {
++-  std::lock_guard<std::mutex> lock(g_sleep_state_mutex);
++-  BAZEL_CHECK_GE(g_sleep_state_stack, 0);
++-  if (g_sleep_state_stack == 0) {
++-    BAZEL_CHECK_EQ(g_sleep_state_assertion, kIOPMNullAssertionID);
++-    CFStringRef reasonForActivity = CFSTR("build.bazel");
++-    IOReturn success = IOPMAssertionCreateWithName(
++-        kIOPMAssertionTypeNoIdleSleep, kIOPMAssertionLevelOn, reasonForActivity,
++-        &g_sleep_state_assertion);
++-    BAZEL_CHECK_EQ(success, kIOReturnSuccess);
++-  }
++-  g_sleep_state_stack += 1;
++-  return 0;
+++  // Unreliable, disable for now
+++  return -1;
++ }
++ 
++ int portable_pop_disable_sleep() {
++-  std::lock_guard<std::mutex> lock(g_sleep_state_mutex);
++-  BAZEL_CHECK_GT(g_sleep_state_stack, 0);
++-  g_sleep_state_stack -= 1;
++-  if (g_sleep_state_stack == 0) {
++-    BAZEL_CHECK_NE(g_sleep_state_assertion, kIOPMNullAssertionID);
++-    IOReturn success = IOPMAssertionRelease(g_sleep_state_assertion);
++-    BAZEL_CHECK_EQ(success, kIOReturnSuccess);
++-    g_sleep_state_assertion = kIOPMNullAssertionID;
++-  }
++-  return 0;
+++  // Unreliable, disable for now
+++  return -1;
++ }
++ 
++ }  // namespace blaze_jni
++diff --git a/src/main/native/darwin/system_suspension_monitor_jni.cc b/src/main/native/darwin/system_suspension_monitor_jni.cc
++index 3483aa7935..51782986ec 100644
++--- a/src/main/native/darwin/system_suspension_monitor_jni.cc
+++++ b/src/main/native/darwin/system_suspension_monitor_jni.cc
++@@ -83,10 +83,7 @@ void portable_start_suspend_monitoring() {
++     // Register to receive system sleep notifications.
++     // Testing needs to be done manually. Use the logging to verify
++     // that sleeps are being caught here.
++-    suspend_state.connect_port = IORegisterForSystemPower(
++-        &suspend_state, &notifyPortRef, SleepCallBack, &notifierObject);
++-    BAZEL_CHECK_NE(suspend_state.connect_port, MACH_PORT_NULL);
++-    IONotificationPortSetDispatchQueue(notifyPortRef, queue);
+++    // XXX: Unreliable, disable for now
++ 
++     // Register to deal with SIGCONT.
++     // We register for SIGCONT because we can't catch SIGSTOP.
 diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-index 7de1ee8e072f..f8e68deb99f4 100644
+index f8e68deb99f4..f73316b1582f 100644
 --- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
 +++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
-@@ -593,7 +593,10 @@ stdenv.mkDerivation rec {
-     ${python3}/bin/python3 ./bazel_src/scripts/generate_fish_completion.py \
-         --bazel=./bazel_src/output/bazel \
-         --output=./bazel_src/output/bazel-complete.fish
--
-+  '' +
-+  # disable execlog parser on darwin, since it fails to build
-+  # see https://github.com/NixOS/nixpkgs/pull/273774#issuecomment-1865322055
-+  lib.optionalString (!stdenv.isDarwin) ''
-     # need to change directory for bazel to find the workspace
-     cd ./bazel_src
-     # build execlog tooling
-@@ -617,6 +620,10 @@ stdenv.mkDerivation rec {
-     wrapProgram $out/bin/bazel $wrapperfile --suffix PATH : ${defaultShellPath}
-     mv ./bazel_src/output/bazel $out/bin/bazel-${version}-${system}-${arch}
+@@ -205,6 +205,27 @@ stdenv.mkDerivation rec {
+     # the prebuilt one does not work in nix world.
+     ./java_toolchain.patch
  
-+  '' +
-+  # disable execlog parser on darwin, since it fails to build
-+  # see https://github.com/NixOS/nixpkgs/pull/273774#issuecomment-1865322055
-+  (lib.optionalString (!stdenv.isDarwin) ''
-     mkdir $out/share
-     cp ./bazel_src/bazel-bin/src/tools/execlog/parser_deploy.jar $out/share/parser_deploy.jar
-     cat <<EOF > $out/bin/bazel-execlog
-@@ -624,7 +631,7 @@ stdenv.mkDerivation rec {
-     ${runJdk}/bin/java -jar $out/share/parser_deploy.jar \$@
-     EOF
-     chmod +x $out/bin/bazel-execlog
--
-+  '') + ''
-     # shell completion files
-     installShellCompletion --bash \
-       --name bazel.bash \
++    # Bazel integrates with apple IOKit to inhibit and track system sleep.
++    # Inside the darwin sandbox, these API calls are blocked, and bazel
++    # crashes. It seems possible to allow these APIs inside the sandbox, but it
++    # feels simpler to patch bazel not to use it at all. So our bazel is
++    # incapable of preventing system sleep, which is a small price to pay to
++    # guarantee that it will always run in any nix context.
++    #
++    # See also ./bazel_darwin_sandbox.patch in bazel_5. That patch uses
++    # NIX_BUILD_TOP env var to conditionnally disable sleep features inside the
++    # sandbox.
++    #
++    # If you want to investigate the sandbox profile path,
++    # IORegisterForSystemPower can be allowed with
++    #
++    #     propagatedSandboxProfile = ''
++    #       (allow iokit-open (iokit-user-client-class "RootDomainUserClient"))
++    #     '';
++    #
++    # I do not know yet how to allow IOPMAssertion{CreateWithName,Release}
++    ./darwin_sleep.patch
++
+     # On Darwin, the last argument to gcc is coming up as an empty string. i.e: ''
+     # This is breaking the build of any C target. This patch removes the last
+     # argument if it's found to be an empty string.
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+index 92f4a52e028a..b7e65bae466a 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+@@ -213,7 +213,7 @@ stdenv.mkDerivation rec {
+     #
+     # See also ./bazel_darwin_sandbox.patch in bazel_5. That patch uses
+     # NIX_BUILD_TOP env var to conditionnally disable sleep features inside the
+-    # sandbox. Oddly, bazel_6 does not need that patch :-/.
++    # sandbox.
+     #
+     # If you want to investigate the sandbox profile path,
+     # IORegisterForSystemPower can be allowed with

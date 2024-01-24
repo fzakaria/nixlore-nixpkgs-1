@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngtcp2-gnutls: 1.1.0 -> 1.2.0
-Date: Wed, 24 Jan 2024 09:46:56 +0000
-Message-ID: <282556.merged.1706089616@nixpkgs.nixlore.dev>
-In-Reply-To: <282556@nixpkgs.nixlore.dev>
-References: <282556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcsx2: 1.7.5474 -> 1.7.5497
+Date: Wed, 24 Jan 2024 10:04:38 +0000
+Message-ID: <282953.c1907803134@nixpkgs.nixlore.dev>
+In-Reply-To: <282953@nixpkgs.nixlore.dev>
+References: <282953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282556
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282953#issuecomment-1907803134
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 966566a9f3e739351b8fa0f7996e49a280a31968.
+Result of `nixpkgs-review pr 282953` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pcsx2

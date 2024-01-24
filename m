@@ -1,57 +1,65 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hedgedoc: fix executing any of the management clis, remove heroku bin
-Date: Wed, 24 Jan 2024 12:38:29 +0000
-Message-ID: <283501.patch.26316368cbf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hedgedoc: move files to share/hedeodc in the package
+Date: Wed, 24 Jan 2024 12:38:30 +0000
+Message-ID: <283501.patch.e91a7b7a4e95@nixpkgs.nixlore.dev>
 In-Reply-To: <283501@nixpkgs.nixlore.dev>
 References: <283501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283501/commits/26316368cbf79bebbd74094d2bdb3b2d96e73937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283501/commits/e91a7b7a4e9513f4a2741b1a38c52fb81d4c9415
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as we don't need that
 ---
- nixos/modules/services/web-apps/hedgedoc.nix | 2 +-
- pkgs/servers/web-apps/hedgedoc/default.nix   | 6 ++++++
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/hedgedoc.nix |  6 +++---
+ pkgs/servers/web-apps/hedgedoc/default.nix   | 11 ++++++-----
+ 2 files changed, 9 insertions(+), 8 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-index adcfe80a7332..cd7c6100b7e7 100644
+index cd7c6100b7e7..8b17c6cbc3be 100644
 --- a/nixos/modules/services/web-apps/hedgedoc.nix
 +++ b/nixos/modules/services/web-apps/hedgedoc.nix
-@@ -263,7 +263,7 @@ in
-         Group = name;
+@@ -236,9 +236,9 @@ in
+     };
  
-         Restart = "always";
--        ExecStart = "${cfg.package}/bin/hedgedoc";
-+        ExecStart = lib.getExe cfg.package;
-         RuntimeDirectory = [ name ];
-         StateDirectory = [ name ];
-         WorkingDirectory = "/run/${name}";
+     services.hedgedoc.settings = {
+-      defaultNotePath = lib.mkDefault "${cfg.package}/public/default.md";
+-      docsPath = lib.mkDefault "${cfg.package}/public/docs";
+-      viewPath = lib.mkDefault "${cfg.package}/public/views";
++      defaultNotePath = lib.mkDefault "${cfg.package}/share/hedgedoc/public/default.md";
++      docsPath = lib.mkDefault "${cfg.package}/share/hedgedoc/public/docs";
++      viewPath = lib.mkDefault "${cfg.package}/share/hedgedoc/public/views";
+     };
+ 
+     systemd.services.hedgedoc = {
 diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-index 0f2073f24a6f..8768d04efe24 100644
+index 8768d04efe24..8191ec59075f 100644
 --- a/pkgs/servers/web-apps/hedgedoc/default.nix
 +++ b/pkgs/servers/web-apps/hedgedoc/default.nix
-@@ -75,6 +75,7 @@ in stdenv.mkDerivation {
-     yarn --immutable-cache
-     yarn run build
+@@ -84,18 +84,19 @@ in stdenv.mkDerivation {
+   installPhase = ''
+     runHook preInstall
  
-+    rm bin/heroku
-     patchShebangs bin/*
+-    mkdir -p $out
+-    cp -R {app.js,bin,lib,locales,node_modules,package.json,public} $out
++    mkdir -p $out/share/hedgedoc
++    cp -r bin $out
++    cp -r {app.js,lib,locales,node_modules,package.json,public} $out/share/hedgedoc
  
-     runHook postBuild
-@@ -86,6 +87,11 @@ in stdenv.mkDerivation {
-     mkdir -p $out
-     cp -R {app.js,bin,lib,locales,node_modules,package.json,public} $out
- 
-+    for bin in $out/bin/*; do
-+      wrapProgram $bin \
-+        --set NODE_ENV production \
-+        --set NODE_PATH "$out/lib/node_modules"
-+    done
+     for bin in $out/bin/*; do
+       wrapProgram $bin \
+         --set NODE_ENV production \
+-        --set NODE_PATH "$out/lib/node_modules"
++        --set NODE_PATH "$out/share/hedgedoc/lib/node_modules"
+     done
      makeWrapper ${nodejs}/bin/node $out/bin/hedgedoc \
-       --add-flags $out/app.js \
+-      --add-flags $out/app.js \
++      --add-flags $out/share/hedgedoc/app.js \
        --set NODE_ENV production \
+-      --set NODE_PATH "$out/lib/node_modules"
++      --set NODE_PATH "$out/share/hedgedoc/lib/node_modules"
+ 
+     runHook postInstall
+   '';

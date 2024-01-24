@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-roborock: 0.39.0 -> 0.39.1
-Date: Wed, 24 Jan 2024 22:08:08 +0000
-Message-ID: <283586.c1908995063@nixpkgs.nixlore.dev>
-In-Reply-To: <283586@nixpkgs.nixlore.dev>
-References: <283586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.volar: add meta.mainProgram
+Date: Wed, 24 Jan 2024 22:14:42 +0000
+Message-ID: <283569.c1909002385@nixpkgs.nixlore.dev>
+In-Reply-To: <283569@nixpkgs.nixlore.dev>
+References: <283569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283586#issuecomment-1908995063
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283569#issuecomment-1909002385
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> the file is generated (look at the first line) so your change will disappear during the next generation. I think you want to modify pkgs/development/node-packages/overrides.nix instead
 
-  2 packages built:
-
-- python311Packages.python-roborock
-- python311Packages.python-roborock.dist
+That makes more sense, I pushed a change to edit the overrides file instead.

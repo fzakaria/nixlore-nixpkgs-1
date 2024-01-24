@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 2.24.0 -> 2.24.1
-Date: Wed, 24 Jan 2024 15:10:11 +0000
-Message-ID: <283419.merged.1706109011@nixpkgs.nixlore.dev>
-In-Reply-To: <283419@nixpkgs.nixlore.dev>
-References: <283419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btop: enable nvidia gpu support
+Date: Wed, 24 Jan 2024 15:10:58 +0000
+Message-ID: <283509.c1908328645@nixpkgs.nixlore.dev>
+In-Reply-To: <283509@nixpkgs.nixlore.dev>
+References: <283509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283419
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283509#issuecomment-1908328645
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93350bde364a51b661df48cf9581c10e75abcc2d.
+Result of `nixpkgs-review pr 283509 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; cudaCapabilities = [ "8.6" ]; cudaEnableForwardCompat = false; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

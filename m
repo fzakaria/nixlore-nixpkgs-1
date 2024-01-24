@@ -1,50 +1,89 @@
-From: "ymstnt" <ymstnt@users.noreply.github.com>
+From: "YMSTNT" <21342713+YMSTNT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fcast-receiver: init at 1.0.14; nixos/fcast-receiver: init module
-Date: Wed, 24 Jan 2024 14:17:09 +0000
-Message-ID: <283513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fcast-receiver: init at 1.0.14
+Date: Wed, 24 Jan 2024 14:17:10 +0000
+Message-ID: <283513.patch.642a1dd450a2@nixpkgs.nixlore.dev>
+In-Reply-To: <283513@nixpkgs.nixlore.dev>
+References: <283513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283513/commits/642a1dd450a241a8a9a12c1740ee0aadb76c034e
 X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- [FCast Receiver](https://gitlab.futo.org/videostreaming/fcast/-/tree/master/receivers/electron) is a receiver application for an open-source media streaming protocol, [FCast](https://fcast.org/), which is an alternative to Chromecast and AirPlay.
-- The program requires port `46899` open in the firewall to function correctly, so I've created a module that has an `openFirewall` option that opens the port for the user.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fc/fcast-receiver/package.nix | 64 ++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/fc/fcast-receiver/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283513
-base-commit: a82470b511a98653c21691c474105f1e08c21588
+diff --git a/pkgs/by-name/fc/fcast-receiver/package.nix b/pkgs/by-name/fc/fcast-receiver/package.nix
+new file mode 100644
+index 000000000000..9aa649d34f8c
+--- /dev/null
++++ b/pkgs/by-name/fc/fcast-receiver/package.nix
+@@ -0,0 +1,64 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitLab
++, makeDesktopItem
++, copyDesktopItems
++, makeWrapper
++, electron
++}:
++
++buildNpmPackage rec {
++  pname = "fcast-receiver";
++  version = "1.0.14";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.futo.org";
++    owner = "videostreaming";
++    repo = "fcast";
++    rev = "c7a1cb27c470870df50dbf0de00a133061298d46";
++    hash = "sha256-9xF1DZ2wt6zMoUQywmvnNN3Z8m4GhOFJElENhozF9c8=";
++  };
++
++  sourceRoot = "${src.name}/receivers/electron";
++
++  makeCacheWritable = true;
++
++  npmDepsHash = "sha256-gpbFZ8rKYR/GUY1l4eH5io/lz6FpJLUTl5h8q3haxvw=";
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      desktopName = "FCast Receiver";
++      genericName = "Media Streaming Receiver";
++      exec = "fcast-receiver";
++      icon = "fcast-receiver";
++      comment = "FCast Receiver, an open-source media streaming receiver";
++    })
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  postInstall = ''
++    install -Dm644 $out/lib/node_modules/fcast-receiver/app.png $out/share/pixmaps/fcast-receiver.png
++
++    makeWrapper ${electron}/bin/electron $out/bin/fcast-receiver \
++      --add-flags $out/lib/node_modules/fcast-receiver/dist/bundle.js
++  '';
++
++  meta = with lib; {
++    description = "FCast Receiver, an open-source media streaming receiver";
++    longDescription = ''
++      FCast Receiver is a receiver for an open-source media streaming protocol, FCast, an alternative to Chromecast and AirPlay.
++    '';
++    homepage = "https://fcast.org/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ ymstnt ];
++    mainProgram = "fcast-receiver";
++    platforms = platforms.linux;
++  };
++}

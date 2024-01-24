@@ -1,15 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "dbrgn" <dbrgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_paraview_5.11.1_=E2=86=92_5.11.2?=
-Date: Wed, 24 Jan 2024 10:24:01 +0000
-Message-ID: <282992.closed.1706091841@nixpkgs.nixlore.dev>
-In-Reply-To: <282992@nixpkgs.nixlore.dev>
-References: <282992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] galerio: init at 1.2.0
+Date: Wed, 24 Jan 2024 11:09:33 +0000
+Message-ID: <283030.c1907914055@nixpkgs.nixlore.dev>
+In-Reply-To: <283030@nixpkgs.nixlore.dev>
+References: <283030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282992
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283030#issuecomment-1907914055
+X-GitHub-Login: dbrgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@h7x4 Good point about the PGP signature. Both commits are now signed. (Note that the fingerprint refers to the primary key, not the subkey.)

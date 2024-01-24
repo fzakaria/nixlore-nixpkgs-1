@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] staging: bluez: fix build by adding pygments
-Date: Tue, 23 Jan 2024 23:44:58 +0000
-Message-ID: <283018.merged.1706053498@nixpkgs.nixlore.dev>
-In-Reply-To: <283018@nixpkgs.nixlore.dev>
-References: <283018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.borb: 2.1.20 -> 2.1.21
+Date: Wed, 24 Jan 2024 00:33:49 +0000
+Message-ID: <283043.merged.1706056429@nixpkgs.nixlore.dev>
+In-Reply-To: <283043@nixpkgs.nixlore.dev>
+References: <283043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283018
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283043
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9dfb5091e1e414e329e8c0455c150d4a82b8bf34.
+Merged into master as 8a89cc63e54cbe7a9d022b84d07b94bed193714d.

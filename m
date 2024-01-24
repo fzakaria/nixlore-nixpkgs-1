@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lune: 0.7.11 -> 0.8.0
-Date: Wed, 24 Jan 2024 16:15:03 +0000
-Message-ID: <281019.merged.1706112903@nixpkgs.nixlore.dev>
-In-Reply-To: <281019@nixpkgs.nixlore.dev>
-References: <281019@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph
+Date: Wed, 24 Jan 2024 17:39:30 +0000
+Message-ID: <281027.closed.1706117970@nixpkgs.nixlore.dev>
+In-Reply-To: <281027@nixpkgs.nixlore.dev>
+References: <281027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281019
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281027
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cd2baa57a9ff2d84f2615700434fa04f3067fdb.
+Closed.

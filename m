@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bullshit: init at 0-unstable-2018-05-28
-Date: Wed, 24 Jan 2024 14:22:44 +0000
-Message-ID: <282418.rc1464987639@nixpkgs.nixlore.dev>
-In-Reply-To: <282418.rc1461126556@nixpkgs.nixlore.dev>
-References: <282418@nixpkgs.nixlore.dev> <282418.rc1461126556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] collision: 3.6.0 -> 3.8.0
+Date: Wed, 24 Jan 2024 15:06:30 +0000
+Message-ID: <282286.c1908319585@nixpkgs.nixlore.dev>
+In-Reply-To: <282286@nixpkgs.nixlore.dev>
+References: <282286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282418#discussion_r1464987639
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282286#issuecomment-1908319585
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bullshit/package.nix b/pkgs/by-name/bu/bullshit/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  fixupPhase = ''
-> +    runHook preFixup
-> +    patchShebangs $out/bin/bullshit
-> +    substituteInPlace $out/bin/bullshit \
-> +        --replace /usr/lib/bullshit $out/share/wordlists/bullshit.txt \
-> +        --replace awk '${gawk}/bin/awk'
-> +    runHook postFixup
-> +  '';
-
-I do not think it was. But I don't get why you'd want to move it to the patch phase. All of these seem like fixups to me?
+Released 3.7.1, it should now have fixed the issues! Please make blake.cr a regular shard again. At compile time it only requires a C compiler to be available for blake3c. It should also build the correct target for aarch64 automatically

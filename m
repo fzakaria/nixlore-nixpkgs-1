@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mysql-workbench: 8.0.34 -> 8.0.36
-Date: Wed, 24 Jan 2024 12:25:50 +0000
-Message-ID: <283499.patch.a64fba242ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <283499@nixpkgs.nixlore.dev>
-References: <283499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.linien-common: fix build by using rpyc4
+Date: Wed, 24 Jan 2024 12:26:47 +0000
+Message-ID: <283482.c1908028414@nixpkgs.nixlore.dev>
+In-Reply-To: <283482@nixpkgs.nixlore.dev>
+References: <283482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283499/commits/a64fba242ea1712800dc3b95f58c507ff1eca6aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283482#issuecomment-1908028414
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/mysql-workbench/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 283482` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/mysql-workbench/default.nix b/pkgs/applications/misc/mysql-workbench/default.nix
-index 6b5933b3ebd0..feda79ed8846 100644
---- a/pkgs/applications/misc/mysql-workbench/default.nix
-+++ b/pkgs/applications/misc/mysql-workbench/default.nix
-@@ -48,11 +48,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-workbench";
--  version = "8.0.34";
-+  version = "8.0.36";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-ub/D6HRtXOvX+lai71t1UjMmMzBsz5ljCrJCuf9aq7U=";
-+    hash = "sha256-Y02KZrbCd3SRBYpgq6gYfpR+TEmg566D3zEvpwcUY3w=";
-   };
- 
-   patches = [
+  2 packages marked as broken and skipped:
+
+- python312Packages.linien-client
+- python312Packages.linien-client.dist
+
+  4 packages failed to build:
+
+- python312Packages.linien-common
+- python312Packages.linien-common.dist
+- python312Packages.rpyc4
+- python312Packages.rpyc4.dist
+
+  8 packages built:
+
+- linien-gui
+- linien-gui.dist
+- python311Packages.linien-client
+- python311Packages.linien-client.dist
+- python311Packages.linien-common
+- python311Packages.linien-common.dist
+- python311Packages.rpyc4
+- python311Packages.rpyc4.dist

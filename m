@@ -1,54 +1,53 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pranavsetpal" <pranavsetpal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] string-machine: fix build against `gcc-13`
-Date: Wed, 24 Jan 2024 22:20:59 +0000
-Message-ID: <283619.patch.36c15164ab5a@nixpkgs.nixlore.dev>
-In-Reply-To: <283619@nixpkgs.nixlore.dev>
-References: <283619@nixpkgs.nixlore.dev>
+Subject: sage(math): cannot install optional packages
+Date: Wed, 24 Jan 2024 22:22:25 +0000
+Message-ID: <283620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283619/commits/36c15164ab5ac933ac4a1bea61a4073fb330489d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283620
+X-GitHub-Login: pranavsetpal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the build fails as
-https://hydra.nixos.org/build/246390341:
+### Describe the bug
+Running `sage -i <name_of_package>` normally installs an optional package (https://doc.sagemath.org/html/en/reference/spkg/#optional-packages), but it returns
+```
+Error: unknown option: -i
+```instead.
 
-    sources/ui/Color.h:4:5: error: 'uint8_t' does not name a type
-        4 |     uint8_t r, g, b, a;
-          |     ^~~~~~~
-    sources/ui/Color.h:1:1: note: 'uint8_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
-      +++ |+#include <cstdint>
-        1 | #pragma once
+### Steps To Reproduce
+1. Install Sage
+2. Run `sage -i`
+
+### Expected behavior
+The optional package should install.
+
+### Additional context
+I'm currently running sage 10.2 from master, but the same thing happened on sage 10.0 as well. I looked through `nixpkgs/.../sage` and didn't find any explicit code to remove this functionality, so I'm a little confused why it's not available.
+Ideally this behavior should be declarative, either how `nvim-treesitter` packages can be installed with `nvim-treesitter.withPlugins`, or via nixos options or package overrides. (This might be considered a feature request, but seeing as I found no explicit mention to not include it, I've set this as a bug right now)
+
+### Notify maintainers
+@timokau @7c6f434c @omasanori @collares
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
- pkgs/applications/audio/string-machine/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/string-machine/default.nix b/pkgs/applications/audio/string-machine/default.nix
-index 312cf1db5bac..d679202343d5 100644
---- a/pkgs/applications/audio/string-machine/default.nix
-+++ b/pkgs/applications/audio/string-machine/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, boost, cairo, libGL, lv2, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, boost, cairo, libGL, lv2, pkg-config }:
- 
- stdenv.mkDerivation rec {
-   pname = "string-machine";
-@@ -12,6 +12,16 @@ stdenv.mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # gcc-13 compatibility fix:
-+    #   https://github.com/jpcima/string-machine/pull/36
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url = "https://github.com/jpcima/string-machine/commit/e1f9c70da46e43beb2654b509bc824be5601a0a5.patch";
-+      hash = "sha256-eS28wBuFjbx2tEb9gtVRZXfK0w2o1RCFTouNf8Adq+k=";
-+    })
-+  ];
-+
-   postPatch = ''
-     patchShebangs ./dpf/utils/generate-ttl.sh
-   '';
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283620

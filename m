@@ -1,24 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: mark broken for Darwin
-Date: Wed, 24 Jan 2024 15:24:45 +0000
-Message-ID: <283524.rc1465086341@nixpkgs.nixlore.dev>
-In-Reply-To: <283524.patch.3bc1d27aa3f5@nixpkgs.nixlore.dev>
-References: <283524@nixpkgs.nixlore.dev> <283524.patch.3bc1d27aa3f5@nixpkgs.nixlore.dev>
+Subject: Re: Thunar missing dependency
+Date: Wed, 24 Jan 2024 15:25:55 +0000
+Message-ID: <283516.c1908357962@nixpkgs.nixlore.dev>
+In-Reply-To: <283516@nixpkgs.nixlore.dev>
+References: <283516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283524#discussion_r1465086341
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283516#issuecomment-1908357962
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
-> @@ -32,7 +32,8 @@
->  , libbgcode
->  , heatshrink
->  , catch2
-> -, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, systemd
-> +, withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd
-> +, systemd
+> Install thunar with nix
 
-I'd avoid adding changes unrelated to the PR you are doing. As this is a breakage PR, I'd only add the breakage. Because ideally that sort of change should be done in a refactor or upgrade of package. (To not mix different matters.) For example, reverting a breakage report, should not revert a refactor.
+It is unclear to me how you are installing thunar, if you use the `programs.thunar.enable = true;` option I don't expect `xfconf` missing in run time:
+
+https://github.com/NixOS/nixpkgs/blob/47a3f853b1950430a246fdebbbb7cfa8ca9d0921/nixos/modules/programs/thunar.nix#L42
+
+And xfconf is also presented in build time:
+
+https://github.com/NixOS/nixpkgs/blob/47a3f853b1950430a246fdebbbb7cfa8ca9d0921/pkgs/desktops/xfce/core/thunar/default.nix#L44
+
+*(I think there is a relevant nixos-search issue [here](https://github.com/NixOS/nixos-search/issues?q=Installation+suggestion+of+service+packages+is+completely+wrong))*

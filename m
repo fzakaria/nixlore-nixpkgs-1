@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 1.5.0 -> 1.6.0
-Date: Wed, 24 Jan 2024 12:19:10 +0000
-Message-ID: <283494.c1908016859@nixpkgs.nixlore.dev>
-In-Reply-To: <283494@nixpkgs.nixlore.dev>
-References: <283494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
+Date: Wed, 24 Jan 2024 12:20:06 +0000
+Message-ID: <283447.c1908018531@nixpkgs.nixlore.dev>
+In-Reply-To: <283447@nixpkgs.nixlore.dev>
+References: <283447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283494#issuecomment-1908016859
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1908018531
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done 👍
+Great suggestions, I'll do that later today :+1:

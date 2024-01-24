@@ -1,79 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.reptor: 0.7 -> 0.8
-Date: Wed, 24 Jan 2024 19:36:12 +0000
-Message-ID: <283574.patch.49136bdc58b7@nixpkgs.nixlore.dev>
-In-Reply-To: <283574@nixpkgs.nixlore.dev>
-References: <283574@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_knxd:_0.14.59_=E2=86=92_0.14.60?=
+Date: Wed, 24 Jan 2024 19:41:13 +0000
+Message-ID: <283575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283574/commits/49136bdc58b79b7b0a522b85e4abf216d508d629
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283575
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Syslifters/reptor/compare/refs/tags/0.7...0.8
+## Description of changes
+https://github.com/knxd/knxd/compare/0.14.59...0.14.60
 
-Changelog: https://github.com/Syslifters/reptor/releases/tag/0.8
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/reptor/default.nix            | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reptor/default.nix b/pkgs/development/python-modules/reptor/default.nix
-index d48a84025e4c..94d3058a8a15 100644
---- a/pkgs/development/python-modules/reptor/default.nix
-+++ b/pkgs/development/python-modules/reptor/default.nix
-@@ -15,6 +15,7 @@
- , pytest
- , pytestCheckHook
- , pythonOlder
-+, pythonRelaxDepsHook
- , pyyaml
- , reptor
- , requests
-@@ -22,16 +23,17 @@
- , setuptools
- , sqlparse
- , termcolor
--, toml
-+, tomli
- , tomli-w
-+, tomlkit
- , urllib3
- , xmltodict
- }:
- 
- buildPythonPackage rec {
-   pname = "reptor";
--  version = "0.7";
--  format = "pyproject";
-+  version = "0.8";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -39,10 +41,13 @@ buildPythonPackage rec {
-     owner = "Syslifters";
-     repo = "reptor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d76Hsf+leJKYOh7k/RVuo6adfjMW6yAYt+vh7KNh7sA=";
-+    hash = "sha256-YnDAjbj3TTr+WajuW6Dq3f+fjeJxrWk7VNWKhh9O7Zw=";
-   };
- 
-+  pythonRelaxDeps = true;
-+
-   nativeBuildInputs = [
-+    pythonRelaxDepsHook
-     setuptools
-   ];
- 
-@@ -61,7 +66,8 @@ buildPythonPackage rec {
-     rich
-     sqlparse
-     termcolor
--    toml
-+    tomli
-+    tomlkit
-     tomli-w
-     urllib3
-     xmltodict
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283575
+base-commit: 55d51e71dcecdb1f980234bc2392da0bb9691187

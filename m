@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcint: 6.1.0 -> 6.1.1
-Date: Thu, 25 Jan 2024 12:50:27 +0000
-Message-ID: <283760.patch.466f5c75a9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <283760@nixpkgs.nixlore.dev>
-References: <283760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angband: add meta.platforms, use finalAttrs pattern
+Date: Thu, 25 Jan 2024 12:50:35 +0000
+Message-ID: <283592.rc1466325009@nixpkgs.nixlore.dev>
+In-Reply-To: <283592.patch.1a48d83d1d52@nixpkgs.nixlore.dev>
+References: <283592@nixpkgs.nixlore.dev> <283592.patch.1a48d83d1d52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283760/commits/466f5c75a9c0b8f28a486151e26d47eb82767c7d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283592#discussion_r1466325009
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/games/angband/default.nix b/pkgs/games/angband/default.nix
+> @@ -13,25 +13,53 @@ stdenv.mkDerivation rec {
+> [...]
+>      license = licenses.gpl2;
+> +    platforms = platforms.unix;
+>    };
+> +
+> +  # the toolchain on darwin can't build universal binaries
+> +  arch = if stdenv.isAarch64
+> +         then "arm64"
+> +         else "x86_64";
 
-diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
-index 3d8cf70b0db6..439cd74bca63 100644
---- a/pkgs/development/libraries/libcint/default.nix
-+++ b/pkgs/development/libraries/libcint/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcint";
--  version = "6.1.0";
-+  version = "6.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "sunqm";
-     repo = "libcint";
-     rev = "v${version}";
--    hash = "sha256-qcVVp+81S3Y0fxDWA/PWQeFT2g0N6tIHNUaOHSru2GA=";
-+    hash = "sha256-wV3y+NobV6J+J6I2z3dJdCvTwvfgMspMtAGNpbwfsYk=";
-   };
- 
-   postPatch = ''
+```suggestion
+  arch = stdenv.hostPlatform.darwinArch;
+```
+
+Or just replace the `arch` with `stdenv.hostPlatform.darwinArch` below and drop this line.

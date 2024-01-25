@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.2_=E2=86=92_2.2.3-unstable-202?= =?utf-8?q?4-01-22?=
-Date: Thu, 25 Jan 2024 17:36:16 +0000
-Message-ID: <283730.c1910684198@nixpkgs.nixlore.dev>
-In-Reply-To: <283730@nixpkgs.nixlore.dev>
-References: <283730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: unbreak for cudaPackages_12
+Date: Thu, 25 Jan 2024 17:38:21 +0000
+Message-ID: <283640.c1910687462@nixpkgs.nixlore.dev>
+In-Reply-To: <283640@nixpkgs.nixlore.dev>
+References: <283640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283730#issuecomment-1910684198
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283640#issuecomment-1910687462
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds like a separate commit by a maintainer :)
+Yeah, sorry to be the parade rain-er here! But not a big deal ultimately... working magma > broken magma

@@ -1,37 +1,45 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mythtv: backport binutils-2.41 fix for bundled ffmpeg
-Date: Thu, 25 Jan 2024 10:34:26 +0000
-Message-ID: <283732.patch.cce58ee24d52@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] avidemux: backport binutils-2.41 fix for bundled ffmpeg
+Date: Thu, 25 Jan 2024 10:34:27 +0000
+Message-ID: <283732.patch.fa4285b1ad03@nixpkgs.nixlore.dev>
 In-Reply-To: <283732@nixpkgs.nixlore.dev>
 References: <283732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732/commits/cce58ee24d525e24126c06d8cbe31458aabf6359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732/commits/fa4285b1ad0309777f906ada00bac9bc5219ed67
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/mythtv/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/video/avidemux/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
-index 0f355577a6a4..deea5c1cb493 100644
---- a/pkgs/applications/video/mythtv/default.nix
-+++ b/pkgs/applications/video/mythtv/default.nix
-@@ -28,6 +28,14 @@ mkDerivation rec {
-       stripLen = 1;
-       hash = "sha256-JfRME00YNNjl6SKs1HBa0wBa/lR/Rt3zbQtWhsC36JM=";
-     })
-+
-+    # Bachport the build against binutils-2.41
-+    (fetchpatch {
-+      name = "binutils-2.41.patch";
-+      url = "https://github.com/MythTV/mythtv/commit/f9f9bba62ee2743c816cb2b9634b6b4397e5e2e3.patch";
-+      stripLen = 1;
-+      hash = "sha256-IcXgBtfqPZ42inYFe7l8mWvKUV13S/YEQAHcOFaDivI=";
-+    })
+diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
+index 06951debf5ac..c2b6d5be7325 100644
+--- a/pkgs/applications/video/avidemux/default.nix
++++ b/pkgs/applications/video/avidemux/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, cmake, pkg-config
++{ stdenv, lib, fetchurl, fetchpatch, cmake, pkg-config
+ , zlib, gettext, libvdpau, libva, libXv, sqlite
+ , yasm, freetype, fontconfig, fribidi
+ , makeWrapper, libXext, libGLU, qttools, qtbase, wrapQtAppsHook
+@@ -37,6 +37,16 @@ stdenv.mkDerivation rec {
+     ./bootstrap_logging.patch
    ];
  
-   setSourceRoot = "sourceRoot=$(echo */mythtv)";
++  postPatch = ''
++    cp ${fetchpatch {
++      # Backport fix for binutils-2.41.
++      name = "binutils-2.41.patch";
++      url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/effadce6c756247ea8bae32dc13bb3e6f464f0eb";
++      hash = "sha256-s9PcYbt0mFb2wvgMcFL1J+2OS6Sxyd2wYkGzLr2qd9M=";
++      stripLen = 1;
++    }} avidemux_core/ffmpeg_package/patches/
++  '';
++
+   nativeBuildInputs =
+     [ yasm cmake pkg-config makeWrapper ]
+     ++ lib.optional withQT wrapQtAppsHook;

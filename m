@@ -1,47 +1,58 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psudohash: add mainProgram
-Date: Thu, 25 Jan 2024 08:49:54 +0000
-Message-ID: <283712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psudohash: add mainProgram
+Date: Thu, 25 Jan 2024 08:49:55 +0000
+Message-ID: <283712.patch.2bfea648fbee@nixpkgs.nixlore.dev>
+In-Reply-To: <283712@nixpkgs.nixlore.dev>
+References: <283712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283712/commits/2bfea648fbeec5cb09e5d6c3d9b72f1b9a68d9cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/psudohash/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283712
-base-commit: cf714ecdaf16bfe53a69a79597733f148f89d1de
+diff --git a/pkgs/tools/security/psudohash/default.nix b/pkgs/tools/security/psudohash/default.nix
+index d5be9f9a772b..7a42d1900db3 100644
+--- a/pkgs/tools/security/psudohash/default.nix
++++ b/pkgs/tools/security/psudohash/default.nix
+@@ -1,8 +1,7 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  stdenv,
+-  python3
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,11 +11,14 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "t3l3machus";
+     repo = "psudohash";
++    # https://github.com/t3l3machus/psudohash/issues/8
+     rev = "2d586dec8b5836546ae54b924eb59952a7ee393c";
+     hash = "sha256-l/Rp9405Wf6vh85PFrRTtTLJE7GPODowseNqEw42J18=";
+   };
+ 
+-  buildInputs = [ python3 ];
++  buildInputs = [
++    python3
++  ];
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -36,5 +38,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/t3l3machus/psudohash";
+     license = licenses.mit;
+     maintainers = with maintainers; [ exploitoverload ];
++    mainProgram = "psudohash";
+   };
+ }

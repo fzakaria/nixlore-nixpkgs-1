@@ -1,61 +1,52 @@
-From: "thomaslepoix" <thomaslepoix@users.noreply.github.com>
+From: "thomaslepoix" <thomas.lepoix@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix a bug in applyPatches trivial builder
-Date: Thu, 25 Jan 2024 23:22:52 +0000
-Message-ID: <283887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix a bug in applyPatches trivial builder
+Date: Thu, 25 Jan 2024 23:22:53 +0000
+Message-ID: <283887.patch.50f02b51cdd6@nixpkgs.nixlore.dev>
+In-Reply-To: <283887@nixpkgs.nixlore.dev>
+References: <283887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283887/commits/50f02b51cdd60093f9f84a9dc88c689cec7596b4
 X-GitHub-Login: thomaslepoix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I wanted to use `applyPatches` on a single file retrieved with `fetchurl`. The derivation complained about not being able to perform the unpack phase which is normal since it's not an archive. So I went about passing something like `unpackPhase = "cp ${src} .";` and it appeared to not have a single effect, neither `dontUnpack = true;`, nor anything else.
-
-Taking a look to the code, it seemed some parenthesis were simply missing arround the derivation argument's overrides :
-```nix
-mkDerivation { ... } // ( ... ) // ( ... );
-```
-Turning the one above into the one below
-```nix
-mkDerivation ({ ... } // ( ... ) // ( ... ));
-```
-Which effectively makes it behave as I expected.
-
-Also, as mkDerivation supports `prePatch`, I think it must be treated the same way than `postPatch`, any objection about that?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/trivial-builders/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283887
-base-commit: d779ed3559847bb0e19ef5677444285f33994c60
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index 9643c9ba048e..399fc016bad4 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -861,22 +861,23 @@ rec {
+         else throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
+       ) + "-patched"
+     , patches ? [ ]
++    , prePatch ? ""
+     , postPatch ? ""
+     , ...
+     }@args:
+-    if patches == [ ] && postPatch == ""
++    if patches == [ ] && prePatch == "" && postPatch == ""
+     then src # nothing to do, so use original src to avoid additional drv
+     else stdenvNoCC.mkDerivation
+-      {
+-        inherit name src patches postPatch;
++      ({
++        inherit name src patches prePatch postPatch;
+         preferLocalBuild = true;
+         allowSubstitutes = false;
+         phases = "unpackPhase patchPhase installPhase";
+         installPhase = "cp -R ./ $out";
+       }
+-    # Carry `meta` information from the underlying `src` if present.
+-    // (optionalAttrs (src?meta) { inherit (src) meta; })
+-    // (removeAttrs args [ "src" "name" "patches" "postPatch" ]);
++      # Carry `meta` information from the underlying `src` if present.
++      // (optionalAttrs (src?meta) { inherit (src) meta; })
++      // (removeAttrs args [ "src" "name" "patches" "prePatch" "postPatch" ]));
+ 
+   /* An immutable file in the store with a length of 0 bytes. */
+   emptyFile = runCommand "empty-file"

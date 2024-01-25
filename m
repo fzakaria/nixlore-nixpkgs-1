@@ -1,30 +1,19 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "mariuskimmina" <mariuskimmina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackaages.heist: Not broken
-Date: Thu, 25 Jan 2024 21:16:02 +0000
-Message-ID: <283858.patch.541965b5ba81@nixpkgs.nixlore.dev>
-In-Reply-To: <283858@nixpkgs.nixlore.dev>
-References: <283858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 10.0.1 -> 10.0.2
+Date: Thu, 25 Jan 2024 21:16:40 +0000
+Message-ID: <283832.r1844697898@nixpkgs.nixlore.dev>
+In-Reply-To: <283832@nixpkgs.nixlore.dev>
+References: <283832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283858/commits/541965b5ba81464b44e358805bc0b4677ed20380
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283832#pullrequestreview-1844697898
+X-GitHub-Login: mariuskimmina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d4d95c374e38..e098567b0e13 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2308,7 +2308,6 @@ broken-packages:
-   - heidi # failure in job https://hydra.nixos.org/build/233199241 at 2023-09-02
-   - hein # failure in job https://hydra.nixos.org/build/233241797 at 2023-09-02
-   - heist-emanote # failure in job https://hydra.nixos.org/build/233242732 at 2023-09-02
--  - heist # failure in job https://hydra.nixos.org/build/233217810 at 2023-09-02
-   - helisp # failure in job https://hydra.nixos.org/build/233221194 at 2023-09-02
-   - helix # failure in job https://hydra.nixos.org/build/233254335 at 2023-09-02
-   - helm # failure in job https://hydra.nixos.org/build/233251620 at 2023-09-02
+LGTM
+
+Reviewed-by: mariuskimmina <mariuskimmina@users.noreply.github.com>

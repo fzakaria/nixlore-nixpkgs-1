@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trueseeing: 2.1.9 -> 2.1.10
-Date: Thu, 25 Jan 2024 08:17:53 +0000
-Message-ID: <283647.merged.1706170673@nixpkgs.nixlore.dev>
-In-Reply-To: <283647@nixpkgs.nixlore.dev>
-References: <283647@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_staging-23.11]_alsa-ucm-conf:_apply_patch?= =?utf-8?q?_to_fix_SplitPCM:_Device_argument_may_not_b=E2=80=A6?=
+Date: Thu, 25 Jan 2024 08:19:00 +0000
+Message-ID: <283705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283705
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d16c1004022db47bbf3e4690f4de656736fd358e.
+Bot-based backport to `staging-23.11`, triggered by a label in #272991.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283705
+base-commit: 65fef4b00512ac9469f440b4a508ee37b97cf5a9

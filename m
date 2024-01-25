@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport 278844, 282115 to release 23.11
-Date: Thu, 25 Jan 2024 09:48:55 +0000
-Message-ID: <282265.merged.1706176135@nixpkgs.nixlore.dev>
-In-Reply-To: <282265@nixpkgs.nixlore.dev>
-References: <282265@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Thu, 25 Jan 2024 10:19:41 +0000
+Message-ID: <282184.c1909836095@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282265
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1909836095
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a52552c7de8ac3d818001ba5bb5c0d392c7a534a.
+> Unfortunately I'm of minimal use in terms of submitting PRs until https://github.com/nix-community/nixGL/issues/157 is resolved.
+
+@samuela I saw you're using that with Ubuntu? Did you try nixglhost?

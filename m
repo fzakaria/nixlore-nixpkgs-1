@@ -1,15 +1,17 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.73.1 -> 2.75.0
-Date: Thu, 25 Jan 2024 13:12:46 +0000
-Message-ID: <283684.c1910196704@nixpkgs.nixlore.dev>
-In-Reply-To: <283684@nixpkgs.nixlore.dev>
-References: <283684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] tailscale: add passthru.tests
+Date: Thu, 25 Jan 2024 13:14:54 +0000
+Message-ID: <283612.r1843723229@nixpkgs.nixlore.dev>
+In-Reply-To: <283612@nixpkgs.nixlore.dev>
+References: <283612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283684#issuecomment-1910196704
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283612#pullrequestreview-1843723229
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda done
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

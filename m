@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Sporesirius" <Sporesirius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_alsa-ucm-conf:_apply_patch_to_fix_SplitPCM:_Dev?= =?utf-8?q?ice_argument_may_not_b=E2=80=A6?=
-Date: Tue, 23 Jan 2024 21:54:24 +0000
-Message-ID: <272991.merged.1706046864@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 07:54:26 +0000
+Message-ID: <272991.c1909564443@nixpkgs.nixlore.dev>
 In-Reply-To: <272991@nixpkgs.nixlore.dev>
 References: <272991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272991#issuecomment-1909564443
+X-GitHub-Login: Sporesirius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f7e667cb89a86e8fdaba70c93490d600bc4346a5.
+@a-n-n-a-l-e-e thanks for the merge. Is it possible to backport this to 23.11?

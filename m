@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flint: 2.9.0 -> 3.1.2
-Date: Wed, 24 Jan 2024 18:09:08 +0000
-Message-ID: <262701.c1908667563@nixpkgs.nixlore.dev>
-In-Reply-To: <262701@nixpkgs.nixlore.dev>
-References: <262701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/test-driver: add `wait_for_qmp_event`
+Date: Thu, 25 Jan 2024 19:50:35 +0000
+Message-ID: <262772.rc1466892919@nixpkgs.nixlore.dev>
+In-Reply-To: <262772.rc1404879719@nixpkgs.nixlore.dev>
+References: <262772@nixpkgs.nixlore.dev> <262772.rc1404879719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262701#issuecomment-1908667563
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262772#discussion_r1466892919
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, great, thank you!
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -740,6 +740,74 @@ def wait_for_shutdown(self) -> None:
+> [...]
+> +        """
+> +        Wait for a QMP event that is modelled after the passed (or not) `event_model_filter`
+> +        For example, if you are waiting for { 'event': 'SHUTDOWN', 'data': { 'reason': 'guest-reset' } }
+> +
+> +        You can pass that exact dictionary and it will return your the actual event, which may contain more data.
+> +
+> +        It will skip all events received in the meantime, if you want to keep them,
+> +        you have to do the bookkeeping yourself and store them somewhere.
+
+Done.

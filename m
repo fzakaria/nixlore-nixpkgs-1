@@ -1,54 +1,165 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "DataHearth" <dev@antoine-langlois.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Feat: add 5 vscode extensions
-Date: Thu, 25 Jan 2024 00:51:11 +0000
-Message-ID: <283635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] add 4 ext
+Date: Thu, 25 Jan 2024 00:51:12 +0000
+Message-ID: <283635.patch.613cdbbc68f9@nixpkgs.nixlore.dev>
+In-Reply-To: <283635@nixpkgs.nixlore.dev>
+References: <283635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283635/commits/613cdbbc68f9cfdaecea3059e3bc236b865dcd0f
 X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I added 5 Visual Studio Code extensions not available currently in `nixpkgs`:
-- aaron-bond.better-comments
-- alexisvt.flutter-snippets
-- christian-kohler.npm-intellisense
-- ecmel.vscode-html-css
-- earthfile-syntax-highlighting
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               | 11 +++
+ .../editors/vscode/extensions/default.nix     | 85 +++++++++++++++++++
+ 2 files changed, 96 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283635
-base-commit: 559ddda570f61c4b66fb53162db7ce781c818f9f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 81c7b6dbc8a3..5a2dab35e1e5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4197,6 +4197,17 @@
+     githubId = 34766150;
+     name = "datafoo";
+   };
++  DataHearth = {
++    email = "dev@antoine-langlois.net";
++    github = "DataHearth";
++    githubId = 28595242;
++    name = "DataHearth";
++    keys = [
++      {
++        fingerprint = "A129 2547 0298 BFEE 7EE0  92B3 946E 2D0C 410C 7B3D";
++      }
++    ];
++  };
+   davegallant = {
+     name = "Dave Gallant";
+     email = "davegallant@gmail.com";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 16720b4de846..bb5428dcd394 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -98,6 +98,23 @@ let
+         };
+       };
+ 
++      aaron-bond.better-comments = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "better-comments";
++          publisher = "aaron-bond";
++          version = "3.0.2";
++          sha256 = "850980f0f5a37f635deb4bf9100baaa83f0b204bbbb25acdb3c96e73778f8197";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/aaron-bond.better-comments/changelog";
++          description = "Improve your code commenting by annotating with alert, informational, TODOs, and more!";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments";
++          homepage = "https://github.com/aaron-bond/better-comments";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.DataHearth ];
++        };
++      };
++
+       adpyke.codesnap = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "codesnap";
+@@ -158,6 +175,23 @@ let
+         };
+       };
+ 
++      alexisvt.flutter-snippets = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "flutter-snippets";
++          publisher = "alexisvt";
++          version = "3.0.0";
++          sha256 = "44ac46f826625f0a4aec40f2542f32c161e672ff96f45a548d0bccd9feed04ef";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items?itemName=alexisvt.flutter-snippets/changelog";
++          description = "Syntax highlighting for Earthly build Earthfiles.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=alexisvt.flutter-snippets";
++          homepage = "https://github.com/Alexisvt/flutter-snippets";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.DataHearth ];
++        };
++      };
++
+       alygin.vscode-tlaplus = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-tlaplus";
+@@ -742,6 +776,23 @@ let
+         };
+       };
+ 
++      christian-kohler.npm-intellisense = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "npm-intellisense";
++          publisher = "christian-kohler";
++          version = "1.4.5";
++          sha256 = "962b851a7cafbd51f34afeb4a0b91e985caff3947e46218a12b448533d8f60ab";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items?itemName=christian-kohler.npm-intellisense/changelog";
++          description = "Visual Studio Code plugin that autocompletes npm modules in import statements";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=christian-kohler.npm-intellisense";
++          homepage = "https://github.com/ChristianKohler/NpmIntellisense";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.DataHearth ];
++        };
++      };
++
+       christian-kohler.path-intellisense = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "path-intellisense";
+@@ -1189,6 +1240,23 @@ let
+         };
+       };
+ 
++      ecmel.vscode-html-css = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-html-css";
++          publisher = "ecmel";
++          version = "2.0.7";
++          sha256 = "44ac46f826625f0a4aec40f2542f32c161e672ff96f45a548d0bccd9feed04ef";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/ecmel.vscode-html-css/changelog";
++          description = "Launch VS Code Quick Open (Ctrl+P), paste the following command, and press enter.";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ecmel.vscode-html-css";
++          homepage = "https://github.com/ecmel/vscode-html-css";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.DataHearth ];
++        };
++      };
++
+       editorconfig.editorconfig = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "EditorConfig";
+@@ -1230,6 +1298,23 @@ let
+         };
+       };
+ 
++      earthly.earthfile-syntax-highlighting = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "earthfile-syntax-highlighting";
++          publisher = "earthly";
++          version = "0.0.16";
++          sha256 = "c54d6fd4d2f503a1031be92ff118b5eb1b997907511734e730e08b1a90a6960f";
++        };
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/earthly.earthfile-syntax-highlighting/changelog";
++          description = "Syntax highlighting for Earthly build Earthfiles.";
++          downloadPage = "https://marketplace.visualstudio.com/items/earthly.earthfile-syntax-highlighting";
++          homepage = "https://github.com/earthly/earthfile-grammar";
++          license = lib.licenses.mpl20;
++          maintainers = [ lib.maintainers.DataHearth ];
++        };
++      }
++
+       elixir-lsp.vscode-elixir-ls = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "elixir-ls";

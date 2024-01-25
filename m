@@ -1,15 +1,19 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.7.0 -> 1.7.1
-Date: Thu, 25 Jan 2024 14:06:14 +0000
-Message-ID: <283693.merged.1706191574@nixpkgs.nixlore.dev>
-In-Reply-To: <283693@nixpkgs.nixlore.dev>
-References: <283693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hqplayer-desktop: unpin llvm-10
+Date: Thu, 25 Jan 2024 14:06:48 +0000
+Message-ID: <283681.r1843826671@nixpkgs.nixlore.dev>
+In-Reply-To: <283681@nixpkgs.nixlore.dev>
+References: <283681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283693
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283681#pullrequestreview-1843826671
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 354d2267d2d84d88ae4ecf17b4c155f905523c10.
+Approved.
+
+build on x86_64-linux
+
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>

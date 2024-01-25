@@ -1,17 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
-Date: Thu, 25 Jan 2024 16:44:04 +0000
-Message-ID: <283071.rc1466653312@nixpkgs.nixlore.dev>
-In-Reply-To: <283071.rc1466532364@nixpkgs.nixlore.dev>
-References: <283071@nixpkgs.nixlore.dev> <283071.rc1466532364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php81: patch for libxml2.12
+Date: Thu, 25 Jan 2024 21:22:11 +0000
+Message-ID: <283175.c1911018592@nixpkgs.nixlore.dev>
+In-Reply-To: <283175@nixpkgs.nixlore.dev>
+References: <283175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1466653312
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283175#issuecomment-1911018592
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-
-Oh, the logic should be the reverse
+@jtojnar WDYT ?

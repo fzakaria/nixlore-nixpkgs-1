@@ -1,15 +1,19 @@
-From: "danielpza" <danielpza@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: spottube
-Date: Thu, 25 Jan 2024 01:48:35 +0000
-Message-ID: <282612.c1909211260@nixpkgs.nixlore.dev>
-In-Reply-To: <282612@nixpkgs.nixlore.dev>
-References: <282612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materialize: 0.17.0 -> 0.84.0
+Date: Thu, 25 Jan 2024 02:16:20 +0000
+Message-ID: <282699.c1909233266@nixpkgs.nixlore.dev>
+In-Reply-To: <282699@nixpkgs.nixlore.dev>
+References: <282699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282612#issuecomment-1909211260
-X-GitHub-Login: danielpza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282699#issuecomment-1909233266
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Guanran928 have you opened a new issue?, you can also rename this one and reopen it.
+Result of `nixpkgs-review pr 282699` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- materialize

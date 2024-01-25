@@ -1,25 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] binutils: 2.40 -> 2.41
-Date: Thu, 25 Jan 2024 10:36:14 +0000
-Message-ID: <283732.c1909865816@nixpkgs.nixlore.dev>
-In-Reply-To: <283732@nixpkgs.nixlore.dev>
-References: <283732@nixpkgs.nixlore.dev>
+Subject: Re: sage(math): cannot install optional packages
+Date: Thu, 25 Jan 2024 10:40:40 +0000
+Message-ID: <283620.c1909882571@nixpkgs.nixlore.dev>
+In-Reply-To: <283620@nixpkgs.nixlore.dev>
+References: <283620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732#issuecomment-1909865816
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283620#issuecomment-1909882571
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Converting to draft as ideally we would need a hydra jobset for this run: the expected fallout is
-
-- [x] ffmpeg version before version 6: applied backports
-- [x] packages that bundle `ffmpeg`
-  * [x] `avidemux`: applied `ffmpeg` backport
-  * [x] `mythtv`: applied `ffmpeg` backport
-  * [x] `kodi`: applied `ffmpeg` backport
-- [x] low-level tools like boot loaders and CPU burners: `OVMF` builds fine
-- [x] one llvm gold test if crashing bintutils: backported `binutils` upstream patch
-
- I would expect the breakage list around ~20 packages. We'll need to find those before the merge.
+Indeed `sage -i` is a "Sage the distribution" command and it is not supposed to work with a Nix-installed Sage. The dependencies should be automatically picked up if you have optional packages in your environment. It would indeed be nice to have a way to add dependencies to the sage environment without adding them to the user environment, but (at least for packages which work by being added to the user environment) it is fairly low priority at the moment.

@@ -1,44 +1,35 @@
-From: "lucasbergman" <lucasbergman@users.noreply.github.com>
+From: "Lucas Bergman" <lucas@bergmans.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Thu, 25 Jan 2024 21:18:13 +0000
-Message-ID: <283860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add lucasbergman
+Date: Thu, 25 Jan 2024 21:18:14 +0000
+Message-ID: <283860.patch.861667c75a62@nixpkgs.nixlore.dev>
+In-Reply-To: <283860@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860/commits/861667c75a62edd9a1311e72a9350210473e7bb1
 X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Moneydance is a proprietary, full featured financial application that runs on the JVM.
-
-https://infinitekind.com/moneydance
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283860
-base-commit: e8f25e03718e0b4dca7f5db66364ebc4f62159e1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 21633564e80b..0315e05b1b18 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11028,6 +11028,12 @@
+     githubId = 35580196;
+     name = "Luca Guerra";
+   };
++  lucasbergman = {
++    email = "lucas@bergmans.us";
++    github = "lucasbergman";
++    githubId = 3717454;
++    name = "Lucas Bergman";
++  };
+   lucasew = {
+     email = "lucas59356@gmail.com";
+     github = "lucasew";

@@ -1,15 +1,21 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sage(math): cannot install optional packages
-Date: Thu, 25 Jan 2024 10:40:40 +0000
-Message-ID: <283620.c1909882571@nixpkgs.nixlore.dev>
-In-Reply-To: <283620@nixpkgs.nixlore.dev>
-References: <283620@nixpkgs.nixlore.dev>
+Subject: Re: licenses: composite licenses
+Date: Thu, 25 Jan 2024 10:42:10 +0000
+Message-ID: <283706.c1909887511@nixpkgs.nixlore.dev>
+In-Reply-To: <283706@nixpkgs.nixlore.dev>
+References: <283706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283620#issuecomment-1909882571
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283706#issuecomment-1909887511
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed `sage -i` is a "Sage the distribution" command and it is not supposed to work with a Nix-installed Sage. The dependencies should be automatically picked up if you have optional packages in your environment. It would indeed be nice to have a way to add dependencies to the sage environment without adding them to the user environment, but (at least for packages which work by being added to the user environment) it is fairly low priority at the moment.
+Hm, I guess dual in general is what GPL calls «at the  option of the user». Pessimistic reminds me the «portions copyright» notices. 
+
+If things are truly composable, the partial example you give is «portions licensed» [ («at the option of user» [‘old license’, ‘new license’]) ‘new license’].
+
+If upstream has enough control over the project, it might distribute things under incompatible licenses by the way. It might even make sense, as in «this combo of portion licenses is how you can make use of the whole package, but if you need to copy just a couple of functions, you can have them under another license not compatible with the entire project».
+
+And «at the option of user» lets Hydra operators as the intermediate users to «downcast» and receive the specified portion of the package under only one of the options provided before redistributing, so the complexity can usually be kept in check if things get too long.

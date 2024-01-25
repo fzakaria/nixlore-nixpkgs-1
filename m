@@ -1,15 +1,24 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.heist: not broken
-Date: Thu, 25 Jan 2024 23:13:52 +0000
-Message-ID: <283858.merged.1706224432@nixpkgs.nixlore.dev>
-In-Reply-To: <283858@nixpkgs.nixlore.dev>
-References: <283858@nixpkgs.nixlore.dev>
+Subject: Package request: ungoogled-chromium for macOS
+Date: Thu, 25 Jan 2024 23:15:33 +0000
+Message-ID: <283884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283858
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283884
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 491762e53c6370518c38b96780b137cafa29c2fc.
+**Project description**
+
+`ungoogled-chromium` is already a nix package, but macOS is not supported. Nix is quite wonderful and powerful here -- as it is otherwise relatively challenging to produce a deterministic Chromium build in general.
+
+**Metadata**
+
+See https://github.com/NixOS/nixpkgs/blob/f4520723eb9adb40c30962dea230525a2434e9f1/pkgs/applications/networking/browsers/chromium/ungoogled.nix#L13
+
+* platforms: darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283884

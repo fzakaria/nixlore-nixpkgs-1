@@ -1,15 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qtile: 0.23.0 -> 0.24.0
-Date: Thu, 25 Jan 2024 09:44:10 +0000
-Message-ID: <282629.c1909768563@nixpkgs.nixlore.dev>
-In-Reply-To: <282629@nixpkgs.nixlore.dev>
-References: <282629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11]: 274020, 276711, 282715
+Date: Thu, 25 Jan 2024 09:49:13 +0000
+Message-ID: <282805.merged.1706176153@nixpkgs.nixlore.dev>
+In-Reply-To: <282805@nixpkgs.nixlore.dev>
+References: <282805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282629#issuecomment-1909768563
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282805
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone willing to merge https://github.com/NixOS/nixpkgs/pull/282869 as well? These PRs really should be merged together to retain compatibility.
+Merged into release-23.11 as c53fd0cb9ed6e52aac079a9fe780068f162ade45.

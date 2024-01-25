@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Samy Lahfa" <14914796+AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nextcloud27: 27.1.5 -> 27.1.6, nextcloud26: 26.0.10 -> 26.0.11
-Date: Thu, 25 Jan 2024 22:31:49 +0000
-Message-ID: <283876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud27: 27.1.5 -> 27.1.6, nextcloud26: 26.0.10 -> 26.0.11
+Date: Thu, 25 Jan 2024 22:31:50 +0000
+Message-ID: <283876.patch.4b9bb10f5860@nixpkgs.nixlore.dev>
+In-Reply-To: <283876@nixpkgs.nixlore.dev>
+References: <283876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283876/commits/4b9bb10f58600b36e720fccc4ed1ca1eef794d2c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283820.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 43fcbbff73af19fb915c3a16682b597e800433bb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283876
-base-commit: cda0e75a0bd7cf05bd3e40658c163e4f8f376b7b
+ pkgs/servers/nextcloud/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index d4301258dc84..41695ac1a852 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -55,14 +55,14 @@ in {
+   '';
+ 
+   nextcloud26 = generic {
+-    version = "26.0.10";
+-    hash = "sha256-yArkYMxOmvfQsJd6TJJX+t22a/V5OW9nwHfgLZsmlIw=";
++    version = "26.0.11";
++    hash = "sha256-Vc0QCCy495oYeRnpWaYwc4Nf4D/ko4VsODoKcS7YADA=";
+     packages = nextcloud26Packages;
+   };
+ 
+   nextcloud27 = generic {
+-    version = "27.1.5";
+-    hash = "sha256-O1NMmOdrf+2Mo5NMrUGbEK9YViWfMTvsIs06e/pu+WE=";
++    version = "27.1.6";
++    hash = "sha256-rntyt/xSWsSXmMLeaml6TP8ls0ly1p1GmVmIXTNRvvo=";
+     packages = nextcloud27Packages;
+   };
+ 

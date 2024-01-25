@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.73.1 -> 2.75.0
-Date: Thu, 25 Jan 2024 07:05:06 +0000
-Message-ID: <283684.r1842966916@nixpkgs.nixlore.dev>
-In-Reply-To: <283684@nixpkgs.nixlore.dev>
-References: <283684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-workspaces: 0.3.0 -> 0.3.1
+Date: Thu, 25 Jan 2024 07:10:51 +0000
+Message-ID: <283683.r1842973703@nixpkgs.nixlore.dev>
+In-Reply-To: <283683@nixpkgs.nixlore.dev>
+References: <283683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283684#pullrequestreview-1842966916
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283683#pullrequestreview-1842973703
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add
-```
-sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-```
-to `meta`.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

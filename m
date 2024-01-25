@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "idlip" <idlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wander: 1.0.1 -> 1.0.2
-Date: Thu, 25 Jan 2024 05:07:15 +0000
-Message-ID: <283664.patch.ab2ba74e90a7@nixpkgs.nixlore.dev>
-In-Reply-To: <283664@nixpkgs.nixlore.dev>
-References: <283664@nixpkgs.nixlore.dev>
+Subject: Build failure: julia-1.10.0
+Date: Thu, 25 Jan 2024 05:17:03 +0000
+Message-ID: <283665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283664/commits/ab2ba74e90a7ad10f82dac4d77a8ccadbfa32b9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283665
+X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/wander/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is regarding hydra build failure. 
 
-diff --git a/pkgs/tools/admin/wander/default.nix b/pkgs/tools/admin/wander/default.nix
-index 52747f7477fd..14b89311df1a 100644
---- a/pkgs/tools/admin/wander/default.nix
-+++ b/pkgs/tools/admin/wander/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "wander";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "robinovitch61";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MriFrYE8d4m6RgeaErunyAfKna8xhtUAnHyIwsVvK/o=";
-+    sha256 = "sha256-7/5NcrS5VR3APhv5LEpd4U0+E4PwM9cU9bb1q6UDfoI=";
-   };
- 
-   vendorHash = "sha256-0S8tzP5yNUrH6fp+v7nbUPTMWzYXyGw+ZNcXkSN+tWY=";
+https://hydra.nixos.org/job/nixpkgs/trunk/julia.x86_64-linux
+
+Thanks to a matrix user for pointing out the hydra link!
+
+@NickCao 
+
+Thank you!
+
+---
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283665

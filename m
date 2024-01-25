@@ -1,34 +1,19 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.dbaeumer.vscode-eslint: 2.4.2 -> 2.4.4
-Date: Thu, 25 Jan 2024 08:17:43 +0000
-Message-ID: <283704.patch.28969a9b81f8@nixpkgs.nixlore.dev>
-In-Reply-To: <283704@nixpkgs.nixlore.dev>
-References: <283704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trueseeing: 2.1.9 -> 2.1.10
+Date: Thu, 25 Jan 2024 08:17:44 +0000
+Message-ID: <283647.r1843080306@nixpkgs.nixlore.dev>
+In-Reply-To: <283647@nixpkgs.nixlore.dev>
+References: <283647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283704/commits/28969a9b81f8c22a3377799fd106e82399edeeff
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283647#pullrequestreview-1843080306
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Microsoft/vscode-eslint#version-244
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index e2633ec6eb05..5bd8c9edf2fc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -955,8 +955,8 @@ let
-         mktplcRef = {
-           name = "vscode-eslint";
-           publisher = "dbaeumer";
--          version = "2.4.2";
--          sha256 = "sha256-eIjaiVQ7PNJUtOiZlM+lw6VmW07FbMWPtY7UoedWtbw=";
-+          version = "2.4.4";
-+          sha256 = "sha256-NJGsMme/+4bvED/93SGojYTH03EZbtKe5LyvocywILA=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

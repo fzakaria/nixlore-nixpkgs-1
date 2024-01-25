@@ -1,12 +1,12 @@
 From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild: Handle too-long tmpdir paths on macOS
-Date: Thu, 25 Jan 2024 13:37:26 +0000
-Message-ID: <283406.rc1466391597@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 13:39:55 +0000
+Message-ID: <283406.rc1466394619@nixpkgs.nixlore.dev>
 In-Reply-To: <283406.rc1466378817@nixpkgs.nixlore.dev>
 References: <283406@nixpkgs.nixlore.dev> <283406.rc1466378817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283406#discussion_r1466391597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283406#discussion_r1466394619
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,11 +23,15 @@ Content-Transfer-Encoding: 8bit
 > +# for Unix domain socket
 > +# Unset TMPDIR in this case
 
-It's the same according to `mktemp(1)`:
+I tested it, empty and unset are the same:
 
 ```
-       -p DIR, --tmpdir[=DIR]
-              interpret  TEMPLATE  relative  to DIR; if DIR is not specified, use $TMPDIR if set,
-              else /tmp.  With this option, TEMPLATE must not be an absolute  name;  unlike  with
-              -t, TEMPLATE may contain slashes, but mktemp creates only the final component
+$ export TMPDIR=~
+$ TMPDIR='' mktemp -t -d nixos-rebuild.XXXXXX
+/tmp/nixos-rebuild.SyuD4v
+$ TMPDIR= mktemp -t -d nixos-rebuild.XXXXXX
+/tmp/nixos-rebuild.SURHaX
+$ unset TMPDIR
+$ mktemp -t -d nixos-rebuild.XXXXXX
+/tmp/nixos-rebuild.PAp6SN
 ```

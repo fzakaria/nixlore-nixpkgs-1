@@ -1,55 +1,47 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bugdom: 1.3.3 -> 1.3.4
-Date: Thu, 25 Jan 2024 22:40:41 +0000
-Message-ID: <283879.patch.fcc93d6a442d@nixpkgs.nixlore.dev>
-In-Reply-To: <283879@nixpkgs.nixlore.dev>
-References: <283879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] buildbot: 3.10.1 -> 3.11.0
+Date: Thu, 25 Jan 2024 22:41:58 +0000
+Message-ID: <283880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283879/commits/fcc93d6a442db00a0396097997047619848e2b74
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283880
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`bugdom` failed to build on GCC 13 because GCC stopped transitively
-including `cstdint` in many scenarios and its external dependency
-`Pomme` didn't properly include `cstdint` in all of its headers.
+## Description of changes
 
-Luckily, this issue has already been fixed by upstream `Pomme`
-and the fix has also been pulled into the latest `bugdom` release.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/games/bugdom/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/games/bugdom/default.nix b/pkgs/games/bugdom/default.nix
-index 01db213de985..52760d907986 100644
---- a/pkgs/games/bugdom/default.nix
-+++ b/pkgs/games/bugdom/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bugdom";
--  version = "1.3.3";
-+  version = "1.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "jorio";
-     repo = pname;
-     rev = version;
--    hash = "sha256-oe7xxvoL82YF+EoIJDK6AfN3PmpqeGRlIsbaGx8xGeM=";
-+    hash = "sha256-0c7v5tSqYuqtLOFl4sqD7+naJNqX/wlKHVntkZQGJ8A=";
-     fetchSubmodules = true;
-   };
- 
-@@ -51,8 +51,8 @@ stdenv.mkDerivation rec {
-     mv Data $out/share/bugdom
-     install -Dm755 {.,$out/bin}/Bugdom
-     wrapProgram $out/bin/Bugdom --run "cd $out/share/bugdom"
--    install -Dm644 $src/packaging/bugdom.desktop $out/share/applications/bugdom.desktop
--    install -Dm644 $src/packaging/bugdom-desktopicon.png $out/share/pixmaps/bugdom-desktopicon.png
-+    install -Dm644 $src/packaging/io.jor.bugdom.desktop $out/share/applications/io.jor.bugdom.desktop
-+    install -Dm644 $src/packaging/io.jor.bugdom.png $out/share/pixmaps/io.jor.bugdom.png
-   '') + ''
- 
-     runHook postInstall
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283880
+base-commit: f4520723eb9adb40c30962dea230525a2434e9f1

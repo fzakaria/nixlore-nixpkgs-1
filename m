@@ -1,91 +1,117 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] faustlive: reformat
-Date: Thu, 25 Jan 2024 19:51:35 +0000
-Message-ID: <283824.patch.02cc697a7c89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] faustlive: unpin llvm, fix build, fix runtime
+Date: Thu, 25 Jan 2024 19:51:36 +0000
+Message-ID: <283824.patch.ebde9f932113@nixpkgs.nixlore.dev>
 In-Reply-To: <283824@nixpkgs.nixlore.dev>
 References: <283824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824/commits/02cc697a7c89237ee3d3f4ae0cec116cbff202be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824/commits/ebde9f932113ac20bb3526d644e4d3d04a96e9d6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faust/faustlive.nix | 56 ++++++++++++++++++---
- 1 file changed, 50 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/faust/faustlive.nix | 37 +++++++++++++--------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
-index 3e1074ad691f..375ecfbbea04 100644
+index 375ecfbbea04..1d91f561c044 100644
 --- a/pkgs/applications/audio/faust/faustlive.nix
 +++ b/pkgs/applications/audio/faust/faustlive.nix
-@@ -1,6 +1,28 @@
--{ lib, stdenv, fetchFromGitHub
--, llvm_10, qt5, qrencode, libmicrohttpd, libjack2, alsa-lib, faust, curl
--, bc, coreutils, which, libsndfile, flac, libogg, libvorbis, libopus, pkg-config, libxcb, cmake, gnutls, libtasn1, p11-kit
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, which
-+, alsa-lib
-+, bc
-+, coreutils
-+, curl
-+, faust
-+, flac
-+, gnutls
-+, libjack2
-+, libmicrohttpd
-+, libogg
-+, libopus
-+, libsndfile
-+, libtasn1
-+, libvorbis
-+, libxcb
-+, llvm_10
-+, p11-kit
-+, qrencode
-+, qt5
- }:
- 
- stdenv.mkDerivation rec {
-@@ -14,11 +36,33 @@ stdenv.mkDerivation rec {
+@@ -1,25 +1,25 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , pkg-config
+ , which
+ , alsa-lib
+-, bc
+-, coreutils
+ , curl
+ , faust
+ , flac
+ , gnutls
+ , libjack2
+ , libmicrohttpd
++, libmpg123
+ , libogg
+ , libopus
+ , libsndfile
+ , libtasn1
+ , libvorbis
+ , libxcb
+-, llvm_10
++, llvm
+ , p11-kit
+ , qrencode
+ , qt5
+@@ -32,44 +32,55 @@ stdenv.mkDerivation rec {
+     owner = "grame-cncm";
+     repo = "faustlive";
+     rev = version;
+-    sha256 = "sha256-RqtdDkP63l/30sL5PDocvpar5TI4LdKfeeliSNeOHog=";
++    hash = "sha256-RqtdDkP63l/30sL5PDocvpar5TI4LdKfeeliSNeOHog=";
      fetchSubmodules = true;
    };
  
--  nativeBuildInputs = [ pkg-config qt5.wrapQtAppsHook cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt5.wrapQtAppsHook
++  patches = [
++    # move mutex initialization outside assert call
++    # https://github.com/grame-cncm/faustlive/pull/59
++    (fetchpatch {
++      name = "initalize-mutexes.patch";
++      url = "https://github.com/grame-cncm/faustlive/commit/fdd46b12202def9731b9ed2f6363287af16be892.patch";
++      hash = "sha256-yH95Y4Jbqgs8siE9rtutmu5C2sNZwQMJzCgDYqNBDj4=";
++    })
 +  ];
- 
-   buildInputs = [
--    llvm_10 qt5.qtbase qrencode libmicrohttpd libjack2 alsa-lib faust curl
--    bc coreutils which libsndfile flac libogg libvorbis libopus libxcb gnutls libtasn1 p11-kit
-+    alsa-lib
-+    bc
-+    coreutils
-+    curl
++
++  strictDeps = true;
++
+   nativeBuildInputs = [
+     cmake
 +    faust
-+    flac
-+    gnutls
-+    libjack2
-+    libmicrohttpd
-+    libogg
-+    libopus
-+    libsndfile
-+    libtasn1
-+    libvorbis
-+    libxcb
-+    llvm_10
-+    p11-kit
-+    qrencode
-+    qt5.qtbase
++    llvm
+     pkg-config
+     qt5.wrapQtAppsHook
 +    which
    ];
  
-   makeFlags = [ "PREFIX=$(out)" ];
+   buildInputs = [
+     alsa-lib
+-    bc
+-    coreutils
+     curl
+     faust
+     flac
+     gnutls
+     libjack2
+     libmicrohttpd
++    libmpg123
+     libogg
+     libopus
+     libsndfile
+     libtasn1
+     libvorbis
+     libxcb
+-    llvm_10
++    llvm
+     p11-kit
+     qrencode
+     qt5.qtbase
+-    which
+   ];
+ 
+-  makeFlags = [ "PREFIX=$(out)" ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/FaustLive --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmicrohttpd libsndfile faust llvm_10 ]}"
+-  '';
++  cmakeFlags = [
++    "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"
++  ];
+ 
+   postPatch = "cd Build";
+ 

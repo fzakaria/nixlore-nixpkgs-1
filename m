@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph-osd-device-activation: a systemd service to trigger underlying LVM device activation
-Date: Thu, 25 Jan 2024 14:02:46 +0000
-Message-ID: <281924.c1910279390@nixpkgs.nixlore.dev>
-In-Reply-To: <281924@nixpkgs.nixlore.dev>
-References: <281924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.13.6 -> 0.14.2
+Date: Thu, 25 Jan 2024 15:02:47 +0000
+Message-ID: <281926.r1843955354@nixpkgs.nixlore.dev>
+In-Reply-To: <281926@nixpkgs.nixlore.dev>
+References: <281926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281924#issuecomment-1910279390
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281926#pullrequestreview-1843955354
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I don't think there's a certain urgency to land this right now, especially considering even ceph itself doesn't build on the current channel ;-) I'd prefer to stay more in line with how it looks like on other distros, so yeah, let's try that approach first.
+Approved.
+
+Reviewed-by: otavio <otavio@users.noreply.github.com>

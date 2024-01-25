@@ -1,34 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fable: 4.9.0 -> 4.10.0
-Date: Thu, 25 Jan 2024 16:54:09 +0000
-Message-ID: <283802.patch.5d3d1c4dad8a@nixpkgs.nixlore.dev>
-In-Reply-To: <283802@nixpkgs.nixlore.dev>
-References: <283802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscad-unstable: init at 2024-01-22
+Date: Thu, 25 Jan 2024 16:54:37 +0000
+Message-ID: <283651.c1910608044@nixpkgs.nixlore.dev>
+In-Reply-To: <283651@nixpkgs.nixlore.dev>
+References: <283651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283802/commits/5d3d1c4dad8a93eada95e72e6e47b496101edf50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283651#issuecomment-1910608044
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The expression looks OK.
 
-diff --git a/pkgs/development/tools/fable/default.nix b/pkgs/development/tools/fable/default.nix
-index 93757b3cd8e2..30bf14f4fcf4 100644
---- a/pkgs/development/tools/fable/default.nix
-+++ b/pkgs/development/tools/fable/default.nix
-@@ -2,9 +2,9 @@
- 
- buildDotnetGlobalTool {
-   pname = "fable";
--  version = "4.9.0";
-+  version = "4.10.0";
- 
--  nugetSha256 = "sha256-BB3jCsIz6Y9LjBhoEBzYLXttwLOBb4n1EpqJwImjo9A=";
-+  nugetSha256 = "sha256-qSnPb+qjF10gzP8LSvvqnAXa0tedvOMHCrVd8zTtZl0=";
-   passthru.updateScript = ./update.sh;
- 
-   meta = with lib; {
+If you want, you could add me as a maintainer, to have ofborg nag me about merging the updates… can't speak for the others (but presumably sooner or later this build system will happen to be in the stable version)
+
+I think binaries from CUDA distribution might indeed be under CUDA EULA even if the source is better licensed? It would be unfortunate have only OpenSCAD version that touches unfree binary distributions or is limited in the GPUs it agrees to use. I guess it is not pressing until this is the stable version, but well, eventually…

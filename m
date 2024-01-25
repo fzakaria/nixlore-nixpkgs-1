@@ -1,112 +1,124 @@
 From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] serles-acme: init at 1.1.0
-Date: Thu, 25 Jan 2024 10:50:44 +0000
-Message-ID: <283736.patch.2c5ea4289e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add top-level serles-acme package
+Date: Thu, 25 Jan 2024 10:50:45 +0000
+Message-ID: <283736.patch.066dada36870@nixpkgs.nixlore.dev>
 In-Reply-To: <283736@nixpkgs.nixlore.dev>
 References: <283736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283736/commits/2c5ea4289e5819e0ba5d224525f6f5f0ab7ce0d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283736/commits/066dada36870ed65b6cab3764f2c33a518f98c88
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/serles-acme/default.nix    | 53 +++++++++++++++++++
- .../serles-acme/remove-bin.patch              | 12 +++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/serles-acme/default.nix
- create mode 100644 pkgs/development/python-modules/serles-acme/remove-bin.patch
+ .../networking/serles-acme/default.nix        | 44 +++++++++++++++++++
+ .../python-modules/serles-acme/default.nix    | 24 +++++-----
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 59 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/applications/networking/serles-acme/default.nix
 
-diff --git a/pkgs/development/python-modules/serles-acme/default.nix b/pkgs/development/python-modules/serles-acme/default.nix
+diff --git a/pkgs/applications/networking/serles-acme/default.nix b/pkgs/applications/networking/serles-acme/default.nix
 new file mode 100644
-index 000000000000..d0068ec718cd
+index 000000000000..652bd60875f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/serles-acme/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+  , buildPythonPackage
-+  , fetchFromGitHub
-+  , flask
-+  , flask-restful
-+  , flask-sqlalchemy
-+  , requests
-+  , jwcrypto
-+  , cryptography
-+  , dnspython
-+  , gunicorn
-+  , pip
-+}:
++++ b/pkgs/applications/networking/serles-acme/default.nix
+@@ -0,0 +1,44 @@
++{ stdenv, python3 }:
 +
-+buildPythonPackage rec {
-+  pname = "serles-acme";
-+  version = "1.1.0";
-+  format = "setuptools";
++let
++  python = python3;
++  serles-acme = python.pkgs.serles-acme;
++in
++stdenv.mkDerivation rec {
++  inherit (serles-acme) pname version;
++  inherit python;
 +
-+  src = fetchFromGitHub {
-+    owner = "dvtirol";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dfEItEQqEAnpfbX5AW5a+ZnI7UmCyGCWfm92W+dCWEY=";
-+  };
++  nativeBuildInputs = [ python.pkgs.wrapPython ];
++  dontUnpack = true;
 +
-+  propagatedBuildInputs = [
-+    flask
-+    flask-restful
-+    flask-sqlalchemy
-+    requests
-+    jwcrypto
-+    cryptography
-+    dnspython
++  pythonPath = [
++    serles-acme
++    python.pkgs.gunicorn
 +  ];
 +
-+  patches = [
-+    # Remove bin/serles because it references a global config file
-+    ./remove-bin.patch
-+  ];
++  gunicornScript = ''
++    #!/bin/sh
++    exec python -m gunicorn.app.wsgiapp "serles:create_app()" "$@"
++  '';
 +
-+  nativeCheckInputs = [
-+    pip
-+  ];
++  installPhase = ''
++    runHook preInstall
 +
-+  meta = with lib; {
-+    homepage = src.meta.homepage;
-+    description = "Pluggable ACME: a tiny ACME-CA implementation to enhance existing CA infrastructure";
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ bouk ];
-+    license = with licenses; [ gpl3Plus ];
++    wrapPythonPrograms
++
++    mkdir -p $out/bin
++
++    echo "$gunicornScript" > $out/bin/serles
++    chmod +x $out/bin/serles
++    wrapProgram $out/bin/serles \
++      --set PATH ${python.pkgs.python}/bin \
++      --set PYTHONPATH $program_PYTHONPATH
++
++    runHook postInstall
++  '';
++
++  meta = {
++    inherit (serles-acme.meta) homepage description platforms maintainers license;
++    mainProgram = "serles";
 +  };
 +}
-diff --git a/pkgs/development/python-modules/serles-acme/remove-bin.patch b/pkgs/development/python-modules/serles-acme/remove-bin.patch
-new file mode 100644
-index 000000000000..fcd8f35fd929
---- /dev/null
-+++ b/pkgs/development/python-modules/serles-acme/remove-bin.patch
-@@ -0,0 +1,12 @@
-+diff --git a/setup.py b/setup.py
-+index 403483f..e24ac01 100644
-+--- a/setup.py
-++++ b/setup.py
-+@@ -13,7 +13,6 @@ setup(
-+     version="1.1.0",
-+     packages=find_packages(),
-+     python_requires=">=3.6",
-+-    scripts=["bin/serles"],
-+     install_requires=[
-+         "flask",
-+         "Flask-RESTful",
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5de991d45483..2c6d3dbfb45f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13102,6 +13102,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/serles-acme/default.nix b/pkgs/development/python-modules/serles-acme/default.nix
+index d0068ec718cd..62cf4e18f2e0 100644
+--- a/pkgs/development/python-modules/serles-acme/default.nix
++++ b/pkgs/development/python-modules/serles-acme/default.nix
+@@ -1,15 +1,16 @@
+ { lib
+-  , buildPythonPackage
+-  , fetchFromGitHub
+-  , flask
+-  , flask-restful
+-  , flask-sqlalchemy
+-  , requests
+-  , jwcrypto
+-  , cryptography
+-  , dnspython
+-  , gunicorn
+-  , pip
++, buildPythonPackage
++, fetchFromGitHub
++, flask
++, flask-restful
++, flask-sqlalchemy
++, requests
++, jwcrypto
++, cryptography
++, dnspython
++, gunicorn
++, pip
++, zeep
+ }:
  
-   serializable = callPackage ../development/python-modules/serializable { };
+ buildPythonPackage rec {
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     jwcrypto
+     cryptography
+     dnspython
++    zeep
+   ];
  
-+  serles-acme = callPackage ../development/python-modules/serles-acme { };
+   patches = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d895297e963..9748f07a024d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17229,6 +17229,8 @@ with pkgs;
+ 
+   serialdv = callPackage ../development/libraries/serialdv {  };
+ 
++  serles-acme = callPackage ../applications/networking/serles-acme { };
 +
-   serpent = callPackage ../development/python-modules/serpent { };
+   serpent = callPackage ../development/compilers/serpent { };
  
-   serpy = callPackage ../development/python-modules/serpy { };
+   shmig = callPackage ../development/tools/database/shmig { };

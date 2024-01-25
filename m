@@ -1,21 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 23.12.4 -> 24.1.2
-Date: Thu, 25 Jan 2024 01:13:05 +0000
-Message-ID: <282108.r1842675046@nixpkgs.nixlore.dev>
-In-Reply-To: <282108@nixpkgs.nixlore.dev>
-References: <282108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.scipy: 1.11.4 -> 1.12.0
+Date: Thu, 25 Jan 2024 05:44:16 +0000
+Message-ID: <282506.c1909395317@nixpkgs.nixlore.dev>
+In-Reply-To: <282506@nixpkgs.nixlore.dev>
+References: <282506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282108#pullrequestreview-1842675046
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282506#issuecomment-1909395317
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff and ofborg LGTM.
-
-Thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+@DavHau @doronbehar @vcunat `scikit-learn` failure may be fixed by a version bump, see #283666.

@@ -1,31 +1,54 @@
-From: "Antoine Toinux" <root@stonkstation.local>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-rebuild: Fetch Flake's default configurationName (Hostname) from targetHost
-Date: Thu, 25 Jan 2024 00:50:01 +0000
-Message-ID: <283634.patch.03b68f14319c@nixpkgs.nixlore.dev>
-In-Reply-To: <283634@nixpkgs.nixlore.dev>
-References: <283634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Feat: add 5 vscode extensions
+Date: Thu, 25 Jan 2024 00:51:11 +0000
+Message-ID: <283635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283634/commits/03b68f14319c179b146e04405763a458a23247c2
-X-GitHub-Login: itzwam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283635
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index bde6ff9d959b..ff4184e19618 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -390,7 +390,7 @@ if [[ -n $flake ]]; then
-        flakeAttr="${BASH_REMATCH[2]}"
-     fi
-     if [[ -z $flakeAttr ]]; then
--        read -r hostname < /proc/sys/kernel/hostname
-+        hostname="$(targetHostCmd cat /proc/sys/kernel/hostname)"
-         if [[ -z $hostname ]]; then
-             hostname=default
-         fi
+I added 5 Visual Studio Code extensions not available currently in `nixpkgs`:
+- aaron-bond.better-comments
+- alexisvt.flutter-snippets
+- christian-kohler.npm-intellisense
+- ecmel.vscode-html-css
+- earthfile-syntax-highlighting
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283635
+base-commit: 559ddda570f61c4b66fb53162db7ce781c818f9f

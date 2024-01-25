@@ -1,19 +1,37 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ViZiD" <ViZiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localproxy: fix `gcc-13` build failure
-Date: Thu, 25 Jan 2024 19:15:43 +0000
-Message-ID: <283814.c1910829151@nixpkgs.nixlore.dev>
-In-Reply-To: <283814@nixpkgs.nixlore.dev>
-References: <283814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objection init at 1.11.0
+Date: Thu, 25 Jan 2024 19:17:35 +0000
+Message-ID: <283590.rc1466818327@nixpkgs.nixlore.dev>
+In-Reply-To: <283590.rc1466493167@nixpkgs.nixlore.dev>
+References: <283590@nixpkgs.nixlore.dev> <283590.rc1466493167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283814#issuecomment-1910829151
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590#discussion_r1466818327
+X-GitHub-Login: ViZiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283814` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    pygments
+> +    setuptools
+> +
+> +    frida-tools
+> +    litecli
+> +  ];
+> +
+> +  # i can't figure out how to fix tests
 
-  1 package built:
+I added running tests, but most of them fail, I don't know why, there's a pretty big log...
 
-- localproxy
+```nix
+ nativeCheckInputs = [
+    unittestCheckHook
+  ];
+  
+ preCheck = ''
+    export HOME=$TMPDIR
+  '';
+```

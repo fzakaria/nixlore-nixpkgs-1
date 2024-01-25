@@ -1,31 +1,19 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: compile with harfbuzz
-Date: Thu, 25 Jan 2024 09:05:49 +0000
-Message-ID: <283527.c1909704373@nixpkgs.nixlore.dev>
-In-Reply-To: <283527@nixpkgs.nixlore.dev>
-References: <283527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhwy: disable RVV
+Date: Thu, 25 Jan 2024 09:06:30 +0000
+Message-ID: <283444.r1843179760@nixpkgs.nixlore.dev>
+In-Reply-To: <283444@nixpkgs.nixlore.dev>
+References: <283444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283527#issuecomment-1909704373
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283444#pullrequestreview-1843179760
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the closure size increase like for headless?
+Approved.
 
-This is done on `master` as I don't want rebuild the world, but it should be the same.
+Fixes the build failure for me
 
-With Harfbuzz:
-```
-$ nix path-info --closure-size --human-readable .#ffmpeg-headless.bin
-/nix/store/a455w70vyi1cqyczf515da8r0ndxgf46-ffmpeg-headless-6.1-bin	 186.3M
-```
-
-Without Harfbuz:
-```
-$ nix path-info --closure-size --human-readable .#ffmpeg-headless.bin
-/nix/store/lfbhdpkymh9vi760flify9w03gpz8x4b-ffmpeg-headless-6.1-bin	 186.2M
-```
-
-That's huge, I'm not sure the cache can hold that much data /s
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

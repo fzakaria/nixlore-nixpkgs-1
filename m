@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update dockerTools.pullImage content and use doc conventions
-Date: Thu, 25 Jan 2024 16:30:30 +0000
-Message-ID: <283106.c1910561651@nixpkgs.nixlore.dev>
-In-Reply-To: <283106@nixpkgs.nixlore.dev>
-References: <283106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {mpich,openmpi}: optionally link against slurm's libpmi2
+Date: Thu, 25 Jan 2024 16:44:04 +0000
+Message-ID: <283071.rc1466653312@nixpkgs.nixlore.dev>
+In-Reply-To: <283071.rc1466532364@nixpkgs.nixlore.dev>
+References: <283071@nixpkgs.nixlore.dev> <283071.rc1466532364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283106#issuecomment-1910561651
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283071#discussion_r1466653312
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
 
-https://discourse.nixos.org/t/2024-01-25-documentation-team-meeting-notes-106/38792/1
+Oh, the logic should be the reverse

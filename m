@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
-Date: Thu, 25 Jan 2024 13:26:02 +0000
-Message-ID: <282184.c1910218939@nixpkgs.nixlore.dev>
-In-Reply-To: <282184@nixpkgs.nixlore.dev>
-References: <282184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.rtree: 1.1.0 -> 1.2.0
+Date: Thu, 25 Jan 2024 14:11:54 +0000
+Message-ID: <282165.r1843837456@nixpkgs.nixlore.dev>
+In-Reply-To: <282165@nixpkgs.nixlore.dev>
+References: <282165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1910218939
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282165#pullrequestreview-1843837456
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @samuela I saw you're using that with Ubuntu? Did you try nixglhost?
+Approved.
 
-oooh no i hadn't heard of nixglhost before... i'll give that a shot!
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-23.11]_alsa-ucm-conf:_apply_p?= =?utf-8?q?atch_to_fix_SplitPCM:_Device_argument_may_not_b=E2=80=A6?=
-Date: Thu, 25 Jan 2024 08:23:19 +0000
-Message-ID: <283705.merged.1706170999@nixpkgs.nixlore.dev>
-In-Reply-To: <283705@nixpkgs.nixlore.dev>
-References: <283705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
+Date: Thu, 25 Jan 2024 08:25:58 +0000
+Message-ID: <283701.rc1466001980@nixpkgs.nixlore.dev>
+In-Reply-To: <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
+References: <283701@nixpkgs.nixlore.dev> <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283705
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#discussion_r1466001980
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as b09108ab18f4158a587b6dff87b3383119b15775.
+> diff --git a/pkgs/development/web/insomnium/default.nix b/pkgs/development/web/insomnium/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  appname = "Insomnium";
+> +  name = "${appname}.Core-${version}";
+> +  meta = with lib; {
+> +    description =
+> +      "Fast local API testing tool that is privacy-focused and 100% local";
+> +    homepage = "https://github.com/ArchGPT/insomnium";
+> +    license = licenses.mit;
+> +    maintainers = [ "nephalemsec" ];
+
+Why don't you add yourself to [the maintainer's list](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix)?

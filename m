@@ -1,40 +1,49 @@
-From: "Lucas Bergman" <lucas@bergmans.us>
+From: "traxys" <traxys@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] moneydance: add 'jvmFlags'
-Date: Thu, 25 Jan 2024 21:18:16 +0000
-Message-ID: <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
-In-Reply-To: <283860@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nominatim: Add pyosmium to the dependencies
+Date: Thu, 25 Jan 2024 21:19:55 +0000
+Message-ID: <283861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860/commits/d3bca4cb5d79f22e8abc537cb0a8f9cfe746cd56
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283861
+X-GitHub-Login: traxys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An example use case is that Java/Swing UIs, including Moneydance, are
-often difficult to use on very high-resolution screens but can be fixed by
-adding something like `-Dsun.java2d.uiScale=2` to JVM flags.
----
- pkgs/by-name/mo/moneydance/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This package is required to perform updates of nominatim (using replication --once)
 
-diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-index 44bd8c220412..5222684f706b 100644
---- a/pkgs/by-name/mo/moneydance/package.nix
-+++ b/pkgs/by-name/mo/moneydance/package.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, }:
-+{ lib, stdenv, fetchzip, makeWrapper, openjdk21, openjfx21, jvmFlags ? [ ] }:
- let jdk = openjdk21.override { enableJavaFX = true; };
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "moneydance";
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation (finalAttrs: {
-       "javafx.swing,javafx.controls,javafx.graphics"
-       "-classpath"
-       "${placeholder "out"}/libexec/*"
--    ] ++ [ "Moneydance" ];
-+    ] ++ jvmFlags ++ [ "Moneydance" ];
-   in ''
-     runHook preInstall
- 
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283861
+base-commit: d3a15f043281e6813e5233bc8bca24c27179bd34

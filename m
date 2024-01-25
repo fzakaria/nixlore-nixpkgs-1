@@ -1,100 +1,49 @@
-From: "Alexandros Liarokapis" <liarokapis.v@gmail.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Decrease the size of arm-none-eabi when using newlib-nano as libc.
-Date: Thu, 25 Jan 2024 00:00:31 +0000
-Message-ID: <283629.patch.d2f6ec337c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <283629@nixpkgs.nixlore.dev>
-References: <283629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] silicon: 0.5.1 -> 0.5.2
+Date: Thu, 25 Jan 2024 00:02:10 +0000
+Message-ID: <283630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283629/commits/d2f6ec337c8e2dfab68204604b72e400c8624dbd
-X-GitHub-Login: liarokapisv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283630
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newlib-nano is used to decrease the produced binary size as much as
-possible.
+## Description of changes
 
-As such, it is usually built with -Os optimization flags
-along with -fdata-sections and -ffunction-sections flags to allow
-better discarding using `-Wl,--gc-sections`.
+Upgrade to [0.5.2](https://github.com/Aloxaf/silicon/releases/tag/v0.5.2) including these [changes](https://github.com/Aloxaf/silicon/compare/v0.5.1...v0.5.2).
 
-Libstdc++ in this case should also be built with the same flags and with
-disabled exceptions in order to reduce it's binary size considerably.
+## Things done
 
-The above match the behavior of the upstream GNU Arm Embedded toolchain.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../gcc/common/extra-target-flags.nix         | 33 +++++++++++--------
- pkgs/development/misc/newlib/default.nix      |  8 +++++
- 2 files changed, 28 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/common/extra-target-flags.nix b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-index 30a24185e3b4..241f8c01080a 100644
---- a/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-+++ b/pkgs/development/compilers/gcc/common/extra-target-flags.nix
-@@ -8,26 +8,33 @@ in
-   # For non-cross builds these flags are currently assigned in builder.sh.
-   # It would be good to consolidate the generation of makeFlags
-   # ({C,CXX,LD}FLAGS_FOR_{BUILD,TARGET}, etc...) at some point.
--  EXTRA_FLAGS_FOR_TARGET = let
-+  EXTRA_FLAGS_FOR_TARGET =
-+    let
-+      commonFlags = "-O2";
-+      nanoFlags = "-Os -fdata-sections -ffunction-sections -fno-exceptions";
-       mkFlags = dep: langD: lib.optionals (targetPlatform != hostPlatform && dep != null && !langD) ([
--        "-O2 -idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
-+        (if targetPlatform.isNone && targetPlatform.libc == "newlib-nano" then nanoFlags else commonFlags)
-+        "-idirafter ${lib.getDev dep}${dep.incdir or "/include"}"
-       ] ++ lib.optionals (! withoutTargetLibc) [
-         "-B${lib.getLib dep}${dep.libdir or "/lib"}"
-       ]);
--    in mkFlags libcCross langD
--       ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null) langD)
--    ;
-+    in
-+    mkFlags libcCross langD
-+    ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null) langD)
-+  ;
- 
--  EXTRA_LDFLAGS_FOR_TARGET = let
-+  EXTRA_LDFLAGS_FOR_TARGET =
-+    let
-       mkFlags = dep: lib.optionals (targetPlatform != hostPlatform && dep != null) ([
-         "-Wl,-L${lib.getLib dep}${dep.libdir or "/lib"}"
-       ] ++ (if withoutTargetLibc then [
--          "-B${lib.getLib dep}${dep.libdir or "/lib"}"
--        ] else [
--          "-Wl,-rpath,${lib.getLib dep}${dep.libdir or "/lib"}"
--          "-Wl,-rpath-link,${lib.getLib dep}${dep.libdir or "/lib"}"
-+        "-B${lib.getLib dep}${dep.libdir or "/lib"}"
-+      ] else [
-+        "-Wl,-rpath,${lib.getLib dep}${dep.libdir or "/lib"}"
-+        "-Wl,-rpath-link,${lib.getLib dep}${dep.libdir or "/lib"}"
-       ]));
--    in mkFlags libcCross
--       ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null))
--    ;
-+    in
-+    mkFlags libcCross
-+    ++ lib.optionals (!withoutTargetLibc) (mkFlags (threadsCross.package or null))
-+  ;
- }
-diff --git a/pkgs/development/misc/newlib/default.nix b/pkgs/development/misc/newlib/default.nix
-index f9490ac1d2bf..f9df98d56875 100644
---- a/pkgs/development/misc/newlib/default.nix
-+++ b/pkgs/development/misc/newlib/default.nix
-@@ -88,6 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   dontDisableStatic = true;
- 
-+  preBuild = lib.optionalString nanoizeNewlib (
-+    let
-+      flags = "-Os -fdata-sections -ffunction-sections";
-+    in ''
-+    makeFlagsArray+=(CFLAGS="${flags}" CXXFLAGS="${flags}")
-+    ''
-+  );
-+
-   # apply necessary nano changes from https://developer.arm.com/-/media/Files/downloads/gnu/12.2.rel1/manifest/copy_nano_libraries.sh?rev=4c50be6ccb9c4205a5262a3925317073&hash=1375A7B0A1CD0DB9B9EB0D2B574ADF66
-   postInstall = lib.optionalString nanoizeNewlib ''
-     mkdir -p $out${finalAttrs.passthru.incdir}/newlib-nano
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283630
+base-commit: 7b1be1e6d433903eecc598729f4d4ba216a12a4c

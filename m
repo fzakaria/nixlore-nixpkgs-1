@@ -1,81 +1,39 @@
-From: "Nathan Henrie" <nate@n8henrie.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] single-file-cli: init at 1.1.49
-Date: Thu, 25 Jan 2024 22:36:40 +0000
-Message-ID: <283878.patch.5d94d229fa81@nixpkgs.nixlore.dev>
-In-Reply-To: <283878@nixpkgs.nixlore.dev>
-References: <283878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Thu, 25 Jan 2024 22:37:57 +0000
+Message-ID: <283860.rc1467036533@nixpkgs.nixlore.dev>
+In-Reply-To: <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev> <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283878/commits/5d94d229fa81acfdd4d786984254c94637f40c7c
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1467036533
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/single-file-cli/package.nix | 56 +++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/si/single-file-cli/package.nix
+> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  in ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out $out/bin
+> +    dpkg -x $src $out
+> +    mv $out/opt/Moneydance/lib $out/libexec
+> +    rm -rf $out/opt
+> +    makeWrapper ${jdk}/bin/java $out/bin/moneydance --add-flags "${flags}"
 
-diff --git a/pkgs/by-name/si/single-file-cli/package.nix b/pkgs/by-name/si/single-file-cli/package.nix
-new file mode 100644
-index 000000000000..13da0e896d15
---- /dev/null
-+++ b/pkgs/by-name/si/single-file-cli/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  chromium,
-+  chromedriver,
-+  python3,
-+}:
-+buildNpmPackage {
-+  pname = "single-file-cli";
-+  version = "1.1.49";
-+
-+  src = fetchFromGitHub {
-+    owner = "gildas-lormeau";
-+    repo = "single-file-cli";
-+    rev = "af0f6f119edd8bf82bce3860fa55cfad869ac874";
-+    hash = "sha256-5pozqrIIanoLF4eugLxPRsUaoUYJurliovFFBYO/mC4=";
-+  };
-+  npmDepsHash = "sha256-wiBpWw9nb/pWVGIc4Vl/IxxR5ic0LzLMMr3WxRNvYdM=";
-+
-+  nativeCheckInputs = [chromium chromedriver];
-+  doCheck = stdenv.isLinux;
-+
-+  postBuild = ''
-+    patchShebangs ./single-file
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ${python3}/bin/python -m http.server --bind 127.0.0.1 &
-+    pid=$!
-+
-+    ./single-file \
-+      --browser-headless \
-+      --web-driver-executable-path=chromedriver \
-+      --back-end=webdriver-chromium \
-+      http://127.0.0.1:8000
-+
-+    grep -F 'Page saved with SingleFile' 'Directory listing for'*.html
-+
-+    kill $pid
-+    wait
-+
-+    runHook postCheck
-+  '';
-+
-+  meta = {
-+    description = "CLI tool for saving a faithful copy of a complete web page in a single HTML file";
-+    homepage = "https://github.com/gildas-lormeau/single-file-cli";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [n8henrie];
-+    mainProgram = "single-file";
-+  };
-+}
+I don't know that we can rely on `escapeShellArgs` working correctly inside a double-quoted context.
+
+Perhaps add multiple `--add-flags` parameters, one for each flag.
+
+Something like this perhaps:
+```nix
+let
+  wrapperArgs = lib.concatMapStringSep " " (flag: "--add-flags ${lib.escapeShellArg arg}") flags;
+in
+''
+  makeWrapper ${jdk}/bin/java $out/bin/moneydance ${wrapperArgs}
+''
+```

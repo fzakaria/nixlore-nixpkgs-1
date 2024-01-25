@@ -1,49 +1,63 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prusa-slicer: fix build on darwin
-Date: Thu, 25 Jan 2024 05:50:32 +0000
-Message-ID: <283675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prusa-slicer: fix build on aarch64-darwin
+Date: Thu, 25 Jan 2024 05:50:33 +0000
+Message-ID: <283675.patch.1860d8a145db@nixpkgs.nixlore.dev>
+In-Reply-To: <283675@nixpkgs.nixlore.dev>
+References: <283675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283675/commits/1860d8a145db32ab911a8fe88a437e89aca54459
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Supersedes #283524.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/prusa-slicer/default.nix | 4 ++++
+ pkgs/top-level/all-packages.nix                 | 4 +++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283675
-base-commit: c7a9d44dc76e1843542da9ab19cd0a1bafbbcd18
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index ab13a68d60e5..724bfcc4ecce 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -9,6 +9,7 @@
+ , cereal
+ , cgal
+ , curl
++, darwin
+ , dbus
+ , eigen
+ , expat
+@@ -111,6 +112,8 @@ stdenv.mkDerivation (finalAttrs: {
+     catch2
+   ] ++ lib.optionals withSystemd [
+     systemd
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk_11_0.frameworks.CoreWLAN
+   ];
+ 
+   separateDebugInfo = true;
+@@ -190,6 +193,7 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/prusa3d/PrusaSlicer";
+     license = licenses.agpl3;
+     maintainers = with maintainers; [ moredread tweber tmarkus ];
++    platforms = platforms.unix;
+   } // lib.optionalAttrs (stdenv.isDarwin) {
+     mainProgram = "PrusaSlicer";
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bab3ff8b0e2..d4f4237e1c60 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35376,7 +35376,9 @@ with pkgs;
+ 
+   printrun = callPackage ../applications/misc/printrun { };
+ 
+-  prusa-slicer = darwin.apple_sdk_11_0.callPackage ../applications/misc/prusa-slicer { };
++  prusa-slicer = darwin.apple_sdk_11_0.callPackage ../applications/misc/prusa-slicer {
++    stdenv = if stdenv.isDarwin then overrideLibcxx darwin.apple_sdk_11_0.llvmPackages_14.stdenv else stdenv;
++  };
+ 
+   super-slicer = darwin.apple_sdk_11_0.callPackage ../applications/misc/prusa-slicer/super-slicer.nix { };
+ 

@@ -1,15 +1,17 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.2_=E2=86=92_2.2.3-unstable-202?= =?utf-8?q?4-01-22?=
-Date: Thu, 25 Jan 2024 17:06:56 +0000
-Message-ID: <283730.c1910630607@nixpkgs.nixlore.dev>
-In-Reply-To: <283730@nixpkgs.nixlore.dev>
-References: <283730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fable: 4.9.0 -> 4.10.0
+Date: Thu, 25 Jan 2024 17:07:37 +0000
+Message-ID: <283802.r1844249181@nixpkgs.nixlore.dev>
+In-Reply-To: <283802@nixpkgs.nixlore.dev>
+References: <283802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283730#issuecomment-1910630607
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283802#pullrequestreview-1844249181
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's still needed for ZFS 2.1.x series.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

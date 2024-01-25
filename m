@@ -1,15 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "presto8" <presto8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vrc-get: 1.3.0 -> 1.5.2
-Date: Tue, 23 Jan 2024 22:28:43 +0000
-Message-ID: <273192.merged.1706048923@nixpkgs.nixlore.dev>
-In-Reply-To: <273192@nixpkgs.nixlore.dev>
-References: <273192@nixpkgs.nixlore.dev>
+Subject: Re: Apparmor service fails to start after nixos-rebuild switch
+Date: Thu, 25 Jan 2024 01:25:13 +0000
+Message-ID: <273164.c1909193503@nixpkgs.nixlore.dev>
+In-Reply-To: <273164@nixpkgs.nixlore.dev>
+References: <273164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273192
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273164#issuecomment-1909193503
+X-GitHub-Login: presto8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ffbec298031986a20e5edddd270a3288faee141.
+As a workaround, adding this to configuration.nix appears to work:
+
+```
+security.apparmor.policies.dummy.profile = ''
+    /dummy {
+    }
+  '';
+```
+
+After this, the first nixos-rebuild switch will still cause the issue (because the profile is not installed yet). But on the second and subsequent nixos-rebuilds, there is no error message on my system.
+
+Can someone else try it and see if it works on their system too? If so, it may help to figure out the proper solution.

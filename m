@@ -1,48 +1,47 @@
-From: "gabyx" <gabyx@users.noreply.github.com>
+From: =?utf-8?q?Gabriel_N=C3=BCtzi?= <gnuetzi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feat: Update `bazecor` from 1.3.9 to 1.3.10
-Date: Thu, 25 Jan 2024 13:29:17 +0000
-Message-ID: <283766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazecor: 1.3.9 -> 1.3.11
+Date: Thu, 25 Jan 2024 13:29:18 +0000
+Message-ID: <283766.patch.0c7a83633636@nixpkgs.nixlore.dev>
+In-Reply-To: <283766@nixpkgs.nixlore.dev>
+References: <283766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283766/commits/0c7a83633636332a271176d957041c5097ef47c1
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- Update `bazecor` to 1.3.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bazecor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283766
-base-commit: 2d96747851e5c635234001bbe482d445204fc57b
+diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+index 0767c3c03818..128c668eb0a5 100644
+--- a/pkgs/applications/misc/bazecor/default.nix
++++ b/pkgs/applications/misc/bazecor/default.nix
+@@ -5,13 +5,13 @@
+ 
+ appimageTools.wrapAppImage rec {
+   pname = "bazecor";
+-  version = "1.3.9";
++  version = "1.3.11";
+ 
+   src = appimageTools.extract {
+     inherit pname version;
+     src = fetchurl {
+       url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
+-      hash = "sha256-qve5xxhhyVej8dPDkZ7QQdeDUmqGO4pHJTykbS4RhAk=";
++      hash = "sha256-iMurQDF0CBMnJnjmEgNIKYd8C5B4FguMi4Jqa3dHr3o=";
+     };
+ 
+     # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+@@ -26,7 +26,7 @@ appimageTools.wrapAppImage rec {
+ 
+   # also make sure to update the udev rules in ./10-dygma.rules; most recently
+   # taken from
+-  # https://github.com/Dygmalab/Bazecor/blob/v1.3.9/src/main/utils/udev.ts#L6
++  # https://github.com/Dygmalab/Bazecor/blob/v1.3.11/src/main/utils/udev.ts#L6
+ 
+   extraPkgs = p: (appimageTools.defaultFhsEnvArgs.multiPkgs p) ++ [
+     p.glib

@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idris2Packages.idris2Lsp: init at 2024-01-21
-Date: Thu, 25 Jan 2024 16:04:33 +0000
-Message-ID: <283648.c1910510983@nixpkgs.nixlore.dev>
-In-Reply-To: <283648@nixpkgs.nixlore.dev>
-References: <283648@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.2_=E2=86=92_2.2.3-unstable-202?= =?utf-8?q?4-01-22?=
+Date: Thu, 25 Jan 2024 16:12:30 +0000
+Message-ID: <283730.c1910526953@nixpkgs.nixlore.dev>
+In-Reply-To: <283730@nixpkgs.nixlore.dev>
+References: <283730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283648#issuecomment-1910510983
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283730#issuecomment-1910526953
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on `x86_64-linux`.
+I'm not maintainer of ZFS 2.2.x series anymore.

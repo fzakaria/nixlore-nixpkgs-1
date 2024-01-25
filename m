@@ -1,49 +1,45 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Yuzu updates for 2024-01-28
-Date: Thu, 25 Jan 2024 19:49:33 +0000
-Message-ID: <283822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] yuzu: drop vulkan-headers override
+Date: Thu, 25 Jan 2024 19:49:34 +0000
+Message-ID: <283822.patch.20aa41fb816e@nixpkgs.nixlore.dev>
+In-Reply-To: <283822@nixpkgs.nixlore.dev>
+References: <283822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283822/commits/20aa41fb816ec8faa90c3eab8076d591068305df
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Drop vulkan-headers override, fix update script so it's actually runnable in a single shot, I hate computers so much.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+We have a new enough one by default now
 ---
+ pkgs/applications/emulators/yuzu/default.nix | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283822
-base-commit: 1e5988ee34cb0c0c5d0db9594f51841455730f54
+diff --git a/pkgs/applications/emulators/yuzu/default.nix b/pkgs/applications/emulators/yuzu/default.nix
+index 116f12b2a963..6852da378650 100644
+--- a/pkgs/applications/emulators/yuzu/default.nix
++++ b/pkgs/applications/emulators/yuzu/default.nix
+@@ -1,4 +1,4 @@
+-{ qt6Packages, makeScopeWithSplicing', generateSplicesForMkScope, vulkan-headers, fetchFromGitHub }:
++{ qt6Packages, makeScopeWithSplicing', generateSplicesForMkScope }:
+ 
+ makeScopeWithSplicing' {
+   otherSplices = generateSplicesForMkScope "yuzuPackages";
+@@ -8,15 +8,5 @@ makeScopeWithSplicing' {
+ 
+     mainline = self.callPackage ./mainline.nix {};
+     early-access = self.callPackage ./early-access {};
+-
+-    vulkan-headers = vulkan-headers.overrideAttrs(old: rec {
+-      version = "1.3.274";
+-      src = fetchFromGitHub {
+-        owner = "KhronosGroup";
+-        repo = "Vulkan-Headers";
+-        rev = "v${version}";
+-        hash = "sha256-SsS5VlEnhjOSu8MlIVC0d2r2EAf8QsNJPEAXNtbDOJ4=";
+-      };
+-    });
+   };
+ }

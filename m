@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "moinessim" <moinessim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone: 1.65.1 -> 1.65.2
-Date: Wed, 24 Jan 2024 23:54:48 +0000
-Message-ID: <283546.merged.1706140488@nixpkgs.nixlore.dev>
-In-Reply-To: <283546@nixpkgs.nixlore.dev>
-References: <283546@nixpkgs.nixlore.dev>
+Subject: Re: buildDotnetModule seems to break when specifying the projectFile and setting packNupkg=true?
+Date: Thu, 25 Jan 2024 00:07:53 +0000
+Message-ID: <283430.c1909128799@nixpkgs.nixlore.dev>
+In-Reply-To: <283430@nixpkgs.nixlore.dev>
+References: <283430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283430#issuecomment-1909128799
+X-GitHub-Login: moinessim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b1be1e6d433903eecc598729f4d4ba216a12a4c.
+I think dotnet is publishing to the runtime target folder because we are passing the rid since [this](https://github.com/NixOS/nixpkgs/commit/c51141d9972c54a93b4088b95720855754b6a07e) commit.

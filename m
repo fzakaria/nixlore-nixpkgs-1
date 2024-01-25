@@ -1,19 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.libunwind: don't -mno-outline-atomics
-Date: Thu, 25 Jan 2024 02:18:41 +0000
-Message-ID: <283594.r1842722488@nixpkgs.nixlore.dev>
-In-Reply-To: <283594@nixpkgs.nixlore.dev>
-References: <283594@nixpkgs.nixlore.dev>
+Subject: Re: dxvk broken: missing libmcfgthread-1.dll, stack overflow while initializing
+Date: Thu, 25 Jan 2024 02:24:17 +0000
+Message-ID: <283642.c1909239082@nixpkgs.nixlore.dev>
+In-Reply-To: <283642@nixpkgs.nixlore.dev>
+References: <283642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283594#pullrequestreview-1842722488
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283642#issuecomment-1909239082
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good, thanks!
-
-Reviewed-by: r-burns <r-burns@users.noreply.github.com>
+building with win32 thread model works, but i don't know if this is the right solution or not. i will leave it to the maintainers to figure out what's going wrong here.

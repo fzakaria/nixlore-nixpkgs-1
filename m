@@ -1,17 +1,23 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lasers" <lasers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia-x11:_add_an_assert_that_`useSettings`_im?= =?utf-8?q?plies_more_than_`libsO=E2=80=A6?=
-Date: Thu, 25 Jan 2024 10:12:48 +0000
-Message-ID: <278915.c1909822312@nixpkgs.nixlore.dev>
-In-Reply-To: <278915@nixpkgs.nixlore.dev>
-References: <278915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
+Date: Thu, 25 Jan 2024 11:38:26 +0000
+Message-ID: <278605.rc1466242710@nixpkgs.nixlore.dev>
+In-Reply-To: <278605.rc1464685549@nixpkgs.nixlore.dev>
+References: <278605@nixpkgs.nixlore.dev> <278605.rc1464685549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278915#issuecomment-1909822312
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#discussion_r1466242710
+X-GitHub-Login: lasers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I completely missed the fact that `libsOnly` / `useSettings` are in different sets of arguments. Proposed the revert: https://github.com/NixOS/nixpkgs/pull/283729
+> diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
+> @@ -113,7 +113,7 @@ buildDotnetModule rec {
+>      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
+>  
+>      substituteInPlace $out/share/applications/Ryujinx.desktop \
+> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
+> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx %f"
 
-My apologies for such a long delay.
+I made a proposal PR. See there.

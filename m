@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.elasticsearch8: 8.11.1 -> 8.12.0
-Date: Thu, 25 Jan 2024 15:27:54 +0000
-Message-ID: <283645.merged.1706196474@nixpkgs.nixlore.dev>
-In-Reply-To: <283645@nixpkgs.nixlore.dev>
-References: <283645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix-gpt: init at 0.15
+Date: Thu, 25 Jan 2024 15:29:21 +0000
+Message-ID: <283643.c1910441130@nixpkgs.nixlore.dev>
+In-Reply-To: <283643@nixpkgs.nixlore.dev>
+References: <283643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283645
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283643#issuecomment-1910441130
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b23ce8c1edb4c5e7df99840b0141998bff911b77.
+Result of `nixpkgs-review pr 283643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- helix-gpt

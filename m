@@ -1,21 +1,32 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.20.1 -> 1.20.2
-Date: Thu, 25 Jan 2024 01:13:33 +0000
-Message-ID: <281801.r1842675370@nixpkgs.nixlore.dev>
-In-Reply-To: <281801@nixpkgs.nixlore.dev>
-References: <281801@nixpkgs.nixlore.dev>
+Subject: Re: `magma` build failure on x86_64-linux as of `921fb331`
+Date: Thu, 25 Jan 2024 01:27:28 +0000
+Message-ID: <281656.c1909195161@nixpkgs.nixlore.dev>
+In-Reply-To: <281656@nixpkgs.nixlore.dev>
+References: <281656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281801#pullrequestreview-1842675370
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281656#issuecomment-1909195161
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+❯ git bisect run nix-build --arg config '{ allowUnfree = true; cudaSupport = true; cudaEnableForwardCompat = false; cudaCapabilities = [ "8.6" ]; }' -A magma
+...
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[7d161de78111dead45620ab77f7f97d99d044659] cudaPackages_12: 12.0 -> 12.2
+running 'nix-build' '--arg' 'config' '{ allowUnfree = true; cudaSupport = true; cudaEnableForwardCompat = false; cudaCapabilities = [ "8.6" ]; }' '-A' 'magma'
+/nix/store/ln1gii6bzffswcbw5jpy2bbzzqi8xw3g-magma-2.7.2
+1620cc6e9ad6672ebaf2201cbde7a90152ebbef7 is the first bad commit
+commit 1620cc6e9ad6672ebaf2201cbde7a90152ebbef7
+Author: Someone Serge <sergei.kozlukov@aalto.fi>
+Date:   Fri Nov 24 13:25:14 2023 +0000
 
-Diff and ofborg LGTM.
+    cudaPackages: 11.8 -> 12.2
 
-Thanks bot!
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+bisect found first bad commit
+```

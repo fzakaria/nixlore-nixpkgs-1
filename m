@@ -1,16 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jupyter related packages updates 2024-01-20
-Date: Thu, 25 Jan 2024 13:02:47 +0000
-Message-ID: <282199.c1910181297@nixpkgs.nixlore.dev>
-In-Reply-To: <282199@nixpkgs.nixlore.dev>
-References: <282199@nixpkgs.nixlore.dev>
+Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
+Date: Thu, 25 Jan 2024 13:26:02 +0000
+Message-ID: <282184.c1910218939@nixpkgs.nixlore.dev>
+In-Reply-To: <282184@nixpkgs.nixlore.dev>
+References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282199#issuecomment-1910181297
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1910218939
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, it's hard to see the log.
-I'll split it into a couple of PRs.
+> @samuela I saw you're using that with Ubuntu? Did you try nixglhost?
+
+oooh no i hadn't heard of nixglhost before... i'll give that a shot!

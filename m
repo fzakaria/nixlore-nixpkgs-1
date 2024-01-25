@@ -1,30 +1,27 @@
 From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gol: init at 0.2.0
-Date: Thu, 25 Jan 2024 13:40:56 +0000
-Message-ID: <283537.rc1466395941@nixpkgs.nixlore.dev>
-In-Reply-To: <283537@nixpkgs.nixlore.dev>
-References: <283537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsc: init at 1.3
+Date: Thu, 25 Jan 2024 13:43:22 +0000
+Message-ID: <283431.rc1466398966@nixpkgs.nixlore.dev>
+In-Reply-To: <283431.patch.a64183fc085d@nixpkgs.nixlore.dev>
+References: <283431@nixpkgs.nixlore.dev> <283431.patch.a64183fc085d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283537#discussion_r1466395941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283431#discussion_r1466398966
 X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/gol/default.nix b/pkgs/applications/gis/gol/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/gs/gsc/package.nix b/pkgs/by-name/gs/gsc/package.nix
+> @@ -0,0 +1,33 @@
 > [...]
-> +maven.buildMavenPackage rec {
-> +  pname = "gol";
-> +  version = "0.1.9";
+> +    sha256 = "sha256-U5lP8tpk8Vfsg2GMC80Az/oHdmqHApYZFX01clT/moo=";
+> +  };
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "clarisma";
-> +    repo = "gol-tool";
-> +    rev = "${version}";
+> +  nativeBuildInputs = [
+> +    cmake
+> +  ];
+> +
+> +  preConfigure = "substituteInPlace gsc.c --replace '/usr/share/GSC' '${placeholder "out"}/share/GSC'";
 
-Don't need to wrap it in a string
-```suggestion
-    rev = version;
-```
+Could you use a multi-line string for this?

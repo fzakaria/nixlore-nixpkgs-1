@@ -1,45 +1,42 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 16.0.0 -> 17.0.0
-Date: Thu, 25 Jan 2024 20:58:16 +0000
-Message-ID: <283853.patch.6f19bb8de413@nixpkgs.nixlore.dev>
-In-Reply-To: <283853@nixpkgs.nixlore.dev>
-References: <283853@nixpkgs.nixlore.dev>
+Subject: Package request: IPOPT free (with MUMPS)
+Date: Thu, 25 Jan 2024 21:01:36 +0000
+Message-ID: <283854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283853/commits/6f19bb8de4130c0dac48a33f404a0afda96559b1
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283854
+X-GitHub-Login: dzmitry-lahoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
-index 47790df5ec3f..3d97167d64dc 100644
---- a/pkgs/development/interpreters/wasmtime/default.nix
-+++ b/pkgs/development/interpreters/wasmtime/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasmtime";
--  version = "16.0.0";
-+  version = "17.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-kySJme79RQMI8PP2Jhx1mjqJpUIf5jPn2TvbPEzw5hY=";
-+    hash = "sha256-HGs82LMDJJZl1bPaFsVetpMR7ytBgGmOkH1tt7xmUMA=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-2XlnR4OBvdQyMUUOL6VvqDxf8jGYlhz2PDuPd24Ocxw=";
-+  cargoHash = "sha256-bNGpBgAhLN4s90saQqIgFb6hXtfC9NIjOfy+hvkRJ6E=";
-   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
- 
-   outputs = [ "out" "dev" ];
+IPOPT exists already in packages but is not free. 
+
+Also code of IPOPT is free, it depends on very unfree HSL lib  (you cannot download it for free nor use commerically).
+
+Without linear package IPOPT is not usable at all.
+
+https://www.hsl.rl.ac.uk/index.html
+
+https://github.com/scipopt/scip/issues/82#issuecomment-1895393569
+
+IPOPT works with MUMPS which is free and seems can use commericially
+
+https://github.com/scivision/mumps
+
+here is example of flake with MUMPS for IPOPT
+
+https://github.com/coin-or/Ipopt/pull/744
+
+
+
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283854

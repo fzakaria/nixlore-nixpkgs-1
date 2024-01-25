@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-gpt: init at 0.15
-Date: Thu, 25 Jan 2024 02:05:38 +0000
-Message-ID: <283643.c1909225193@nixpkgs.nixlore.dev>
-In-Reply-To: <283643@nixpkgs.nixlore.dev>
-References: <283643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] magma: unbreak for cudaPackages_12
+Date: Thu, 25 Jan 2024 02:10:10 +0000
+Message-ID: <283640.rc1465759586@nixpkgs.nixlore.dev>
+In-Reply-To: <283640.patch.5faf086cad78@nixpkgs.nixlore.dev>
+References: <283640@nixpkgs.nixlore.dev> <283640.patch.5faf086cad78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283643#issuecomment-1909225193
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283640#discussion_r1465759586
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -142,6 +142,8 @@ stdenv.mkDerivation {
+>    ] ++ lists.optionals rocmSupport [
+>      "-DCMAKE_C_COMPILER=${rocmPackages.clr}/bin/hipcc"
+>      "-DCMAKE_CXX_COMPILER=${rocmPackages.clr}/bin/hipcc"
+> +  ] ++ lists.optionals (cudaPackages.cudaAtLeast "12.0.0") [
+> +    (lib.cmakeBool "USE_FORTRAN" false)
 
-  1 package failed to build:
-
-- helix-gpt
+any reason not to do
+```
+(lib.cmakeBool "USE_FORTRAN" !(cudaPackages.cudaAtLeast "12.0.0"))
+```
+or something similar?

@@ -1,38 +1,111 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nephalemsec" <nephalemsec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 0.81.0 -> 0.81.1
-Date: Thu, 25 Jan 2024 08:00:26 +0000
-Message-ID: <283702.patch.8ee6767648b2@nixpkgs.nixlore.dev>
-In-Reply-To: <283702@nixpkgs.nixlore.dev>
-References: <283702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
+Date: Thu, 25 Jan 2024 08:06:48 +0000
+Message-ID: <283701.c1909600743@nixpkgs.nixlore.dev>
+In-Reply-To: <283701@nixpkgs.nixlore.dev>
+References: <283701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283702/commits/8ee6767648b21fb18ef8312ca5a3da2b9fc59574
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#issuecomment-1909600743
+X-GitHub-Login: nephalemsec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/qovery-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If anyone prefers the .deb they can use the following:
+```nix
+{ lib, stdenv, makeWrapper, fetchurl, dpkg, alsa-lib, atk, cairo, cups, dbus
+, expat, fontconfig, freetype, gdk-pixbuf, glib, pango, mesa, nspr, nss, gtk3
+, at-spi2-atk, gsettings-desktop-schemas, gobject-introspection, wrapGAppsHook
+, libX11, libXScrnSaver, libXcomposite, libXcursor, libXdamage, libXext
+, libXfixes, libXi, libXrandr, libXrender, libXtst, libxcb, libxshmfence
+, nghttp2, libudev0-shim, glibc, curl, openssl, autoPatchelfHook }:
 
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index a84c916a1408..84aa4f4ce477 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.81.0";
-+  version = "0.81.1";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Me2UIyBJ/TFP6M7zqQvJ/NDYoiOWop8Lkh8e1KbD9eU=";
-+    hash = "sha256-vzE2Slj69kJbXHNKM9mCBwPkbOqG3DkVa6y4DmfBdn0=";
-   };
- 
-   vendorHash = "sha256-IDKJaWnQsOtghpCh7UyO6RzWgSZS0S0jdF5hVV7xVbs=";
+let
+  runtimeLibs = lib.makeLibraryPath [
+    curl
+    glibc
+    libudev0-shim
+    nghttp2
+    openssl
+    stdenv.cc.cc.lib
+  ];
+in stdenv.mkDerivation rec {
+  pname = "insomnium";
+  version = "0.2.3-a";
+
+  src = fetchurl {
+    url =
+      "https://github.com/ArchGPT/insomnium/releases/download/core%40${version}/Insomnium.Core-${version}.deb";
+    sha256 = "sha256-iKqum+Vop+qwy1EDFpi2tXge+fmERtOwnZlXjPpU8As=";
+  };
+
+  nativeBuildInputs =
+    [ autoPatchelfHook dpkg makeWrapper gobject-introspection wrapGAppsHook ];
+
+  buildInputs = [
+    alsa-lib
+    at-spi2-atk
+    atk
+    cairo
+    cups
+    dbus
+    expat
+    fontconfig
+    freetype
+    gdk-pixbuf
+    glib
+    pango
+    gtk3
+    gsettings-desktop-schemas
+    libX11
+    libXScrnSaver
+    libXcomposite
+    libXcursor
+    libXdamage
+    libXext
+    libXfixes
+    libXi
+    libXrandr
+    libXrender
+    libXtst
+    libxcb
+    libxshmfence
+    mesa # for libgbm
+    nspr
+    nss
+  ];
+
+  dontBuild = true;
+  dontConfigure = true;
+  dontWrapGApps = true;
+
+  unpackPhase = "dpkg-deb -x $src .";
+
+  installPhase = ''
+    mkdir -p $out/share/insomnium $out/lib $out/bin
+
+    mv usr/share/* $out/share/
+    mv opt/Insomnium/* $out/share/insomnium
+
+    ln -s $out/share/insomnium/insomnium $out/bin/insomnium
+    sed -i 's|\/opt\/Insomnium|'$out'/bin|g' $out/share/applications/insomnium.desktop
+  '';
+
+  preFixup = ''
+    wrapProgramShell "$out/bin/insomnium" \
+        "''${gappsWrapperArgs[@]}" \
+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-features=WaylandWindowDecorations} --disable-gpu}" \
+        --prefix LD_LIBRARY_PATH : ${runtimeLibs}
+  '';
+
+  meta = with lib; {
+    description =
+      "Fast local API testing tool that is privacy-focused and 100% local";
+    homepage = "https://github.com/ArchGPT/insomnium";
+    license = licenses.mit;
+    maintainers = [ ];
+  };
+
+}
+```

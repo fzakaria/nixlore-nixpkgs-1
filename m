@@ -1,12 +1,12 @@
 From: "psibi" <psibi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minijinja init at 1.0.12
-Date: Thu, 25 Jan 2024 06:13:31 +0000
-Message-ID: <283478.rc1465886131@nixpkgs.nixlore.dev>
-In-Reply-To: <283478.rc1464887031@nixpkgs.nixlore.dev>
-References: <283478@nixpkgs.nixlore.dev> <283478.rc1464887031@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 06:13:38 +0000
+Message-ID: <283478.rc1465886203@nixpkgs.nixlore.dev>
+In-Reply-To: <283478.rc1464906572@nixpkgs.nixlore.dev>
+References: <283478@nixpkgs.nixlore.dev> <283478.rc1464906572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283478#discussion_r1465886131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283478#discussion_r1465886203
 X-GitHub-Login: psibi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
 > @@ -0,0 +1,28 @@
 > [...]
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "minijinja";
-> +  version = "1.0.12";
-> +
 > +  src = fetchFromGitHub {
 > +    owner = "mitsuhiko";
 > +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-v5YTPcUiCUQvTURqgKepdOjKZ5rFLr+mF7X+s5GvxdM=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-OhfrlT2DZU3ahH9PKqpEK8f34J2E6zNUai3hYBPg7v4=";
 
-Thanks, fixed.
+Fixed, thanks!

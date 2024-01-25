@@ -1,19 +1,24 @@
-From: "dbaynard" <dbaynard@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caddy: optional formatting of Caddyfile
-Date: Tue, 23 Jan 2024 18:27:45 +0000
-Message-ID: <266145.c1906669271@nixpkgs.nixlore.dev>
-In-Reply-To: <266145@nixpkgs.nixlore.dev>
-References: <266145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ping_exporter: init at 1.1.0
+Date: Thu, 25 Jan 2024 14:22:10 +0000
+Message-ID: <266283.c1910313141@nixpkgs.nixlore.dev>
+In-Reply-To: <266283@nixpkgs.nixlore.dev>
+References: <266283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266145#issuecomment-1906669271
-X-GitHub-Login: dbaynard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266283#issuecomment-1910313141
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No offence caused, just confusion (thanks for clarifying).
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-That PR has been merged, so we can actually do nothing, and then when the new version of caddy comes out, this will be fixed…
-
-But if you want to remove the `caddy fmt` go ahead. I opened this PR rather than an issue because I figured it's less work on maintainers if there's a PR already, not because I want to see this particular solution.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-266283-to-release-23.11 origin/release-23.11
+cd .worktree/backport-266283-to-release-23.11
+git switch --create backport-266283-to-release-23.11
+git cherry-pick -x cefe8f0668249d69834c7a429410b0ac3fe536c7 e37552b8fa859f0ff499485bd643801c94137332 5d85f0eee8417f340424e20345e8ccb86929a73f f3fb9a9134efb8f1328fa78523c6bc75af649c7a
+```

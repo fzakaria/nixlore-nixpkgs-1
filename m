@@ -1,17 +1,33 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sip: add qgis and qgis-ltr to passthru.tests
-Date: Thu, 25 Jan 2024 14:49:24 +0000
-Message-ID: <283714.r1843923552@nixpkgs.nixlore.dev>
-In-Reply-To: <283714@nixpkgs.nixlore.dev>
-References: <283714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objection init at 1.11.0
+Date: Thu, 25 Jan 2024 14:50:22 +0000
+Message-ID: <283590.rc1466488794@nixpkgs.nixlore.dev>
+In-Reply-To: <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
+References: <283590@nixpkgs.nixlore.dev> <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283714#pullrequestreview-1843923552
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590#discussion_r1466488794
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  format = "setuptools";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "sensepost";
+> +    repo = "objection";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-UXzQP34g0CzFHwJ6dVsKC8vUbUQnGwPA3Os6Oj1Rfp4=";
+> +  };
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+```suggestion
+  };
+  
+  nativeBuildInputs = [
+    python3Packages.setuptools
+  ];
+```

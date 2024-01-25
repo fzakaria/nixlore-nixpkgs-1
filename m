@@ -1,30 +1,19 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] at-spi2-core: enable debug info
-Date: Thu, 25 Jan 2024 19:22:06 +0000
-Message-ID: <283815.patch.a9d217e7c889@nixpkgs.nixlore.dev>
-In-Reply-To: <283815@nixpkgs.nixlore.dev>
-References: <283815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscad-unstable: init at 2024-01-22
+Date: Thu, 25 Jan 2024 19:23:15 +0000
+Message-ID: <283651.c1910838835@nixpkgs.nixlore.dev>
+In-Reply-To: <283651@nixpkgs.nixlore.dev>
+References: <283651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283815/commits/a9d217e7c8894bad5cc6e864eb64fb58ebc58bb3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283651#issuecomment-1910838835
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/at-spi2-core/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Minor nitpick: we drop leading `v` in versions. 
 
-diff --git a/pkgs/development/libraries/at-spi2-core/default.nix b/pkgs/development/libraries/at-spi2-core/default.nix
-index 7af9edd26865..271c54ea97fa 100644
---- a/pkgs/development/libraries/at-spi2-core/default.nix
-+++ b/pkgs/development/libraries/at-spi2-core/default.nix
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-   version = "2.50.0";
- 
-   outputs = [ "out" "dev" ];
-+  separateDebugInfo = true;
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+Maybe a free build of cccl would be worth having as a standalone library?
+
+Morbid curiousity: any idea how much RAM gcc build tried to take (if you noticed)?

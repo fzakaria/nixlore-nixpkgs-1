@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayer-desktop: unpin llvm-10
-Date: Thu, 25 Jan 2024 08:52:47 +0000
-Message-ID: <283681.closed.1706172767@nixpkgs.nixlore.dev>
-In-Reply-To: <283681@nixpkgs.nixlore.dev>
-References: <283681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-io: 1.2.7 -> 1.3.0
+Date: Thu, 25 Jan 2024 08:53:37 +0000
+Message-ID: <283556.r1843146903@nixpkgs.nixlore.dev>
+In-Reply-To: <283556@nixpkgs.nixlore.dev>
+References: <283556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283681
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283556#pullrequestreview-1843146903
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: aaronjheng <aaronjheng@users.noreply.github.com>

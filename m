@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncncd: unstable-2023-10-26 -> unstable-2024-01-16
-Date: Thu, 25 Jan 2024 03:17:54 +0000
-Message-ID: <282909.c1909277013@nixpkgs.nixlore.dev>
-In-Reply-To: <282909@nixpkgs.nixlore.dev>
-References: <282909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.14.3 -> 0.14.5
+Date: Thu, 25 Jan 2024 05:46:15 +0000
+Message-ID: <282619.c1909396901@nixpkgs.nixlore.dev>
+In-Reply-To: <282619@nixpkgs.nixlore.dev>
+References: <282619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282909#issuecomment-1909277013
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282619#issuecomment-1909396901
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> All our modifications have been merged upstream. There's no need to point to the Nix Community fork anymore, pointing to upstream (twosigma) instead.
-
-Can we delete or archive the forked repo in nix-community? https://github.com/nix-community/nsncd
+ah, sure! :+1:

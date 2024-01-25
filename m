@@ -1,22 +1,38 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Temporarily bring back multi-user -> network-online
-Date: Thu, 25 Jan 2024 20:54:25 +0000
-Message-ID: <283818.rc1466950444@nixpkgs.nixlore.dev>
-In-Reply-To: <283818.rc1466946088@nixpkgs.nixlore.dev>
-References: <283818@nixpkgs.nixlore.dev> <283818.rc1466946088@nixpkgs.nixlore.dev>
+Subject: Re: `lib.fileset.gitTracked` does not work with `--store`
+Date: Thu, 25 Jan 2024 20:54:27 +0000
+Message-ID: <283843.c1910980623@nixpkgs.nixlore.dev>
+In-Reply-To: <283843@nixpkgs.nixlore.dev>
+References: <283843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283818#discussion_r1466950444
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283843#issuecomment-1910980623
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -138,13 +138,6 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  - `services.avahi.nssmdns` got split into `services.avahi.nssmdns4` and `services.avahi.nssmdns6` which enable the mDNS NSS switch for IPv4 and IPv6 respectively.
->    Since most mDNS responders only register IPv4 addresses, most users want to keep the IPv6 support disabled to avoid long timeouts.
->  
-> -- `multi-user.target` no longer depends on `network-online.target`.
+This looks like a Flake-specific issue, consider:
+```nix
+{
+  outputs = { ... }: {
+    path = ./.;
+    storeDir = builtins.storeDir;
+  };
+}
+```
+```
+$ nix eval .#storeDir
+"/nix/store"
+$ nix eval .#path
+/nix/store/f5dc7kgs97658c024mlnx0wn9j95ns91-source
+$ nix eval .#storeDir --store /tmp/nix-store/
+"/nix/store"
+$ nix eval .#path --store /tmp/nix-store/
+/tmp/nix-store/nix/store/f5dc7kgs97658c024mlnx0wn9j95ns91-source
+```
+I believe `--store` works by creating a Linux user namespace, bind mounting `/nix/store` to the alternate location. This is how it can justify returning `/nix/store` as the store directory. However then it should also make Nix path expressions use `/nix/store`, which doesn't appear to be the case.
 
-done
+Currently `lib.fileset` checks whether `builtins.storeDir` is a prefix of the given path, which obviously fails with the above. While we _could_ hack around this by trying to detect a `/nix/store/<hash>` _infix_ instead of just a prefix, I'd rather have the issue be resolved at the root.
+
+Could you file this as an issue on https://github.com/NixOS/nix?

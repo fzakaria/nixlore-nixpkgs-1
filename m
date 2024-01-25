@@ -1,19 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] idris2Packages.idris2Lsp: init at 2024-01-21
-Date: Thu, 25 Jan 2024 16:25:54 +0000
-Message-ID: <283648.c1910553355@nixpkgs.nixlore.dev>
-In-Reply-To: <283648@nixpkgs.nixlore.dev>
-References: <283648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eid-mw: 5.1.11 -> 5.1.15
+Date: Thu, 25 Jan 2024 16:29:05 +0000
+Message-ID: <283799.c1910559057@nixpkgs.nixlore.dev>
+In-Reply-To: <283799@nixpkgs.nixlore.dev>
+References: <283799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283648#issuecomment-1910553355
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283799#issuecomment-1910559057
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283648` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- idris2Packages.idris2Lsp
+I was able to view my personal info using the eid-viewer and could log in to government websites.

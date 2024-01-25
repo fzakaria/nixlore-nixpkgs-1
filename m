@@ -1,17 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
-Date: Thu, 25 Jan 2024 17:58:52 +0000
-Message-ID: <282184.c1910718080@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 18:06:20 +0000
+Message-ID: <282184.c1910729163@nixpkgs.nixlore.dev>
 In-Reply-To: <282184@nixpkgs.nixlore.dev>
 References: <282184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1910718080
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1910729163
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok maybe not then... damn
+> What is clear? ... What is still unclear?
 
-EDIT: the JAX folks claim that this ought to be possible: https://jax.readthedocs.io/en/latest/installation.html#nvidia-gpu
+I still don't understand (and haven't got around to verify myself) whether `jaxlib` is functional, and why do we keep focusing on `jaxlib-bin` instead?

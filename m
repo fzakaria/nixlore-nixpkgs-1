@@ -1,19 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prusa-slicer: fix build on darwin
-Date: Thu, 25 Jan 2024 10:26:22 +0000
-Message-ID: <283675.c1909848716@nixpkgs.nixlore.dev>
-In-Reply-To: <283675@nixpkgs.nixlore.dev>
-References: <283675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-cli: 2.25.2 -> 2.26.0
+Date: Thu, 25 Jan 2024 10:29:22 +0000
+Message-ID: <283657.r1843358078@nixpkgs.nixlore.dev>
+In-Reply-To: <283657@nixpkgs.nixlore.dev>
+References: <283657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283675#issuecomment-1909848716
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283657#pullrequestreview-1843358078
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283675` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- prusa-slicer
+Reviewed-by: loewenheim <loewenheim@users.noreply.github.com>

@@ -1,15 +1,16 @@
-From: "jbgi" <jbgi@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/82] treewide: Fix appimageTools breakages, use pname instead of name
-Date: Tue, 23 Jan 2024 14:04:01 +0000
-Message-ID: <273719.c1906126686@nixpkgs.nixlore.dev>
-In-Reply-To: <273719@nixpkgs.nixlore.dev>
-References: <273719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hyprland: move to programs/wayland
+Date: Thu, 25 Jan 2024 01:38:22 +0000
+Message-ID: <273671.c1909203630@nixpkgs.nixlore.dev>
+In-Reply-To: <273671@nixpkgs.nixlore.dev>
+References: <273671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273719#issuecomment-1906126686
-X-GitHub-Login: jbgi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273671#issuecomment-1909203630
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased version of this pr in #283222.
+Thanks for your nice PR.
+Could you please rebase it? I found this PR too late, so it looks like there is a conflict.

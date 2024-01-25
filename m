@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-hack: 0.6.15 -> 0.6.16
-Date: Thu, 25 Jan 2024 15:35:54 +0000
-Message-ID: <283680.merged.1706196954@nixpkgs.nixlore.dev>
-In-Reply-To: <283680@nixpkgs.nixlore.dev>
-References: <283680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix-gpt: init at 0.15
+Date: Thu, 25 Jan 2024 15:36:21 +0000
+Message-ID: <283643.c1910454498@nixpkgs.nixlore.dev>
+In-Reply-To: <283643@nixpkgs.nixlore.dev>
+References: <283643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283680
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283643#issuecomment-1910454498
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 298638d6522337ce07b4970609b88ce9fa80410a.
+Result of `nixpkgs-review pr 283643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- helix-gpt

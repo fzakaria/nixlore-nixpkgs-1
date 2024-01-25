@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/aria2: implement 'rpcSecretFile'
-Date: Wed, 24 Jan 2024 18:11:28 +0000
-Message-ID: <276306.c1908670616@nixpkgs.nixlore.dev>
-In-Reply-To: <276306@nixpkgs.nixlore.dev>
-References: <276306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-openvpn-exporter: remove
+Date: Thu, 25 Jan 2024 13:31:51 +0000
+Message-ID: <276177.c1910228719@nixpkgs.nixlore.dev>
+In-Reply-To: <276177@nixpkgs.nixlore.dev>
+References: <276177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276306#issuecomment-1908670616
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276177#issuecomment-1910228719
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NOTE: investigate whether `mkChangedOptionModule` can be used instead of a breaking change (and note in the documentation).
+Also needs to remove the test in [nixos/tests/prometheus-exporters.nix](https://github.com/NixOS/nixpkgs/blob/df3443b573518c0c2eda2af1609da02476f7a283/nixos/tests/prometheus-exporters.nix#L960-L983), I think?

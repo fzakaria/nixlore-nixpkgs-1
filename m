@@ -1,17 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdal: add java bindings
-Date: Thu, 25 Jan 2024 16:19:27 +0000
-Message-ID: <280279.c1910539598@nixpkgs.nixlore.dev>
-In-Reply-To: <280279@nixpkgs.nixlore.dev>
-References: <280279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update conventions with repl examples and function (in|out)puts
+Date: Thu, 25 Jan 2024 16:30:26 +0000
+Message-ID: <280520.c1910561534@nixpkgs.nixlore.dev>
+In-Reply-To: <280520@nixpkgs.nixlore.dev>
+References: <280520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#issuecomment-1910539598
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280520#issuecomment-1910561534
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm no expert on closure size considerations, but @rollf's arguments convince me. Strongly.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-If still in doubt, I'd opt for the `useJava ? (!useMinimalFeatures)` compromise he suggests.
+https://discourse.nixos.org/t/2024-01-25-documentation-team-meeting-notes-106/38792/1

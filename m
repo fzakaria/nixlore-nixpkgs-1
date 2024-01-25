@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.ed25519-blake2b: 1.4 -> 1.4.1
-Date: Thu, 25 Jan 2024 22:05:03 +0000
-Message-ID: <283855.merged.1706220303@nixpkgs.nixlore.dev>
-In-Reply-To: <283855@nixpkgs.nixlore.dev>
-References: <283855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnspec: 10.0.1 -> 10.0.2
+Date: Thu, 25 Jan 2024 22:05:31 +0000
+Message-ID: <283832.merged.1706220331@nixpkgs.nixlore.dev>
+In-Reply-To: <283832@nixpkgs.nixlore.dev>
+References: <283832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283832
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75c287b7965dbfb628f02a01e82c17a4da06eaec.
+Merged into master as 7ddb10842a1f797df3007705bb14d6a97b5a2d21.

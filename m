@@ -1,27 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert obsolete aarch64 musl hacks
-Date: Thu, 25 Jan 2024 22:44:36 +0000
-Message-ID: <283825.rc1467041737@nixpkgs.nixlore.dev>
-In-Reply-To: <283825.rc1466987484@nixpkgs.nixlore.dev>
-References: <283825@nixpkgs.nixlore.dev> <283825.rc1466987484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-server-rust: fix failing build due to removed unstable rust feature
+Date: Thu, 25 Jan 2024 22:45:15 +0000
+Message-ID: <283864.c1911117491@nixpkgs.nixlore.dev>
+In-Reply-To: <283864@nixpkgs.nixlore.dev>
+References: <283864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283825#discussion_r1467041737
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283864#issuecomment-1911117491
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19740,14 +19740,7 @@ with pkgs;
-> [...]
->  
-> -  patchelf = if with stdenv.buildPlatform; isAarch64 && isMusl then
-> -    patchelf_0_13
-> -  else
-> -    patchelfStable;
-> -  patchelf_0_13 = callPackage ../development/tools/misc/patchelf/0.13.nix {
-> -    patchelf = patchelfStable;
-> -  };
+> only thing is that I think the next version would be v0.12.3, not v1.12.3
 
-Is that really mandatory?  Isn't it pretty obvious what's happened if a versioned attribute you were using disappears?  (To the extent it's likely that anybody was explicitly using this version introduced just to be the default on aarch64-musl in the first place…)
+Oh, yeah, good catch. Thanks! I've corrected the comment and the commit message accordingly. Should've double checked 😅

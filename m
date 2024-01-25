@@ -1,51 +1,35 @@
-From: "terrorbyte" <terrorbyte@users.noreply.github.com>
+From: "Cale Black" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] go-bare: init at 2021-04-06
-Date: Thu, 25 Jan 2024 03:44:04 +0000
-Message-ID: <283654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add poptart
+Date: Thu, 25 Jan 2024 03:44:05 +0000
+Message-ID: <283654.patch.70093e0f2c7c@nixpkgs.nixlore.dev>
+In-Reply-To: <283654@nixpkgs.nixlore.dev>
+References: <283654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283654/commits/70093e0f2c7cb6baead81f0cb24a3c981ad4789d
 X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-An implementation of the [BARE](https://baremessages.org/) message format for Go. This package adds the [schema generator](https://git.sr.ht/~sircmpwn/go-bare/tree/master/item/cmd/gen/main.go) that is normally run with `go run git.sr.ht/~sircmpwn/go-bare/cmd/gen -p models schema.bare models/gen.go`.
-
-One thing that I was unsure of is that the binary itself is named `gen` which is rather unclear. Would it be better to move that to something along the lines of `go-bare-gen` in the `installPhase` or is it preferred to keep the upstream name?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283654
-base-commit: 7ad8508de12248119518eb7e2f1ac865ee0953f8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6b242a475ed2..5fa778d76f5f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14990,6 +14990,12 @@
+     githubId = 4201956;
+     name = "pongo1231";
+   };
++  poptart = {
++    email = "poptart@hosakacorp.net";
++    github = "terrorbyte";
++    githubId = 1601039;
++    name = "Cale Black";
++  };
+   portothree = {
+     name = "Gustavo Porto";
+     email = "gus@p8s.co";

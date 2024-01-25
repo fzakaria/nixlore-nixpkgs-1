@@ -1,58 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "itzwam" <itzwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ytcc: fix build
-Date: Thu, 25 Jan 2024 00:39:52 +0000
-Message-ID: <283633.patch.5a29ff3192b9@nixpkgs.nixlore.dev>
-In-Reply-To: <283633@nixpkgs.nixlore.dev>
-References: <283633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: Fetch Flake's default configurationName (Hostname) from targetHost
+Date: Thu, 25 Jan 2024 00:50:00 +0000
+Message-ID: <283634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283633/commits/5a29ff3192b9f05ddb74f0ee3dd727e034a20563
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283634
+X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ytcc/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+## Fetch Flake's default configurationName from targetHost instead of host running nixos-rebuild
 
-diff --git a/pkgs/tools/networking/ytcc/default.nix b/pkgs/tools/networking/ytcc/default.nix
-index 4cbcc3d48f2d..d771db21d494 100644
---- a/pkgs/tools/networking/ytcc/default.nix
-+++ b/pkgs/tools/networking/ytcc/default.nix
-@@ -3,16 +3,21 @@
- python3Packages.buildPythonApplication rec {
-   pname = "ytcc";
-   version = "2.6.1";
--  format = "pyproject";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "woefe";
-     repo = "ytcc";
-     rev = "v${version}";
--    sha256 = "sha256-pC2uoog+nev/Xa6UbXX4vX00VQQLHtZzbVkxrxO/Pg8=";
-+    hash = "sha256-pC2uoog+nev/Xa6UbXX4vX00VQQLHtZzbVkxrxO/Pg8=";
-   };
- 
--  nativeBuildInputs = [ gettext installShellFiles ];
-+  nativeBuildInputs = [
-+    gettext
-+    installShellFiles
-+  ] ++ (with python3Packages; [
-+    setuptools
-+  ]);
- 
-   propagatedBuildInputs = with python3Packages; [
-     yt-dlp
-@@ -20,7 +25,9 @@ python3Packages.buildPythonApplication rec {
-     wcwidth
-   ];
- 
--  nativeCheckInputs = with python3Packages; [ nose pytestCheckHook ];
-+  nativeCheckInputs = with python3Packages; [
-+    pytestCheckHook
-+  ];
- 
-   # Disable tests that touch network or shell out to commands
-   disabledTests = [
+## Things done
+
+Changed Hostname detection mechanism
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- [x]  Tested manually on local system
+- [x]  Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+I Created this PR outside of github.dev cuz the previous one seems borken
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283634
+base-commit: 02c5a9319fd2dfb1a0f31597fc082c390edc6e02

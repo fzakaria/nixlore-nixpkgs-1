@@ -1,54 +1,91 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] faustlive: unpin llvm, update build, fix crash
-Date: Thu, 25 Jan 2024 19:51:34 +0000
-Message-ID: <283824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] faustlive: reformat
+Date: Thu, 25 Jan 2024 19:51:35 +0000
+Message-ID: <283824.patch.02cc697a7c89@nixpkgs.nixlore.dev>
+In-Reply-To: <283824@nixpkgs.nixlore.dev>
+References: <283824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824/commits/02cc697a7c89237ee3d3f4ae0cec116cbff202be
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-depends on #283871 for the backport to apply cleanly.
-
-- reformat
-- remove double wrapping
-- set rpath rather than using LD_LIBRARY_PATH
-- apply patch https://github.com/grame-cncm/faustlive/pull/59 to fix program
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/faust/faustlive.nix | 56 ++++++++++++++++++---
+ 1 file changed, 50 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283824
-base-commit: 8cc42008aa3b1cba810b1bbe3745619214c6359d
+diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
+index 3e1074ad691f..375ecfbbea04 100644
+--- a/pkgs/applications/audio/faust/faustlive.nix
++++ b/pkgs/applications/audio/faust/faustlive.nix
+@@ -1,6 +1,28 @@
+-{ lib, stdenv, fetchFromGitHub
+-, llvm_10, qt5, qrencode, libmicrohttpd, libjack2, alsa-lib, faust, curl
+-, bc, coreutils, which, libsndfile, flac, libogg, libvorbis, libopus, pkg-config, libxcb, cmake, gnutls, libtasn1, p11-kit
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, which
++, alsa-lib
++, bc
++, coreutils
++, curl
++, faust
++, flac
++, gnutls
++, libjack2
++, libmicrohttpd
++, libogg
++, libopus
++, libsndfile
++, libtasn1
++, libvorbis
++, libxcb
++, llvm_10
++, p11-kit
++, qrencode
++, qt5
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,11 +36,33 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ pkg-config qt5.wrapQtAppsHook cmake ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    qt5.wrapQtAppsHook
++  ];
+ 
+   buildInputs = [
+-    llvm_10 qt5.qtbase qrencode libmicrohttpd libjack2 alsa-lib faust curl
+-    bc coreutils which libsndfile flac libogg libvorbis libopus libxcb gnutls libtasn1 p11-kit
++    alsa-lib
++    bc
++    coreutils
++    curl
++    faust
++    flac
++    gnutls
++    libjack2
++    libmicrohttpd
++    libogg
++    libopus
++    libsndfile
++    libtasn1
++    libvorbis
++    libxcb
++    llvm_10
++    p11-kit
++    qrencode
++    qt5.qtbase
++    which
+   ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];

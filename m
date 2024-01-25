@@ -1,12 +1,12 @@
 From: "Krzysztof Nazarewski" <gpg@kdn.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] netclient: 0.22.0 -> unstable-2024-01-26
-Date: Thu, 25 Jan 2024 13:36:38 +0000
-Message-ID: <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] netmaker: 0.21.2 -> unstable-2024-01-26
+Date: Thu, 25 Jan 2024 13:36:39 +0000
+Message-ID: <283768.patch.8e29cbf5be74@nixpkgs.nixlore.dev>
 In-Reply-To: <283768@nixpkgs.nixlore.dev>
 References: <283768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768/commits/ad828be1ca61bce3ee2c3cd453983280850387b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768/commits/8e29cbf5be74f5f8c3b067832058a6956c7c6d65
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,88 +16,143 @@ Uses the fork because the SSO feature wouldn't work without it.
 Can be switched to upstream after following PR lands in a release:
  https://github.com/gravitl/netclient/pull/682
 ---
- pkgs/by-name/ne/netclient/package.nix | 59 +++++++++++++++++++--------
- 1 file changed, 43 insertions(+), 16 deletions(-)
+ .../networking/netmaker/default.nix           | 45 --------------
+ pkgs/by-name/ne/netmaker/package.nix          | 62 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 3 files changed, 63 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/networking/netmaker/default.nix
+ create mode 100644 pkgs/by-name/ne/netmaker/package.nix
 
-diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-index 1fe94d97762f..314e0aee63c0 100644
---- a/pkgs/by-name/ne/netclient/package.nix
-+++ b/pkgs/by-name/ne/netclient/package.nix
-@@ -1,34 +1,61 @@
+diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
+deleted file mode 100644
+index c2967e0f3588..000000000000
+--- a/pkgs/applications/networking/netmaker/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
 -{ buildGoModule
-+{ lib
-+, buildGoModule
- , fetchFromGitHub
+-, fetchFromGitHub
+-, installShellFiles
 -, lib
--, libX11
-+, installShellFiles
-+, makeWrapper
-+, nix-update-script
- , stdenv
--, darwin
-+, systemd
- }:
+-, libglvnd
+-, pkg-config
+-, subPackages ? ["." "netclient"]
+-, xorg
+-}:
 -
- buildGoModule rec {
-   pname = "netclient";
--  version = "0.22.0";
-+  version = "unstable-2024-01-26";
- 
-   src = fetchFromGitHub {
+-buildGoModule rec {
+-  pname = "netmaker";
+-  version = "0.21.2";
+-
+-  src = fetchFromGitHub {
 -    owner = "gravitl";
-+    # TODO: switch to upstream after https://github.com/gravitl/netclient/pull/682
-+    #owner = "gravitl";
-+    owner = "nazarewk";
-     repo = "netclient";
+-    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-7raWk4Y/ZrSaGKPLrrnD49aDALkZ+Nxycd+px8Eks10=";
-+    rev = "7262296d65f1e129f1475782c453bcf10f5f60d7";
-+    hash = "sha256-veh+k2WxfOqVFrUgyDOTuxI7Q87m8EH6LhrF0ZQr/tA=";
-   };
-+  vendorHash = "sha256-w7D79uUnfKg3rK9s9XSHWCtA/RbN9X9jc1eaOzCvVJk=";
+-    hash = "sha256-0KyBRIMXGqg4MdTyN3Kw1rVbZ7ULlfW6M9DSfAUQF8A=";
+-  };
+-
+-  vendorHash = "sha256-B9r+p9kL/8h5qGmJ2WChnU3qKFf9z76YFqn6M2dXsDg=";
+-
+-  inherit subPackages;
+-
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  buildInputs = [
+-    libglvnd
+-    xorg.libX11
+-    xorg.libXcursor
+-    xorg.libXi
+-    xorg.libXinerama
+-    xorg.libXrandr
+-  ];
+-
+-  meta = with lib; {
+-    description = "WireGuard automation from homelab to enterprise";
+-    homepage = "https://netmaker.io";
+-    changelog = "https://github.com/gravitl/netmaker/-/releases/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ urandom qjoly ];
+-    mainProgram = "netmaker";
+-  };
+-}
+diff --git a/pkgs/by-name/ne/netmaker/package.nix b/pkgs/by-name/ne/netmaker/package.nix
+new file mode 100644
+index 000000000000..6beb3c5cf352
+--- /dev/null
++++ b/pkgs/by-name/ne/netmaker/package.nix
+@@ -0,0 +1,62 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++, installShellFiles
++, nix-update-script
++, withServer ? true
++, withCLI ? false
++, isPro ? false
++, ...
++}:
++buildGoModule rec {
++  pname = lib.concatStringsSep "-" (
++    lib.optional withServer "netmaker"
++    ++ lib.optional (!withServer && withCLI) "nmctl"
++    ++ lib.optional isPro "pro"
++  );
 +
-+  subPackages = [
-+    "."
-+    /* TODO: to package "gui":
-+        1. create a separate package because it pulls in graphical dependencies unnecessary on servers
-+           old package is a good starting point https://github.com/NixOS/nixpkgs/blob/1c4593f3519b83840087729589abf6a45b6803f6/pkgs/by-name/ne/netclient/package.nix
-+        2. be sure to rename `gui` binary to `netclient-gui` or something else more appropriate
-+    */
-+    # "gui"
-+  ];
-+  CGO_ENABLED = false;
-+  hardeningEnabled = [ "pie" ];
- 
--  vendorHash = "sha256-lRXZ9iSWQEKWmeQV1ei/G4+HvqhW9U8yUv1Qb/d2jvY=";
++  version = "unstable-2024-01-26";
++
++  src = fetchFromGitHub {
++    # TODO: switch to upstream (gravitl) after https://github.com/gravitl/netmaker/pull/2785
++    owner = "nazarewk";
++    repo = "netmaker";
++    rev = "36ffc395eaff2c6e66fc6e17034329292541ca52";
++    hash = "sha256-P19fGDMFKjiR5LP1kQitTVMLKYiPs0z3ICZaIFfgRzQ=";
++    postFetch = lib.optionalString (!isPro) ''
++      # $out/pro holds propertiary licensed code and main_ee.go uses it with correct build flag.
++      rm -r $out/pro
++      rm $out/main_ee.go
++    '';
++  };
++  vendorHash = "sha256-t7g6Tozq/QLq0/5bpXNDCJrOPTjMlvcDUaD6EGqII3Y=";
++
++  subPackages = lib.optional withServer "."
++    ++ lib.optional withCLI "cli";
++
++  CGO_ENABLED = true;
++  tags = lib.optional isPro "ee";
++
 +  nativeBuildInputs = [
-+    makeWrapper
 +    installShellFiles
 +  ];
- 
--  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
--    ++ lib.optional stdenv.isLinux libX11;
-+  postInstall = ''
-+    wrapProgram "$out/bin/netclient" \
-+      --set NETCLIENT_AUTO_UPDATE disabled \
-+      --set NETCLIENT_INIT_TYPE '${lib.optionalString (lib.meta.availableOn stdenv.hostPlatform systemd) "systemd"}'
- 
--  hardeningEnabled = [ "pie" ];
-+    installShellCompletion --cmd netclient \
-+      --bash <($out/bin/netclient completion bash) \
-+      --fish <($out/bin/netclient completion fish) \
-+      --zsh <($out/bin/netclient completion zsh)
++
++  postInstall = lib.optionalString withCLI ''
++    mv $out/bin/{cli,nmctl}
++
++    installShellCompletion --cmd nmctl \
++      --bash <($out/bin/nmctl completion bash) \
++      --fish <($out/bin/nmctl completion fish) \
++      --zsh <($out/bin/nmctl completion zsh)
 +  '';
- 
--  meta = with lib; {
++
 +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=fix-sso" ]; };
 +  meta = {
-     description = "Automated WireGuard® Management Client";
-     homepage = "https://netmaker.io";
-     changelog = "https://github.com/gravitl/netclient/releases/tag/v${version}";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ wexder ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ wexder nazarewk ];
-+    mainProgram = "netclient";
-   };
- }
++    description = "WireGuard automation from homelab to enterprise - ${if isPro then "Professional" else "Community"} Edition";
++    homepage = "https://netmaker.io";
++    changelog = "https://github.com/gravitl/netmaker/-/releases/v${version}";
++    license = if isPro then lib.licenses.unfree else lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ urandom qjoly nazarewk ];
++    mainProgram = if withCLI && !withServer then "nmctl" else "netmaker";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef7ee1bd9ebd..776af1ee9726 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33988,8 +33988,7 @@ with pkgs;
+ 
+   nerd-font-patcher = callPackage ../applications/misc/nerd-font-patcher { };
+ 
+-  netmaker = callPackage ../applications/networking/netmaker {subPackages = ["."];};
+-  netmaker-full = callPackage ../applications/networking/netmaker { };
++  netmaker-full = callPackage ../by-name/ne/netmaker/package.nix { withServer = true; withCLI = true; };
+ 
+   newsflash = callPackage ../applications/networking/feedreaders/newsflash {
+     webkitgtk = webkitgtk_6_0;

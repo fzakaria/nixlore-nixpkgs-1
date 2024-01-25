@@ -1,51 +1,112 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "Bouke van der Bijl" <i@bou.ke>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] serles-acme: init at 1.1.0
-Date: Thu, 25 Jan 2024 10:50:43 +0000
-Message-ID: <283736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] serles-acme: init at 1.1.0
+Date: Thu, 25 Jan 2024 10:50:44 +0000
+Message-ID: <283736.patch.2c5ea4289e58@nixpkgs.nixlore.dev>
+In-Reply-To: <283736@nixpkgs.nixlore.dev>
+References: <283736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283736/commits/2c5ea4289e5819e0ba5d224525f6f5f0ab7ce0d3
 X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Pluggable ACME: a tiny ACME-CA implementation to enhance existing CA infrastructure.
-
-I've created a python package and a wrapper script (based on powerdns-admin) that will run it under gunicorn
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/serles-acme/default.nix    | 53 +++++++++++++++++++
+ .../serles-acme/remove-bin.patch              | 12 +++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/serles-acme/default.nix
+ create mode 100644 pkgs/development/python-modules/serles-acme/remove-bin.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283736
-base-commit: 2ad3fa0f1b191505c29b36db1b5c411b18060d1b
+diff --git a/pkgs/development/python-modules/serles-acme/default.nix b/pkgs/development/python-modules/serles-acme/default.nix
+new file mode 100644
+index 000000000000..d0068ec718cd
+--- /dev/null
++++ b/pkgs/development/python-modules/serles-acme/default.nix
+@@ -0,0 +1,53 @@
++{ lib
++  , buildPythonPackage
++  , fetchFromGitHub
++  , flask
++  , flask-restful
++  , flask-sqlalchemy
++  , requests
++  , jwcrypto
++  , cryptography
++  , dnspython
++  , gunicorn
++  , pip
++}:
++
++buildPythonPackage rec {
++  pname = "serles-acme";
++  version = "1.1.0";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "dvtirol";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-dfEItEQqEAnpfbX5AW5a+ZnI7UmCyGCWfm92W+dCWEY=";
++  };
++
++  propagatedBuildInputs = [
++    flask
++    flask-restful
++    flask-sqlalchemy
++    requests
++    jwcrypto
++    cryptography
++    dnspython
++  ];
++
++  patches = [
++    # Remove bin/serles because it references a global config file
++    ./remove-bin.patch
++  ];
++
++  nativeCheckInputs = [
++    pip
++  ];
++
++  meta = with lib; {
++    homepage = src.meta.homepage;
++    description = "Pluggable ACME: a tiny ACME-CA implementation to enhance existing CA infrastructure";
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ bouk ];
++    license = with licenses; [ gpl3Plus ];
++  };
++}
+diff --git a/pkgs/development/python-modules/serles-acme/remove-bin.patch b/pkgs/development/python-modules/serles-acme/remove-bin.patch
+new file mode 100644
+index 000000000000..fcd8f35fd929
+--- /dev/null
++++ b/pkgs/development/python-modules/serles-acme/remove-bin.patch
+@@ -0,0 +1,12 @@
++diff --git a/setup.py b/setup.py
++index 403483f..e24ac01 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -13,7 +13,6 @@ setup(
++     version="1.1.0",
++     packages=find_packages(),
++     python_requires=">=3.6",
++-    scripts=["bin/serles"],
++     install_requires=[
++         "flask",
++         "Flask-RESTful",
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5de991d45483..2c6d3dbfb45f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13102,6 +13102,8 @@ self: super: with self; {
+ 
+   serializable = callPackage ../development/python-modules/serializable { };
+ 
++  serles-acme = callPackage ../development/python-modules/serles-acme { };
++
+   serpent = callPackage ../development/python-modules/serpent { };
+ 
+   serpy = callPackage ../development/python-modules/serpy { };

@@ -1,15 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hobbes: fix build with stdenv
-Date: Thu, 25 Jan 2024 07:03:37 +0000
-Message-ID: <283626.c1909467552@nixpkgs.nixlore.dev>
-In-Reply-To: <283626@nixpkgs.nixlore.dev>
-References: <283626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.73.1 -> 2.75.0
+Date: Thu, 25 Jan 2024 07:05:06 +0000
+Message-ID: <283684.r1842966916@nixpkgs.nixlore.dev>
+In-Reply-To: <283684@nixpkgs.nixlore.dev>
+References: <283684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283626#issuecomment-1909467552
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283684#pullrequestreview-1842966916
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry -- i didn't check open PRs before i started.
+Please add
+```
+sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+```
+to `meta`.

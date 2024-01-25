@@ -1,15 +1,15 @@
-From: "nrabulinski" <nrabulinski@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangayomi: init at 0.1.61
-Date: Thu, 25 Jan 2024 15:15:56 +0000
-Message-ID: <283193.c1910414281@nixpkgs.nixlore.dev>
-In-Reply-To: <283193@nixpkgs.nixlore.dev>
-References: <283193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust.envVars: use wrapped LLD for aarch64 musl
+Date: Thu, 25 Jan 2024 15:16:49 +0000
+Message-ID: <283239.merged.1706195809@nixpkgs.nixlore.dev>
+In-Reply-To: <283239@nixpkgs.nixlore.dev>
+References: <283239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283193#issuecomment-1910414281
-X-GitHub-Login: nrabulinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283239
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Understood. Ideally we'd build from source if possible, and only turn to patching binaries as last resort. You can also open a draft PR with the package built from source which isn't yet building to possibly get help from people who have dealt with Dart already :)
+Merged into master as c8758686ec57cb89f10edf6b497c7b539d59db66.

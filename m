@@ -1,177 +1,49 @@
-From: "dcolestock" <dcolestock@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python311Packages.aocd
-Date: Thu, 25 Jan 2024 18:05:45 +0000
-Message-ID: <283807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sage: import scipy 1.12 upgrade patch
+Date: Thu, 25 Jan 2024 18:08:38 +0000
+Message-ID: <283808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283807
-X-GitHub-Login: dcolestock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283808
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. nix build nixpkgs/612f97239e2cc474c13c9dafa0df378058c5ad8d#python311Packages.aocd
+Today's staging-next merge (#281828) broke Sage tests due to the SciPy upgrade, but the [upstream patch](https://github.com/sagemath/sage/commit/54eec464e9fdf18b411d9148aecb918178e95909.diff) is small and "obviously correct".
 
-### Build log
+## Things done
 
-```
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing pypa-build-hook
-Using pypaBuildPhase
-Sourcing python-runtime-deps-check-hook
-Using pythonRuntimeDepsCheckHook
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing pytest-check-hook
-Using pytestCheckPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-Running phase: unpackPhase
-unpacking source archive /nix/store/wcpg052z7fahl2nsflmf7cj2w8fzkrwn-source
-source root is source
-setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/tests/test_utils.py
-@nix { "action": "setPhase", "phase": "patchPhase" }
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-Running phase: configurePhase
-no configure script, doing nothing
-@nix { "action": "setPhase", "phase": "buildPhase" }
-Running phase: buildPhase
-Executing pypaBuildPhase
-Creating a wheel...
-[1m* Getting build dependencies for wheel...[0m
-running egg_info
-creating advent_of_code_data.egg-info
-writing advent_of_code_data.egg-info/PKG-INFO
-writing dependency_links to advent_of_code_data.egg-info/dependency_links.txt
-writing entry points to advent_of_code_data.egg-info/entry_points.txt
-writing requirements to advent_of_code_data.egg-info/requires.txt
-writing top-level names to advent_of_code_data.egg-info/top_level.txt
-writing manifest file 'advent_of_code_data.egg-info/SOURCES.txt'
-reading manifest file 'advent_of_code_data.egg-info/SOURCES.txt'
-adding license file 'LICENSE'
-writing manifest file 'advent_of_code_data.egg-info/SOURCES.txt'
-[1m* Building wheel...[0m
-running bdist_wheel
-running build
-running build_py
-creating build
-creating build/lib
-creating build/lib/aocd
-copying aocd/utils.py -> build/lib/aocd
-copying aocd/get.py -> build/lib/aocd
-copying aocd/post.py -> build/lib/aocd
-copying aocd/_ipykernel.py -> build/lib/aocd
-copying aocd/__init__.py -> build/lib/aocd
-copying aocd/runner.py -> build/lib/aocd
-copying aocd/exceptions.py -> build/lib/aocd
-copying aocd/models.py -> build/lib/aocd
-copying aocd/cli.py -> build/lib/aocd
-copying aocd/examples.py -> build/lib/aocd
-copying aocd/cookies.py -> build/lib/aocd
-running egg_info
-writing advent_of_code_data.egg-info/PKG-INFO
-writing dependency_links to advent_of_code_data.egg-info/dependency_links.txt
-writing entry points to advent_of_code_data.egg-info/entry_points.txt
-writing requirements to advent_of_code_data.egg-info/requires.txt
-writing top-level names to advent_of_code_data.egg-info/top_level.txt
-reading manifest file 'advent_of_code_data.egg-info/SOURCES.txt'
-adding license file 'LICENSE'
-writing manifest file 'advent_of_code_data.egg-info/SOURCES.txt'
-installing to build/bdist.linux-x86_64/wheel
-running install
-running install_lib
-creating build/bdist.linux-x86_64
-creating build/bdist.linux-x86_64/wheel
-creating build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/utils.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/get.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/post.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/_ipykernel.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/__init__.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/runner.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/exceptions.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/models.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/cli.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/examples.py -> build/bdist.linux-x86_64/wheel/aocd
-copying build/lib/aocd/cookies.py -> build/bdist.linux-x86_64/wheel/aocd
-running install_egg_info
-Copying advent_of_code_data.egg-info to build/bdist.linux-x86_64/wheel/advent_of_code_data-2.0.1-py3.11.egg-info
-running install_scripts
-creating build/bdist.linux-x86_64/wheel/advent_of_code_data-2.0.1.dist-info/WHEEL
-creating '/build/source/dist/.tmp-w73bycvt/advent_of_code_data-2.0.1-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
-adding 'aocd/__init__.py'
-adding 'aocd/_ipykernel.py'
-adding 'aocd/cli.py'
-adding 'aocd/cookies.py'
-adding 'aocd/examples.py'
-adding 'aocd/exceptions.py'
-adding 'aocd/get.py'
-adding 'aocd/models.py'
-adding 'aocd/post.py'
-adding 'aocd/runner.py'
-adding 'aocd/utils.py'
-adding 'advent_of_code_data-2.0.1.dist-info/LICENSE'
-adding 'advent_of_code_data-2.0.1.dist-info/METADATA'
-adding 'advent_of_code_data-2.0.1.dist-info/WHEEL'
-adding 'advent_of_code_data-2.0.1.dist-info/entry_points.txt'
-adding 'advent_of_code_data-2.0.1.dist-info/top_level.txt'
-adding 'advent_of_code_data-2.0.1.dist-info/RECORD'
-removing build/bdist.linux-x86_64/wheel
-[1m[92mSuccessfully built [4madvent_of_code_data-2.0.1-py3-none-any.whl[0m[1m[92m[0m
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-@nix { "action": "setPhase", "phase": "pythonRuntimeDepsCheckHook" }
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for advent_of_code_data-2.0.1-py3-none-any.whl
-  - aocd-example-parser not installed
-```
-
-### Additional context
-
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@aadibajpai 
-
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/gd9mmij8iifhldkhjsgbr08i55nm4lsg-nix-info
-copying path '/nix/store/gd9mmij8iifhldkhjsgbr08i55nm4lsg-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(dan): `""`
- - channels(root): `"home-manager, nixos-23.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/283807
+GitHub: https://github.com/NixOS/nixpkgs/pull/283808
+base-commit: 3401c58f049fc9c72b578f99c0440092c2c49736

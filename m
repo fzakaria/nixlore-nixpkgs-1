@@ -1,23 +1,15 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
-Date: Thu, 25 Jan 2024 11:38:26 +0000
-Message-ID: <278605.rc1466242710@nixpkgs.nixlore.dev>
-In-Reply-To: <278605.rc1464685549@nixpkgs.nixlore.dev>
-References: <278605@nixpkgs.nixlore.dev> <278605.rc1464685549@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nvidia-x11:_add_an_assert_that_`useSettings`_im?= =?utf-8?q?plies_more_than_`libsO=E2=80=A6?=
+Date: Thu, 25 Jan 2024 13:27:51 +0000
+Message-ID: <278915.c1910222066@nixpkgs.nixlore.dev>
+In-Reply-To: <278915@nixpkgs.nixlore.dev>
+References: <278915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#discussion_r1466242710
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278915#issuecomment-1910222066
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/ryujinx/default.nix b/pkgs/applications/emulators/ryujinx/default.nix
-> @@ -113,7 +113,7 @@ buildDotnetModule rec {
->      install -D ../misc/Logo.svg $out/share/icons/hicolor/scalable/apps/Ryujinx.svg
->  
->      substituteInPlace $out/share/applications/Ryujinx.desktop \
-> -      --replace "Ryujinx %f" "$out/bin/Ryujinx %f"
-> +      --replace "Ryujinx.sh %f" "$out/bin/Ryujinx %f"
-
-I made a proposal PR. See there.
+Thanks so much @trofi ! Appreciate all the hard work you put into this!

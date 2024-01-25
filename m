@@ -1,15 +1,30 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libfprint-2-tod1-elan: init at 0.0.8
-Date: Thu, 25 Jan 2024 04:07:27 +0000
-Message-ID: <264410.c1909311958@nixpkgs.nixlore.dev>
-In-Reply-To: <264410@nixpkgs.nixlore.dev>
-References: <264410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Update manuals bespoke syntax
+Date: Thu, 25 Jan 2024 15:23:19 +0000
+Message-ID: <264450.rc1466536084@nixpkgs.nixlore.dev>
+In-Reply-To: <264450.patch.a63b9c15c9d8@nixpkgs.nixlore.dev>
+References: <264450@nixpkgs.nixlore.dev> <264450.patch.a63b9c15c9d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264410#issuecomment-1909311958
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264450#discussion_r1466536084
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using a thinkbook 14 G5+ APO and the fingerprint sensor is a part purchased separately. I repurchased the same product from another merchant and will try to troubleshoot the hardware problem.
+> diff --git a/doc/README.md b/doc/README.md
+> @@ -114,3 +119,74 @@ pear
+> [...]
+> +    { a = 1; b = 2;}
+> +    ```
+> +
+> +and after code fencing
+> +:::
+> +```
+> +
+> +Defining examples through the `example` fencing class adds them to a "List of Examples" section after the Table of Contents.
+
+```suggestion
+Defining examples through the `example` fencing class adds them to a "List of Examples" section after the Table of Contents.
+Though this is not shown in the rendered documentation on nixos.org.
+```

@@ -1,49 +1,170 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hqplayer-desktop: 4.22.0-65 -> 5.8.2-25
-Date: Thu, 25 Jan 2024 00:12:52 +0000
-Message-ID: <283631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hqplayer-desktop: 4.22.0-65 -> 5.8.2-25
+Date: Thu, 25 Jan 2024 00:12:53 +0000
+Message-ID: <283631.patch.73da8726b34b@nixpkgs.nixlore.dev>
+In-Reply-To: <283631@nixpkgs.nixlore.dev>
+References: <283631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283631/commits/73da8726b34bc4489f86e4418c45ad8c5910850c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://signalyst.com/hqplayer-5-desktop-5-8-2-released/
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../audio/hqplayer-desktop/default.nix        | 70 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 41 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283631
-base-commit: 9342b5d01ca4dc5a43ba627e47cb4ac0d1b2f561
+diff --git a/pkgs/applications/audio/hqplayer-desktop/default.nix b/pkgs/applications/audio/hqplayer-desktop/default.nix
+index 7aeb55bfa712..8f097ff23590 100644
+--- a/pkgs/applications/audio/hqplayer-desktop/default.nix
++++ b/pkgs/applications/audio/hqplayer-desktop/default.nix
+@@ -1,48 +1,62 @@
+-{ mkDerivation
++{ stdenv
+ , alsa-lib
+ , autoPatchelfHook
++, dpkg
+ , evince
+ , fetchurl
+ , flac
+-, gcc12
+ , lib
+ , libmicrohttpd
++, libogg
+ , libusb-compat-0_1
+ , llvmPackages
++, mpfr
+ , qtcharts
+ , qtdeclarative
+-, qtquickcontrols2
++, qtwayland
+ , qtwebengine
+ , qtwebview
+-, rpmextract
+ , wavpack
++, wrapQtAppsHook
+ }:
+ 
+-mkDerivation rec {
+-  pname = "hqplayer-desktop";
+-  version = "4.22.0-65";
+-
+-  src = fetchurl {
+-    url = "https://www.signalyst.eu/bins/hqplayer4desktop-${version}.fc36.x86_64.rpm";
+-    sha256 = "sha256-PA8amsqy4O9cMruNYVhG+uBiUGQ5WfnZC2ARppmZd7g=";
++let
++  version = "5.8.2-25";
++  srcs = {
++    aarch64-linux = fetchurl {
++      url = "https://signalyst.com/bins/bookworm/hqplayer5desktop_${version}_arm64.deb";
++      hash = "sha256-t3aiEkxl5fP5yup2l/iuLqZhltIjo4Ahe8EUg52lOLQ=";
++    };
++    x86_64-linux = fetchurl {
++      url = "https://signalyst.com/bins/noble/hqplayer5desktop_${version}_amd64.deb";
++      hash = "sha256-kDNVR8HkMogbdk5+eRszpyLeuE+vO3ynDS+TmCWYZ2Y=";
++    };
+   };
++in
++stdenv.mkDerivation {
++  pname = "hqplayer-desktop";
++  inherit version;
+ 
+-  unpackPhase = ''
+-    ${rpmextract}/bin/rpmextract "$src"
+-  '';
++  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+-  nativeBuildInputs = [ autoPatchelfHook rpmextract ];
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    wrapQtAppsHook
++  ];
+ 
+   buildInputs = [
+     alsa-lib
+     flac
+-    gcc12.cc.lib
++    stdenv.cc.cc.lib
+     libmicrohttpd
++    libogg
+     libusb-compat-0_1
+     llvmPackages.openmp
++    mpfr
+     qtcharts
+     qtdeclarative
+-    qtquickcontrols2
++    qtwayland
+     qtwebengine
+     qtwebview
+     wavpack
+@@ -55,18 +69,14 @@ mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
+ 
+-    # additional library
+-    mkdir -p "$out"/lib
+-    mv ./opt/hqplayer4desktop/lib/* "$out"/lib
+-
+     # main executable
+     mkdir -p "$out"/bin
+     mv ./usr/bin/* "$out"/bin
+ 
+     # documentation
+-    mkdir -p "$doc/share/doc/${pname}" "$doc/share/applications"
+-    mv ./usr/share/doc/hqplayer4desktop/* "$doc/share/doc/${pname}"
+-    mv ./usr/share/applications/hqplayer4desktop-manual.desktop "$doc/share/applications"
++    mkdir -p "$doc/share/doc/hqplayer-desktop" "$doc/share/applications"
++    mv ./usr/share/doc/hqplayer5desktop/* "$doc/share/doc/hqplayer-desktop"
++    mv ./usr/share/applications/hqplayer5desktop-manual.desktop "$doc/share/applications"
+ 
+     # desktop files
+     mkdir -p "$out/share/applications"
+@@ -83,25 +93,25 @@ mkDerivation rec {
+   outputs = [ "out" "doc" ];
+ 
+   postInstall = ''
+-    for desktopFile in $out/share/applications/hqplayer4{desktop-nostyle,desktop-highdpi,-client,desktop}.desktop; do
++    for desktopFile in $out/share/applications/hqplayer5{client,desktop}.desktop; do
+       substituteInPlace "$desktopFile" \
+         --replace /usr/bin "$out"/bin
+     done
+-    substituteInPlace "$doc/share/applications/hqplayer4desktop-manual.desktop" \
+-        --replace /usr/share/doc/hqplayer4desktop "$doc/share/doc/${pname}" \
++    substituteInPlace "$doc/share/applications/hqplayer5desktop-manual.desktop" \
++        --replace /usr/share/doc/hqplayer5desktop "$doc/share/doc/hqplayer-desktop" \
+         --replace evince "${evince}/bin/evince"
+   '';
+ 
+   postFixup = ''
+-    patchelf --replace-needed libomp.so.5 libomp.so "$out/bin/.hqplayer4desktop-wrapped"
++    patchelf --replace-needed libomp.so.5 libomp.so $out/bin/.hqplayer5*-wrapped
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://www.signalyst.com/custom.html";
++    homepage = "https://www.signalyst.com";
+     description = "High-end upsampling multichannel software HD-audio player";
+     license = licenses.unfree;
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = builtins.attrNames srcs;
+     maintainers = with maintainers; [ lovesegfault ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16b6aa095873..fb55c17dbfb8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3855,7 +3855,7 @@ with pkgs;
+ 
+   hpccm = with python3Packages; toPythonApplication hpccm;
+ 
+-  hqplayer-desktop = libsForQt5.callPackage ../applications/audio/hqplayer-desktop { };
++  hqplayer-desktop = qt6Packages.callPackage ../applications/audio/hqplayer-desktop { };
+ 
+   html-proofer = callPackage ../tools/misc/html-proofer { };
+ 

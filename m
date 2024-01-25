@@ -1,19 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud27: 27.1.5 -> 27.1.6, nextcloud26: 26.0.10 -> 26.0.11
-Date: Thu, 25 Jan 2024 22:16:02 +0000
-Message-ID: <283820.r1844774846@nixpkgs.nixlore.dev>
-In-Reply-To: <283820@nixpkgs.nixlore.dev>
-References: <283820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-server-rust: fix failing build due to removed unstable rust feature
+Date: Thu, 25 Jan 2024 22:17:00 +0000
+Message-ID: <283864.r1844775917@nixpkgs.nixlore.dev>
+In-Reply-To: <283864@nixpkgs.nixlore.dev>
+References: <283864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283820#pullrequestreview-1844774846
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283864#pullrequestreview-1844775917
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Makes sense, patch looks good, only thing is that I think the next version would be v0.12.3, not v1.12.3. 
 
-Deployed on my instance and everthing works.
-
-Reviewed-by: bachp <bachp@users.noreply.github.com>
+It'll be quite nice when 0.12.3 comes out, we'll be able to clean up the derivation by not vendoring the lock file and remove the RUSTC_BOOTSTRAP hack.

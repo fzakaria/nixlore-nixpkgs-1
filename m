@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytedee-async: 0.2.11 -> 0.2.12
-Date: Thu, 25 Jan 2024 20:03:15 +0000
-Message-ID: <283792.c1910905616@nixpkgs.nixlore.dev>
-In-Reply-To: <283792@nixpkgs.nixlore.dev>
-References: <283792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Revert obsolete aarch64 musl hacks
+Date: Thu, 25 Jan 2024 20:05:46 +0000
+Message-ID: <283825.r1844590767@nixpkgs.nixlore.dev>
+In-Reply-To: <283825@nixpkgs.nixlore.dev>
+References: <283825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283792#issuecomment-1910905616
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283825#pullrequestreview-1844590767
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283792` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Good to see that this happened and the hacks can go again ✨
 
-- python311Packages.pytedee-async
-- python311Packages.pytedee-async.dist
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>

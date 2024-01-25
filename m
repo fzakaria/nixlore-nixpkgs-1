@@ -1,52 +1,58 @@
-From: "thomaslepoix" <thomas.lepoix@protonmail.ch>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix a bug in applyPatches trivial builder
-Date: Thu, 25 Jan 2024 23:22:53 +0000
-Message-ID: <283887.patch.50f02b51cdd6@nixpkgs.nixlore.dev>
-In-Reply-To: <283887@nixpkgs.nixlore.dev>
-References: <283887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 16.7.2 -> 16.7.4
+Date: Thu, 25 Jan 2024 23:32:16 +0000
+Message-ID: <283888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283887/commits/50f02b51cdd60093f9f84a9dc88c689cec7596b4
-X-GitHub-Login: thomaslepoix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283888
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Yet another critical security release. 🫠
 
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index 9643c9ba048e..399fc016bad4 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -861,22 +861,23 @@ rec {
-         else throw "applyPatches: please supply a `name` argument because a default name can only be computed when the `src` is a path or is an attribute set with a `name` attribute."
-       ) + "-patched"
-     , patches ? [ ]
-+    , prePatch ? ""
-     , postPatch ? ""
-     , ...
-     }@args:
--    if patches == [ ] && postPatch == ""
-+    if patches == [ ] && prePatch == "" && postPatch == ""
-     then src # nothing to do, so use original src to avoid additional drv
-     else stdenvNoCC.mkDerivation
--      {
--        inherit name src patches postPatch;
-+      ({
-+        inherit name src patches prePatch postPatch;
-         preferLocalBuild = true;
-         allowSubstitutes = false;
-         phases = "unpackPhase patchPhase installPhase";
-         installPhase = "cp -R ./ $out";
-       }
--    # Carry `meta` information from the underlying `src` if present.
--    // (optionalAttrs (src?meta) { inherit (src) meta; })
--    // (removeAttrs args [ "src" "name" "patches" "postPatch" ]);
-+      # Carry `meta` information from the underlying `src` if present.
-+      // (optionalAttrs (src?meta) { inherit (src) meta; })
-+      // (removeAttrs args [ "src" "name" "patches" "prePatch" "postPatch" ]));
- 
-   /* An immutable file in the store with a length of 0 bytes. */
-   emptyFile = runCommand "empty-file"
+Bumping the 16.7 release instead, as 16.8.1 (#280837) cannot be built at the moment and it is too late and I am too tired to take care of it.
+## Description of changes
+https://gitlab.com/gitlab-org/gitlab/-/blob/v16.7.4-ee/CHANGELOG.md
+
+Fixes CVE-2023-5612
+Fixes CVE-2023-5933
+Fixes CVE-2023-6159
+Fixes CVE-2023-45322
+Fixes CVE-2024-0402
+Fixes CVE-2024-0456
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283888
+base-commit: d779ed3559847bb0e19ef5677444285f33994c60

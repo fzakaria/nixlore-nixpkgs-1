@@ -1,16 +1,30 @@
-From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnucash: Since Last Run - Status Change Issue
-Date: Thu, 25 Jan 2024 14:47:50 +0000
-Message-ID: <283602.c1910359036@nixpkgs.nixlore.dev>
-In-Reply-To: <283602@nixpkgs.nixlore.dev>
-References: <283602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] objection init at 1.11.0
+Date: Thu, 25 Jan 2024 14:48:15 +0000
+Message-ID: <283590.rc1466485647@nixpkgs.nixlore.dev>
+In-Reply-To: <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
+References: <283590@nixpkgs.nixlore.dev> <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283602#issuecomment-1910359036
-X-GitHub-Login: Zonsopkomst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590#discussion_r1466485647
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I missed this issue during my initial search yesterday, didn't realize people were abbreviating the 'Since Last Run' as SLR:
-https://bugs.gnucash.org/show_bug.cgi?id=799179
+> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
+> @@ -0,0 +1,43 @@
+> +{ lib, python3, fetchFromGitHub, frida-tools, litecli }:
+> +
+> +with python3.pkgs;
+> +
+> +buildPythonApplication rec {
+> +  pname = "objection";
+> +  version = "1.11.0";
+> +  format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```
+Could you please use `pyproject = true` to prevent legacy build?
+See https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#buildpythonpackage-parameters-buildpythonpackage-parameters

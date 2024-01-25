@@ -1,54 +1,74 @@
-From: "haraldh" <haraldh@users.noreply.github.com>
+From: "Harald Hoyer" <harald@hoyer.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
-Date: Thu, 25 Jan 2024 14:33:16 +0000
-Message-ID: <283783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
+Date: Thu, 25 Jan 2024 14:33:17 +0000
+Message-ID: <283783.patch.b281d60c4813@nixpkgs.nixlore.dev>
+In-Reply-To: <283783@nixpkgs.nixlore.dev>
+References: <283783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783/commits/b281d60c481374f33abae51507bc962eff451674
 X-GitHub-Login: haraldh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-protobuf-c: unstable-2023-07-08 -> 1.5.0
-Release notes: https://github.com/protobuf-c/protobuf-c/releases/tag/v1.5.0
+Release notes:
+https://github.com/protobuf-c/protobuf-c/releases/tag/v1.5.0
 
-Split out `dev` and `lib` .
+Split out `dev` and `lib`.
 
 Fixed anbox package moving protobufc to `nativeBuildInputs`, because
 the `proto-c` tool is used at `build-time`.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Harald Hoyer <harald@hoyer.xyz>
 ---
+ pkgs/development/libraries/protobufc/default.nix | 8 +++++---
+ pkgs/os-specific/linux/anbox/default.nix         | 3 ++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283783
-base-commit: 8da9f023d6d60109983f5d6582eb426770b59a79
+diff --git a/pkgs/development/libraries/protobufc/default.nix b/pkgs/development/libraries/protobufc/default.nix
+index d152512783f0..5a3972527550 100644
+--- a/pkgs/development/libraries/protobufc/default.nix
++++ b/pkgs/development/libraries/protobufc/default.nix
+@@ -10,15 +10,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "protobuf-c";
+-  version = "unstable-2023-07-08";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "protobuf-c";
+     repo = "protobuf-c";
+-    rev = "fa86fddbd000316772d1deb5a8d1201fa7599ef7";
+-    hash = "sha256-pmqZYFREPgSrWPekymTglhtAv6gQR1gP3dOl3hqjYig=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Dkpcc7ZfvAIVY91trRiHuiRFcUGUbQxbheYKTBcq80I=";
+   };
+ 
++  outputs = [ "out" "dev" "lib" ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+ 
+   buildInputs = [ protobuf zlib ];
+diff --git a/pkgs/os-specific/linux/anbox/default.nix b/pkgs/os-specific/linux/anbox/default.nix
+index a3724c792482..6b52d84b7c6b 100644
+--- a/pkgs/os-specific/linux/anbox/default.nix
++++ b/pkgs/os-specific/linux/anbox/default.nix
+@@ -58,6 +58,7 @@ stdenv.mkDerivation rec {
+     cmake
+     pkg-config
+     makeWrapper
++    protobufc
+   ];
+ 
+   buildInputs = [
+@@ -74,7 +75,7 @@ stdenv.mkDerivation rec {
+     lxc
+     mesa
+     properties-cpp
+-    protobuf protobufc
++    protobuf
+     python3
+     SDL2 SDL2_image
+     systemd

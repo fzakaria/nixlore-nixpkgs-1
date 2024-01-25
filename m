@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sudachi-rs: 0.6.7 -> 0.6.8; add updateScript
-Date: Thu, 25 Jan 2024 01:41:32 +0000
-Message-ID: <283178.merged.1706146892@nixpkgs.nixlore.dev>
-In-Reply-To: <283178@nixpkgs.nixlore.dev>
-References: <283178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dovecot: do not include empty sieve_extensions and sieve_global_extensions
+Date: Thu, 25 Jan 2024 01:50:44 +0000
+Message-ID: <283109.c1909213548@nixpkgs.nixlore.dev>
+In-Reply-To: <283109@nixpkgs.nixlore.dev>
+References: <283109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283178
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283109#issuecomment-1909213548
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a89664f224e14ca95386443e8928257b7608d1dc.
+I think it makes more sense to use `nullOr listOf` because maybe some people want to explicitly disable all extensions.

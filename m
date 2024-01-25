@@ -1,42 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bkt: 0.7.1 -> 0.8.0
-Date: Thu, 25 Jan 2024 05:48:09 +0000
-Message-ID: <283671.patch.c61a43a57854@nixpkgs.nixlore.dev>
-In-Reply-To: <283671@nixpkgs.nixlore.dev>
-References: <283671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] cargo-show-asm: 0.2.28 -> 0.2.29
+Date: Thu, 25 Jan 2024 05:48:16 +0000
+Message-ID: <283672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283671/commits/c61a43a5785400c7dbcffd04ec689226f05556a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283672
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bkt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #283625.
 
-diff --git a/pkgs/tools/misc/bkt/default.nix b/pkgs/tools/misc/bkt/default.nix
-index 61926352ce33..beef0b8412ca 100644
---- a/pkgs/tools/misc/bkt/default.nix
-+++ b/pkgs/tools/misc/bkt/default.nix
-@@ -4,16 +4,16 @@
- }: rustPlatform.buildRustPackage rec {
- 
-   pname = "bkt";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "dimo414";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-CMCO1afTWhXlWpy9D7txqI1FHxGDgdVdkKtyei6oFJU=";
-+    sha256 = "sha256-XQK7oZfutqCvFoGzMH5G5zoGvqB8YaXSdrwjS/SVTNU=";
-   };
- 
--  cargoHash = "sha256-T4JT8GzKqsQQfe3zfst6gNEvdY7zs2h2H3s6slaRhYY=";
-+  cargoHash = "sha256-Pl+a+ZpxaguRloH8R7x4FmYpTwTUwFrYy7AS/5K3L+8=";
- 
-   meta = {
-     description = "A subprocess caching utility";
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283672
+base-commit: 4430d6e3a94c8eb4240a955153f4a6ad4558e45e

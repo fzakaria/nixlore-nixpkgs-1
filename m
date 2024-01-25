@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Sage: Fix on Darwin
-Date: Wed, 24 Jan 2024 18:11:12 +0000
-Message-ID: <264126.c1908670259@nixpkgs.nixlore.dev>
-In-Reply-To: <264126@nixpkgs.nixlore.dev>
-References: <264126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritzing: unstable-2022-07-01 -> 1.0.1
+Date: Thu, 25 Jan 2024 03:23:55 +0000
+Message-ID: <264092.c1909281057@nixpkgs.nixlore.dev>
+In-Reply-To: <264092@nixpkgs.nixlore.dev>
+References: <264092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264126#issuecomment-1908670259
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264092#issuecomment-1909281057
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Feyorsh Speaking of 10.2, @collares has just performed and merged this update.
+@ofborg build fritzing fritzing.passthru.tests

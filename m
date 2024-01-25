@@ -1,31 +1,71 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "PigeonF" <PigeonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.vllm: add lach to maintainers
-Date: Thu, 25 Jan 2024 20:19:46 +0000
-Message-ID: <283842.patch.dac6982f9125@nixpkgs.nixlore.dev>
-In-Reply-To: <283842@nixpkgs.nixlore.dev>
-References: <283842@nixpkgs.nixlore.dev>
+Subject: `lib.fileset.gitTracked` does not work with `--store`
+Date: Thu, 25 Jan 2024 20:26:17 +0000
+Message-ID: <283843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283842/commits/dac6982f9125e47da274f5827cd46228252157d8
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283843
+X-GitHub-Login: PigeonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/vllm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
-index 59d5b560d7b0..e8127c4caf8b 100644
---- a/pkgs/development/python-modules/vllm/default.nix
-+++ b/pkgs/development/python-modules/vllm/default.nix
-@@ -133,7 +133,7 @@ buildPythonPackage rec {
-     changelog = "https://github.com/vllm-project/vllm/releases/tag/v${version}";
-     homepage = "https://github.com/vllm-project/vllm";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ happysalada ];
-+    maintainers = with maintainers; [ happysalada lach ];
-     broken = !cudaSupport && !rocmSupport;
-   };
- }
+When using `lib.fileset.gitTracked` in combination with `--store`, the build fails with `lib.fileset.gitTracked: Expected the argument (/tmp/nix-store/nix/store/8a5a320f0h66jh066qabxkm67msvbcql-source) to point to a local working tree of a Git repository, but it's not.`
+
+### Steps To Reproduce
+
+1. Create a new git repository
+2. Add the following `flake.nix`
+
+    ```nix
+    {
+      inputs = {
+        nixpkgs.url = "github:NixOS/nixpkgs/release-23.11";
+      };
+    
+      outputs = {nixpkgs, ...}: {
+        packages.x86_64-linux.default = let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          fs = pkgs.lib.fileset;
+        in
+          pkgs.stdenvNoCC.mkDerivation {
+            name = "gitTrackedBug";
+    
+            src = fs.toSource {
+              root = ./.;
+              fileset = fs.gitTracked ./.;
+            };
+    
+            buildPhase = "touch $out";
+          };
+      };
+    }
+    ```
+3. Build with `nix build` (works as expected)
+4. Build with `nix build --store /tmp/nix-store/` (this fails)
+
+### Additional context
+
+I'm pretty sure this is the same underlying issue as #269283. I think the issue is that the `hasStorePathPrefix` check fails when it should trigger in the `chroot`-ed nix store https://github.com/NixOS/nixpkgs/blob/4551ff176fbb4c7b1b2e35d0149ccc8bf0d9f5b5/lib/fileset/internal.nix#L913
+
+`hasStorePathPrefix` has a note about usage with other filesystem roots, which seems relevant
+
+https://github.com/NixOS/nixpkgs/blob/066ccb996b252de54bbfd04a42fd1486e2971a92/lib/path/default.nix#L398-L402
+
+but I don't know enough about how the actual `--store` implemention works under the hood to comment further.
+
+### Notify maintainers
+
+@infinisil
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283843

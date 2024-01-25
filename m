@@ -1,17 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hqplayer-desktop: unpin llvm-10
-Date: Thu, 25 Jan 2024 08:58:32 +0000
-Message-ID: <283681.r1843162888@nixpkgs.nixlore.dev>
-In-Reply-To: <283681@nixpkgs.nixlore.dev>
-References: <283681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] marvin: 23.12.0 -> 23.17.0
+Date: Thu, 25 Jan 2024 09:07:48 +0000
+Message-ID: <283674.c1909707462@nixpkgs.nixlore.dev>
+In-Reply-To: <283674@nixpkgs.nixlore.dev>
+References: <283674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283681#pullrequestreview-1843162888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283674#issuecomment-1909707462
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 283674` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  1 package built:
+
+- marvin

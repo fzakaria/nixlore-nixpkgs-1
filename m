@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] yanic: init at 1.5.0
-Date: Thu, 25 Jan 2024 09:30:52 +0000
-Message-ID: <283719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add herbetom
+Date: Thu, 25 Jan 2024 09:30:53 +0000
+Message-ID: <283719.patch.759efce8aafc@nixpkgs.nixlore.dev>
+In-Reply-To: <283719@nixpkgs.nixlore.dev>
+References: <283719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283719/commits/759efce8aafcfe775f3e8f5d9729b17a83731967
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283528.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit aaaa1aaa767d767379e274dae38505a25b886ad6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283719
-base-commit: 4430d6e3a94c8eb4240a955153f4a6ad4558e45e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 7be79b2f57b3..5eb36fa33df4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7190,6 +7190,12 @@
+     githubId = 1401179;
+     name = "Guanpeng Xu";
+   };
++  herbetom = {
++    email = "nixos@tomherbers.de";
++    github = "herbetom";
++    githubId = 15121114;
++    name = "Tom Herbers";
++  };
+   hexa = {
+     email = "hexa@darmstadt.ccc.de";
+     matrix = "@hexa:lossy.network";

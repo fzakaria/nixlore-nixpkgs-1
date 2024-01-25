@@ -1,18 +1,26 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livebook: Use `mix release` to build instead of escript
-Date: Thu, 25 Jan 2024 12:09:10 +0000
-Message-ID: <283447.c1910073122@nixpkgs.nixlore.dev>
-In-Reply-To: <283447@nixpkgs.nixlore.dev>
-References: <283447@nixpkgs.nixlore.dev>
+Subject: Re: stdenvAdapters.useLibsFrom: consider reverting or changing the interface
+Date: Thu, 25 Jan 2024 12:24:43 +0000
+Message-ID: <283517.c1910099543@nixpkgs.nixlore.dev>
+In-Reply-To: <283517@nixpkgs.nixlore.dev>
+References: <283517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283447#issuecomment-1910073122
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283517#issuecomment-1910099543
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> are you both satisfied with the module ?
-> (personally I am, I just want to make sure we are good to go).
+An alternative question to ask is: is it reasonable for anyone to rely on `gcc11Stdenv` coming with gcc11's libstdc++? I'd say right now it seems like an internal, because `gccXXStdenv`s behave differently from `clangStdenv`:
 
-No, I still have some documentation fixes to make. Additionally, the original issue that was caused by using escript has actually been [fixed](https://github.com/livebook-dev/livebook/pull/2439), so the teams functionality works even without this PR, at least once there's a new release of Livebook. I am unsure if we'd rather stick to the old way of doing it (accepting that the teams feature does not work until there's a new release), or merge this PR and change how livebook is built.
+```
+❯ nix build github:NixOS/nixpkgs/master#clangStdenv.cc
+❯ cat result/nix-support/cc-ldflags 
+-L/nix/store/j00nb8s5mwaxgi77h21i1ycb91yxxqck-gcc-13.2.0/lib/gcc/x86_64-unknown-linux-gnu/13.2.0 -L/nix/store/np3cndfk53miqg2cilv7vfdxckga665h-gcc-13.2.0-lib/lib ...
+❯ nix build github:NixOS/nixpkgs/master#gcc11Stdenv.cc
+❯ cat result/nix-support/cc-ldflags 
+ -L/nix/store/qzd8pw1rmpbnzl3ivf549i41pilx3xyj-gcc-11.4.0-lib/lib
+```
+
+So maybe instead of attempting the generalization of `useLibsFrom` we should consider changing the meaning of `gccXXStdenv`s?

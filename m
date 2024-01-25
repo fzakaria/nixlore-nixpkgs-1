@@ -1,41 +1,17 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_haskell.compiler.ghc981:_build_stage_2_compiler_for?= =?utf-8?q?_=E2=80=9Cnative_cross=E2=80=9D?=
-Date: Thu, 25 Jan 2024 13:51:47 +0000
-Message-ID: <283773.patch.c42e0e14561e@nixpkgs.nixlore.dev>
-In-Reply-To: <283773@nixpkgs.nixlore.dev>
-References: <283773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] androidStudioPackages: update stable and canary builds
+Date: Thu, 25 Jan 2024 13:52:06 +0000
+Message-ID: <283601.r1843795528@nixpkgs.nixlore.dev>
+In-Reply-To: <283601@nixpkgs.nixlore.dev>
+References: <283601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283773/commits/c42e0e14561e14de31d3c15b65ba2b2e215c91be
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283601#pullrequestreview-1843795528
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When we are building compiler for a platform we can execute ourselves,
-we can build a proper stage2 compiler which unlocks some features that
-are interesting for e.g. pkgsStatic.
+Approved.
 
-The resulting compiler is technically a native compiler that's prefixed.
----
- pkgs/development/compilers/ghc/common-hadrian.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-index 079bbefbae4c..522bcb10222b 100644
---- a/pkgs/development/compilers/ghc/common-hadrian.nix
-+++ b/pkgs/development/compilers/ghc/common-hadrian.nix
-@@ -116,8 +116,11 @@
-     -- no way to set this via the command line
-     finalStage :: Stage
-     finalStage = ${
--      if stdenv.hostPlatform == stdenv.targetPlatform
--      then "Stage2" # native compiler
-+      # Always build the stage 2 compiler if possible. Note we can currently
-+      # assume hostPlatform == buildPlatform.
-+      # TODO(@sternenseemann): improve this condition when we can cross-compile GHC
-+      if stdenv.hostPlatform.canExecute stdenv.targetPlatform
-+      then "Stage2" # native compiler or “native” cross e.g. pkgsStatic
-       else "Stage1" # cross compiler
-     }
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

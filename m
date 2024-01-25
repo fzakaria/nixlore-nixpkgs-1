@@ -1,51 +1,87 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.crontab: init at 0.23.0
-Date: Thu, 25 Jan 2024 21:34:49 +0000
-Message-ID: <283866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.crontab: init at 0.23.0
+Date: Thu, 25 Jan 2024 21:34:50 +0000
+Message-ID: <283866.patch.aa09da2cf552@nixpkgs.nixlore.dev>
+In-Reply-To: <283866@nixpkgs.nixlore.dev>
+References: <283866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283866/commits/aa09da2cf552037b7957a22752aba706d3a3c486
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Parse and use crontab schedules in Python
 
 https://github.com/josiahcarlson/parse-crontab
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/crontab/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/crontab/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283866
-base-commit: 8433938f9b934ba597b72e5021b185b202326662
+diff --git a/pkgs/development/python-modules/crontab/default.nix b/pkgs/development/python-modules/crontab/default.nix
+new file mode 100644
+index 000000000000..fea3e9909b70
+--- /dev/null
++++ b/pkgs/development/python-modules/crontab/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, python-dateutil
++, pytz
++, setuptools
++}:
++
++buildPythonPackage rec {
++  pname = "crontab";
++  version = "0.23.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "josiahcarlson";
++    repo = "parse-crontab";
++    rev = "refs/tags/${version}";
++    hash = "sha256-8vMkgBU1jIluo9+hAvk2KNM+Wn0+PvJqFNwX+JLXD+w=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    python-dateutil
++    pytz
++  ];
++
++  pythonImportsCheck = [
++    "crontab"
++  ];
++
++  meta = with lib; {
++    description = "Parse and use crontab schedules in Python";
++    homepage = "https://github.com/josiahcarlson/parse-crontab";
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ba9705c80c1f..420baf02ec85 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2440,6 +2440,8 @@ self: super: with self; {
+ 
+   cronsim = callPackage ../development/python-modules/cronsim { };
+ 
++  crontab = callPackage ../development/python-modules/crontab { };
++
+   crossplane = callPackage ../development/python-modules/crossplane { };
+ 
+   crownstone-cloud = callPackage ../development/python-modules/crownstone-cloud { };

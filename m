@@ -1,17 +1,15 @@
-From: "vincentbernat" <vincentbernat@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnmic: 0.33.0 -> 0.35.0
-Date: Wed, 24 Jan 2024 21:56:04 +0000
-Message-ID: <274429.r1842458215@nixpkgs.nixlore.dev>
-In-Reply-To: <274429@nixpkgs.nixlore.dev>
-References: <274429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-rust-crate: add missing CARGO_PKG env variables
+Date: Thu, 25 Jan 2024 16:17:38 +0000
+Message-ID: <274440.c1910536356@nixpkgs.nixlore.dev>
+In-Reply-To: <274440@nixpkgs.nixlore.dev>
+References: <274440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274429#pullrequestreview-1842458215
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274440#issuecomment-1910536356
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vincentbernat <vincentbernat@users.noreply.github.com>
+@RaitoBezarius could you take a look at this one?

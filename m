@@ -1,117 +1,17 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] faustlive: unpin llvm, fix build, fix runtime
-Date: Thu, 25 Jan 2024 19:51:36 +0000
-Message-ID: <283824.patch.ebde9f932113@nixpkgs.nixlore.dev>
-In-Reply-To: <283824@nixpkgs.nixlore.dev>
-References: <283824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expr: 1.15.8 -> 1.16.0
+Date: Thu, 25 Jan 2024 19:52:17 +0000
+Message-ID: <283740.r1844571131@nixpkgs.nixlore.dev>
+In-Reply-To: <283740@nixpkgs.nixlore.dev>
+References: <283740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824/commits/ebde9f932113ac20bb3526d644e4d3d04a96e9d6
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283740#pullrequestreview-1844571131
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/faust/faustlive.nix | 37 +++++++++++++--------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
-index 375ecfbbea04..1d91f561c044 100644
---- a/pkgs/applications/audio/faust/faustlive.nix
-+++ b/pkgs/applications/audio/faust/faustlive.nix
-@@ -1,25 +1,25 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , pkg-config
- , which
- , alsa-lib
--, bc
--, coreutils
- , curl
- , faust
- , flac
- , gnutls
- , libjack2
- , libmicrohttpd
-+, libmpg123
- , libogg
- , libopus
- , libsndfile
- , libtasn1
- , libvorbis
- , libxcb
--, llvm_10
-+, llvm
- , p11-kit
- , qrencode
- , qt5
-@@ -32,44 +32,55 @@ stdenv.mkDerivation rec {
-     owner = "grame-cncm";
-     repo = "faustlive";
-     rev = version;
--    sha256 = "sha256-RqtdDkP63l/30sL5PDocvpar5TI4LdKfeeliSNeOHog=";
-+    hash = "sha256-RqtdDkP63l/30sL5PDocvpar5TI4LdKfeeliSNeOHog=";
-     fetchSubmodules = true;
-   };
- 
-+  patches = [
-+    # move mutex initialization outside assert call
-+    # https://github.com/grame-cncm/faustlive/pull/59
-+    (fetchpatch {
-+      name = "initalize-mutexes.patch";
-+      url = "https://github.com/grame-cncm/faustlive/commit/fdd46b12202def9731b9ed2f6363287af16be892.patch";
-+      hash = "sha256-yH95Y4Jbqgs8siE9rtutmu5C2sNZwQMJzCgDYqNBDj4=";
-+    })
-+  ];
-+
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     cmake
-+    faust
-+    llvm
-     pkg-config
-     qt5.wrapQtAppsHook
-+    which
-   ];
- 
-   buildInputs = [
-     alsa-lib
--    bc
--    coreutils
-     curl
-     faust
-     flac
-     gnutls
-     libjack2
-     libmicrohttpd
-+    libmpg123
-     libogg
-     libopus
-     libsndfile
-     libtasn1
-     libvorbis
-     libxcb
--    llvm_10
-+    llvm
-     p11-kit
-     qrencode
-     qt5.qtbase
--    which
-   ];
- 
--  makeFlags = [ "PREFIX=$(out)" ];
--
--  postInstall = ''
--    wrapProgram $out/bin/FaustLive --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libmicrohttpd libsndfile faust llvm_10 ]}"
--  '';
-+  cmakeFlags = [
-+    "-DCMAKE_BUILD_WITH_INSTALL_RPATH=ON"
-+  ];
- 
-   postPatch = "cd Build";
- 
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>

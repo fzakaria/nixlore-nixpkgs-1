@@ -1,17 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledger-live-desktop: 2.73.1 -> 2.75.0
-Date: Thu, 25 Jan 2024 14:17:22 +0000
-Message-ID: <283684.r1843849453@nixpkgs.nixlore.dev>
-In-Reply-To: <283684@nixpkgs.nixlore.dev>
-References: <283684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] binutils: 2.40 -> 2.41
+Date: Thu, 25 Jan 2024 14:17:47 +0000
+Message-ID: <283732.c1910305266@nixpkgs.nixlore.dev>
+In-Reply-To: <283732@nixpkgs.nixlore.dev>
+References: <283732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283684#pullrequestreview-1843849453
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732#issuecomment-1910305266
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+For the record: I'm not aware of forks or vendorings of ffmpeg other than jellyfin-ffmpeg and jami's ffmpeg inside Nixpkgs.

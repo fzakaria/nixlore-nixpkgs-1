@@ -1,19 +1,20 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwsteamgtk: init at 0.6.9
-Date: Thu, 25 Jan 2024 05:04:20 +0000
-Message-ID: <280103.r1842846067@nixpkgs.nixlore.dev>
-In-Reply-To: <280103@nixpkgs.nixlore.dev>
-References: <280103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs.formats: Add HOCON format generator
+Date: Thu, 25 Jan 2024 06:36:28 +0000
+Message-ID: <280322.c1909441595@nixpkgs.nixlore.dev>
+In-Reply-To: <280322@nixpkgs.nixlore.dev>
+References: <280322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280103#pullrequestreview-1842846067
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280322#issuecomment-1909441595
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Okay, this should be completely ready now.
 
-Concerns expressed out-of-band were resolved. LGTM.
+pings for maintainers of affected modules:
 
-Reviewed-by: bb010g <bb010g@users.noreply.github.com>
+- `nixos/modules/services/networking/{jitsi-videobridge.nix,jicofo.nix,jibri/default.nix}`: Jitsi team - @cleeyv, @ryantm, @Lassulus, @yayayayaka
+- `nixos/modules/services/web-apps/suwayomi-server.nix`: @RatCornu

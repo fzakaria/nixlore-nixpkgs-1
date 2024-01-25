@@ -1,49 +1,61 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui@inbox.lv>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nautilus-open-any-terminal: init
-Date: Thu, 25 Jan 2024 14:18:12 +0000
-Message-ID: <283778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nautilus-open-any-terminal: init
+Date: Thu, 25 Jan 2024 14:18:13 +0000
+Message-ID: <283778.patch.6d1e022e7cba@nixpkgs.nixlore.dev>
+In-Reply-To: <283778@nixpkgs.nixlore.dev>
+References: <283778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283778/commits/6d1e022e7cbaa1079a2eef7f541d30d81b4e8e11
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../programs/nautilus-open-any-terminal.nix   | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 nixos/modules/programs/nautilus-open-any-terminal.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@Stunkymonkey Since you are the maintainer of nautilus-open-any-terminal. I add you here. Is it OK?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283778
-base-commit: ae5c332cbb5827f6b1f02572496b141021de335f
+diff --git a/nixos/modules/programs/nautilus-open-any-terminal.nix b/nixos/modules/programs/nautilus-open-any-terminal.nix
+new file mode 100644
+index 000000000000..d205fb3ec916
+--- /dev/null
++++ b/nixos/modules/programs/nautilus-open-any-terminal.nix
+@@ -0,0 +1,36 @@
++{ config, lib, pkgs, ... }:
++
++let
++  cfg = config.programs.nautilus-open-any-terminal;
++in
++{
++  options.programs.nautilus-open-any-terminal = {
++    enable = lib.mkEnableOption (lib.mdDoc "nautilus-open-any-terminal");
++
++    terminal = lib.mkOption {
++      type = with lib.types; nullOr str;
++      default = null;
++      description = lib.mdDoc ''
++        The terminal emulator to add to context-entry of nautilus. Supported terminal
++        emulators are listed in https://github.com/Stunkymonkey/nautilus-open-any-terminal#supported-terminal-emulators.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = with pkgs; [
++      gnome.nautilus-python
++      nautilus-open-any-terminal
++    ];
++    programs.dconf = lib.optionalAttrs (cfg.terminal != null) {
++      enable = true;
++      profiles.user.databases = [{
++        settings."com/github/stunkymonkey/nautilus-open-any-terminal".terminal = cfg.terminal;
++        lockAll = true;
++      }];
++    };
++  };
++  meta = {
++    maintainers = with lib.maintainers; [ stunkymonkey linsui ];
++  };
++}

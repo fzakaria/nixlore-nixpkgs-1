@@ -1,52 +1,17 @@
-From: "Valter Nazianzeno" <manipuladordedados@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emilua: refactor
-Date: Thu, 25 Jan 2024 17:24:07 +0000
-Message-ID: <283805.patch.fa96c0808ad3@nixpkgs.nixlore.dev>
-In-Reply-To: <283805@nixpkgs.nixlore.dev>
-References: <283805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscad-unstable: init at 2024-01-22
+Date: Thu, 25 Jan 2024 17:24:47 +0000
+Message-ID: <283651.c1910665285@nixpkgs.nixlore.dev>
+In-Reply-To: <283651@nixpkgs.nixlore.dev>
+References: <283651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283805/commits/fa96c0808ad3c455eba222da40118dd76c9160ce
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283651#issuecomment-1910665285
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/emilua/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+In general if building from source is not too hard, it is considered preferred in Nixpkgs. And under the current policy the main Hydra doesn't touch the CUDA binary downloads, which would be another point in favour of a source build.
 
-diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
-index c44621d661b1..d9ecedd47f5a 100644
---- a/pkgs/development/interpreters/emilua/default.nix
-+++ b/pkgs/development/interpreters/emilua/default.nix
-@@ -20,6 +20,7 @@
- , cereal
- , cmake
- , asciidoctor
-+, makeWrapper
- }:
- 
- let
-@@ -64,6 +65,7 @@ stdenv.mkDerivation rec {
-     meson
-     cmake
-     ninja
-+    makeWrapper
-   ];
- 
-   dontUseCmakeConfigure = true;
-@@ -90,7 +92,12 @@ stdenv.mkDerivation rec {
-     cp "packagefiles/trial.protocol/meson.build" "trial-protocol/"
-     popd
- 
--    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
-+    substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${lib.getExe gawk} -f'
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/emilua \
-+      --run 'export EMILUA_PATH=$EMILUA_PATH''${EMILUA_PATH:+:}$(unset _tmp; for profile in $NIX_PROFILES; do _tmp="$profile/lib/emilua-${(with lib; concatStringsSep "." (take 2 (splitVersion version)))}''${_tmp:+:}$_tmp"; done; printf '%s' "$_tmp")'
-   '';
- 
-   meta = with lib; {
+So yes, I will be grateful if you try!

@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nftables firewall blocks requests to dnsmasq DHCP
-Date: Wed, 24 Jan 2024 08:45:17 +0000
-Message-ID: <263359.c1907654845@nixpkgs.nixlore.dev>
-In-Reply-To: <263359@nixpkgs.nixlore.dev>
-References: <263359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
+Date: Thu, 25 Jan 2024 13:03:13 +0000
+Message-ID: <263108.c1910182132@nixpkgs.nixlore.dev>
+In-Reply-To: <263108@nixpkgs.nixlore.dev>
+References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263359#issuecomment-1907654845
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#issuecomment-1910182132
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The proposed workarounds only apply to the default network. As soon as a new network is created, it receives a new interface name which then has to be added manually to `configuration.nix`. A better solution is clearly needed.
+Everything seems to be working well with the 1.4 release, also added support for typst, thanks @camillemndn for nudging me! Just running `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` and if everything’s ok I’ll squash the commits and change the status from this PR from draft.

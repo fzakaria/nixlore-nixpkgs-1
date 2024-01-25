@@ -1,59 +1,64 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hobbes: unpin stdenv llvm
-Date: Thu, 25 Jan 2024 06:08:41 +0000
-Message-ID: <283678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hobbes: unpin stdenv llvm
+Date: Thu, 25 Jan 2024 06:08:42 +0000
+Message-ID: <283678.patch.a082c256ae3b@nixpkgs.nixlore.dev>
+In-Reply-To: <283678@nixpkgs.nixlore.dev>
+References: <283678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283678/commits/a082c256ae3b8e2c1ecc5832f5f1224ffc2d6340
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-unpin llvm-10 in preparation to drop from the tree.
-
-- adds the 1 line patch  https://github.com/morganstanley/hobbes/pull/452 to include cstdint to fix undefined type errors when compiling with LLVM12+.
-- update version format to current nixpkgs standard
-- ignore 1 warning for a depreciated copy constructor
-
-Result of `nixpkgs-review pr 283678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hobbes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/hobbes/default.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283678
-base-commit: 4fddc9be4eaf195d631333908f2a454b03628ee5
+diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+index 5c3eb84b2d5a..851d64545d8f 100644
+--- a/pkgs/development/tools/hobbes/default.nix
++++ b/pkgs/development/tools/hobbes/default.nix
+@@ -1,7 +1,8 @@
+ { lib
+ , stdenv
+-, llvmPackages_10
++, llvmPackages
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , llvm_12
+ , ncurses
+@@ -10,9 +11,9 @@
+ , libxml2
+ , python3
+ }:
+-llvmPackages_10.stdenv.mkDerivation {
++llvmPackages.stdenv.mkDerivation {
+   pname = "hobbes";
+-  version = "unstable-2023-06-03";
++  version = "0-unstable-2023-06-03";
+ 
+   src = fetchFromGitHub {
+     owner = "morganstanley";
+@@ -21,6 +22,19 @@ llvmPackages_10.stdenv.mkDerivation {
+     hash = "sha256-2v0yk35/cLKTjX0Qbc8cjc7Y6bamRSa9GpPvGoxL2Cw=";
+   };
+ 
++  patches = [
++    # fix build for LLVM-12+
++    # https://github.com/morganstanley/hobbes/pull/452
++    (fetchpatch {
++      name = "include-cstdint.patch";
++      url = "https://github.com/morganstanley/hobbes/commit/924b71fca06c61e606792cc8db8521fb499d4237.patch";
++      hash = "sha256-/VsWtTYc3LBOnm4Obgx/MOqaaWZhUc8yzmkygtNz+mY=";
++    })
++  ];
++
++  # only one warning generated. try to remove on next update
++  env.CXXFLAGS = "-Wno-error=deprecated-copy";
++
+   # TODO: re-enable Python tests once they work on Python 3
+   # currently failing with "I don't know how to decode the primitive type: b'bool'"
+   postPatch = ''

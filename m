@@ -1,47 +1,71 @@
-From: "Sixstring982" <Sixstring982@users.noreply.github.com>
+From: "Trent Small" <sixstring982@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.type_eq: init at 0.0.1
-Date: Thu, 25 Jan 2024 21:51:09 +0000
-Message-ID: <283868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.type_eq: init at 0.0.1
+Date: Thu, 25 Jan 2024 21:51:10 +0000
+Message-ID: <283868.patch.d3448654513c@nixpkgs.nixlore.dev>
+In-Reply-To: <283868@nixpkgs.nixlore.dev>
+References: <283868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283868/commits/d3448654513c20425e17e2ea5d4a6c0a9331502c
 X-GitHub-Login: Sixstring982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/type_eq/default.nix         | 32 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/type_eq/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283868
-base-commit: 8433938f9b934ba597b72e5021b185b202326662
+diff --git a/pkgs/development/ocaml-modules/type_eq/default.nix b/pkgs/development/ocaml-modules/type_eq/default.nix
+new file mode 100644
+index 000000000000..388d8ac431c2
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/type_eq/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildDunePackage
++, fetchurl
++, alcotest
++}:
++
++buildDunePackage rec {
++  pname = "type_eq";
++  version = "0.0.1";
++
++  minimalOCamlVersion = "4.08.1";
++
++  src = fetchurl {
++    url = "https://github.com/skolemlabs/type_eq/releases/download/${version}/${pname}-${version}.tbz";
++    hash = "sha256-eFVZJJfU6hfb8vKNXOZLZ1cHcsDdzFUerbh2RZBt0Zk=";
++  };
++
++  checkInputs = [
++    alcotest
++  ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Type equality proofs for OCaml 4";
++    homepage = "https://github.com/skolemlabs/type_eq";
++    changelog = "https://github.com/skolemlabs/type_eq/blob/${version}/CHANGES.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ sixstring982 ];
++  };
++}
++
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index ca7b34d0b70c..7b3aa1c57abd 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1799,6 +1799,8 @@ let
+ 
+     twt = callPackage ../development/ocaml-modules/twt { };
+ 
++    type_eq = callPackage ../development/ocaml-modules/type_eq { };
++
+     tyxml = callPackage ../development/ocaml-modules/tyxml { };
+ 
+     tyxml-lwd = callPackage ../development/ocaml-modules/lwd/tyxml-lwd.nix { };

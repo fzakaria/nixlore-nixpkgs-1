@@ -1,19 +1,27 @@
 From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos-rebuild: Handle too-long tmpdir paths on macOS
-Date: Thu, 25 Jan 2024 05:41:38 +0000
-Message-ID: <283406.c1909393315@nixpkgs.nixlore.dev>
-In-Reply-To: <283406@nixpkgs.nixlore.dev>
-References: <283406@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 05:57:33 +0000
+Message-ID: <283406.rc1465876781@nixpkgs.nixlore.dev>
+In-Reply-To: <283406.rc1465705241@nixpkgs.nixlore.dev>
+References: <283406@nixpkgs.nixlore.dev> <283406.rc1465705241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283406#issuecomment-1909393315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283406#discussion_r1465876781
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be great if you could write a test for this, you can do it in a separate commit before this one, that way we could see that the test fails when run without this change, and this change makes the test succeed
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -407,6 +407,15 @@ fi
+> [...]
+>  tmpDir=$(mktemp -t -d nixos-rebuild.XXXXXX)
+>  
+> +# macOS sets the TMPDIR to /var/folders/ab/abcdef.../A as a per-user setting
+> +# to improve security. However, this does not play well with SSH control paths:
+> +# unix_listener: path "/var/folders/ab/abcdef.../T/nixos-rebuild...." too long
+> +# for Unix domain socket
+> +# Unset TMPDIR in this case
+> +if [[ $tmpDir = /var/folders/* ]]; then
 
-~~I observe that sometimes, TMPDIR is set, sometimes it isn't. This way i don't know how to reproducibly make it fail.~~
-
-It's too early in the morning. of course i can create a test where TMPDIR is set... will do
+This feels somewhat imprecise because the tmpDir plus `ssh-%n` together are too long when it fails, so this is really just some heuristic now. but i changed it to check the length now.

@@ -1,17 +1,20 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns: 3.3.3 -> 3.3.4
-Date: Thu, 25 Jan 2024 19:20:20 +0000
-Message-ID: <283442.c1910835077@nixpkgs.nixlore.dev>
-In-Reply-To: <283442@nixpkgs.nixlore.dev>
-References: <283442@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cal3d
+Date: Thu, 25 Jan 2024 20:03:20 +0000
+Message-ID: <283332.c1910905737@nixpkgs.nixlore.dev>
+In-Reply-To: <283332@nixpkgs.nixlore.dev>
+References: <283332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283442#issuecomment-1910835077
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283332#issuecomment-1910905737
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixosTests.kea` was broken by PR #258680 https://hydra.nixos.org/build/247114488
+> @TomaSajt do you know how may i test it in my build? I mean it's cirrently not in repo and i want to know how to include it as dependency to my package.nix of the game.
+> 
+> I'm new to nix and may ask stupid questions, but it's hard to get such answers.
 
-fixed in https://github.com/NixOS/nixpkgs/pull/282795 but we are reverting the regressing commits on master to have another go. sorry about the inconvenience.
+IMHO the easiest option in this case is to copy the modified/created files from the PR into your own fork of nixpkgs.
+If you need any help with setting something else up, I could try to help

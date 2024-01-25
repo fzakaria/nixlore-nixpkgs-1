@@ -1,15 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Elserjo" <Elserjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] castxml: 0.6.3 -> 0.6.4
-Date: Thu, 25 Jan 2024 17:42:29 +0000
-Message-ID: <283759.merged.1706204549@nixpkgs.nixlore.dev>
-In-Reply-To: <283759@nixpkgs.nixlore.dev>
-References: <283759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpdfview: fix missing translations
+Date: Thu, 25 Jan 2024 17:44:24 +0000
+Message-ID: <283796.c1910696592@nixpkgs.nixlore.dev>
+In-Reply-To: <283796@nixpkgs.nixlore.dev>
+References: <283796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283759
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283796#issuecomment-1910696592
+X-GitHub-Login: Elserjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3ca01dedc1e98726b1745f15146fab5850581ec.
+> Stupid question: does this change the output size in a noticeable way (hopefully not)?
+
+With translations:
+```
+[serg@nixos nixpkgs] $ du -hs result/
+4,7M    result/
+```
+
+Without:
+```
+[serg@nixos nixpkgs] $ du -hs result/3,3M    result/
+```
+
+> Could you please maybe squash the commits and put `qpdfview: ` prefix in each commit message? This is in the guidelines, and it does get used by the tooling like ofBorg to determine what to build as CI.
+
+Of course, sorry for this, my bad.

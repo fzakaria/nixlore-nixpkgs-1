@@ -1,35 +1,50 @@
 From: "Cale Black" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add poptart
-Date: Thu, 25 Jan 2024 03:44:05 +0000
-Message-ID: <283654.patch.70093e0f2c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-bare: init at 2021-04-06
+Date: Thu, 25 Jan 2024 03:44:06 +0000
+Message-ID: <283654.patch.ad61414046a2@nixpkgs.nixlore.dev>
 In-Reply-To: <283654@nixpkgs.nixlore.dev>
 References: <283654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283654/commits/70093e0f2c7cb6baead81f0cb24a3c981ad4789d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283654/commits/ad61414046a27d108cd4e2398bc411903f42aeb4
 X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/go/go-bare/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/go/go-bare/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6b242a475ed2..5fa778d76f5f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14990,6 +14990,12 @@
-     githubId = 4201956;
-     name = "pongo1231";
-   };
-+  poptart = {
-+    email = "poptart@hosakacorp.net";
-+    github = "terrorbyte";
-+    githubId = 1601039;
-+    name = "Cale Black";
+diff --git a/pkgs/by-name/go/go-bare/package.nix b/pkgs/by-name/go/go-bare/package.nix
+new file mode 100644
+index 000000000000..0fd076c580ce
+--- /dev/null
++++ b/pkgs/by-name/go/go-bare/package.nix
+@@ -0,0 +1,25 @@
++{ buildGoModule, fetchFromSourcehut, lib }:
++
++buildGoModule rec {
++  pname = "go-bare";
++  version = "0-unstable-2021-04-06";
++
++  src = fetchFromSourcehut {
++    owner = "~sircmpwn";
++    repo = "go-bare";
++    rev = "ab86bc2846d997bc8760fdb0d06d4a55e746b1db";
++    hash = "sha256-SKTYDKidB1Ia3Jg4EBg5rPAtqlXAa19RY5qieS82A34=";
 +  };
-   portothree = {
-     name = "Gustavo Porto";
-     email = "gus@p8s.co";
++
++  vendorHash = "sha256-OhJb/q1XJ/U/AvCcCXw2Ll86UKlkHGuURHS5J6aXNTs=";
++
++  subPackages = [ "cmd/gen" ];
++
++  meta = with lib; {
++    description = "An implementation of the BARE message format for Go";
++    mainProgram = "gen";
++    homepage = "https://git.sr.ht/~sircmpwn/go-bare";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ poptart ];
++  };
++}

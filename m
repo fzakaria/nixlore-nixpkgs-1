@@ -1,43 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reindeer: unstable-2024-01-12 -> unstable-2024-01-25
-Date: Thu, 25 Jan 2024 22:35:25 +0000
-Message-ID: <283877.patch.9129959ee146@nixpkgs.nixlore.dev>
-In-Reply-To: <283877@nixpkgs.nixlore.dev>
-References: <283877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] single-file-cli: init at 1.1.49
+Date: Thu, 25 Jan 2024 22:36:38 +0000
+Message-ID: <283878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283877/commits/9129959ee146038d47f24001885d18b41fdc66cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283878
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/reindeer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This is a CLI tool for saving a faithful copy of a complete web page in a single HTML file
 
-diff --git a/pkgs/development/tools/reindeer/default.nix b/pkgs/development/tools/reindeer/default.nix
-index 37def64e68f5..6dab09450ee2 100644
---- a/pkgs/development/tools/reindeer/default.nix
-+++ b/pkgs/development/tools/reindeer/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "reindeer";
--  version = "unstable-2024-01-12";
-+  version = "unstable-2024-01-25";
- 
-   src = fetchFromGitHub {
-     owner = "facebookincubator";
-     repo = pname;
--    rev = "8815ee8ac5463b7004751ff8db73d7daf0b281c4";
--    sha256 = "sha256-GIIvfiCzm/dpIZB1S1wCs1/VifKzvwZ+RYXVbjNDEY4=";
-+    rev = "66cf0b39d0307210a95ff4cf84996a5b73da76c5";
-+    sha256 = "sha256-F/I1eJVJEs97Rgs94KiSmRJgpNSgQiblMxrYySl5e+g=";
-   };
- 
--  cargoSha256 = "sha256-iAmwxOZTW5zLhufJG5U6m2h/yXck6NvmwXd2tsvBZh8=";
-+  cargoSha256 = "sha256-Yv/DKW/6/XCbF0o50qPjOlU/3wNBJi/8o5uGRcS0gic=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs =
+Fixes https://github.com/NixOS/nixpkgs/issues/270124
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283878
+base-commit: 3b8cd8ad708f72f237daf05b42a956184bf2996d

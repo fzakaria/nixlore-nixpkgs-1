@@ -1,19 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: Temporarily bring back multi-user -> network-online
-Date: Thu, 25 Jan 2024 21:05:53 +0000
-Message-ID: <283818.r1844678541@nixpkgs.nixlore.dev>
-In-Reply-To: <283818@nixpkgs.nixlore.dev>
-References: <283818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.azure-mgmt-containerservice: 28.0.0 -> 29.0.0
+Date: Thu, 25 Jan 2024 21:07:01 +0000
+Message-ID: <283848.c1910995792@nixpkgs.nixlore.dev>
+In-Reply-To: <283848@nixpkgs.nixlore.dev>
+References: <283848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283818#pullrequestreview-1844678541
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283848#issuecomment-1910995792
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 283848` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM though I think I am only one of those who have been into it for a while, so nothing jump to my eyes.
+  4 packages built:
 
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+- azure-cli
+- azure-cli.dist
+- python311Packages.azure-mgmt-containerservice
+- python311Packages.azure-mgmt-containerservice.dist

@@ -1,19 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: do not include empty sieve_extensions and sieve_global_extensions
-Date: Thu, 25 Jan 2024 01:36:37 +0000
-Message-ID: <283109.r1842692477@nixpkgs.nixlore.dev>
-In-Reply-To: <283109@nixpkgs.nixlore.dev>
-References: <283109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sudachi-rs: 0.6.7 -> 0.6.8; add updateScript
+Date: Thu, 25 Jan 2024 01:41:32 +0000
+Message-ID: <283178.merged.1706146892@nixpkgs.nixlore.dev>
+In-Reply-To: <283178@nixpkgs.nixlore.dev>
+References: <283178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283109#pullrequestreview-1842692477
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283178
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, works for me.
-
-Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>
+Merged into master as a89664f224e14ca95386443e8928257b7608d1dc.

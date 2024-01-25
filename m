@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdfview: fix missing translations
-Date: Thu, 25 Jan 2024 16:43:28 +0000
-Message-ID: <283796.c1910586037@nixpkgs.nixlore.dev>
-In-Reply-To: <283796@nixpkgs.nixlore.dev>
-References: <283796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] idris2Packages.idris2Lsp: init at 2024-01-21
+Date: Thu, 25 Jan 2024 16:48:05 +0000
+Message-ID: <283648.r1844179521@nixpkgs.nixlore.dev>
+In-Reply-To: <283648@nixpkgs.nixlore.dev>
+References: <283648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283796#issuecomment-1910586037
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283648#pullrequestreview-1844179521
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stupid question: does this change the output size in a noticeable way (hopefully not)?
+Approved.
 
-Could you please maybe squash the commits and put  `qpdfview: ` prefix in each commit message? This is in the guidelines, and it does get used by the tooling like ofBorg to determine what to build as CI.
+Sweet!
+
+Reviewed-by: wchresta <wchresta@users.noreply.github.com>

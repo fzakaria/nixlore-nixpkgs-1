@@ -1,31 +1,26 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] objection init at 1.11.0
-Date: Thu, 25 Jan 2024 14:59:55 +0000
-Message-ID: <283590.rc1466502671@nixpkgs.nixlore.dev>
-In-Reply-To: <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
-References: <283590@nixpkgs.nixlore.dev> <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/transfer-sh: init
+Date: Thu, 25 Jan 2024 15:00:28 +0000
+Message-ID: <283660.rc1466503486@nixpkgs.nixlore.dev>
+In-Reply-To: <283660.patch.77013c442ec4@nixpkgs.nixlore.dev>
+References: <283660@nixpkgs.nixlore.dev> <283660.patch.77013c442ec4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590#discussion_r1466502671
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283660#discussion_r1466503486
+X-GitHub-Login: puzzlewolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  # i can't figure out how to fix tests
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    description = "Runtime mobile exploration";
-> +    homepage = "https://github.com/sensepost/objection";
-> +    changelog = "https://github.com/sensepost/objection/releases/tag/${version}";
-> +    license = licenses.gpl3;
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -65,6 +65,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - [RustDesk](https://rustdesk.com), a full-featured open source remote control alternative for self-hosting and security with minimal configuration. Alternative to TeamViewer.
+>  
+> +- [transfer-sh](https://github.com/dutchcoders/transfer.sh), a tool support easy and fast file sharing from the command-line.
+
+found a small grammar nit:
 
 ```suggestion
-    license = licenses.gpl3Only;
+- [transfer-sh](https://github.com/dutchcoders/transfer.sh), a tool that supports easy and fast file sharing from the command-line.
 ```
-`gpl3` is deprecated. Please use `gpl3Only` (or `gpl3Plus`) instead.
-https://github.com/NixOS/nixpkgs/blob/5604753fc0f039cc8310722e617cd6798d5a52bc/lib/licenses.nix#L1234-L1238

@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 4.8.1 -> 4.8.2
-Date: Thu, 25 Jan 2024 10:05:27 +0000
-Message-ID: <283728.patch.0d4760b5c4b4@nixpkgs.nixlore.dev>
-In-Reply-To: <283728@nixpkgs.nixlore.dev>
-References: <283728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
+Date: Thu, 25 Jan 2024 10:05:31 +0000
+Message-ID: <283701.rc1466130312@nixpkgs.nixlore.dev>
+In-Reply-To: <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
+References: <283701@nixpkgs.nixlore.dev> <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283728/commits/0d4760b5c4b40f6ecdf322ae7eb507e9de51c7f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#discussion_r1466130312
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/web/insomnium/default.nix b/pkgs/development/web/insomnium/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir -p $out/{Applications/${appname}.app,bin}
+> +      cp -R . $out/Applications/${appname}.app
+> +      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
+> +      runHook postInstall
+> +    '';
+> +  };
 
-diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
-index cf227f6ce0f7..ae4fc0a4e3b7 100644
---- a/pkgs/applications/networking/dnscontrol/default.nix
-+++ b/pkgs/applications/networking/dnscontrol/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnscontrol";
--  version = "4.8.1";
-+  version = "4.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "StackExchange";
-     repo = "dnscontrol";
-     rev = "v${version}";
--    hash = "sha256-vH+BHTDQNFZTZjTvxV8ItGkTDj6G5q1t2YC/1LVYXUs=";
-+    hash = "sha256-9myo073/yl9CWwmVb3Gkihf6I/60kSOl0Pk8+dE39KM=";
-   };
- 
--  vendorHash = "sha256-InLafJxxOVKGW0bhithJV7qYFjsgDEDGeTBwGvPVG4E=";
-+  vendorHash = "sha256-jOLFqCeBxQLXgUAdDbk/QnPBAtMBQi5VR+oKjgZLb28=";
- 
-   subPackages = [ "." ];
- 
+```suggestion
+    sourceRoot = ".";
+
+    nativeBuildInputs = [ makeWrapper undmg ];
+
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/{Applications,bin}
+      mv Insomnium.app $out/Applications
+      makeWrapper $out/Applications/Insomnium.app/Contents/MacOS/Insomnium $out/bin/insomnium
+      runHook postInstall
+    '';
+  };
+```

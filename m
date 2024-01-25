@@ -1,18 +1,18 @@
 From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.openai: 1.9.0 -> 1.10.0
-Date: Thu, 25 Jan 2024 20:30:26 +0000
-Message-ID: <283839.c1910951769@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 20:31:23 +0000
+Message-ID: <283839.c1910952990@nixpkgs.nixlore.dev>
 In-Reply-To: <283839@nixpkgs.nixlore.dev>
 References: <283839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283839#issuecomment-1910951769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283839#issuecomment-1910952990
 X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283839` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 283839` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   2 packages marked as broken and skipped:
 

@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.http-sfv: 0.9.8 -> 0.9.9, python311Packages.http-sf: init at 1.0.1
-Date: Thu, 25 Jan 2024 19:59:52 +0000
-Message-ID: <283753.merged.1706212792@nixpkgs.nixlore.dev>
-In-Reply-To: <283753@nixpkgs.nixlore.dev>
-References: <283753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud27: 27.1.5 -> 27.1.6, nextcloud26: 26.0.10 -> 26.0.11
+Date: Thu, 25 Jan 2024 20:00:57 +0000
+Message-ID: <283820.c1910902364@nixpkgs.nixlore.dev>
+In-Reply-To: <283820@nixpkgs.nixlore.dev>
+References: <283820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283820#issuecomment-1910902364
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4551ff176fbb4c7b1b2e35d0149ccc8bf0d9f5b5.
+Result of `nixpkgs-review pr 283820` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nextcloud26
+- nextcloud27

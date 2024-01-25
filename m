@@ -1,15 +1,15 @@
-From: "danielpza" <danielpza@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: spottube
-Date: Thu, 25 Jan 2024 18:35:45 +0000
-Message-ID: <282612.c1910771762@nixpkgs.nixlore.dev>
-In-Reply-To: <282612@nixpkgs.nixlore.dev>
-References: <282612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-pve-exporter: 2.3.0 -> 3.2.1
+Date: Thu, 25 Jan 2024 20:17:19 +0000
+Message-ID: <282963.merged.1706213839@nixpkgs.nixlore.dev>
+In-Reply-To: <282963@nixpkgs.nixlore.dev>
+References: <282963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282612#issuecomment-1910771762
-X-GitHub-Login: danielpza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282963
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I searched for spotube and this was the only issue I found. I guess I made the same mistake and misspelled it :sweat_smile:
+Merged into master as 066ccb996b252de54bbfd04a42fd1486e2971a92.

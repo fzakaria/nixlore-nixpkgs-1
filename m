@@ -1,33 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] objection init at 1.11.0
-Date: Thu, 25 Jan 2024 14:50:22 +0000
-Message-ID: <283590.rc1466488794@nixpkgs.nixlore.dev>
-In-Reply-To: <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
-References: <283590@nixpkgs.nixlore.dev> <283590.patch.2a71a1579048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: make resolvconf package depending on enablement of module
+Date: Thu, 25 Jan 2024 14:50:51 +0000
+Message-ID: <283618.rc1466489476@nixpkgs.nixlore.dev>
+In-Reply-To: <283618.rc1465688172@nixpkgs.nixlore.dev>
+References: <283618@nixpkgs.nixlore.dev> <283618.rc1465688172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283590#discussion_r1466488794
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283618#discussion_r1466489476
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ob/objection/package.nix b/pkgs/by-name/ob/objection/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  format = "setuptools";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "sensepost";
-> +    repo = "objection";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-UXzQP34g0CzFHwJ6dVsKC8vUbUQnGwPA3Os6Oj1Rfp4=";
-> +  };
+> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+> @@ -74,11 +74,10 @@ in {
+>      systemd.services.tailscaled = {
+>        wantedBy = [ "multi-user.target" ];
+>        path = [
+> -        config.networking.resolvconf.package # for configuring DNS in some configs
+> -        pkgs.procps     # for collecting running services (opt-in feature)
+> -        pkgs.getent     # for `getent` to look up user shells
+> -        pkgs.kmod       # required to pass tailscale's v6nat check
 
-```suggestion
-  };
-  
-  nativeBuildInputs = [
-    python3Packages.setuptools
-  ];
-```
+Good question, I removed it again

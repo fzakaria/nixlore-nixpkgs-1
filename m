@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Thu, 25 Jan 2024 14:44:46 +0000
-Message-ID: <283777.rc1466480519@nixpkgs.nixlore.dev>
-In-Reply-To: <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev> <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
+Date: Thu, 25 Jan 2024 14:45:03 +0000
+Message-ID: <283777.rc1466480928@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.rc1466480519@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.rc1466480519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1466480519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1466480928
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (strings.cmakeFeature "CMAKE_C_COMPILER" "${backendStdenv.cc}/bin/cc")
 > +    (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${backendStdenv.cc}/bin/c++")
 
-Should we do the `targetPrefix`?
+Also, doesn't our setup hook already set that?

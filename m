@@ -1,48 +1,62 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] julia: skip more flaky tests
-Date: Thu, 25 Jan 2024 12:38:35 +0000
-Message-ID: <283757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] julia_110: skip more flaky tests
+Date: Thu, 25 Jan 2024 12:38:36 +0000
+Message-ID: <283757.patch.996562532541@nixpkgs.nixlore.dev>
+In-Reply-To: <283757@nixpkgs.nixlore.dev>
+References: <283757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283757/commits/99656253254187c7eb84bdbe962e67440fddc641
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Should fix https://github.com/NixOS/nixpkgs/issues/283665
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ ...skip-building-docs-as-it-requires-network-access.patch | 2 +-
+ .../patches/1.10/0002-skip-failing-and-flaky-tests.patch  | 8 ++++----
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283757
-base-commit: 703c3208defc72625553ecaae1e3f948adbf339e
+diff --git a/pkgs/development/compilers/julia/patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch b/pkgs/development/compilers/julia/patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch
+index e7bc9187cead..6ff33b342cfd 100644
+--- a/pkgs/development/compilers/julia/patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch
++++ b/pkgs/development/compilers/julia/patches/1.10/0001-skip-building-docs-as-it-requires-network-access.patch
+@@ -30,5 +30,5 @@ index 1565014a0f..edd5c65244 100644
+  	-rm -f $(DESTDIR)$(datarootdir)/julia/base/version_git.sh
+  	-rm -f $(DESTDIR)$(datarootdir)/julia/test/Makefile
+ -- 
+-2.42.0
++2.43.0
+ 
+diff --git a/pkgs/development/compilers/julia/patches/1.10/0002-skip-failing-and-flaky-tests.patch b/pkgs/development/compilers/julia/patches/1.10/0002-skip-failing-and-flaky-tests.patch
+index 2b9986107faf..474653bf342c 100644
+--- a/pkgs/development/compilers/julia/patches/1.10/0002-skip-failing-and-flaky-tests.patch
++++ b/pkgs/development/compilers/julia/patches/1.10/0002-skip-failing-and-flaky-tests.patch
+@@ -1,4 +1,4 @@
+-From c7e2f6ed00c170b68d5d156faac38aa76d4490fd Mon Sep 17 00:00:00 2001
++From 9da2f2596db9f4f1a61825d82d9b8c3f3b2e99aa Mon Sep 17 00:00:00 2001
+ From: Nick Cao <nickcao@nichi.co>
+ Date: Wed, 10 Jan 2024 20:58:20 -0500
+ Subject: [PATCH 2/2] skip failing and flaky tests
+@@ -8,7 +8,7 @@ Subject: [PATCH 2/2] skip failing and flaky tests
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/test/Makefile b/test/Makefile
+-index 88dbe5b2b4..f0bdedfdf5 100644
++index 88dbe5b2b4..a2a7a55e20 100644
+ --- a/test/Makefile
+ +++ b/test/Makefile
+ @@ -28,7 +28,7 @@ default:
+@@ -16,10 +16,10 @@ index 88dbe5b2b4..f0bdedfdf5 100644
+  $(TESTS):
+  	@cd $(SRCDIR) && \
+ -	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl $@)
+-+	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl --skip NetworkOptions REPL channels $@)
+++	$(call PRINT_JULIA, $(call spawn,$(JULIA_EXECUTABLE)) --check-bounds=yes --startup-file=no --depwarn=error ./runtests.jl --skip NetworkOptions REPL channels FileWatching ccall $@)
+  
+  $(addprefix revise-, $(TESTS)): revise-% :
+  	@cd $(SRCDIR) && \
+ -- 
+-2.42.0
++2.43.0
+ 

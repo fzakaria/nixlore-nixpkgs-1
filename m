@@ -1,16 +1,25 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pgrx: 0.11.2 -> 0.11.3
-Date: Fri, 26 Jan 2024 18:19:03 +0000
-Message-ID: <283988.c1912491537@nixpkgs.nixlore.dev>
-In-Reply-To: <283988@nixpkgs.nixlore.dev>
-References: <283988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 18:20:32 +0000
+Message-ID: <283768.c1912493503@nixpkgs.nixlore.dev>
+In-Reply-To: <283768@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283988#issuecomment-1912491537
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#issuecomment-1912493503
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure why this breaks just about the only dependents.
-0.12.0 is coming at some point, in the meanwhile, it might be better to just hold off on an update to preserve stability.
+> FYI: I successfully wired up CoreDNS to the public DNS network resolving Netmaker's private instances without any clients-side configuration:
+> 
+> ```
+> kdn@krul ~/d/g/n/nix-configs (main)> dig +short wg-0.temporary-network.net.subsidize-stroller.kdn.im.
+> 10.177.68.1
+> ```
+> 
+> seems to fully address #260817 
+
+This works if you don't mind having your private dns exposed to the internet. It's  debatable if it's a security risk, but some people might not want to do it.
+Anyway cool it works and thanks for all the work, I will probably try to deploy this myself over the weekend

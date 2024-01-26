@@ -1,49 +1,66 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nethack: add desktop icon
-Date: Fri, 26 Jan 2024 19:26:06 +0000
-Message-ID: <284080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nethack: add desktop icon
+Date: Fri, 26 Jan 2024 19:26:07 +0000
+Message-ID: <284080.patch.555fd3010022@nixpkgs.nixlore.dev>
+In-Reply-To: <284080@nixpkgs.nixlore.dev>
+References: <284080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284080/commits/555fd3010022de0e2bccbbc98e62066270ef8645
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #111467
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/nethack/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284080
-base-commit: 94a0ddbbff45ceb139b3d3436593ca901bfa2979
+diff --git a/pkgs/games/nethack/default.nix b/pkgs/games/nethack/default.nix
+index 46e4dc9ca20b..fbbdfeabe31b 100644
+--- a/pkgs/games/nethack/default.nix
++++ b/pkgs/games/nethack/default.nix
+@@ -2,6 +2,7 @@
+ , less
+ , buildPackages
+ , x11Mode ? false, qtMode ? false, libXaw, libXext, libXpm, bdftopcf, mkfontdir, pkg-config, qt5
++, copyDesktopItems, makeDesktopItem
+ }:
+ 
+ let
+@@ -33,7 +34,7 @@ in stdenv.mkDerivation rec {
+                 ++ lib.optionals x11Mode [ libXaw libXext libXpm ]
+                 ++ lib.optionals qtMode [ gzip qt5.qtbase.bin qt5.qtmultimedia.bin ];
+ 
+-  nativeBuildInputs = [ flex bison ]
++  nativeBuildInputs = [ flex bison copyDesktopItems ]
+                       ++ lib.optionals x11Mode [ mkfontdir bdftopcf ]
+                       ++ lib.optionals qtMode [
+                            pkg-config mkfontdir qt5.qtbase.dev
+@@ -144,11 +145,26 @@ in stdenv.mkDerivation rec {
+     ${lib.optionalString (!(x11Mode || qtMode)) "install -Dm 555 util/dlb -t $out/libexec/nethack/"}
+   '';
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = "NetHack";
++      exec =
++         if x11Mode then "nethack-x11"
++         else if qtMode then "nethack-qt"
++         else "nethack";
++      icon = "nethack";
++      desktopName = "NetHack";
++      comment = "NetHack is a single player dungeon exploration game";
++      categories = [ "Game" "ActionGame" ];
++    })
++  ];
++
+   meta = with lib; {
+     description = "Rogue-like game";
+     homepage = "http://nethack.org/";
+     license = "nethack";
+     platforms = if x11Mode then platforms.linux else platforms.unix;
+     maintainers = with maintainers; [ abbradar ];
++    mainProgram = "nethack";
+   };
+ }

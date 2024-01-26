@@ -1,27 +1,25 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Fri, 26 Jan 2024 23:02:40 +0000
-Message-ID: <283860.rc1468224743@nixpkgs.nixlore.dev>
-In-Reply-To: <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev> <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egglog: unstable-2023-09-12 -> 0-unstable-2024-01-26
+Date: Fri, 26 Jan 2024 23:02:59 +0000
+Message-ID: <283906.rc1468224879@nixpkgs.nixlore.dev>
+In-Reply-To: <283906.patch.a04f9a5e9e85@nixpkgs.nixlore.dev>
+References: <283906@nixpkgs.nixlore.dev> <283906.patch.a04f9a5e9e85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1468224743
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283906#discussion_r1468224879
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  installPhase = let
-> +    wrapperArgs = lib.concatMapStringsSep " " (flag: "--add-flags ${lib.escapeShellArg flag}") [
-> +      "-client"
-> +      "--add-modules"
-> +      "javafx.swing,javafx.controls,javafx.graphics"
-> +      "-classpath"
-> +      "'${placeholder "out"}/libexec/*'" # single-quotes to protect '*' from the shell
+> diff --git a/pkgs/applications/science/logic/egglog/default.nix b/pkgs/applications/science/logic/egglog/default.nix
+> @@ -5,21 +5,21 @@
+>  
+>  rustPlatform.buildRustPackage {
+>    pname = "egglog";
+> -  version = "unstable-2023-09-12";
+> +  version = "unstable-2024-01-26";
 
-Is that necessary with `escapeShellArgs`?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+
+version must start with a number

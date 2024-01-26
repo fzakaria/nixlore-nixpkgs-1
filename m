@@ -1,15 +1,19 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencomposite: unstable-2023-09-11 -> unstable-2024-01-14
-Date: Fri, 26 Jan 2024 14:03:02 +0000
-Message-ID: <283976.c1912118666@nixpkgs.nixlore.dev>
-In-Reply-To: <283976@nixpkgs.nixlore.dev>
-References: <283976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: remove pam_cgfs
+Date: Fri, 26 Jan 2024 14:03:19 +0000
+Message-ID: <284020.r1845814532@nixpkgs.nixlore.dev>
+In-Reply-To: <284020@nixpkgs.nixlore.dev>
+References: <284020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283976#issuecomment-1912118666
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284020#pullrequestreview-1845814532
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`opencomposite-helper` fails because of a dependency. See #282465 and #258392
+Approved.
+
+LGTM, thanks
+
+Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>

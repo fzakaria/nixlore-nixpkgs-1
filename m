@@ -1,47 +1,78 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd: update musl patches for v255
-Date: Fri, 26 Jan 2024 23:37:27 +0000
-Message-ID: <284136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: update musl patches for v255
+Date: Fri, 26 Jan 2024 23:37:28 +0000
+Message-ID: <284136.patch.2a76f6d477a0@nixpkgs.nixlore.dev>
+In-Reply-To: <284136@nixpkgs.nixlore.dev>
+References: <284136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284136/commits/2a76f6d477a0854c4f3e6cfd39e3921611f5050c
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/systemd/default.nix | 45 +++++++++++-----------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284136
-base-commit: 9c8d5c68cc55053749f36ee937ea70c3fe397a80
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index c17aa380dd80..c084112a5bdc 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -217,32 +217,33 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
+-        url = "https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-eb8a86fee9eeae787cc0a58ef2ed087fd48d93eb.tar.gz";
+-        sha256 = "tE2KpXLvOknIpEZFdOnNxvBmDvZrra3kvQp9tKxa51c=";
++        url = "https://git.openembedded.org/openembedded-core/snapshot/openembedded-core-6fdf03bd950e55ef7881041606f6e76141033716.tar.gz";
++        sha256 = "/+9aJdOxBY8Y4vJPftOCxmyK8L2nvR82KmJxil1a2aY=";
+       };
+       musl-patches = oe-core + "/meta/recipes-core/systemd/systemd";
+     in
+     [
+-      (musl-patches + "/0001-Adjust-for-musl-headers.patch")
+-      (musl-patches + "/0005-pass-correct-parameters-to-getdents64.patch")
+-      (musl-patches + "/0006-test-bus-error-strerror-is-assumed-to-be-GNU-specifi.patch")
+-      (musl-patches + "/0009-missing_type.h-add-comparison_fn_t.patch")
+-      (musl-patches + "/0010-add-fallback-parse_printf_format-implementation.patch")
+-      (musl-patches + "/0011-src-basic-missing.h-check-for-missing-strndupa.patch")
+-      (musl-patches + "/0012-don-t-fail-if-GLOB_BRACE-and-GLOB_ALTDIRFUNC-is-not-.patch")
+-      (musl-patches + "/0013-add-missing-FTW_-macros-for-musl.patch")
+-      (musl-patches + "/0014-Use-uintmax_t-for-handling-rlim_t.patch")
+-      (musl-patches + "/0016-don-t-pass-AT_SYMLINK_NOFOLLOW-flag-to-faccessat.patch")
+-      (musl-patches + "/0017-Define-glibc-compatible-basename-for-non-glibc-syste.patch")
+-      (musl-patches + "/0018-Do-not-disable-buffering-when-writing-to-oom_score_a.patch")
+-      (musl-patches + "/0019-distinguish-XSI-compliant-strerror_r-from-GNU-specif.patch")
+-      (musl-patches + "/0020-avoid-redefinition-of-prctl_mm_map-structure.patch")
+-      (musl-patches + "/0021-do-not-disable-buffer-in-writing-files.patch")
+-      (musl-patches + "/0022-Handle-__cpu_mask-usage.patch")
+-      (musl-patches + "/0023-Handle-missing-gshadow.patch")
+-      (musl-patches + "/0024-missing_syscall.h-Define-MIPS-ABI-defines-for-musl.patch")
+-      (musl-patches + "/0028-sd-event-Make-malloc_trim-conditional-on-glibc.patch")
+-      (musl-patches + "/0029-shared-Do-not-use-malloc_info-on-musl.patch")
++      (musl-patches + "/0017-Adjust-for-musl-headers.patch")
++      (musl-patches + "/0016-pass-correct-parameters-to-getdents64.patch")
++      (musl-patches + "/0018-test-bus-error-strerror-is-assumed-to-be-GNU-specifi.patch")
++      (musl-patches + "/0001-missing_type.h-add-comparison_fn_t.patch")
++      (musl-patches + "/0002-add-fallback-parse_printf_format-implementation.patch")
++      (musl-patches + "/0003-src-basic-missing.h-check-for-missing-strndupa.patch")
++      (musl-patches + "/0004-don-t-fail-if-GLOB_BRACE-and-GLOB_ALTDIRFUNC-is-not-.patch")
++      (musl-patches + "/0005-add-missing-FTW_-macros-for-musl.patch")
++      (musl-patches + "/0006-Use-uintmax_t-for-handling-rlim_t.patch")
++      (musl-patches + "/0007-don-t-pass-AT_SYMLINK_NOFOLLOW-flag-to-faccessat.patch")
++      (musl-patches + "/0008-Define-glibc-compatible-basename-for-non-glibc-syste.patch")
++      (musl-patches + "/0009-Do-not-disable-buffering-when-writing-to-oom_score_a.patch")
++      (musl-patches + "/0010-distinguish-XSI-compliant-strerror_r-from-GNU-specif.patch")
++      (musl-patches + "/0011-avoid-redefinition-of-prctl_mm_map-structure.patch")
++      (musl-patches + "/0012-do-not-disable-buffer-in-writing-files.patch")
++      (musl-patches + "/0013-Handle-__cpu_mask-usage.patch")
++      (musl-patches + "/0014-Handle-missing-gshadow.patch")
++      (musl-patches + "/0015-missing_syscall.h-Define-MIPS-ABI-defines-for-musl.patch")
++      (musl-patches + "/0020-sd-event-Make-malloc_trim-conditional-on-glibc.patch")
++      (musl-patches + "/0021-shared-Do-not-use-malloc_info-on-musl.patch")
++      (musl-patches + "/0022-avoid-missing-LOCK_EX-declaration.patch")
+     ]
+   );
+ 

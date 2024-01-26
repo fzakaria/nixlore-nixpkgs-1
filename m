@@ -1,54 +1,61 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.aio-geojson-nsw-rfs-incidents: refactor
-Date: Fri, 26 Jan 2024 09:59:24 +0000
-Message-ID: <283960.patch.7d70f7461448@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.aio-geojson-nsw-rfs-incidents: 0.6 -> 0.7
+Date: Fri, 26 Jan 2024 09:59:25 +0000
+Message-ID: <283960.patch.979adcc1e017@nixpkgs.nixlore.dev>
 In-Reply-To: <283960@nixpkgs.nixlore.dev>
 References: <283960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283960/commits/7d70f746144897321242ef534facdd3419029b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283960/commits/979adcc1e0171c1b99a17c502b5cdd16fbc82f29
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/exxamalte/python-aio-geojson-nsw-rfs-incidents/compare/refs/tags/v0.6...v0.7
+
+Changelog: https://github.com/exxamalte/python-aio-geojson-geonetnz-quakes/blob/v0.7/CHANGELOG.md
 ---
- .../aio-geojson-nsw-rfs-incidents/default.nix         | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ .../aio-geojson-nsw-rfs-incidents/default.nix             | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-index bf18c2bf184b..2f4fda9514bd 100644
+index 2f4fda9514bd..94724e800f58 100644
 --- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
 +++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-@@ -6,16 +6,17 @@
+@@ -1,7 +1,7 @@
+ { lib
+ , aio-geojson-client
+ , aiohttp
+-, aresponses
++, aioresponses
+ , buildPythonPackage
  , fetchFromGitHub
  , pytest-asyncio
- , pytestCheckHook
--, pytz
- , pythonOlder
-+, pytz
-+, setuptools
- }:
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
    pname = "aio-geojson-nsw-rfs-incidents";
-   version = "0.6";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "0.6";
++  version = "0.7";
+   pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.8";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
      owner = "exxamalte";
-@@ -24,6 +25,10 @@ buildPythonPackage rec {
-     hash = "sha256-pn0r5iLpNnK3xmAhq/oX90hdiHgFDuwDQqfAzkp5jmw=";
+     repo = "python-aio-geojson-nsw-rfs-incidents";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-pn0r5iLpNnK3xmAhq/oX90hdiHgFDuwDQqfAzkp5jmw=";
++    hash = "sha256-HksiKfXhLASAgU81x7YiOXFmBLIkqJ9ldWLLY1ZbZlk=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aio-geojson-client
-     aiohttp
+   nativeBuildInputs = [
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeCheckInputs = [
+-    aresponses
++    aioresponses
+     pytest-asyncio
+     pytestCheckHook
+   ];

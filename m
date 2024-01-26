@@ -1,120 +1,68 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] python3Packages.uamqp: add patch for CVE-2024-21646
-Date: Fri, 26 Jan 2024 23:20:23 +0000
-Message-ID: <284114.r1846719313@nixpkgs.nixlore.dev>
-In-Reply-To: <284114@nixpkgs.nixlore.dev>
-References: <284114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crossfire-server: fix build due to missing `cstdint` include
+Date: Fri, 26 Jan 2024 23:20:29 +0000
+Message-ID: <284134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284114#pullrequestreview-1846719313
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284134
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+GCC 13 stopped including `cstdint` (and other headers) transitively in most scenarios, causing build failures in programs that relied on that behavior.
 
-No new build failures.
+This change adds a missing `cstdint` include via patch to the `crossfire-server` source, fixing such a build failure.
 
-Result of `nixpkgs-review pr 284114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Failing Hydra build: https://hydra.nixos.org/build/247498362
+Hydra log: https://hydra.nixos.org/build/247498362/nixlog/1
 
-  6 packages failed to build:
+Relevant log excerpt:
+```
+  CXX      assets/Treasures.o
+In file included from ../include/Treasures.h:19,
+                 from assets/Treasures.cpp:13:
+../include/treasure.h:70:5: error: 'uint8_t' does not name a type
+   70 |     uint8_t chance;                       /**< Percent chance for this item */
+      |     ^~~~~~~
+../include/treasure.h:1:1: note: 'uint8_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
+  +++ |+#include <cstdint>
+    1 | /**
+```
+## Description of changes
 
-- baserow
-- baserow.dist
-- python310Packages.django-celery-beat
-- python310Packages.django-celery-beat.dist
-- python311Packages.django-celery-beat
-- python311Packages.django-celery-beat.dist
+Added a patch that introduces the missing `#include <cstdio>` statement.
 
-  87 packages built:
+## Things done
 
-- dvc (python311Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python311Packages.dvc.dist)
-- paperless-ngx
-- python310Packages.azure-servicebus
-- python310Packages.azure-servicebus.dist
-- python310Packages.celery
-- python310Packages.celery-redbeat
-- python310Packages.celery-redbeat.dist
-- python310Packages.celery-singleton
-- python310Packages.celery-singleton.dist
-- python310Packages.celery.dist
-- python310Packages.django-celery-email
-- python310Packages.django-celery-email.dist
-- python310Packages.django-celery-results
-- python310Packages.django-celery-results.dist
-- python310Packages.django-google-analytics-app
-- python310Packages.django-google-analytics-app.dist
-- python310Packages.django-health-check
-- python310Packages.django-health-check.dist
-- python310Packages.django-raster
-- python310Packages.django-raster.dist
-- python310Packages.djmail
-- python310Packages.djmail.dist
-- python310Packages.dvc
-- python310Packages.dvc-task
-- python310Packages.dvc-task.dist
-- python310Packages.dvc.dist
-- python310Packages.dvclive
-- python310Packages.dvclive.dist
-- python310Packages.flower
-- python310Packages.flower.dist
-- python310Packages.kombu
-- python310Packages.kombu.dist
-- python310Packages.uamqp
-- python310Packages.uamqp.dist
-- python311Packages.azure-servicebus
-- python311Packages.azure-servicebus.dist
-- python311Packages.celery
-- python311Packages.celery-redbeat
-- python311Packages.celery-redbeat.dist
-- python311Packages.celery-singleton
-- python311Packages.celery-singleton.dist
-- python311Packages.celery.dist
-- python311Packages.django-celery-email
-- python311Packages.django-celery-email.dist
-- python311Packages.django-celery-results
-- python311Packages.django-celery-results.dist
-- python311Packages.django-google-analytics-app
-- python311Packages.django-google-analytics-app.dist
-- python311Packages.django-health-check
-- python311Packages.django-health-check.dist
-- python311Packages.django-raster
-- python311Packages.django-raster.dist
-- python311Packages.djmail
-- python311Packages.djmail.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python311Packages.flower
-- python311Packages.flower.dist
-- python311Packages.kombu
-- python311Packages.kombu.dist
-- python311Packages.uamqp
-- python311Packages.uamqp.dist
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284134
+base-commit: 9c8d5c68cc55053749f36ee937ea70c3fe397a80

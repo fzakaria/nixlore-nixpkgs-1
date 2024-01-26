@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-01-25
-Date: Fri, 26 Jan 2024 08:59:58 +0000
-Message-ID: <283933.merged.1706259598@nixpkgs.nixlore.dev>
-In-Reply-To: <283933@nixpkgs.nixlore.dev>
-References: <283933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 09:00:58 +0000
+Message-ID: <283768.rc1467380317@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467348641@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467348641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283933
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467380317
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abe9d26ff448fb81e96b895cae3778ff2a3124aa.
+> diff --git a/pkgs/by-name/ne/netmaker-ui/package.nix b/pkgs/by-name/ne/netmaker-ui/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  pname = "netmaker-ui";
+> +
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=master" ]; };
+> +  version = "unstable-2024-01-22";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nazarewk";
+> +    repo = "netmaker-ui-2";
+
+added note in a description

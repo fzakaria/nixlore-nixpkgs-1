@@ -1,46 +1,132 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/76] libzip: backport patch for pkgconfig file
-Date: Fri, 26 Jan 2024 16:19:12 +0000
-Message-ID: <284049.patch.32a3b1b308da@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/76] llvmPackages_{15,16,17,git}.libcxx: fix darwin link flags
+Date: Fri, 26 Jan 2024 16:19:13 +0000
+Message-ID: <284049.patch.859094a39d53@nixpkgs.nixlore.dev>
 In-Reply-To: <284049@nixpkgs.nixlore.dev>
 References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/32a3b1b308da96d9020d4ab55b7807b6f2ce8371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/859094a39d5391f733905addc988e1edcd0e818b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ba653c4def9fc5851c9f85808052e2051463cc0b)
----
- pkgs/development/libraries/libzip/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+This change applies the upstream PR
+https://github.com/llvm/llvm-project/pull/77218 so the same link flags
+on darwin are used as when LIBCXX_CXX_ABI=libcxxabi. Specifically, this
+adds
+"-Wl,-force_symbols_not_weak_list,${CMAKE_CURRENT_SOURCE_DIR}/../lib/notweak.exp"
+which prevents libcxx from segfaulting on darwin
 
-diff --git a/pkgs/development/libraries/libzip/default.nix b/pkgs/development/libraries/libzip/default.nix
-index 14e2f4480824..b34318476033 100644
---- a/pkgs/development/libraries/libzip/default.nix
-+++ b/pkgs/development/libraries/libzip/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , cmake
-+, fetchpatch2
- , fetchurl
- , perl
- , zlib
-@@ -24,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
-     sha256 = "sha256-lmmuXf46xbOJdTbchGaodMjPLA47H90I11snOIQpk2M=";
-   };
+(cherry picked from commit 7b62547409025b299d01eaabb384878ce94870d5)
+---
+ .../compilers/llvm/15/libcxx/default.nix            |  8 ++++++++
+ .../compilers/llvm/16/libcxx/default.nix            | 10 +++++++++-
+ .../compilers/llvm/17/libcxx/default.nix            | 13 ++++++++++++-
+ .../compilers/llvm/git/libcxx/default.nix           | 13 ++++++++++++-
+ 4 files changed, 41 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/15/libcxx/default.nix b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+index ed5f48e8c38f..be56770039d8 100644
+--- a/pkgs/development/compilers/llvm/15/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/15/libcxx/default.nix
+@@ -56,6 +56,14 @@ stdenv.mkDerivation rec {
+       hash = "sha256-AaM9A6tQ4YAw7uDqCIV4VaiUyLZv+unwcOqbakwW9/k=";
+       relative = "libcxx";
+     })
++    # fix for https://github.com/NixOS/nixpkgs/issues/269548
++    # https://github.com/llvm/llvm-project/pull/77218
++    (fetchpatch {
++      name = "darwin-system-libcxxabi-link-flags.patch";
++      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
++      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
++      relative = "libcxx";
++    })
+   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
+     ../../libcxx-0001-musl-hacks.patch
+   ];
+diff --git a/pkgs/development/compilers/llvm/16/libcxx/default.nix b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+index 78cd632024cd..d6c8c57c1743 100644
+--- a/pkgs/development/compilers/llvm/16/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/16/libcxx/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, llvm_meta
+-, monorepoSrc, runCommand
++, monorepoSrc, runCommand, fetchpatch
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+ , libcxxabi, libcxxrt, libunwind
+@@ -47,6 +47,14 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./gnu-install-dirs.patch
++    # fix for https://github.com/NixOS/nixpkgs/issues/269548
++    # https://github.com/llvm/llvm-project/pull/77218
++    (fetchpatch {
++      name = "darwin-system-libcxxabi-link-flags.patch";
++      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
++      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
++      relative = "libcxx";
++    })
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/development/compilers/llvm/17/libcxx/default.nix b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+index 7b9996641663..8a5272ea07af 100644
+--- a/pkgs/development/compilers/llvm/17/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/17/libcxx/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, llvm_meta
+-, monorepoSrc, runCommand
++, monorepoSrc, runCommand, fetchpatch
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+ , libcxxabi, libcxxrt, libunwind
+@@ -45,6 +45,17 @@ stdenv.mkDerivation rec {
+     chmod -R u+w .
+   '';
  
 +  patches = [
-+    # https://github.com/nih-at/libzip/issues/404
-+    (fetchpatch2 {
-+      name = "Check-for-zstd_TARGET-before-using-it-in-a-regex.patch";
-+      url = "https://github.com/nih-at/libzip/commit/c719428916b4d19e838f873b1a177b126a080d61.patch";
-+      hash = "sha256-4ksbXEM8kNvs3wtbIaXLEQNSKaxl0es/sIg0EINaTHE=";
++    # fix for https://github.com/NixOS/nixpkgs/issues/269548
++    # https://github.com/llvm/llvm-project/pull/77218
++    (fetchpatch {
++      name = "darwin-system-libcxxabi-link-flags.patch";
++      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
++      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
++      relative = "libcxx";
 +    })
 +  ];
 +
-   outputs = [ "out" "dev" "man" ];
+   postPatch = ''
+     cd ../runtimes
+   '';
+diff --git a/pkgs/development/compilers/llvm/git/libcxx/default.nix b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+index 7b9996641663..8a5272ea07af 100644
+--- a/pkgs/development/compilers/llvm/git/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/git/libcxx/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, llvm_meta
+-, monorepoSrc, runCommand
++, monorepoSrc, runCommand, fetchpatch
+ , cmake, ninja, python3, fixDarwinDylibNames, version
+ , cxxabi ? if stdenv.hostPlatform.isFreeBSD then libcxxrt else libcxxabi
+ , libcxxabi, libcxxrt, libunwind
+@@ -45,6 +45,17 @@ stdenv.mkDerivation rec {
+     chmod -R u+w .
+   '';
  
-   nativeBuildInputs = [ cmake perl groff ];
++  patches = [
++    # fix for https://github.com/NixOS/nixpkgs/issues/269548
++    # https://github.com/llvm/llvm-project/pull/77218
++    (fetchpatch {
++      name = "darwin-system-libcxxabi-link-flags.patch";
++      url = "https://github.com/llvm/llvm-project/commit/c5b89b29ee6e3c444a355fd1cf733ce7ab2e316a.patch";
++      hash = "sha256-LNoPg1KCoP8RWxU/AzHR52f4Dww24I9BGQJedMhFxyQ=";
++      relative = "libcxx";
++    })
++  ];
++
+   postPatch = ''
+     cd ../runtimes
+   '';

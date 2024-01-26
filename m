@@ -1,42 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdxgen: 9.11.1 -> 10.0.3
-Date: Fri, 26 Jan 2024 13:38:39 +0000
-Message-ID: <284025.patch.6de54dca684b@nixpkgs.nixlore.dev>
-In-Reply-To: <284025@nixpkgs.nixlore.dev>
-References: <284025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 13:40:23 +0000
+Message-ID: <283768.rc1467667338@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467364694@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467364694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284025/commits/6de54dca684bf91329e58796a5f795b45be4a3a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467667338
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cdxgen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/netmaker/netmaker.nix b/nixos/modules/services/networking/netmaker/netmaker.nix
 
-diff --git a/pkgs/tools/security/cdxgen/default.nix b/pkgs/tools/security/cdxgen/default.nix
-index 60622a4fdd8c..dae4cadce6b3 100644
---- a/pkgs/tools/security/cdxgen/default.nix
-+++ b/pkgs/tools/security/cdxgen/default.nix
-@@ -5,16 +5,16 @@
- 
- buildNpmPackage rec {
-   pname = "cdxgen";
--  version = "9.11.1";
-+  version = "10.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "AppThreat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-UrwC6T0XJeEETMtwphLWAnN7grWPI/O4aa3IKrWMhOM=";
-+    sha256 = "sha256-YdMJPYRXH1OEMYcb7Erl0++bCMu90hlBSEMf5vL1/Ss=";
-   };
- 
--  npmDepsHash = "sha256-RbHauQkggFlIoIgDdC7A4Y/O4viTsDWNB2MPeDi8oZc=";
-+  npmDepsHash = "sha256-RmAxOQ7fvZXVgcexKWgHUmUd7qhQZ683Wo5pazsCUOU=";
- 
-   dontNpmBuild = true;
- 
+Is it required for caddy to run on 80/443 ? Let's say I would rather run it on different ports, then I shouldn't need the `CAP_NET_BIND_SERVICE` correct ?
+80/443 is good default but we allowing users to change seems like a good option. But maybe it's too much options

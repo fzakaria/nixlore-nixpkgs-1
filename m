@@ -1,15 +1,30 @@
-From: "cwp" <cwp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
-Date: Fri, 26 Jan 2024 05:03:25 +0000
-Message-ID: <275701.c1911485966@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 08:10:40 +0000
+Message-ID: <275701.c1911642435@nixpkgs.nixlore.dev>
 In-Reply-To: <275701@nixpkgs.nixlore.dev>
 References: <275701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1911485966
-X-GitHub-Login: cwp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1911642435
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I rebased onto master, but now it fails trying to build llvm.
+In this PR you try to wrap the interpreter instead of all applications.
+There is a very old ticket describing that idea as well.
+
+On Fri, Jan 26, 2024, 06:03 Colin Putney ***@***.***> wrote:
+
+> Well, I rebased onto master, but now it fails trying to build clang.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1911485966>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAQHZ35PK252EGOKEWGHQZ3YQM2KTAVCNFSM6AAAAABA5IDFP2VHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMYTSMJRGQ4DKOJWGY>
+> .
+> You are receiving this because you were mentioned.Message ID:
+> ***@***.***>
+>

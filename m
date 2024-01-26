@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rshell: 0.0.31 -> 0.0.32
-Date: Fri, 26 Jan 2024 17:13:31 +0000
-Message-ID: <284063.patch.24d4f214818c@nixpkgs.nixlore.dev>
-In-Reply-To: <284063@nixpkgs.nixlore.dev>
-References: <284063@nixpkgs.nixlore.dev>
+Subject: Package request: Code-Editor Zed
+Date: Fri, 26 Jan 2024 17:14:35 +0000
+Message-ID: <284064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284063/commits/24d4f214818c7092adeda8af9a0a43d6765db416
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284064
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/embedded/rshell/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package request: Code-Editor Zed
 
-diff --git a/pkgs/development/embedded/rshell/default.nix b/pkgs/development/embedded/rshell/default.nix
-index a537af3692b4..591331464e3a 100644
---- a/pkgs/development/embedded/rshell/default.nix
-+++ b/pkgs/development/embedded/rshell/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonApplication rec {
-   pname = "rshell";
--  version = "0.0.31";
-+  version = "0.0.32";
- 
-   disabled = pythonOlder "3.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "7942b758a9ae5c6ff46516b0317f437dfce9f0721f3a3b635ebd501c9cd38fb9";
-+    sha256 = "sha256-frIwZ21JzVgxRS+KouBjDShHCP1lCoUwwySy2oFGcJ8=";
-   };
- 
-   propagatedBuildInputs = [
+Linux support is coming:
+https://github.com/zed-industries/zed/issues/5395
+
+Hope that we also get a Nix package when that happens :)
+
+Official page is: https://zed.dev/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284064

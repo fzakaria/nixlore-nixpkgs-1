@@ -1,27 +1,51 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "o-az" <o-az@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Fri, 26 Jan 2024 10:07:07 +0000
-Message-ID: <283768.rc1467450101@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.rc1467375281@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.rc1467375281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] biome: 1.4.1 -> 1.5.3
+Date: Fri, 26 Jan 2024 10:07:11 +0000
+Message-ID: <283962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467450101
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283962
+X-GitHub-Login: o-az
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netmaker/netmaker.nix b/nixos/modules/services/networking/netmaker/netmaker.nix
-> @@ -0,0 +1,625 @@
-> [...]
-> +          acl =
-> +            if !cfg.mqtt.acl.restricted then [
-> +              "readwrite #"
-> +            ] else [
-> +              # search for `client.Subscribe` in:
-> +              # - https://github.com/gravitl/netmaker
-> +              # - https://github.com/gravitl/netclient
-> +              # https://github.com/gravitl/netclient
+## Description of changes
+Updating [Biome](https://biomejs.dev/) from 1.4.1 to 1.5.3 (current).
 
-ok, that make sense
+Between 1.4.0 and current there has been a number of bug fixes and increased compatibility with Prettier. At v1.5.0 Biome scores 97% compatibility with Prettier.
+
+I'm very new to NixOS so if there's anything I messed up I'm happy to fix it or create another pr. Thank you for reviewing.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283962
+base-commit: da25b2382decfe23df6a4b8e284f524c6baec78f

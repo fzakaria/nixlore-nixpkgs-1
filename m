@@ -1,15 +1,20 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 5.1.11 -> 5.1.15
-Date: Fri, 26 Jan 2024 15:48:12 +0000
-Message-ID: <283799.merged.1706284092@nixpkgs.nixlore.dev>
-In-Reply-To: <283799@nixpkgs.nixlore.dev>
-References: <283799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] eid-mw: 5.1.11 -> 5.1.15
+Date: Fri, 26 Jan 2024 15:48:47 +0000
+Message-ID: <284042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283799
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284042
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf15de8c3bc13bb07d3a5f0cca117084e4ce90cd.
+Bot-based backport to `release-23.11`, triggered by a label in #283799.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284042
+base-commit: d89ce13feba20b510e396349b3c449ed6c375a2f

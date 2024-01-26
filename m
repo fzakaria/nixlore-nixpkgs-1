@@ -1,27 +1,25 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Fri, 26 Jan 2024 08:52:09 +0000
-Message-ID: <283768.rc1467371316@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
+Subject: Tracking issue: deprecation and removal of `dockerTools.mergeDrvs`
+Date: Fri, 26 Jan 2024 08:52:20 +0000
+Message-ID: <283952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467371316
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283952
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-> @@ -1,34 +1,62 @@
-> [...]
->    vendorHash = "sha256-lRXZ9iSWQEKWmeQV1ei/G4+HvqhW9U8yUv1Qb/d2jvY=";
->  
-> -  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
-> -    ++ lib.optional stdenv.isLinux libX11;
-> -
-> +  subPackages = [
-> +    "."
-> +    # "gui" # should be packaged separately because it's another binary with many more dependencies
+For more details, see https://github.com/NixOS/nixpkgs/pull/283721.
 
-Should this be left commented out here ?
+This issue is here to get feedback from anyone who may be using `dockerTools.mergeDrvs` before its removal.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283952

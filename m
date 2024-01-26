@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-23.11] shared-mime-info: 2.3 -> 2.4
-Date: Fri, 26 Jan 2024 16:02:07 +0000
-Message-ID: <279619.c1912301386@nixpkgs.nixlore.dev>
-In-Reply-To: <279619@nixpkgs.nixlore.dev>
-References: <279619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: use autoPatchelfHook
+Date: Fri, 26 Jan 2024 17:55:33 +0000
+Message-ID: <279842.c1912458562@nixpkgs.nixlore.dev>
+In-Reply-To: <279842@nixpkgs.nixlore.dev>
+References: <279842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279619#issuecomment-1912301386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279842#issuecomment-1912458562
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds unlikely to be a breaking change.
+Ok, after thinking long enough about it the solution is quite simple: I just use `autoPatchelfHook` to patch the bundled binary so that you can use it.
+
+I've now tested it properly, after all I could just make myself a 7z that contains a DAT from the DATs I have ... It works.

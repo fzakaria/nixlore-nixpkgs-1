@@ -1,30 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.0
-Date: Fri, 26 Jan 2024 00:06:30 +0000
-Message-ID: <283567.rc1467095627@nixpkgs.nixlore.dev>
-In-Reply-To: <283567.patch.52327353a034@nixpkgs.nixlore.dev>
-References: <283567@nixpkgs.nixlore.dev> <283567.patch.52327353a034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] faustlive: unpin llvm, update build, fix crash
+Date: Fri, 26 Jan 2024 00:06:44 +0000
+Message-ID: <283824.r1844898908@nixpkgs.nixlore.dev>
+In-Reply-To: <283824@nixpkgs.nixlore.dev>
+References: <283824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283567#discussion_r1467095627
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824#pullrequestreview-1844898908
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
-> @@ -69,9 +69,9 @@ else appimageTools.wrapType2 {
-> [...]
->  
->        # Install .desktop files
-> -      install -Dm444 ${appimageContents}/spacedrive.desktop -t $out/share/applications
-> +      install -Dm444 ${appimageContents}/com.spacedrive.desktop -t $out/share/applications
->        install -Dm444 ${appimageContents}/spacedrive.png -t $out/share/pixmaps
-> -      substituteInPlace $out/share/applications/spacedrive.desktop \
-> +      substituteInPlace $out/share/applications/com.spacedrive.desktop \
->          --replace 'Exec=AppRun --no-sandbox %U' 'Exec=spacedrive'
+Approved.
 
-```
-$ cat results/spacedrive/share/applications/com.spacedrive.desktop | grep ^Exec
-Exec=usr/bin/spacedrive
-```
+Thanks!
+
+Result of `nixpkgs-review pr 283824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- faustlive
+
+Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>

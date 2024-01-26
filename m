@@ -1,18 +1,15 @@
-From: "starsep" <starsep@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gol: init at 0.2.0
-Date: Thu, 25 Jan 2024 22:24:49 +0000
-Message-ID: <283537.rc1467026687@nixpkgs.nixlore.dev>
-In-Reply-To: <283537.rc1467011520@nixpkgs.nixlore.dev>
-References: <283537@nixpkgs.nixlore.dev> <283537.rc1467011520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftrace: 0.19.1 -> 0.20.0
+Date: Fri, 26 Jan 2024 00:06:24 +0000
+Message-ID: <283438.merged.1706227584@nixpkgs.nixlore.dev>
+In-Reply-To: <283438@nixpkgs.nixlore.dev>
+References: <283438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283537#discussion_r1467026687
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283438
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/gol/default.nix b/pkgs/applications/gis/gol/default.nix
-
-Answering myself: yes, it is prefix.
-I moved it to new location
+Merged into master as 914bb49f4ef2f66c8a4644aaf075ae4150481178.

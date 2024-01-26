@@ -1,49 +1,163 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] oil: rename to oil-python, oil: init at 0.20.0
-Date: Fri, 26 Jan 2024 16:07:26 +0000
-Message-ID: <284046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] oil: rename to oil-python
+Date: Fri, 26 Jan 2024 16:07:27 +0000
+Message-ID: <284046.patch.fb988d2f7a08@nixpkgs.nixlore.dev>
+In-Reply-To: <284046@nixpkgs.nixlore.dev>
+References: <284046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284046/commits/fb988d2f7a085c849ef3cbdf16af3641c6896304
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the new C++ version of oil
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/oi/oil-python/package.nix | 58 ++++++++++++++++++++++++++
+ pkgs/shells/oil/default.nix            | 58 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 -
+ 3 files changed, 58 insertions(+), 60 deletions(-)
+ create mode 100644 pkgs/by-name/oi/oil-python/package.nix
+ delete mode 100644 pkgs/shells/oil/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284046
-base-commit: 763868f445839c7a600757ff31f06de16b6cfe09
+diff --git a/pkgs/by-name/oi/oil-python/package.nix b/pkgs/by-name/oi/oil-python/package.nix
+new file mode 100644
+index 000000000000..0c5cf044e09a
+--- /dev/null
++++ b/pkgs/by-name/oi/oil-python/package.nix
+@@ -0,0 +1,58 @@
++{ stdenv, lib, fetchurl, symlinkJoin, withReadline ? true, readline }:
++
++let
++  readline-all = symlinkJoin {
++    name = "readline-all"; paths = [ readline readline.dev ];
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "oil";
++  version = "0.20.0";
++
++  src = fetchurl {
++    url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
++    hash = "sha256-QrhfUru6Sju44W8j/DlMQwK8/ZY48GfwHDfSPy7kSaA=";
++  };
++
++  postPatch = ''
++    patchShebangs build
++  '';
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
++  strictDeps = true;
++  buildInputs = lib.optional withReadline readline;
++  # As of 0.20.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
++  # whereas running it outside of Nix with clang version 15.0.0 generates just a warning. The shell seems to
++  # work just fine though, so we disable the error here.
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
++  configureFlags = [
++    "--datarootdir=${placeholder "out"}"
++  ] ++ lib.optionals withReadline [
++    "--with-readline"
++    "--readline=${readline-all}"
++  ];
++
++  # Stripping breaks the bundles by removing the zip file from the end.
++  dontStrip = true;
++
++  meta = {
++    description = "A new unix shell - Old python build";
++    homepage = "https://www.oilshell.org/";
++
++    license = with lib.licenses; [
++      psfl # Includes a portion of the python interpreter and standard library
++      asl20 # Licence for Oil itself
++    ];
++
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ lheckemann alva ];
++    changelog = "https://www.oilshell.org/release/${version}/changelog.html";
++  };
++
++  passthru = {
++    shellPath = "/bin/osh";
++  };
++}
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+deleted file mode 100644
+index de3116c19949..000000000000
+--- a/pkgs/shells/oil/default.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{ stdenv, lib, fetchurl, symlinkJoin, withReadline ? true, readline }:
+-
+-let
+-  readline-all = symlinkJoin {
+-    name = "readline-all"; paths = [ readline readline.dev ];
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "oil";
+-  version = "0.20.0";
+-
+-  src = fetchurl {
+-    url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    hash = "sha256-QrhfUru6Sju44W8j/DlMQwK8/ZY48GfwHDfSPy7kSaA=";
+-  };
+-
+-  postPatch = ''
+-    patchShebangs build
+-  '';
+-
+-  preInstall = ''
+-    mkdir -p $out/bin
+-  '';
+-
+-  strictDeps = true;
+-  buildInputs = lib.optional withReadline readline;
+-  # As of 0.20.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
+-  # whereas running it outside of Nix with clang version 15.0.0 generates just a warning. The shell seems to
+-  # work just fine though, so we disable the error here.
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+-  configureFlags = [
+-    "--datarootdir=${placeholder "out"}"
+-  ] ++ lib.optionals withReadline [
+-    "--with-readline"
+-    "--readline=${readline-all}"
+-  ];
+-
+-  # Stripping breaks the bundles by removing the zip file from the end.
+-  dontStrip = true;
+-
+-  meta = {
+-    description = "A new unix shell";
+-    homepage = "https://www.oilshell.org/";
+-
+-    license = with lib.licenses; [
+-      psfl # Includes a portion of the python interpreter and standard library
+-      asl20 # Licence for Oil itself
+-    ];
+-
+-    platforms = lib.platforms.all;
+-    maintainers = with lib.maintainers; [ lheckemann alva ];
+-    changelog = "https://www.oilshell.org/release/${version}/changelog.html";
+-  };
+-
+-  passthru = {
+-    shellPath = "/bin/osh";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fc5e7a94999f..57e020e11307 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15358,8 +15358,6 @@ with pkgs;
+ 
+   oh = callPackage ../shells/oh { };
+ 
+-  oil = callPackage ../shells/oil { };
+-
+   oksh = callPackage ../shells/oksh { };
+ 
+   scponly = callPackage ../shells/scponly { };

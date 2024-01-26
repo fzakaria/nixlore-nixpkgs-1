@@ -1,42 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/76] imagemagick: 7.1.1-25 -> 7.1.1-26
-Date: Fri, 26 Jan 2024 16:19:28 +0000
-Message-ID: <284049.patch.f05cd383ad3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/76] gnutls: 3.8.2 -> 3.8.3
+Date: Fri, 26 Jan 2024 16:19:29 +0000
+Message-ID: <284049.patch.aa4f4c070e14@nixpkgs.nixlore.dev>
 In-Reply-To: <284049@nixpkgs.nixlore.dev>
 References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/f05cd383ad3a342d3496a1d2e7c117bf1e86ae15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/aa4f4c070e1437c2570a1e080141dc678d81427a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.1-25...7.1.1-26
+Fixes CVE-2024-0553 and CVE-2024-0567
+https://lists.gnupg.org/pipermail/gnutls-help/2024-January/004841.html
 
-Changelog: https://github.com/ImageMagick/Website/blob/main/ChangeLog.md
-(cherry picked from commit 751a9553243b4220c74894fe9cd867be5cf07103)
+(cherry picked from commit 1a9b407e593cddb112ba772578dfc2298c8a4983)
 ---
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ pkgs/development/libraries/gnutls/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 8ac049648889..b2d5dacb20fc 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -49,13 +49,13 @@ in
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index bbbdf19a1909..b8c95653e366 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -35,11 +35,11 @@ in
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-25";
-+  version = "7.1.1-26";
+ stdenv.mkDerivation rec {
+   pname = "gnutls";
+-  version = "3.8.2";
++  version = "3.8.3";
  
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-HKDeeh8DNj0y7wS4DqctXhmNaOqZ02JeBXRFrEpH0M4=";
-+    hash = "sha256-diJhCRDT0SbAYZdBPoxZJWlrUW2Nz4/d7H0Nnybw0Yw=";
+   src = fetchurl {
+     url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
+-    hash = "sha256-52XlAW/6m53SQ+NjoEYNV3B0RE7iSRJn2y6WycKt73c=";
++    hash = "sha256-90/FlUsn1Oxt+7Ed6ph4iLWxJCiaNwOvytoO5SD0Fz4=";
    };
  
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];

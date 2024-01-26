@@ -1,34 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] linux_6_6: 6.6.13 -> 6.6.14
-Date: Fri, 26 Jan 2024 11:13:26 +0000
-Message-ID: <283975.patch.59d6b9a20031@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] linux_6_1: 6.1.74 -> 6.1.75
+Date: Fri, 26 Jan 2024 11:13:27 +0000
+Message-ID: <283975.patch.2edd0d7164ed@nixpkgs.nixlore.dev>
 In-Reply-To: <283975@nixpkgs.nixlore.dev>
 References: <283975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975/commits/59d6b9a20031c16a791d773c3b8f70faa91dfac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975/commits/2edd0d7164ed93b58b25a5fb47f0d8e79aa66c03
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f8f2cdd2c7a9f9dd779b6e79d2bfcb09d863185c)
+(cherry picked from commit e264cdc38b2fc9e110054d5598fbc11bc6d65da3)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 6b916d91389e..b479b75eb8c0 100644
+index b479b75eb8c0..86f9007f4653 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -28,8 +28,8 @@
-         "hash": "sha256:06dy270xw4frnrc9p2qjh8chgp02fr5ll5g2b0lx9xqzlq7y86xr"
+@@ -8,8 +8,8 @@
+         "hash": "sha256:1dfbbydmayfj9npx3z0g38p574pmcx3qgs49dv0npigl48wd9yvq"
      },
-     "6.6": {
--        "version": "6.6.13",
--        "hash": "sha256:1g60hblf4mywq3rivkqmz2n7a9arinxwh4g4n4x4xb8ysiyrxf48"
-+        "version": "6.6.14",
-+        "hash": "sha256:110mz8fjlg1j9wnhhq2ik5alayhf61adajd8jqmcsqprncnnpsgv"
+     "6.1": {
+-        "version": "6.1.74",
+-        "hash": "sha256:08i0pgmmdnrmlha6ncl6if39rqg44c9dqyggf0swxlmfkzbx3yxp"
++        "version": "6.1.75",
++        "hash": "sha256:0mis14ll6xmhw71vfpw1aahi5z207qysha7x316fq4qc6c899lbc"
      },
-     "6.7": {
-         "version": "6.7.2",
+     "5.15": {
+         "version": "5.15.148",

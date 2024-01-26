@@ -1,23 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nethack: add desktop icon
-Date: Fri, 26 Jan 2024 21:50:43 +0000
-Message-ID: <284080.r1846601558@nixpkgs.nixlore.dev>
-In-Reply-To: <284080@nixpkgs.nixlore.dev>
-References: <284080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] brave: 1.61.120 -> 1.62.153
+Date: Fri, 26 Jan 2024 21:53:30 +0000
+Message-ID: <284116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284080#pullrequestreview-1846601558
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284116
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `release-23.11`, triggered by a label in #283811.
 
-Hi !
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Thanks for your contribution.
-
-I've left some comments, let me know if this is clear enough.
-
-Also, something unrelated, could you add `meta.mainProgram` attribute?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284116
+base-commit: 205d4e308a7257e3004e384ac9006f1df003a95e

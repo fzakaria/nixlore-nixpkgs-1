@@ -1,41 +1,228 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: update component-packages
-Date: Fri, 26 Jan 2024 07:24:56 +0000
-Message-ID: <283942.patch.ce7a0b3ca627@nixpkgs.nixlore.dev>
-In-Reply-To: <283942@nixpkgs.nixlore.dev>
-References: <283942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2024-01-25
+Date: Fri, 26 Jan 2024 07:25:24 +0000
+Message-ID: <283933.c1911601006@nixpkgs.nixlore.dev>
+In-Reply-To: <283933@nixpkgs.nixlore.dev>
+References: <283933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283942/commits/ce7a0b3ca627c401a52359d17e7b7aa13fb78a7c
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283933#issuecomment-1911601006
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables the tplink component tests.
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 283933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 26e4dc094950..583c4a4c245f 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5073,7 +5073,8 @@
-       psutil-home-assistant
-       python-kasa
-       sqlalchemy
--    ]; # missing inputs: python-kasa.optional-dependencies.speedups
-+    ]
-+    ++ python-kasa.optional-dependencies.speedups;
-     "tplink_lte" = ps: with ps; [
-     ]; # missing inputs: tp-connected
-     "tplink_omada" = ps: with ps; [
-@@ -6400,6 +6401,7 @@
-     "tomorrowio"
-     "toon"
-     "totalconnect"
-+    "tplink"
-     "tplink_omada"
-     "traccar"
-     "trace"
+  1 package marked as broken and skipped:
+
+- lua54Packages.sqlite
+
+  206 packages built:
+
+- lua51Packages.sqlite
+- lua52Packages.sqlite
+- lua53Packages.sqlite
+- luajitPackages.sqlite
+- vimPlugins.ChatGPT-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.aerial-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.autosave-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.better-escape-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.chadtree
+- vimPlugins.cmp-clippy
+- vimPlugins.cmp-copilot
+- vimPlugins.cmp-dictionary
+- vimPlugins.cmp-fuzzy-buffer
+- vimPlugins.cmp-fuzzy-path
+- vimPlugins.cmp-npm
+- vimPlugins.cmp-pandoc-nvim
+- vimPlugins.cmp-tabnine
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.cmp-vimwiki-tags
+- vimPlugins.codeium-nvim
+- vimPlugins.compiler-explorer-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conform-nvim
+- vimPlugins.copilot-vim
+- vimPlugins.crates-nvim
+- vimPlugins.debugprint-nvim
+- vimPlugins.denops-vim
+- vimPlugins.diffview-nvim
+- vimPlugins.dracula-nvim
+- vimPlugins.dressing-nvim
+- vimPlugins.dropbar-nvim
+- vimPlugins.edge
+- vimPlugins.edgy-nvim
+- vimPlugins.everforest
+- vimPlugins.firenvim
+- vimPlugins.flatten-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.friendly-snippets
+- vimPlugins.fuzzy-nvim
+- vimPlugins.fzf-lua
+- vimPlugins.git-blame-nvim
+- vimPlugins.git-conflict-nvim
+- vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-community
+- vimPlugins.gruvbox-material
+- vimPlugins.harpoon
+- vimPlugins.harpoon2
+- vimPlugins.haskell-scope-highlighting-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.hotpot-nvim
+- vimPlugins.hover-nvim
+- vimPlugins.image-nvim
+- vimPlugins.jellybeans-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lazy-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lir-nvim
+- vimPlugins.lsp-format-nvim
+- vimPlugins.lsp-zero-nvim
+- vimPlugins.lspsaga-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.lush-nvim
+- vimPlugins.mason-lspconfig-nvim
+- vimPlugins.mason-nvim
+- vimPlugins.mason-tool-installer-nvim
+- vimPlugins.material-nvim
+- vimPlugins.mini-nvim
+- vimPlugins.modicator-nvim
+- vimPlugins.molten-nvim
+- vimPlugins.monokai-pro-nvim
+- vimPlugins.multicursors-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.neogit
+- vimPlugins.neorg
+- vimPlugins.neotest
+- vimPlugins.neotest-rust
+- vimPlugins.nfnl
+- vimPlugins.nightfly
+- vimPlugins.nightfox-nvim
+- vimPlugins.no-neck-pain-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.none-ls-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-coverage
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-docs-view
+- vimPlugins.nvim-highlight-colors
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-context
+- vimPlugins.nvim-treesitter-parsers.bash
+- vimPlugins.nvim-treesitter-parsers.c
+- vimPlugins.nvim-treesitter-parsers.cpp
+- vimPlugins.nvim-treesitter-parsers.csv
+- vimPlugins.nvim-treesitter-parsers.devicetree
+- vimPlugins.nvim-treesitter-parsers.disassembly
+- vimPlugins.nvim-treesitter-parsers.elixir
+- vimPlugins.nvim-treesitter-parsers.gleam
+- vimPlugins.nvim-treesitter-parsers.html
+- vimPlugins.nvim-treesitter-parsers.kconfig
+- vimPlugins.nvim-treesitter-parsers.luadoc
+- vimPlugins.nvim-treesitter-parsers.luau
+- vimPlugins.nvim-treesitter-parsers.matlab
+- vimPlugins.nvim-treesitter-parsers.perl
+- vimPlugins.nvim-treesitter-parsers.php
+- vimPlugins.nvim-treesitter-parsers.php_only
+- vimPlugins.nvim-treesitter-parsers.phpdoc
+- vimPlugins.nvim-treesitter-parsers.psv
+- vimPlugins.nvim-treesitter-parsers.rust
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.templ
+- vimPlugins.nvim-treesitter-parsers.tsv
+- vimPlugins.nvim-treesitter-parsers.wing
+- vimPlugins.nvim-treesitter-parsers.zathurarc
+- vimPlugins.nvim-ts-autotag
+- vimPlugins.nvim-web-devicons
+- vimPlugins.obsidian-nvim
+- vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
+- vimPlugins.ollama-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.orgmode
+- vimPlugins.otter-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.playground
+- vimPlugins.plenary-nvim
+- vimPlugins.rainbow-delimiters-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.rest-nvim
+- vimPlugins.roslyn-nvim
+- vimPlugins.rustaceanvim
+- vimPlugins.sg-nvim
+- vimPlugins.sonokai
+- vimPlugins.ssr
+- vimPlugins.startup-nvim
+- vimPlugins.telescope-cheat-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-native-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-undo-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.telescope-zoxide
+- vimPlugins.todo-comments-nvim
+- vimPlugins.toggleterm-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.typescript-tools-nvim
+- vimPlugins.typst-vim
+- vimPlugins.undotree
+- vimPlugins.unison
+- vimPlugins.vifm-vim
+- vimPlugins.vim-addon-local-vimrc
+- vimPlugins.vim-apm
+- vimPlugins.vim-dadbod-ui
+- vimPlugins.vim-dirvish
+- vimPlugins.vim-erlang-runtime
+- vimPlugins.vim-exchange
+- vimPlugins.vim-flog
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-gruvbox8
+- vimPlugins.vim-indent-object
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp
+- vimPlugins.vim-ninja-feet
+- vimPlugins.vim-pluto
+- vimPlugins.vim-printer
+- vimPlugins.vim-slime
+- vimPlugins.vim-snippets
+- vimPlugins.vim-solarized8
+- vimPlugins.vim-terraform
+- vimPlugins.vim-test
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-wayland-clipboard
+- vimPlugins.vim-zettel
+- vimPlugins.vimwiki
+- vimPlugins.vscode-nvim
+- vimPlugins.wiki-vim
+- vimPlugins.zen-mode-nvim
+- vimPlugins.zenbones-nvim

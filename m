@@ -1,19 +1,20 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "haraldh" <haraldh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] sweet: 3.0 -> 4.0
-Date: Fri, 26 Jan 2024 12:24:23 +0000
-Message-ID: <283928.r1845664434@nixpkgs.nixlore.dev>
-In-Reply-To: <283928@nixpkgs.nixlore.dev>
-References: <283928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
+Date: Fri, 26 Jan 2024 12:25:43 +0000
+Message-ID: <283783.c1911991878@nixpkgs.nixlore.dev>
+In-Reply-To: <283783@nixpkgs.nixlore.dev>
+References: <283783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283928#pullrequestreview-1845664434
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783#issuecomment-1911991878
+X-GitHub-Login: haraldh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Split out `dev` and `lib` and added a workaround for the `unbound` configure script, expecting both `include` and `lib` dirs in the same base path.
+   
+Rerouted the unbound configure path for protobufc to the `dev` subpackage.
 
-LGTM
-
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+Fixed anbox package moving protobufc to `nativeBuildInputs`, because
+the `proto-c` tool is used at `build-time`.

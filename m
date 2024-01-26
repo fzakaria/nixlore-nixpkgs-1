@@ -1,17 +1,22 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: set LimitNOFILE
-Date: Fri, 26 Jan 2024 22:45:34 +0000
-Message-ID: <283981.c1912793432@nixpkgs.nixlore.dev>
-In-Reply-To: <283981@nixpkgs.nixlore.dev>
-References: <283981@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 22:46:19 +0000
+Message-ID: <283981.rc1468215628@nixpkgs.nixlore.dev>
+In-Reply-To: <283981.rc1467615725@nixpkgs.nixlore.dev>
+References: <283981@nixpkgs.nixlore.dev> <283981.rc1467615725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283981#issuecomment-1912793432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283981#discussion_r1468215628
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've recently ran into the same issue and fixed it by setting NOFile to [1048576](https://github.com/NixOS/nixpkgs/commit/1048576a11dc9e4740f95f00e12d44748f5e372e) but the number shouldn't really matter.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -133,6 +133,7 @@ let
+>          RestartSec = 20;
+>          EnvironmentFile = [ "/var/lib/mastodon/.secrets_env" ] ++ cfg.extraEnvFiles;
+>          WorkingDirectory = cfg.package;
+> +        LimitNOFILE = "1024000";
 
-lol that number is a git hash !
+I was just curious why that number, it looks like its just some arbitrary large number

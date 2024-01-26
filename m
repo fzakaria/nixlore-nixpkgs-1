@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Rename extraOptions to settings
-Date: Fri, 26 Jan 2024 13:23:04 +0000
-Message-ID: <283972.c1912061640@nixpkgs.nixlore.dev>
-In-Reply-To: <283972@nixpkgs.nixlore.dev>
-References: <283972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] tclx: 8.6.2 -> 8.6.3
+Date: Fri, 26 Jan 2024 13:24:26 +0000
+Message-ID: <283977.merged.1706275466@nixpkgs.nixlore.dev>
+In-Reply-To: <283977@nixpkgs.nixlore.dev>
+References: <283977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283972#issuecomment-1912061640
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283977
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you, added it 👍
+Merged into release-23.11 as 335b5f5905ea35a8e045d5a97b3dafbcf4929317.

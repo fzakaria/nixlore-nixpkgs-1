@@ -1,52 +1,72 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] most: 5.1.0 -> 5.2.0
-Date: Fri, 26 Jan 2024 03:05:50 +0000
-Message-ID: <283910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] most: 5.1.0 -> 5.2.0
+Date: Fri, 26 Jan 2024 03:05:51 +0000
+Message-ID: <283910.patch.72dc2e661c11@nixpkgs.nixlore.dev>
+In-Reply-To: <283910@nixpkgs.nixlore.dev>
+References: <283910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283910/commits/72dc2e661c1164b0750f56291edb992315b610fd
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Drop already upstreamed patch & switch to hash instead of sha256
+
 Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
-Drop already upstreamed patch.
-
-Closes: #283806
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/most/default.nix         |  9 ++-------
+ pkgs/tools/misc/most/parallel-make.patch | 18 ------------------
+ 2 files changed, 2 insertions(+), 25 deletions(-)
+ delete mode 100644 pkgs/tools/misc/most/parallel-make.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283910
-base-commit: 952b64947e0b1300600dda555db35d09122b9612
+diff --git a/pkgs/tools/misc/most/default.nix b/pkgs/tools/misc/most/default.nix
+index 2ec394cd250d..87280b9f295e 100644
+--- a/pkgs/tools/misc/most/default.nix
++++ b/pkgs/tools/misc/most/default.nix
+@@ -2,18 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "most";
+-  version = "5.1.0";
++  version = "5.2.0";
+ 
+   src = fetchurl {
+     url = "https://www.jedsoft.org/releases/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "008537ns659pw2aag15imwjrxj73j26aqq90h285is6kz8gmv06v";
++    hash = "sha256-lFWuuPgm+oOFyFDcIr8PIs+QabPDQj+6S/LG9iJtmQM=";
+   };
+ 
+-  patches = [
+-    # Upstream patch to fix parallel build failure
+-    ./parallel-make.patch
+-  ];
+-
+   outputs = [ "out" "doc" ];
+ 
+   makeFlags = [
+diff --git a/pkgs/tools/misc/most/parallel-make.patch b/pkgs/tools/misc/most/parallel-make.patch
+deleted file mode 100644
+index 07c2e47c673e..000000000000
+--- a/pkgs/tools/misc/most/parallel-make.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-Upstream commit c9cfad50a ("src/Makefile.in: Avoid a race condition
+-when performing a parallel build")
+-
+---- a/src/Makefile.in
+-+++ b/src/Makefile.in
+-@@ -54,6 +54,12 @@ COMPILE_CMD = $(CC) -c $(ALL_CFLAGS) -DMOST_SYSTEM_INITFILE='"$(SYS_INITFILE)"'
+- all: $(EXEC)
+- $(EXEC): $(OBJDIR) $(CONFIG_H) slangversion $(OBJDIR)/$(EXEC)
+- 	@echo $(EXEC) created in $(OBJDIR)
+-+
+-+# C source files include autogenrated "config.h". Make sure
+-+# it's available before the compilation. Pessimistically assume
+-+# any source file can depend on "config.h".
+-+$(OBJS) $(OBJDIR)/chkslang.o: $(CONFIG_H)
+-+
+- $(OBJDIR)/$(EXEC): $(OBJS)
+- 	cd $(OBJDIR); $(CC) $(OFILES) -o $(EXEC) $(LDFLAGS) $(EXECLIBS)
+- #

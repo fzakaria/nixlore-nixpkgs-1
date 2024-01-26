@@ -1,27 +1,19 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] release-notes: add oil c++ note
-Date: Fri, 26 Jan 2024 16:07:30 +0000
-Message-ID: <284046.patch.bca04fb384f6@nixpkgs.nixlore.dev>
-In-Reply-To: <284046@nixpkgs.nixlore.dev>
-References: <284046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bat-extras: set pname to executable name
+Date: Fri, 26 Jan 2024 16:08:11 +0000
+Message-ID: <283578.c1912310724@nixpkgs.nixlore.dev>
+In-Reply-To: <283578@nixpkgs.nixlore.dev>
+References: <283578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284046/commits/bca04fb384f6c432ce09db9d8d8033d785fa4458
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283578#issuecomment-1912310724
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 1 +
- 1 file changed, 1 insertion(+)
+> > This is the easiest way to make bat-extras scripts runnable directly as flakes, e.g. nix run nixpkgs#bat-extras.batgrep. There are other ways but this one is nice and simple.
+> 
+> The correct way to fix that, is to set meta.mainProgram
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index bad1fd449bbb..efb54da3fee7 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -325,3 +325,4 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- - QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
-   The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
- 
-+- The oil shell is now using the c++ version by default. The python based build is still available as `oil-python`
+Agreed, happy to add that. I thought in this specific case setting pname would be a valid option but I don't mind either way.

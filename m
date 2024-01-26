@@ -1,22 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/top-level/release.nix: expose `.build` as a direct jobset for hydra
-Date: Fri, 26 Jan 2024 20:16:51 +0000
-Message-ID: <284090.c1912636595@nixpkgs.nixlore.dev>
-In-Reply-To: <284090@nixpkgs.nixlore.dev>
-References: <284090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/esphome: add option to use ping to check online status of devices
+Date: Fri, 26 Jan 2024 20:16:55 +0000
+Message-ID: <284075.c1912636675@nixpkgs.nixlore.dev>
+In-Reply-To: <284075@nixpkgs.nixlore.dev>
+References: <284075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284090#issuecomment-1912636595
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284075#issuecomment-1912636675
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is inconsistent today:
+> I don't maintain the module.
 
-- good: https://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs search for "bootstrapTools":
-  * You can see jobs like "[bootstrapTools.aarch64-unknown-linux-gnu.build](https://hydra.nixos.org/job/nixpkgs/cross-trunk/bootstrapTools.aarch64-unknown-linux-gnu.build)"
-- bad: https://hydra.nixos.org/jobset/nixpkgs/trunk#tabs-jobs search for "bootstrapTools":
-  * You can see only "[stdenvBootstrapTools.aarch64-unknown-linux-gnu.dist](https://hydra.nixos.org/job/nixpkgs/trunk/stdenvBootstrapTools.aarch64-unknown-linux-gnu.dist)" (no `build`)
-
-This PR fixes it.
+My bad, I just marked you because you merged my package change.

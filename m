@@ -1,25 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pinecone-client: 2.2.5 -> 3.0.2
-Date: Fri, 26 Jan 2024 17:59:36 +0000
-Message-ID: <284066.c1912463471@nixpkgs.nixlore.dev>
-In-Reply-To: <284066@nixpkgs.nixlore.dev>
-References: <284066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python/catch_conflicts: scan $out, not sys.path
+Date: Fri, 26 Jan 2024 18:01:39 +0000
+Message-ID: <284067.c1912466782@nixpkgs.nixlore.dev>
+In-Reply-To: <284067@nixpkgs.nixlore.dev>
+References: <284067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284066#issuecomment-1912463471
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284067#issuecomment-1912466782
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Not sure what to do about the ofborg-eval & check-by-name failures; the very same commit evaluates cleanly for me locally when i.e. running "nix build .#poetry-core". ~I wonder whats an efficent way to reproduce this locally?~ nixpkgs-review ofc :)
 
-  2 packages marked as broken and skipped:
-
-- chatgpt-retrieval-plugin
-- chatgpt-retrieval-plugin.dist
-
-  2 packages built:
-
-- python311Packages.pinecone-client
-- python311Packages.pinecone-client.dist
+Issue seems to be independent of this change, can reproduce with on `nix build .#python3.pkgs.aioconsole` on `python-updates`. Probably going to close this and re-target staging?

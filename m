@@ -1,81 +1,49 @@
-From: "phaer" <hello@phaer.org>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python/catch_conflicts: scan $out, not sys.path
-Date: Fri, 26 Jan 2024 17:47:03 +0000
-Message-ID: <284067.patch.a9861fab446e@nixpkgs.nixlore.dev>
-In-Reply-To: <284067@nixpkgs.nixlore.dev>
-References: <284067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mountpoint-s3: 1.3.2 -> 1.4.0
+Date: Fri, 26 Jan 2024 17:51:59 +0000
+Message-ID: <284068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284067/commits/a9861fab446e33584b8c25a1b074b6a7d2750d65
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284068
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This changes the non-legacy version of pythonCatchConflictsHook
-to recursively scan the output of the target derivation  as well
-as its propagatedBuildInputs for duplicate dependencies.
+## Description of changes
 
-Previously, we did scan sys.path but did prove problematic as it
-produced false positives i.e. when build-time dependencies of
-hooks - such as setuptools in pythonCatchConflictsHook itself -
-where mistakenly flagged as duplicates; even though the are
-not included in the outputs of the target dervation.
+https://github.com/awslabs/mountpoint-s3/releases/tag/mountpoint-s3-1.4.0
 
-As all python runtime-dependencies are currently passed via
-propagatedBuildInputs in nixpkgs, scanning that plus
-site-packages seems sufficient to catch all conflicts that
-matter at runtime and less likely to produce false positives.
+## Things done
 
-The legacyHook in catch_conflicts_py2.py needs to be migrated
-as well, if it's still needed.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python/catch_conflicts/catch_conflicts.py | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-index d5c99e64751c..9339c62a6399 100644
---- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-+++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
-@@ -2,21 +2,35 @@ from importlib.metadata import PathDistribution
- from pathlib import Path
- import collections
- import sys
-+import os
- 
- 
- do_abort = False
- packages = collections.defaultdict(list)
-+out_path = Path(os.getenv("out"))
-+version = sys.version_info
-+site_packages_path = f'lib/python{version[0]}.{version[1]}/site-packages'
- 
- 
--for path in sys.path:
--    for dist_info in Path(path).glob("*.dist-info"):
--        dist = PathDistribution(dist_info)
-+def find_packages(store_path, site_packages_path):
-+    site_packages = (store_path / site_packages_path)
-+    propagated_build_inputs = (store_path / "nix-support/propagated-build-inputs")
-+    if site_packages.exists():
-+        for dist_info in site_packages.glob("*.dist-info"):
-+            dist = PathDistribution(dist_info)
-+            packages[dist._normalized_name].append(
-+                f"{dist._normalized_name} {dist.version} ({dist._path})"
-+            )
- 
--        packages[dist._normalized_name].append(
--            f"{dist._normalized_name} {dist.version} ({dist._path})"
--        )
-+    if propagated_build_inputs.exists():
-+        with open(propagated_build_inputs, "r") as f:
-+            build_inputs = f.read().strip().split(" ")
-+            for build_input in build_inputs:
-+                find_packages(Path(build_input), site_packages_path)
- 
- 
-+find_packages(out_path, site_packages_path)
-+
- for name, duplicates in packages.items():
-     if len(duplicates) > 1:
-         do_abort = True
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284068
+base-commit: be99314e4db4f40885ee8e2df63c41801aad8146

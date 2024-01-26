@@ -1,58 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.huum: 0.7.9 -> 0.7.10
-Date: Fri, 26 Jan 2024 10:06:16 +0000
-Message-ID: <283961.patch.c3c774f739d6@nixpkgs.nixlore.dev>
-In-Reply-To: <283961@nixpkgs.nixlore.dev>
-References: <283961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 10:07:07 +0000
+Message-ID: <283768.rc1467450101@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467375281@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467375281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283961/commits/c3c774f739d6e64ccac7ddfda6d06913dbce10b0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467450101
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frwickst/pyhuum/compare/refs/tags/0.7.9...0.7.10
+> diff --git a/nixos/modules/services/networking/netmaker/netmaker.nix b/nixos/modules/services/networking/netmaker/netmaker.nix
+> @@ -0,0 +1,625 @@
+> [...]
+> +          acl =
+> +            if !cfg.mqtt.acl.restricted then [
+> +              "readwrite #"
+> +            ] else [
+> +              # search for `client.Subscribe` in:
+> +              # - https://github.com/gravitl/netmaker
+> +              # - https://github.com/gravitl/netclient
+> +              # https://github.com/gravitl/netclient
 
-Changelog: https://github.com/frwickst/pyhuum/releases/tag/0.7.10
----
- pkgs/development/python-modules/huum/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/huum/default.nix b/pkgs/development/python-modules/huum/default.nix
-index 72f65940a5e3..42a44a04a9eb 100644
---- a/pkgs/development/python-modules/huum/default.nix
-+++ b/pkgs/development/python-modules/huum/default.nix
-@@ -4,7 +4,6 @@
- , fetchFromGitHub
- , mashumaro
- , poetry-core
--, pydantic
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -12,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "huum";
--  version = "0.7.9";
-+  version = "0.7.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -21,7 +20,7 @@ buildPythonPackage rec {
-     owner = "frwickst";
-     repo = "pyhuum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wIroT1eMO9VXsPWQkpSBEVN/nR4pg2/Eo4ms81qMaew=";
-+    hash = "sha256-INW6d/Zc5UZZOgN6wW+Xbm/wH1K/V6bviu3mID1R+BY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -48,6 +47,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/frwickst/pyhuum/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
--    broken = versionAtLeast pydantic.version "2";
-   };
- }
+ok, that make sense

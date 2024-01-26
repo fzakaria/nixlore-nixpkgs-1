@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/76] Merge staging-next-23.11 into staging-23.11
-Date: Fri, 26 Jan 2024 16:19:09 +0000
-Message-ID: <284049.patch.005ea445e838@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/76] pipewire: 1.0.0 -> 1.0.1
+Date: Fri, 26 Jan 2024 16:19:10 +0000
+Message-ID: <284049.patch.e497ab9708a4@nixpkgs.nixlore.dev>
 In-Reply-To: <284049@nixpkgs.nixlore.dev>
 References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/005ea445e838456e2d2f9cf3a80384fe2643b3bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/e497ab9708a492dfdffb7fd0e266a1a4b9d9b926
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 005ea445e838456e2d2f9cf3a80384fe2643b3bb is a merge and has no patch of its own.]
+(cherry picked from commit 182459799640e0ac73d2d98eceb779c585ad3192)
+---
+ pkgs/development/libraries/pipewire/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index fa5cb97b214f..0d1e3b03a09a 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -81,7 +81,7 @@ let
+ 
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "1.0.0";
++    version = "1.0.1";
+ 
+     outputs = [
+       "out"
+@@ -97,7 +97,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-mfnMluxJAxDbB6JlIM6HJ0zg7e1q3ia3uFbht6zeHCk=";
++      sha256 = "sha256-rvf0sZRgDDLcqroLg7hcMUqXD/4JT+3lBRX6/m+3Ry8=";
+     };
+ 
+     patches = [

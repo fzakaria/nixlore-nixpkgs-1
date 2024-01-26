@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
-Date: Fri, 26 Jan 2024 09:31:14 +0000
-Message-ID: <283701.rc1467412567@nixpkgs.nixlore.dev>
-In-Reply-To: <283701.rc1466001980@nixpkgs.nixlore.dev>
-References: <283701@nixpkgs.nixlore.dev> <283701.rc1466001980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 09:33:36 +0000
+Message-ID: <283768.rc1467415489@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467364694@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467364694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#discussion_r1467412567
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467415489
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/insomnium/default.nix b/pkgs/development/web/insomnium/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  appname = "Insomnium";
-> +  name = "${appname}.Core-${version}";
-> +  meta = with lib; {
-> +    description =
-> +      "Fast local API testing tool that is privacy-focused and 100% local";
-> +    homepage = "https://github.com/ArchGPT/insomnium";
-> +    license = licenses.mit;
-> +    maintainers = [ "nephalemsec" ];
+> diff --git a/nixos/modules/services/networking/netmaker/netmaker.nix b/nixos/modules/services/networking/netmaker/netmaker.nix
 
-It would be great if you could also keep this package up to date, when a new version is available upstream, though.
+Please keep in mind I'm not nixos expert. Just the use of multiple services inside one like this seems like not practice.

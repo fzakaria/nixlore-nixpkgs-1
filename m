@@ -1,54 +1,79 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python311Packages.niworkflows: init at 1.10.0
-Date: Fri, 26 Jan 2024 21:12:13 +0000
-Message-ID: <284103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.svgutils: init at 0.3.4
+Date: Fri, 26 Jan 2024 21:12:14 +0000
+Message-ID: <284103.patch.d061a3c15449@nixpkgs.nixlore.dev>
+In-Reply-To: <284103@nixpkgs.nixlore.dev>
+References: <284103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284103/commits/d061a3c15449d72fa5219ed6e5379e3a0abc77b0
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python311Packages.templateflow: init at 23.1.0
-python311Packages.nipreps-version: init at 1.0.4
-python311Packages.svgutils: init at 0.3.4
-
-
-## Description of changes
-
-Init `niworkflows`, a package for templating neuroimaging workflows using Jinja2 and Nipype, and its dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/svgutils/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/svgutils/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284103
-base-commit: d9de6dd272bde241a1f2b97a351380462a4b9da5
+diff --git a/pkgs/development/python-modules/svgutils/default.nix b/pkgs/development/python-modules/svgutils/default.nix
+new file mode 100644
+index 000000000000..ea2c7c547e43
+--- /dev/null
++++ b/pkgs/development/python-modules/svgutils/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, lxml
++, matplotlib
++, pytestCheckHook
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "svgutils";
++  version = "0.3.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "btel";
++    repo = "svg_utils";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ITvZx+3HMbTyaRmCb7tR0LKqCxGjqDdV9/2taziUD0c=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  propagatedBuildInputs = [
++    lxml
++    matplotlib
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook nose ];
++
++  pythonImportsCheck = [ "svgutils" ];
++
++  meta = with lib; {
++    description = "Python tools to create and manipulate SVG files";
++    homepage = "https://github.com/btel/svg_utils";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bcdarwin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e48f85ef1392..76b62ff373c4 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14002,6 +14002,8 @@ self: super: with self; {
+ 
+   svgelements = callPackage ../development/python-modules/svgelements { };
+ 
++  svgutils = callPackage ../development/python-modules/svgutils { };
++
+   svgwrite = callPackage ../development/python-modules/svgwrite { };
+ 
+   sv-ttk = callPackage ../development/python-modules/sv-ttk { };

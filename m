@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Coq 8.19.0
-Date: Fri, 26 Jan 2024 18:35:30 +0000
-Message-ID: <284024.merged.1706294130@nixpkgs.nixlore.dev>
-In-Reply-To: <284024@nixpkgs.nixlore.dev>
-References: <284024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fit-trackee: 0.7.22 -> 0.7.29
+Date: Fri, 26 Jan 2024 18:53:57 +0000
+Message-ID: <284053.r1846359738@nixpkgs.nixlore.dev>
+In-Reply-To: <284053@nixpkgs.nixlore.dev>
+References: <284053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284024
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284053#pullrequestreview-1846359738
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 145b42985179dbbd4827c898de5c67ae95fcc1c1.
+There is an added dependency `flask-sqlalchemy`.

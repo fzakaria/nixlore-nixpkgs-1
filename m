@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Topgrade_13.0.0_=E2=86=92_14.0.1?=
-Date: Fri, 26 Jan 2024 14:30:56 +0000
-Message-ID: <283959.c1912159354@nixpkgs.nixlore.dev>
-In-Reply-To: <283959@nixpkgs.nixlore.dev>
-References: <283959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv: 4.0.0 -> 5.0.1
+Date: Fri, 26 Jan 2024 14:35:27 +0000
+Message-ID: <284002.c1912166170@nixpkgs.nixlore.dev>
+In-Reply-To: <284002@nixpkgs.nixlore.dev>
+References: <284002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283959#issuecomment-1912159354
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284002#issuecomment-1912166170
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please search PRs before opening a new issue #283213
+@kirillrdy Hope this works

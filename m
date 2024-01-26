@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.geometric: 1.0.1 -> 1.0.2
-Date: Fri, 26 Jan 2024 09:28:37 +0000
-Message-ID: <283897.merged.1706261317@nixpkgs.nixlore.dev>
-In-Reply-To: <283897@nixpkgs.nixlore.dev>
-References: <283897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 09:29:52 +0000
+Message-ID: <283768.c1911739747@nixpkgs.nixlore.dev>
+In-Reply-To: <283768@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283897
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#issuecomment-1911739747
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e49dc530ba25ba507f0ded60c8f29cbc1e2570a9.
+> @nazarewk also keep in mind that there's open issue with netclient dns feature not working properly #260817
+
+Yeah, ~this one~ latest version of Netmaker was moved back to using CoreDNS afaik, I did not get to the part of testing it. I just know CoreDNS itself returns proper result (using `dig XX @IP`)

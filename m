@@ -1,23 +1,23 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faustPhysicalModeling: 2.69.3 -> 2.70.3
-Date: Fri, 26 Jan 2024 20:54:32 +0000
-Message-ID: <281887.r1846534458@nixpkgs.nixlore.dev>
-In-Reply-To: <281887@nixpkgs.nixlore.dev>
-References: <281887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Fri, 26 Jan 2024 22:51:03 +0000
+Message-ID: <281805.rc1468218424@nixpkgs.nixlore.dev>
+In-Reply-To: <281805.patch.cd1d4f62bc53@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev> <281805.patch.cd1d4f62bc53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281887#pullrequestreview-1846534458
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#discussion_r1468218424
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/do/dopewars/package.nix b/pkgs/by-name/do/dopewars/package.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchFromGitHub, pkg-config, gtk3, autoconf, automake, ncurses, curl }:
 
-Result of `nixpkgs-review pr 281887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- faustPhysicalModeling
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+```suggestion
+{ lib, stdenv, fetchFromGitHub, makeWrapper,
+  autoconf, automake, curl, ncurses, gtk3, pkg-config,
+  scoreDirectory ? "$HOME/.local/share" }:
+```

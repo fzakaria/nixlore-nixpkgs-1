@@ -1,22 +1,17 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "exi" <exi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Fri, 26 Jan 2024 20:52:53 +0000
-Message-ID: <283874.c1912681690@nixpkgs.nixlore.dev>
-In-Reply-To: <283874@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/utils: fix stack overflow in genJqReplacementSnippet
+Date: Fri, 26 Jan 2024 20:57:17 +0000
+Message-ID: <284027.c1912686150@nixpkgs.nixlore.dev>
+In-Reply-To: <284027@nixpkgs.nixlore.dev>
+References: <284027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#issuecomment-1912681690
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284027#issuecomment-1912686150
+X-GitHub-Login: exi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr responding here instead of in each conversation for now.
+Do you have any before/after example of something that was broken and that is now fixes with this?
 
-Will be updating my commit with your suggestions. 👍🏻 
-
-> Also, would you be interested in adding darwin support for tor-browser as well?
-> These days the package is very similar (it used to be quite different).
-
-Once I get this PR in a suitable state, I'd be happy to do the same thing for Tor Browser! But will only do that _after_ I can mentally be done with this PR. :smile:
+Not saying i'm against the change. Just have no feel for what the actual problem is.

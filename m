@@ -1,15 +1,32 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "etrigan63" <etrigan63@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Fri, 26 Jan 2024 02:38:46 +0000
-Message-ID: <283777.c1911318898@nixpkgs.nixlore.dev>
-In-Reply-To: <283777@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev>
+Subject: Package request: Expandrive
+Date: Fri, 26 Jan 2024 02:40:19 +0000
+Message-ID: <283907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#issuecomment-1911318898
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283907
+X-GitHub-Login: etrigan63
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Madouura would you have an opportunity to test this to make sure nothing breaks on the ROCm side as a result of these changes? Bonus points if the test executables also work!
+**Project description**
+
+**Metadata**
+
+* homepage URL: https://expandrive.com
+* source URL: https://github.com/expandrive
+* license: commercial
+* platforms: linux, mac, windows
+
+This a commercial software that provides RPMs, DEBs and AppImages. The AUR has a build package and I was hoping for a `nixpkg` because "NixOS makes simple things complicated."™
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/283907

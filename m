@@ -1,27 +1,30 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Fri, 26 Jan 2024 00:05:58 +0000
-Message-ID: <283777.rc1467095407@nixpkgs.nixlore.dev>
-In-Reply-To: <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev> <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.0
+Date: Fri, 26 Jan 2024 00:06:30 +0000
+Message-ID: <283567.rc1467095627@nixpkgs.nixlore.dev>
+In-Reply-To: <283567.patch.52327353a034@nixpkgs.nixlore.dev>
+References: <283567@nixpkgs.nixlore.dev> <283567.patch.52327353a034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1467095407
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283567#discussion_r1467095627
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-> @@ -129,30 +145,49 @@ stdenv.mkDerivation {
+> diff --git a/pkgs/by-name/sp/spacedrive/package.nix b/pkgs/by-name/sp/spacedrive/package.nix
+> @@ -69,9 +69,9 @@ else appimageTools.wrapType2 {
 > [...]
-> -    "-DCMAKE_CXX_COMPILER=${rocmPackages.clr}/bin/hipcc"
-> -  ] ++ lists.optionals (cudaPackages.cudaAtLeast "12.0.0") [
-> -    (lib.cmakeBool "USE_FORTRAN" false)
-> -  ];
-> -
-> -  buildFlags = [
-> -    "magma"
-> -    "magma_sparse"
+>  
+>        # Install .desktop files
+> -      install -Dm444 ${appimageContents}/spacedrive.desktop -t $out/share/applications
+> +      install -Dm444 ${appimageContents}/com.spacedrive.desktop -t $out/share/applications
+>        install -Dm444 ${appimageContents}/spacedrive.png -t $out/share/pixmaps
+> -      substituteInPlace $out/share/applications/spacedrive.desktop \
+> +      substituteInPlace $out/share/applications/com.spacedrive.desktop \
+>          --replace 'Exec=AppRun --no-sandbox %U' 'Exec=spacedrive'
 
-What is the successor (if any) to setting `buildFlags`? IS this just a no-op currently?
+```
+$ cat results/spacedrive/share/applications/com.spacedrive.desktop | grep ^Exec
+Exec=usr/bin/spacedrive
+```

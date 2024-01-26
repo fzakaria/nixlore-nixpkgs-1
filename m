@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pinecone-client: 2.2.5 -> 3.0.2
-Date: Fri, 26 Jan 2024 17:39:09 +0000
-Message-ID: <284066.patch.5734f2e486b0@nixpkgs.nixlore.dev>
-In-Reply-To: <284066@nixpkgs.nixlore.dev>
-References: <284066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python/catch_conflicts: scan $out, not sys.path
+Date: Fri, 26 Jan 2024 17:47:02 +0000
+Message-ID: <284067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284066/commits/5734f2e486b0f7ec3a57112d7035d19e259faeea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284067
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pinecone-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pinecone-client/default.nix b/pkgs/development/python-modules/pinecone-client/default.nix
-index 625779d17fe1..2715e1748051 100644
---- a/pkgs/development/python-modules/pinecone-client/default.nix
-+++ b/pkgs/development/python-modules/pinecone-client/default.nix
-@@ -16,13 +16,13 @@
- }:
- buildPythonPackage rec {
-   pname = "pinecone-client";
--  version = "2.2.5";
-+  version = "3.0.2";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pinecone_client";
-     inherit version;
--    hash = "sha256-F2mWUpFMn2ipopa3UjvzrmNZsHtdRrUwfkuHbDYBElo=";
-+    hash = "sha256-+aCDAzPuzhB7TvERneI9rWphv/q38jjmGEFtUcRtKcg=";
-   };
- 
-   nativeBuildInputs = [
+This changes the non-legacy version of pythonCatchConflictsHook to recursively scan the output of the target derivation  as well as its propagatedBuildInputs for duplicate dependencies.
+
+Previously, we did scan sys.path but that did turn out to be problematic as it produced false positives i.e. when build-time dependencies of hooks - such as setuptools in pythonCatchConflictsHook itself - where mistakenly flagged as duplicates; even though the are not included in the outputs of the target dervation.
+
+As all python runtime-dependencies are currently passed via propagatedBuildInputs in nixpkgs, scanning that plus site-packages seems sufficient to catch all conflicts that matter at runtime and less likely to produce false positives.
+
+---
+
+## Status
+
+DRAFT for discussion about a fix of https://github.com/NixOS/nixpkgs/issues/283695,
+Please read the issue description for context.
+
+Checked basic functionality on master, but needs further testing before I feel comfortable with a merge and the legacyHook in catch_conflicts_py2.py needs to be migrated as well, if it's still needed.
+
+targets python-updates as quite a few rebuilds would be expected for hook change.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284067
+base-commit: 6544d7a7eb3d8914160cb51c82af870baaa6d049

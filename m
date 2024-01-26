@@ -1,32 +1,27 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-fuzz: use hash instead of sha256
-Date: Fri, 26 Jan 2024 02:58:43 +0000
-Message-ID: <283909.patch.0f51210defe4@nixpkgs.nixlore.dev>
-In-Reply-To: <283909@nixpkgs.nixlore.dev>
-References: <283909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] magma: general fixups
+Date: Fri, 26 Jan 2024 03:03:43 +0000
+Message-ID: <283777.rc1467181997@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.rc1467095969@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.rc1467095969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283909/commits/0f51210defe4e6c0f56f9fe52737ca04507cd208
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1467181997
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: kirillrdy <kirillrdy@gmail.com>
----
- pkgs/development/tools/rust/cargo-fuzz/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -129,30 +145,49 @@ stdenv.mkDerivation {
+> [...]
+> -    "magma_sparse"
+> +    (strings.cmakeFeature "CMAKE_C_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+> +    (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+>    ];
+>  
+> +  # Magma doesn't have a test suite we can easily run, just loose executables.
+> +  # NOTE: The python script `run_tests.py` requires you to be in the same directory as the test
+> +  # executables. That means `cd`'ing into `$test/bin/` before running it.
 
-diff --git a/pkgs/development/tools/rust/cargo-fuzz/default.nix b/pkgs/development/tools/rust/cargo-fuzz/default.nix
-index ff835ed6391b..12fae7b15c38 100644
---- a/pkgs/development/tools/rust/cargo-fuzz/default.nix
-+++ b/pkgs/development/tools/rust/cargo-fuzz/default.nix
-@@ -8,7 +8,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-fuzz";
-     repo = "cargo-fuzz";
-     rev = version;
--    sha256 = "sha256-+k1kHiHRQER/8JTOeQdxcbsfMvS6eC74Wkd9IlLldok=";
-+    hash = "sha256-+k1kHiHRQER/8JTOeQdxcbsfMvS6eC74Wkd9IlLldok=";
-   };
- 
-   cargoHash = "sha256-N3niTnSSIfOVOGhcHHgTbLnpYNmM4bow7qX539P+kHQ=";
+Gotcha gotcha, ok thanks for helping explain!

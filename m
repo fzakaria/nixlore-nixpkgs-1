@@ -1,26 +1,53 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Connor Baker" <connor.baker@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/76] staging-next-23.11 iteration 3 - 2024-01-26
-Date: Fri, 26 Jan 2024 16:18:51 +0000
-Message-ID: <284049@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/76] auto-patchelf: add support for __structuredAttrs
+Date: Fri, 26 Jan 2024 16:18:52 +0000
+Message-ID: <284049.patch.82fda1612871@nixpkgs.nixlore.dev>
+In-Reply-To: <284049@nixpkgs.nixlore.dev>
+References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/82fda1612871f23341857e31a8000fca48174483
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.11 PR: https://github.com/NixOS/nixpkgs/pull/279139
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
+(cherry picked from commit 9faad7fb0b2a3a20aa0632573e78af02ff928f29)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/284049
-base-commit: da618043f6978f9ca7260d8518248a5092d162e8
+ pkgs/build-support/setup-hooks/auto-patchelf.sh | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.sh b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+index 371389df427b..6930fcec9d1d 100644
+--- a/pkgs/build-support/setup-hooks/auto-patchelf.sh
++++ b/pkgs/build-support/setup-hooks/auto-patchelf.sh
+@@ -53,7 +53,18 @@ autoPatchelf() {
+         esac
+     done
+ 
+-    readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
++    if [ -n "$__structuredAttrs" ]; then
++        local ignoreMissingDepsArray=( "${autoPatchelfIgnoreMissingDeps[@]}" )
++        local appendRunpathsArray=( "${appendRunpaths[@]}" )
++        local runtimeDependenciesArray=( "${runtimeDependencies[@]}" )
++        local patchelfFlagsArray=( "${patchelfFlags[@]}" )
++    else
++        readarray -td' ' ignoreMissingDepsArray < <(echo -n "$autoPatchelfIgnoreMissingDeps")
++        local appendRunpathsArray=($appendRunpaths)
++        local runtimeDependenciesArray=($runtimeDependencies)
++        local patchelfFlagsArray=($patchelfFlags)
++    fi
++
+     if [ "$autoPatchelfIgnoreMissingDeps" == "1" ]; then
+         echo "autoPatchelf: WARNING: setting 'autoPatchelfIgnoreMissingDeps" \
+              "= true;' is deprecated and will be removed in a future release." \
+@@ -61,9 +72,6 @@ autoPatchelf() {
+         ignoreMissingDepsArray=( "*" )
+     fi
+ 
+-    local appendRunpathsArray=($appendRunpaths)
+-    local runtimeDependenciesArray=($runtimeDependencies)
+-    local patchelfFlagsArray=($patchelfFlags)
+     @pythonInterpreter@ @autoPatchelfScript@                            \
+         ${norecurse:+--no-recurse}                                      \
+         --ignore-missing "${ignoreMissingDepsArray[@]}"                 \

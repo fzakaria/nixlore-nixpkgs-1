@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
-Date: Fri, 26 Jan 2024 09:58:38 +0000
-Message-ID: <283956.c1911778064@nixpkgs.nixlore.dev>
-In-Reply-To: <283956@nixpkgs.nixlore.dev>
-References: <283956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 09:58:56 +0000
+Message-ID: <283768.rc1467441246@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467348960@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467348960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956#issuecomment-1911778064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467441246
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283956` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ne/netmaker/package.nix b/pkgs/by-name/ne/netmaker/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "netmaker";
+> +
+> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch=develop" ]; };
+> +  version = "unstable-2024-01-24";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nazarewk";
 
-  1 package built:
-
-- abseil-cpp_202401
+yeah, this is the idea

@@ -1,19 +1,19 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.timedesc: init at 2.0.0
-Date: Fri, 26 Jan 2024 22:44:05 +0000
-Message-ID: <284030.r1846685602@nixpkgs.nixlore.dev>
-In-Reply-To: <284030@nixpkgs.nixlore.dev>
-References: <284030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: set LimitNOFILE
+Date: Fri, 26 Jan 2024 22:44:49 +0000
+Message-ID: <283981.r1846686186@nixpkgs.nixlore.dev>
+In-Reply-To: <283981@nixpkgs.nixlore.dev>
+References: <283981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284030#pullrequestreview-1846685602
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283981#pullrequestreview-1846686186
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Helps me build my package. Much appreciated!
+I've recently ran into the same issue and fixed it by setting NOFile to 1048576 but the number shouldn't really matter.
 
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

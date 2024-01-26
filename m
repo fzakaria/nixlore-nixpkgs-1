@@ -1,48 +1,199 @@
-From: "yliceee" <yliceee@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Fri, 26 Jan 2024 19:38:17 +0000
-Message-ID: <284085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thorium-browser: init at 120.0.6099.235
+Date: Fri, 26 Jan 2024 19:38:18 +0000
+Message-ID: <284085.patch.ea8378fb8e5c@nixpkgs.nixlore.dev>
+In-Reply-To: <284085@nixpkgs.nixlore.dev>
+References: <284085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085/commits/ea8378fb8e5c5989b9d0980d89bc978ae6db2d87
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Adding [thorium browser](https://github.com/Alex313031/thorium). Closes #184823. Built off of #261718.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: rgri
 ---
+ pkgs/by-name/th/thorium-browser/package.nix | 173 ++++++++++++++++++++
+ 1 file changed, 173 insertions(+)
+ create mode 100644 pkgs/by-name/th/thorium-browser/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284085
-base-commit: e256f39bec8e01808c0a3e411d961cbced3f4e09
+diff --git a/pkgs/by-name/th/thorium-browser/package.nix b/pkgs/by-name/th/thorium-browser/package.nix
+new file mode 100644
+index 000000000000..15d3d687ce57
+--- /dev/null
++++ b/pkgs/by-name/th/thorium-browser/package.nix
+@@ -0,0 +1,173 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++  dpkg,
++  wrapGAppsHook,
++  alsa-lib,
++  at-spi2-atk,
++  at-spi2-core,
++  cairo,
++  cups,
++  curl,
++  dbus,
++  expat,
++  ffmpeg,
++  fontconfig,
++  freetype,
++  glib,
++  glibc,
++  gtk3,
++  gtk4,
++  libcanberra,
++  liberation_ttf,
++  libexif,
++  libglvnd,
++  libkrb5,
++  libnotify,
++  libpulseaudio,
++  libu2f-host,
++  libva,
++  libxkbcommon,
++  mesa,
++  nspr,
++  nss,
++  pango,
++  pciutils,
++  pipewire,
++  qt6,
++  speechd,
++  systemd,
++  udev,
++  _7zz,
++  vaapiVdpau,
++  vulkan-loader,
++  wayland,
++  wget,
++  xdg-utils,
++  xfce,
++  xorg,
++}:
++stdenv.mkDerivation rec {
++  pname = "thorium-browser";
++  version = "120.0.6099.235";
++
++  src = fetchurl {
++    url = "https://github.com/Alex313031/thorium/releases/download/M${version}/thorium-browser_${version}_amd64.deb";
++    hash = "sha256-UQqYXlkjXuZ3Vkcie0SNp4AMnBjemavW2G7dKGTxVAc=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    wrapGAppsHook
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    stdenv.cc.cc.lib
++    alsa-lib
++    at-spi2-atk
++    at-spi2-core
++    cairo
++    cups
++    curl
++    dbus
++    expat
++    ffmpeg
++    fontconfig
++    freetype
++    glib
++    glibc
++    gtk3
++    gtk4
++    libcanberra
++    liberation_ttf
++    libexif
++    libglvnd
++    libkrb5
++    libnotify
++    libpulseaudio
++    libu2f-host
++    libva
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    qt6.qtbase
++    pango
++    pciutils
++    pipewire
++    speechd
++    udev
++    _7zz
++    vaapiVdpau
++    vulkan-loader
++    wayland
++    wget
++    xdg-utils
++    xfce.exo
++    xorg.libxcb
++    xorg.libX11
++    xorg.libXcursor
++    xorg.libXcomposite
++    xorg.libXdamage
++    xorg.libXext
++    xorg.libXfixes
++    xorg.libXi
++    xorg.libXrandr
++    xorg.libXrender
++    xorg.libXtst
++    xorg.libXxf86vm
++  ];
++
++  # Needed to make the process get past zygote_linux fork()'ing
++  runtimeDependencies = [
++    systemd
++  ];
++
++  autoPatchelfIgnoreMissingDeps = [
++    "libQt5Widgets.so.5"
++    "libQt5Gui.so.5"
++    "libQt5Core.so.5"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out
++    cp -vr usr/* $out
++    cp -vr etc $out
++    cp -vr opt $out
++    ln -sf $out/opt/chromium.org/thorium/thorium-browser $out/bin/thorium-browser
++    substituteInPlace $out/share/applications/thorium-shell.desktop \
++      --replace /usr/bin $out/bin \
++      --replace /opt $out/opt
++    substituteInPlace $out/share/applications/thorium-browser.desktop \
++      --replace /usr/bin $out/bin \
++      --replace StartupWMClass=thorium StartupWMClass=thorium-browser \
++      --replace Icon=thorium-browser Icon=$out/opt/chromium.org/thorium/product_logo_256.png
++    addAutoPatchelfSearchPath $out/chromium.org/thorium
++    addAutoPatchelfSearchPath $out/chromium.org/thorium/lib
++    substituteInPlace $out/opt/chromium.org/thorium/thorium-browser \
++      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${lib.makeLibraryPath buildInputs}:$out/chromium.org/thorium:$out/chromium.org/thorium/lib"
++    makeWrapper "$out/opt/chromium.org/thorium/thorium-browser" "$out/bin/thorium-browser" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++    runHook postInstall
++  '';
++
++  postPatchMkspecs = ''
++    substituteInPlace $out/bin/..thorium-shell-wrapped-wrapped \
++      --replace /opt $out/opt
++  '';
++
++  meta = with lib; {
++    description = "Compiler-optimized Chromium fork";
++    homepage = "https://thorium.rocks";
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    maintainers = with maintainers; [ rgri ];
++    license = licenses.bsd3;
++    platforms = ["x86_64-linux"];
++    mainProgram = "thorium-browser";
++  };
++}

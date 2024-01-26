@@ -1,28 +1,23 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raspberrypi-wireless-firmware, raspberrypi-firmware, linux-rpi: sync to Raspberry Pi OS Bookworm release
-Date: Fri, 26 Jan 2024 10:42:50 +0000
-Message-ID: <268280.c1911839809@nixpkgs.nixlore.dev>
-In-Reply-To: <268280@nixpkgs.nixlore.dev>
-References: <268280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: add aarch64-darwin target
+Date: Fri, 26 Jan 2024 12:40:20 +0000
+Message-ID: <268249.c1912009404@nixpkgs.nixlore.dev>
+In-Reply-To: <268249@nixpkgs.nixlore.dev>
+References: <268249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280#issuecomment-1911839809
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268249#issuecomment-1912009404
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right... `module_pci_driver()` is a macro defined in `linux/pci.h`, so somehow that macro is not defined in the build. I think this is related to the fact that this warning appears:
+hi, so I just released ( was reviewing one of PRs) that there are 3 PRs releated to adding logseq darwin 
 
-```
-WARNING: unmet direct dependencies detected for MFD_RP1
-  Depends on [n]: HAS_IOMEM [=y] && PCI [=n]
-  Selected by [m]:
-  - DRM_RP1_DSI [=m] && HAS_IOMEM [=y] && DRM [=m]
-  - DRM_RP1_DPI [=m] && HAS_IOMEM [=y] && DRM [=m]
-  - DRM_RP1_VEC [=m] && HAS_IOMEM [=y] && DRM [=m]
-```
+https://github.com/NixOS/nixpkgs/pull/268249
+https://github.com/NixOS/nixpkgs/pull/248090
+https://github.com/NixOS/nixpkgs/pull/191091
 
-For context, RP1 is a new chipset introduced in Raspberry Pi 5 and is connected via PCI Express bus. Given that Raspberry Pi 3 doesn't even have a PCI Express bus, I think `MFD_RP1` shouldn't be enabled at all.
+can I ask you to collaborate on a new PR ? feel free to reach out for help
 
-Will investigate.
+looking forward on getting this merged !

@@ -1,25 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faustlive: unpin llvm, update build, fix crash
-Date: Fri, 26 Jan 2024 00:06:44 +0000
-Message-ID: <283824.r1844898908@nixpkgs.nixlore.dev>
-In-Reply-To: <283824@nixpkgs.nixlore.dev>
-References: <283824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] magma: general fixups
+Date: Fri, 26 Jan 2024 00:07:18 +0000
+Message-ID: <283777.rc1467095969@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283824#pullrequestreview-1844898908
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1467095969
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -129,30 +145,49 @@ stdenv.mkDerivation {
+> [...]
+> -    "magma_sparse"
+> +    (strings.cmakeFeature "CMAKE_C_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+> +    (strings.cmakeFeature "CMAKE_CXX_COMPILER" "${rocmPackages.clr}/bin/hipcc")
+>    ];
+>  
+> +  # Magma doesn't have a test suite we can easily run, just loose executables.
+> +  # NOTE: The python script `run_tests.py` requires you to be in the same directory as the test
+> +  # executables. That means `cd`'ing into `$test/bin/` before running it.
 
-Thanks!
-
-Result of `nixpkgs-review pr 283824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- faustlive
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+Couldn't we just cd into the directory before running it? Perhaps I'm missing something?

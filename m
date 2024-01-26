@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.6.3 -> 2.7.0
-Date: Fri, 26 Jan 2024 21:25:39 +0000
-Message-ID: <283938.merged.1706304339@nixpkgs.nixlore.dev>
-In-Reply-To: <283938@nixpkgs.nixlore.dev>
-References: <283938@nixpkgs.nixlore.dev>
+Subject: Re: dhcpcd: fails to acquire an IPv4 address
+Date: Fri, 26 Jan 2024 21:34:48 +0000
+Message-ID: <283628.c1912726472@nixpkgs.nixlore.dev>
+In-Reply-To: <283628@nixpkgs.nixlore.dev>
+References: <283628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283938
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283628#issuecomment-1912726472
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cce644b93d7e446cf18781cd455f08777610846c.
+Turned out, the issue I have originally referred was unrelated -- filed a new one: https://github.com/NetworkConfiguration/dhcpcd/issues/291

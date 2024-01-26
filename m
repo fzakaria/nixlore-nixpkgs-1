@@ -1,15 +1,15 @@
-From: "haraldh" <haraldh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
-Date: Fri, 26 Jan 2024 12:44:31 +0000
-Message-ID: <283783.c1912014578@nixpkgs.nixlore.dev>
-In-Reply-To: <283783@nixpkgs.nixlore.dev>
-References: <283783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 12:45:02 +0000
+Message-ID: <283973.c1912015187@nixpkgs.nixlore.dev>
+In-Reply-To: <283973@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783#issuecomment-1912014578
-X-GitHub-Login: haraldh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#issuecomment-1912015187
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anbox still fails to build.. but due to C++ issues
+@ofborg test babashka clojure-lsp clj-kondo zprint jet cljfmt

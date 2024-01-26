@@ -1,58 +1,29 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys-synlig: fix compilation with Yosys 0.37
-Date: Fri, 26 Jan 2024 05:53:14 +0000
-Message-ID: <283925.patch.4fba3d0fa50b@nixpkgs.nixlore.dev>
-In-Reply-To: <283925@nixpkgs.nixlore.dev>
-References: <283925@nixpkgs.nixlore.dev>
+Subject: Build failure: bcachefs-tools fails to cross-compile
+Date: Fri, 26 Jan 2024 06:05:17 +0000
+Message-ID: <283926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283925/commits/4fba3d0fa50b5f04100ec29ca97b740d902d2e93
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283926
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discussed in
-https://github.com/NixOS/nixpkgs/pull/281384
+This is `nixos-unstable`.  612f97239e2cc474c13c9dafa0df378058c5ad8d
 
-This is filed as upstream issue
-https://github.com/chipsalliance/synlig/issues/2299
+Trying to build bcachefs-tools` for an aarch64-linux from x86_64-linux produces:
 
-... and addressed in this pull request
-https://github.com/chipsalliance/synlig/pull/2300
+```
+bcachefs-tools-aarch64-unknown-linux-gnu>    Compiling log v0.4.20
+bcachefs-tools-aarch64-unknown-linux-gnu>     [AR]     libbcachefs.a
+bcachefs-tools-aarch64-unknown-linux-gnu> /nix/store/9vafkkic27k7m4934fpawl6yip3a6k4h-bash-5.2-p21/bin/bash: line 1: ar: command not found
+bcachefs-tools-aarch64-unknown-linux-gnu> make: *** [Makefile:188: libbcachefs.a] Error 127
+bcachefs-tools-aarch64-unknown-linux-gnu> make: *** Waiting for unfinished jobs....
+bcachefs-tools-aarch64-unknown-linux-gnu>    Compiling regex v1.10.2
+```
 
-Patched into this nix package.
+I think `ar` comes from binutils. Adding binutils to nativeBuildInputs wasn't enough to fix it.
 
-Co-authored-by: Luflosi <luflosi@luflosi.de>
 ---
- pkgs/development/compilers/yosys/plugins/synlig.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/development/compilers/yosys/plugins/synlig.nix b/pkgs/development/compilers/yosys/plugins/synlig.nix
-index f6232c1a9dfa..665421af21f3 100644
---- a/pkgs/development/compilers/yosys/plugins/synlig.nix
-+++ b/pkgs/development/compilers/yosys/plugins/synlig.nix
-@@ -1,6 +1,7 @@
- { stdenv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , pkg-config
- , antlr4
- , capnproto
-@@ -29,6 +30,15 @@ stdenv.mkDerivation (finalAttrs: {
-     fetchSubmodules = false;  # we use all dependencies from nix
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # Fixes https://github.com/chipsalliance/synlig/issues/2299
-+      name = "make-compile-for-yosys-0.37.patch";
-+      url = "https://github.com/chipsalliance/synlig/commit/3dd46d4769c20b6dd1163310f8e56560b351a211.patch";
-+      hash = "sha256-OP/2HA/Ukt6o5aKgoBk19P6T/33btU/x6VnoIVXct1g=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/283926

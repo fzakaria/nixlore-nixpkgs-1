@@ -1,15 +1,15 @@
-From: "traxys" <traxys@users.noreply.github.com>
+From: "haraldh" <haraldh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dramatiq: 1.15.0 -> 1.16.0
-Date: Fri, 26 Jan 2024 13:45:00 +0000
-Message-ID: <283882.c1912092435@nixpkgs.nixlore.dev>
-In-Reply-To: <283882@nixpkgs.nixlore.dev>
-References: <283882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
+Date: Fri, 26 Jan 2024 13:45:03 +0000
+Message-ID: <283783.c1912092521@nixpkgs.nixlore.dev>
+In-Reply-To: <283783@nixpkgs.nixlore.dev>
+References: <283783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283882#issuecomment-1912092435
-X-GitHub-Login: traxys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783#issuecomment-1912092521
+X-GitHub-Login: haraldh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fit-trackee breakage seems unrelated
+@NickCao https://github.com/NLnetLabs/unbound/blob/352245160058e9419565f922d62ce01634280b9d/dnstap/dnstap.m4#L18-L42

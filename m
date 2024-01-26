@@ -1,57 +1,122 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cringify: 0.1.1 -> 0.2.0
-Date: Fri, 26 Jan 2024 14:41:04 +0000
-Message-ID: <284038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cringify: 0.1.1 -> 0.2.0
+Date: Fri, 26 Jan 2024 14:41:05 +0000
+Message-ID: <284038.patch.e03677455320@nixpkgs.nixlore.dev>
+In-Reply-To: <284038@nixpkgs.nixlore.dev>
+References: <284038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284038/commits/e036774553209d2d5d2c7e232fa19e5187da072b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/284017
-
-This PR updates the version of the `cringify` package.
-
-I added a test to check if the version-replacement went fine.
-
-I also moved the package to `pkgs/by-name`
-
-The package now requires `python3` to compile the library which is located in `$out/lib/libringify.so`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/cringify/package.nix | 41 ++++++++++++++++++++++++++++
+ pkgs/tools/text/cringify/default.nix | 34 -----------------------
+ pkgs/top-level/all-packages.nix      |  2 --
+ 3 files changed, 41 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/cr/cringify/package.nix
+ delete mode 100644 pkgs/tools/text/cringify/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284038
-base-commit: 087a544fb9b2b362315c8b60ac84470e63812afb
+diff --git a/pkgs/by-name/cr/cringify/package.nix b/pkgs/by-name/cr/cringify/package.nix
+new file mode 100644
+index 000000000000..f9e4bc2f9050
+--- /dev/null
++++ b/pkgs/by-name/cr/cringify/package.nix
+@@ -0,0 +1,41 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, python3
++, testers
++, cringify
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cringify";
++  version = "0.2.0";
++
++  src = fetchFromGitHub {
++    owner = "sansyrox";
++    repo = "cringify";
++    rev = "857c2620ac9f1f53139d3a599e55679a75e77053";
++    hash = "sha256-U0tKYFRZToMALSeItn9yia7Dl7omETDTkuRlWJ8EZEo=";
++  };
++
++  cargoHash = "sha256-OQXGn6m6VdSlxaCPRonjvEo/GOpsEiZkqL12UdoLu0Q=";
++
++  postPatch = ''
++    # Upstream doesn't set the version string itself
++    substituteInPlace src/main.rs --replace '0.0.1' ${version}
++  '';
++
++  nativeBuildInputs = [ python3 ];
++
++  # No tests are present in the repository
++  doCheck = false;
++
++  passthru.tests.version = testers.testVersion { package = cringify; };
++
++  meta = {
++    description = "Annoy your friends with the cringified text";
++    homepage = "https://github.com/sansyrox/cringify";
++    license = lib.licenses.mit;
++    mainProgram = "cringify";
++    maintainers = with lib.maintainers; [ tomasajt ];
++  };
++}
+diff --git a/pkgs/tools/text/cringify/default.nix b/pkgs/tools/text/cringify/default.nix
+deleted file mode 100644
+index 6230f6575c3f..000000000000
+--- a/pkgs/tools/text/cringify/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cringify";
+-  version = "0.1.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "sansyrox";
+-    repo = "cringify";
+-    rev = "dd753818f8dd4b343be9370d2c29a6be070ad791";
+-    hash = "sha256-6hSgOk9DzDfGtZX1vt6AQsKSLdPdqy2Mz3UtK6d2AuA=";
+-  };
+-
+-  cargoHash = "sha256-w6lqPyUCaXZBQ1EmMyj0sVnEHugMD6JugIIK0rEa19Y=";
+-
+-  postPatch = ''
+-    # Upstream forgot to update the version value
+-    substituteInPlace src/main.rs --replace '0.1.0' ${version}
+-  '';
+-
+-  # No tests are present in the repository
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Annoy your friends with the cringified text";
+-    homepage = "https://github.com/sansyrox/cringify";
+-    license = lib.licenses.mit;
+-    mainProgram = "cringify";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e481a780c3ce..2d9f865e40b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7285,8 +7285,6 @@ with pkgs;
+ 
+   createrepo_c = callPackage ../tools/package-management/createrepo_c { };
+ 
+-  cringify = callPackage ../tools/text/cringify { };
+-
+   cromfs = callPackage ../tools/archivers/cromfs { };
+ 
+   cron = callPackage ../tools/system/cron { };

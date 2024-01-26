@@ -1,59 +1,15 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] timg: 1.5.3 -> 1.6.0
-Date: Fri, 26 Jan 2024 01:54:56 +0000
-Message-ID: <283901.patch.af1f72b0fb09@nixpkgs.nixlore.dev>
-In-Reply-To: <283901@nixpkgs.nixlore.dev>
-References: <283901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jupyterlab: 4.0.10 -> 4.0.11
+Date: Fri, 26 Jan 2024 01:59:33 +0000
+Message-ID: <283764.merged.1706234373@nixpkgs.nixlore.dev>
+In-Reply-To: <283764@nixpkgs.nixlore.dev>
+References: <283764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283901/commits/af1f72b0fb09a603f35d7b2b50db53bf1047b38d
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283764
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://github.com/hzeller/timg/releases/tag/v1.6.0
----
- pkgs/tools/graphics/timg/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/graphics/timg/default.nix b/pkgs/tools/graphics/timg/default.nix
-index 2379e3c8188e..5811cbba25e1 100644
---- a/pkgs/tools/graphics/timg/default.nix
-+++ b/pkgs/tools/graphics/timg/default.nix
-@@ -8,6 +8,9 @@
- , libjpeg
- , libsixel
- , openslide
-+, poppler
-+, librsvg
-+, cairo
- , pkg-config
- , stb
- , qoi
-@@ -16,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "timg";
--  version = "1.5.3";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "hzeller";
-     repo = "timg";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-u52ipc3I57ldKXjmXqFuIXIYIrs5c9TSvgs1HfIu44U=";
-+    hash = "sha256-rTqToWgCPQeRYnMUmhPd/lJPX6L9PstFs1NczyecaB0=";
-   };
- 
-   buildInputs = [
-@@ -33,6 +36,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libjpeg
-     libsixel
-     openslide
-+    poppler
-+    librsvg
-+    cairo
-     qoi.dev
-     stb
-   ];
+Merged into master as 69ecb9f0aaac0fee820fe5123a386d81a4452375.

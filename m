@@ -1,26 +1,17 @@
-From: "samhug" <samhug@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] nixos/cosmic: init; nixos/cosmic-greeter: init
-Date: Fri, 26 Jan 2024 17:40:34 +0000
-Message-ID: <267099.c1912436464@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 17:44:40 +0000
+Message-ID: <267099.c1912443547@nixpkgs.nixlore.dev>
 In-Reply-To: <267099@nixpkgs.nixlore.dev>
 References: <267099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099#issuecomment-1912436464
-X-GitHub-Login: samhug
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267099#issuecomment-1912443547
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried this and it failed to start due to what appears to be a hardcoded path to `xdg-desktop-portal-cosmic`.
-> 
-> ```
-> thread 'main' panicked at 'failed to start /usr/libexec/xdg-desktop-portal-cosmic': src/main.rs:405
-> ```
-> 
-> Full Log
+IDK. There are tradeoffs. If you `nixos-rebuild switch` it may be nice to get the new portal. However IDK how stable the APIs between the portal and compositor is. It may be best to keep it version-locked so that you keep using the current version until you re-launch your session.
 
-I believe this line needs to reference the full bin path, not just the package path:
-https://github.com/NixOS/nixpkgs/blob/7d758e356c089b84f66e213eefc4b34d9f25c0c3/pkgs/by-name/co/cosmic-session/package.nix#L56
-
-The [upstream flake](https://github.com/pop-os/cosmic-session/blob/master_jammy/flake.nix#L52) uses `/run/current-system/sw/bin/xdg-desktop-portal-cosmic` instead of `${xdg-desktop-portal-cosmic}/bin/xdg-desktop-portal-cosmic`. I'm not sure which one we want to use
+I would prefer to pin the exact version unless we hit some issue that requires us to reference the current version in `/run/current-system/sw/bin/`.

@@ -1,64 +1,53 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.yara-python: 4.3.1 -> 4.4.0
-Date: Fri, 26 Jan 2024 03:34:03 +0000
-Message-ID: <283914.patch.ddb85af914f9@nixpkgs.nixlore.dev>
-In-Reply-To: <283914@nixpkgs.nixlore.dev>
-References: <283914@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rapidfuzz-cpp: add passthru.tests.levenshtein
+Date: Fri, 26 Jan 2024 03:36:31 +0000
+Message-ID: <283915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283914/commits/ddb85af914f9664c85fecdc5adffa2207031d665
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283915
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/VirusTotal/yara-python/compare/v4.3.1...v4.4.0
----
- .../python-modules/yara-python/default.nix     | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+As suggested by @dotlambda in https://github.com/NixOS/nixpkgs/pull/283726#issuecomment-1910344338.
 
-diff --git a/pkgs/development/python-modules/yara-python/default.nix b/pkgs/development/python-modules/yara-python/default.nix
-index 403ee6df52bd..cff5b329e6ca 100644
---- a/pkgs/development/python-modules/yara-python/default.nix
-+++ b/pkgs/development/python-modules/yara-python/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
- , pytestCheckHook
- , pythonOlder
- , yara
-@@ -8,8 +9,8 @@
- 
- buildPythonPackage rec {
-   pname = "yara-python";
--  version = "4.3.1";
--  format = "setuptools";
-+  version = "4.4.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -17,9 +18,20 @@ buildPythonPackage rec {
-     owner = "VirusTotal";
-     repo = "yara-python";
-     rev = "v${version}";
--    hash = "sha256-WjH27pOOBXmbj8ghr42TLTp8eAKiTq4eRTYnim56J/8=";
-+    hash = "sha256-Fl/0ordXDKC1CBBmPx0fEwZZjqSiMxnwNvQqD98MjRo=";
-   };
- 
-+  # undefined symbol: yr_finalize
-+  # https://github.com/VirusTotal/yara-python/issues/7
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "include_dirs=['yara/libyara/include', 'yara/libyara/', '.']" "libraries = ['yara']"
-+  '';
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   buildInputs = [
-     yara
-   ];
+## Description of changes
+
+`python3Packages.levenshtein` crucially depends on `rapidfuzz-cpp`, so we add it to `passthru.tests` to prevent future breakage. The patch is targeted at master, as it should not cause any rebuild when the former staging-next is fully cached.
+
+ofborg all green: https://github.com/NixOS/nixpkgs/pull/283915/checks?check_run_id=20887684631
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283915
+base-commit: 6b9ad349ba1c9bdaf22721f345d499bbcff178f6

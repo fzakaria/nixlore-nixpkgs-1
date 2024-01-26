@@ -1,51 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
-Date: Fri, 26 Jan 2024 09:51:06 +0000
-Message-ID: <283956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abseil-cpp_202401: init at 20240116.0
+Date: Fri, 26 Jan 2024 09:51:07 +0000
+Message-ID: <283956.patch.fd172356959b@nixpkgs.nixlore.dev>
+In-Reply-To: <283956@nixpkgs.nixlore.dev>
+References: <283956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956/commits/fd172356959b5c8acca9d9ae62fe3e9335517e49
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [latest version of abseil-cpp](https://github.com/abseil/abseil-cpp/releases/tag/20240116.0).
-
-cc @andersk
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/abseil-cpp/202401.nix           | 42 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  6 +++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/libraries/abseil-cpp/202401.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283956
-base-commit: 804c952399902e210ca8a0505ddc18e1eb34f17a
+diff --git a/pkgs/development/libraries/abseil-cpp/202401.nix b/pkgs/development/libraries/abseil-cpp/202401.nix
+new file mode 100644
+index 000000000000..f540a7f8260a
+--- /dev/null
++++ b/pkgs/development/libraries/abseil-cpp/202401.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gtest
++, static ? stdenv.hostPlatform.isStatic
++, cxxStandard ? null
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "abseil-cpp";
++  version = "20240116.0";
++
++  src = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-HtJh2oYGx87bNT6Ll3WLeYPPxH1f9JwVqCXGErykGnE=";
++  };
++
++  cmakeFlags = [
++    "-DABSL_BUILD_TEST_HELPERS=ON"
++    "-DABSL_USE_EXTERNAL_GOOGLETEST=ON"
++    "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
++  ] ++ lib.optionals (cxxStandard != null) [
++    "-DCMAKE_CXX_STANDARD=${cxxStandard}"
++  ];
++
++  strictDeps = true;
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [ gtest ];
++
++  meta = with lib; {
++    description = "An open-source collection of C++ code designed to augment the C++ standard library";
++    homepage = "https://abseil.io/";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = [ maintainers.GaetanLepage ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bab3ff8b0e2..c96b6ea68f34 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20451,6 +20451,12 @@ with pkgs;
+       then overrideSDK stdenv { darwinMinVersion = "10.13"; }
+       else stdenv;
+   };
++  abseil-cpp_202401 = callPackage ../development/libraries/abseil-cpp/202401.nix {
++    # If abseil-cpp doesn’t have a deployment target of 10.13+, arrow-cpp crashes in libgrpc.dylib.
++    stdenv = if stdenv.isDarwin && stdenv.isx86_64
++      then overrideSDK stdenv { darwinMinVersion = "10.13"; }
++      else stdenv;
++  };
+   abseil-cpp = abseil-cpp_202301;
+ 
+   accountsservice = callPackage ../development/libraries/accountsservice { };

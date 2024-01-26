@@ -1,19 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] incus-unwrapped: 0.4.0 -> 0.5.1
-Date: Fri, 26 Jan 2024 14:13:27 +0000
-Message-ID: <284009.r1845832055@nixpkgs.nixlore.dev>
-In-Reply-To: <284009@nixpkgs.nixlore.dev>
-References: <284009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
+Date: Fri, 26 Jan 2024 14:13:29 +0000
+Message-ID: <283989.c1912133674@nixpkgs.nixlore.dev>
+In-Reply-To: <283989@nixpkgs.nixlore.dev>
+References: <283989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284009#pullrequestreview-1845832055
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912133674
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:+1:
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+FYI there seems to be a small patchset which allows using LLVM 17 with xeus-cling: https://github.com/jupyter-xeus/xeus-cling/compare/main...lackhole:xeus-cling:llvm-16

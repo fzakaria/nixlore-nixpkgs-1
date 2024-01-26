@@ -1,31 +1,37 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] coqPackages_8_19.QuickChick
-Date: Fri, 26 Jan 2024 13:33:07 +0000
-Message-ID: <284024.patch.aa06e229bc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] coqPackages.coquelicot: 3.4.0 -> 3.4.1
+Date: Fri, 26 Jan 2024 13:33:08 +0000
+Message-ID: <284024.patch.e34daace9aeb@nixpkgs.nixlore.dev>
 In-Reply-To: <284024@nixpkgs.nixlore.dev>
 References: <284024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284024/commits/aa06e229bc3819ed1c4a58ab990cd375b1a57286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284024/commits/e34daace9aebd66f20432893463013f76ffa2f38
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/QuickChick/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/coq-modules/coquelicot/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/QuickChick/default.nix b/pkgs/development/coq-modules/QuickChick/default.nix
-index 5250a8f9b8b2..a39e29d25f88 100644
---- a/pkgs/development/coq-modules/QuickChick/default.nix
-+++ b/pkgs/development/coq-modules/QuickChick/default.nix
-@@ -6,7 +6,7 @@ let recent = lib.versions.isGe "8.7" coq.coq-version; in
-   owner = "QuickChick";
+diff --git a/pkgs/development/coq-modules/coquelicot/default.nix b/pkgs/development/coq-modules/coquelicot/default.nix
+index e09eace71850..4ce063339f07 100644
+--- a/pkgs/development/coq-modules/coquelicot/default.nix
++++ b/pkgs/development/coq-modules/coquelicot/default.nix
+@@ -7,12 +7,14 @@ mkCoqDerivation {
+   domain = "gitlab.inria.fr";
    inherit version;
-   defaultVersion = with lib; with versions; lib.switch [ coq.coq-version ssreflect.version ] [
--      { cases = [ (range "8.15" "8.18") pred.true  ]; out = "2.0.2"; }
-+      { cases = [ (range "8.15" "8.19") pred.true  ]; out = "2.0.2"; }
-       { cases = [ (range "8.13" "8.17") pred.true  ]; out = "1.6.5"; }
-       { cases = [ "8.13" pred.true  ]; out = "1.5.0"; }
-       { cases = [ "8.12" pred.true  ]; out = "1.4.0"; }
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
++    { case = range "8.12" "8.19"; out = "3.4.1"; }
+     { case = range "8.12" "8.18"; out = "3.4.0"; }
+     { case = range "8.12" "8.17"; out = "3.3.0"; }
+     { case = range "8.8" "8.16"; out = "3.2.0"; }
+     { case = range "8.8" "8.13"; out = "3.1.0"; }
+     { case = range "8.5" "8.9";  out = "3.0.2"; }
+   ] null;
++  release."3.4.1".sha256 = "sha256-REhvIBl3EaL8CQqI34Gn7Xjf9NhPI3nrUAO26pSLbm0=";
+   release."3.4.0".sha256 = "sha256-LIj2SwTvVBxSAO58VYCQix/uxQQe8ey6hqFOSh3PNcg=";
+   release."3.3.1".sha256 = "sha256-YCvd4aIt2BxLKBYSWzN7aqo0AuY7z8oADmKvybhYBQI=";
+   release."3.3.0".sha256 = "sha256-bh9qP/EhWrHpTe2GMGG3S2vgBSSK088mFfhAIGejVoU=";

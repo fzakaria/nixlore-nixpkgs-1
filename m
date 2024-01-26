@@ -1,38 +1,31 @@
-From: "mlyxshi" <mlyxdev@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ff2mpv: 4.0.0 -> 5.0.1
-Date: Fri, 26 Jan 2024 12:33:22 +0000
-Message-ID: <284002.patch.cbcfc33c28eb@nixpkgs.nixlore.dev>
-In-Reply-To: <284002@nixpkgs.nixlore.dev>
-References: <284002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 12:33:56 +0000
+Message-ID: <283973.rc1467603126@nixpkgs.nixlore.dev>
+In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284002/commits/cbcfc33c28ebbbc4680d1c8e5156421ed1253219
-X-GitHub-Login: mlyxshi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467603126
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ff2mpv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -16,14 +16,13 @@
+> [...]
+> -    "-J-Dsun.stderr.encoding=UTF-8"
+>    ]
+>    # Extra arguments to be passed to the native-image
+>  , extraNativeImageBuildArgs ? [ ]
+>    # XMX size of GraalVM during build
+>  , graalvmXmx ? "-J-Xmx6g"
+>  , meta ? { }
+> +, LC_ALL ? "en_US.UTF-8"
 
-diff --git a/pkgs/applications/misc/ff2mpv/default.nix b/pkgs/applications/misc/ff2mpv/default.nix
-index b26e09012cf5..a5f7cf920720 100644
---- a/pkgs/applications/misc/ff2mpv/default.nix
-+++ b/pkgs/applications/misc/ff2mpv/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ff2mpv";
--  version = "4.0.0";
-+  version = "5.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "woodruffw";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sxUp/JlmnYW2sPDpIO2/q40cVJBVDveJvbQMT70yjP4=";
-+    hash = "sha256-unSnySEhaaLIW/6R+vmNONb5xMSgQLtSsOLGcfuW0RY=";
-   };
- 
-   buildInputs = [ python3 mpv ];
+> yes, this is on x86_64-linux
+
+So the weird issue with `C.UTF-8` that I remember is basically that, it works in Linux and doesn't work in Darwin.
+
+I much prefer to be sane here and default to `en_US.UTF-8` so at least this is consistent between different platforms. Anyone that needs `C.UTF-8` in Linux can override.

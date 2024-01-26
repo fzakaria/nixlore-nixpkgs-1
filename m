@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtiofsd: 1.10.0 -> 1.10.1
-Date: Fri, 26 Jan 2024 16:40:48 +0000
-Message-ID: <284041.merged.1706287248@nixpkgs.nixlore.dev>
-In-Reply-To: <284041@nixpkgs.nixlore.dev>
-References: <284041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] btcd: 0.23.4 -> 0.24.0
+Date: Fri, 26 Jan 2024 16:41:23 +0000
+Message-ID: <284052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284041
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284052
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de9d0ca71a75ef0137f437360f73c3d1c0f7d4b7.
+Bot-based backport to `release-23.11`, triggered by a label in #277902.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284052
+base-commit: d89ce13feba20b510e396349b3c449ed6c375a2f

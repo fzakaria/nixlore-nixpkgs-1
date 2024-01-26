@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevela: 1.9.8 -> 1.9.9
-Date: Fri, 26 Jan 2024 05:39:31 +0000
-Message-ID: <283923.patch.c0b9ba663cbe@nixpkgs.nixlore.dev>
-In-Reply-To: <283923@nixpkgs.nixlore.dev>
-References: <283923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmage: 1.4.50V2 -> 1.4.51-dev_2024-01-20_14-01
+Date: Fri, 26 Jan 2024 05:42:52 +0000
+Message-ID: <283870.r1845091278@nixpkgs.nixlore.dev>
+In-Reply-To: <283870@nixpkgs.nixlore.dev>
+References: <283870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283923/commits/c0b9ba663cbe699172d60ab8851fc6d4bbc33024
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283870#pullrequestreview-1845091278
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubevela/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/networking/cluster/kubevela/default.nix b/pkgs/applications/networking/cluster/kubevela/default.nix
-index 265c39ae3867..b58044992a6c 100644
---- a/pkgs/applications/networking/cluster/kubevela/default.nix
-+++ b/pkgs/applications/networking/cluster/kubevela/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "kubevela";
--  version = "1.9.8";
-+  version = "1.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "kubevela";
-     repo = "kubevela";
-     rev = "v${version}";
--    hash = "sha256-Bf9OS8IlsahE40JsYTALC3oW6HliyqycA2CTJFRRTag=";
-+    hash = "sha256-4OxkBN0hZ2wtZjU0aQVzhWtWd8kaCokT3WF82WeVS6U=";
-   };
- 
--  vendorHash = "sha256-obvlie4P3mhp2VMyUYHNZIlgfICM4PDhu4YKeDsVMxw=";
-+  vendorHash = "sha256-fMo01CmPaNgvNcY8oG4rIGfYa+teKU3ETJsAaF14cnc=";
- 
-   ldflags = [
-     "-s" "-w"
+Please change your commit message(s) to match the [commit message conventions of nixpkgs](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions)!

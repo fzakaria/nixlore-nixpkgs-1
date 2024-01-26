@@ -1,25 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egglog: unstable-2023-09-12 -> 0-unstable-2024-01-26
-Date: Fri, 26 Jan 2024 23:02:59 +0000
-Message-ID: <283906.rc1468224879@nixpkgs.nixlore.dev>
-In-Reply-To: <283906.patch.a04f9a5e9e85@nixpkgs.nixlore.dev>
-References: <283906@nixpkgs.nixlore.dev> <283906.patch.a04f9a5e9e85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Fri, 26 Jan 2024 23:05:02 +0000
+Message-ID: <283860.c1912808924@nixpkgs.nixlore.dev>
+In-Reply-To: <283860@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283906#discussion_r1468224879
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#issuecomment-1912808924
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/egglog/default.nix b/pkgs/applications/science/logic/egglog/default.nix
-> @@ -5,21 +5,21 @@
->  
->  rustPlatform.buildRustPackage {
->    pname = "egglog";
-> -  version = "unstable-2023-09-12";
-> +  version = "unstable-2024-01-26";
+> I believe that this commit should be split into 2. One for the maintainer part and one for the package itself
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
-
-version must start with a number
+Lovely. Done.

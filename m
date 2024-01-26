@@ -1,27 +1,35 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Fri, 26 Jan 2024 09:47:41 +0000
-Message-ID: <283768.rc1467429550@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.rc1467371316@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.rc1467371316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dbt-semantic-interfaces: 0.4.2 -> 0.4.3
+Date: Fri, 26 Jan 2024 09:49:14 +0000
+Message-ID: <283895.c1911765603@nixpkgs.nixlore.dev>
+In-Reply-To: <283895@nixpkgs.nixlore.dev>
+References: <283895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467429550
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283895#issuecomment-1911765603
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-> @@ -1,34 +1,62 @@
-> [...]
->    vendorHash = "sha256-lRXZ9iSWQEKWmeQV1ei/G4+HvqhW9U8yUv1Qb/d2jvY=";
->  
-> -  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
-> -    ++ lib.optional stdenv.isLinux libX11;
-> -
-> +  subPackages = [
-> +    "."
-> +    # "gui" # should be packaged separately because it's another binary with many more dependencies
+Result of `nixpkgs-review pr 283895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ok make sense
+  2 packages marked as broken and skipped:
+
+- python312Packages.dbt-semantic-interfaces
+- python312Packages.dbt-semantic-interfaces.dist
+
+  12 packages built:
+
+- dbt (python311Packages.dbt-core)
+- dbt.dist (python311Packages.dbt-core.dist)
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.dbt-postgres
+- python311Packages.dbt-postgres.dist
+- python311Packages.dbt-redshift
+- python311Packages.dbt-redshift.dist
+- python311Packages.dbt-semantic-interfaces
+- python311Packages.dbt-semantic-interfaces.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist

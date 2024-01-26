@@ -1,86 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.python-lzo: 1.15 -> 1.16
-Date: Fri, 26 Jan 2024 07:17:07 +0000
-Message-ID: <283939.patch.9e1cdfac659b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.dissect-btrfs: init at 1.1
+Date: Fri, 26 Jan 2024 07:17:08 +0000
+Message-ID: <283939.patch.c0c961fe5152@nixpkgs.nixlore.dev>
 In-Reply-To: <283939@nixpkgs.nixlore.dev>
 References: <283939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283939/commits/9e1cdfac659bbe1c244e679d7e57c6c541894929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283939/commits/c0c961fe5152b81a0ab67575169ae64876593d32
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jd-boyd/python-lzo/compare/refs/tags/v1.15...v1.16
+Dissect module implementing a parser for the BTRFS file system
 
-Changelog: https://github.com/jd-boyd/python-lzo/releases/tag/v1.16
+https://github.com/fox-it/dissect.btrfs
 ---
- .../python-modules/python-lzo/default.nix     | 38 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ .../python-modules/dissect-btrfs/default.nix  | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dissect-btrfs/default.nix
 
-diff --git a/pkgs/development/python-modules/python-lzo/default.nix b/pkgs/development/python-modules/python-lzo/default.nix
-index e3f1b0922a6a..f0652410828c 100644
---- a/pkgs/development/python-modules/python-lzo/default.nix
-+++ b/pkgs/development/python-modules/python-lzo/default.nix
-@@ -1,32 +1,50 @@
--{ lib, fetchPypi, buildPythonPackage, lzo, pytestCheckHook, setuptools, wheel }:
+diff --git a/pkgs/development/python-modules/dissect-btrfs/default.nix b/pkgs/development/python-modules/dissect-btrfs/default.nix
+new file mode 100644
+index 000000000000..3d1bc5c20bac
+--- /dev/null
++++ b/pkgs/development/python-modules/dissect-btrfs/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
++, dissect-cstruct
++, dissect-util
 +, fetchFromGitHub
-+, lzo
-+, pytestCheckHook
++, google-crc32c
++, python-lzo
 +, pythonOlder
 +, setuptools
-+, wheel
++, setuptools-scm
++, zstandard
 +}:
- 
- buildPythonPackage rec {
-   pname = "python-lzo";
--  version = "1.15";
--  format = "pyproject";
-+  version = "1.16";
++
++buildPythonPackage rec {
++  pname = "dissect-btrfs";
++  version = "1.1";
 +  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-pXqqAMXDoFFd2fdCa6LPYBdn3BncAj2LmdShOwoye0k=";
-+  disabled = pythonOlder "3.9";
++
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "jd-boyd";
-+    repo = "python-lzo";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-iXAvOCzHPvNERMkE5y4QTHi4ZieW1wrYWYScs7zyb2c=";
-   };
- 
++    owner = "fox-it";
++    repo = "dissect.btrfs";
++    rev = "refs/tags/${version}";
++    hash = "sha256-3k0UUkce7bZ3mZ8Umjms4DX63QeBdRPUXpsdaK0VDyc=";
++  };
 +
-   nativeBuildInputs = [
-     setuptools
-     wheel
-   ];
- 
--  buildInputs = [ lzo ];
-+  buildInputs = [
-+    lzo
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
 +  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
++
++  propagatedBuildInputs = [
++    dissect-cstruct
++    dissect-util
 +  ];
++
++  passthru.optional-dependencies = {
++    full = [
++      python-lzo
++      zstandard
++    ];
++    gcrc32 = [
++      google-crc32c
++    ];
++  };
++
++  # Issue with the test file handling
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "dissect.btrfs"
++  ];
++
++  meta = with lib; {
++    description = "Dissect module implementing a parser for the BTRFS file system";
++    homepage = "https://github.com/fox-it/dissect.btrfs";
++    changelog = "https://github.com/fox-it/dissect.btrfs/releases/tag/${version}";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ba9705c80c1f..2a46bc668ca5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2902,6 +2902,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [
-     "lzo"
-   ];
+   dissect = callPackage ../development/python-modules/dissect { };
  
-   meta = with lib; {
--    homepage = "https://github.com/jd-boyd/python-lzo";
-     description = "Python bindings for the LZO data compression library";
-+    homepage = "https://github.com/jd-boyd/python-lzo";
-+    changelog = "https://github.com/jd-boyd/python-lzo/releases/tag/v${version}";
-     license = licenses.gpl2Only;
--    maintainers = [ maintainers.jbedo ];
-+    maintainers = with maintainers; [ jbedo ];
-   };
- }
++  dissect-btrfs = callPackage ../development/python-modules/dissect-btrfs { };
++
+   dissect-cim = callPackage ../development/python-modules/dissect-cim { };
+ 
+   dissect-clfs = callPackage ../development/python-modules/dissect-clfs { };

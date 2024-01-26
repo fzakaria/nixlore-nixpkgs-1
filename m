@@ -1,20 +1,27 @@
-From: "haraldh" <haraldh@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
-Date: Fri, 26 Jan 2024 12:25:43 +0000
-Message-ID: <283783.c1911991878@nixpkgs.nixlore.dev>
-In-Reply-To: <283783@nixpkgs.nixlore.dev>
-References: <283783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 12:26:37 +0000
+Message-ID: <283973.rc1467596863@nixpkgs.nixlore.dev>
+In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783#issuecomment-1911991878
-X-GitHub-Login: haraldh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467596863
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out `dev` and `lib` and added a workaround for the `unbound` configure script, expecting both `include` and `lib` dirs in the same base path.
-   
-Rerouted the unbound configure path for protobufc to the `dev` subpackage.
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -16,14 +16,13 @@
+> [...]
+> -    "-J-Dsun.stderr.encoding=UTF-8"
+>    ]
+>    # Extra arguments to be passed to the native-image
+>  , extraNativeImageBuildArgs ? [ ]
+>    # XMX size of GraalVM during build
+>  , graalvmXmx ? "-J-Xmx6g"
+>  , meta ? { }
+> +, LC_ALL ? "en_US.UTF-8"
 
-Fixed anbox package moving protobufc to `nativeBuildInputs`, because
-the `proto-c` tool is used at `build-time`.
+Are you running this in Linux? I tried this and doesn't work in `aarch64-darwin`.

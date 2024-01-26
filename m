@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "imadnyc" <imadnyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/privoxy: Verify socks support
-Date: Thu, 25 Jan 2024 17:30:22 +0000
-Message-ID: <265687.c1910674469@nixpkgs.nixlore.dev>
-In-Reply-To: <265687@nixpkgs.nixlore.dev>
-References: <265687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quartus-prime-lite: expose all modelsim programs
+Date: Fri, 26 Jan 2024 17:20:58 +0000
+Message-ID: <265921.c1912411627@nixpkgs.nixlore.dev>
+In-Reply-To: <265921@nixpkgs.nixlore.dev>
+References: <265921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265687#issuecomment-1910674469
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265921#issuecomment-1912411627
+X-GitHub-Login: imadnyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3332
+Hey, sorry if this isn't the right place, but this seems to replace modelsim with questasim? How do I get modelsim back? Trying to run an RTL simulation launches nothing by default.

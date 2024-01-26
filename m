@@ -1,85 +1,84 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.nipreps-version: init at 1.0.4
-Date: Fri, 26 Jan 2024 21:12:15 +0000
-Message-ID: <284103.patch.43a00710a5fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.templateflow: init at 23.1.0
+Date: Fri, 26 Jan 2024 21:12:16 +0000
+Message-ID: <284103.patch.cdc7603f7038@nixpkgs.nixlore.dev>
 In-Reply-To: <284103@nixpkgs.nixlore.dev>
 References: <284103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284103/commits/43a00710a5fc33db8bc713323aab1ecd98e5e077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284103/commits/cdc7603f70388aa126adcc69c05d3cc6ccb139d7
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nipreps-versions/default.nix              | 46 +++++++++++++++++++
+ .../python-modules/templateflow/default.nix   | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/nipreps-versions/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/templateflow/default.nix
 
-diff --git a/pkgs/development/python-modules/nipreps-versions/default.nix b/pkgs/development/python-modules/nipreps-versions/default.nix
+diff --git a/pkgs/development/python-modules/templateflow/default.nix b/pkgs/development/python-modules/templateflow/default.nix
 new file mode 100644
-index 000000000000..1c54ab9d905e
+index 000000000000..c879b7064d0f
 --- /dev/null
-+++ b/pkgs/development/python-modules/nipreps-versions/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/templateflow/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pythonOlder
-+, flit-scm
-+, packaging
-+, setuptools-scm
 +, pytestCheckHook
++, setuptools-scm
++, nipreps-versions
++, pybids
++, requests
++, tqdm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nipreps-versions";
-+  version = "1.0.4";
++  pname = "templateflow";
++  version = "23.1.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "nipreps";
-+    repo = "version-schemes";
++    owner = "templateflow";
++    repo = "python-client";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-B2wtLurzgk59kTooH51a2dewK7aEyA0dAm64Wp+tqhM=";
++    hash = "sha256-8AdXC1IFGfYZ5cvCAyBz0tD3zia+KBILX0tL9IcO2NA=";
 +  };
 +
-+  env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    flit-scm
-+    setuptools-scm
-+  ];
-+
++  nativeBuildInputs = [ setuptools-scm ];
 +  propagatedBuildInputs = [
-+    packaging
++    nipreps-versions
++    pybids
++    requests
++    tqdm
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonImportsCheck = [ "nipreps_versions" ];
++  doCheck = false;  # most tests try to download data
++  #pythonImportsCheck = [ "templateflow" ];  # touches $HOME/.cache, hence needs https://github.com/NixOS/nixpkgs/pull/120300
 +
 +  meta = with lib; {
-+    description = "Setuptools_scm plugin for nipreps version schemes";
-+    homepage = "https://github.com/nipreps/version-schemes";
-+    changelog = "https://github.com/nipreps/version-schemes/blob/${src.rev}/CHANGES.md";
++    homepage = "https://templateflow.org/python-client";
++    description = "Python API to query TemplateFlow via pyBIDS";
++    changelog = "https://github.com/templateflow/python-client/releases/tag/${version}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76b62ff373c4..3a6e8bb74250 100644
+index 3a6e8bb74250..d40c4626b625 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8363,6 +8363,8 @@ self: super: with self; {
+@@ -14146,6 +14146,8 @@ self: super: with self; {
  
-   ninja = callPackage ../development/python-modules/ninja { inherit (pkgs) ninja; };
+   tempita = callPackage ../development/python-modules/tempita { };
  
-+  nipreps-versions = callPackage ../development/python-modules/nipreps-versions { };
++  templateflow = callPackage ../development/python-modules/templateflow { };
 +
-   nipy = callPackage ../development/python-modules/nipy { };
+   tempora = callPackage ../development/python-modules/tempora { };
  
-   nipype = callPackage ../development/python-modules/nipype {
+   tenacity = callPackage ../development/python-modules/tenacity { };

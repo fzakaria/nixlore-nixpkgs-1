@@ -1,75 +1,26 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_=5F1password-gui:_8.10.23_=E2=86=92_8.10.24,_8.10.2?= =?utf-8?q?4-35_=E2=86=92_8.10.26-1?=
-Date: Fri, 26 Jan 2024 21:23:30 +0000
-Message-ID: <284106.patch.76ad039bc3af@nixpkgs.nixlore.dev>
-In-Reply-To: <284106@nixpkgs.nixlore.dev>
-References: <284106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Contrib/0/rfc169 proof/out
+Date: Fri, 26 Jan 2024 21:24:18 +0000
+Message-ID: <284107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284106/commits/76ad039bc3afeb2096d58c166b0e7730f0ad45bd
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284107
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/1password-gui/default.nix             | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Supporting code for proposed [RFC0169](https://github.com/NixOS/rfcs/pull/169)
 
-diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-index 3261b02e7607..7fccd80e71c7 100644
---- a/pkgs/applications/misc/1password-gui/default.nix
-+++ b/pkgs/applications/misc/1password-gui/default.nix
-@@ -9,43 +9,43 @@
- let
- 
-   pname = "1password";
--  version = if channel == "stable" then "8.10.23" else "8.10.24-35.BETA";
-+  version = if channel == "stable" then "8.10.24" else "8.10.26-1.BETA";
- 
-   sources = {
-     stable = {
-       x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-TqZ9AffyHl1mAKyZvADVGh5OXKZEGXjKSkXq7ZI/obA=";
-+        hash = "sha256-vYk7WHGVOzrrep6vmA58ELa6aDsZFUw5D2StCYP0Ioc=";
-       };
-       aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/stable/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-vEdpqlGXc5gR9kr+iRRvRI4r48H6AWr+sDZt2kNQxB4=";
-+        hash = "sha256-HuhoGG2aQ2NcbZlQfUmGUl0IvhXPO5uV7x4WKJRR7Ew=";
-       };
-       x86_64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-1vZbZdAyK/J+lMPwgeyEO5Qvj6nBd0TMkG4Y71Bgfoc=";
-+        hash = "sha256-RHn1JJoRLWfqOTx0Di0nfHM7fbLs54DdWlI+PTQs1sQ=";
-       };
-       aarch64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-SGvzRGfoMrHSYOlJjsjS0ETIZelctzVbd/SyCv40+QI=";
-+        hash = "sha256-ZjmgkGTY6KQ0vv7ILMMLYsK7N2YLmJGCBS6954v0JX8=";
-       };
-     };
-     beta = {
-       x86_64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/x86_64/1password-${version}.x64.tar.gz";
--        hash = "sha256-NO8jxXvdjDn7uTyboav8UnHfc0plHDLoKQ/FHZJqpsE=";
-+        hash = "sha256-dAasy1D5HXQ8Eu5cx0u9exobNMf2TIV4iCTcys/uCtQ=";
-       };
-       aarch64-linux = {
-         url = "https://downloads.1password.com/linux/tar/beta/aarch64/1password-${version}.arm64.tar.gz";
--        hash = "sha256-9qnODNE3kNRZyj5+2nfoz9zBmY2MqxVPo3rpLOCFAsI=";
-+        hash = "sha256-sIPNv4HiU/6CLaER6deMG88zOOFwu6cm5XoB2Cr4qLQ=";
-       };
-       x86_64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-x86_64.zip";
--        hash = "sha256-gU11xBIGOCRbQshOQ4ktYVgHe6dxJ0GnONkVnZkCiEE=";
-+        hash = "sha256-Va4WgbPKrI7u+GYzVmA8Gp6NRY4EdJuoz00Pc5HsMIg=";
-       };
-       aarch64-darwin = {
-         url = "https://downloads.1password.com/mac/1Password-${version}-aarch64.zip";
--        hash = "sha256-YcnVIgV+2MZOS+a+3lFuNMgnLaGVrOP53B/k70zRoTI=";
-+        hash = "sha256-Dj96QoEcmJxV7qBkb68ovonr+XYqQdScb9GMeL8OCJo=";
-       };
-     };
-   };
+```
+nix-repl> cmus.override { alsaSupport = false; }
+trace: warning: Feature parameter 'alsaSupport' is deprecated in favor of 'with_alsa'.
+«derivation /nix/store/jm87wmcnpibrxfzwz95i51zh2qdxxp32-cmus-2.10.0.drv»
+
+nix-repl> cmus.override { with_alsa = false; }
+«derivation /nix/store/jm87wmcnpibrxfzwz95i51zh2qdxxp32-cmus-2.10.0.drv»
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284107
+base-commit: d9de6dd272bde241a1f2b97a351380462a4b9da5

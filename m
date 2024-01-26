@@ -1,15 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] raspberrypi-wireless-firmware, raspberrypi-firmware, linux-rpi: sync to Raspberry Pi OS Bookworm release
-Date: Fri, 26 Jan 2024 14:39:20 +0000
-Message-ID: <268280.c1912172045@nixpkgs.nixlore.dev>
-In-Reply-To: <268280@nixpkgs.nixlore.dev>
-References: <268280@nixpkgs.nixlore.dev>
+Subject: Re: Balatro demo not working on NixOS steam via Proton
+Date: Fri, 26 Jan 2024 14:52:50 +0000
+Message-ID: <268518.c1912192269@nixpkgs.nixlore.dev>
+In-Reply-To: <268518@nixpkgs.nixlore.dev>
+References: <268518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280#issuecomment-1912172045
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268518#issuecomment-1912192269
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please see https://github.com/NixOS/nixpkgs/pull/284035
+Still looking for some help on how to debug this so that I can find out which package is working if anyone got some tips

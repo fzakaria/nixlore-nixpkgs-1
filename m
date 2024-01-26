@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rawtherapee: fixup build
-Date: Fri, 26 Jan 2024 13:14:35 +0000
-Message-ID: <284016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rawtherapee: fixup build
+Date: Fri, 26 Jan 2024 13:14:36 +0000
+Message-ID: <284016.patch.69963e55ee0f@nixpkgs.nixlore.dev>
+In-Reply-To: <284016@nixpkgs.nixlore.dev>
+References: <284016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284016/commits/69963e55ee0f7d64e75f3210a8e968ad9a6e728f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,37 +17,19 @@ It's confusing that x86_64 doesn't suffer from this but aarch64 does:
 https://hydra.nixos.org/build/247470042/nixlog/1/tail
 
 For some reason it didn't suffice to extend CMAKE_CXX_FLAGS.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/rawtherapee/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284016
-base-commit: e78f177a8a7a79d6c7e1fcfe509901e87658ec63
+diff --git a/pkgs/applications/graphics/rawtherapee/default.nix b/pkgs/applications/graphics/rawtherapee/default.nix
+index 85bbd1414cd9..cbf4efce28f5 100644
+--- a/pkgs/applications/graphics/rawtherapee/default.nix
++++ b/pkgs/applications/graphics/rawtherapee/default.nix
+@@ -79,6 +79,7 @@ stdenv.mkDerivation rec {
+     "-Wno-deprecated-declarations"
+     "-Wno-unused-result"
+   ];
++  env.CXXFLAGS = "-include cstdint"; # needed at least with gcc13 on aarch64-linux
+ 
+   postInstall = lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications/RawTherapee.app $out/bin

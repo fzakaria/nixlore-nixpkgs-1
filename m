@@ -1,39 +1,19 @@
-From: "ajs124" <git@ajs124.de>
+From: "slotThe" <slotThe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby-modules/gem-config: make prometheus-client-mmap not have a rustc runtime dependency
-Date: Fri, 26 Jan 2024 11:39:42 +0000
-Message-ID: <283982.patch.aceb9c97d7d5@nixpkgs.nixlore.dev>
-In-Reply-To: <283982@nixpkgs.nixlore.dev>
-References: <283982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 11:43:05 +0000
+Message-ID: <283973.r1845609369@nixpkgs.nixlore.dev>
+In-Reply-To: <283973@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283982/commits/aceb9c97d7d5f1a9dd86e2d38f256f62f17028d0
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#pullrequestreview-1845609369
+X-GitHub-Login: slotThe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/gem-config/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 97715659be0d..12b795238891 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -320,10 +320,16 @@ in
-       rustPlatform.cargoSetupHook
-       rustPlatform.bindgenHook
-     ];
-+    disallowedReferences = [
-+      rustc.unwrapped
-+    ];
-     preBuild = ''
-       cat ../.cargo/config > ext/fast_mmaped_file_rs/.cargo/config.toml
-       sed -i "s|cargo-vendor-dir|$PWD/../cargo-vendor-dir|" ext/fast_mmaped_file_rs/.cargo/config.toml
-     '';
-+    postInstall = ''
-+      find $out -type f -name .rustc_info.json -delete
-+    '';
-   };
- 
-   glib2 = attrs: {
+Can confirm that this fixes https://github.com/NixOS/nixpkgs/issues/283953 for me, thank you!
+
+Reviewed-by: slotThe <slotThe@users.noreply.github.com>

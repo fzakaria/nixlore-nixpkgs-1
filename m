@@ -1,66 +1,32 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] f3d: build manpage
-Date: Fri, 26 Jan 2024 11:31:43 +0000
-Message-ID: <283980.patch.5b407fd459b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] f3d.meta.maintainers: add pbsds
+Date: Fri, 26 Jan 2024 11:31:44 +0000
+Message-ID: <283980.patch.6b5429f4dbf9@nixpkgs.nixlore.dev>
 In-Reply-To: <283980@nixpkgs.nixlore.dev>
 References: <283980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283980/commits/5b407fd459b9d81c5612dda54f91652418d5f3d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283980/commits/6b5429f4dbf98bea1d008935c19d29c09cf3bd1b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e5970be7e321f05c34dacf62353c26e27f93955d)
+(cherry picked from commit ce77b53f1a812aca689056e8c25a58479fdd0cb7)
 ---
- pkgs/applications/graphics/f3d/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/f3d/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
-index 7cfd8030189e..38b829659ba8 100644
+index 38b829659ba8..6d78c28ace77 100644
 --- a/pkgs/applications/graphics/f3d/default.nix
 +++ b/pkgs/applications/graphics/f3d/default.nix
-@@ -2,6 +2,8 @@
- , stdenv
- , fetchFromGitHub
- , cmake
-+, help2man
-+, gzip
- , vtk_9
- , autoPatchelfHook
- , libX11
-@@ -14,6 +16,8 @@ stdenv.mkDerivation rec {
-   pname = "f3d";
-   version = "2.2.1";
- 
-+  outputs = [ "out" "man" ];
-+
-   src = fetchFromGitHub {
-     owner = "f3d-app";
-     repo = "f3d";
-@@ -23,18 +27,22 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     cmake
-+    help2man
-+    gzip
-     # https://github.com/f3d-app/f3d/pull/1217
-     autoPatchelfHook
-   ];
- 
-   buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
- 
--  # conflict between VTK and Nixpkgs;
--  # see https://github.com/NixOS/nixpkgs/issues/89167
-   cmakeFlags = [
-+    # conflict between VTK and Nixpkgs;
-+    # see https://github.com/NixOS/nixpkgs/issues/89167
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-     "-DCMAKE_INSTALL_BINDIR=bin"
-+
-+    "-DF3D_LINUX_GENERATE_MAN=ON"
-   ];
- 
-   meta = with lib; {
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://f3d-app.github.io/f3d";
+     changelog = "https://github.com/f3d-app/f3d/releases/tag/v${version}";
+     license = licenses.bsd3;
+-    maintainers = with maintainers; [ bcdarwin ];
++    maintainers = with maintainers; [ bcdarwin pbsds ];
+     platforms = with platforms; unix;
+   };
+ }

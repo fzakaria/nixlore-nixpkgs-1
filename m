@@ -1,40 +1,29 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tclx: 8.6.2 -> 8.6.3
-Date: Fri, 26 Jan 2024 11:22:25 +0000
-Message-ID: <283977.patch.c2196174957a@nixpkgs.nixlore.dev>
-In-Reply-To: <283977@nixpkgs.nixlore.dev>
-References: <283977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ff2mpv: 4.0.0 -> 5.0.1
+Date: Fri, 26 Jan 2024 11:22:33 +0000
+Message-ID: <283974.rc1467542710@nixpkgs.nixlore.dev>
+In-Reply-To: <283974.patch.4fba3950e2d4@nixpkgs.nixlore.dev>
+References: <283974@nixpkgs.nixlore.dev> <283974.patch.4fba3950e2d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283977/commits/c2196174957aba2719742f2a0df62b1f5846d3d2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283974#discussion_r1467542710
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/flightaware/tclx/compare/v8.6.2...v8.6.3
-(cherry picked from commit f873eed3b0b9e46c7bb4f3dc03703282acb4d696)
----
- pkgs/development/libraries/tclx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/ff2mpv/default.nix b/pkgs/applications/misc/ff2mpv/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "5.0.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "woodruffw";
+>      repo = pname;
+>      rev = "v${version}";
+> -    sha256 = "sha256-sxUp/JlmnYW2sPDpIO2/q40cVJBVDveJvbQMT70yjP4=";
+> +    sha256 = "sha256-unSnySEhaaLIW/6R+vmNONb5xMSgQLtSsOLGcfuW0RY=";
 
-diff --git a/pkgs/development/libraries/tclx/default.nix b/pkgs/development/libraries/tclx/default.nix
-index 1e6098aa637a..5e3a73febe9b 100644
---- a/pkgs/development/libraries/tclx/default.nix
-+++ b/pkgs/development/libraries/tclx/default.nix
-@@ -5,13 +5,13 @@
- 
- tcl.mkTclDerivation rec {
-   pname = "tclx";
--  version = "8.6.2";
-+  version = "8.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "flightaware";
-     repo = "tclx";
-     rev = "v${version}";
--    hash = "sha256-ZYJcaVBM5DQWBFYAcW6fx+ENMWJwHzTOUKYPkLsd6o8=";
-+    hash = "sha256-bzLF6qOF9o24joWnGR7B4S+Doj7zv9iTh/mo50iFbUs=";
-   };
- 
-   # required in order for tclx to properly detect tclx.tcl at runtime
+```suggestion
+    hash = "sha256-unSnySEhaaLIW/6R+vmNONb5xMSgQLtSsOLGcfuW0RY=";
+```

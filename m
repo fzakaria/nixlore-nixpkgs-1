@@ -1,49 +1,233 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nextpnr: 0.6 -> 0.7
-Date: Fri, 26 Jan 2024 23:15:14 +0000
-Message-ID: <284132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nextpnr: migrate to by-name
+Date: Fri, 26 Jan 2024 23:15:15 +0000
+Message-ID: <284132.patch.2a8fbb978af7@nixpkgs.nixlore.dev>
+In-Reply-To: <284132@nixpkgs.nixlore.dev>
+References: <284132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284132/commits/2a8fbb978af78032f39dc7698a9cb3fd791c6765
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/YosysHQ/nextpnr/releases/tag/nextpnr-0.7
-Also migrate to by-name and enable `strictDeps`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/nextpnr/package.nix           | 92 +++++++++++++++++++
+ .../development/compilers/nextpnr/default.nix | 92 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 93 insertions(+), 95 deletions(-)
+ create mode 100644 pkgs/by-name/ne/nextpnr/package.nix
+ delete mode 100644 pkgs/development/compilers/nextpnr/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284132
-base-commit: 9c8d5c68cc55053749f36ee937ea70c3fe397a80
+diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+new file mode 100644
+index 000000000000..d56f7e716301
+--- /dev/null
++++ b/pkgs/by-name/ne/nextpnr/package.nix
+@@ -0,0 +1,92 @@
++{ lib, stdenv, fetchFromGitHub, cmake
++, boost, python3, eigen, python3Packages
++, icestorm, trellis
++, llvmPackages
++
++, enableGui ? false
++, wrapQtAppsHook ? null
++, qtbase ? null
++, OpenGL ? null
++}:
++
++let
++  boostPython = boost.override { python = python3; enablePython = true; };
++
++  pname = "nextpnr";
++  version = "0.6";
++
++  main_src = fetchFromGitHub {
++    owner = "YosysHQ";
++    repo  = "nextpnr";
++    rev   = "${pname}-${version}";
++    hash  = "sha256-S6qvTzvkS2tBMvuTpmuCx6h0OcKP5NBbmgRgOpAVtnA=";
++    name  = "nextpnr";
++  };
++
++  test_src = fetchFromGitHub {
++    owner  = "YosysHQ";
++    repo   = "nextpnr-tests";
++    rev    = "00c55a9eb9ea2e062b51fe0d64741412b185d95d";
++    sha256 = "sha256-83suMftMtnaRFq3T2/I7Uahb11WZlXhwYt6Q/rqi2Yo=";
++    name   = "nextpnr-tests";
++  };
++in
++
++stdenv.mkDerivation rec {
++  inherit pname version;
++
++  srcs = [ main_src test_src ];
++
++  sourceRoot = main_src.name;
++
++  nativeBuildInputs
++     = [ cmake ]
++    ++ (lib.optional enableGui wrapQtAppsHook);
++  buildInputs
++     = [ boostPython python3 eigen python3Packages.apycula ]
++    ++ (lib.optional enableGui qtbase)
++    ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
++
++  cmakeFlags =
++    [ "-DCURRENT_GIT_VERSION=${lib.substring 0 7 (lib.elemAt srcs 0).rev}"
++      "-DARCH=generic;ice40;ecp5;gowin"
++      "-DBUILD_TESTS=ON"
++      "-DICESTORM_INSTALL_PREFIX=${icestorm}"
++      "-DTRELLIS_INSTALL_PREFIX=${trellis}"
++      "-DTRELLIS_LIBDIR=${trellis}/lib/trellis"
++      "-DGOWIN_BBA_EXECUTABLE=${python3Packages.apycula}/bin/gowin_bba"
++      "-DUSE_OPENMP=ON"
++      # warning: high RAM usage
++      "-DSERIALIZE_CHIPDBS=OFF"
++    ]
++    ++ (lib.optional enableGui "-DBUILD_GUI=ON")
++    ++ (lib.optional (enableGui && stdenv.isDarwin)
++        "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks");
++
++  patchPhase = with builtins; ''
++    # use PyPy for icestorm if enabled
++    substituteInPlace ./ice40/CMakeLists.txt \
++      --replace ''\'''${PYTHON_EXECUTABLE}' '${icestorm.pythonInterp}'
++  '';
++
++  preBuild = ''
++    ln -s ../${test_src.name} tests
++  '';
++
++  doCheck = true;
++
++  postFixup = lib.optionalString enableGui ''
++    wrapQtApp $out/bin/nextpnr-generic
++    wrapQtApp $out/bin/nextpnr-ice40
++    wrapQtApp $out/bin/nextpnr-ecp5
++    wrapQtApp $out/bin/nextpnr-gowin
++  '';
++
++  meta = with lib; {
++    description = "Place and route tool for FPGAs";
++    homepage    = "https://github.com/yosyshq/nextpnr";
++    license     = licenses.isc;
++    platforms   = platforms.all;
++    maintainers = with maintainers; [ thoughtpolice emily ];
++  };
++}
+diff --git a/pkgs/development/compilers/nextpnr/default.nix b/pkgs/development/compilers/nextpnr/default.nix
+deleted file mode 100644
+index d56f7e716301..000000000000
+--- a/pkgs/development/compilers/nextpnr/default.nix
++++ /dev/null
+@@ -1,92 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake
+-, boost, python3, eigen, python3Packages
+-, icestorm, trellis
+-, llvmPackages
+-
+-, enableGui ? false
+-, wrapQtAppsHook ? null
+-, qtbase ? null
+-, OpenGL ? null
+-}:
+-
+-let
+-  boostPython = boost.override { python = python3; enablePython = true; };
+-
+-  pname = "nextpnr";
+-  version = "0.6";
+-
+-  main_src = fetchFromGitHub {
+-    owner = "YosysHQ";
+-    repo  = "nextpnr";
+-    rev   = "${pname}-${version}";
+-    hash  = "sha256-S6qvTzvkS2tBMvuTpmuCx6h0OcKP5NBbmgRgOpAVtnA=";
+-    name  = "nextpnr";
+-  };
+-
+-  test_src = fetchFromGitHub {
+-    owner  = "YosysHQ";
+-    repo   = "nextpnr-tests";
+-    rev    = "00c55a9eb9ea2e062b51fe0d64741412b185d95d";
+-    sha256 = "sha256-83suMftMtnaRFq3T2/I7Uahb11WZlXhwYt6Q/rqi2Yo=";
+-    name   = "nextpnr-tests";
+-  };
+-in
+-
+-stdenv.mkDerivation rec {
+-  inherit pname version;
+-
+-  srcs = [ main_src test_src ];
+-
+-  sourceRoot = main_src.name;
+-
+-  nativeBuildInputs
+-     = [ cmake ]
+-    ++ (lib.optional enableGui wrapQtAppsHook);
+-  buildInputs
+-     = [ boostPython python3 eigen python3Packages.apycula ]
+-    ++ (lib.optional enableGui qtbase)
+-    ++ (lib.optional stdenv.cc.isClang llvmPackages.openmp);
+-
+-  cmakeFlags =
+-    [ "-DCURRENT_GIT_VERSION=${lib.substring 0 7 (lib.elemAt srcs 0).rev}"
+-      "-DARCH=generic;ice40;ecp5;gowin"
+-      "-DBUILD_TESTS=ON"
+-      "-DICESTORM_INSTALL_PREFIX=${icestorm}"
+-      "-DTRELLIS_INSTALL_PREFIX=${trellis}"
+-      "-DTRELLIS_LIBDIR=${trellis}/lib/trellis"
+-      "-DGOWIN_BBA_EXECUTABLE=${python3Packages.apycula}/bin/gowin_bba"
+-      "-DUSE_OPENMP=ON"
+-      # warning: high RAM usage
+-      "-DSERIALIZE_CHIPDBS=OFF"
+-    ]
+-    ++ (lib.optional enableGui "-DBUILD_GUI=ON")
+-    ++ (lib.optional (enableGui && stdenv.isDarwin)
+-        "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks");
+-
+-  patchPhase = with builtins; ''
+-    # use PyPy for icestorm if enabled
+-    substituteInPlace ./ice40/CMakeLists.txt \
+-      --replace ''\'''${PYTHON_EXECUTABLE}' '${icestorm.pythonInterp}'
+-  '';
+-
+-  preBuild = ''
+-    ln -s ../${test_src.name} tests
+-  '';
+-
+-  doCheck = true;
+-
+-  postFixup = lib.optionalString enableGui ''
+-    wrapQtApp $out/bin/nextpnr-generic
+-    wrapQtApp $out/bin/nextpnr-ice40
+-    wrapQtApp $out/bin/nextpnr-ecp5
+-    wrapQtApp $out/bin/nextpnr-gowin
+-  '';
+-
+-  meta = with lib; {
+-    description = "Place and route tool for FPGAs";
+-    homepage    = "https://github.com/yosyshq/nextpnr";
+-    license     = licenses.isc;
+-    platforms   = platforms.all;
+-    maintainers = with maintainers; [ thoughtpolice emily ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bab3ff8b0e2..0e75b78f8ee2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16808,9 +16808,7 @@ with pkgs;
+ 
+   neko = callPackage ../development/compilers/neko { };
+ 
+-  nextpnr = callPackage ../development/compilers/nextpnr { };
+-
+-  nextpnrWithGui = libsForQt5.callPackage ../development/compilers/nextpnr {
++  nextpnrWithGui = libsForQt5.callPackage ../by-name/ne/nextpnr/package.nix {
+     enableGui = true;
+     inherit (darwin.apple_sdk.frameworks) OpenGL;
+   };

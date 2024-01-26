@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] publicsuffix-list: unstable-2023-02-16 -> 0-unstable-2024-01-07
-Date: Fri, 26 Jan 2024 02:18:04 +0000
-Message-ID: <282496.merged.1706235484@nixpkgs.nixlore.dev>
-In-Reply-To: <282496@nixpkgs.nixlore.dev>
-References: <282496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-node-shell: 1.8.1 -> 1.10.1
+Date: Fri, 26 Jan 2024 03:36:38 +0000
+Message-ID: <282090.rc1467194316@nixpkgs.nixlore.dev>
+In-Reply-To: <282090.patch.cce595290414@nixpkgs.nixlore.dev>
+References: <282090@nixpkgs.nixlore.dev> <282090.patch.cce595290414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282496
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282090#discussion_r1467194316
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e3843db702e7b3219972a64ed9c760f3e9ac6ef1.
+> diff --git a/pkgs/applications/networking/cluster/kubectl-node-shell/default.nix b/pkgs/applications/networking/cluster/kubectl-node-shell/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+> +  version = "1.10.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "kvaps";
+>      repo = "kubectl-node-shell";
+>      rev = "v${version}";
+> -    sha256 = "sha256-ZVLL++QTc4fvOTsFfaWVad/jj4EqPiZUpL7HsMb2AdE=";
+> +    sha256 = "sha256-QG1YQH2qd4TBkH42z9htni4llL13sEoBXlih4yc8r4w=";
+
+```suggestion
+    hash = "sha256-QG1YQH2qd4TBkH42z9htni4llL13sEoBXlih4yc8r4w=";
+```

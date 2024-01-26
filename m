@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: drop LLVM8
-Date: Fri, 26 Jan 2024 08:28:52 +0000
-Message-ID: <283551.r1845263932@nixpkgs.nixlore.dev>
-In-Reply-To: <283551@nixpkgs.nixlore.dev>
-References: <283551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijinja init at 1.0.12
+Date: Fri, 26 Jan 2024 09:40:44 +0000
+Message-ID: <283478.merged.1706262044@nixpkgs.nixlore.dev>
+In-Reply-To: <283478@nixpkgs.nixlore.dev>
+References: <283478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283551#pullrequestreview-1845263932
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283478
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Merged into master as 4c2c00adb9e03df33bccd6609b42cbf34ce5f09b.

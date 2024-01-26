@@ -1,15 +1,19 @@
-From: "sergeykranga" <sergeykranga@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 23.05: EC2 Instance Status Check failure when using gp3 volumes and enabling cloud-init
-Date: Fri, 26 Jan 2024 12:29:36 +0000
-Message-ID: <268986.c1911996973@nixpkgs.nixlore.dev>
-In-Reply-To: <268986@nixpkgs.nixlore.dev>
-References: <268986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xclicker: init at 1.5.0
+Date: Fri, 26 Jan 2024 18:20:24 +0000
+Message-ID: <269031.r1846293525@nixpkgs.nixlore.dev>
+In-Reply-To: <269031@nixpkgs.nixlore.dev>
+References: <269031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268986#issuecomment-1911996973
-X-GitHub-Login: sergeykranga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269031#pullrequestreview-1846293525
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illustris thanks for your work! i will be verifying the fix the next week
+Approved.
+
+Code and binary LGTM!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

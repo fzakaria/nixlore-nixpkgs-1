@@ -1,20 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] python3Packages.uamqp: add patch for CVE-2024-21646
-Date: Fri, 26 Jan 2024 21:49:11 +0000
-Message-ID: <284114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.uamqp: add patch for CVE-2024-21646
+Date: Fri, 26 Jan 2024 21:49:12 +0000
+Message-ID: <284114.patch.db442b8a98fa@nixpkgs.nixlore.dev>
+In-Reply-To: <284114@nixpkgs.nixlore.dev>
+References: <284114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284114/commits/db442b8a98fa8629074288a4b79cf7c7bf5b4a3c
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #280757.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 812b29310bfdaa3d45e38a76a9fdb286431d2696)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/284114
-base-commit: 205d4e308a7257e3004e384ac9006f1df003a95e
+ pkgs/development/python-modules/uamqp/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index c306068f7fdb..d357b8943b16 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , cython
+ , certifi
+ , CFNetwork
+@@ -28,6 +29,13 @@ buildPythonPackage rec {
+   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     ./darwin-azure-c-shared-utility-corefoundation.patch
+   ] ++ [
++    (fetchpatch {
++      name = "CVE-2024-21646.patch";
++      url = "https://github.com/Azure/azure-uamqp-c/commit/12ddb3a31a5a97f55b06fa5d74c59a1d84ad78fe.patch";
++      stripLen = 1;
++      extraPrefix = "src/vendor/azure-uamqp-c/";
++      hash = "sha256-9o3TNKFeJvZRZeS6qo2Zl+JVFrrqAGYWDQbusz4Ou+g=";
++    })
+     # Fix incompatible function pointer conversion error with clang 16.
+     ./clang-fix-incompatible-function-pointer-conversion.patch
+   ];

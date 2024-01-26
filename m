@@ -1,38 +1,380 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "haraldh" <haraldh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gbsplay: 0.0.94 -> 0.0.95
-Date: Fri, 26 Jan 2024 12:09:50 +0000
-Message-ID: <283992.patch.4271d77bccf7@nixpkgs.nixlore.dev>
-In-Reply-To: <283992@nixpkgs.nixlore.dev>
-References: <283992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-c: unstable-2023-07-08 -> 1.5.0
+Date: Fri, 26 Jan 2024 12:10:28 +0000
+Message-ID: <283783.c1911974613@nixpkgs.nixlore.dev>
+In-Reply-To: <283783@nixpkgs.nixlore.dev>
+References: <283783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283992/commits/4271d77bccf7c732cbbcd60ac3cb78956ffd9cf3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283783#issuecomment-1911974613
+X-GitHub-Login: haraldh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/gbsplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 283783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/gbsplay/default.nix b/pkgs/applications/audio/gbsplay/default.nix
-index 1e6bbdb4dd71..c8a0e7efe487 100644
---- a/pkgs/applications/audio/gbsplay/default.nix
-+++ b/pkgs/applications/audio/gbsplay/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gbsplay";
--  version = "0.0.94";
-+  version = "0.0.95";
- 
-   src = fetchFromGitHub {
-     owner = "mmitch";
-     repo = "gbsplay";
-     rev = version;
--    sha256 = "VpaXbjotmc/Ref1geiKkBX9UhbPxfAGkFAdKVxP8Uxo=";
-+    sha256 = "sha256-s6TGAWwIm2raXk3kA3D0/fg+Hn3O/lerPlxGOryXIBQ=";
-   };
- 
-   configureFlags = [
+  15 packages marked as broken and skipped:
+
+- gnomeExtensions.easyScreenCast
+- postgresql14JitPackages.cstore_fdw
+- postgresql14Packages.cstore_fdw
+- postgresql15JitPackages.cstore_fdw
+- postgresql15Packages.cstore_fdw
+- postgresql16JitPackages.cstore_fdw
+- postgresql16Packages.cstore_fdw
+- postgresqlJitPackages.cstore_fdw
+- python312Packages.karton-autoit-ripper
+- python312Packages.karton-autoit-ripper.dist
+- python312Packages.karton-config-extractor
+- python312Packages.karton-config-extractor.dist
+- python312Packages.karton-yaramatcher
+- python312Packages.karton-yaramatcher.dist
+- xmonad_log_applet
+
+  6 packages failed to build:
+
+- anbox
+- houdini
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python312Packages.malduck
+- python312Packages.malduck.dist
+
+  335 packages built:
+
+- aaxtomp3
+- acquire (python311Packages.acquire)
+- acquire.dist (python311Packages.acquire.dist)
+- adapta-gtk-theme
+- apkid
+- apkid.dist
+- arch-install-scripts
+- bash-preexec
+- bashup-events32
+- bashup-events44
+- bats
+- bottles
+- bottles-unwrapped
+- breath-theme
+- budgie.budgie-control-center
+- budgie.budgie-control-center.debug
+- budgie.budgie-desktop
+- budgie.budgie-desktop-with-plugins
+- budgie.budgie-gsettings-overrides
+- budgiePlugins.budgie-analogue-clock-applet
+- budgiePlugins.budgie-user-indicator-redux
+- buildah
+- buildah.man
+- cage
+- cagebreak
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.muffin
+- cinnamon.muffin.dev
+- cinnamon.muffin.man
+- collectd
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- cri-o
+- cri-o.man
+- criu
+- criu.dev
+- criu.man
+- crun
+- dgoss
+- dwl
+- dwl.man
+- esdm
+- frr
+- fwupd
+- fwupd.debug
+- fwupd.dev
+- fwupd.devdoc
+- fwupd.installedTests
+- fwupd.lib
+- fwupd.man
+- gamescope
+- git-ftp
+- gnome-browser-connector
+- gnome-firmware
+- gnome.gdm
+- gnome.gdm.debug
+- gnome.gdm.dev
+- gnome.gnome-applets
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-remote-desktop
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.gnome-software
+- gnome.gnome-terminal
+- gnome.gnome-tweaks
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43
+- gnome.mutter43.debug
+- gnome.mutter43.dev
+- gnome.mutter43.devdoc
+- gnome.mutter43.man
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hikari
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.hy3
+- hyprpicker
+- hyprshot
+- imhex
+- incus
+- input-leap
+- ix
+- kde-rounded-corners
+- kicadAddons.kikit
+- kicadAddons.kikit-library
+- kikit
+- kikit.dist
+- kismet
+- krunvm
+- labwc
+- labwc.man
+- latte-dock
+- layan-kde
+- libei
+- libgadu
+- libivykis
+- libnats-c
+- libnats-c.debug
+- libnats-c.dev
+- libsForQt5.applet-window-appmenu
+- libsForQt5.bismuth
+- libsForQt5.discover
+- libsForQt5.kde-cli-tools
+- libsForQt5.kdeplasma-addons
+- libsForQt5.kdev-php
+- libsForQt5.kdev-python
+- libsForQt5.kdevelop
+- libsForQt5.kdevelop-unwrapped
+- libsForQt5.khotkeys
+- libsForQt5.khotkeys.bin
+- libsForQt5.khotkeys.dev
+- libsForQt5.kinfocenter
+- libsForQt5.kmenuedit
+- libsForQt5.krohnkite
+- libsForQt5.kwin
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kwin.dev
+- libsForQt5.kzones
+- libsForQt5.parachute
+- libsForQt5.plasma-bigscreen
+- libsForQt5.plasma-browser-integration
+- libsForQt5.plasma-desktop
+- libsForQt5.plasma-disks
+- libsForQt5.plasma-disks.bin
+- libsForQt5.plasma-disks.dev
+- libsForQt5.plasma-mobile
+- libsForQt5.plasma-remotecontrollers
+- libsForQt5.plasma-workspace
+- libsForQt5.plasma-workspace.dev
+- libsForQt5.powerdevil
+- libsForQt5.systemsettings
+- libsForQt5.systemsettings.bin
+- libsForQt5.systemsettings.dev
+- libsForQt5.xdg-desktop-portal-kde
+- lightly-boehs
+- lightly-qt
+- locate-dominating-file
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lxd
+- mapserver
+- mir
+- mir.dev
+- miriway
+- mojave-gtk-theme
+- monitor
+- mons
+- msmtp
+- nix-direnv
+- nordic
+- nordic.sddm
+- nsjail
+- nwg-panel
+- nwg-panel.dist
+- ocserv
+- otpclient
+- out-of-tree
+- packcc
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-onboarding
+- pantheon.elementary-session-settings
+- pantheon.elementary-settings-daemon
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-about
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- pdf2odt
+- pdfmm
+- phoc
+- phosh
+- phosh-mobile-settings
+- pidginPackages.purple-googlechat
+- pidginPackages.purple-hangouts
+- podman
+- podman.man
+- postgresql12JitPackages.cstore_fdw
+- postgresql12JitPackages.postgis
+- postgresql12JitPackages.postgis.doc
+- postgresql12Packages.cstore_fdw
+- postgresql12Packages.postgis
+- postgresql12Packages.postgis.doc
+- postgresql13JitPackages.cstore_fdw
+- postgresql13JitPackages.postgis
+- postgresql13JitPackages.postgis.doc
+- postgresql13Packages.cstore_fdw
+- postgresql13Packages.postgis
+- postgresql13Packages.postgis.doc
+- postgresql14JitPackages.postgis
+- postgresql14JitPackages.postgis.doc
+- postgresql14Packages.postgis
+- postgresql14Packages.postgis.doc
+- postgresqlJitPackages.postgis (postgresql15JitPackages.postgis)
+- postgresqlJitPackages.postgis.doc (postgresql15JitPackages.postgis.doc)
+- postgresql15Packages.postgis
+- postgresql15Packages.postgis.doc
+- postgresql16JitPackages.postgis
+- postgresql16JitPackages.postgis.doc
+- postgresql16Packages.postgis
+- postgresql16Packages.postgis.doc
+- protobufc
+- protobufc.dev
+- protobufc.lib
+- python311Packages.dissect
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect.dist
+- python311Packages.karton-autoit-ripper
+- python311Packages.karton-autoit-ripper.dist
+- python311Packages.karton-config-extractor
+- python311Packages.karton-config-extractor.dist
+- python311Packages.karton-yaramatcher
+- python311Packages.karton-yaramatcher.dist
+- python311Packages.malduck
+- python311Packages.malduck.dist
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile.dist
+- python311Packages.yara-python
+- python311Packages.yara-python.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.yara-python
+- python312Packages.yara-python.dist
+- qogir-kde
+- qtile
+- riemann_c_client
+- riemann_c_client.bin
+- riemann_c_client.dev
+- river
+- river.man
+- rivercarro
+- s0ix-selftest-tool
+- shunit2
+- sierra-breeze-enhanced
+- spyre
+- stacs
+- stacs.dist
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- syslogng
+- syslogng.man
+- tinywl
+- ttwatch
+- umurmur
+- unbound-full
+- unbound-full.lib
+- unbound-full.man
+- utterly-nord-plasma
+- vimix-gtk-themes
+- volatility3
+- volatility3.dist
+- wacomtablet
+- waybar
+- waybox
+- wayfire
+- wayfire-with-plugins
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- weston
+- wgnord
+- whitesur-gtk-theme
+- whitesur-kde
+- windmill
+- wingpanel-indicator-ayatana
+- wio
+- wlprop
+- wlroots (wlroots_0_17)
+- wlroots.examples (wlroots_0_17.examples)
+- wlroots_0_15
+- wlroots_0_15.examples
+- wlroots_0_16
+- wlroots_0_16.examples
+- wsl-vpnkit
+- xdg-desktop-portal-hyprland
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- yadm
+- yara
+- yaralyzer
+- yaralyzer.dist
+- zbackup
+- zxfer

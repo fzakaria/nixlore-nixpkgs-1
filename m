@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
-Date: Fri, 26 Jan 2024 13:03:43 +0000
-Message-ID: <283956.c1912037754@nixpkgs.nixlore.dev>
-In-Reply-To: <283956@nixpkgs.nixlore.dev>
-References: <283956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 13:08:15 +0000
+Message-ID: <283973.c1912043423@nixpkgs.nixlore.dev>
+In-Reply-To: <283973@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956#issuecomment-1912037754
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#issuecomment-1912043423
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume it isn't compatible with the most recent version we already have and we cannot just update that like in the past?
-
-I wanted to do this in two steps:
-- Just add the package
-- set [`abseil-cpp = abseil-cpp_202401` in `all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/e78f177a8a7a79d6c7e1fcfe509901e87658ec63/pkgs/top-level/all-packages.nix#L20454) (targetting `staging`)
+@ofborg build babashka clojure-lsp clj-kondo zprint jet cljfmt

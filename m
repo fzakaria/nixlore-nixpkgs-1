@@ -1,15 +1,19 @@
-From: "ProducerMatt" <ProducerMatt@users.noreply.github.com>
+From: "qjoly" <qjoly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsbkb: 1.2.1 -> 1.3
-Date: Fri, 26 Jan 2024 06:16:21 +0000
-Message-ID: <283748.c1911541686@nixpkgs.nixlore.dev>
-In-Reply-To: <283748@nixpkgs.nixlore.dev>
-References: <283748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 06:17:59 +0000
+Message-ID: <283768.r1845117602@nixpkgs.nixlore.dev>
+In-Reply-To: <283768@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283748#issuecomment-1911541686
-X-GitHub-Login: ProducerMatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#pullrequestreview-1845117602
+X-GitHub-Login: qjoly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works for me!
+Approved.
+
+Great work ! Thank you
+
+Reviewed-by: qjoly <qjoly@users.noreply.github.com>

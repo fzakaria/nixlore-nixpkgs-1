@@ -1,32 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Fri, 26 Jan 2024 12:49:10 +0000
-Message-ID: <284011.patch.29968ee5eec1@nixpkgs.nixlore.dev>
-In-Reply-To: <284011@nixpkgs.nixlore.dev>
-References: <284011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emilua: refactor
+Date: Fri, 26 Jan 2024 12:49:11 +0000
+Message-ID: <283805.rc1467615722@nixpkgs.nixlore.dev>
+In-Reply-To: <283805.patch.fa96c0808ad3@nixpkgs.nixlore.dev>
+References: <283805@nixpkgs.nixlore.dev> <283805.patch.fa96c0808ad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284011/commits/29968ee5eec13ea77dd2a9ee8454f825a5028a35
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283805#discussion_r1467615722
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/interpreters/emilua/default.nix b/pkgs/development/interpreters/emilua/default.nix
+> @@ -93,6 +95,12 @@ stdenv.mkDerivation rec {
+>      substituteInPlace src/emilua_gperf.awk  --replace '#!/usr/bin/env -S gawk --file' '#!${gawk}/bin/gawk -f'
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 26e4dc094950..7bd731296827 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -5256,7 +5256,8 @@
-     "valve" = ps: with ps; [
-     ];
-     "vasttrafik" = ps: with ps; [
--    ]; # missing inputs: vtjp
-+      vtjp
-+    ];
-     "velbus" = ps: with ps; [
-       aiohttp-cors
-       aiohttp-fast-url-dispatcher
+${lib.getExe gawk} -f

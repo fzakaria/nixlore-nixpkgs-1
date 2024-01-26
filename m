@@ -1,29 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Insomnium: 0.2.3-a init.
-Date: Fri, 26 Jan 2024 09:27:43 +0000
-Message-ID: <283701.rc1467408760@nixpkgs.nixlore.dev>
-In-Reply-To: <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
-References: <283701@nixpkgs.nixlore.dev> <283701.patch.5496ac33a51e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.dissect-target: relax flow-record
+Date: Fri, 26 Jan 2024 09:27:59 +0000
+Message-ID: <283939.c1911737383@nixpkgs.nixlore.dev>
+In-Reply-To: <283939@nixpkgs.nixlore.dev>
+References: <283939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283701#discussion_r1467408760
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283939#issuecomment-1911737383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/insomnium/default.nix b/pkgs/development/web/insomnium/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +    if stdenv.isDarwin then "${name}.signed.dmg" else "${name}.AppImage";
-> +
-> +  src = pkgs.fetchurl {
-> +    url =
-> +      "https://github.com/ArchGPT/insomnium/releases/download/core%40${version}/${filename}";
-> +    sha256 = if stdenv.isDarwin then
-> +      "sha256-OlYfoNNBPSMYDVSIsANKW7yy1DPkYA4x0ALgyipS2d8="
-> +    else
+Result of `nixpkgs-review pr 283939` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think it's fair to assume that `!stdenv.isDarwin` is `stdenv.Linux && stdenv.x86_64` (or even `stdenv.isLinux`). I'd prefer a proper distinction as in the following:
+  29 packages built:
 
-https://github.com/NixOS/nixpkgs/blob/782e77866f7c36de4e208b04894f2ed4f6ad8fb0/pkgs/applications/science/biology/blast/bin.nix#L18-L33
+- acquire (python311Packages.acquire)
+- acquire.dist (python311Packages.acquire.dist)
+- python311Packages.bx-python
+- python311Packages.bx-python.dist
+- python311Packages.dissect
+- python311Packages.dissect-btrfs
+- python311Packages.dissect-btrfs.dist
+- python311Packages.dissect-jffs
+- python311Packages.dissect-jffs.dist
+- python311Packages.dissect-target
+- python311Packages.dissect-target.dist
+- python311Packages.dissect.dist
+- python311Packages.python-lzo
+- python311Packages.python-lzo.dist
+- readmdict (python311Packages.readmdict)
+- readmdict.dist (python311Packages.readmdict.dist)
+- python312Packages.dissect-btrfs
+- python312Packages.dissect-btrfs.dist
+- python312Packages.dissect-jffs
+- python312Packages.dissect-jffs.dist
+- python312Packages.python-lzo
+- python312Packages.python-lzo.dist
+- python312Packages.readmdict
+- python312Packages.readmdict.dist
+- tebreak
+- tebreak.dist
+- ubi_reader
+- ubi_reader.dist
+- ubidump

@@ -1,83 +1,51 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "Sixstring982" <Sixstring982@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simple-dftd3: add python bindings
-Date: Fri, 26 Jan 2024 16:58:15 +0000
-Message-ID: <284057.patch.c5acc7a3a9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <284057@nixpkgs.nixlore.dev>
-References: <284057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.type_eq: Fix build failure due to source tarball change
+Date: Fri, 26 Jan 2024 17:01:04 +0000
+Message-ID: <284058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284057/commits/c5acc7a3a9f81d7ac64b6a692d204e4e5056bef9
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284058
+X-GitHub-Login: Sixstring982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/simple-dftd3/python.nix | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
+v0.0.1 of `type_eq` needed to be re-released, due to feedback from `opam-repository`, which edited the `type_eq.opam` file. Due to this change, the source tarball changed slightly, and its hash is now different.
 
-diff --git a/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix b/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
-new file mode 100644
-index 000000000000..74f24e10f55f
---- /dev/null
-+++ b/pkgs/development/libraries/science/chemistry/simple-dftd3/python.nix
-@@ -0,0 +1,42 @@
-+{ buildPythonPackage
-+, pkg-config
-+, meson
-+, simple-dftd3
-+, cffi
-+, numpy
-+, toml
-+, qcengine
-+, pyscf
-+, ase
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage {
-+  inherit (simple-dftd3) pname version src meta;
-+
-+  # pytest is also required for installation, not only testing
-+  nativeBuildInputs = [ pytestCheckHook ];
-+
-+  buildInputs = [ simple-dftd3 ];
-+
-+  propagatedBuildInputs = [
-+    cffi
-+    numpy
-+    toml
-+  ];
-+
-+  checkInputs = [
-+    ase
-+    qcengine
-+    pyscf
-+  ];
-+
-+  preConfigure = ''
-+    cd python
-+  '';
-+
-+  # The compiled CFFI is not placed correctly before pytest invocation
-+  preCheck = ''
-+    find . -name "_libdftd3*" -exec cp {} ./dftd3/. \;
-+  '';
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e48f85ef1392..9cd835cc2f63 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13272,6 +13272,10 @@ self: super: with self; {
- 
-   simplesat = callPackage ../development/python-modules/simplesat { };
- 
-+  simple-dftd3 = callPackage ../development/libraries/science/chemistry/simple-dftd3/python.nix {
-+    inherit (pkgs) simple-dftd3;
-+  };
-+
-   simple-di = callPackage ../development/python-modules/simple-di { };
- 
-   simple-rest-client = callPackage ../development/python-modules/simple-rest-client { };
+We need to update the hash in its `nixpkgs` definition.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284058
+base-commit: fedc949f84f081c671cb15f8cbb52fc944f2e767

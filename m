@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.vtjp: init at 0.2.1
-Date: Fri, 26 Jan 2024 14:11:25 +0000
-Message-ID: <284011.merged.1706278285@nixpkgs.nixlore.dev>
-In-Reply-To: <284011@nixpkgs.nixlore.dev>
-References: <284011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Coq 8.19.0
+Date: Fri, 26 Jan 2024 14:12:43 +0000
+Message-ID: <284024.c1912132576@nixpkgs.nixlore.dev>
+In-Reply-To: <284024@nixpkgs.nixlore.dev>
+References: <284024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284024#issuecomment-1912132576
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37840f1f8551762c445bedcf2f19f007c7128fd3.
+@GrahamcOfBorg build coqPackages_8_19.QuickChick

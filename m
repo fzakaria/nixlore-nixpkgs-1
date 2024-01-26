@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elasticmq-server-bin: 1.5.5 -> 1.5.6
-Date: Fri, 26 Jan 2024 13:08:27 +0000
-Message-ID: <284013.patch.d74eaa880d01@nixpkgs.nixlore.dev>
-In-Reply-To: <284013@nixpkgs.nixlore.dev>
-References: <284013@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_ocamlPackages.ppxlib_0.30.0_=E2=86=92_0.31.?= =?utf-8?q?0?=
+Date: Fri, 26 Jan 2024 13:08:50 +0000
+Message-ID: <283987.c1912044112@nixpkgs.nixlore.dev>
+In-Reply-To: <283987@nixpkgs.nixlore.dev>
+References: <283987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284013/commits/d74eaa880d010948705d76936cdd458289108e2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283987#issuecomment-1912044112
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/elasticmq-server-bin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> What should we do regarding `vcaml`?
 
-diff --git a/pkgs/servers/elasticmq-server-bin/default.nix b/pkgs/servers/elasticmq-server-bin/default.nix
-index 82b1a97cd51c..bc93e644a178 100644
---- a/pkgs/servers/elasticmq-server-bin/default.nix
-+++ b/pkgs/servers/elasticmq-server-bin/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "elasticmq-server";
--  version = "1.5.5";
-+  version = "1.5.6";
- 
-   src = fetchurl {
-     url = "https://s3-eu-west-1.amazonaws.com/softwaremill-public/${finalAttrs.pname}-${finalAttrs.version}.jar";
--    sha256 = "sha256-LjaabD9Ax0Jy1OJgEX2TWctEfsK7jlzWKAOq6RCVeqQ=";
-+    sha256 = "sha256-WdwKIQFWu8R/9CQZFjVLkplRC0pbYoyb/6FjJu80NRU=";
-   };
- 
-   # don't do anything?
+I was hoping you would have a solution! I'm a complete newb to ocaml and it's ecosystem. For `vcaml` I get:
+
+       last 10 log lines:
+       > Error: The functor application is ill-typed.
+       >        These arguments:
+       >          $S1 Open_on_rhs_intf ()
+       >        do not match these parameters:
+       >          functor (X : Base__Applicative_intf.For_let_syntax) (Intf : ...)
+       >          (Impl : Intf.S) -> ...
+       >        1. Module $S1 matches the expected module type Base__Applicative_intf.For_let_syntax
+       >        2. Module Open_on_rhs_intf matches the expected module type
+       >        3. The functor was expected to be applicative at this position
+
+Also for `ppx_cstubs`
+
+       last 10 log lines:
+       > File "src/internal/ppxc__script_real.ml", line 171, characters 26-43:
+       > 171 | module C_content_phase0 = C_content_make ()
+       >                                 ^^^^^^^^^^^^^^^^^
+       > Error: The functor was expected to be applicative at this position
+
+My aim is to get `timedesc` packaged (in order to package another application), but that requires `ppxlib` to be updated first.

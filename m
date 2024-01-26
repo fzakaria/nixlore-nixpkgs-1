@@ -1,41 +1,81 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python/catch_conflicts: scan $out, not sys.path
-Date: Fri, 26 Jan 2024 17:47:02 +0000
-Message-ID: <284067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python/catch_conflicts: scan $out, not sys.path
+Date: Fri, 26 Jan 2024 17:47:03 +0000
+Message-ID: <284067.patch.a9861fab446e@nixpkgs.nixlore.dev>
+In-Reply-To: <284067@nixpkgs.nixlore.dev>
+References: <284067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284067/commits/a9861fab446e33584b8c25a1b074b6a7d2750d65
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This changes the non-legacy version of pythonCatchConflictsHook
+to recursively scan the output of the target derivation  as well
+as its propagatedBuildInputs for duplicate dependencies.
 
-This changes the non-legacy version of pythonCatchConflictsHook to recursively scan the output of the target derivation  as well as its propagatedBuildInputs for duplicate dependencies.
+Previously, we did scan sys.path but did prove problematic as it
+produced false positives i.e. when build-time dependencies of
+hooks - such as setuptools in pythonCatchConflictsHook itself -
+where mistakenly flagged as duplicates; even though the are
+not included in the outputs of the target dervation.
 
-Previously, we did scan sys.path but that did turn out to be problematic as it produced false positives i.e. when build-time dependencies of hooks - such as setuptools in pythonCatchConflictsHook itself - where mistakenly flagged as duplicates; even though the are not included in the outputs of the target dervation.
+As all python runtime-dependencies are currently passed via
+propagatedBuildInputs in nixpkgs, scanning that plus
+site-packages seems sufficient to catch all conflicts that
+matter at runtime and less likely to produce false positives.
 
-As all python runtime-dependencies are currently passed via propagatedBuildInputs in nixpkgs, scanning that plus site-packages seems sufficient to catch all conflicts that matter at runtime and less likely to produce false positives.
-
+The legacyHook in catch_conflicts_py2.py needs to be migrated
+as well, if it's still needed.
 ---
+ .../python/catch_conflicts/catch_conflicts.py | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-## Status
-
-DRAFT for discussion about a fix of https://github.com/NixOS/nixpkgs/issues/283695,
-Please read the issue description for context.
-
-Checked basic functionality on master, but needs further testing before I feel comfortable with a merge and the legacyHook in catch_conflicts_py2.py needs to be migrated as well, if it's still needed.
-
-targets python-updates as quite a few rebuilds would be expected for hook change.
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284067
-base-commit: 6544d7a7eb3d8914160cb51c82af870baaa6d049
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+index d5c99e64751c..9339c62a6399 100644
+--- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
++++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+@@ -2,21 +2,35 @@ from importlib.metadata import PathDistribution
+ from pathlib import Path
+ import collections
+ import sys
++import os
+ 
+ 
+ do_abort = False
+ packages = collections.defaultdict(list)
++out_path = Path(os.getenv("out"))
++version = sys.version_info
++site_packages_path = f'lib/python{version[0]}.{version[1]}/site-packages'
+ 
+ 
+-for path in sys.path:
+-    for dist_info in Path(path).glob("*.dist-info"):
+-        dist = PathDistribution(dist_info)
++def find_packages(store_path, site_packages_path):
++    site_packages = (store_path / site_packages_path)
++    propagated_build_inputs = (store_path / "nix-support/propagated-build-inputs")
++    if site_packages.exists():
++        for dist_info in site_packages.glob("*.dist-info"):
++            dist = PathDistribution(dist_info)
++            packages[dist._normalized_name].append(
++                f"{dist._normalized_name} {dist.version} ({dist._path})"
++            )
+ 
+-        packages[dist._normalized_name].append(
+-            f"{dist._normalized_name} {dist.version} ({dist._path})"
+-        )
++    if propagated_build_inputs.exists():
++        with open(propagated_build_inputs, "r") as f:
++            build_inputs = f.read().strip().split(" ")
++            for build_input in build_inputs:
++                find_packages(Path(build_input), site_packages_path)
+ 
+ 
++find_packages(out_path, site_packages_path)
++
+ for name, duplicates in packages.items():
+     if len(duplicates) > 1:
+         do_abort = True

@@ -1,15 +1,24 @@
-From: "robbevp" <robbevp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.2 -> 3.2.3
-Date: Fri, 26 Jan 2024 12:20:10 +0000
-Message-ID: <281754.c1911985477@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 13:14:45 +0000
+Message-ID: <281754.c1912051413@nixpkgs.nixlore.dev>
 In-Reply-To: <281754@nixpkgs.nixlore.dev>
 References: <281754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281754#issuecomment-1911985477
-X-GitHub-Login: robbevp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281754#issuecomment-1912051413
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we get this backported to 23.11?
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-281754-to-release-23.11 origin/release-23.11
+cd .worktree/backport-281754-to-release-23.11
+git switch --create backport-281754-to-release-23.11
+git cherry-pick -x 5804d11d280e39abbee5fd9d746890ea1e449a59
+```

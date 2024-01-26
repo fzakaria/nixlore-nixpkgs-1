@@ -1,23 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-*: 1.0.5 -> 2.2.2
-Date: Fri, 26 Jan 2024 22:53:19 +0000
-Message-ID: <284109.rc1468219421@nixpkgs.nixlore.dev>
-In-Reply-To: <284109.patch.0268542b5779@nixpkgs.nixlore.dev>
-References: <284109@nixpkgs.nixlore.dev> <284109.patch.0268542b5779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: fix plasmaMobileGear path
+Date: Fri, 26 Jan 2024 22:55:16 +0000
+Message-ID: <284130.c1912800504@nixpkgs.nixlore.dev>
+In-Reply-To: <284130@nixpkgs.nixlore.dev>
+References: <284130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284109#discussion_r1468219421
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284130#issuecomment-1912800504
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/update.sh b/pkgs/development/tools/continuous-integration/woodpecker/update.sh
-> @@ -1,5 +1,5 @@
->  #!/usr/bin/env nix-shell
-> -#!nix-shell -i bash -p nix wget prefetch-yarn-deps nix-prefetch-github jq nix-prefetch pnpm-lock-export
-> +#!nix-shell -i bash -p nix wget jq nix-prefetch pnpm-lock-export
-
-```suggestion
-#!nix-shell -i bash -p nix wget jq nix-prefetch
-```
+cc: @K900

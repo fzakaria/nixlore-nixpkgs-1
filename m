@@ -1,53 +1,46 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] esphome: add missing dependency for discovery with ping
-Date: Fri, 26 Jan 2024 17:33:24 +0000
-Message-ID: <284065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] esphome: add missing dependency for discovery with ping
+Date: Fri, 26 Jan 2024 17:33:25 +0000
+Message-ID: <284065.patch.f0faed2bca4c@nixpkgs.nixlore.dev>
+In-Reply-To: <284065@nixpkgs.nixlore.dev>
+References: <284065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284065/commits/f0faed2bca4ca5adedcf5abd13fdc08ff7478dd2
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When using `ESPHOME_DASHBOARD_USE_PING=true` it requires `ping` from `iputils` to discover online devices.
-
-https://github.com/esphome/esphome/blob/1821ddd9969b9f9e66a48570ccabd17fccf1364d/esphome/dashboard/status/ping.py#L13-L17
-
-Also fixed description path esphome/esphome#426.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/esphome/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284065
-base-commit: be99314e4db4f40885ee8e2df63c41801aad8146
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 1fa0f479d0da..89bf35430496 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -6,6 +6,7 @@
+ , platformio
+ , esptool
+ , git
++, iputils
+ }:
+ 
+ let
+@@ -74,10 +75,11 @@ python.pkgs.buildPythonApplication rec {
+   ];
+ 
+   makeWrapperArgs = [
+-    # platformio is used in esphomeyaml/platformio_api.py
+-    # esptool is used in esphomeyaml/__main__.py
+-    # git is used in esphomeyaml/writer.py
+-    "--prefix PATH : ${lib.makeBinPath [ platformio esptool git ]}"
++    # platformio is used in esphome/platformio_api.py
++    # esptool is used in esphome/__main__.py
++    # git is used in esphome/writer.py
++    # iputils is used in esphome/dashboard/status/ping.py
++    "--prefix PATH : ${lib.makeBinPath [ platformio esptool git iputils ]}"
+     "--prefix PYTHONPATH : $PYTHONPATH" # will show better error messages
+     "--set ESPHOME_USE_SUBPROCESS ''"
+   ];

@@ -1,23 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add aarch64-darwin target
-Date: Fri, 26 Jan 2024 12:40:20 +0000
-Message-ID: <268249.c1912009404@nixpkgs.nixlore.dev>
-In-Reply-To: <268249@nixpkgs.nixlore.dev>
-References: <268249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raspberrypi-wireless-firmware, raspberrypi-firmware, linux-rpi: sync to Raspberry Pi OS Bookworm release
+Date: Fri, 26 Jan 2024 14:39:20 +0000
+Message-ID: <268280.c1912172045@nixpkgs.nixlore.dev>
+In-Reply-To: <268280@nixpkgs.nixlore.dev>
+References: <268280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268249#issuecomment-1912009404
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268280#issuecomment-1912172045
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hi, so I just released ( was reviewing one of PRs) that there are 3 PRs releated to adding logseq darwin 
-
-https://github.com/NixOS/nixpkgs/pull/268249
-https://github.com/NixOS/nixpkgs/pull/248090
-https://github.com/NixOS/nixpkgs/pull/191091
-
-can I ask you to collaborate on a new PR ? feel free to reach out for help
-
-looking forward on getting this merged !
+Please see https://github.com/NixOS/nixpkgs/pull/284035

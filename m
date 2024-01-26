@@ -1,19 +1,23 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.3.14.2358 -> 0.3.17.2409
-Date: Fri, 26 Jan 2024 22:12:52 +0000
-Message-ID: <283007.r1846626735@nixpkgs.nixlore.dev>
-In-Reply-To: <283007@nixpkgs.nixlore.dev>
-References: <283007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 6.5.3206.50 -> 6.5.3206.55
+Date: Fri, 26 Jan 2024 23:20:46 +0000
+Message-ID: <282754.r1846719512@nixpkgs.nixlore.dev>
+In-Reply-To: <282754@nixpkgs.nixlore.dev>
+References: <282754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283007#pullrequestreview-1846626735
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282754#pullrequestreview-1846719512
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Result of `nixpkgs-review pr 282754` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: jocelynthode <jocelynthode@users.noreply.github.com>
+  1 package built:
+
+- vivaldi
+
+Reviewed-by: spacefault <spacefault@users.noreply.github.com>

@@ -1,34 +1,22 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] linux_6_1: 6.1.74 -> 6.1.75
-Date: Fri, 26 Jan 2024 11:13:27 +0000
-Message-ID: <283975.patch.2edd0d7164ed@nixpkgs.nixlore.dev>
-In-Reply-To: <283975@nixpkgs.nixlore.dev>
-References: <283975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 11:14:55 +0000
+Message-ID: <283768.rc1467534824@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.rc1467364694@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.rc1467364694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975/commits/2edd0d7164ed93b58b25a5fb47f0d8e79aa66c03
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467534824
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e264cdc38b2fc9e110054d5598fbc11bc6d65da3)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/netmaker/netmaker.nix b/nixos/modules/services/networking/netmaker/netmaker.nix
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b479b75eb8c0..86f9007f4653 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -8,8 +8,8 @@
-         "hash": "sha256:1dfbbydmayfj9npx3z0g38p574pmcx3qgs49dv0npigl48wd9yvq"
-     },
-     "6.1": {
--        "version": "6.1.74",
--        "hash": "sha256:08i0pgmmdnrmlha6ncl6if39rqg44c9dqyggf0swxlmfkzbx3yxp"
-+        "version": "6.1.75",
-+        "hash": "sha256:0mis14ll6xmhw71vfpw1aahi5z207qysha7x316fq4qc6c899lbc"
-     },
-     "5.15": {
-         "version": "5.15.148",
+- I'm pretty sure `mosquitto.listeners` list gets merged by the nix module so it should not be an issue.
+- `coredns` is covered by [reusable snippet](https://coredns.io/manual/configuration/#reusable-snippets) mixed with `coredns.defaults.config`
+- covered by `cfg.webserver.openFirewall` defaulting to `true`
+- I'm pretty sure that `CAP_NET_BIND_SERVICE` is required for caddy to listen on low ports (80/443) because it runs at it's own user
+
+generally Netmaker wants to be exposed to the internet on a specific domain with TLS, the more I dig into it the more I see it could accommodate to non-public TLS running on private network itself (could probably implement nixos test in containers), but let's not get ahead of ourselves and implement everything at once.

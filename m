@@ -1,48 +1,15 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/esphome: add option to use ping to check online status of devices
-Date: Fri, 26 Jan 2024 18:38:14 +0000
-Message-ID: <284075.patch.17243e6a84f3@nixpkgs.nixlore.dev>
-In-Reply-To: <284075@nixpkgs.nixlore.dev>
-References: <284075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest.nvidiaPackages.{latest,vulkan_beta}.open: broken on 6.7
+Date: Fri, 26 Jan 2024 18:38:22 +0000
+Message-ID: <284062.merged.1706294302@nixpkgs.nixlore.dev>
+In-Reply-To: <284062@nixpkgs.nixlore.dev>
+References: <284062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284075/commits/17243e6a84f3efe2b2b0d8d6eea9de16baff5046
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284062
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/esphome.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
-index 4fc007a97683..3c0fd8aed08a 100644
---- a/nixos/modules/services/home-automation/esphome.nix
-+++ b/nixos/modules/services/home-automation/esphome.nix
-@@ -63,6 +63,12 @@ in
-       '';
-       type = types.listOf types.str;
-     };
-+
-+    usePing = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = lib.mdDoc "Use ping to check online status of devices instead of mDNS";
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -74,8 +80,10 @@ in
-       wantedBy = ["multi-user.target"];
-       path = [cfg.package];
- 
--      # platformio fails to determine the home directory when using DynamicUser
--      environment.PLATFORMIO_CORE_DIR = "${stateDir}/.platformio";
-+      environment = {
-+        # platformio fails to determine the home directory when using DynamicUser
-+        PLATFORMIO_CORE_DIR = "${stateDir}/.platformio";
-+      } // lib.optionalAttrs cfg.usePing { ESPHOME_DASHBOARD_USE_PING = "true"; };
- 
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/esphome dashboard ${esphomeParams} ${stateDir}";
+Merged into master as 0f1b5ab6408fdb30e89e3a317eb8f22c2d549875.

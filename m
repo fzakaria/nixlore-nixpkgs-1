@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eid-mw: 5.1.11 -> 5.1.15
-Date: Fri, 26 Jan 2024 11:43:06 +0000
-Message-ID: <283799.c1911942551@nixpkgs.nixlore.dev>
-In-Reply-To: <283799@nixpkgs.nixlore.dev>
-References: <283799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: Rename extraOptions to settings
+Date: Fri, 26 Jan 2024 11:45:42 +0000
+Message-ID: <283972.r1845612274@nixpkgs.nixlore.dev>
+In-Reply-To: <283972@nixpkgs.nixlore.dev>
+References: <283972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283799#issuecomment-1911942551
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283972#pullrequestreview-1845612274
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1413
+I think this should have a
+```nix
+(mkRenamedOptionModule ["services" "nextcloud" "extraOptions" ] [ "services" "nextcloud" "settings" ])
+```

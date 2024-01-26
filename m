@@ -1,45 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
-Date: Fri, 26 Jan 2024 12:17:34 +0000
-Message-ID: <283973.rc1467589529@nixpkgs.nixlore.dev>
-In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
-References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] shim-unsigned: 15.7 -> 15.8
+Date: Fri, 26 Jan 2024 12:18:58 +0000
+Message-ID: <283996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467589529
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283996
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-> @@ -16,14 +16,13 @@
-> [...]
-> -    "-J-Dsun.stderr.encoding=UTF-8"
->    ]
->    # Extra arguments to be passed to the native-image
->  , extraNativeImageBuildArgs ? [ ]
->    # XMX size of GraalVM during build
->  , graalvmXmx ? "-J-Xmx6g"
->  , meta ? { }
-> +, LC_ALL ? "en_US.UTF-8"
+Bot-based backport to `release-23.11`, triggered by a label in #283471.
 
-```
- git diff
-diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-index f0e73901c8db..d19eeb915914 100644
---- a/pkgs/build-support/build-graalvm-native-image/default.nix
-+++ b/pkgs/build-support/build-graalvm-native-image/default.nix
-@@ -22,7 +22,7 @@
-   # XMX size of GraalVM during build
- , graalvmXmx ? "-J-Xmx6g"
- , meta ? { }
--, LC_ALL ? "en_US.UTF-8"
-+, LC_ALL ? "C.UTF-8"
- , ...
- } @ args:
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-283973/nixpkgs]$ nix-build -A babashka
-/nix/store/hrp07d18wnfhb7kvd7w5hyni9mb2nmsm-babashka-1.3.188
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/283996
+base-commit: fb8ed1af09b0e4f835283a3f319944d62ac9c430

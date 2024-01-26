@@ -1,27 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "LoCrealloc" <LoCrealloc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.quicktype.quicktype: init at 12.0.46
-Date: Fri, 26 Jan 2024 07:22:46 +0000
-Message-ID: <282302.rc1467299027@nixpkgs.nixlore.dev>
-In-Reply-To: <282302.rc1467126624@nixpkgs.nixlore.dev>
-References: <282302@nixpkgs.nixlore.dev> <282302.rc1467126624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keycloak-restrict-client-auth: init at 23.0.0
+Date: Fri, 26 Jan 2024 07:50:02 +0000
+Message-ID: <282101.c1911622322@nixpkgs.nixlore.dev>
+In-Reply-To: <282101@nixpkgs.nixlore.dev>
+References: <282101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282302#discussion_r1467299027
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282101#issuecomment-1911622322
+X-GitHub-Login: LoCrealloc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -2892,6 +2892,21 @@ let
-> [...]
-> +          version = "12.0.46";
-> +          sha256 = "sha256-NTZ0BujnA+COg5txOLXSZSp8TPD1kZNfZPjnvZUL9lc=";
-> +        };
-> +        meta = {
-> +          description = "Infer types from sample JSON data";
-> +          downloadPage = "https://marketplace.visualstudio.com/items?itemName=quicktype.quicktype";
-> +          homepage = "https://github.com/glideapps/quicktype";
-> +          license = "";
-
-oops, thanks for catching this.
+Closing this as @leona-ya  created a PR with the exact same content 4 days after me that got merged within a day..

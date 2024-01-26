@@ -1,51 +1,67 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_rpi3: fix build failure due to wrong Kconfig
-Date: Fri, 26 Jan 2024 14:37:20 +0000
-Message-ID: <284035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_rpi3: fix build failure due to wrong Kconfig
+Date: Fri, 26 Jan 2024 14:37:21 +0000
+Message-ID: <284035.patch.bb51848e2346@nixpkgs.nixlore.dev>
+In-Reply-To: <284035@nixpkgs.nixlore.dev>
+References: <284035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284035/commits/bb51848e23465846f5823d1bacbed808a4469fcd
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Because of NixOS's generate-config.pl tries to answer 'M' to as much
+configs as possible, this exposes the wrong Kconfig in the RPi-specific
+code which is added in the new kernel tree intended to support RPi 5.
 
-Because of NixOS's generate-config.pl tries to answer 'M' to as much configs as possible, this exposes the wrong Kconfig in the RPi-specific code which is added in the new kernel tree intended to support RPi 5.
-
-Add a kernel patch to fix the Kconfig, which results in the relavant part being disabled on the RPi 3 build of the kernel.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux (cross-built)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add kernel patches to fix the Kconfig, which results in the relavant
+part being disabled on the RPi 3 build of the kernel.
 ---
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 28 ++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284035
-base-commit: 8dc616e422690aa7b396b94c47e85a9a62b24d87
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index ee6516045470..f1449998984b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, buildPackages, fetchFromGitHub, perl, buildLinux, rpiVersion, ... } @ args:
++{ stdenv, lib, buildPackages, fetchFromGitHub, fetchpatch, perl, buildLinux, rpiVersion, ... } @ args:
+ 
+ let
+   # NOTE: raspberrypifw & raspberryPiWirelessFirmware should be updated with this
+@@ -27,6 +27,32 @@ lib.overrideDerivation (buildLinux (args // {
+     efiBootStub = false;
+   } // (args.features or {});
+ 
++  kernelPatches = (args.kernelPatches or []) ++ [
++    # Fix "WARNING: unmet direct dependencies detected for MFD_RP1", and
++    # subsequent build failure.
++    # https://github.com/NixOS/nixpkgs/pull/268280#issuecomment-1911839809
++    # https://github.com/raspberrypi/linux/pull/5900
++    {
++      name = "drm-rp1-depends-on-instead-of-select-MFD_RP1.patch";
++      patch = fetchpatch {
++        url = "https://github.com/peat-psuwit/rpi-linux/commit/6de0bb51929cd3ad4fa27b2a421a2af12e6468f5.patch";
++        hash = "sha256-9pHcbgWTiztu48SBaLPVroUnxnXMKeCGt5vEo9V8WGw=";
++      };
++    }
++
++    # Fix `ERROR: modpost: missing MODULE_LICENSE() in <...>/bcm2712-iommu.o`
++    # by preventing such code from being built as module.
++    # https://github.com/NixOS/nixpkgs/pull/284035#issuecomment-1913015802
++    # https://github.com/raspberrypi/linux/pull/5910
++    {
++      name = "iommu-bcm2712-don-t-allow-building-as-module.patch";
++      patch = fetchpatch {
++        url = "https://github.com/peat-psuwit/rpi-linux/commit/693a5e69bddbcbe1d1b796ebc7581c3597685b1b.patch";
++        hash = "sha256-8BYYQDM5By8cTk48ASYKJhGVQnZBIK4PXtV70UtfS+A=";
++      };
++    }
++  ];
++
+   extraMeta = if (rpiVersion < 3) then {
+     platforms = with lib.platforms; arm;
+     hydraPlatforms = [];

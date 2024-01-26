@@ -1,13 +1,13 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
-Date: Fri, 26 Jan 2024 11:32:12 +0000
-Message-ID: <283973.rc1467551526@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 11:34:12 +0000
+Message-ID: <283973.rc1467553196@nixpkgs.nixlore.dev>
 In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
 References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467551526
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467553196
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  , meta ? { }
 > +, LC_ALL ? "en_US.UTF-8"
 
-You can always override it yourself.
+the intention of the question was not to assume en_US as default for users, if the issue is fixed with C.UTF-8 then en_US shouldn't be default

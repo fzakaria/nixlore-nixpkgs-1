@@ -1,15 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ff2mpv: 4.0.0 -> 5.0.1
-Date: Fri, 26 Jan 2024 12:32:12 +0000
-Message-ID: <283974.c1911999915@nixpkgs.nixlore.dev>
-In-Reply-To: <283974@nixpkgs.nixlore.dev>
-References: <283974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 12:32:19 +0000
+Message-ID: <283973.rc1467601811@nixpkgs.nixlore.dev>
+In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283974#issuecomment-1911999915
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467601811
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure why you closed PR, ofborg is not your issue to solve, and commit issues can be solved in same PR, if you need some guidance feel free to ask :-)
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -16,14 +16,13 @@
+> [...]
+> -    "-J-Dsun.stderr.encoding=UTF-8"
+>    ]
+>    # Extra arguments to be passed to the native-image
+>  , extraNativeImageBuildArgs ? [ ]
+>    # XMX size of GraalVM during build
+>  , graalvmXmx ? "-J-Xmx6g"
+>  , meta ? { }
+> +, LC_ALL ? "en_US.UTF-8"
+
+Because GraalVM captures those environment variables at build time: https://github.com/oracle/graal/pull/6095

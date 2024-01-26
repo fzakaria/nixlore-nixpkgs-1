@@ -1,27 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
-Date: Fri, 26 Jan 2024 11:36:19 +0000
-Message-ID: <283973.rc1467554841@nixpkgs.nixlore.dev>
-In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
-References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2023.60.0 -> 2024.4.0
+Date: Fri, 26 Jan 2024 11:36:24 +0000
+Message-ID: <283794.r1845601698@nixpkgs.nixlore.dev>
+In-Reply-To: <283794@nixpkgs.nixlore.dev>
+References: <283794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467554841
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283794#pullrequestreview-1845601698
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
-> @@ -16,14 +16,13 @@
-> [...]
-> -    "-J-Dsun.stderr.encoding=UTF-8"
->    ]
->    # Extra arguments to be passed to the native-image
->  , extraNativeImageBuildArgs ? [ ]
->    # XMX size of GraalVM during build
->  , graalvmXmx ? "-J-Xmx6g"
->  , meta ? { }
-> +, LC_ALL ? "en_US.UTF-8"
+Approved.
 
-AFAIK I remember `C.UTF-8` causes some weird issues. You can always use it yourself, but I don't think it should be the default.
+Reviewed-by: Azd325 <Azd325@users.noreply.github.com>

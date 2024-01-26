@@ -1,45 +1,31 @@
 From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pomerium: add devusb to maintainers
-Date: Fri, 26 Jan 2024 04:05:41 +0000
-Message-ID: <283916.patch.5b651da2433b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pomerium: fix UI test
+Date: Fri, 26 Jan 2024 04:05:42 +0000
+Message-ID: <283916.patch.04918db10a06@nixpkgs.nixlore.dev>
 In-Reply-To: <283916@nixpkgs.nixlore.dev>
 References: <283916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283916/commits/5b651da2433b45130eec8dd4df08a1f2983d3285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283916/commits/04918db10a0691415f50fb939b230c577f1753bd
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/pomerium.nix               | 2 +-
- pkgs/servers/http/pomerium/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/pomerium.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/pomerium.nix b/nixos/tests/pomerium.nix
-index abaf56c518e0..fcc83be16e15 100644
+index fcc83be16e15..d0204488e8ef 100644
 --- a/nixos/tests/pomerium.nix
 +++ b/nixos/tests/pomerium.nix
-@@ -1,7 +1,7 @@
- import ./make-test-python.nix ({ pkgs, lib, ... }: {
-   name = "pomerium";
-   meta = with lib.maintainers; {
--    maintainers = [ lukegb ];
-+    maintainers = [ lukegb devusb ];
-   };
- 
-   nodes = let base = myIP: { pkgs, lib, ... }: {
-diff --git a/pkgs/servers/http/pomerium/default.nix b/pkgs/servers/http/pomerium/default.nix
-index 7221011d2c38..d61134e2ccb7 100644
---- a/pkgs/servers/http/pomerium/default.nix
-+++ b/pkgs/servers/http/pomerium/default.nix
-@@ -122,7 +122,7 @@ buildGoModule rec {
-     homepage = "https://pomerium.io";
-     description = "Authenticating reverse proxy";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ lukegb ];
-+    maintainers = with maintainers; [ lukegb devusb ];
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-   };
- }
+@@ -103,7 +103,7 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     with subtest("ui"):
+         pomerium.succeed(
+           # check for a string that only appears if the UI is displayed correctly
+-            "chromium --no-sandbox --headless --disable-gpu --dump-dom --host-resolver-rules='MAP login.required 127.0.0.1:80' http://login.required/.pomerium | grep 'contact your administrator'"
++            "chromium --no-sandbox --headless --disable-gpu --dump-dom --host-resolver-rules='MAP login.required 127.0.0.1:80' http://login.required/.pomerium | grep 'User Details Not Available'"
+         )
+   '';
+ })

@@ -1,25 +1,17 @@
-From: "wexder" <wexder@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Fri, 26 Jan 2024 18:20:32 +0000
-Message-ID: <283768.c1912493503@nixpkgs.nixlore.dev>
-In-Reply-To: <283768@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nautilus-open-any-terminal: init
+Date: Fri, 26 Jan 2024 18:28:35 +0000
+Message-ID: <283778.r1846309524@nixpkgs.nixlore.dev>
+In-Reply-To: <283778@nixpkgs.nixlore.dev>
+References: <283778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#issuecomment-1912493503
-X-GitHub-Login: wexder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283778#pullrequestreview-1846309524
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI: I successfully wired up CoreDNS to the public DNS network resolving Netmaker's private instances without any clients-side configuration:
-> 
-> ```
-> kdn@krul ~/d/g/n/nix-configs (main)> dig +short wg-0.temporary-network.net.subsidize-stroller.kdn.im.
-> 10.177.68.1
-> ```
-> 
-> seems to fully address #260817 
+Approved.
 
-This works if you don't mind having your private dns exposed to the internet. It's  debatable if it's a security risk, but some people might not want to do it.
-Anyway cool it works and thanks for all the work, I will probably try to deploy this myself over the weekend
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>

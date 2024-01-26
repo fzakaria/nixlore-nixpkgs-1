@@ -1,32 +1,27 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers-list.nix: Update svanderburg's email
-Date: Fri, 26 Jan 2024 11:27:36 +0000
-Message-ID: <283978.patch.bc1408866a8c@nixpkgs.nixlore.dev>
-In-Reply-To: <283978@nixpkgs.nixlore.dev>
-References: <283978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 11:30:35 +0000
+Message-ID: <283973.rc1467550156@nixpkgs.nixlore.dev>
+In-Reply-To: <283973.patch.1fee681897d2@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev> <283973.patch.1fee681897d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283978/commits/bc1408866a8c75347a4f15dcf44511f98c0a7a70
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467550156
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on latest git commit email.
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -16,14 +16,13 @@
+> [...]
+> -    "-J-Dsun.stderr.encoding=UTF-8"
+>    ]
+>    # Extra arguments to be passed to the native-image
+>  , extraNativeImageBuildArgs ? [ ]
+>    # XMX size of GraalVM during build
+>  , graalvmXmx ? "-J-Xmx6g"
+>  , meta ? { }
+> +, LC_ALL ? "en_US.UTF-8"
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c39141b998cb..f19e0e540e14 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16533,7 +16533,7 @@
-     }];
-   };
-   sander = {
--    email = "s.vanderburg@tudelft.nl";
-+    email = "svanderburg@gmail.com";
-     github = "svanderburg";
-     githubId = 1153271;
-     name = "Sander van der Burg";
+is it possible to use C.UTF-8 ?

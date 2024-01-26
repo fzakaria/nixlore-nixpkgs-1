@@ -1,23 +1,27 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k9s: 0.31.5 -> 0.31.7
-Date: Fri, 26 Jan 2024 07:29:39 +0000
-Message-ID: <281794.c1911604312@nixpkgs.nixlore.dev>
-In-Reply-To: <281794@nixpkgs.nixlore.dev>
-References: <281794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Fri, 26 Jan 2024 07:58:30 +0000
+Message-ID: <281805.rc1467323970@nixpkgs.nixlore.dev>
+In-Reply-To: <281805.r1845225032@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev> <281805.r1845225032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281794#issuecomment-1911604312
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#discussion_r1467323970
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 281794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 
-> 1 package built:
-> LGTM
-> 
-> Darwin failure matches https://hydra.nixos.org/build/246706230, lets not block the bump and defer fixing it to a separate PR
+> diff --git a/pkgs/games/dopewars/default.nix b/pkgs/games/dopewars/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchFromGitHub, pkg-config, gtk3, autoconf, automake, ncurses, curl }:
+> +
+> +stdenv.mkDerivation {
 
-Must be a flake, the last evaluation of the same version built successfully: https://hydra.nixos.org/job/nixpkgs/trunk/k9s.x86_64-darwin/all
-I'll keep an eye on this.
+You should use the `finalAttrs` pattern here so that overriding is possible.
+
+https://nixos.org/manual/nixpkgs/unstable/#mkderivation-recursive-attributes
+
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

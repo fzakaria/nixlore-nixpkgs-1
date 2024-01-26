@@ -1,24 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_2: 3.2.2 -> 3.2.3
-Date: Fri, 26 Jan 2024 13:14:45 +0000
-Message-ID: <281754.c1912051413@nixpkgs.nixlore.dev>
-In-Reply-To: <281754@nixpkgs.nixlore.dev>
-References: <281754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Fri, 26 Jan 2024 17:58:24 +0000
+Message-ID: <281805.c1912462008@nixpkgs.nixlore.dev>
+In-Reply-To: <281805@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281754#issuecomment-1912051413
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#issuecomment-1912462008
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+I was going to patch the source code to look for the scoreboard file in ~/.local/share but that turned out to be too much of a hassle since the game was looking in a potentially non-existent directory. I ended up using `makeWrapper` and got it working that way by running mkdir before the game starts.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-281754-to-release-23.11 origin/release-23.11
-cd .worktree/backport-281754-to-release-23.11
-git switch --create backport-281754-to-release-23.11
-git cherry-pick -x 5804d11d280e39abbee5fd9d746890ea1e449a59
+Add `scoreDirectory ? "$HOME/.local/share"` and `makeWrapper` to the expression's arguments at the top and add this post install phase:
+```nix
+  postInstall = ''
+    wrapProgram $out/bin/dopewars \
+      --run 'mkdir -p ${scoreDirectory}' \
+      --add-flags '-f ${scoreDirectory}/dopewars.sco'
+  '';
 ```

@@ -1,45 +1,27 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "yliceee" <yliceee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uamqp: add patch for CVE-2024-21646
-Date: Fri, 26 Jan 2024 21:49:12 +0000
-Message-ID: <284114.patch.db442b8a98fa@nixpkgs.nixlore.dev>
-In-Reply-To: <284114@nixpkgs.nixlore.dev>
-References: <284114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
+Date: Fri, 26 Jan 2024 21:49:23 +0000
+Message-ID: <284085.c1912740769@nixpkgs.nixlore.dev>
+In-Reply-To: <284085@nixpkgs.nixlore.dev>
+References: <284085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284114/commits/db442b8a98fa8629074288a4b79cf7c7bf5b4a3c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-1912740769
+X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 812b29310bfdaa3d45e38a76a9fdb286431d2696)
----
- pkgs/development/python-modules/uamqp/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Everything is working except for `thorium_shell`. I can get it running by patching `$out/bin/..thorium-shell-wrapped-wrapped` (replacing `/oput` with `$out/opt`). But, it's failing with:
+```
+/nix/store/gw2zv8lcvv1pxzbxia8mkb142dq1d5m8-thorium-browser-120.0.6099.235/bin/..thorium-shell-wrapped-
+wrapped: line 3: 169322 Trace/breakpoint trap   (core dumped) /nix/store/gw2zv8lcvv1pxzbxia8mkb142dq1d5
+m8-thorium-browser-120.0.6099.235/opt/chromium.org/thorium/thorium_shell --enable-experimental-web-plat
+form-features --debug --enable-clear-hevc-for-testing $@
+[169325:169325:0100/000000.285630:ERROR:zygote_linux.cc(623)] Zygote could not fork: process_type gpu-p
+rocess numfds 3 child_pid -1
+[169325:169325:0100/000000.285756:ERROR:zygote_linux.cc(655)] write: Broken pipe (32)
+```
+So far the only issues I've seen similar to this are from appimages. If anyone has an idea, let me know.
 
-diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
-index c306068f7fdb..d357b8943b16 100644
---- a/pkgs/development/python-modules/uamqp/default.nix
-+++ b/pkgs/development/python-modules/uamqp/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , cython
- , certifi
- , CFNetwork
-@@ -28,6 +29,13 @@ buildPythonPackage rec {
-   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
-     ./darwin-azure-c-shared-utility-corefoundation.patch
-   ] ++ [
-+    (fetchpatch {
-+      name = "CVE-2024-21646.patch";
-+      url = "https://github.com/Azure/azure-uamqp-c/commit/12ddb3a31a5a97f55b06fa5d74c59a1d84ad78fe.patch";
-+      stripLen = 1;
-+      extraPrefix = "src/vendor/azure-uamqp-c/";
-+      hash = "sha256-9o3TNKFeJvZRZeS6qo2Zl+JVFrrqAGYWDQbusz4Ou+g=";
-+    })
-     # Fix incompatible function pointer conversion error with clang 16.
-     ./clang-fix-incompatible-function-pointer-conversion.patch
-   ];
+**EDIT**: I solved it. See [ticktick](https://github.com/NixOS/nixpkgs/blob/1c4e260c70b9793ed655aeb08976b630781d1a14/pkgs/applications/office/ticktick/default.nix#L41-L44) for the inspiration. All binaries run.

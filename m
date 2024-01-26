@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus_cplusplus: add musl support
-Date: Fri, 26 Jan 2024 10:07:02 +0000
-Message-ID: <282696.c1911790127@nixpkgs.nixlore.dev>
-In-Reply-To: <282696@nixpkgs.nixlore.dev>
-References: <282696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] f3d: 2.2.1 -> 2.3.0, unbreak
+Date: Fri, 26 Jan 2024 11:29:06 +0000
+Message-ID: <283052.merged.1706268546@nixpkgs.nixlore.dev>
+In-Reply-To: <283052@nixpkgs.nixlore.dev>
+References: <283052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282696#issuecomment-1911790127
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283052
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build dbus_cplusplus dbus_cplusplus.passthru.tests
+Merged into master as e6a734b33dfb94d0a44bbaad60ee059383ef7276.

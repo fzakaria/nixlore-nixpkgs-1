@@ -1,22 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "wexder" <wexder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yubioath-flutter: 6.2.0 -> 6.3.1
-Date: Fri, 26 Jan 2024 08:52:05 +0000
-Message-ID: <283627.rc1467371260@nixpkgs.nixlore.dev>
-In-Reply-To: <283627.patch.ad38e641cdd2@nixpkgs.nixlore.dev>
-References: <283627@nixpkgs.nixlore.dev> <283627.patch.ad38e641cdd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Fri, 26 Jan 2024 08:52:09 +0000
+Message-ID: <283768.rc1467371316@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283627#discussion_r1467371260
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1467371316
+X-GitHub-Login: wexder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
-> @@ -60,16 +56,16 @@ flutter.buildFlutterApplication rec {
->      # Symlink binary.
->      ln -sf "$out/app/authenticator" "$out/bin/yubioath-flutter"
+> diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
+> @@ -1,34 +1,62 @@
+> [...]
+>    vendorHash = "sha256-lRXZ9iSWQEKWmeQV1ei/G4+HvqhW9U8yUv1Qb/d2jvY=";
 >  
-> -    # Needed for QR scanning to work.
+> -  buildInputs = lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa
+> -    ++ lib.optional stdenv.isLinux libX11;
+> -
+> +  subPackages = [
+> +    "."
+> +    # "gui" # should be packaged separately because it's another binary with many more dependencies
 
-Might be helpful to keep this comment and add it before the `extraWrapProgramArgs`.
+Should this be left commented out here ?

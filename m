@@ -1,38 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/76] libdrm: 2.4.117 -> 2.4.118
-Date: Fri, 26 Jan 2024 16:19:18 +0000
-Message-ID: <284049.patch.673f28f48f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/76] python3Packages.fonttools: add patch for CVE-2023-45139
+Date: Fri, 26 Jan 2024 16:19:19 +0000
+Message-ID: <284049.patch.19879dd31b40@nixpkgs.nixlore.dev>
 In-Reply-To: <284049@nixpkgs.nixlore.dev>
 References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/673f28f48f4d1bf32a39df5f0301ae0a6571ce74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/19879dd31b40ebbf131d4ab41d51f2e8a9f1ea47
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/mesa/drm/-/compare/libdrm-2.4.117...libdrm-2.4.118?from_project_id=177&straight=false
-(cherry picked from commit e874a50b42201ac2a389d587f4e32adbb3eb3e73)
 ---
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/fonttools/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 63a8522bd073..a7ead8f22747 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.117";
-+  version = "2.4.118";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-ooiNaePrHIp3rcCKdaYPuuAfDSCNJvA00aEuNiNhJCs=";
-+    hash = "sha256-p3e9hfK1/JxX+IbIIFgwBXgxfK/bx30Kdp1+mpVnq4g=";
+diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
+index 3c167debba37..07f60371d96b 100644
+--- a/pkgs/development/python-modules/fonttools/default.nix
++++ b/pkgs/development/python-modules/fonttools/default.nix
+@@ -4,6 +4,7 @@
+ , pythonOlder
+ , isPyPy
+ , fetchFromGitHub
++, fetchpatch
+ , setuptools-scm
+ , fs
+ , lxml
+@@ -36,6 +37,14 @@ buildPythonPackage rec {
+     hash = "sha256-fcFFJi9Hr0m74LwFIhhhm/bMfxepAvg4/ymU53MmsPg=";
    };
  
-   outputs = [ "out" "dev" "bin" ];
++  patches = [
++    (fetchpatch {
++      name = "CVE-2023-45139.patch";
++      url = "https://github.com/fonttools/fonttools/commit/9f61271dc1ca82ed91f529b130fe5dc5c9bf1f4c.patch";
++      hash = "sha256-29OB21B8S4hGZlvNJnOTYTFAmEii+z5oK6tycoK3PXc=";
++    })
++  ];
++
+   nativeBuildInputs = [ setuptools-scm ];
+ 
+   passthru.optional-dependencies = let

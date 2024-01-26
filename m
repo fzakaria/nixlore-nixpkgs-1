@@ -1,49 +1,65 @@
-From: "ryanccn" <ryanccn@users.noreply.github.com>
+From: "Ryan Cao" <70191398+ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nrr: init at 0.5.0
-Date: Fri, 26 Jan 2024 10:38:28 +0000
-Message-ID: <283968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nrr: init at 0.5.0
+Date: Fri, 26 Jan 2024 10:38:29 +0000
+Message-ID: <283968.patch.8d163530bded@nixpkgs.nixlore.dev>
+In-Reply-To: <283968@nixpkgs.nixlore.dev>
+References: <283968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283968/commits/8d163530bdeda8574603f8a78d4b8ded6db16cfc
 X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/ryanccn/nrr
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nr/nrr/package.nix | 40 +++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/nr/nrr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/283968
-base-commit: 0e96ec3d95e9a31d5501a7917776bfd9b3e52ec8
+diff --git a/pkgs/by-name/nr/nrr/package.nix b/pkgs/by-name/nr/nrr/package.nix
+new file mode 100644
+index 000000000000..73c395cf00db
+--- /dev/null
++++ b/pkgs/by-name/nr/nrr/package.nix
+@@ -0,0 +1,40 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, rustPlatform
++, darwin
++, pkg-config
++, libiconv
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "nrr";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "ryanccn";
++    repo = "nrr";
++    rev = "v${version}";
++    hash = "sha256-jkI5t+1P7Ae6MkSnyy7Ur3Z0Vt8+hWTgf6dgL5tzhY8=";
++  };
++
++  cargoHash = "sha256-9qLeFuaKAGhtyHFHOBS6HA0wAWuk0ZJppVySpMwUGYc=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreFoundation
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.IOKit
++    libiconv
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  meta = with lib; {
++    description = "Minimal, blazing fast Node.js script runner";
++    maintainers = with maintainers; [ ryanccn ];
++    license = licenses.gpl3Only;
++    mainProgram = "nrr";
++  };
++}

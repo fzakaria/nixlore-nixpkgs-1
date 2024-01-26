@@ -1,21 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] faustlive: unpin llvm, update build, fix crash
-Date: Fri, 26 Jan 2024 03:28:43 +0000
-Message-ID: <283911.c1911391046@nixpkgs.nixlore.dev>
-In-Reply-To: <283911@nixpkgs.nixlore.dev>
-References: <283911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-fuzz: 0.11.3 -> 0.11.4
+Date: Fri, 26 Jan 2024 03:31:12 +0000
+Message-ID: <283909.rc1467192472@nixpkgs.nixlore.dev>
+In-Reply-To: <283909.rc1467188652@nixpkgs.nixlore.dev>
+References: <283909@nixpkgs.nixlore.dev> <283909.rc1467188652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283911#issuecomment-1911391046
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283909#discussion_r1467192472
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/tools/rust/cargo-fuzz/default.nix b/pkgs/development/tools/rust/cargo-fuzz/default.nix
+> @@ -2,16 +2,16 @@
+> [...]
+> +  version = "0.11.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rust-fuzz";
+>      repo = "cargo-fuzz";
+>      rev = version;
+> -    sha256 = "sha256-itChRuBl5n6lo/d7F5pVth5EbtWPleBcE8ReErmfv9M=";
+> +    sha256 = "sha256-+k1kHiHRQER/8JTOeQdxcbsfMvS6eC74Wkd9IlLldok=";
 
-  1 package built:
-
-- faustlive
-
-binary works.
+Thank you

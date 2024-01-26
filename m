@@ -1,45 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/76] python3Packages.fonttools: add patch for CVE-2023-45139
-Date: Fri, 26 Jan 2024 16:19:19 +0000
-Message-ID: <284049.patch.19879dd31b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/76] python311Packages.jinja2: 3.1.2 -> 3.1.3
+Date: Fri, 26 Jan 2024 16:19:20 +0000
+Message-ID: <284049.patch.42244189feae@nixpkgs.nixlore.dev>
 In-Reply-To: <284049@nixpkgs.nixlore.dev>
 References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/19879dd31b40ebbf131d4ab41d51f2e8a9f1ea47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049/commits/42244189feae7d73bea775d6e9d856cf42958bdf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pallets/jinja/releases/tag/3.1.3
+https://github.com/pallets/jinja/security/advisories/GHSA-h5c8-rqwp-cp95
+(cherry picked from commit 221464d5df7e0f5af986f4b873aed9fa2e886b10)
 ---
- pkgs/development/python-modules/fonttools/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/python-modules/jinja2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fonttools/default.nix b/pkgs/development/python-modules/fonttools/default.nix
-index 3c167debba37..07f60371d96b 100644
---- a/pkgs/development/python-modules/fonttools/default.nix
-+++ b/pkgs/development/python-modules/fonttools/default.nix
-@@ -4,6 +4,7 @@
- , pythonOlder
- , isPyPy
- , fetchFromGitHub
-+, fetchpatch
- , setuptools-scm
- , fs
- , lxml
-@@ -36,6 +37,14 @@ buildPythonPackage rec {
-     hash = "sha256-fcFFJi9Hr0m74LwFIhhhm/bMfxepAvg4/ymU53MmsPg=";
+diff --git a/pkgs/development/python-modules/jinja2/default.nix b/pkgs/development/python-modules/jinja2/default.nix
+index 1fb7b26db5b3..e3328c7d766f 100644
+--- a/pkgs/development/python-modules/jinja2/default.nix
++++ b/pkgs/development/python-modules/jinja2/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "Jinja2";
+-  version = "3.1.2";
++  version = "3.1.3";
+   outputs = [ "out" ] ++ lib.optional enableDocumentation "doc";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-MTUacCpAip51laj8YVD8P0O7a/fjGXcMvA2535Q36FI=";
++    hash = "sha256-rIvWVE1Lssl5K/OhWegLuo/afwfoG8Ou1WVDLVklupA=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2023-45139.patch";
-+      url = "https://github.com/fonttools/fonttools/commit/9f61271dc1ca82ed91f529b130fe5dc5c9bf1f4c.patch";
-+      hash = "sha256-29OB21B8S4hGZlvNJnOTYTFAmEii+z5oK6tycoK3PXc=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ setuptools-scm ];
- 
-   passthru.optional-dependencies = let
+   patches = lib.optionals enableDocumentation [ ./patches/import-order.patch ];

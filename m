@@ -1,15 +1,17 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.24.1 -> 2.24.2
-Date: Fri, 26 Jan 2024 07:42:22 +0000
-Message-ID: <283931.merged.1706254942@nixpkgs.nixlore.dev>
-In-Reply-To: <283931@nixpkgs.nixlore.dev>
-References: <283931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.0.3 -> 4.1.0
+Date: Fri, 26 Jan 2024 07:45:49 +0000
+Message-ID: <283786.c1911618552@nixpkgs.nixlore.dev>
+In-Reply-To: <283786@nixpkgs.nixlore.dev>
+References: <283786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283931
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283786#issuecomment-1911618552
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79633fea6d408b910fabcaa07a02a72860b0a85a.
+> `singularity.passtrhu.tests` builds successfully on `x86_64-linux`.
+
+Also successful on `aarch64-linux`.

@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus-open-in-blackbox: init at 0.1.1
-Date: Thu, 25 Jan 2024 14:18:50 +0000
-Message-ID: <268752.c1910307107@nixpkgs.nixlore.dev>
-In-Reply-To: <268752@nixpkgs.nixlore.dev>
-References: <268752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
+Date: Fri, 26 Jan 2024 10:42:01 +0000
+Message-ID: <268559.c1911838722@nixpkgs.nixlore.dev>
+In-Reply-To: <268559@nixpkgs.nixlore.dev>
+References: <268559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268752#issuecomment-1910307107
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#issuecomment-1911838722
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here you are. https://github.com/NixOS/nixpkgs/pull/283778 :)
+this has been sitting here for quite long.. cc @SuperSandro2000

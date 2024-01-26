@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptsetup: 2.6.1 -> 2.7.0
-Date: Fri, 26 Jan 2024 15:56:49 +0000
-Message-ID: <283679.merged.1706284609@nixpkgs.nixlore.dev>
-In-Reply-To: <283679@nixpkgs.nixlore.dev>
-References: <283679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk-io: 1.2.7 -> 1.3.0
+Date: Fri, 26 Jan 2024 15:57:17 +0000
+Message-ID: <283556.merged.1706284637@nixpkgs.nixlore.dev>
+In-Reply-To: <283556@nixpkgs.nixlore.dev>
+References: <283556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283679
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283556
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 76a02cdd4b9cce46475c65d0c09372b90764ad2e.
+Merged into master as 8a3600b8a835308389bb35a905b5acaa68094a8f.

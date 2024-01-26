@@ -1,20 +1,34 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-23.11] Linux kernels 2024-01-25
-Date: Fri, 26 Jan 2024 11:13:20 +0000
-Message-ID: <283975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linux_5_10: 5.10.208 -> 5.10.209
+Date: Fri, 26 Jan 2024 11:13:21 +0000
+Message-ID: <283975.patch.5b697615d99c@nixpkgs.nixlore.dev>
+In-Reply-To: <283975@nixpkgs.nixlore.dev>
+References: <283975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975/commits/5b697615d99c596b2b9e1f4df3394a73a150c614
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283883.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 749faf660911f685822a2eeaee948fc32e41b025)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/283975
-base-commit: c5f0e282bfd67e8380d924e771f385e3ff7bfe4f
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 67231acccf78..b5525b0de298 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -16,8 +16,8 @@
+         "hash": "sha256:1m7wznqiakarpar4a0nbwxql0hkvds0s79zx3r1xn0fj4mbfdhan"
+     },
+     "5.10": {
+-        "version": "5.10.208",
+-        "hash": "sha256:0vpvy47cmcinhs76cjl2n81zrlhbqgpi4v29izn2hzsl15x189ch"
++        "version": "5.10.209",
++        "hash": "sha256:1mc8rssk5aypgb58jz6i2bbflfr6qh1kgqpam0k8fqvwcjnjzqj4"
+     },
+     "5.4": {
+         "version": "5.4.267",

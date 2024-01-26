@@ -1,30 +1,27 @@
-From: "Isa" <hi@f2k1.de>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: set LimitNOFILE
-Date: Fri, 26 Jan 2024 11:34:41 +0000
-Message-ID: <283981.patch.24930dadca02@nixpkgs.nixlore.dev>
-In-Reply-To: <283981@nixpkgs.nixlore.dev>
-References: <283981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGraalvmNativeImage: fix UTF-8 encoding issue for JVM dependencies
+Date: Fri, 26 Jan 2024 11:36:19 +0000
+Message-ID: <283973.rc1467554841@nixpkgs.nixlore.dev>
+In-Reply-To: <283973.rc1467550156@nixpkgs.nixlore.dev>
+References: <283973@nixpkgs.nixlore.dev> <283973.rc1467550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283981/commits/24930dadca021613f2a20a0fcdd656e5be371749
-X-GitHub-Login: f2k1de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283973#discussion_r1467554841
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/build-support/build-graalvm-native-image/default.nix b/pkgs/build-support/build-graalvm-native-image/default.nix
+> @@ -16,14 +16,13 @@
+> [...]
+> -    "-J-Dsun.stderr.encoding=UTF-8"
+>    ]
+>    # Extra arguments to be passed to the native-image
+>  , extraNativeImageBuildArgs ? [ ]
+>    # XMX size of GraalVM during build
+>  , graalvmXmx ? "-J-Xmx6g"
+>  , meta ? { }
+> +, LC_ALL ? "en_US.UTF-8"
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 538e728fcc72..8d09d1b97828 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -133,6 +133,7 @@ let
-         RestartSec = 20;
-         EnvironmentFile = [ "/var/lib/mastodon/.secrets_env" ] ++ cfg.extraEnvFiles;
-         WorkingDirectory = cfg.package;
-+        LimitNOFILE = "1024000";
-         # System Call Filtering
-         SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" "pipe" "pipe2" ];
-       } // cfgService;
+AFAIK I remember `C.UTF-8` causes some weird issues. You can always use it yourself, but I don't think it should be the default.

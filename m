@@ -1,12 +1,12 @@
 From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Fri, 26 Jan 2024 20:17:06 +0000
-Message-ID: <283874.rc1468106033@nixpkgs.nixlore.dev>
-In-Reply-To: <283874.r1846447057@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev> <283874.r1846447057@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jan 2024 20:20:07 +0000
+Message-ID: <283874.rc1468109438@nixpkgs.nixlore.dev>
+In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
+References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468106033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468109438
 X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
 > +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
 
-On macOS, we should also ship `distribution/distribution.ini` & `distribution/policies.json`.
+You can verify that it's working in the Help -> About Mullvad Browser dialog where it'll mention NixOS.
+I guess the "NixOS" mentions should be renamed to "Nixpkgs" or similar.
+
+![image](https://github.com/NixOS/nixpkgs/assets/3314323/4de1a477-c4c7-47bc-bdc0-453ec32612e5)

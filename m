@@ -1,58 +1,61 @@
-From: "cpick" <cpick@users.noreply.github.com>
+From: "Chris Pick" <chris@chrispick.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: consistently use nixpkgs-unstable and "nixpkgs repository"
-Date: Fri, 26 Jan 2024 20:40:15 +0000
-Message-ID: <284097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: consistently use `nixpkgs-unstable` and "nixpkgs repository"
+Date: Fri, 26 Jan 2024 20:40:16 +0000
+Message-ID: <284097.patch.e78516b95057@nixpkgs.nixlore.dev>
+In-Reply-To: <284097@nixpkgs.nixlore.dev>
+References: <284097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284097/commits/e78516b950570acd405559d3460cdda663149eea
 X-GitHub-Login: cpick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated the Nixpkgs manual preface to rename channel `nixpkgs` to `nixpkgs-unstable` and refer to "nixpkgs repository" consistently.
-
-Based on the [repo branches](https://github.com/NixOS/nixpkgs/branches)
+Rename channel `nixpkgs` to `nixpkgs-unstable`. Based on the
+[repo branches](https://github.com/NixOS/nixpkgs/branches)
 and [channel status](https://status.nixos.org) I don't believe there is
 a `nixpkgs` channel.  This confused me as a Nixpkgs beginner.
-
 Rename to `nixpkgs-unstable`, which does exist.
 
-Make the capitalization and "code quoting" consistent when referring to
-the repository itself.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Refer to "nixpkgs repository" consitently.  Make the capitalization and
+"code quoting" consistent when referring to the repository itself.
 ---
+ doc/preface.chapter.md | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284097
-base-commit: 056a4d8d52b00ac50eb4aacf56ab15e111bea0c1
+diff --git a/doc/preface.chapter.md b/doc/preface.chapter.md
+index 93cd1a00b4f2..e6a0905c5a95 100644
+--- a/doc/preface.chapter.md
++++ b/doc/preface.chapter.md
+@@ -27,18 +27,18 @@ With these expressions the Nix package manager can build binary packages.
+ Packages, including the Nix packages collection, are distributed through
+ [channels](https://nixos.org/nix/manual/#sec-channels). The collection is
+ distributed for users of Nix on non-NixOS distributions through the channel
+-`nixpkgs`. Users of NixOS generally use one of the `nixos-*` channels, e.g.
+-`nixos-22.11`, which includes all packages and modules for the stable NixOS
++`nixpkgs-unstable`. Users of NixOS generally use one of the `nixos-*` channels,
++e.g. `nixos-22.11`, which includes all packages and modules for the stable NixOS
+ 22.11. Stable NixOS releases are generally only given
+ security updates. More up to date packages and modules are available via the
+ `nixos-unstable` channel.
+ 
+-Both `nixos-unstable` and `nixpkgs` follow the `master` branch of the Nixpkgs
+-repository, although both do lag the `master` branch by generally
++Both `nixos-unstable` and `nixpkgs-unstable` follow the `master` branch of the
++nixpkgs repository, although both do lag the `master` branch by generally
+ [a couple of days](https://status.nixos.org/). Updates to a channel are
+ distributed as soon as all tests for that channel pass, e.g.
+ [this table](https://hydra.nixos.org/job/nixpkgs/trunk/unstable#tabs-constituents)
+-shows the status of tests for the `nixpkgs` channel.
++shows the status of tests for the `nixpkgs-unstable` channel.
+ 
+ The tests are conducted by a cluster called [Hydra](https://nixos.org/hydra/),
+ which also builds binary packages from the Nix expressions in Nixpkgs for
+@@ -46,5 +46,5 @@ which also builds binary packages from the Nix expressions in Nixpkgs for
+ The binaries are made available via a [binary cache](https://cache.nixos.org).
+ 
+ The current Nix expressions of the channels are available in the
+-[`nixpkgs`](https://github.com/NixOS/nixpkgs) repository in branches
++[nixpkgs repository](https://github.com/NixOS/nixpkgs) in branches
+ that correspond to the channel names (e.g. `nixos-22.11-small`).

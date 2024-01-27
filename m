@@ -1,52 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] libreoffice-bin: 7.5.5 -> 7.6.4
-Date: Sat, 27 Jan 2024 22:56:03 +0000
-Message-ID: <284355.patch.19e9911158f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] discord-ptb: 0.0.63 -> 0.0.64
+Date: Sat, 27 Jan 2024 22:56:04 +0000
+Message-ID: <284355.patch.cea4a4e8c4e7@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/19e9911158f3ac0010bc9386815faf7bff01e64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/cea4a4e8c4e7ffa7f9d7e8280087d259c793edfd
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2023-6185 and CVE-2023-6186.
-
-https://www.libreoffice.org/about-us/security/advisories/cve-2023-6185
-https://www.libreoffice.org/about-us/security/advisories/cve-2023-6186
-(cherry picked from commit 77ed551c8c07b95704eaabeb1e8570671e869d22)
+(cherry picked from commit 8beaf0722cd935d4331f3b8a766ec6c0d1352443)
 ---
- pkgs/applications/office/libreoffice/darwin/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/discord/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/libreoffice/darwin/default.nix b/pkgs/applications/office/libreoffice/darwin/default.nix
-index 18b159cf32ad..3f69a7fd54e9 100644
---- a/pkgs/applications/office/libreoffice/darwin/default.nix
-+++ b/pkgs/applications/office/libreoffice/darwin/default.nix
-@@ -9,21 +9,21 @@
- let
-   appName = "LibreOffice.app";
-   scriptName = "soffice";
--  version = "7.5.5";
-+  version = "7.6.4";
- 
-   dist = {
-     aarch64-darwin = rec {
-       arch = "aarch64";
-       archSuffix = arch;
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "75a7d64aa5d08b56c9d9c1c32484b9aff07268c1642cc01a03e45b7690500745";
-+      sha256 = "44d141603010771b720fb047a760cb1c184e767528d7c4933b5456c64ebaddb2";
-     };
- 
-     x86_64-darwin = rec {
-       arch = "x86_64";
-       archSuffix = "x86-64";
-       url = "https://download.documentfoundation.org/libreoffice/stable/${version}/mac/${arch}/LibreOffice_${version}_MacOS_${archSuffix}.dmg";
--      sha256 = "4aad9f08ef7a4524b85fc46b3301fdf4f5ab8ab63dd01d01c297f96ff474804a";
-+      sha256 = "58ecd09fd4b57805d03207f0daf2d3549ceeb774e54bd4a2f339dc6c7b15dbc9";
-     };
-   };
- in
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index a622f91276e5..5254c43afca9 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -3,7 +3,7 @@ let
+   versions =
+     if stdenv.isLinux then {
+       stable = "0.0.39";
+-      ptb = "0.0.63";
++      ptb = "0.0.64";
+       canary = "0.0.233";
+       development = "0.0.7";
+     } else {
+@@ -21,7 +21,7 @@ let
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-yJ+EGFpTD0GP9rK4WM6wRZ6HP+zfQ0l3tMHMnNNym5g=";
++        hash = "sha256-loA/RdT6Y5c6Upius+vO/383FrutsJEYS/1uiR0gfqo=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";

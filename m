@@ -1,86 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python312Packages.python-lzo: 1.15 -> 1.16
-Date: Sat, 27 Jan 2024 16:11:38 +0000
-Message-ID: <284288.patch.9e1cdfac659b@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] tclx: 8.6.2 -> 8.6.3
+Date: Sat, 27 Jan 2024 16:11:39 +0000
+Message-ID: <284288.patch.f873eed3b0b9@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/9e1cdfac659bbe1c244e679d7e57c6c541894929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/f873eed3b0b9e46c7bb4f3dc03703282acb4d696
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jd-boyd/python-lzo/compare/refs/tags/v1.15...v1.16
-
-Changelog: https://github.com/jd-boyd/python-lzo/releases/tag/v1.16
+Diff: https://github.com/flightaware/tclx/compare/v8.6.2...v8.6.3
 ---
- .../python-modules/python-lzo/default.nix     | 38 ++++++++++++++-----
- 1 file changed, 28 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/tclx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-lzo/default.nix b/pkgs/development/python-modules/python-lzo/default.nix
-index e3f1b0922a6a..f0652410828c 100644
---- a/pkgs/development/python-modules/python-lzo/default.nix
-+++ b/pkgs/development/python-modules/python-lzo/default.nix
-@@ -1,32 +1,50 @@
--{ lib, fetchPypi, buildPythonPackage, lzo, pytestCheckHook, setuptools, wheel }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, lzo
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools
-+, wheel
-+}:
+diff --git a/pkgs/development/libraries/tclx/default.nix b/pkgs/development/libraries/tclx/default.nix
+index 1e6098aa637a..5e3a73febe9b 100644
+--- a/pkgs/development/libraries/tclx/default.nix
++++ b/pkgs/development/libraries/tclx/default.nix
+@@ -5,13 +5,13 @@
  
- buildPythonPackage rec {
-   pname = "python-lzo";
--  version = "1.15";
--  format = "pyproject";
-+  version = "1.16";
-+  pyproject = true;
+ tcl.mkTclDerivation rec {
+   pname = "tclx";
+-  version = "8.6.2";
++  version = "8.6.3";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-pXqqAMXDoFFd2fdCa6LPYBdn3BncAj2LmdShOwoye0k=";
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "jd-boyd";
-+    repo = "python-lzo";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-iXAvOCzHPvNERMkE5y4QTHi4ZieW1wrYWYScs7zyb2c=";
+   src = fetchFromGitHub {
+     owner = "flightaware";
+     repo = "tclx";
+     rev = "v${version}";
+-    hash = "sha256-ZYJcaVBM5DQWBFYAcW6fx+ENMWJwHzTOUKYPkLsd6o8=";
++    hash = "sha256-bzLF6qOF9o24joWnGR7B4S+Doj7zv9iTh/mo50iFbUs=";
    };
  
-+
-   nativeBuildInputs = [
-     setuptools
-     wheel
-   ];
- 
--  buildInputs = [ lzo ];
-+  buildInputs = [
-+    lzo
-+  ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "lzo"
-   ];
- 
-   meta = with lib; {
--    homepage = "https://github.com/jd-boyd/python-lzo";
-     description = "Python bindings for the LZO data compression library";
-+    homepage = "https://github.com/jd-boyd/python-lzo";
-+    changelog = "https://github.com/jd-boyd/python-lzo/releases/tag/v${version}";
-     license = licenses.gpl2Only;
--    maintainers = [ maintainers.jbedo ];
-+    maintainers = with maintainers; [ jbedo ];
-   };
- }
+   # required in order for tclx to properly detect tclx.tcl at runtime

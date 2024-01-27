@@ -1,17 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
-Date: Sat, 27 Jan 2024 03:49:33 +0000
-Message-ID: <283989.c1912953591@nixpkgs.nixlore.dev>
-In-Reply-To: <283989@nixpkgs.nixlore.dev>
-References: <283989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
+Date: Sat, 27 Jan 2024 03:50:17 +0000
+Message-ID: <283874.rc1468299234@nixpkgs.nixlore.dev>
+In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
+References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912953591
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468299234
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They did [tag the release](https://github.com/root-project/cling/releases/tag/v1.0), it was just oddly announced in vgvassilev's repo.
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
+> [...]
+> -  installPhase = ''
+> +  installPhase = if stdenv.isDarwin then ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications/"
+> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
+> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
+> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
 
-Also, the official instruction is always to [build in-tree with their own fork of LLVM](https://github.com/root-project/cling/tree/v1.0#building-from-source), and building with `llvmPackages_13` is likely broken and unsupported anyway (vgvassilev/cling#230).
+Looks like someone came up with a potential solution that I will try tomorrow!
+
+https://matrix.to/#/!lheuhImcToQZYTQTuI%3Anixos.org/%246Q-M8yqPp44v3zMYWmnlbJa89mbWivA4Lr58552Luf4
+
+
+> Try setting dontFixup = stdenv.isDarwin;
+> If you’re repackaging an upstream app bundle, and it’s notarized, making any changes to it will flag it as broken on macOS 13+. (edited)

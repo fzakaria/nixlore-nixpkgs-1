@@ -1,12 +1,12 @@
 From: "Andrei Volt" <andrei@avolt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] spotify-cli: use buildPythonApplication
-Date: Sat, 27 Jan 2024 20:22:42 +0000
-Message-ID: <284327.patch.40ed4b24cc7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] spotify-cli: use tag instead of hash for rev
+Date: Sat, 27 Jan 2024 20:22:43 +0000
+Message-ID: <284327.patch.9f042454f81f@nixpkgs.nixlore.dev>
 In-Reply-To: <284327@nixpkgs.nixlore.dev>
 References: <284327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327/commits/40ed4b24cc7ff3d929e4aa589e81234845aa2d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327/commits/9f042454f81f68bd2066cdd3aeb0d5e13259d915
 X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/by-name/sp/spotify-cli/package.nix | 4 ++--
- pkgs/top-level/all-packages.nix         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sp/spotify-cli/package.nix b/pkgs/by-name/sp/spotify-cli/package.nix
-index 28ee092c8d98..e47866c874be 100644
+index e47866c874be..12848dcbb6ef 100644
 --- a/pkgs/by-name/sp/spotify-cli/package.nix
 +++ b/pkgs/by-name/sp/spotify-cli/package.nix
-@@ -1,6 +1,6 @@
--{ lib, python3Packages, fetchFromGitHub, buildPythonPackage }:
-+{ lib, python3Packages, fetchFromGitHub, buildPythonApplication }:
- 
--buildPythonPackage rec {
-+buildPythonApplication rec {
-   pname = "spotify-cli";
-   version = "0.3.12";
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6197893c2573..43c74a4aa472 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13484,7 +13484,7 @@ with pkgs;
-   spotdl = callPackage ../tools/audio/spotdl { };
- 
-   spotify-cli = callPackage ../by-name/sp/spotify-cli/package.nix {
--    inherit (python3Packages) buildPythonPackage;
-+    inherit (python3Packages) buildPythonApplication;
+@@ -7,8 +7,8 @@ buildPythonApplication rec {
+   src = fetchFromGitHub {
+     owner = "ledesmablt";
+     repo = pname;
+-    rev = "8e0ad476079a722a39dd2072195c6b4562d18a4d";
+-    sha256 = "sha256-KSlv+O1XQPFrRyxx8/+lCzWryp+9aXpB5CvhEM9w1wA=";
++    rev = "v${version}";
++    sha256 = "sha256-25eMM63a/axgDXCXah+zxwgXyrFHEciGE97ya49r43c=";
    };
  
-   squashfsTools = callPackage ../tools/filesystems/squashfs { };
+   propagatedBuildInputs = with python3Packages; [

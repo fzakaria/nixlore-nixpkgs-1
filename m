@@ -1,34 +1,41 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] lldb: allow to be used as vscode extension again
-Date: Sat, 27 Jan 2024 22:55:54 +0000
-Message-ID: <284355.patch.481035d3cb76@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] vscode-extensions.llvm-org.lldb-vscode: use the default version of lldb
+Date: Sat, 27 Jan 2024 22:55:55 +0000
+Message-ID: <284355.patch.c6e7f5714590@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/481035d3cb763384c21e80a565305eba1e257f3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/c6e7f571459028d2680ff455f2a8e648fbba7455
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8741644b3fdd477ebbe06b41eb92db224afad02a)
+(cherry picked from commit 01ed48773cae383534aee759ea730191a82469ab)
 ---
- pkgs/development/compilers/llvm/common/lldb.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb.nix b/pkgs/development/compilers/llvm/common/lldb.nix
-index 3ab71a8d3e9d..23ed4a2a2042 100644
---- a/pkgs/development/compilers/llvm/common/lldb.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb.nix
-@@ -159,6 +159,10 @@ stdenv.mkDerivation (rec {
-     ln -s $out/bin/*-vscode $out/share/vscode/extensions/llvm-org.lldb-vscode-0.1.0/bin
-   '';
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c132ecb25215..2970aa0451dc 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -7,7 +7,7 @@
+ , nodePackages
+ , python3Packages
+ , jdk
+-, llvmPackages_8
++, llvmPackages
+ , llvmPackages_14
+ , nixpkgs-fmt
+ , protobuf
+@@ -2154,7 +2154,7 @@ let
+         };
+       };
  
-+  passthru.vscodeExtName = "lldb-vscode";
-+  passthru.vscodeExtPublisher = "llvm";
-+  passthru.vscodeExtUniqueId = "llvm-org.lldb-vscode-0.1.0";
-+
-   meta = llvm_meta // {
-     homepage = "https://lldb.llvm.org/";
-     description = "A next-generation high-performance debugger";
+-      llvm-org.lldb-vscode = llvmPackages_8.lldb;
++      llvm-org.lldb-vscode = llvmPackages.lldb;
+ 
+       llvm-vs-code-extensions.vscode-clangd = buildVscodeMarketplaceExtension {
+         mktplcRef = {

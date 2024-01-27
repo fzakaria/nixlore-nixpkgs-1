@@ -1,29 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
-Date: Sat, 27 Jan 2024 03:18:59 +0000
-Message-ID: <283989.c1912939735@nixpkgs.nixlore.dev>
-In-Reply-To: <283989@nixpkgs.nixlore.dev>
-References: <283989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv: 4.0.0 -> 5.0.1
+Date: Sat, 27 Jan 2024 03:20:19 +0000
+Message-ID: <284002.c1912941300@nixpkgs.nixlore.dev>
+In-Reply-To: <284002@nixpkgs.nixlore.dev>
+References: <284002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912939735
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284002#issuecomment-1912941300
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 283989` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- cling
-- xeus-cling
-
----
-
-Result of `nixpkgs-review pr 283989` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- cling
-- xeus-cling
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3337

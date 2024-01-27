@@ -1,86 +1,41 @@
-From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
+From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] filezilla: 3.63.1 -> 3.66.4
-Date: Sat, 27 Jan 2024 22:55:31 +0000
-Message-ID: <284355.patch.5338f4e77932@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] dnf5: 5.1.9 -> 5.1.10
+Date: Sat, 27 Jan 2024 22:55:32 +0000
+Message-ID: <284355.patch.5c6d4c9953e7@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/5338f4e77932c18c8a49ad49fe4bf43da51b9a62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/5c6d4c9953e73f89edf4770b4493dfb28f8f0314
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac462d20a6c074d701bfb0bd8ce22998125c0965)
+(cherry picked from commit 4d5d0dd7716739bfe11d287998c9804a8a2aa877)
 ---
- .../networking/ftp/filezilla/default.nix         | 16 ++++++++++++----
- pkgs/top-level/all-packages.nix                  |  4 +++-
- 2 files changed, 15 insertions(+), 5 deletions(-)
+ pkgs/tools/package-management/dnf5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index ee114446ac1f..16a4e9b200c1 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -11,19 +11,22 @@
- , pugixml
- , sqlite
- , tinyxml
-+, boost
- , wrapGAppsHook
- , wxGTK32
- , gtk3
- , xdg-utils
-+, CoreServices
-+, Security
- }:
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 41e7fe04480e..31a19b542e70 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -30,7 +30,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "filezilla";
--  version = "3.63.1";
-+  version = "3.66.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.1.9";
++  version = "5.1.10";
  
-   src = fetchurl {
--    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.bz2";
--    hash = "sha256-TgtcD3n0+LykuiHnE7qXuG1bRcRyPeZ7nBDSO/QXo38=";
-+    url = "https://download.filezilla-project.org/client/FileZilla_${version}_src.tar.xz";
-+    hash = "sha256-pA8E4C76rntQ0VFe4cNsSw5EWBhWbEUORAv9bHDpsgM=";
+   outputs = [ "out" "man" ];
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "rpm-software-management";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-H8zbxNsGkuKIDPwGWfKJEy5gTo2Mm13VKwce+h9NEro=";
++    hash = "sha256-u+UiiCl67VtIedW4kn3fycafkgBVsFFkWQcN3NXQKl4=";
    };
  
-   configureFlags = [
-@@ -34,6 +37,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
- 
-   buildInputs = [
-+    boost
-     dbus
-     gettext
-     gnutls
-@@ -46,7 +50,11 @@ stdenv.mkDerivation rec {
-     wxGTK32
-     gtk3
-     xdg-utils
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security ];
-+
-+  preBuild = lib.optionalString (stdenv.isDarwin) ''
-+    export MACOSX_DEPLOYMENT_TARGET=11.0
-+  '';
- 
-   enableParallelBuilding = true;
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93eb7b37a4dc..f4c4a5b03e9e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31944,7 +31944,9 @@ with pkgs;
- 
-   feishu = callPackage ../applications/networking/instant-messengers/feishu { };
- 
--  filezilla = callPackage ../applications/networking/ftp/filezilla { };
-+  filezilla = darwin.apple_sdk_11_0.callPackage ../applications/networking/ftp/filezilla {
-+    inherit (darwin.apple_sdk_11_0.frameworks) CoreServices Security;
-+  };
- 
-   fire = darwin.apple_sdk_11_0.callPackage ../applications/audio/fire {
-     inherit (darwin.apple_sdk_11_0.frameworks) Accelerate Cocoa WebKit CoreServices DiscRecording CoreAudioKit MetalKit;
+   nativeBuildInputs = [

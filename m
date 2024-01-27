@@ -1,16 +1,45 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Julien Malka" <julien@malka.sh>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: move builder script in bin folder
+Subject: [PATCH 1/1] nixos/systemd-boot: move builder script in bin folder
 Date: Sat, 27 Jan 2024 05:58:49 +0000
-Message-ID: <284153.c1913020277@nixpkgs.nixlore.dev>
-In-Reply-To: <284153@nixpkgs.nixlore.dev>
-References: <284153@nixpkgs.nixlore.dev>
+Message-ID: <284171.patch.261582f07604@nixpkgs.nixlore.dev>
+In-Reply-To: <284171@nixpkgs.nixlore.dev>
+References: <284171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284153#issuecomment-1913020277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284171/commits/261582f076045e4115c5d6031dcc9719df9947f8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #284171
+(cherry picked from commit ceeddc5b159fe20d4c186bf43e0c8e1c534db9ab)
+---
+ .../system/boot/loader/systemd-boot/systemd-boot.nix       | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index 9d55c21077d1..d7b15ec5bc07 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -54,17 +54,18 @@ let
+   checkedSystemdBootBuilder = pkgs.runCommand "systemd-boot" {
+     nativeBuildInputs = [ pkgs.mypy ];
+   } ''
+-    install -m755 ${systemdBootBuilder} $out
++    mkdir -p $out/bin
++    install -m755 ${systemdBootBuilder} $out/bin/systemd-boot-builder
+     mypy \
+       --no-implicit-optional \
+       --disallow-untyped-calls \
+       --disallow-untyped-defs \
+-      $out
++      $out/bin/systemd-boot-builder
+   '';
+ 
+   finalSystemdBootBuilder = pkgs.writeScript "install-systemd-boot.sh" ''
+     #!${pkgs.runtimeShell}
+-    ${checkedSystemdBootBuilder} "$@"
++    ${checkedSystemdBootBuilder}/bin/systemd-boot-builder "$@"
+     ${cfg.extraInstallCommands}
+   '';
+ in {

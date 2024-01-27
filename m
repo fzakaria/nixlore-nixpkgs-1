@@ -1,25 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] jenkins: 2.426.1 -> 2.426.2
-Date: Sat, 27 Jan 2024 14:18:39 +0000
-Message-ID: <284261.r1847094936@nixpkgs.nixlore.dev>
-In-Reply-To: <284261@nixpkgs.nixlore.dev>
-References: <284261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: 3.95 -> 3.97
+Date: Sat, 27 Jan 2024 14:19:08 +0000
+Message-ID: <284213.c1913171068@nixpkgs.nixlore.dev>
+In-Reply-To: <284213@nixpkgs.nixlore.dev>
+References: <284213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284261#pullrequestreview-1847094936
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284213#issuecomment-1913171068
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+No changes to cacert data in the last two months. Bumping it to 3.96/3.97 is only version cosmetics.
 
-Looks good and `jenkins.passthru.tests` succeeds.
-
-Result of `nixpkgs-review pr 284261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- jenkins
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+https://github.com/nss-dev/nss/commits/main/lib/ckfw/builtins/certdata.txt

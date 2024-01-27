@@ -1,17 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "plarpoon" <plarpoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thorium-browser: init at 117.0.5938.157
-Date: Fri, 26 Jan 2024 19:30:38 +0000
-Message-ID: <261718.c1912583100@nixpkgs.nixlore.dev>
-In-Reply-To: <261718@nixpkgs.nixlore.dev>
-References: <261718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add the -lts and -sts aliases to dotnet
+Date: Sat, 27 Jan 2024 09:13:05 +0000
+Message-ID: <261695.closed.1706346785@nixpkgs.nixlore.dev>
+In-Reply-To: <261695@nixpkgs.nixlore.dev>
+References: <261695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261718#issuecomment-1912583100
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261695
+X-GitHub-Login: plarpoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi @isabelroses . Thanks for your all your hard work. Would you mind if I picked this PR up, and build upon your work?
-
-Please be my guest, you may have all rights to the code as well.
+Closed without merging.

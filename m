@@ -1,12 +1,12 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sat, 27 Jan 2024 22:19:02 +0000
-Message-ID: <274052.rc1468670215@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 22:19:52 +0000
+Message-ID: <274052.rc1468670313@nixpkgs.nixlore.dev>
 In-Reply-To: <274052.r1847301366@nixpkgs.nixlore.dev>
 References: <274052@nixpkgs.nixlore.dev> <274052.r1847301366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1468670215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1468670313
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
 > @@ -0,0 +1,267 @@
 > [...]
-> +
-> +    dataPath = mkOption {
-> +      type = types.path;
-> +      default = "/var/lib/draupnir";
+> +    verboseLogging = mkOption {
+> +      type = types.bool;
+> +      default = false;
 > +      description = lib.mdDoc ''
-> +        The directory the bot should store various bits of information in.
+> +        Whether Draupnir should log a lot more messages in the room,
+> +        mainly involves "all-OK" messages, and debugging messages for when draupnir checks bans in a room.
 > +      '';
 > +    };
 
-Any reason we need to support a custom state directory? Let's just stick with `/var/lib/draupnir` and whoever wants something else can use a bind mount.
+Covered by settings and could be dropped.

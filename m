@@ -1,35 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alvr: init at 20.6.1
-Date: Sat, 27 Jan 2024 23:44:15 +0000
-Message-ID: <284154.rc1468688529@nixpkgs.nixlore.dev>
-In-Reply-To: <284154.patch.a2ddc20e1005@nixpkgs.nixlore.dev>
-References: <284154@nixpkgs.nixlore.dev> <284154.patch.a2ddc20e1005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata-go-plugins: 0.57.2 -> 0.58.0
+Date: Sat, 27 Jan 2024 23:44:19 +0000
+Message-ID: <284220.merged.1706399059@nixpkgs.nixlore.dev>
+In-Reply-To: <284220@nixpkgs.nixlore.dev>
+References: <284220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284154#discussion_r1468688529
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284220
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alvr/package.nix b/pkgs/by-name/al/alvr/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  inherit pname version src;
-> +
-> +  extraInstallCommands = ''
-> +    mv $out/bin/${pname}-${version} $out/bin/${pname}
-> +
-> +    install -Dm444 ${appimageContents}/alvr.desktop -t $out/share/applications
-> +    substituteInPlace $out/share/applications/alvr.desktop \
-> +      --replace 'Exec=alvr_dashboard' 'Exec=${pname}'
-
-I don't think the executable name should depend on the package name. If anything, it depends on `meta.mainProgram`, but a string literal is probably fine.
-
-```suggestion
-    mv $out/bin/alvr-${version} $out/bin/alvr
-
-    install -Dm444 ${appimageContents}/alvr.desktop -t $out/share/applications
-    substituteInPlace $out/share/applications/alvr.desktop \
-      --replace 'Exec=alvr_dashboard' 'Exec=alvr'
-```
+Merged into master as 7605915552e666a7bc9976f1390a15f31eeac794.

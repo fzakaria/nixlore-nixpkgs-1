@@ -1,19 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golink: init at 0-unstable-2024-01-26
-Date: Sat, 27 Jan 2024 15:19:08 +0000
-Message-ID: <284228.r1847102158@nixpkgs.nixlore.dev>
-In-Reply-To: <284228@nixpkgs.nixlore.dev>
-References: <284228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.14.7 -> 0.14.10
+Date: Sat, 27 Jan 2024 15:19:31 +0000
+Message-ID: <284274.r1847102209@nixpkgs.nixlore.dev>
+In-Reply-To: <284274@nixpkgs.nixlore.dev>
+References: <284274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284228#pullrequestreview-1847102158
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284274#pullrequestreview-1847102209
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff looks good!
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

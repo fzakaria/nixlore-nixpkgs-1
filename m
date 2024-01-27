@@ -1,82 +1,57 @@
-From: "mitchmindtree" <mail@mitchellnordine.com>
+From: "avitex" <avitex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reth: init at 1.3.12
-Date: Sat, 27 Jan 2024 06:05:14 +0000
-Message-ID: <284172.patch.477c19b38b0f@nixpkgs.nixlore.dev>
-In-Reply-To: <284172@nixpkgs.nixlore.dev>
-References: <284172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Make gnome-keyring PAM module components configurable
+Date: Sat, 27 Jan 2024 06:08:36 +0000
+Message-ID: <284173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284172/commits/477c19b38b0f8bbecf196837a0d7476fed656444
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173
+X-GitHub-Login: avitex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit adds `reth`, an Ethereum execution client by Paradigm
-written in Rust.
+This PR includes:
 
-This package is adapted from the [nix-community/ethereum.nix package][1]
-with a version update, darwin support, and some slight modifications to
-better suit the nixpkgs conventions.
+- New options for enabling/disabling gnome-keyring PAM module components:
+  - `security.pam.services.<name>.gnomeKeyringComponents.ssh`
+    - Defaults to `!programs.gnupg.agent.enableSSHSupport`
+  - `security.pam.services.<name>.gnomeKeyringComponents.secrets`
+  - `security.pam.services.<name>.gnomeKeyringComponents.pkcs11`
+- Patch to make PAM components configurable via `--components` argument (patch submitted upstream https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/40)
+- Patch to fix gnome-keyring build due to warnings (patch submitted upstream https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/64)
 
-Closes #249233
+These changes help facilitate a fix for https://github.com/NixOS/nixpkgs/issues/101616, where the `ssh` component is started without any option to disable it, resulting in  the configuration of  `$SSH_AUTH_SOCK` for  `gpg-agent` getting overwritten by gnome-keyring. With these changes, one will be able to at the very least, set `gnomeKeyringComponents.ssh = false` to disable the `ssh` component.
 
-[1]: https://github.com/nix-community/ethereum.nix/blob/main/pkgs/by-name/re/reth/default.nix
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/re/reth/package.nix | 47 ++++++++++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/re/reth/package.nix
 
-diff --git a/pkgs/by-name/re/reth/package.nix b/pkgs/by-name/re/reth/package.nix
-new file mode 100644
-index 000000000000..d2c039e2b338
---- /dev/null
-+++ b/pkgs/by-name/re/reth/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "reth";
-+  version = "1.3.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "paradigmxyz";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-59XUrMaXMiqSELQX8i7eK4Eo8YfGjPVZHT6q+rxoSPs=";
-+  };
-+
-+  cargoHash = "sha256-FHQ+iPcjxwcY7uoZMXlm/lRoVA5E5wRg7qFgJe+VSEc=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  # Some tests fail due to I/O that is unfriendly with nix sandbox.
-+  checkFlags = [
-+    "--skip=builder::tests::block_number_node_config_test"
-+    "--skip=builder::tests::launch_multiple_nodes"
-+    "--skip=builder::tests::rpc_handles_none_without_http"
-+    "--skip=cli::tests::override_trusted_setup_file"
-+    "--skip=cli::tests::parse_env_filter_directives"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Modular Ethereum execution client in Rust by Paradigm";
-+    homepage = "https://github.com/paradigmxyz/reth";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "reth";
-+    maintainers = with lib.maintainers; [ mitchmindtree ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284173
+base-commit: 68330abc1b9e35007b4a7a35b6b896609e3274dd

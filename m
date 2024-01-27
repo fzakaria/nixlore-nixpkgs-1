@@ -1,27 +1,15 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alvr: init at 20.6.1
-Date: Sat, 27 Jan 2024 17:09:38 +0000
-Message-ID: <284154.rc1468535222@nixpkgs.nixlore.dev>
-In-Reply-To: <284154.rc1468510686@nixpkgs.nixlore.dev>
-References: <284154@nixpkgs.nixlore.dev> <284154.rc1468510686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
+Date: Sat, 27 Jan 2024 17:11:12 +0000
+Message-ID: <284113.c1913263159@nixpkgs.nixlore.dev>
+In-Reply-To: <284113@nixpkgs.nixlore.dev>
+References: <284113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284154#discussion_r1468535222
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#issuecomment-1913263159
+X-GitHub-Login: YBeaugnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/alvr.nix b/nixos/modules/programs/alvr.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +let
-> +  cfg = config.programs.alvr;
-> +in
-> +{
-> +  options = {
-> +    programs.alvr = {
-> +      enable = mkEnableOption (lib.mdDoc "ALVR");
-
-Done
+This commit convert all the others usages to stestrCheckHook, i also marked python-glanceclient as broken, but i am not sure it should be part of this MR.

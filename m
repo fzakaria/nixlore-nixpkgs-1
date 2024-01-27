@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sweet-folders: init at unstable-2023-03-18
-Date: Sat, 27 Jan 2024 14:44:08 +0000
-Message-ID: <281867.c1913176595@nixpkgs.nixlore.dev>
-In-Reply-To: <281867@nixpkgs.nixlore.dev>
-References: <281867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] oreo-cursors-plus: init at unstable-2023-06-05
+Date: Sat, 27 Jan 2024 14:44:14 +0000
+Message-ID: <281838.merged.1706366654@nixpkgs.nixlore.dev>
+In-Reply-To: <281838@nixpkgs.nixlore.dev>
+References: <281838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281867#issuecomment-1913176595
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281838
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> By the way @D3vil0p3r, I wanted to chat with you about something. Do you have a matrix account or somewhere I could contact you? I guess mail would work, but...
-
-I have a Discord account. If you have one too, add me: d3vil0p3r
+Merged into release-23.11 as 5df7b866cd6e66d04f2a09d0c14f18c308aca1b4.

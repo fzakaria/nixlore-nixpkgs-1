@@ -1,30 +1,42 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rwpspread: init at 0.1.8
-Date: Sat, 27 Jan 2024 01:12:14 +0000
-Message-ID: <284144.rc1468269128@nixpkgs.nixlore.dev>
-In-Reply-To: <284144.patch.2fbef4e3faf8@nixpkgs.nixlore.dev>
-References: <284144@nixpkgs.nixlore.dev> <284144.patch.2fbef4e3faf8@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.pymatting
+Date: Sat, 27 Jan 2024 01:12:27 +0000
+Message-ID: <284148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284144#discussion_r1468269128
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284148
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rw/rwpspread/package.nix b/pkgs/by-name/rw/rwpspread/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    owner = "0xk1f0";
-> +    repo = "rwpspread";
-> +    rev = "v${version}";
-> +    hash = "sha256-slxsicASZ7JoUnnQf4R3xFB4zgtt4ZOZCU0NcbgBneM=";
-> +  };
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+### Steps To Reproduce
 
-```suggestion
-    lockFile = "${src}/Cargo.lock";
+Steps to reproduce the behavior:
+1. build *python311Packages.pymatting*
+
+### Build log
+
 ```
-prevents needing to vendor some massive lockfile
+python3.11-pymatting> Running phase: patchPhase
+python3.11-pymatting> applying patch /nix/store/32yc7hnc4nlqzdv2yx5kax4lq94cm5k7-01-kdtree-signature.patch
+python3.11-pymatting> patching file tests/test_kdtree.py
+python3.11-pymatting> Reversed (or previously applied) patch detected!  Assume -R? [n]
+python3.11-pymatting> Apply anyway? [n]
+python3.11-pymatting> Skipping patch.
+python3.11-pymatting> 1 out of 1 hunk ignored -- saving rejects to file tests/test_kdtree.py.rej
+```
+
+### Notify maintainers
+
+@blaggacao 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284148

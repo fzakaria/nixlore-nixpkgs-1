@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/tests/zfs: fix using wrong package in tests; minor cleanup
-Date: Sat, 27 Jan 2024 23:42:05 +0000
-Message-ID: <284263.rc1468688359@nixpkgs.nixlore.dev>
-In-Reply-To: <284263.patch.5d798a06571b@nixpkgs.nixlore.dev>
-References: <284263@nixpkgs.nixlore.dev> <284263.patch.5d798a06571b@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 23:42:24 +0000
+Message-ID: <284263.rc1468688396@nixpkgs.nixlore.dev>
+In-Reply-To: <284263.rc1468688359@nixpkgs.nixlore.dev>
+References: <284263@nixpkgs.nixlore.dev> <284263.rc1468688359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284263#discussion_r1468688359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284263#discussion_r1468688396
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -    , enableUnstable ? false
 > +    { kernelPackage
 
-```suggestion
-    { kernelPackages
-```
+kernelPackage should be the ZFS kernel package itself, not the package set.

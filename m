@@ -1,31 +1,17 @@
-From: "Reed" <mrnitsuj1@gmail.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prettyping: set meta.mainProgram
-Date: Sat, 27 Jan 2024 15:10:19 +0000
-Message-ID: <284276.patch.b386790ecaa4@nixpkgs.nixlore.dev>
-In-Reply-To: <284276@nixpkgs.nixlore.dev>
-References: <284276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.11.0 -> 7.11.1
+Date: Sat, 27 Jan 2024 15:14:43 +0000
+Message-ID: <284187.r1847101465@nixpkgs.nixlore.dev>
+In-Reply-To: <284187@nixpkgs.nixlore.dev>
+References: <284187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284276/commits/b386790ecaa408ddf1217a66705c1ebde4f0b7f6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284187#pullrequestreview-1847101465
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e4b590ddd04d6c5d9da86451ce21c8967fa11b5)
----
- pkgs/tools/networking/prettyping/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/tools/networking/prettyping/default.nix b/pkgs/tools/networking/prettyping/default.nix
-index 16311f5b9961..ac5dd3d1d6ae 100644
---- a/pkgs/tools/networking/prettyping/default.nix
-+++ b/pkgs/tools/networking/prettyping/default.nix
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://github.com/denilsonsa/prettyping";
-     description = "A wrapper around the standard ping tool with the objective of making the output prettier, more colorful, more compact, and easier to read";
-+    mainProgram = "prettyping";
-     license = with licenses; [ mit ];
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ qoelet ];
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

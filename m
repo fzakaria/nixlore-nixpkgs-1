@@ -1,21 +1,33 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Fri, 26 Jan 2024 23:55:34 +0000
-Message-ID: <282148.c1912843406@nixpkgs.nixlore.dev>
-In-Reply-To: <282148@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md4c: 0.4.8 -> 0.5.1
+Date: Sat, 27 Jan 2024 01:30:21 +0000
+Message-ID: <282159.rc1468272567@nixpkgs.nixlore.dev>
+In-Reply-To: <282159.patch.4ced36cf904d@nixpkgs.nixlore.dev>
+References: <282159@nixpkgs.nixlore.dev> <282159.patch.4ced36cf904d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#issuecomment-1912843406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282159#discussion_r1468272567
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm doesnt build anymore :-) 
+> diff --git a/pkgs/by-name/md/md4c/package.nix b/pkgs/by-name/md/md4c/package.nix
+> @@ -57,11 +62,11 @@ stdenv.mkDerivation rec {
+>          "Unicode"). See more details below.
+>        - Permissive license: MD4C is available under the MIT license.
+>      '';
+> -    homepage = "https://github.com/mity/md4c";
+> -    license = licenses.mit;
+> -    maintainers = with maintainers; [ AndersonTorres ];
+> +    changelog = "https://raw.githubusercontent.com/mity/md4c/${finalAttrs.src.rev}/CHANGELOG.md";
+
+may I ask why raw.githubusercontent ? over github.com ?
 
 ```
-error: hash mismatch in fixed-output derivation '/nix/store/a6z9zm8cbp3wg7fi8b58npjgls3g6f74-ibus-mozc-2.29.5268.102-deps.tar.gz.drv':
-         specified: sha256-S0xB+XujZM2dFMHzVytfgbX9VoMqiXsmPCJaCVR9MH4=
-            got:    sha256-nySbIIeic1znPFm0xL2n4TNBIjDMSLgXHucC2p5BdtE=
+ rg changelog | grep raw.github | wc -l
+26
+
+ rg changelog | grep github.com | wc -l
+4866
 ```

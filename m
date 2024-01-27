@@ -1,25 +1,31 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
-Date: Sat, 27 Jan 2024 03:42:33 +0000
-Message-ID: <283989.c1912951069@nixpkgs.nixlore.dev>
-In-Reply-To: <283989@nixpkgs.nixlore.dev>
-References: <283989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
+Date: Sat, 27 Jan 2024 03:45:47 +0000
+Message-ID: <283874.rc1468298657@nixpkgs.nixlore.dev>
+In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
+References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912951069
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468298657
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> a new version was released in december.
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
+> [...]
+> -  installPhase = ''
+> +  installPhase = if stdenv.isDarwin then ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications/"
+> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
+> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
+> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
 
-Oh, really? They didn't tag it on GitHub. That would change things.
+Right, in this case I'm attempting to modify the .app in $out instead of moving Mullvad Browser.app to the privileged, system-wide /Applications folder (which would require elevated privileges to edit and shouldn't be necessary just to execute the binary in the .app).
 
-I went digging around and found this: https://github.com/vgvassilev/cling/blob/v1.0/docs/ReleaseNotes.md. It indicates you can build Cling with LLVM 13.
+So for now, would it be reasonable to not include the distribution.ini and policies.json and just leave that section commented out?
 
-Somewhat confusingly, the build instructions on [this page](https://root.cern/cling/cling_build_instructions/) mention a LLVM branch called `cling-llvm16` :thinking: 
-
-> do you have any suggestions on a good way to test?
-
-A good start would be to run the full sample Jupyter notebook provided by `xeus-cling`: https://github.com/jupyter-xeus/xeus-cling/blob/main/notebooks/xcpp.ipynb.
+I reached out on Matrix to see if anyone has other ideas/suggestions.

@@ -1,13 +1,13 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Sat, 27 Jan 2024 18:04:40 +0000
-Message-ID: <283874.rc1468543787@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 18:08:49 +0000
+Message-ID: <283874.rc1468544299@nixpkgs.nixlore.dev>
 In-Reply-To: <283874.rc1468103015@nixpkgs.nixlore.dev>
 References: <283874@nixpkgs.nixlore.dev> <283874.rc1468103015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468543787
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468544299
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > -  buildPhase = ''
 > +  buildPhase = if stdenv.isDarwin then ''
 
-> Does it already use that directory without the system-install file? 
+> The other changes you point out in `buildPhase` -- in my mind -- wouldn't translate to MacOS (i.e. since MacOS apps are self-contained. [...] Would you like me to more fully investigate these and try to copy the same changes in the build?
 
-I believe so, but is there any way I can verify this conclusively? I would imagine that the Tor Browser/Mullvad Browser is not as ephemeral/self-contained on MacOS as it is on Linux and as a result uses that directory by default.
+If possible, it would be nice if `extraPrefs` also works on macOS. And then we could also set the `extensions.xpiState` & `noscript.firstRunRedirection` config values.

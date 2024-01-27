@@ -1,70 +1,36 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] linux_6_7: init at 6.7
-Date: Sat, 27 Jan 2024 22:55:51 +0000
-Message-ID: <284355.patch.a94bfa0564a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] nixos/bcachefs: use linuxPackages_latest
+Date: Sat, 27 Jan 2024 22:55:52 +0000
+Message-ID: <284355.patch.566bb906e578@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/a94bfa0564a1b8f23de532e9921a4f522af1418b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/566bb906e57806d7c6362e8c30c1b6b8cad504ec
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 549529d5548919eb85c12dfce536643b9015e0ce)
+(cherry picked from commit ef190570b8639a8d96c2e1cd25be117d79d5d5ef)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json |  4 ++++
- pkgs/top-level/linux-kernels.nix               | 11 ++++++++++-
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ nixos/modules/tasks/filesystems/bcachefs.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 836d1a359589..515fbed1636c 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,5 +30,9 @@
-     "6.6": {
-         "version": "6.6.10",
-         "hash": "sha256:0v2l0l90w7scv7bxkxxjgqnay0fjh678k9gdlgycgbh9q7j2grly"
-+    },
-+    "6.7": {
-+        "version": "6.7",
-+        "hash": "sha256:0s8hbcsg7fdvspqam8kzcxygjsznr4zfi60nqgc81l3n4m518cgg"
-     }
- }
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 860291466017..90e8ec75390e 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -185,6 +185,14 @@ in {
-       ];
-     };
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+index f28fd5cde9c1..070cf8516c98 100644
+--- a/nixos/modules/tasks/filesystems/bcachefs.nix
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -115,11 +115,8 @@ in
+       # needed for systemd-remount-fs
+       system.fsPackages = [ pkgs.bcachefs-tools ];
  
-+    linux_6_7 = callPackage ../os-specific/linux/kernel/mainline.nix {
-+      branch = "6.7";
-+      kernelPatches = [
-+        kernelPatches.bridge_stp_helper
-+        kernelPatches.request_key_helper
-+      ];
-+    };
-+
-     linux_testing = let
-       testing = callPackage ../os-specific/linux/kernel/mainline.nix {
-         # A special branch that tracks the kernel under the release process
-@@ -587,6 +595,7 @@ in {
-     linux_6_1 = recurseIntoAttrs (packagesFor kernels.linux_6_1);
-     linux_6_5 = recurseIntoAttrs (packagesFor kernels.linux_6_5);
-     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
-+    linux_6_7 = recurseIntoAttrs (packagesFor kernels.linux_6_7);
-   } // lib.optionalAttrs config.allowAliases {
-     linux_4_9 = throw "linux 4.9 was removed because it will reach its end of life within 22.11"; # Added 2022-11-08
-     linux_4_14 = throw "linux 4.14 was removed because it will reach its end of life within 23.11"; # Added 2023-10-11
-@@ -649,7 +658,7 @@ in {
-   packageAliases = {
-     linux_default = packages.linux_6_1;
-     # Update this when adding the newest kernel major version!
--    linux_latest = packages.linux_6_6;
-+    linux_latest = packages.linux_6_7;
-     linux_mptcp = throw "'linux_mptcp' has been moved to https://github.com/teto/mptcp-flake";
-     linux_rt_default = packages.linux_rt_5_4;
-     linux_rt_latest = packages.linux_rt_6_1;
+-      # FIXME: Replace this with `linuxPackages_testing` after NixOS 23.11 is released
+-      # FIXME: Replace this with `linuxPackages_latest` when 6.7 is released, remove this line when the LTS version is at least 6.7
+       boot.kernelPackages = lib.mkDefault (
+-        # FIXME: Remove warning after NixOS 23.11 is released
+-        lib.warn "Please upgrade to Linux 6.7-rc1 or later: 'linuxPackages_testing_bcachefs' is deprecated. Use 'boot.kernelPackages = pkgs.linuxPackages_testing;' to silence this warning"
++        lib.warn "Please upgrade to Linux 6.7 or later: 'linuxPackages_testing_bcachefs' is deprecated. Use 'boot.kernelPackages = pkgs.linuxPackages_latest;' to silence this warning"
+         pkgs.linuxPackages_testing_bcachefs
+       );
+ 

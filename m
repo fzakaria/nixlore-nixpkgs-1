@@ -1,27 +1,17 @@
-From: "lucasbergman" <lucasbergman@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Sat, 27 Jan 2024 03:56:28 +0000
-Message-ID: <283860.rc1468310596@nixpkgs.nixlore.dev>
-In-Reply-To: <283860.rc1467036533@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev> <283860.rc1467036533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
+Date: Sat, 27 Jan 2024 03:56:53 +0000
+Message-ID: <283989.c1912964168@nixpkgs.nixlore.dev>
+In-Reply-To: <283989@nixpkgs.nixlore.dev>
+References: <283989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1468310596
-X-GitHub-Login: lucasbergman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912964168
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  in ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out $out/bin
-> +    dpkg -x $src $out
-> +    mv $out/opt/Moneydance/lib $out/libexec
-> +    rm -rf $out/opt
-> +    makeWrapper ${jdk}/bin/java $out/bin/moneydance --add-flags "${flags}"
+Usually when there's uncertainty about how to build I've pinged some Cling people. Historically this has been @vgvassilev or @Axel-Naumann -- any chance one of you could help us pick which version of LLVM to use with Cling these days?
 
-You're right, overriding with the `enableJavaFX` argument worked through OfBorg's eval, but the others didn't, even though local builds worked in all configurations. Hm, must be something specific to how the Java packages are built.
+Like I mentioned, if we have to choose between a vendored LLVM and using one that Nixpkgs contains anyway, we usually prefer the latter.

@@ -1,31 +1,45 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/tests/zfs: fix using wrong package
-Date: Sat, 27 Jan 2024 14:26:24 +0000
-Message-ID: <284263.patch.fb346a879191@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tests/zfs: improve naming
+Date: Sat, 27 Jan 2024 14:26:25 +0000
+Message-ID: <284263.patch.39ba1b414551@nixpkgs.nixlore.dev>
 In-Reply-To: <284263@nixpkgs.nixlore.dev>
 References: <284263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284263/commits/fb346a879191cf05f3b54bc8fc77859426dec7c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284263/commits/39ba1b4145516d98689f8ce60655e5679ecc0c1c
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is not one package, but the package set, and so is plural.
 ---
- nixos/tests/zfs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/tests/zfs.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-index 8fedcf095af6..ed3b6c23ce41 100644
+index ed3b6c23ce41..dd3c68fd095c 100644
 --- a/nixos/tests/zfs.nix
 +++ b/nixos/tests/zfs.nix
-@@ -13,7 +13,7 @@ let
-                       else pkgs.linuxPackages
+@@ -8,9 +8,9 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
+ let
+ 
+   makeZfsTest = name:
+-    { kernelPackage ? if enableUnstable
+-                      then pkgs.zfsUnstable.latestCompatibleLinuxPackages
+-                      else pkgs.linuxPackages
++    { kernelPackages ? if enableUnstable
++                       then pkgs.zfsUnstable.latestCompatibleLinuxPackages
++                       else pkgs.linuxPackages
      , enableUnstable ? false
      , enableSystemdStage1 ? false
--    , zfsPackage ? if enableUnstable then pkgs.zfs else pkgs.zfsUnstable
-+    , zfsPackage ? if enableUnstable then pkgs.zfsUnstable else pkgs.zfs
-     , extraTest ? ""
-     }:
-     makeTest {
+     , zfsPackage ? if enableUnstable then pkgs.zfsUnstable else pkgs.zfs
+@@ -35,7 +35,7 @@ let
+         boot.loader.timeout = 0;
+         boot.loader.efi.canTouchEfiVariables = true;
+         networking.hostId = "deadbeef";
+-        boot.kernelPackages = kernelPackage;
++        boot.kernelPackages = kernelPackages;
+         boot.zfs.package = zfsPackage;
+         boot.supportedFilesystems = [ "zfs" ];
+         boot.initrd.systemd.enable = enableSystemdStage1;

@@ -1,41 +1,32 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] nixops_unstable: 2023-10-26 -> 2023-12-17
-Date: Sat, 27 Jan 2024 22:56:18 +0000
-Message-ID: <284355.patch.0aa890d0208a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] ocamlPackages.torch: use libtorch-bin 2.0
+Date: Sat, 27 Jan 2024 22:56:19 +0000
+Message-ID: <284355.patch.cc2f101c016d@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/0aa890d0208aa7f2fe1b902d1d7eefbc32a93e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/cc2f101c016d42b728a9cb8244215a5d2d98f6df
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4299db9d27aee83d805502a47f6d1101944888b1)
+(cherry picked from commit a6991c7f8f99af52ce075aace520f97816e11b8f)
 ---
- pkgs/applications/networking/cluster/nixops/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/ocaml-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/nixops/unwrapped.nix b/pkgs/applications/networking/cluster/nixops/unwrapped.nix
-index c70da9304695..f9beddbb6506 100644
---- a/pkgs/applications/networking/cluster/nixops/unwrapped.nix
-+++ b/pkgs/applications/networking/cluster/nixops/unwrapped.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 7c1dc7b9a1bd..24d64c2f4ba7 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1755,7 +1755,7 @@ let
+     topkg = callPackage ../development/ocaml-modules/topkg { };
  
- buildPythonApplication rec {
-   pname = "nixops";
--  version = "unstable-2023-10-26";
-+  version = "unstable-2023-12-17";
-   pyproject = true;
+     torch = callPackage ../development/ocaml-modules/torch {
+-      inherit (pkgs.python3Packages) torch;
++      torch = pkgs.libtorch-bin;
+     };
  
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "nixops";
--    rev = "2cfc2cb4fa9ecb89a4274574ff7f63ea61782498";
--    hash = "sha256-4uvQQkERZFEeRJjMAcyLYJzNvH0rNiiJ+5BDQmD58gI=";
-+    rev = "053668e849bb369973cf265b7e8f38e66ef70138";
-+    hash = "sha256-Kus1Ls1tT8fVGLX0NakRXmjuz5/J/tfqU4TLOkiZqvo=";
-   };
- 
-   postPatch = ''
+     trace = callPackage ../development/ocaml-modules/trace { };

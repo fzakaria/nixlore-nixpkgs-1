@@ -1,53 +1,42 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] djv: fix build issue due to missing `cstdint` include
-Date: Sat, 27 Jan 2024 23:26:57 +0000
-Message-ID: <284364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] djv: fix build issue due to missing `cstdint` include
+Date: Sat, 27 Jan 2024 23:26:58 +0000
+Message-ID: <284364.patch.b00133a959ac@nixpkgs.nixlore.dev>
+In-Reply-To: <284364@nixpkgs.nixlore.dev>
+References: <284364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284364/commits/b00133a959ac506d56202473eba39962aeb375ac
 X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 13 stopped transitively including a couple of headers (including `cstdint`) in various scenarios, which breaks the build of the current release version of `djv`. A fix for this issue has already been merged in master as part of a PR from which Nixpkgs already pulls patches from [^1]. As this is the case, I just added the missing commit to the list of patches in order to get the package building again.
+GCC 13 stopped transitively including a couple of headers (including
+`cstdint`) in various scenarios, which breaks the build of the current
+release version of `djv`. A fix for this issue has already been merged
+in master as part of a PR from which Nixpkgs already pulls patches
+from [1]. As this is the case, I just added the missing commit to
+the list of patches in order to get the package building again.
 
-[^1]: https://github.com/darbyjohnston/DJV/pull/477/commits/be0dd90c256f30c0305ff7b180fd932a311e66e5
-
-## Description of changes
-
-Add the commit in question to the list of applied patches.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/darbyjohnston/DJV/pull/477/commits/be0dd90c256f30c0305ff7b180fd932a311e66e5
 ---
+ pkgs/applications/graphics/djv/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284364
-base-commit: 0deb00012d2fdebcf8514fbbe4ac22419e00d599
+diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+index 8e36e5b70db1..735807691af7 100644
+--- a/pkgs/applications/graphics/djv/default.nix
++++ b/pkgs/applications/graphics/djv/default.nix
+@@ -111,6 +111,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Pull fix ending upstream inclusion for gcc-12+ support:
+     #   https://github.com/darbyjohnston/DJV/pull/477
++    (fetchpatch {
++      name = "gcc-13-cstdint-include.patch";
++      url = "https://github.com/darbyjohnston/DJV/commit/be0dd90c256f30c0305ff7b180fd932a311e66e5.patch";
++      hash = "sha256-x8GAfakhgjBiCKHbfgCukT5iFNad+zqURDJkQr092uk=";
++    })
+     (fetchpatch {
+       name = "gcc-11-limits.patch";
+       url = "https://github.com/darbyjohnston/DJV/commit/0544ffa1a263a6b8e8518b47277de7601b21b4f4.patch";

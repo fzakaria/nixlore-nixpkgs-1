@@ -1,19 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glib:_2.78.3_=E2=86=92_2.78.4?=
-Date: Sat, 27 Jan 2024 12:22:29 +0000
-Message-ID: <284101.r1847074698@nixpkgs.nixlore.dev>
-In-Reply-To: <284101@nixpkgs.nixlore.dev>
-References: <284101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 1.19.3 -> 1.20.0
+Date: Sat, 27 Jan 2024 12:23:47 +0000
+Message-ID: <284211.merged.1706358227@nixpkgs.nixlore.dev>
+In-Reply-To: <284211@nixpkgs.nixlore.dev>
+References: <284211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284101#pullrequestreview-1847074698
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284211
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-NEWS look trivial
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Merged into master as 2f9a61cad7a0ce159a2166f97393be78890e1654.

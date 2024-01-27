@@ -1,34 +1,34 @@
 From: "zzzsyyy" <me@zzzsy.top>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] linux_xanmod: 6.1.69 -> 6.1.70
-Date: Sat, 27 Jan 2024 22:55:42 +0000
-Message-ID: <284355.patch.54fb0132f2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] linux_xanmod_latest: 6.6.8 -> 6.6.9
+Date: Sat, 27 Jan 2024 22:55:43 +0000
+Message-ID: <284355.patch.b69f5ea765dc@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/54fb0132f2bf0d0f9e8cc573fa50dd216935cd78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/b69f5ea765dcdfbb2924116968c7054838c84544
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd714a6f31134a54efd43bbf142c2696b1e458d4)
+(cherry picked from commit 02ed71633aed45cf1cf2231f1747464512869ad0)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 9a3a2a60c341..2d199ae0d750 100644
+index 2d199ae0d750..a8b13179c2f8 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -6,8 +6,8 @@ let
-   # NOTE: When updating these, please also take a look at the changes done to
-   # kernel config in the xanmod version commit
-   ltsVariant = {
--    version = "6.1.69";
--    hash = "sha256-/uk2sS7g4REPtR/LSc7djjoc//m6QvrXfHO4OemQcy8=";
-+    version = "6.1.70";
-+    hash = "sha256-SXXg0fIfqtOwjRC0m963rbB5J42T+Q/1iB5ombtLn0s=";
-     variant = "lts";
+@@ -12,8 +12,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.6.8";
+-    hash = "sha256-TtWTYuT3GMnQy1shkF+HTgv4Z1OSOLh4RXfG+Xj0n3M=";
++    version = "6.6.9";
++    hash = "sha256-ugcmPGnOHRfkNu15v0hX56TPt9LN4B73yzwByaKvLUQ=";
+     variant = "main";
    };
  

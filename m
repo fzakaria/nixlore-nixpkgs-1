@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gmacon" <gmacon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] istioctl: 1.20.1 -> 1.20.2
-Date: Sat, 27 Jan 2024 19:04:46 +0000
-Message-ID: <281801.merged.1706382286@nixpkgs.nixlore.dev>
-In-Reply-To: <281801@nixpkgs.nixlore.dev>
-References: <281801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tarsnapper: Adopt, modernize, and update 0.4 -> 0.5
+Date: Sat, 27 Jan 2024 19:17:25 +0000
+Message-ID: <281675.c1913300428@nixpkgs.nixlore.dev>
+In-Reply-To: <281675@nixpkgs.nixlore.dev>
+References: <281675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281801
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281675#issuecomment-1913300428
+X-GitHub-Login: gmacon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f19fe975a5a1a10a1c7af65c55b072c7a930b8f1.
+Thanks for the review. I bobbled the rebase, so I had to do it twice, but I think this is ready for review again.

@@ -1,27 +1,35 @@
 From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Sat, 27 Jan 2024 17:28:14 +0000
-Message-ID: <283874.rc1468538457@nixpkgs.nixlore.dev>
-In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 17:37:31 +0000
+Message-ID: <283874.rc1468539522@nixpkgs.nixlore.dev>
+In-Reply-To: <283874.rc1468103015@nixpkgs.nixlore.dev>
+References: <283874@nixpkgs.nixlore.dev> <283874.rc1468103015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468538457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468539522
 X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
-> [...]
-> -  installPhase = ''
-> +  installPhase = if stdenv.isDarwin then ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/Applications/"
-> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
-> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
-> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
+> @@ -146,7 +170,12 @@ stdenv.mkDerivation rec {
+>      categories = [ "Network" "WebBrowser" "Security" ];
+>    })];
+>  
+> -  buildPhase = ''
+> +  buildPhase = if stdenv.isDarwin then ''
 
-I can't figure out how to get the Nix-built .app to cooperate with MacOS' quarantining after adding `distribution.ini` and `policies.json`. I think we should give up on this piece for now as `distribution.ini` seems to not have an impact and I don't think that updating the Nix-built `.app` will do anything since it will live in the Nix store.
+> touch "$MB_IN_STORE/system-install"
+> Tor Browser, at least on Linux, is a portable package and stores its state within its own folder.
+Creating this system-install file causes it to store its state in a user directory (~/.mullvad/mullvadbrowser on Linux) instead. Not sure how this works on macOS, perhaps you could tell me where it stores its state with the current setup.
+
+The comparable `~/.mullvad/mullvadbrowser` directory is `~/Library/Application Support/MullvadBrowser` on MacOS:
+
+https://github.com/NixOS/nixpkgs/assets/18178614/04e8a667-ff2c-4bf7-8082-3b637c4dbf8d
+
+Is this `system-install` behavior documented anywhere? My first assumption is that MacOS _always_ uses the `~/Library/Application Support/MullvadBrowser` directory since all apps are self-contained and best-practice on MacOS is to use a comparable directory.
+
+---
+
+The other changes you point out in `buildPhase` -- in my mind -- wouldn't translate to MacOS (i.e. since MacOS apps are self-contained, MacOS doesn't handle fonts the same way Linux does, etc.), although, I appreciate the context and its helpful nonetheless. Would you like me to more fully investigate these and try to copy the same changes in the build?

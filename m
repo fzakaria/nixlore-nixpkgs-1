@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amf-headers: 1.4.32 -> 1.4.33
-Date: Sat, 27 Jan 2024 16:16:21 +0000
-Message-ID: <283477.merged.1706372181@nixpkgs.nixlore.dev>
-In-Reply-To: <283477@nixpkgs.nixlore.dev>
-References: <283477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] intel-graphics-compiler: 1.0.15136.4 -> 1.0.15610.11 and some of it's direct dependencies
+Date: Sat, 27 Jan 2024 17:18:46 +0000
+Message-ID: <283531.c1913265129@nixpkgs.nixlore.dev>
+In-Reply-To: <283531@nixpkgs.nixlore.dev>
+References: <283531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283477
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283531#issuecomment-1913265129
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9cf415f7116382a762bdad9522f89db89d0e0f.
+Yeah, after a rebase those commits disappeared.

@@ -1,27 +1,15 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] CoreFoundation: apply hook to correct platform
-Date: Sat, 27 Jan 2024 16:28:49 +0000
-Message-ID: <284288.rc1468519355@nixpkgs.nixlore.dev>
-In-Reply-To: <284288@nixpkgs.nixlore.dev>
-References: <284288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashmount: set meta.mainProgram
+Date: Sat, 27 Jan 2024 16:28:54 +0000
+Message-ID: <284264.merged.1706372934@nixpkgs.nixlore.dev>
+In-Reply-To: <284264@nixpkgs.nixlore.dev>
+References: <284264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288#discussion_r1468519355
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284264
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
-> @@ -1,6 +1,14 @@
-> [...]
-> +  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
-> +
-> +  local ldflags_role_var="NIX_LDFLAGS${role_post}"
-> +  local ldflags_role="${!ldflags_role_var-}"
-> +  export NIX_LDFLAGS${role_post}+="${ldflags_role:+ }@out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
->  }
->  
-> -preConfigureHooks+=(forceLinkCoreFoundationFramework)
-
-Does this actually need to run on `preConfigure`?
+Merged into master as b46a72cc8b6956943205b00d832fd34841edddfd.

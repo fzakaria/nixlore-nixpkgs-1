@@ -1,20 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pcsclite: move binaries, polkit, systemd files to out, move libraries to lib
-Date: Sat, 27 Jan 2024 18:54:51 +0000
-Message-ID: <283452.r1847179543@nixpkgs.nixlore.dev>
-In-Reply-To: <283452@nixpkgs.nixlore.dev>
-References: <283452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] intel-graphics-compiler: 1.0.15136.4 -> 1.0.15610.11 and some of it's direct dependencies
+Date: Sat, 27 Jan 2024 20:07:29 +0000
+Message-ID: <283531.c1913322506@nixpkgs.nixlore.dev>
+In-Reply-To: <283531@nixpkgs.nixlore.dev>
+References: <283531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283452#pullrequestreview-1847179543
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283531#issuecomment-1913322506
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-pkgs/development/tools/global-platform-pro/default.nix
-1:{ lib, stdenv, fetchFromGitHub, jdk8, maven, makeWrapper, jre8_headless, pcsclite, proot, zlib }:
-50:      --prefix LD_LIBRARY_PATH : "${pcsclite.out}/lib"
-```
-There is another reference require fixing.
+@ofborg build intel-graphics-compiler intel-compute-runtime

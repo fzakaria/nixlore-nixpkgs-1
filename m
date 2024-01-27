@@ -1,91 +1,37 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python312Packages.dissect-jffs: init at 1.0
-Date: Sat, 27 Jan 2024 16:11:58 +0000
-Message-ID: <284288.patch.5d9974aafe8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python311Packages.dissect-clfs: 1.1 -> 1.6
+Date: Sat, 27 Jan 2024 16:11:59 +0000
+Message-ID: <284288.patch.cd309fd2321e@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/5d9974aafe8d52eee0d14316990ff12f36abe8c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/cd309fd2321ec01c96f7675097891048bba8f6d4
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dissect module implementing a parser for the JFFS2 file system
+Diff: https://github.com/fox-it/dissect.clfs/compare/refs/tags/1.1...1.6
 
-https://github.com/fox-it/dissect.jffs
+Changelog: https://github.com/fox-it/dissect.clfs/releases/tag/1.6
 ---
- .../python-modules/dissect-jffs/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-jffs/default.nix
+ pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-jffs/default.nix b/pkgs/development/python-modules/dissect-jffs/default.nix
-new file mode 100644
-index 000000000000..1fdc2af6cc21
---- /dev/null
-+++ b/pkgs/development/python-modules/dissect-jffs/default.nix
-@@ -0,0 +1,49 @@
-+{ lib
-+, buildPythonPackage
-+, dissect-cstruct
-+, dissect-util
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+, setuptools-scm
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "dissect-jffs";
-+  version = "1.0";
+diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
+index 0f44c587c746..03284d72cc93 100644
+--- a/pkgs/development/python-modules/dissect-clfs/default.nix
++++ b/pkgs/development/python-modules/dissect-clfs/default.nix
+@@ -11,9 +11,9 @@
+ buildPythonPackage rec {
+   pname = "dissect-clfs";
+   version = "1.6";
+-  format = "pyproject";
 +  pyproject = true;
-+
+ 
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "fox-it";
-+    repo = "dissect.jffs";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-Rj8/WRHNl2IQ6zwvLhqEIEMzk8BH1fv7KQkw1NzoDjI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    dissect-cstruct
-+    dissect-util
-+  ];
-+
-+  # Test file handling fails
-+  doCheck = true;
-+
-+  pythonImportsCheck = [
-+    "dissect.jffs"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Dissect module implementing a parser for the JFFS2 file system";
-+    homepage = "https://github.com/fox-it/dissect.jffs";
-+    changelog = "https://github.com/fox-it/dissect.jffs/releases/tag/${version}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a46bc668ca5..f1f0c1bc705b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2930,6 +2930,8 @@ self: super: with self; {
  
-   dissect-hypervisor = callPackage ../development/python-modules/dissect-hypervisor { };
- 
-+  dissect-jffs = callPackage ../development/python-modules/dissect-jffs { };
-+
-   dissect-ntfs = callPackage ../development/python-modules/dissect-ntfs { };
- 
-   dissect-ole = callPackage ../development/python-modules/dissect-ole { };
+   src = fetchFromGitHub {
+     owner = "fox-it";

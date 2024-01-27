@@ -1,45 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python311Packages.dissect-extfs: 3.7 -> 3.8
-Date: Sat, 27 Jan 2024 08:12:07 +0000
-Message-ID: <284190.patch.39c4ec72981b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python311Packages.dissect-hypervisor: 3.10 -> 3.11
+Date: Sat, 27 Jan 2024 08:12:08 +0000
+Message-ID: <284190.patch.4ef7c929fdef@nixpkgs.nixlore.dev>
 In-Reply-To: <284190@nixpkgs.nixlore.dev>
 References: <284190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/39c4ec72981b92902507057dac43553810f7ec08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/4ef7c929fdefafca31dafefcfcc5282ac89c6a81
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.extfs/compare/refs/tags/3.7...3.8
+Diff: https://github.com/fox-it/dissect.hypervisor/compare/refs/tags/3.10...3.11
 
-Changelog: https://github.com/fox-it/dissect.extfs/releases/tag/3.8
+Changelog: https://github.com/fox-it/dissect.hypervisor/releases/tag/3.11
 ---
- pkgs/development/python-modules/dissect-extfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/dissect-hypervisor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-extfs/default.nix b/pkgs/development/python-modules/dissect-extfs/default.nix
-index 86206ee27ac1..0659372ca5cf 100644
---- a/pkgs/development/python-modules/dissect-extfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-extfs/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/dissect-hypervisor/default.nix b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+index 975526db7158..d8ccf0e0d8fb 100644
+--- a/pkgs/development/python-modules/dissect-hypervisor/default.nix
++++ b/pkgs/development/python-modules/dissect-hypervisor/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-extfs";
--  version = "3.7";
-+  version = "3.8";
-   format = "pyproject";
+   pname = "dissect-hypervisor";
+-  version = "3.10";
++  version = "3.11";
+   pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.extfs";
+     repo = "dissect.hypervisor";
      rev = "refs/tags/${version}";
--    hash = "sha256-RsAWqtoarn/2sZU5dkQYt794dXGOr5fe68VgMNDBst4=";
-+    hash = "sha256-yM9PTMI4/8oU2bvOCKdh5tT0gw9+6esV1auKSbupL0U=";
+-    hash = "sha256-Ml5U7yc4iqqilL6Y9qF3VU+pa0AXnYVQjVas90TpG30=";
++    hash = "sha256-x7C2h9NZRlkJWAe0+PCmOhOpfHM2/4vc7oEGQqGEPq8=";
    };
  
    nativeBuildInputs = [

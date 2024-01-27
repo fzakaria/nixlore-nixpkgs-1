@@ -1,15 +1,27 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tlmi-auth: init at 1.0.1
-Date: Sat, 27 Jan 2024 18:54:41 +0000
-Message-ID: <283964.c1913293731@nixpkgs.nixlore.dev>
-In-Reply-To: <283964@nixpkgs.nixlore.dev>
-References: <283964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Sat, 27 Jan 2024 19:48:11 +0000
+Message-ID: <283860.rc1468591372@nixpkgs.nixlore.dev>
+In-Reply-To: <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev> <283860.patch.d3bca4cb5d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283964#issuecomment-1913293731
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1468591372
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw. for the record: This is just one new package, but a PR where one employee of the same company merges stuff for his colleague literally on the same day does not seem too healthy for the project longterm.
+> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "moneydance";
+> +  version = "2023.3_5064";
+> +
+> +  src = fetchurl {
+> +    url = "https://infinitekind.com/stabledl/${finalAttrs.version}/moneydance-linux.tar.gz";
+> +    hash = "sha256-liU47bTKGBhDCnEQaKA0rUNPmBYH/zMJ7FOhmt5hQ14=";
+> +  };
+
+Use `fetchzip` instead, this will take care of extracting the tarball.

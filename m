@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nestopia-ue: 1.47 -> 1.52.0
-Date: Sat, 27 Jan 2024 18:01:36 +0000
-Message-ID: <283596.c1913277147@nixpkgs.nixlore.dev>
-In-Reply-To: <283596@nixpkgs.nixlore.dev>
-References: <283596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_6_7: fix Rust support with current rustc
+Date: Sat, 27 Jan 2024 18:03:47 +0000
+Message-ID: <283893.c1913277812@nixpkgs.nixlore.dev>
+In-Reply-To: <283893@nixpkgs.nixlore.dev>
+References: <283893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283596#issuecomment-1913277147
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283893#issuecomment-1913277812
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3342
+I've added the appropriate patch to linux_testing.  It won't build though, because it needs https://github.com/NixOS/nixpkgs/pull/284307, which has to go through staging.

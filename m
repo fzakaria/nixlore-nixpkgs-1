@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] doc: add "Organizing packages with callPackage" chapter
-Date: Sat, 27 Jan 2024 09:06:21 +0000
-Message-ID: <270696.rc1468424336@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 09:07:48 +0000
+Message-ID: <270696.rc1468425115@nixpkgs.nixlore.dev>
 In-Reply-To: <270696.rc1408495764@nixpkgs.nixlore.dev>
 References: <270696@nixpkgs.nixlore.dev> <270696.rc1408495764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1468424336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270696#discussion_r1468425115
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    autoArgs:
 > +    # A function that produces a package, or a path to a file containing such a function.
 
-Unfortunately, `makeOverridable` below is only intended to operate on packages, and specifically the flavor produced by `mkDerivation` and its callers.
+... or of course just leave this doc as "a function that produces a package"
 
-If you think that's not cool, consider to
-- https://github.com/NixOS/nixpkgs/issues/273815
+(didn't mean to distract the doc effort)

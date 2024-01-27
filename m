@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.python-fsutil: 0.13.0 -> 0.13.1
-Date: Sat, 27 Jan 2024 09:54:12 +0000
-Message-ID: <283587.merged.1706349252@nixpkgs.nixlore.dev>
-In-Reply-To: <283587@nixpkgs.nixlore.dev>
-References: <283587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphite-cli: use buildNpmPackage
+Date: Sat, 27 Jan 2024 09:59:50 +0000
+Message-ID: <283896.c1913101984@nixpkgs.nixlore.dev>
+In-Reply-To: <283896@nixpkgs.nixlore.dev>
+References: <283896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283587
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283896#issuecomment-1913101984
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e5b36a10ce9dbe6843301ceb5896543af4ecb33.
+Result of `nixpkgs-review pr 283896` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- graphite-cli

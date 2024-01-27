@@ -1,28 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.4.1 -> 0.5.0
-Date: Sat, 27 Jan 2024 23:07:03 +0000
-Message-ID: <284139.c1913361820@nixpkgs.nixlore.dev>
-In-Reply-To: <284139@nixpkgs.nixlore.dev>
-References: <284139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add silverbullet
+Date: Sat, 27 Jan 2024 23:08:36 +0000
+Message-ID: <284355.c1913362147@nixpkgs.nixlore.dev>
+In-Reply-To: <284355@nixpkgs.nixlore.dev>
+References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284139#issuecomment-1913361820
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355#issuecomment-1913362147
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Doesn't work under Darwin, however:
->
-> ```shell
-> $ presenterm
-> dyld[2724]: Library not loaded: /private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib
->   Referenced from: <245B66B2-85C9-3419-8D05-8FFAAF5AAFEE> /nix/store/6d3ddchgj49icap33hg0gl692yy310wy-presenterm-0.5.0/bin/presenterm
->   Reason: tried: '/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/usr/local/lib/libsixel.1.dylib' (no such file), '/usr/lib/libsixel.1.dylib' (no such file, not in dyld cache)
-> Abort trap: 6
-> ```
->
-> Probably need a combination of `otool` and `install_name_tool` to fix this.
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-This is weird. I have added a test that runs `presenter --help` after the `installPhase`.
-It works fine on `darwin`... Is it happening for you when simply running `presenterm --help` ?
+Please open a new pull request with your changes, link back to this one and ping the
+people actually involved in here over there.
+
+The most likely reason for this to happen is you were basing your PR on the wrong branch.
+I think github gives a preview of changes on the PR creation confirmation screen, please double
+check before the next attempt.

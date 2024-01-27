@@ -1,47 +1,80 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_nanomq:_0.20.8_=E2=86=92_0.21.8?=
-Date: Sat, 27 Jan 2024 22:01:30 +0000
-Message-ID: <284345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_nanomq:_0.20.8_=E2=86=92_0.21.8?=
+Date: Sat, 27 Jan 2024 22:01:31 +0000
+Message-ID: <284345.patch.a5451045de1c@nixpkgs.nixlore.dev>
+In-Reply-To: <284345@nixpkgs.nixlore.dev>
+References: <284345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284345/commits/a5451045de1c9c98cd68625c48002a59917c65fd
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/nanomq/nanomq/releases
-
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mqtt/nanomq/default.nix | 26 +++++++++++++-------------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284345
-base-commit: 0c734b3b127093afd706e1a612171b7548b63d0d
+diff --git a/pkgs/servers/mqtt/nanomq/default.nix b/pkgs/servers/mqtt/nanomq/default.nix
+index eb4bdf325e91..c172af889fb9 100644
+--- a/pkgs/servers/mqtt/nanomq/default.nix
++++ b/pkgs/servers/mqtt/nanomq/default.nix
+@@ -25,13 +25,13 @@ let
+   # bit absurd - repo doesn't even have a license.
+   idl-serial = stdenv.mkDerivation {
+     pname = "idl-serial";
+-    version = "unstable-2023-03-29";
++    version = "unstable-2023-09-28";
+ 
+     src = fetchFromGitHub {
+       owner = "nanomq";
+       repo = "idl-serial";
+-      rev = "908c364dab4c0dcdd77b8de698d29c8a0b6d3830";
+-      hash = "sha256-3DS9DuzHN7BevfgiekUmKKH9ej9wKTrt6Fuh427NC4I=";
++      rev = "cf63cb2c4fbe2ecfba569979b89e20e1190b5ed4";
++      hash = "sha256-HM5TSMfEr4uv5BuNCQjyZganSQ/ZqT3xZQp0KLmjIEc=";
+     };
+ 
+     nativeBuildInputs = [ cmake ninja flex bison ];
+@@ -42,13 +42,13 @@ let
+ 
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "nanomq";
+-  version = "0.20.8";
++  version = "0.21.8";
+ 
+   src = fetchFromGitHub {
+     owner = "emqx";
+     repo = "nanomq";
+     rev = finalAttrs.version;
+-    hash = "sha256-VCKlXQ7qvBab+wRDnJ6EUA5qaQ36gTFfuerN1GU6sW0=";
++    hash = "sha256-O9UrUkD61OicY1L4sL2PX/9aOpFkJpjm2SWoP2cKXyA=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -62,16 +62,16 @@ in stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [ cyclonedds libmysqlclient mariadb mbedtls sqlite zeromq ];
+ 
+   cmakeFlags = [
+-    "-DBUILD_BENCH=ON"
+-    "-DBUILD_DDS_PROXY=ON"
+-    "-DBUILD_NANOMQ_CLI=ON"
+-    "-DBUILD_ZMQ_GATEWAY=ON"
+-    "-DENABLE_RULE_ENGINE=ON"
+-    "-DNNG_ENABLE_SQLITE=ON"
+-    "-DNNG_ENABLE_TLS=ON"
++    (lib.cmakeBool "BUILD_BENCH" true)
++    (lib.cmakeBool "BUILD_DDS_PROXY" true)
++    (lib.cmakeBool "BUILD_NANOMQ_CLI" true)
++    (lib.cmakeBool "BUILD_ZMQ_GATEWAY" true)
++    (lib.cmakeBool "ENABLE_RULE_ENGINE" true)
++    (lib.cmakeBool "NNG_ENABLE_SQLITE" true)
++    (lib.cmakeBool "NNG_ENABLE_TLS" true)
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-return-type -Wno-implicit-function-declaration -Wno-error=implicit-int";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=int-conversion";
+ 
+   # disabled by default - not 100% reliable and making nanomq depend on
+   # mosquitto would annoy people

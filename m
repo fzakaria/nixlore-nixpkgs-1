@@ -1,32 +1,37 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nextcloud: set platforms to linux
-Date: Sat, 27 Jan 2024 09:59:54 +0000
-Message-ID: <284207.patch.f16d0e21c39d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nextcloud-notify_push: set platforms to linux, add
+Date: Sat, 27 Jan 2024 09:59:55 +0000
+Message-ID: <284207.patch.adcb068d2a30@nixpkgs.nixlore.dev>
 In-Reply-To: <284207@nixpkgs.nixlore.dev>
 References: <284207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284207/commits/f16d0e21c39d624cc8a310da0a6e14afd089ee70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284207/commits/adcb068d2a304eda7b7362062d347a4f8e312c34
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 92f44f90bd1c6f47fd25cd5a1a7f8a59a72f89fa)
----
- pkgs/servers/nextcloud/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+changelog
 
-diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 41695ac1a852..bdf166399007 100644
---- a/pkgs/servers/nextcloud/default.nix
-+++ b/pkgs/servers/nextcloud/default.nix
-@@ -36,7 +36,7 @@ let
-       homepage = "https://nextcloud.com";
-       maintainers = with maintainers; [ schneefux bachp globin ma27 ];
-       license = licenses.agpl3Plus;
--      platforms = with platforms; unix;
-+      platforms = platforms.linux;
-       knownVulnerabilities = extraVulnerabilities
-         ++ (optional eol "Nextcloud version ${version} is EOL");
-     };
+(cherry picked from commit 0ae5f8f348ed7fb00c8cc4135760b6babf787ba9)
+---
+ pkgs/servers/nextcloud/notify_push.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/servers/nextcloud/notify_push.nix b/pkgs/servers/nextcloud/notify_push.nix
+index a7e5ec1cde47..baf730dcb706 100644
+--- a/pkgs/servers/nextcloud/notify_push.nix
++++ b/pkgs/servers/nextcloud/notify_push.nix
+@@ -36,9 +36,11 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://github.com/nextcloud/notify_push/releases/tag/v${version}";
+     description = "Update notifications for nextcloud clients";
+     homepage = "https://github.com/nextcloud/notify_push";
+     license = licenses.agpl3Plus;
++    platforms = platforms.linux;
+     maintainers = with maintainers; [ ajs124 ];
+   };
+ }

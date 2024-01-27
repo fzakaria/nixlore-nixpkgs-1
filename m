@@ -1,18 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.nvim-treesitter: pin to stable release
-Date: Fri, 26 Jan 2024 23:43:34 +0000
-Message-ID: <283190.c1912834445@nixpkgs.nixlore.dev>
-In-Reply-To: <283190@nixpkgs.nixlore.dev>
-References: <283190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobcat: refactor, migrate to by-name
+Date: Sat, 27 Jan 2024 04:22:25 +0000
+Message-ID: <283169.c1912976753@nixpkgs.nixlore.dev>
+In-Reply-To: <283169@nixpkgs.nixlore.dev>
+References: <283169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283190#issuecomment-1912834445
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283169#issuecomment-1912976753
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nvim-treesitter does not follow a release schedule _at all_. We only tend to tag commits _before_ breaking changes to allow people to adjust to them in their own time. In particular, the actual tags have **zero relation** with Neovim versions!
+Result of `nixpkgs-review pr 283169` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thank you for this very helpful clarification !
-@teto @figsoda it looks like we are better at keeping following the main branch (and thus closing this PR), right ?
+  3 packages built:
+
+- bisoncpp
+- bobcat
+- flexcpp

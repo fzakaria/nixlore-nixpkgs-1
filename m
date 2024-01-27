@@ -1,50 +1,69 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "TomHutter" <TomHutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] make-startupitem: add prependExtraArgs and appendExtraArgs
-Date: Sat, 27 Jan 2024 02:52:03 +0000
-Message-ID: <284161.patch.c9de424f8727@nixpkgs.nixlore.dev>
-In-Reply-To: <284161@nixpkgs.nixlore.dev>
-References: <284161@nixpkgs.nixlore.dev>
+Subject: customization function makeScopeWithSplicing' messes up bash-completion for nix-shell -p
+Date: Sat, 27 Jan 2024 02:52:10 +0000
+Message-ID: <284162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284161/commits/c9de424f8727e17dc46dd6c66dafe0018c15aab6
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284162
+X-GitHub-Login: TomHutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/make-startupitem/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+### Describe the bug
 
-diff --git a/pkgs/build-support/make-startupitem/default.nix b/pkgs/build-support/make-startupitem/default.nix
-index 94bf07cfbbe4..f8012cca6ea9 100644
---- a/pkgs/build-support/make-startupitem/default.nix
-+++ b/pkgs/build-support/make-startupitem/default.nix
-@@ -8,6 +8,8 @@
- , after ? null
- , condition ? null
- , phase ? "2"
-+, prependExtraArgs ? []
-+, appendExtraArgs ? []
- }:
- 
- # the builder requires that
-@@ -18,10 +20,17 @@ stdenv.mkDerivation {
-   name = "autostart-${name}";
-   priority = 5;
- 
--  buildCommand = ''
-+  buildCommand = let
-+    escapeArgs = args: lib.escapeRegex (lib.escapeShellArgs args);
-+    prependArgs = lib.optionalString (prependExtraArgs != []) "${escapeArgs prependExtraArgs} ";
-+    appendArgs = lib.optionalString (appendExtraArgs != []) " ${escapeArgs appendExtraArgs}";
-+  in ''
-     mkdir -p $out/etc/xdg/autostart
-     target=${name}.desktop
-     cp ${package}/share/applications/${srcPrefix}${name}.desktop $target
-+    ${lib.optionalString (prependExtraArgs != [] || appendExtraArgs != []) ''
-+      sed -i -r "s/(Exec=)([^ ]*) (.*)/\1\2 ${prependArgs}\3${appendArgs}/" $target
-+    ''}
-     chmod +rw $target
-     echo "X-KDE-autostart-phase=${phase}" >> $target
-     ${lib.optionalString (after != null) ''echo "${after}" >> $target''}
+bash tab completion for command `nix-shell -p` is not working for letters m - z.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-shell -p l <tab> <tab>
+Display all 1728 possibilities? (y or n)
+l2md   ... lzwolf
+
+2. nix-shell -p m <tab> <tab>
+Display all 9413 possibilities? (y or n)
+m17-cxx-demod  ... zzuf
+
+2. nix-shell -p n <tab><tab>
+empty
+
+### Expected behavior
+tab completion for letters m to z work correctly
+
+### Additional context
+Running `set -x` shows the suggestion list for packages which contains:
+
+~~~bash
+compgen -P '' -W 'AAAAAASomeThingsFailToEvaluate
+....
+makeRustPlatform makeScopeWithSplicing makeScopeWithSplicing'\'' makeSetupHook makeShellWrapper makeStatic makeStaticBinaries makeStaticDarwin makeStaticLibraries makeWrapper makebootfat makefile2graph makemkv maker-panel makerpm makeself
+....
+zzuf' -- m
+~~~
+
+I am pretty sure the customization function `makeScopeWithSplicing'` (ends with single quote) in https://github.com/NixOS/nixpkgs/blob/master/lib/customisation.nix messes up `compgen` when evaluating the list of packages.
+Running  `compgen ` in the shell with all packages except the `makeScopeWithSplicing'\'' ` string and everything works as expected.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.13, NixOS, 23.11 (Tapir), 23.11.git.a77ab169a83a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-unstable"`
+ - nixpkgs: `/opt/nixpkgs`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284162

@@ -1,30 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.atom: add changelog to meta
-Date: Sat, 27 Jan 2024 01:53:06 +0000
-Message-ID: <284156.patch.0969ed149332@nixpkgs.nixlore.dev>
-In-Reply-To: <284156@nixpkgs.nixlore.dev>
-References: <284156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: move builder script in bin folder
+Date: Sat, 27 Jan 2024 01:55:13 +0000
+Message-ID: <284153.r1846781164@nixpkgs.nixlore.dev>
+In-Reply-To: <284153@nixpkgs.nixlore.dev>
+References: <284153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284156/commits/0969ed149332eaa17c8f2fcfba3dfed2235d041e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284153#pullrequestreview-1846781164
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/atom/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/atom/default.nix b/pkgs/development/python-modules/atom/default.nix
-index 38106e5f4175..519fc3791d79 100644
---- a/pkgs/development/python-modules/atom/default.nix
-+++ b/pkgs/development/python-modules/atom/default.nix
-@@ -45,6 +45,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Memory efficient Python objects";
-     homepage = "https://github.com/nucleic/atom";
-+    changelog = "https://github.com/nucleic/atom/releases/tag/${version}";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ bhipple ];
-   };
+LGTM on the diff.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>

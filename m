@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] oreo-cursors-plus: init at unstable-2023-06-05
-Date: Sat, 27 Jan 2024 14:44:14 +0000
-Message-ID: <281838.merged.1706366654@nixpkgs.nixlore.dev>
-In-Reply-To: <281838@nixpkgs.nixlore.dev>
-References: <281838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rotki: init at 1.31.2
+Date: Sat, 27 Jan 2024 17:57:32 +0000
+Message-ID: <281781.rc1468543002@nixpkgs.nixlore.dev>
+In-Reply-To: <281781.patch.ea417f8d9b92@nixpkgs.nixlore.dev>
+References: <281781@nixpkgs.nixlore.dev> <281781.patch.ea417f8d9b92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281838
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281781#discussion_r1468543002
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 5df7b866cd6e66d04f2a09d0c14f18c308aca1b4.
+> diff --git a/pkgs/by-name/ro/rotki/package.nix b/pkgs/by-name/ro/rotki/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +      url = "https://github.com/rotki/rotki/releases/download/v${version}/rotki-linux_x86_64-v${version}.AppImage";
+> +      hash = "sha256-4BMNYsqyr8/yFFoU5zY2ttf4wN4hJc6fF9fpuXIcbQ0=";
+> +    };
+> +    aarch64-darwin = fetchurl {
+> +      url = "https://github.com/rotki/rotki/releases/download/v${version}/rotki-darwin_arm64-v${version}.dmg";
+> +      hash = "sha256-R/HG/Nf99clnLOW53mEncxU+sXHlAjXI8Qy2A+Ie/w4=";
+> +    };
+> +  }.${stdenv.system} or (throw "${pname} ${version}: unsupported system ${stdenv.system}");
+
+Please take a look at `pkgs/tools/admin/ibmcloud-cli/default.nix`, it would be preferable to define the different architecture versions like there.

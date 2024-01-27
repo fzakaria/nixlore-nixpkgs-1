@@ -1,49 +1,67 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "sunder" <evenquantity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micro: fix clipboard issue
-Date: Sat, 27 Jan 2024 09:21:29 +0000
-Message-ID: <284202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micro: fixed clipboard issue
+Date: Sat, 27 Jan 2024 09:21:30 +0000
+Message-ID: <284202.patch.c313242fe83e@nixpkgs.nixlore.dev>
+In-Reply-To: <284202@nixpkgs.nixlore.dev>
+References: <284202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284202/commits/c313242fe83e4fa6d28b7cfd6f980a8e24573670
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fixed clipboard copy issue by adding `wl-clipboard` and `xclip` in `PATH`.
-https://github.com/zyedidia/micro/blob/master/runtime/help/copypaste.md#Copying
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/micro/default.nix | 27 ++++++++++++++++++---
+ 1 file changed, 24 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284202
-base-commit: 0d96c9dbfb698ffe14a12a4a44d84ad20c129d94
+diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
+index e20a7942719a..beaf6791f842 100644
+--- a/pkgs/applications/editors/micro/default.nix
++++ b/pkgs/applications/editors/micro/default.nix
+@@ -1,5 +1,21 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, callPackage }:
+-
++{ lib
++, stdenv
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, callPackage
++, wl-clipboard
++, xclip
++, makeWrapper
++, withXclip ? true
++, withWlclip ? true
++}:
++let
++  clipboardPkgs = if stdenv.isLinux then
++    lib.optional withXclip xclip ++
++    lib.optional withWlclip wl-clipboard
++    else [ ];
++in
+ buildGoModule rec {
+   pname = "micro";
+   version = "2.0.13";
+@@ -13,7 +29,7 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-ePhObvm3m/nT+7IyT0W6K+y+9UNkfd2kYjle2ffAd9Y=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
+   subPackages = [ "cmd/micro" ];
+ 
+@@ -34,6 +50,11 @@ buildGoModule rec {
+     install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
+   '';
+ 
++  postFixup = ''
++    wrapProgram "$out/bin/micro" \
++      --prefix PATH : "${lib.makeBinPath clipboardPkgs}"
++  '';
++
+   passthru.tests.expect = callPackage ./test-with-expect.nix { };
+ 
+   meta = with lib; {

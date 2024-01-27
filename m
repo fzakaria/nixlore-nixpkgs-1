@@ -1,17 +1,29 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Sat, 27 Jan 2024 00:48:19 +0000
-Message-ID: <284135.c1912878427@nixpkgs.nixlore.dev>
-In-Reply-To: <284135@nixpkgs.nixlore.dev>
-References: <284135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Contrib/0/rfc169 proof/out
+Date: Sat, 27 Jan 2024 00:50:44 +0000
+Message-ID: <284107.c1912879666@nixpkgs.nixlore.dev>
+In-Reply-To: <284107@nixpkgs.nixlore.dev>
+References: <284107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284135#issuecomment-1912878427
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284107#issuecomment-1912879666
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, we could even make the prefix configurable with `nixos` as the default value, to keep things flexible.
+I did some compraison of evaluation time. As far as `time` concerned, I can't see any difference, but stats for `nix-instantiate -A cmus` say:
 
-I didn't look in detail at this PR yet, but both options (configurable or not) sound good to me and will allow us to keep memtest at the bottom.
+```
+-  "nrFunctionCalls": 640435,
++  "nrFunctionCalls": 648806,
+```
+
+which means 1.3% more function calls. If I evaluate something big, but without anything renamed, like `emacs`, I get following:
+
+```
+-  "nrFunctionCalls": 451758,
++  "nrFunctionCalls": 457842,
+```
+
+which is also 1.3% more function calls.

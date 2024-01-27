@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_7: fix Rust support with current rustc
-Date: Sat, 27 Jan 2024 00:09:12 +0000
-Message-ID: <283893.c1912853528@nixpkgs.nixlore.dev>
-In-Reply-To: <283893@nixpkgs.nixlore.dev>
-References: <283893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] makemkv 1.17.5 -> 1.17.6
+Date: Sat, 27 Jan 2024 00:23:26 +0000
+Message-ID: <284029.merged.1706315006@nixpkgs.nixlore.dev>
+In-Reply-To: <284029@nixpkgs.nixlore.dev>
+References: <284029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283893#issuecomment-1912853528
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284029
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yes this should also have been applied to linux_testing, and I forgot that.  I'll update the PR to do that.
+Merged into release-23.11 as 8f41ba2e158ede85520c8ab5fd9e698e3014ee51.

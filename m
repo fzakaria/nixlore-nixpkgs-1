@@ -1,17 +1,20 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Sat, 27 Jan 2024 01:39:28 +0000
-Message-ID: <284135.c1912903961@nixpkgs.nixlore.dev>
-In-Reply-To: <284135@nixpkgs.nixlore.dev>
-References: <284135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doge: 3.6.0 -> 3.7.0
+Date: Sat, 27 Jan 2024 01:39:39 +0000
+Message-ID: <284141.rc1468274123@nixpkgs.nixlore.dev>
+In-Reply-To: <284141.patch.27656b614fde@nixpkgs.nixlore.dev>
+References: <284141@nixpkgs.nixlore.dev> <284141.patch.27656b614fde@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284135#issuecomment-1912903961
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284141#discussion_r1468274123
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, no issues, it was successful switch from master for my system
-  #inputs.nixpkgs.url = "github:nixos/nixpkgs/master";
-  inputs.nixpkgs.url = "github:nixos/nixpkgs/9e9b13658c4209f86f5ca5707babb17c7d1f8967";
+> diff --git a/pkgs/by-name/do/doge/package.nix b/pkgs/by-name/do/doge/package.nix
+> @@ -6,22 +6,18 @@
+>  }:
+>  python3Packages.buildPythonPackage rec {
+
+this should be buildPythonApplication

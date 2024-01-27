@@ -1,38 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "devzero" <devzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] gnome.eog: add meta.mainProgram
-Date: Sat, 27 Jan 2024 22:55:04 +0000
-Message-ID: <284355.patch.b352dc659940@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] Merge pull request #279184 from Ma27/backport-nix-2.19
+Date: Sat, 27 Jan 2024 22:55:05 +0000
+Message-ID: <284355.patch.567f66b19588@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/b352dc659940b92fcdc1389039b672a7a6decf6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/567f66b19588dc51f3ab44dcf90e80776b38e36e
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In one of my personal deployments, I happen to have the line
-
-    lib.getExe gnome.eog
-
-which fails rather loudly with a warning that doing this is deprecated
-if `mainProgram` is not defined for understandable reasons. So, this
-patch adds this attribute.
-
-(cherry picked from commit 8e14176f0fed818f72326ccbaaeffed787cff60d)
----
- pkgs/desktops/gnome/core/eog/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/desktops/gnome/core/eog/default.nix b/pkgs/desktops/gnome/core/eog/default.nix
-index 1641fa5bbf60..1cdfe8234130 100644
---- a/pkgs/desktops/gnome/core/eog/default.nix
-+++ b/pkgs/desktops/gnome/core/eog/default.nix
-@@ -119,5 +119,6 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-+    mainProgram = "eog";
-   };
- }
+[nixlore: commit 567f66b19588dc51f3ab44dcf90e80776b38e36e is a merge and has no patch of its own.]

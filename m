@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: create outputsToInstall outputs in main derivation
-Date: Thu, 25 Jan 2024 19:58:07 +0000
-Message-ID: <270232.c1910898509@nixpkgs.nixlore.dev>
-In-Reply-To: <270232@nixpkgs.nixlore.dev>
-References: <270232@nixpkgs.nixlore.dev>
+Subject: Re: run-time regression wezterm since upgrade hyprland/wlroots
+Date: Sat, 27 Jan 2024 21:38:49 +0000
+Message-ID: <270354.c1913342765@nixpkgs.nixlore.dev>
+In-Reply-To: <270354@nixpkgs.nixlore.dev>
+References: <270354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270232#issuecomment-1910898509
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270354#issuecomment-1913342765
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #283835
+there seems to be a fix in their recent [release](https://github.com/wez/wezterm/releases/tag/20240127-113634-bbcac864).
+can we reopen this until the update lands on nixpkgs as well?

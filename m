@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/paperless: use nltk_data package as NLTK data source
-Date: Sat, 27 Jan 2024 21:52:15 +0000
-Message-ID: <279677.rc1468662425@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 22:37:36 +0000
+Message-ID: <279677.rc1468672497@nixpkgs.nixlore.dev>
 In-Reply-To: <279677.rc1468660405@nixpkgs.nixlore.dev>
 References: <279677@nixpkgs.nixlore.dev> <279677.rc1468660405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677#discussion_r1468662425
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677#discussion_r1468672497
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      PAPERLESS_REDIS = "unix://${redisServer.unixSocket}";
 > +  } // optionalAttrs (!(cfg.settings ? PAPERLESS_ENABLE_NLTK && cfg.settings.PAPERLESS_ENABLE_NLTK)) {
 
-And now re-reading it, this looks like the test is (somewhat) inverted?
-
-The [documentation](https://docs.paperless-ngx.com/configuration/#PAPERLESS_ENABLE_NLTK) lists the default as `true`, and the way you wrote the test, `PAPERLESS_NLTK_DIR` is defined if:
-1. The user does _not_ define a value for `PAPERLESS_ENABLE_NLTK`: this is sensible enough, since it is enabled by default.
-2. The user sets `PAPERLESS_ENABLE_NLTK = false`: which seems counterproductive...
-
-So the actual suggestion should be:
-
-```suggestion
-  } // optionalAttrs (cfg.settings.PAPERLESS_ENABLE_NLTK or true) {
-```
-
-Which should do the right thing.
+This seems to be the same thing, but yes it's way more readable :)

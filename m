@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.rich-rst: 1.1.7 -> 1.2.0
-Date: Sat, 27 Jan 2024 07:08:55 +0000
-Message-ID: <284184.patch.b4e253b5256b@nixpkgs.nixlore.dev>
-In-Reply-To: <284184@nixpkgs.nixlore.dev>
-References: <284184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reth: init at 1.3.12
+Date: Sat, 27 Jan 2024 07:09:32 +0000
+Message-ID: <284172.c1913047090@nixpkgs.nixlore.dev>
+In-Reply-To: <284172@nixpkgs.nixlore.dev>
+References: <284172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284184/commits/b4e253b5256bbbb7c4a62b638fdbc12294b0e80d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284172#issuecomment-1913047090
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rich-rst/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hmmm looks like oborg-eval isn't happy about something, but it's not immediately obvious to me reading the description of looking at the trace:
 
-diff --git a/pkgs/development/python-modules/rich-rst/default.nix b/pkgs/development/python-modules/rich-rst/default.nix
-index 91e8f2b34d22..5db47dfc65ea 100644
---- a/pkgs/development/python-modules/rich-rst/default.nix
-+++ b/pkgs/development/python-modules/rich-rst/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "rich-rst";
--  version = "1.1.7";
-+  version = "1.2.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "wasi-master";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-s48hdJo1LIRXTf+PeSBa6y/AH1NLmnyAafFydJ+exDk=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-jFPboZ5/T2I6EuyVM+45lrLWen8Kqf94gWXS1WDf1qU=";
-   };
- 
-   nativeBuildInputs = [
+```
+This PR does not cleanly list package outputs after merging.
+```
+:thinking: 
+
+The trace appears to point to some sort of issue related to `import-cargo-lock.nix` and `source` not being available?
+
+```
+       at /ofborg/checkout/1/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/build-support/rust/import-cargo-lock.nix:45:10:
+
+           44|     if lockFile != null
+           45|     then builtins.readFile lockFile
+             |          ^
+           46|     else args.lockFileContents;
+
+       error: path '/nix/store/pbm5jyz0x5rg8l4pwsmrj8vk80q0hxn4-source.drv' is not valid
+```
+
+Seems related: https://github.com/NixOS/ofborg/issues/518

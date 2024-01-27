@@ -1,27 +1,25 @@
-From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
-Date: Sat, 27 Jan 2024 22:39:51 +0000
-Message-ID: <284113.rc1468672958@nixpkgs.nixlore.dev>
-In-Reply-To: <284113.rc1468584299@nixpkgs.nixlore.dev>
-References: <284113@nixpkgs.nixlore.dev> <284113.rc1468584299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix appliance-repart-image NixOS VM test
+Date: Sat, 27 Jan 2024 22:39:54 +0000
+Message-ID: <284174.rc1468672965@nixpkgs.nixlore.dev>
+In-Reply-To: <284174.patch.4e139026b506@nixpkgs.nixlore.dev>
+References: <284174@nixpkgs.nixlore.dev> <284174.patch.4e139026b506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#discussion_r1468672958
-X-GitHub-Login: YBeaugnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284174#discussion_r1468672965
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
-> @@ -63,21 +63,19 @@ buildPythonPackage rec {
-> [...]
->      swiftclient
->    ];
+> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
+> @@ -135,6 +135,16 @@ in
+>        '';
+>      };
 >  
->    # a lot of tests currently fail while establishing a connection
->    doCheck = false;
->  
-> -  checkPhase = ''
-> +  preCheckPhase = ''
+> +    sectorSize = lib.mkOption {
+> +      type = with lib.types; nullOr (enum [ 512 1024 2048 4096 ]);
 
-preCheck would work too, i can change from preCheckPhase to preCheck if you want.
+```suggestion
+      type = with lib.types; nullOr lib.types.int;
+```

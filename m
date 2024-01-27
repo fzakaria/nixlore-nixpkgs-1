@@ -1,41 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] cargo-show-asm: 0.2.24 -> 0.2.25
-Date: Sat, 27 Jan 2024 22:55:09 +0000
-Message-ID: <284355.patch.26468a3f7185@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] just: 1.16.0 -> 1.17.0
+Date: Sat, 27 Jan 2024 22:55:10 +0000
+Message-ID: <284355.patch.a9e1797cf65d@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/26468a3f7185b73919a017ffee7e9989eeb858bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/a9e1797cf65d3e26915ec25fd0546d6c8466b55e
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9121fa56b176c89065380fb78d24f16663f9c9b7)
+(cherry picked from commit 10a501ae6bb53037004c7b7bc86f6834b92e66b9)
 ---
- pkgs/development/tools/rust/cargo-show-asm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/just/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index 580e52f30094..b32080683949 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index 732bd8d43f2b..4dea1df99700 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , rustPlatform
+ , coreutils
+-, bash
+ , installShellFiles
+ , libiconv
+ , mdbook
+@@ -12,17 +11,17 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-show-asm";
--  version = "0.2.24";
-+  version = "0.2.25";
+   pname = "just";
+-  version = "1.16.0";
++  version = "1.17.0";
+   outputs = [ "out" "man" "doc" ];
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-VRRuC/y1+oZoM0SKCaVTa1sK80dbrtyAxc2OFSxhI/Q=";
-+    hash = "sha256-jIOJr0saR+k++bPlYsf9LzWCJEDC/DHb6KjRonhAImA=";
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-lXZCRoTVIguufyhHn7h4vAajG53qIn8AeDBZuha6be8=";
++    hash = "sha256-tT8WNenYTLL5dGrRbhfASRMEcyuoHS7RNXpMX/GG+wE=";
    };
  
--  cargoHash = "sha256-rytxXaJk7r+ktgxsUY+NxMOJdqnsvcyXRSswEriYH+c=";
-+  cargoHash = "sha256-kp6bZQjmI4enJvxOX8L0c3ZlqohZn6uKYnjrrxd/Hjg=";
+-  cargoHash = "sha256-+r8fcoG23p7ug3xireAnUvJHiB/PXAUzBAKowGqKN8E=";
++  cargoHash = "sha256-1R2kl5E5OU3U38LfcBzlvth4bBpVVnbXiet2N5LNNZk=";
  
-   nativeBuildInputs = [
-     installShellFiles
+   nativeBuildInputs = [ installShellFiles mdbook ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];

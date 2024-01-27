@@ -1,256 +1,82 @@
 From: "avitex" <theavitex@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] add pam-components-config patch for gnome-keyring
-Date: Sat, 27 Jan 2024 06:08:37 +0000
-Message-ID: <284173.patch.51b368ccb80a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fix warnings for gnome-keyring
+Date: Sat, 27 Jan 2024 06:08:38 +0000
+Message-ID: <284173.patch.3e995f1e233e@nixpkgs.nixlore.dev>
 In-Reply-To: <284173@nixpkgs.nixlore.dev>
 References: <284173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173/commits/51b368ccb80a9b82d636d62401be79b540fab2be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173/commits/3e995f1e233ea8454773a679da0f60babe9967f1
 X-GitHub-Login: avitex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome/core/gnome-keyring/default.nix      |   6 +
- .../gnome-keyring/pam-components-config.patch | 213 ++++++++++++++++++
- 2 files changed, 219 insertions(+)
- create mode 100644 pkgs/desktops/gnome/core/gnome-keyring/pam-components-config.patch
+ .../gnome/core/gnome-keyring/default.nix      |  1 +
+ .../core/gnome-keyring/fix-warnings.patch     | 44 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/core/gnome-keyring/fix-warnings.patch
 
 diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-index 6a160f6cf77d..f7ffe841e195 100644
+index f7ffe841e195..037b66cdf3ec 100644
 --- a/pkgs/desktops/gnome/core/gnome-keyring/default.nix
 +++ b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-@@ -33,6 +33,12 @@ stdenv.mkDerivation rec {
-     sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
-   };
+@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
+     # Make the components started via PAM module configurable
+     # https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/40
+     ./pam-components-config.patch
++    ./fix-warnings.patch
+   ];
  
-+  patches = [
-+    # Make the components started via PAM module configurable
-+    # https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/40
-+    ./pam-components-config.patch
-+  ];
-+
    nativeBuildInputs = [
-     pkg-config
-     gettext
-diff --git a/pkgs/desktops/gnome/core/gnome-keyring/pam-components-config.patch b/pkgs/desktops/gnome/core/gnome-keyring/pam-components-config.patch
+diff --git a/pkgs/desktops/gnome/core/gnome-keyring/fix-warnings.patch b/pkgs/desktops/gnome/core/gnome-keyring/fix-warnings.patch
 new file mode 100644
-index 000000000000..3fef4d3da16d
+index 000000000000..a5b65b4468c4
 --- /dev/null
-+++ b/pkgs/desktops/gnome/core/gnome-keyring/pam-components-config.patch
-@@ -0,0 +1,213 @@
-+From 821edabbcc783a8e9c26743279b4e0b4ce332128 Mon Sep 17 00:00:00 2001
++++ b/pkgs/desktops/gnome/core/gnome-keyring/fix-warnings.patch
+@@ -0,0 +1,44 @@
++From 2bdd3748867d009702285d9876954e32923d155a Mon Sep 17 00:00:00 2001
 +From: avitex <theavitex@gmail.com>
-+Date: Fri, 26 Jan 2024 22:49:44 +1100
-+Subject: [PATCH] Provide components option for configuring PAM daemon
++Date: Sat, 27 Jan 2024 15:13:40 +1100
++Subject: [PATCH] Fix warnings
 +
-+The PAM module exposes a new `components=<component,component>` argument
-+which if provided is passed though to the daemon when started.
-+
-+The main drive behind this is to provide the ability to disable the SSH
-+agent and subsequently the `SSH_AUTH_SOCK` env var when the daemon is
-+started through the PAM module.
++- security_context_t usage replaced with char* due to type deprecation
++- handle seteuid and setegid results when reverting effective user
 +---
-+ pam/gkr-pam-module.c | 59 ++++++++++++++++++++++++++++++--------------
-+ 1 file changed, 40 insertions(+), 19 deletions(-)
++ pam/gkr-pam-module.c | 11 +++++++----
++ 1 file changed, 7 insertions(+), 4 deletions(-)
 +
 +diff --git a/pam/gkr-pam-module.c b/pam/gkr-pam-module.c
-+index 319007ac..431ff203 100644
++index 7a6b735e..319007ac 100644
 +--- a/pam/gkr-pam-module.c
 ++++ b/pam/gkr-pam-module.c
-+@@ -348,18 +348,30 @@ setup_child (int inp[2],
-+              int errp[2],
-+              pam_handle_t *ph,
-+              struct passwd *pwd,
-+-             const char *argument)
-++             bool is_user_login,
-++             const char *components)
-+ {
-+ 	const char* display;
-+ 	const char *runtime;
-+ 	int i, ret;
++@@ -319,7 +319,7 @@ cleanup_free_password (pam_handle_t *ph, void *data, int pam_end_status)
++    with default behaviour
++ */
++ static void setup_selinux_context(const char *command) {
++-	security_context_t fcon = NULL, newcon = NULL, execcon = NULL;
+++	char *fcon = NULL, *newcon = NULL, *execcon = NULL;
 + 
-+-	char *args[] = {
-++	const char *args[] = {
-+ 		GNOME_KEYRING_DAEMON,
-+ 		"--daemonize",
-+-		(char *)argument,
-++		NULL,
-++		NULL,
-++		NULL,
-+ 		NULL
-+ 	};
-++	const char **next_arg = args + 2;
++ 	if (is_selinux_enabled() != 1) return;
++ 
++@@ -388,10 +388,13 @@ setup_child (int inp[2],
++ 	close (outp[WRITE_END]);
++ 	close (errp[READ_END]);
++ 	close (errp[WRITE_END]);
++-	
 ++
-++	if (is_user_login) {
-++		*next_arg++ = "--login";
++ 	/* We may be running effective as another user, revert that */
++-	seteuid (getuid ());
++-	setegid (getgid ());
+++	if (seteuid (getuid ()) < 0 || setegid (getgid ()) < 0) {
+++		syslog (GKR_LOG_ERR, "gkr-pam: couldn't revert effective user: %s",
+++				strerror (errno));
+++		exit (EXIT_FAILURE);
 ++	}
-++	if (components != NULL) {
-++		*next_arg++ = "--components";
-++		*next_arg++ = components;
-++	}
-+ 
-+ #ifdef WITH_SELINUX
-+ 	setup_selinux_context(GNOME_KEYRING_DAEMON);
-+@@ -425,7 +437,7 @@ setup_child (int inp[2],
-+ 	}
 + 	
-+ 	/* Now actually execute the process */
-+-	execve (args[0], args, pam_getenvlist (ph));
-++	execve (args[0], (char* const *) args, pam_getenvlist (ph));
-+ 	syslog (GKR_LOG_ERR, "gkr-pam: couldn't run gnome-keyring-daemon: %s", 
-+ 	        strerror (errno));
-+ 	exit (EXIT_FAILURE);
-+@@ -478,7 +490,8 @@ static int
-+ start_daemon (pam_handle_t *ph,
-+               struct passwd *pwd,
-+               bool is_user_login,
-+-              const char *password)
-++              const char *password,
-++              const char *components)
-+ {
-+ 	struct sigaction defsact, oldsact, ignpipe, oldpipe;
-+ 	int inp[2] = { -1, -1 };
-+@@ -527,8 +540,7 @@ start_daemon (pam_handle_t *ph,
-+ 		
-+ 	/* This is the child */
-+ 	case 0:
-+-		setup_child (inp, outp, errp, ph, pwd,
-+-		             is_user_login ? "--login" : NULL);
-++		setup_child (inp, outp, errp, ph, pwd, is_user_login, components);
-+ 		/* Should never be reached */
-+ 		break;
-+ 		
-+@@ -802,11 +814,12 @@ prompt_password (pam_handle_t *ph)
-+ }
-+ 
-+ static uint 
-+-parse_args (pam_handle_t *ph, int argc, const char **argv)
-++parse_args (pam_handle_t *ph, int argc, const char **argv, const char **components)
-+ {
-+ 	uint args = 0;
-+ 	const void *svc;
-+ 	int only_if_len;
-++	int components_len;
-+ 	int i;
-+ 
-+ 	svc = NULL;
-+@@ -814,6 +827,7 @@ parse_args (pam_handle_t *ph, int argc, const char **argv)
-+ 		svc = NULL;
-+ 
-+ 	only_if_len = strlen ("only_if=");
-++	components_len = strlen ("components=");
-+ 
-+ 	/* Parse the arguments */
-+ 	for (i = 0; i < argc; i++) {
-+@@ -825,6 +839,9 @@ parse_args (pam_handle_t *ph, int argc, const char **argv)
-+ 			if (!evaluate_inlist (svc, value))
-+ 				args |= ARG_IGNORE_SERVICE;
-+ 
-++		} else if (strncmp (argv[i], "components=", components_len) == 0) {
-++			*components = argv[i] + components_len;
-++
-+ 		} else if (strcmp (argv[i], "use_authtok") == 0) {
-+ 			args |= ARG_USE_AUTHTOK;
-+ 
-+@@ -853,13 +870,13 @@ stash_password_for_session (pam_handle_t *ph,
-+ PAM_EXTERN int
-+ pam_sm_authenticate (pam_handle_t *ph, int unused, int argc, const char **argv)
-+ {
-++	const char *user = NULL, *password = NULL, *components = NULL;
-+ 	struct passwd *pwd;
-+-	const char *user, *password;
-+ 	int need_daemon = 0;
-+ 	uint args;
-+ 	int ret;
-+ 	
-+-	args = parse_args (ph, argc, argv);
-++	args = parse_args (ph, argc, argv, &components);
-+ 
-+ 	if (args & ARG_IGNORE_SERVICE)
-+ 		return PAM_SUCCESS;
-+@@ -893,7 +910,7 @@ pam_sm_authenticate (pam_handle_t *ph, int unused, int argc, const char **argv)
-+ 	if (ret != PAM_SUCCESS && need_daemon) {
-+ 		if (args & ARG_AUTO_START) {
-+ 			/* We pass password to the daemon when starting, thus it will immediately unlock keyring */
-+-			ret = start_daemon (ph, pwd, true, password);
-++			ret = start_daemon (ph, pwd, true, password, components);
-+ 		} else {
-+ 			ret = stash_password_for_session (ph, password);
-+ 			syslog (GKR_LOG_INFO, "gkr-pam: stashed password to try later in open session");
-+@@ -906,13 +923,13 @@ pam_sm_authenticate (pam_handle_t *ph, int unused, int argc, const char **argv)
-+ PAM_EXTERN int
-+ pam_sm_open_session (pam_handle_t *ph, int flags, int argc, const char **argv)
-+ {
-+-	const char *user = NULL, *password = NULL;
-++	const char *user = NULL, *password = NULL, *components = NULL;
-+ 	struct passwd *pwd;
-+ 	int ret;
-+ 	uint args;
-+ 	int need_daemon = 0;
-+ 
-+-	args = parse_args (ph, argc, argv);
-++	args = parse_args (ph, argc, argv, &components);
-+ 
-+ 	if (args & ARG_IGNORE_SERVICE)
-+ 		return PAM_SUCCESS;
-+@@ -946,7 +963,7 @@ pam_sm_open_session (pam_handle_t *ph, int flags, int argc, const char **argv)
-+ 	if (args & ARG_AUTO_START || password) {
-+ 		ret = unlock_keyring (ph, pwd, password, &need_daemon);
-+ 		if (ret != PAM_SUCCESS && need_daemon && (args & ARG_AUTO_START))
-+-			ret = start_daemon (ph, pwd, true, password);
-++			ret = start_daemon (ph, pwd, true, password, components);
-+ 	}
-+ 
-+ 	/* Destroy the stored authtok once it has been used */
-+@@ -989,7 +1006,11 @@ pam_chauthtok_preliminary (pam_handle_t *ph, struct passwd *pwd)
-+ }
-+ 
-+ static int
-+-pam_chauthtok_update (pam_handle_t *ph, struct passwd *pwd, uint args)
-++pam_chauthtok_update (
-++	pam_handle_t *ph,
-++	struct passwd *pwd,
-++	uint args,
-++	const char *components)
-+ {
-+ 	const char *password, *original;
-+ 	int need_daemon = 0;
-+@@ -1040,7 +1061,7 @@ pam_chauthtok_update (pam_handle_t *ph, struct passwd *pwd, uint args)
-+ 		 *
-+ 		 * Note that we don't pass in an unlock password, that happens below.
-+ 		 */
-+-		ret = start_daemon (ph, pwd, false, NULL);
-++		ret = start_daemon (ph, pwd, false, NULL, components);
-+ 		if (ret == PAM_SUCCESS) {
-+ 			ret = change_keyring_password (ph, pwd, password, original, NULL);
-+ 
-+@@ -1071,12 +1092,12 @@ pam_sm_close_session (pam_handle_t *ph, int flags, int argc, const char **argv)
-+ PAM_EXTERN int
-+ pam_sm_chauthtok (pam_handle_t *ph, int flags, int argc, const char **argv)
-+ {
-+-	const char *user;
-++	const char *user = NULL, *components = NULL;
-+ 	struct passwd *pwd;
-+ 	uint args;
-+ 	int ret;
-+ 	
-+-	args = parse_args (ph, argc, argv);
-++	args = parse_args (ph, argc, argv, &components);
-+ 
-+ 	if (args & ARG_IGNORE_SERVICE)
-+ 		return PAM_SUCCESS;
-+@@ -1098,7 +1119,7 @@ pam_sm_chauthtok (pam_handle_t *ph, int flags, int argc, const char **argv)
-+ 	if (flags & PAM_PRELIM_CHECK) 
-+ 		return pam_chauthtok_preliminary (ph, pwd);
-+ 	else if (flags & PAM_UPDATE_AUTHTOK)
-+-		return pam_chauthtok_update (ph, pwd, args);
-++		return pam_chauthtok_update (ph, pwd, args, components);
-+ 	else 
-+ 		return PAM_IGNORE;
-+ }
++ 	/* Setup process credentials */
++ 	if (setgid (pwd->pw_gid) < 0 || setuid (pwd->pw_uid) < 0 ||
 +-- 
 +GitLab
 +

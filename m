@@ -1,15 +1,15 @@
-From: "vgvassilev" <vgvassilev@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
-Date: Sat, 27 Jan 2024 07:42:08 +0000
-Message-ID: <283989.c1913056908@nixpkgs.nixlore.dev>
-In-Reply-To: <283989@nixpkgs.nixlore.dev>
-References: <283989@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.2_=E2=86=92_2.2.3-unstable-202?= =?utf-8?q?4-01-22?=
+Date: Sat, 27 Jan 2024 08:03:38 +0000
+Message-ID: <283730.c1913069912@nixpkgs.nixlore.dev>
+In-Reply-To: <283730@nixpkgs.nixlore.dev>
+References: <283730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1913056908
-X-GitHub-Login: vgvassilev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283730#issuecomment-1913069912
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should use cling v1.0 and llvm13. In principle we can use vanilla llvm but we need our clang because it contains patches that make cling work.
+There were patches added to the staging branch. I will continue to rebase the default branch on this until the maintainers review it. I’m not touching DRM logic branches for this merge request… I just want 6.7 support.

@@ -1,17 +1,15 @@
-From: "RaHoni" <RaHoni@users.noreply.github.com>
+From: "yliceee" <yliceee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oneVPL for intel gpus
-Date: Sat, 27 Jan 2024 01:40:20 +0000
-Message-ID: <264621.c1912904250@nixpkgs.nixlore.dev>
-In-Reply-To: <264621@nixpkgs.nixlore.dev>
-References: <264621@nixpkgs.nixlore.dev>
+Subject: Re: Package request: mouse-actions
+Date: Sat, 27 Jan 2024 04:40:22 +0000
+Message-ID: <264904.c1912984855@nixpkgs.nixlore.dev>
+In-Reply-To: <264904@nixpkgs.nixlore.dev>
+References: <264904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264621#issuecomment-1912904250
-X-GitHub-Login: RaHoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264904#issuecomment-1912984855
+X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would expect it in https://nixos.wiki/wiki/Intel_Graphics or https://nixos.wiki/wiki/Accelerated_Video_Playback if you also need it for playback.
-
-Unless you think using a module is the nicer way.
+Closing with the merge of #265056.

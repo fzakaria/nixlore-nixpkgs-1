@@ -1,17 +1,19 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
-Date: Sat, 27 Jan 2024 03:59:55 +0000
-Message-ID: <283989.c1912966329@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 04:06:19 +0000
+Message-ID: <283989.c1912969781@nixpkgs.nixlore.dev>
 In-Reply-To: <283989@nixpkgs.nixlore.dev>
 References: <283989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912966329
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912969781
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the official instruction is always to [build in-tree with their own fork of LLVM](https://github.com/root-project/cling/tree/v1.0#building-from-source), and building with llvmPackages_13 is likely broken and unsupported anyway (https://github.com/vgvassilev/cling/issues/230).
+> > using the latest cling rev on main and the the latest cling-llvm16 from the llvm fork will build in the above derivation and hello world works.
+> 
+> Oh, great! Would you like to create a PR? I'll close mine in favour of yours.
 
-Ah I see. Well, we've gotten by with unpatched LLVM 9 so far `¯\_(ツ)_/¯`. IIRC we did that with Cling maintainer blessing but maybe things have changed.
+it's not very far along. I can make it a WIP  but your PR seems like it is further along. i haven't tried to integrate with xeus-cling.

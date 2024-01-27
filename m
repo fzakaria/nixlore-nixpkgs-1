@@ -1,22 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.b2sdk: 1.24.1 -> 1.29.0
-Date: Sat, 27 Jan 2024 03:48:06 +0000
-Message-ID: <274186.c1912953000@nixpkgs.nixlore.dev>
-In-Reply-To: <274186@nixpkgs.nixlore.dev>
-References: <274186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.24.0 -> 0.25.1
+Date: Sat, 27 Jan 2024 16:03:11 +0000
+Message-ID: <274306.c1913214246@nixpkgs.nixlore.dev>
+In-Reply-To: <274306@nixpkgs.nixlore.dev>
+References: <274306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274186#issuecomment-1912953000
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274306#issuecomment-1913214246
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-23879b924170fd80e3fbc5da1e365617574c4d6c seems to have broken `duplicity`:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-$ $(nix-build -A duplicity)/bin/duplicity /var/empty b2://foo 
-BackendException: Could not initialize backend: No module named 'b2sdk.download_dest'
-```
-
-I'm guessing this is due to duplicity being out of date, but I wanted to mention it here anyway.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3341

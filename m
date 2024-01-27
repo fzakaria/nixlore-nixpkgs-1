@@ -1,17 +1,25 @@
-From: "ehamberg" <ehamberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [23.11] changedetection-io: 0.45.3 -> 0.45.9
-Date: Fri, 26 Jan 2024 01:58:35 +0000
-Message-ID: <276971.c1911288505@nixpkgs.nixlore.dev>
-In-Reply-To: <276971@nixpkgs.nixlore.dev>
-References: <276971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/shells-environment: allow int and float in environment variables
+Date: Sat, 27 Jan 2024 19:55:02 +0000
+Message-ID: <276818.rc1468605987@nixpkgs.nixlore.dev>
+In-Reply-To: <276818.rc1451798117@nixpkgs.nixlore.dev>
+References: <276818@nixpkgs.nixlore.dev> <276818.rc1451798117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276971#issuecomment-1911288505
-X-GitHub-Login: ehamberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#discussion_r1468605987
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should be unrelated to this PR? It's not touching jq.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -42,8 +42,8 @@ in
+>          strings.  The latter is concatenated, interspersed with colon
+>          characters.
+>        '';
+> -      type = with types; attrsOf (oneOf [ (listOf str) str path ]);
+> -      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else "${v}");
+> +      type = with types; attrsOf (oneOf [ (listOf (oneOf [ float int str ])) float int str path ]);
+> +      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else toString v);
 
-Ah. Sorry. Just saw that jq was a dependency of changedetection-io and that the build failed.
+I've added a map to fix that.

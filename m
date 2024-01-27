@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/44] terraform-providers.aviatrix: 3.1.3 -> 3.1.4
-Date: Sat, 27 Jan 2024 05:10:42 +0000
-Message-ID: <284169.patch.ae34cadeed6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/44] terraform-providers.azurerm: 3.86.0 -> 3.89.0
+Date: Sat, 27 Jan 2024 05:10:43 +0000
+Message-ID: <284169.patch.592a9e8d5a02@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/ae34cadeed6fd98ec76a3e7e14c5f7a528c9b85d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/592a9e8d5a0246f6ac8479191af43cfbcfa3a779
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a9f2441f838a..edd23223bdca 100644
+index edd23223bdca..06305873e220 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -109,11 +109,11 @@
-     "vendorHash": "sha256-r42KHzvRBXuWgLgtg+WUVt0ThjSMXtUKjEE9y/s/1uQ="
+@@ -136,11 +136,11 @@
+     "vendorHash": null
    },
-   "aviatrix": {
--    "hash": "sha256-PRYtkq4CLEbUJ7YOSlvDyz+z4icLi0DBkDCTs/tNoIQ=",
-+    "hash": "sha256-84MtHPrDVaLMQQYnAfuP/pZuzruWxUTLpziwn3ny1oU=",
-     "homepage": "https://registry.terraform.io/providers/AviatrixSystems/aviatrix",
-     "owner": "AviatrixSystems",
-     "repo": "terraform-provider-aviatrix",
--    "rev": "v3.1.3",
-+    "rev": "v3.1.4",
+   "azurerm": {
+-    "hash": "sha256-0AD30AibmJpfP+5ZT9aQDaeNWyViI9lajq2c4LzEUz4=",
++    "hash": "sha256-QNaTyyz7H5jf7znPOv6ZTUnaI2zPNHnfZXp2ns3Nv00=",
+     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
+     "owner": "hashicorp",
+     "repo": "terraform-provider-azurerm",
+-    "rev": "v3.86.0",
++    "rev": "v3.89.0",
      "spdx": "MPL-2.0",
      "vendorHash": null
    },

@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Rename extraOptions to settings
-Date: Sat, 27 Jan 2024 10:01:24 +0000
-Message-ID: <283972.merged.1706349684@nixpkgs.nixlore.dev>
-In-Reply-To: <283972@nixpkgs.nixlore.dev>
-References: <283972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graphite-cli: use buildNpmPackage
+Date: Sat, 27 Jan 2024 10:17:24 +0000
+Message-ID: <283896.r1847045066@nixpkgs.nixlore.dev>
+In-Reply-To: <283896@nixpkgs.nixlore.dev>
+References: <283896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283972
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283896#pullrequestreview-1847045066
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abd098fce8717416ff37e3dfb6cc767b060758cc.
+Approved.
+
+Reviewed-by: aikooo7 <aikooo7@users.noreply.github.com>

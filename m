@@ -1,50 +1,79 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aocd-example-parser: init at unstable-2023-12-17, python311Packages.aocd: refactor
-Date: Sat, 27 Jan 2024 12:24:26 +0000
-Message-ID: <284233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aocd-example-parser: init at unstable-2023-12-17
+Date: Sat, 27 Jan 2024 12:24:27 +0000
+Message-ID: <284233.patch.6e50e3795bd3@nixpkgs.nixlore.dev>
+In-Reply-To: <284233@nixpkgs.nixlore.dev>
+References: <284233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284233/commits/6e50e3795bd33928cc2a0652b51e07943603b2a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix build (https://hydra.nixos.org/build/246504084)
+Default implementation of an example parser plugin for advent-of-code-data
 
-Fixes https://github.com/NixOS/nixpkgs/issues/283807
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/wimglenn/aocd-example-parser
 ---
+ .../aocd-example-parser/default.nix           | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aocd-example-parser/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284233
-base-commit: 2f9a61cad7a0ce159a2166f97393be78890e1654
+diff --git a/pkgs/development/python-modules/aocd-example-parser/default.nix b/pkgs/development/python-modules/aocd-example-parser/default.nix
+new file mode 100644
+index 000000000000..c2379aa914e1
+--- /dev/null
++++ b/pkgs/development/python-modules/aocd-example-parser/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, flit-core
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "aocd-example-parser";
++  version = "unstable-2023-12-17";
++  pyproject = true;
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "wimglenn";
++    repo = "aocd-example-parser";
++    rev = "07330183f3e43401444fe17b08d72eb6168504e1";
++    hash = "sha256-iOxqzZj29aY/xyigir1KOU6GcBBvnlxEOBLHChEQjf4=";
++  };
++
++  nativeBuildInputs = [
++    flit-core
++  ];
++
++  # Circular dependency with aocd
++  # pythonImportsCheck = [
++  #   "aocd_example_parser"
++  # ];
++
++  meta = with lib; {
++    description = "Default implementation of an example parser plugin for advent-of-code-data";
++    homepage = "https://github.com/wimglenn/aocd-example-parser";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ba9705c80c1f..cacef5469c12 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -617,6 +617,8 @@ self: super: with self; {
+ 
+   aocd = callPackage ../development/python-modules/aocd { };
+ 
++  aocd-example-parser = callPackage ../development/python-modules/aocd-example-parser { };
++
+   apache-beam = callPackage ../development/python-modules/apache-beam { };
+ 
+   apcaccess = callPackage ../development/python-modules/apcaccess { };

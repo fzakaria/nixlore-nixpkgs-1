@@ -1,40 +1,21 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libei: 1.1.0 -> 1.2.0
-Date: Sat, 27 Jan 2024 15:47:30 +0000
-Message-ID: <284285.patch.ae25ed6e53f1@nixpkgs.nixlore.dev>
-In-Reply-To: <284285@nixpkgs.nixlore.dev>
-References: <284285@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: darwin.moltenvk 1.2.4
+Date: Sat, 27 Jan 2024 15:50:52 +0000
+Message-ID: <284281.c1913197563@nixpkgs.nixlore.dev>
+In-Reply-To: <284281@nixpkgs.nixlore.dev>
+References: <284281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284285/commits/ae25ed6e53f1c3c7ccb0e61710b7a3d1cc14da17
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284281#issuecomment-1913197563
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.freedesktop.org/libinput/libei/-/releases/1.2.0
----
- pkgs/development/libraries/libei/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the report. This was brought to my attention in the staging channel on Matrix. I plan to get a fix out this weekend. 
 
-diff --git a/pkgs/development/libraries/libei/default.nix b/pkgs/development/libraries/libei/default.nix
-index 3b687fcd8edc..18bf680ca840 100644
---- a/pkgs/development/libraries/libei/default.nix
-+++ b/pkgs/development/libraries/libei/default.nix
-@@ -23,14 +23,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libei";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "libinput";
-     repo = "libei";
-     rev = version;
--    hash = "sha256-ebZZ2dGXrPBUDPsuu5GZY5kDv9qndnxepQUGFDe9PUg=";
-+    hash = "sha256-MHPWEBMtxoEJ8j3LyDPD+m3DsO9u8nE+/pPtRHHXEXA=";
-   };
- 
-   buildInputs = [
+Most likely, unstable will be bumped to the version that matches the Vulkan SDK in unstable and 23.11 will be bumped to an older version corresponding to the SDK in 23.11.
+
+Updates have been blocked because the patches to the Xcode project files stopped applying with 1.2.5. The upstream project files aren’t compatible with the open-source xcodebuild implementation we have to use. I want to replace them with something easier to maintain (probably using Meson), but I haven’t had the bandwidth.
+
+https://github.com/KhronosGroup/MoltenVK/pull/1947 adds support for building MoltenVK with CMake, but it appears to have stalled. If it ever gets merged, we can consider switching to it.

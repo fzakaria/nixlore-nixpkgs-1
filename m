@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-23.11] Linux kernels 2024-01-25
-Date: Sat, 27 Jan 2024 15:52:15 +0000
-Message-ID: <283975.merged.1706370735@nixpkgs.nixlore.dev>
-In-Reply-To: <283975@nixpkgs.nixlore.dev>
-References: <283975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nrr: init at 0.5.0
+Date: Sat, 27 Jan 2024 15:53:01 +0000
+Message-ID: <283968.merged.1706370781@nixpkgs.nixlore.dev>
+In-Reply-To: <283968@nixpkgs.nixlore.dev>
+References: <283968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283968
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 68b1ed146675b676c5b0049f4727c73a422153c4.
+Merged into master as 727b588c6a9f956e325fedae1fe2a4681f4c508d.

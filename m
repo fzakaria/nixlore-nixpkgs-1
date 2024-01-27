@@ -1,17 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golink: init at 0-unstable-2024-01-26
-Date: Sat, 27 Jan 2024 22:24:59 +0000
-Message-ID: <284228.r1847306096@nixpkgs.nixlore.dev>
-In-Reply-To: <284228@nixpkgs.nixlore.dev>
-References: <284228@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nanomq:_0.20.8_=E2=86=92_0.21.8?=
+Date: Sat, 27 Jan 2024 22:26:25 +0000
+Message-ID: <284345.c1913353491@nixpkgs.nixlore.dev>
+In-Reply-To: <284345@nixpkgs.nixlore.dev>
+References: <284345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284228#pullrequestreview-1847306096
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284345#issuecomment-1913353491
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284345` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+  1 package built:
+
+- nanomq

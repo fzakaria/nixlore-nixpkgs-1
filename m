@@ -1,19 +1,19 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextpnr: 0.6 -> 0.7
-Date: Sat, 27 Jan 2024 01:06:48 +0000
-Message-ID: <284132.r1846770972@nixpkgs.nixlore.dev>
-In-Reply-To: <284132@nixpkgs.nixlore.dev>
-References: <284132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.4.1 -> 0.5.0
+Date: Sat, 27 Jan 2024 01:08:11 +0000
+Message-ID: <284139.c1912889309@nixpkgs.nixlore.dev>
+In-Reply-To: <284139@nixpkgs.nixlore.dev>
+References: <284139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284132#pullrequestreview-1846770972
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284139#issuecomment-1912889309
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284139` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me :+1:
+  1 package built:
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+- presenterm

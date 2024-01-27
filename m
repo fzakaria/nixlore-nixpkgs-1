@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] terraform-providers.lxd: 1.10.4 -> 2.0.0
-Date: Sat, 27 Jan 2024 05:10:58 +0000
-Message-ID: <284169.patch.6a15536b7b30@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] terraform-providers.migadu: 2023.12.21 -> 2024.1.25
+Date: Sat, 27 Jan 2024 05:10:59 +0000
+Message-ID: <284169.patch.cd715c00bfb7@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/6a15536b7b30206aac18752812dc61e2b1790f0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/cd715c00bfb7e7d350891a52c0456cdb10c9b61b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 18a5fcecef81..5d41ce5b5a16 100644
+index 5d41ce5b5a16..db819113b974 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -727,13 +727,13 @@
-     "vendorHash": "sha256-T/YQsNpPISDSVi00KrLRX/+jFNQVl2ze/3D2ZRxmUjI="
+@@ -763,13 +763,13 @@
+     "vendorHash": "sha256-QxbZv6YMa5/I4bTeQBNdmG3EKtLEmstnH7HMiZzFJrI="
    },
-   "lxd": {
--    "hash": "sha256-2th4/2uLFnmSFKI94bSSt4OSX9wiML/OkThR6SbUCPE=",
-+    "hash": "sha256-culY1Im8D4CtgC2LtTFFB0BgrNgLfDLT0I290+0NE3A=",
-     "homepage": "https://registry.terraform.io/providers/terraform-lxd/lxd",
-     "owner": "terraform-lxd",
-     "repo": "terraform-provider-lxd",
--    "rev": "v1.10.4",
-+    "rev": "v2.0.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-gcXX4XIyY2X7ZSDMVVzGL/ltaf8Z1/Zx8oJo/IDrIBA="
-+    "vendorHash": "sha256-NHf6xjbbDHsTdjzZ0gIa08PE53Bjv2llBRIgNTx7fj4="
+   "migadu": {
+-    "hash": "sha256-Alr9E9kaShDls8KZzi1OAennXi+T7y4F6AnpMLnhOgM=",
++    "hash": "sha256-4mT5BbOXl4OY99ao6nyQQgQImPk/1X7lOAZcAxYToQw=",
+     "homepage": "https://registry.terraform.io/providers/metio/migadu",
+     "owner": "metio",
+     "repo": "terraform-provider-migadu",
+-    "rev": "2023.12.21",
++    "rev": "2024.1.25",
+     "spdx": "0BSD",
+-    "vendorHash": "sha256-xCra7bh/vydRUAV/g5L8ZbJR3K+UeT8ovz7vMpsupAE="
++    "vendorHash": "sha256-eee9X1QTDqL9rIGOnnxLU6QlcSIeMLlTZnHYis+ht+w="
    },
-   "mailgun": {
-     "hash": "sha256-fg1I1lt2cA0DgxLnxYrm0V55pD9AkpAdonXVGYeFZwQ=",
+   "minio": {
+     "hash": "sha256-i3YYBffP7Jp3f0wN1ZwP+c7C8WN8EKUh7JOKzbH0R/I=",

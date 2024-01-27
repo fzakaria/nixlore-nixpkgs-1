@@ -1,13 +1,13 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] haskellPackages.PortMidi: more generic fix for ALSA plugin load path issue
-Date: Sat, 27 Jan 2024 11:59:50 +0000
-Message-ID: <279041.rc1468449671@nixpkgs.nixlore.dev>
-In-Reply-To: <279041.patch.5d61c3044ab7@nixpkgs.nixlore.dev>
-References: <279041@nixpkgs.nixlore.dev> <279041.patch.5d61c3044ab7@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 15:04:31 +0000
+Message-ID: <279041.rc1468500495@nixpkgs.nixlore.dev>
+In-Reply-To: <279041.rc1468449671@nixpkgs.nixlore.dev>
+References: <279041@nixpkgs.nixlore.dev> <279041.rc1468449671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041#discussion_r1468449671
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041#discussion_r1468500495
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      pkgs.alsa-lib-with-plugins
 > +    ] ++ (lib.remove pkgs.alsa-lib drv.librarySystemDepends);
 
-Why remove `drv.librarySystemDepends` from `pkgs.alsa-lib`?
+It's the other way around. I'm removing the vanilla `alsa-lib` (which points to the wrong plugin directory) from `librarySystemDepends` so it doesn't clash with `alsa-lib-with-plugins` (which is capable of loading the ALSA plugins).

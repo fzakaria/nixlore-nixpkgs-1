@@ -1,26 +1,22 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/zfs: fix using wrong package in tests; minor cleanup
-Date: Sat, 27 Jan 2024 23:42:24 +0000
-Message-ID: <284263.rc1468688396@nixpkgs.nixlore.dev>
-In-Reply-To: <284263.rc1468688359@nixpkgs.nixlore.dev>
-References: <284263@nixpkgs.nixlore.dev> <284263.rc1468688359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: fix build issue due to missing `cstdint` include
+Date: Sat, 27 Jan 2024 23:43:04 +0000
+Message-ID: <284364.rc1468688457@nixpkgs.nixlore.dev>
+In-Reply-To: <284364.patch.b00133a959ac@nixpkgs.nixlore.dev>
+References: <284364@nixpkgs.nixlore.dev> <284364.patch.b00133a959ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284263#discussion_r1468688396
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284364#discussion_r1468688457
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/zfs.nix b/nixos/tests/zfs.nix
-> @@ -8,12 +8,9 @@ with import ../lib/testing-python.nix { inherit system pkgs; };
->  let
->  
->    makeZfsTest = name:
-> -    { kernelPackage ? if enableUnstable
-> -                      then pkgs.zfsUnstable.latestCompatibleLinuxPackages
-> -                      else pkgs.linuxPackages
-> -    , enableUnstable ? false
-> +    { kernelPackage
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -111,6 +111,11 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # Pull fix ending upstream inclusion for gcc-12+ support:
+>      #   https://github.com/darbyjohnston/DJV/pull/477
+> +    (fetchpatch {
 
-kernelPackage should be the ZFS kernel package itself, not the package set.
+the above comment is not for this patch

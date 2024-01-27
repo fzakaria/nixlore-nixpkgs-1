@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi-protect-backup: 0.10.3 -> 0.10.4
-Date: Sat, 27 Jan 2024 15:57:49 +0000
-Message-ID: <284286.patch.b170717e603c@nixpkgs.nixlore.dev>
-In-Reply-To: <284286@nixpkgs.nixlore.dev>
-References: <284286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.atom: 0.10.3 -> 0.10.4
+Date: Sat, 27 Jan 2024 15:59:59 +0000
+Message-ID: <284156.c1913209817@nixpkgs.nixlore.dev>
+In-Reply-To: <284156@nixpkgs.nixlore.dev>
+References: <284156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284286/commits/b170717e603c5715330670e1711fd6547bd9fdad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284156#issuecomment-1913209817
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/backup/unifi-protect-backup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 284156` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/backup/unifi-protect-backup/default.nix b/pkgs/applications/backup/unifi-protect-backup/default.nix
-index 4bf36e164896..ee8ca7e486d7 100644
---- a/pkgs/applications/backup/unifi-protect-backup/default.nix
-+++ b/pkgs/applications/backup/unifi-protect-backup/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "unifi-protect-backup";
--  version = "0.10.3";
-+  version = "0.10.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ep1cman";
-     repo = "unifi-protect-backup";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jICnm9EfPyOLVbZfF+TYcQJo0ZXUDpFgYpL5Zf9b8Bc=";
-+    hash = "sha256-KT2saPpkAS/6X491i0Y8+jr8JPD51iQx+YGT5zRTtcU=";
-   };
- 
-   pythonRelaxDeps = [
+  12 packages built:
+
+- inkcut
+- inkcut.dist
+- python311Packages.atom
+- python311Packages.atom.dist
+- python311Packages.enaml
+- python311Packages.enaml.dist
+- python311Packages.enamlx
+- python311Packages.enamlx.dist
+- python312Packages.atom
+- python312Packages.atom.dist
+- python312Packages.enaml
+- python312Packages.enaml.dist

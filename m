@@ -1,18 +1,27 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Sat, 27 Jan 2024 22:39:36 +0000
-Message-ID: <284085.c1913355958@nixpkgs.nixlore.dev>
-In-Reply-To: <284085@nixpkgs.nixlore.dev>
-References: <284085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
+Date: Sat, 27 Jan 2024 22:39:51 +0000
+Message-ID: <284113.rc1468672958@nixpkgs.nixlore.dev>
+In-Reply-To: <284113.rc1468584299@nixpkgs.nixlore.dev>
+References: <284113@nixpkgs.nixlore.dev> <284113.rc1468584299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-1913355958
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#discussion_r1468672958
+X-GitHub-Login: YBeaugnon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rgri btw it could be of interest to also incorporate thorium [at `programs.chromium` like the others there](https://github.com/NixOS/nixpkgs/blob/592047fc9e4f7b74a4dc85d1b9f5243dfe4899e3/nixos/modules/programs/chromium.nix#L105-L113)
+> diff --git a/pkgs/development/python-modules/swift/default.nix b/pkgs/development/python-modules/swift/default.nix
+> @@ -63,21 +63,19 @@ buildPythonPackage rec {
+> [...]
+>      swiftclient
+>    ];
+>  
+>    # a lot of tests currently fail while establishing a connection
+>    doCheck = false;
+>  
+> -  checkPhase = ''
+> +  preCheckPhase = ''
 
-edit: `programs.chromium` in nixpkgs seems to get picked up already. 
-the one from home-manager i'm not sure yet.
+preCheck would work too, i can change from preCheckPhase to preCheck if you want.

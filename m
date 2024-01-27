@@ -1,15 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diff-pdf: 0.5.1 -> 0.5.2
-Date: Sat, 27 Jan 2024 16:34:46 +0000
-Message-ID: <284242.merged.1706373286@nixpkgs.nixlore.dev>
-In-Reply-To: <284242@nixpkgs.nixlore.dev>
-References: <284242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.gnome.gnome-settings-daemon: allow disabling of arbitrary plugins
+Date: Sat, 27 Jan 2024 16:34:53 +0000
+Message-ID: <284118.r1847126358@nixpkgs.nixlore.dev>
+In-Reply-To: <284118@nixpkgs.nixlore.dev>
+References: <284118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284242
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284118#pullrequestreview-1847126358
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4536a546cbb2ebc420b879478d5643cae32804ed.
+Changes requested.
+
+Thanks for the pull request. Unfortunately, I do not think this is something we want to support:
+
+- the feature will be only useful for a tiny minority of users
+- it makes it too easy to shoot oneself into one’s foot
+  - get a broken system
+  - change options that trigger larger packager rebuilds can be confusing
+- it can be relatively easily achieved by an overlay 
+- the option description adds non-negligible maintenance cost for updates

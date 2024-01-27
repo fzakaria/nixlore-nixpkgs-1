@@ -1,15 +1,15 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tarsnapper: Adopt, modernize, and update 0.4 -> 0.5
-Date: Sat, 27 Jan 2024 19:17:25 +0000
-Message-ID: <281675.c1913300428@nixpkgs.nixlore.dev>
-In-Reply-To: <281675@nixpkgs.nixlore.dev>
-References: <281675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fennel-ls: init at 0.1.0
+Date: Sat, 27 Jan 2024 19:29:44 +0000
+Message-ID: <281653.merged.1706383784@nixpkgs.nixlore.dev>
+In-Reply-To: <281653@nixpkgs.nixlore.dev>
+References: <281653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281675#issuecomment-1913300428
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281653
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review. I bobbled the rebase, so I had to do it twice, but I think this is ready for review again.
+Merged into master as ce5a6076f08cd758cc57c3df5aa6b89556efa84e.

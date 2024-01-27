@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.specup add maintainer
-Date: Sat, 27 Jan 2024 20:02:42 +0000
-Message-ID: <284268.merged.1706385762@nixpkgs.nixlore.dev>
-In-Reply-To: <284268@nixpkgs.nixlore.dev>
-References: <284268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.scs: relax floating point precision for linux test
+Date: Sat, 27 Jan 2024 20:05:35 +0000
+Message-ID: <284299.r1847253944@nixpkgs.nixlore.dev>
+In-Reply-To: <284299@nixpkgs.nixlore.dev>
+References: <284299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284268
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284299#pullrequestreview-1847253944
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d90360d051918ae9bbd7601bfeed7486c339f637.
+Looks good and legitimate to me. Thanks for working on this! ~~Why is this a draft?~~ Oh I see why.. I think this could be good to go.

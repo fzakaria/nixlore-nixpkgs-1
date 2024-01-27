@@ -1,26 +1,18 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix appliance-repart-image NixOS VM test
-Date: Sat, 27 Jan 2024 22:39:28 +0000
-Message-ID: <284174.rc1468672911@nixpkgs.nixlore.dev>
-In-Reply-To: <284174.patch.4e139026b506@nixpkgs.nixlore.dev>
-References: <284174@nixpkgs.nixlore.dev> <284174.patch.4e139026b506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
+Date: Sat, 27 Jan 2024 22:39:36 +0000
+Message-ID: <284085.c1913355958@nixpkgs.nixlore.dev>
+In-Reply-To: <284085@nixpkgs.nixlore.dev>
+References: <284085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284174#discussion_r1468672911
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#issuecomment-1913355958
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/repart.nix b/nixos/modules/image/repart.nix
-> @@ -135,6 +135,16 @@ in
->        '';
->      };
->  
-> +    sectorSize = lib.mkOption {
-> +      type = with lib.types; nullOr (enum [ 512 1024 2048 4096 ]);
-> +      default = null;
+@rgri btw it could be of interest to also incorporate thorium [at `programs.chromium` like the others there](https://github.com/NixOS/nixpkgs/blob/592047fc9e4f7b74a4dc85d1b9f5243dfe4899e3/nixos/modules/programs/chromium.nix#L105-L113)
 
-```suggestion
-      default = 512;
-```
+edit: `programs.chromium` in nixpkgs seems to get picked up already. 
+the one from home-manager i'm not sure yet.

@@ -1,43 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] python311Packages.dissect-util: 3.13 -> 3.14
-Date: Sat, 27 Jan 2024 08:12:11 +0000
-Message-ID: <284190.patch.69076e1ff150@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] python311Packages.dissect-volume: 3.7 -> 3.8
+Date: Sat, 27 Jan 2024 08:12:12 +0000
+Message-ID: <284190.patch.ae186d8840c3@nixpkgs.nixlore.dev>
 In-Reply-To: <284190@nixpkgs.nixlore.dev>
 References: <284190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/69076e1ff150442cfe1c5094211417ca2390195a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/ae186d8840c3f71ab0208430036a78221c9b1468
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.util/compare/refs/tags/3.13...3.14
+Diff: https://github.com/fox-it/dissect.volume/compare/refs/tags/3.7...3.8
 
-Changelog: https://github.com/fox-it/dissect.util/releases/tag/3.14
+Changelog: https://github.com/fox-it/dissect.volume/releases/tag/3.8
 ---
- pkgs/development/python-modules/dissect-util/default.nix | 4 ++--
+ pkgs/development/python-modules/dissect-volume/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-util/default.nix b/pkgs/development/python-modules/dissect-util/default.nix
-index 495294db9c3f..894b5e35f4e0 100644
---- a/pkgs/development/python-modules/dissect-util/default.nix
-+++ b/pkgs/development/python-modules/dissect-util/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/dissect-volume/default.nix b/pkgs/development/python-modules/dissect-volume/default.nix
+index 1a2ce1e27355..77f69a83730f 100644
+--- a/pkgs/development/python-modules/dissect-volume/default.nix
++++ b/pkgs/development/python-modules/dissect-volume/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "dissect-util";
--  version = "3.13";
-+  version = "3.14";
-   format = "pyproject";
+   pname = "dissect-volume";
+-  version = "3.7";
++  version = "3.8";
+   pyproject = true;
  
    disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "fox-it";
-     repo = "dissect.util";
+     repo = "dissect.volume";
      rev = "refs/tags/${version}";
--    hash = "sha256-GUDYr3lP0BV7zJaaUen78CplRA7jfn1zYes7kczNGEU=";
-+    hash = "sha256-NzqQW6OFv+CtAxa5J2X/XGS9UCFfhMp4elvgcTrA1Wg=";
+-    hash = "sha256-5ZO++l6BWA085U5IkghjCT46YhKc85SB7sNU2h4Fpec=";
++    hash = "sha256-hEfURO4ITpjSpfHMlYfzO1cG+tjvqBP5QLYzo2uz8yo=";
    };
  
    nativeBuildInputs = [

@@ -1,42 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.25.4 -> 0.25.5
-Date: Sat, 27 Jan 2024 21:15:01 +0000
-Message-ID: <284335.patch.f9eb284ba724@nixpkgs.nixlore.dev>
-In-Reply-To: <284335@nixpkgs.nixlore.dev>
-References: <284335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
+Date: Sat, 27 Jan 2024 21:16:56 +0000
+Message-ID: <284256.c1913338142@nixpkgs.nixlore.dev>
+In-Reply-To: <284256@nixpkgs.nixlore.dev>
+References: <284256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284335/commits/f9eb284ba7243a859a574ed76aa4fc2b8d5dae06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256#issuecomment-1913338142
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 284256` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 7555885ffcab..d50d14142c2f 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.25.4";
-+  version = "0.25.5";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-M6n7uD1HPG0RA8PqNc7misIM9+w3uoJDjRhRcBQZKZM=";
-+    hash = "sha256-b+zwDKuB6RRWCZTIjFIW9KA9N7KJhX7gdFJvDk0RtGc=";
-   };
- 
--  vendorHash = "sha256-HPP1XOOX0YShrsMFwmfJ1CZq9wHjqYSFK+a+b7FEFdc=";
-+  vendorHash = "sha256-vdGF7mIpE1PgCRsRCWE7cziKp9ZaIcxYUU6FREsFb70=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+  62 packages marked as broken and skipped:
+
+- airshipper
+- ajour
+- anilibria-winmaclinux
+- arcan
+- colloid-kde
+- colloid-kde.sddm
+- dwl
+- dwl.man
+- flycast
+- graphite-kde-theme
+- grimblast
+- hyprpicker
+- kaffeine
+- kphotoalbum
+- labwc
+- labwc.man
+- latte-dock
+- layan-kde
+- libsForQt5.bismuth
+- libsForQt5.krohnkite
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.parachute
+- lightly-boehs
+- lightly-qt
+- ludusavi
+- mesa-demos
+- mojave-gtk-theme
+- nordic
+- nordic.sddm
+- plasma5Packages.bismuth
+- plasma5Packages.krohnkite
+- plasma5Packages.kwin-dynamic-workspaces
+- plasma5Packages.kwin-tiling
+- plasma5Packages.kzones
+- plasma5Packages.parachute
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python311Packages.python-vlc
+- python311Packages.python-vlc.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python312Packages.python-vlc
+- python312Packages.python-vlc.dist
+- qogir-kde
+- rivercarro
+- shairport-sync
+- snapshot
+- utterly-nord-plasma
+- vimix-gtk-themes
+- vulkan-caps-viewer
+- waybox
+- wayfire
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- whitesur-gtk-theme
+- whitesur-kde
+- wio
+- xarcan
+
+  5 packages failed to build:
+
+- gfxstream
+- halloy
+- ncnn
+- realesrgan-ncnn-vulkan
+- rutabaga_gfx
+
+  14 packages built:
+
+- darwin.moltenvk
+- darwin.moltenvk.bin
+- darwin.moltenvk.dev
+- dolphin-emu
+- fast-float
+- fastfetch
+- libplacebo
+- libplacebo_5
+- rbdoom-3-bfg
+- vkquake
+- vulkan-loader
+- vulkan-loader.dev
+- vulkan-tools
+- wgpu-utils

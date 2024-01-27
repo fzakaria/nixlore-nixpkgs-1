@@ -1,27 +1,17 @@
 From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.highdicom: init at 0.22.0
-Date: Sat, 27 Jan 2024 19:41:20 +0000
-Message-ID: <277954.rc1468590534@nixpkgs.nixlore.dev>
-In-Reply-To: <277954.rc1439618535@nixpkgs.nixlore.dev>
-References: <277954@nixpkgs.nixlore.dev> <277954.rc1439618535@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 19:42:14 +0000
+Message-ID: <277954.r1847210690@nixpkgs.nixlore.dev>
+In-Reply-To: <277954@nixpkgs.nixlore.dev>
+References: <277954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277954#discussion_r1468590534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277954#pullrequestreview-1847210690
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pillow-jpls/default.nix b/pkgs/development/python-modules/pillow-jpls/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    owner = "planetmarshall";
-> +    repo = "pillow-jpls";
-> +    inherit rev;
-> +    hash = "sha256-+cLd04t+gCAy0gxXi5lex368Y6/Vu/fLsu4E8zcG654=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml --replace '"conan~=2.0.16",' ""
+Approved.
 
-Yes, I also noticed the `pythonRelaxDepsHook` does not always work. Just thinking it should be applied where already possible.
+Reviewed-by: zeuner <zeuner@users.noreply.github.com>

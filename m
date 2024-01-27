@@ -1,12 +1,12 @@
 From: "Andrei Volt" <andrei@avolt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] spotify-cli: explain why check phase is disabled
-Date: Sat, 27 Jan 2024 20:22:45 +0000
-Message-ID: <284327.patch.6b62bc26b1e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] spotify-cli: remove extraneous punctuation
+Date: Sat, 27 Jan 2024 20:22:46 +0000
+Message-ID: <284327.patch.51fe7f88f75d@nixpkgs.nixlore.dev>
 In-Reply-To: <284327@nixpkgs.nixlore.dev>
 References: <284327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327/commits/6b62bc26b1e9de2fb1c9bd120ce33eb9d70867bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327/commits/51fe7f88f75dcfcca4b788b78c3c9b19f9c7bf0c
 X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sp/spotify-cli/package.nix b/pkgs/by-name/sp/spotify-cli/package.nix
-index 2809f9fb9a99..fc4d43ec694d 100644
+index fc4d43ec694d..13a1a572818e 100644
 --- a/pkgs/by-name/sp/spotify-cli/package.nix
 +++ b/pkgs/by-name/sp/spotify-cli/package.nix
-@@ -21,7 +21,7 @@ buildPythonApplication rec {
-     export RELEASE_VERSION=${version}
-   '';
- 
--  doCheck = false;
-+  doCheck = false; # no tests included
+@@ -24,7 +24,7 @@ buildPythonApplication rec {
+   doCheck = false; # no tests included
  
    meta = with lib; {
-     description = "Control Spotify playback on any device through the command line.";
+-    description = "Control Spotify playback on any device through the command line.";
++    description = "Control Spotify playback on any device through the command line";
+     homepage = "https://github.com/ledesmablt/spotify-cli";
+     mainProgram = "spotify-cli";
+     license = licenses.mit;

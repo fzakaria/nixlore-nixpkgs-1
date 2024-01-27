@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bohanubis" <bohanubis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.14.7 -> 0.14.10
-Date: Sat, 27 Jan 2024 15:02:27 +0000
-Message-ID: <284274.patch.1dea5fabb832@nixpkgs.nixlore.dev>
-In-Reply-To: <284274@nixpkgs.nixlore.dev>
-References: <284274@nixpkgs.nixlore.dev>
+Subject: nvidia drivers can't be installed using pkgs.linuxPackages_testing
+Date: Sat, 27 Jan 2024 15:03:20 +0000
+Message-ID: <284275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284274/commits/1dea5fabb8320f46eec6a12f449700cf811ab565
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284275
+X-GitHub-Login: bohanubis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+the title and this happens with nvidia drivers even when they are open or not
+or beta stable or vulkan_beta
+doesn't matter
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 5c0d0f7ddf39..1610acb1c01f 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.14.7";
-+  version = "0.14.10";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-Ods0uibPrvrFW9HRHm4k9xhmOmvW8zJfVjMYEX7H0UA=";
-+    hash = "sha256-9DqVd0EyfHB32hufz13TXdQZsLaiQWIVgTMQfWT5v1Q=";
-   };
- 
--  cargoHash = "sha256-/wHXKzHl00q+8e4A9YFAGqhoCqVwkFhMtWTuzdmZIHc=";
-+  cargoHash = "sha256-KCJ2csFHIWuqHWCWRvTe++vKxHUkzv9tzrtEW6MUj5s=";
- 
-   nativeBuildInputs = [
-     pkg-config
+### Expected behavior
+nvidia drivers gettting installed
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/77834479/94b5b486-69e6-44cf-bb15-81de37af9bf6)
+![image](https://github.com/NixOS/nixpkgs/assets/77834479/0130b5a8-c8d5-4023-a63f-ac16c9f49a51)
+![image](https://github.com/NixOS/nixpkgs/assets/77834479/6ad2440b-285b-4631-8ddc-189e86f1c0eb)
+
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+I really don't know about any nvidia maintainers
+
+### Metadata
+![image](https://github.com/NixOS/nixpkgs/assets/77834479/cd9bbc7c-5d83-4c54-9a0e-b06d81f4d350)
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284275

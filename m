@@ -1,75 +1,53 @@
-From: =?utf-8?q?Viorel-C=C4=83t=C4=83lin_R=C4=83pi=C8=9Beanu?= <rapiteanu.catalin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aocd-example-parser: init at unstable-2023-12-17
-Date: Sat, 27 Jan 2024 11:53:37 +0000
-Message-ID: <284227.patch.2d55153bf7dd@nixpkgs.nixlore.dev>
-In-Reply-To: <284227@nixpkgs.nixlore.dev>
-References: <284227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] golink: init at 0-unstable-2024-01-26
+Date: Sat, 27 Jan 2024 11:55:40 +0000
+Message-ID: <284228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284227/commits/2d55153bf7ddcd38a2cb5ec73f2ec33e69a020d5
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284228
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package is needed for the aocd Python 3 package as a dependency.
----
- .../aocd-example-parser/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/aocd-example-parser/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/aocd-example-parser/default.nix b/pkgs/development/python-modules/aocd-example-parser/default.nix
-new file mode 100644
-index 000000000000..ed3a0ce2e7ed
---- /dev/null
-+++ b/pkgs/development/python-modules/aocd-example-parser/default.nix
-@@ -0,0 +1,35 @@
-+{ lib
-+, fetchFromGitHub
-+, flit-core
-+, python3Packages
-+, pythonOlder
-+}:
-+
-+python3Packages.buildPythonPackage rec {
-+  pname = "aocd-example-parser";
-+  version = "unstable-2023-12-17";
-+  format = "pyproject";
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "wimglenn";
-+    repo = "aocd-example-parser";
-+    rev = "07330183f3e43401444fe17b08d72eb6168504e1";
-+    hash = "sha256-iOxqzZj29aY/xyigir1KOU6GcBBvnlxEOBLHChEQjf4=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    flit-core
-+  ];
-+
-+  doCheck = false; # tests need aocd which in turn require aocd-example-parser
-+
-+  meta = with lib; {
-+    description = "Implementation of an aocd example parser plugin";
-+    homepage = "https://github.com/wimglenn/aocd-example-parser";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ rapiteanu ];
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e48f85ef1392..5adad0c02aa5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -617,6 +617,8 @@ self: super: with self; {
- 
-   aocd = callPackage ../development/python-modules/aocd { };
- 
-+  aocd-example-parser = callPackage ../development/python-modules/aocd-example-parser { };
-+
-   apache-beam = callPackage ../development/python-modules/apache-beam { };
- 
-   apcaccess = callPackage ../development/python-modules/apcaccess { };
+A private shortlink service for tailnets
+
+https://github.com/tailscale/golink
+
+It will probably be required to keep this closer to the `tailscale` eco-system in Nixpkgs.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284228
+base-commit: 2f9a61cad7a0ce159a2166f97393be78890e1654

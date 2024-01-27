@@ -1,41 +1,71 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] renode-dts2repl: unstable-2024-01-06 -> unstable-2024-01-09
-Date: Sat, 27 Jan 2024 22:56:32 +0000
-Message-ID: <284355.patch.1f9e91d9f4fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] tbb: fix patch hash
+Date: Sat, 27 Jan 2024 22:56:33 +0000
+Message-ID: <284355.patch.895c90f67af4@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/1f9e91d9f4fcbc13627ce8369e1786755c15172d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/895c90f67af4ec37827f2a381e77e1856aba0d63
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc63c0ab1c23cb6bf039736477a9bea00ff23783)
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Replace fetchurl with fetchpatch so that contents are normalised.
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 27bb44e9a1b5..33891c58f82c 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
+(cherry picked from commit e0773e3caf2ebb425ffdbb55e77896d1da27df0f)
+---
+ pkgs/development/libraries/tbb/2020_3.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/tbb/2020_3.nix b/pkgs/development/libraries/tbb/2020_3.nix
+index a3144de6366a..55bb9849d919 100644
+--- a/pkgs/development/libraries/tbb/2020_3.nix
++++ b/pkgs/development/libraries/tbb/2020_3.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, fetchpatch
+ , fetchurl
+ , fetchFromGitHub
+ , fixDarwinDylibNames
+@@ -20,30 +21,30 @@ stdenv.mkDerivation rec {
  
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-01-06";
-+  version = "unstable-2024-01-09";
-   pyproject = true;
+   patches = [
+     # Fixes build with Musl.
+-    (fetchurl {
++    (fetchpatch {
+       url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/GLIBC-PREREQ-is-not-defined-on-musl.patch";
+-      sha256 = "gUfXQ9OZQ82qD6brgauBCsKdjLvyHafMc18B+KxZoYs=";
++      hash = "sha256-Oo5FSBPPBaOziWEBOlRmTmbulExMsAmQWBR5faOj1a0=";
+     })
  
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "0813251eb3c016fc7688c1e81981213d980fc5ab";
--    hash = "sha256-2EePYirk3IKFaJSiWVebB9Moz6FYBEwymo32NYIyMtE=";
-+    rev = "429ebc65e0bcbd967ccfe1f9a970abd5b5b6258f";
-+    hash = "sha256-/62KAVIMCM6VNhW4rDqnKXOFrAO0cHpybGS3lconCqY=";
-   };
+     # Fixes build with Musl.
+-    (fetchurl {
++    (fetchpatch {
+       url = "https://github.com/openembedded/meta-openembedded/raw/39185eb1d1615e919e3ae14ae63b8ed7d3e5d83f/meta-oe/recipes-support/tbb/tbb/0001-mallinfo-is-glibc-specific-API-mark-it-so.patch";
+-      sha256 = "fhorfqO1hHKZ61uq+yTR7eQ8KYdyLwpM3K7WpwJpV74=";
++      hash = "sha256-xp8J/il855VTFIKCN/bFtf+vif6HzcVl4t4/L9nW/xk=";
+     })
  
-   nativeBuildInputs = [
+     # Fixes build with upcoming gcc-13:
+     #  https://github.com/oneapi-src/oneTBB/pull/833
+-    (fetchurl {
++    (fetchpatch {
+       name = "gcc-13.patch";
+       url = "https://github.com/oneapi-src/oneTBB/pull/833/commits/c18342ba667d1f33f5e9a773aa86b091a9694b97.patch";
+-      sha256 = "ZUExE3nsW80Z5GPWZnDNuDiHHaD1EF7qNl/G5M+Wcxg=";
++      hash = "sha256-LWgf7Rm6Zp4TJdvMqnAkoAebbVS+WV2kB+4iY6jRka4=";
+     })
+ 
+     # Fixes build for aarch64-darwin
+-    (fetchurl {
++    (fetchpatch {
+       name = "aarch64-darwin.patch";
+       url = "https://github.com/oneapi-src/oneTBB/pull/258/commits/86f6dcdc17a8f5ef2382faaef860cfa5243984fe.patch";
+-      sha256 = "sha256-JXqrFPCb3q1vfxk752tQu7HhApCB4YH2LoVnGRwmspk=";
++      hash = "sha256-+sNU8yEsVVmQYOCKmlNiyJfKmB/U0GKAmrydwkfrDFQ=";
+     })
+   ];
+ 

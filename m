@@ -1,110 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python311Packages.flask: 2.3.3 -> 3.0.1
-Date: Sat, 27 Jan 2024 16:10:50 +0000
-Message-ID: <284288.patch.a24d9a6a54fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python311Packages.quart: 0.18.4 -> 0.19.4
+Date: Sat, 27 Jan 2024 16:10:51 +0000
+Message-ID: <284288.patch.138f345fdafc@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/a24d9a6a54fbba232db7f654beff8e3150d5f5ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/138f345fdafcf94952f55b0663d678d3fed4c019
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://flask.palletsprojects.com/en/3.0.x/changes/#version-3-0-1
+https://github.com/pallets/quart/blob/0.19.4/CHANGES.rst
 ---
- .../python-modules/flask/default.nix          | 46 +++++++++++++------
- 1 file changed, 33 insertions(+), 13 deletions(-)
+ .../python-modules/quart/default.nix            | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/flask/default.nix b/pkgs/development/python-modules/flask/default.nix
-index 154625f6c52a..083cf33c88fd 100644
---- a/pkgs/development/python-modules/flask/default.nix
-+++ b/pkgs/development/python-modules/flask/default.nix
-@@ -1,18 +1,28 @@
+diff --git a/pkgs/development/python-modules/quart/default.nix b/pkgs/development/python-modules/quart/default.nix
+index 6cf51d6920ff..1effbadf3b67 100644
+--- a/pkgs/development/python-modules/quart/default.nix
++++ b/pkgs/development/python-modules/quart/default.nix
+@@ -1,6 +1,7 @@
  { lib
  , buildPythonPackage
- , fetchPypi
--, asgiref
+ , fetchFromGitHub
 +, pythonOlder
-+
-+# build-system
-+, flit-core
-+
-+# dependencies
+ 
+ # build-system
+ , poetry-core
+@@ -9,6 +10,7 @@
+ , aiofiles
  , blinker
  , click
--, flit-core
++, flask
+ , hypercorn
  , importlib-metadata
  , itsdangerous
- , jinja2
--, python-dotenv
- , werkzeug
-+
-+# optional-dependencies
-+, asgiref
-+, python-dotenv
-+
-+# tests
-+, greenlet
- , pytestCheckHook
--, pythonOlder
--  # used in passthru.tests
-+
-+# reverse dependencies
- , flask-limiter
- , flask-restful
- , flask-restx
-@@ -21,12 +31,12 @@
+@@ -29,14 +31,14 @@
  
  buildPythonPackage rec {
-   pname = "flask";
--  version = "2.3.3";
-+  version = "3.0.1";
+   pname = "quart";
+-  version = "0.18.4";
++  version = "0.19.4";
    format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CcNHqSqn/0qOfzIGeV8w2CZlS684uHPQdEzVccpgnvw=";
-+    hash = "sha256-ZIn1G7Nmbe9vMU4V8Z1QoYaaGa4OjJo2Qf/mbHfUJAM=";
+   src = fetchFromGitHub {
+     owner = "pallets";
+     repo = "quart";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iT/pePUtH1hwNIOG8Y/YbqCVseNXVOKC0nrXfB2RTlQ=";
++    hash = "sha256-EgCZ0AXK2vGxo55BWAcDVv6zNUrWNbAYNnEXEBJk+84=";
    };
  
    nativeBuildInputs = [
-@@ -39,21 +49,31 @@ buildPythonPackage rec {
+@@ -52,15 +54,17 @@ buildPythonPackage rec {
+     aiofiles
+     blinker
+     click
++    flask
+     hypercorn
+-    importlib-metadata
      itsdangerous
      jinja2
+     markupsafe
+     pydata-sphinx-theme
+     python-dotenv
+-    typing-extensions
      werkzeug
--  ] ++ lib.optional (pythonOlder "3.10") importlib-metadata;
 +  ] ++ lib.optionals (pythonOlder "3.10") [
 +    importlib-metadata
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    async = [
-+      asgiref
-+    ];
-+    dotenv = [
-+      python-dotenv
-+    ];
-+  };
++    typing-extensions
+   ];
  
-   nativeCheckInputs = [
+   pythonImportsCheck = [
+@@ -75,11 +79,6 @@ buildPythonPackage rec {
      pytestCheckHook
+   ];
+ 
+-  disabledTestPaths = [
+-    # remove after 0.18.4
+-    "tests/test_signals.py"
 -  ];
-+  ] ++ lib.optionals (pythonOlder "3.11") [
-+    greenlet
-+  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   passthru.tests = {
-     inherit flask-limiter flask-restful flask-restx moto;
-   };
--  passthru.optional-dependencies = {
--    dotenv = [ python-dotenv ];
--    async = [ asgiref ];
--  };
- 
+-
    meta = with lib; {
-+    changelog = "https://flask.palletsprojects.com/en/${versions.majorMinor version}.x/changes/#version-${replaceStrings [ "." ] [ "-" ] version}";
-     homepage = "https://flask.palletsprojects.com/";
-     description = "The Python micro framework for building web applications";
-     longDescription = ''
+     description = "An async Python micro framework for building web applications";
+     homepage = "https://github.com/pallets/quart/";

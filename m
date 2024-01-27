@@ -1,15 +1,57 @@
-From: "devzero" <devzero@users.noreply.github.com>
+From: "Antoine Labarussias" <antoinelabarussias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] Merge pull request #278960 from NixOS/backport-278707-to-release-23.11
-Date: Sat, 27 Jan 2024 22:55:29 +0000
-Message-ID: <284355.patch.207b14c6bd10@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] libfilezilla: 0.41.0 -> 0.45.0
+Date: Sat, 27 Jan 2024 22:55:30 +0000
+Message-ID: <284355.patch.a24fc33efd52@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/207b14c6bd1065255e6ecffcfe0c36a7b54f8e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/a24fc33efd52ea696b815f4c879b00a1cc63bb2b
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 207b14c6bd1065255e6ecffcfe0c36a7b54f8e48 is a merge and has no patch of its own.]
+(cherry picked from commit 56514d05b9922b14bf94e48ae20110494f374ba7)
+---
+ pkgs/development/libraries/libfilezilla/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
+index 3eb9fad6336f..99a3351d56ee 100644
+--- a/pkgs/development/libraries/libfilezilla/default.nix
++++ b/pkgs/development/libraries/libfilezilla/default.nix
+@@ -12,11 +12,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libfilezilla";
+-  version = "0.41.0";
++  version = "0.45.0";
+ 
+   src = fetchurl {
+-    url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-rCodDYKOpgB4fOoefuUNIfDTvZFSzs5hh7ivyQBiKqA=";
++    url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.xz";
++    hash = "sha256-PBRUvBWG0Xd29ix1BdQ6BtOr0uLjVkLMpHf6IvJ9mC8=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+@@ -24,8 +24,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gettext gnutls nettle libxcrypt ]
+     ++ lib.optionals stdenv.isDarwin [ libiconv ApplicationServices ];
+ 
+-  preBuild = lib.optionalString (stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "11") ''
+-    export MACOSX_DEPLOYMENT_TARGET=10.13  # for futimens()
++  preBuild = lib.optionalString (stdenv.isDarwin) ''
++    export MACOSX_DEPLOYMENT_TARGET=11.0
+   '';
+ 
+   enableParallelBuilding = true;
+@@ -35,6 +35,6 @@ stdenv.mkDerivation rec {
+     description = "A modern C++ library, offering some basic functionality to build high-performing, platform-independent programs";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ pSub ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+   };
+ }

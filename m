@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nvidia-x11.legacy_390: fix bug
-Date: Sat, 27 Jan 2024 12:21:33 +0000
-Message-ID: <284212.merged.1706358093@nixpkgs.nixlore.dev>
-In-Reply-To: <284212@nixpkgs.nixlore.dev>
-References: <284212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glib:_2.78.3_=E2=86=92_2.78.4?=
+Date: Sat, 27 Jan 2024 12:22:29 +0000
+Message-ID: <284101.r1847074698@nixpkgs.nixlore.dev>
+In-Reply-To: <284101@nixpkgs.nixlore.dev>
+References: <284101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284212
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284101#pullrequestreview-1847074698
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 663e8ac9af25a92dff7c280d478c615f0c077d8a.
+Approved.
+
+NEWS look trivial
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,53 +1,31 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sat, 27 Jan 2024 18:05:13 +0000
-Message-ID: <270727.c1913278222@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 18:20:11 +0000
+Message-ID: <270727.c1913282862@nixpkgs.nixlore.dev>
 In-Reply-To: <270727@nixpkgs.nixlore.dev>
 References: <270727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1913278222
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1913282862
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get this error when turning on ``systemd.sysuser.enable``
-```console
-unpacking channels...
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-error:
-       … while calling the 'head' builtin
+> > because the generated dump contains duplicates
+> 
+> I don't see any duplicates in the dump. The dump has to explicitly list the directories first if that's what you mean. But that's intended.
 
-         at /nix/store/9s5qs4hni9fj88x79iw6im7amv7ghb76-source/lib/attrsets.nix:960:11:
+Well not literal duplicates but e.g. having both `//X11/xorg.conf.d` and `/X11/xorg.conf.d` appears to cause problems (because they normalize to the same path I think).
 
-          959|         || pred here (elemAt values 1) (head values) then
-          960|           head values
-             |           ^
-          961|         else
+> 
+> I wonder, however, why there are two slashes in front of X11.
+> 
+My guess is that the double slashes come from [here](https://github.com/nikstur/nixpkgs/blob/1f65b34e999760470208af94cd208ea3f9da0c47/nixos/modules/system/etc/build-composefs-dump.py#L61)
 
-       … while evaluating the attribute 'value'
+> Can you share a config that produces this behaviour?
 
-         at /nix/store/9s5qs4hni9fj88x79iw6im7amv7ghb76-source/lib/modules.nix:809:9:
-
-          808|     in warnDeprecation opt //
-          809|       { value = builtins.addErrorContext "while evaluating the option `${showOption loc}':" value;
-             |         ^
-          810|         inherit (res.defsFinal') highestPrio;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: The option `system.activationScripts.users' is defined multiple times while it's expected to be unique.
-
-       Definition values:
-       - In `/nix/store/dhf97ymc733klg6vkjavrfqss7qp5qjr-source/flake.nix':
-           {
-             deps = [
-               "setupSecretsForUsers"
-             ];
-           }
-       - In `/nix/store/9s5qs4hni9fj88x79iw6im7amv7ghb76-source/nixos/modules/config/users-groups.nix': ""
-       Use `lib.mkForce value` or `lib.mkDefault value` to change the priority on any of these definitions.
- ```
+Very far from a minimal repro, but there you go:
+```sh
+git clone --branch repro-270727 https://gitlab.com/xaverdh/my-nixos-config && cd my-nixos-config && nix build .#nixosConfigurations.pegasus.config.system.build.toplevel
+```

@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/44] terraform-providers.newrelic: 3.28.1 -> 3.29.0
-Date: Sat, 27 Jan 2024 05:11:00 +0000
-Message-ID: <284169.patch.696e0d36c1a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/44] terraform-providers.nutanix: 1.9.4 -> 1.9.5
+Date: Sat, 27 Jan 2024 05:11:01 +0000
+Message-ID: <284169.patch.262a4867e83f@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/696e0d36c1a4d11983e6a0fc3eb2f7f4e8613f97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/262a4867e83f471a8d94a390fde71614504d3c05
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index db819113b974..d53f243f5247 100644
+index d53f243f5247..ccd15db0e00f 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -808,13 +808,13 @@
-     "vendorHash": null
+@@ -845,11 +845,11 @@
    },
-   "newrelic": {
--    "hash": "sha256-dRO12NFsZnRxbKBo7B0wK2C5HHBVA0iIdCU+sYzuSqA=",
-+    "hash": "sha256-9oYJTB4GYnLqw7paELFA8MdhLa5C9+aTCbzHOqrX+Io=",
-     "homepage": "https://registry.terraform.io/providers/newrelic/newrelic",
-     "owner": "newrelic",
-     "repo": "terraform-provider-newrelic",
--    "rev": "v3.28.1",
-+    "rev": "v3.29.0",
+   "nutanix": {
+     "deleteVendor": true,
+-    "hash": "sha256-Okjb4MS28gY1UdYA8+qs45VV5QcGabvMn5bc+nhzbt4=",
++    "hash": "sha256-p1VhGSor/uxQYiSb9enAeu6dtLRuXMKk9m2DtPEj6vs=",
+     "homepage": "https://registry.terraform.io/providers/nutanix/nutanix",
+     "owner": "nutanix",
+     "repo": "terraform-provider-nutanix",
+-    "rev": "v1.9.4",
++    "rev": "v1.9.5",
      "spdx": "MPL-2.0",
--    "vendorHash": "sha256-mcw5BfZLmSidhkJz/NonraE77HonthI6WUwRfammM/g="
-+    "vendorHash": "sha256-GwvO9w1WikBseQpGMJXZ4G6E4eyTxrpNWmFWpWGC4Vs="
+     "vendorHash": "sha256-LRIfxQGwG988HE5fftGl6JmBG7tTknvmgpm4Fu1NbWI="
    },
-   "nomad": {
-     "hash": "sha256-MEQK/HF9SNEKehLIUMBm2P0WdR5yISJ8DCpI0fVP/DA=",

@@ -1,50 +1,51 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "Jared Baur" <jaredbaur@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] greetd.wlgreet: add required libraries to runpath
-Date: Sat, 27 Jan 2024 02:51:07 +0000
-Message-ID: <284160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] greetd.wlgreet: add required libraries to runpath
+Date: Sat, 27 Jan 2024 02:51:08 +0000
+Message-ID: <284160.patch.148f60fb5050@nixpkgs.nixlore.dev>
+In-Reply-To: <284160@nixpkgs.nixlore.dev>
+References: <284160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284160/commits/148f60fb5050797ac4dfdcf3477e5019c5eba621
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Wlgreet dynamically loads a few libraries on startup. Without them, the program will crash immediately on startup.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Wlgreet dynamically loads a few libraries on startup. Without them, the
+program will crash immediately on startup.
 ---
+ .../display-managers/greetd/wlgreet.nix             | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284160
-base-commit: ef68542f0f6562e203783b6f1a53f7eb9903c57b
+diff --git a/pkgs/applications/display-managers/greetd/wlgreet.nix b/pkgs/applications/display-managers/greetd/wlgreet.nix
+index 803b61caa8be..1026f3a61e77 100644
+--- a/pkgs/applications/display-managers/greetd/wlgreet.nix
++++ b/pkgs/applications/display-managers/greetd/wlgreet.nix
+@@ -1,6 +1,10 @@
+ { lib
+ , rustPlatform
+ , fetchFromSourcehut
++, autoPatchelfHook
++, gcc-unwrapped
++, wayland
++, libxkbcommon
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -16,6 +20,15 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-1ugExUtrzqyd9dTlBHcc44UrtEfYrfUryuG79IkTv2Y=";
+ 
++  nativeBuildInputs = [ autoPatchelfHook ];
++  buildInputs = [ gcc-unwrapped ];
++
++  runtimeDependencies = map lib.getLib [
++    gcc-unwrapped
++    wayland
++    libxkbcommon
++  ];
++
+   meta = with lib; {
+     description = "Raw wayland greeter for greetd, to be run under sway or similar";
+     mainProgram = "wlgreet";

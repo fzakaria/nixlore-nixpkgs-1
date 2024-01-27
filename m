@@ -1,59 +1,110 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [WIP] cling: update to latest dev revision
-Date: Sat, 27 Jan 2024 04:37:26 +0000
-Message-ID: <284167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cling-ng: WIP update to latest dev revision
+Date: Sat, 27 Jan 2024 04:37:27 +0000
+Message-ID: <284167.patch.40ed2c20b00c@nixpkgs.nixlore.dev>
+In-Reply-To: <284167@nixpkgs.nixlore.dev>
+References: <284167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284167/commits/40ed2c20b00c2bfb8d8d90d4f88fba96cdc94797
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-diff is unreadable against [cling/default.nix](https://github.com/NixOS/nixpkgs/blob/99b67695f563a2b268431d8ab3e5d673642671f8/pkgs/development/interpreters/cling/default.nix) so just created a new package `cling-ng` for now. will migrate to correct place if this actually works.
-
-this is not near working yet -- header files are getting pulled from my system `/usr/include`. not tested on `xeus-cling` either. this uses llvm-16 fork, but perhaps release v1.0 and the llvm-13 is more stable.
-
-build is using latest revision.
-https://github.com/root-project/cling
-and the latest tag
-https://github.com/root-project/llvm-project
-
-- #283989
-- https://github.com/NixOS/nixpkgs/issues/283954
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/cling-ng/package.nix | 85 ++++++++++++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 pkgs/by-name/cl/cling-ng/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284167
-base-commit: 99b67695f563a2b268431d8ab3e5d673642671f8
+diff --git a/pkgs/by-name/cl/cling-ng/package.nix b/pkgs/by-name/cl/cling-ng/package.nix
+new file mode 100644
+index 000000000000..b3d740a460c4
+--- /dev/null
++++ b/pkgs/by-name/cl/cling-ng/package.nix
+@@ -0,0 +1,85 @@
++{ lib
++, stdenv
++, cmake
++, fetchFromGitHub
++, ninja
++, python3
++, ncurses
++, zlib
++}:
++
++let
++  clingRepo = "cling";
++  llvmRepo = "llvm-project";
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cling-ng";
++  version = "1.0-unstable-2024-01-25";
++
++  srcs = let owner = "root-project"; in [
++    (fetchFromGitHub {
++      inherit owner;
++      repo = clingRepo;
++
++      rev = "e5b63c66a608cb5585a9f6a72e3a30bfb116a9bc";
++      hash = "sha256-Z6IWP3BWagT3YGmleebFSPTgZNUIOvVSoMZMQtih0gA=";
++
++      # for v1.0
++      #rev = "refs/tags/v${finalAttrs.version}";
++      #hash = "sha256-Ye8EINzt+dyNvUIRydACXzb/xEPLm0YSkz08Xxw3xp4=";
++
++      name = clingRepo;
++    })
++    (fetchFromGitHub {
++      inherit owner;
++      repo = llvmRepo;
++
++      rev = "refs/tags/cling-llvm16-20240119-01";
++      hash = "sha256-4qpWBodfcLp3rAV4fgjj2dp49dGHMzkKsVgto3tNZgw=";
++
++      # for v1.0
++      #rev = "refs/tags/cling-llvm13-20231016-01";
++      #hash = "sha256-Unw5RzYcVYJsViaM9t+QhuBXzTY/r6qo9TDzwZkFi5c=";
++
++      name = llvmRepo;
++    })
++  ];
++
++  sourceRoot = ".";
++
++  # for when building under nix-shell
++  postUnpack = ''
++    chmod u+w -R .
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    python3
++  ];
++
++  buildInputs = [
++    ncurses
++    zlib
++  ];
++
++  cmakeDir = "../${llvmRepo}/llvm";
++
++  cmakeFlags = [
++    "-DLLVM_BUILD_TOOLS=OFF"
++    "-DLLVM_ENABLE_PROJECTS=clang"
++    "-DLLVM_EXTERNAL_CLING_SOURCE_DIR=../${clingRepo}"
++    "-DLLVM_EXTERNAL_PROJECTS=cling"
++    "-DLLVM_TARGETS_TO_BUILD=host;NVPTX"
++  ];
++
++  meta = with lib; {
++    description = "The Interactive C++ Interpreter";
++    homepage = "https://root.cern/cling/";
++    license = with licenses; [ lgpl21 ncsa ];
++    maintainers = with maintainers; [ thomasjm ];
++    platforms = platforms.unix;
++  };
++})

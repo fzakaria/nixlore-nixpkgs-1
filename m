@@ -1,15 +1,32 @@
-From: "YBeaugnon" <YBeaugnon@users.noreply.github.com>
+From: "muneebusmani" <muneebusmani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.oslo-log: Use a hook to run stestr tests
-Date: Sat, 27 Jan 2024 17:11:12 +0000
-Message-ID: <284113.c1913263159@nixpkgs.nixlore.dev>
-In-Reply-To: <284113@nixpkgs.nixlore.dev>
-References: <284113@nixpkgs.nixlore.dev>
+Subject: Package request: BeautyLine(Garuda)
+Date: Sat, 27 Jan 2024 17:18:51 +0000
+Message-ID: <284303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284113#issuecomment-1913263159
-X-GitHub-Login: YBeaugnon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284303
+X-GitHub-Login: muneebusmani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit convert all the others usages to stestrCheckHook, i also marked python-glanceclient as broken, but i am not sure it should be part of this MR.
+**Project description**
+
+BeautyLine Icon Theme By the Garuda Devs, the original project is unmaintained , but the garuda devs made their own version which combines both candy icons and beauty folders icon themes, it basically has all from various applications to various folders
+
+**Metadata**
+
+* homepage URL:https://gitlab.com/garuda-linux/themes-and-settings/artwork/beautyline
+* source URL:
+* license: GNU GPL v3
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284303

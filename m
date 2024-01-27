@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minify: 2.20.14 -> 2.20.15
-Date: Sat, 27 Jan 2024 08:57:46 +0000
-Message-ID: <284198.patch.68459bd6d0e2@nixpkgs.nixlore.dev>
-In-Reply-To: <284198@nixpkgs.nixlore.dev>
-References: <284198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.napari-npe2: fix the build
+Date: Sat, 27 Jan 2024 08:58:07 +0000
+Message-ID: <284140.c1913082802@nixpkgs.nixlore.dev>
+In-Reply-To: <284140@nixpkgs.nixlore.dev>
+References: <284140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284198/commits/68459bd6d0e2211cb55a488708f984c79d5c2ceb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284140#issuecomment-1913082802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/minify/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 284140` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/minify/default.nix b/pkgs/development/web/minify/default.nix
-index 6f2effcf94f2..f3751517abf9 100644
---- a/pkgs/development/web/minify/default.nix
-+++ b/pkgs/development/web/minify/default.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "minify";
--  version = "2.20.14";
-+  version = "2.20.15";
- 
-   src = fetchFromGitHub {
-     owner = "tdewolff";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/4iIN3L3hARxpa7bQcMBQ8DF6SfqrK+rFgJn/MYoUL8=";
-+    hash = "sha256-/CTQ1Ok9ODueM2cDpDTAnpu5vvvYAAVxqhF+Uu487N4=";
-   };
- 
--  vendorHash = "sha256-iTHUZUmT1LLS8wtPTDaay2Mx+Trv8TUox6PHwYTuY2U=";
-+  vendorHash = "sha256-OrBFQl/IBzMFK3O1C1vsJdRRrq9AP6rs2KUIcyx2IlQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  2 packages failed to build:
+
+- napari (python311Packages.napari)
+- napari.dist (python311Packages.napari.dist)
+
+  2 packages built:
+
+- python311Packages.napari-npe2
+- python311Packages.napari-npe2.dist

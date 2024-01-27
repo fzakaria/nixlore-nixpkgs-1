@@ -1,33 +1,30 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] md4c: 0.4.8 -> 0.5.1
-Date: Sat, 27 Jan 2024 01:30:21 +0000
-Message-ID: <282159.rc1468272567@nixpkgs.nixlore.dev>
-In-Reply-To: <282159.patch.4ced36cf904d@nixpkgs.nixlore.dev>
-References: <282159@nixpkgs.nixlore.dev> <282159.patch.4ced36cf904d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-edit: 0-unstable-2024-01-12 -> 0-unstable-2024-01-19
+Date: Sat, 27 Jan 2024 02:17:37 +0000
+Message-ID: <282064.rc1468280179@nixpkgs.nixlore.dev>
+In-Reply-To: <282064.patch.209b3dd0d8cf@nixpkgs.nixlore.dev>
+References: <282064@nixpkgs.nixlore.dev> <282064.patch.209b3dd0d8cf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282159#discussion_r1468272567
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282064#discussion_r1468280179
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/md4c/package.nix b/pkgs/by-name/md/md4c/package.nix
-> @@ -57,11 +62,11 @@ stdenv.mkDerivation rec {
->          "Unicode"). See more details below.
->        - Permissive license: MD4C is available under the MIT license.
->      '';
-> -    homepage = "https://github.com/mity/md4c";
-> -    license = licenses.mit;
-> -    maintainers = with maintainers; [ AndersonTorres ];
-> +    changelog = "https://raw.githubusercontent.com/mity/md4c/${finalAttrs.src.rev}/CHANGELOG.md";
+> diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+> @@ -54,13 +57,16 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    glib
+> +    gtk3
+>      xorg.libX11
+>      libinput
+> +    libglvnd
+>      fontconfig
+>      freetype
+> +    xorg.libX11
 
-may I ask why raw.githubusercontent ? over github.com ?
-
+```suggestion
 ```
- rg changelog | grep raw.github | wc -l
-26
 
- rg changelog | grep github.com | wc -l
-4866
-```
+Already on line 62.

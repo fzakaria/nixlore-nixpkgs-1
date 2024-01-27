@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.scs: relax floating point precision for linux test
-Date: Sat, 27 Jan 2024 20:05:35 +0000
-Message-ID: <284299.r1847253944@nixpkgs.nixlore.dev>
-In-Reply-To: <284299@nixpkgs.nixlore.dev>
-References: <284299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
+Date: Sat, 27 Jan 2024 20:16:08 +0000
+Message-ID: <284256.r1847258255@nixpkgs.nixlore.dev>
+In-Reply-To: <284256@nixpkgs.nixlore.dev>
+References: <284256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284299#pullrequestreview-1847253944
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256#pullrequestreview-1847258255
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good and legitimate to me. Thanks for working on this! ~~Why is this a draft?~~ Oh I see why.. I think this could be good to go.
+Approved.
+
+Not equipped to test this, but it looks reasonable.
+
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>

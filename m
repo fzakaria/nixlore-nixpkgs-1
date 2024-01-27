@@ -1,15 +1,16 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Sat, 27 Jan 2024 23:00:34 +0000
-Message-ID: <283860.r1847312347@nixpkgs.nixlore.dev>
-In-Reply-To: <283860@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
+Date: Sat, 27 Jan 2024 23:04:00 +0000
+Message-ID: <283956.c1913361154@nixpkgs.nixlore.dev>
+In-Reply-To: <283956@nixpkgs.nixlore.dev>
+References: <283956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#pullrequestreview-1847312347
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956#issuecomment-1913361154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@jonringer done, it is now targetting `master` again and only adds `abseil-cpp_202401`.
+Will do the change of version in another PR targetting `staging`.

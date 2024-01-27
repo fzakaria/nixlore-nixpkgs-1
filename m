@@ -1,51 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Lillecarl" <Lillecarl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failures: python3Packages.{osqp,cvxpy,jaxopt,qutip,scs} after scipy 1.12 update
-Date: Sat, 27 Jan 2024 18:03:49 +0000
-Message-ID: <284308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] browserpass: Copy FF manifest to common location
+Date: Sat, 27 Jan 2024 18:06:09 +0000
+Message-ID: <284309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284308
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284309
+X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Build log
 
-scs is unit tests failing only on linux, osqp unit tests fails on both darwin and linux
+## Description of changes
 
-https://hydra.nixos.org/build/247560486
-https://hydra.nixos.org/build/247673283
+This allows is to link-farm native-messaging hosts easier elsewhere. (home-manager farms "${pkg}/lib/mozilla/native-messaging-hosts" into ~/.mozilla/native-messaging-hosts)
 
-### Additional context
+## Things done
 
-scipy update from 1.11.14 -> scipy 1.12 caused above failures. downgrading scipy back to 1.11.14 and unit tests pass. opened issues:
-
-- https://github.com/osqp/osqp-python/issues/121
-- https://github.com/bodono/scs-python/issues/81
-- https://github.com/cvxpy/cvxpy/issues/2341
-- https://github.com/google/jaxopt/issues/577
-- https://github.com/qutip/qutip/issues/2316
-
-failures on osqp look significant -- large mismatches but apparently is the result of changes to [random matrix generation](https://github.com/osqp/osqp-python/issues/121#issuecomment-1925563879)
-
-fixes:
-- https://github.com/bodono/scs-python/pull/82
-- https://github.com/cvxpy/cvxpy/pull/2343
-
-nixpkgs updates:
-- https://github.com/NixOS/nixpkgs/pull/284299
-- https://github.com/NixOS/nixpkgs/pull/286237
-
-### Notify maintainers
-@FRidh @doronbehar @drewrisinger
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/284308
+GitHub: https://github.com/NixOS/nixpkgs/pull/284309
+base-commit: 1dd556946e643fd22781f3480a33074fcdda97eb

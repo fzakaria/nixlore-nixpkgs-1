@@ -1,58 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python311Packages.huum: 0.7.9 -> 0.7.10
-Date: Sat, 27 Jan 2024 16:12:09 +0000
-Message-ID: <284288.patch.c3c774f739d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] yubioath-flutter: fix double wrapping
+Date: Sat, 27 Jan 2024 16:12:10 +0000
+Message-ID: <284288.patch.deaea6d218e0@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/c3c774f739d6e64ccac7ddfda6d06913dbce10b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/deaea6d218e0be563c5cdb762b5dd3b1ffaee8e8
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frwickst/pyhuum/compare/refs/tags/0.7.9...0.7.10
-
-Changelog: https://github.com/frwickst/pyhuum/releases/tag/0.7.10
 ---
- pkgs/development/python-modules/huum/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/yubioath-flutter/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huum/default.nix b/pkgs/development/python-modules/huum/default.nix
-index 72f65940a5e3..42a44a04a9eb 100644
---- a/pkgs/development/python-modules/huum/default.nix
-+++ b/pkgs/development/python-modules/huum/default.nix
-@@ -4,7 +4,6 @@
- , fetchFromGitHub
- , mashumaro
- , poetry-core
--, pydantic
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-@@ -12,7 +11,7 @@
+diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
+index e3acf6030680..b5158920b601 100644
+--- a/pkgs/applications/misc/yubioath-flutter/default.nix
++++ b/pkgs/applications/misc/yubioath-flutter/default.nix
+@@ -60,16 +60,17 @@ flutter.buildFlutterApplication rec {
+     # Symlink binary.
+     ln -sf "$out/app/authenticator" "$out/bin/yubioath-flutter"
  
- buildPythonPackage rec {
-   pname = "huum";
--  version = "0.7.9";
-+  version = "0.7.10";
-   pyproject = true;
+-    # Needed for QR scanning to work.
+-    wrapProgram "$out/bin/yubioath-flutter" \
+-      --prefix PATH : ${lib.makeBinPath [ gnome.gnome-screenshot ]}
+-
+     # Set the correct path to the binary in desktop file.
+     substituteInPlace "$out/share/applications/com.yubico.authenticator.desktop" \
+       --replace "@EXEC_PATH/authenticator" "$out/bin/yubioath-flutter" \
+       --replace "@EXEC_PATH/linux_support/com.yubico.yubioath.png" "$out/share/icons/com.yubico.yubioath.png"
+   '';
  
-   disabled = pythonOlder "3.11";
-@@ -21,7 +20,7 @@ buildPythonPackage rec {
-     owner = "frwickst";
-     repo = "pyhuum";
-     rev = "refs/tags/${version}";
--    hash = "sha256-wIroT1eMO9VXsPWQkpSBEVN/nR4pg2/Eo4ms81qMaew=";
-+    hash = "sha256-INW6d/Zc5UZZOgN6wW+Xbm/wH1K/V6bviu3mID1R+BY=";
-   };
- 
++  # Needed for QR scanning to work
++  extraWrapProgramArgs = ''
++    --prefix PATH : ${lib.makeBinPath [ gnome.gnome-screenshot ]}
++  '';
++
    nativeBuildInputs = [
-@@ -48,6 +47,5 @@ buildPythonPackage rec {
-     changelog = "https://github.com/frwickst/pyhuum/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
--    broken = versionAtLeast pydantic.version "2";
-   };
- }
+     makeWrapper
+     removeReferencesTo

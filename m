@@ -1,43 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] telegram-desktop: 4.14.3 -> 4.14.4
-Date: Sat, 27 Jan 2024 22:56:24 +0000
-Message-ID: <284355.patch.5f7709dae3ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] cbfmt: fix compilation with new clang
+Date: Sat, 27 Jan 2024 22:56:25 +0000
+Message-ID: <284355.patch.1dea6961d49e@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/5f7709dae3cac47fecaf6d5ebd84293a433799b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/1dea6961d49ef773219e65ea461879ce40bc979b
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v4.14.3...v4.14.4
-
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v4.14.4
-(cherry picked from commit e06ec9d7518683c2d4cef2a4064e33d8dd5ec517)
+(cherry picked from commit 2e38d63c37fb54be625f66fd9e206ee3f91200f8)
 ---
- .../instant-messengers/telegram/telegram-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/cbfmt/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-index 748ecb560fe6..b8a4fb697df1 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-@@ -64,14 +64,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "telegram-desktop";
--  version = "4.14.3";
-+  version = "4.14.4";
+diff --git a/pkgs/development/tools/cbfmt/default.nix b/pkgs/development/tools/cbfmt/default.nix
+index 09471b76ef52..17340d7a7a76 100644
+--- a/pkgs/development/tools/cbfmt/default.nix
++++ b/pkgs/development/tools/cbfmt/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, rustPlatform, fetchFromGitHub, testers, cbfmt }:
++{ lib, rustPlatform, fetchFromGitHub, stdenv, testers, cbfmt }:
  
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-xFbS8nhtWzIu+b/Hlnvtp925cf8UuBDywNnq5spMQ5Q=";
-+    hash = "sha256-kApiPJN9hdOv9WLRiqIO94Pd3Stuv+wrV4RM6x8Ak9M=";
+ rustPlatform.buildRustPackage rec {
+   pname = "cbfmt";
+@@ -13,6 +13,9 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-6oZCpjQ8t/QLFhEtF7td8KGI/kFE04pg7OELutsrJKo=";
+ 
++  # Work around https://github.com/NixOS/nixpkgs/issues/166205.
++  env = lib.optionalAttrs stdenv.cc.isClang { NIX_LDFLAGS = "-l${stdenv.cc.libcxx.cxxabi.libName}"; };
++
+   passthru.tests.version = testers.testVersion {
+     package = cbfmt;
    };
- 
-   patches = [

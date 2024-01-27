@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] bashmount: set meta.mainProgram
-Date: Sat, 27 Jan 2024 16:29:26 +0000
-Message-ID: <284292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashmount: set meta.mainProgram
+Date: Sat, 27 Jan 2024 16:29:27 +0000
+Message-ID: <284264.c1913248933@nixpkgs.nixlore.dev>
+In-Reply-To: <284264@nixpkgs.nixlore.dev>
+References: <284264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284264#issuecomment-1913248933
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #284264.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284292
-base-commit: 391efe8b2fbfe8243294b148382506e453a10f25
+Successfully created backport PR for `release-23.11`:
+- #284292

@@ -1,32 +1,52 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Tom Siewert" <tom@siewert.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] ocamlPackages.torch: use libtorch-bin 2.0
-Date: Sat, 27 Jan 2024 22:56:19 +0000
-Message-ID: <284355.patch.cc2f101c016d@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] nixos/gitlab: Add CI database connection for >=15.9
+Date: Sat, 27 Jan 2024 22:56:20 +0000
+Message-ID: <284355.patch.9f9b8ec1d996@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/cc2f101c016d42b728a9cb8244215a5d2d98f6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/9f9b8ec1d996841ba442db6e5f324dad0f3a6c6c
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6991c7f8f99af52ce075aace520f97816e11b8f)
----
- pkgs/top-level/ocaml-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Starting with GitLab 15.9, single connections were deprecated [1] and
+will be removed in GitLab 17.0.
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 7c1dc7b9a1bd..24d64c2f4ba7 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1755,7 +1755,7 @@ let
-     topkg = callPackage ../development/ocaml-modules/topkg { };
+[1] https://docs.gitlab.com/ee/update/deprecations.html#single-database-connection-is-deprecated
+
+(cherry picked from commit 41ca9c14a2f1204c9d3e062d15ab96fcd43bd87c)
+---
+ nixos/modules/services/misc/gitlab.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index b399ccc38f58..32c3c858433c 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -27,7 +27,13 @@ let
+       encoding = "utf8";
+       pool = cfg.databasePool;
+     } // cfg.extraDatabaseConfig;
+-  in if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.0" then {
++  in if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.9" then {
++    production.main = val;
++    # Starting with GitLab 15.9, single connections were deprecated and will be
++    # removed in GitLab 17.0. The CI connection however requires database_tasks set
++    # to false.
++    production.ci = val // { database_tasks = false; };
++  } else if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.0" then {
+     production.main = val;
+   } else {
+     production = val;
+@@ -1372,7 +1378,7 @@ in {
+                 fi
  
-     torch = callPackage ../development/ocaml-modules/torch {
--      inherit (pkgs.python3Packages) torch;
-+      torch = pkgs.libtorch-bin;
-     };
- 
-     trace = callPackage ../development/ocaml-modules/trace { };
+                 jq <${pkgs.writeText "database.yml" (builtins.toJSON databaseConfig)} \
+-                   '.${if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.0" then "production.main" else "production"}.password = $ENV.db_password' \
++                   '.${if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.0" then "production.main" else "production"}.password = $ENV.db_password ${if lib.versionAtLeast (lib.getVersion cfg.packages.gitlab) "15.9" then "| .production.ci.password = $ENV.db_password | .production.main as $main | del(.production.main) | .production |= {main: $main} + ." else ""}' \
+                    >'${cfg.statePath}/config/database.yml'
+               ''
+               else ''

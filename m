@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/44] terraform-providers.archive: 2.4.1 -> 2.4.2
-Date: Sat, 27 Jan 2024 05:10:38 +0000
-Message-ID: <284169.patch.366b818df045@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/44] terraform-providers.artifactory: 10.0.2 -> 10.1.2
+Date: Sat, 27 Jan 2024 05:10:39 +0000
+Message-ID: <284169.patch.febfdb3ee7f5@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/366b818df04599681077c42201a0aa1be6ade086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/febfdb3ee7f5451670864b1dd5d26a4655aa3514
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1eb31933c947..d5f4d6fbe314 100644
+index d5f4d6fbe314..af38230328ce 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -64,13 +64,13 @@
-     "vendorHash": "sha256-OAd8SeTqTrH0kMoM2LsK3vM2PI23b3gl57FaJYM9hM0="
+@@ -82,13 +82,13 @@
+     "vendorHash": "sha256-q9PO9tMbaXTs3nBLElwU05GcDZMZqNmLVVGDmiSRSfo="
    },
-   "archive": {
--    "hash": "sha256-uoHuh4LTbF27ns4oBRfmR7f/NvFd7j0NNmFWywl5x7U=",
-+    "hash": "sha256-jkqbj7NGrTQeMQcg52JVurV3ce8iosxAJjBGdoQ3PLY=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/archive",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-archive",
--    "rev": "v2.4.1",
-+    "rev": "v2.4.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-F3bCFX57QTw5h/pnPB6pIrszXYqbwe0kzStOpmPgzHM="
-+    "vendorHash": "sha256-buKYDNVCIcSDLCrCL4ZAKNQ7HqkH3+/7RHjyyR4dLmU="
+   "artifactory": {
+-    "hash": "sha256-6WtnjsXzGZAIilm3N52G07o7eU9UQ6LXWqd7sDcV2Bg=",
++    "hash": "sha256-hcdd762uNBYJx2KL4kouR8qWuSZBtGO2egUwaWufOMg=",
+     "homepage": "https://registry.terraform.io/providers/jfrog/artifactory",
+     "owner": "jfrog",
+     "repo": "terraform-provider-artifactory",
+-    "rev": "v10.0.2",
++    "rev": "v10.1.2",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-iYm8xaHDWqjq8ui5bsSMMKNRE0/KBkOkzmImOQwMA7w="
++    "vendorHash": "sha256-J/+OcqRtcHaqoDkrWIDpPlBHQ/UWupwchA1aeSoHSh4="
    },
-   "argocd": {
-     "hash": "sha256-nJrXbeI/07LlKngEkAnqPG6CiOLFTFugmZMVl2FEvIo=",
+   "auth0": {
+     "hash": "sha256-z40zGGgKtru83KbmhK5kQhbHdXjCQ7q5G0eAfvqfa4A=",

@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/44] terraform-providers.baiducloud: 1.19.26 -> 1.19.31
-Date: Sat, 27 Jan 2024 05:11:17 +0000
-Message-ID: <284169.patch.72effc2c35e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/44] terraform-providers.cloudfoundry: 0.51.3 -> 0.52.0
+Date: Sat, 27 Jan 2024 05:11:18 +0000
+Message-ID: <284169.patch.f6fbc31a4338@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/72effc2c35e14833132a1c4cd28b9ed5fe25cf5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/f6fbc31a43382b7f26bcde682b69efb0ff0b1e11
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e0156db4ca61..7fe60219d284 100644
+index 7fe60219d284..67add3187d08 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -154,13 +154,14 @@
-     "vendorHash": null
+@@ -236,13 +236,14 @@
+     "vendorHash": "sha256-F+6bk+Lc0ziRJ/LBhrb5bS8oMN9zT7WqzPZKVUReNU4="
    },
-   "baiducloud": {
--    "hash": "sha256-YZC3Z9F2SvnUS7yN4blmXy9g4mRr0zPQ9G/yoKa/91g=",
-+    "deleteVendor": true,
-+    "hash": "sha256-+/QLVhVzT80IYwoXvRoxHok3PAw+ZPQhH+b5YARFFLU=",
-     "homepage": "https://registry.terraform.io/providers/baidubce/baiducloud",
-     "owner": "baidubce",
-     "repo": "terraform-provider-baiducloud",
--    "rev": "v1.19.26",
-+    "rev": "v1.19.31",
+   "cloudfoundry": {
+-    "hash": "sha256-yEqsdgTSlwppt6ILRZQ6Epyh5WVN6Il3xsBOa/NfIdo=",
++    "hash": "sha256-1nYncJLVU/f9WD6Quh9IieIXgixPzbPk4zbtI1zmf9g=",
+     "homepage": "https://registry.terraform.io/providers/cloudfoundry-community/cloudfoundry",
+     "owner": "cloudfoundry-community",
++    "proxyVendor": true,
+     "repo": "terraform-provider-cloudfoundry",
+-    "rev": "v0.51.3",
++    "rev": "v0.52.0",
      "spdx": "MPL-2.0",
--    "vendorHash": null
-+    "vendorHash": "sha256-7FA5bhb22C/OUhcHrcZK2D4esj+su/HLB7pTyX7ot44="
+-    "vendorHash": "sha256-0hq4dR1KqnE2IXMwif2/NVKQKRO/QplW/A6sB4pJ+FM="
++    "vendorHash": "sha256-g1T6kH8Rv9bpvb6Q3YHCseEi1ayydJIxlplH3k12s8c="
    },
-   "bigip": {
-     "hash": "sha256-itRFSpaso9AJpjsXNpVxUgoG13Ys7dSuG5XCcuCkuMk=",
+   "cloudinit": {
+     "hash": "sha256-etZeCGtYhO0szRGxnj1c3/WOelxScWiHEA9w1Jb7bEE=",

@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acuteaura" <acuteaura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipe: 0.21.3 -> 0.21.4
-Date: Sat, 27 Jan 2024 09:30:04 +0000
-Message-ID: <284204.patch.1bcc7a100834@nixpkgs.nixlore.dev>
-In-Reply-To: <284204@nixpkgs.nixlore.dev>
-References: <284204@nixpkgs.nixlore.dev>
+Subject: NetworkManager not started after boot despite "enabled, preset enabled"
+Date: Sat, 27 Jan 2024 09:39:00 +0000
+Message-ID: <284205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284204/commits/1bcc7a10083479af313bed8eee5bf407a3a2ad99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284205
+X-GitHub-Login: acuteaura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/steampipe/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/steampipe/default.nix b/pkgs/tools/misc/steampipe/default.nix
-index ddfc8b7f11f7..9fb79497ed8b 100644
---- a/pkgs/tools/misc/steampipe/default.nix
-+++ b/pkgs/tools/misc/steampipe/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "steampipe";
--  version = "0.21.3";
-+  version = "0.21.4";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe";
-     rev = "v${version}";
--    hash = "sha256-Qbg6f8fIupAEiiT7gDRQCs3pe1lw+tO5va5PpwgATfk=";
-+    hash = "sha256-cO6LlcCUn+Fovuqh82Ttymf8kFyBMCHOZrcZWvtBsKo=";
-   };
- 
-   vendorHash = "sha256-XwFBXQw6OfxIQWYidTj+TLn0TrVTrfVry6MgiQWIoV4=";
+NetworkManager is no longer started on boot when tracking unstable; works fine when downgrading to 23.11.
+
+Starting via `systemctl start NetworkManager` works without issues.
+
+### Expected behavior
+
+NetworkManager is started when signing in.
+
+### Additional context
+
+```
+○ NetworkManager.service - Network Manager
+     Loaded: loaded (/etc/systemd/system/NetworkManager.service; enabled; preset: enabled)
+    Drop-In: /nix/store/zwfhh77pyp5msnffnipyypyxhk6b0px6-system-units/NetworkManager.service.d
+             └─NetworkManager-ovs.conf, overrides.conf
+     Active: inactive (dead)
+       Docs: man:NetworkManager(8)
+```
+
+### Metadata
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.74, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284205

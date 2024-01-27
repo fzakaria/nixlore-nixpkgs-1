@@ -1,15 +1,15 @@
-From: "twz123" <twz123@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yx: patch glibc out of bounds read
-Date: Sat, 27 Jan 2024 22:00:22 +0000
-Message-ID: <282599.closed.1706392822@nixpkgs.nixlore.dev>
-In-Reply-To: <282599@nixpkgs.nixlore.dev>
-References: <282599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.50.2 -> 0.51.0
+Date: Sat, 27 Jan 2024 22:43:01 +0000
+Message-ID: <282735.c1913356608@nixpkgs.nixlore.dev>
+In-Reply-To: <282735@nixpkgs.nixlore.dev>
+References: <282735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282599
-X-GitHub-Login: twz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282735#issuecomment-1913356608
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+cc @mweinelt

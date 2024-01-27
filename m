@@ -1,15 +1,19 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_ocamlPackages.ppxlib_0.30.0_=E2=86=92_0.31.?= =?utf-8?q?0?=
-Date: Sat, 27 Jan 2024 08:37:52 +0000
-Message-ID: <283987.closed.1706344672@nixpkgs.nixlore.dev>
-In-Reply-To: <283987@nixpkgs.nixlore.dev>
-References: <283987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grip-search: fix build with GCC 13
+Date: Sat, 27 Jan 2024 09:38:16 +0000
+Message-ID: <283782.r1847043407@nixpkgs.nixlore.dev>
+In-Reply-To: <283782@nixpkgs.nixlore.dev>
+References: <283782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283987
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283782#pullrequestreview-1847043407
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+LGTM
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>

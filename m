@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: 0.32.0 -> 0.32.1
-Date: Sat, 27 Jan 2024 21:34:26 +0000
-Message-ID: <284014.merged.1706391266@nixpkgs.nixlore.dev>
-In-Reply-To: <284014@nixpkgs.nixlore.dev>
-References: <284014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Sat, 27 Jan 2024 22:50:16 +0000
+Message-ID: <283860.rc1468674399@nixpkgs.nixlore.dev>
+In-Reply-To: <283860.rc1468591372@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev> <283860.rc1468591372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284014
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1468674399
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b73b4b2465f9591802382758ad3567202bdaac2.
+> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "moneydance";
+> +  version = "2023.3_5064";
+> +
+> +  src = fetchurl {
+> +    url = "https://infinitekind.com/stabledl/${finalAttrs.version}/moneydance-linux.tar.gz";
+> +    hash = "sha256-liU47bTKGBhDCnEQaKA0rUNPmBYH/zMJ7FOhmt5hQ14=";
+> +  };
+
+Awesome

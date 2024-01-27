@@ -1,53 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] golink: init at 0-unstable-2024-01-26
-Date: Sat, 27 Jan 2024 11:55:40 +0000
-Message-ID: <284228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golink: init at unstable-2024-01-26
+Date: Sat, 27 Jan 2024 11:55:41 +0000
+Message-ID: <284228.patch.011f72c152ed@nixpkgs.nixlore.dev>
+In-Reply-To: <284228@nixpkgs.nixlore.dev>
+References: <284228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284228/commits/011f72c152ed30511831f325a9bffa199626e960
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 A private shortlink service for tailnets
 
 https://github.com/tailscale/golink
-
-It will probably be required to keep this closer to the `tailscale` eco-system in Nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/golink/package.nix | 32 ++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/go/golink/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284228
-base-commit: 2f9a61cad7a0ce159a2166f97393be78890e1654
+diff --git a/pkgs/by-name/go/golink/package.nix b/pkgs/by-name/go/golink/package.nix
+new file mode 100644
+index 000000000000..d71e3df66339
+--- /dev/null
++++ b/pkgs/by-name/go/golink/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "golink";
++  version = "0-unstable-2024-01-26";
++
++  src = fetchFromGitHub {
++    owner = "tailscale";
++    repo = "golink";
++    # https://github.com/tailscale/golink/issues/104
++    rev = "d9de913fb174ec2569a15b6e2dbe5cb6e4a0a853";
++    hash = "sha256-w6jRbajEQkOrBqxDnQreSmSB5DNL9flWjloShiIBM+M=";
++  };
++
++  vendorHash = "sha256-R/o3csZC/M9nm0k5STL7AhbG5J4LtdxqKaVjM/9ggW8=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "A private shortlink service for tailnets";
++    homepage = "https://github.com/tailscale/golink";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "golink";
++  };
++}

@@ -1,51 +1,90 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "Felix Albrigtsen" <felix@albrigtsen.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] snicat: init at 0.0.1
-Date: Sat, 27 Jan 2024 08:50:30 +0000
-Message-ID: <284197@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] snicat: init at 0.0.1
+Date: Sat, 27 Jan 2024 08:50:31 +0000
+Message-ID: <284197.patch.760c8880b5a7@nixpkgs.nixlore.dev>
+In-Reply-To: <284197@nixpkgs.nixlore.dev>
+References: <284197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284197/commits/760c8880b5a78441d5b49409aecb4d139981a80f
 X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-Added snicat(`sc`), the TLS/SNI aware netcat, which is useful for general service debugging and CTF challenges, as an alternative to `openssl s_client`.
-There was no lock file or go.mod, so I added `./deps.nix` that includes the only dependency at the currently latest release rev.
-The binary is renamed to match the documentation.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snicat/deps.nix    | 12 ++++++++
+ pkgs/by-name/sn/snicat/package.nix | 45 ++++++++++++++++++++++++++++++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/sn/snicat/deps.nix
+ create mode 100644 pkgs/by-name/sn/snicat/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284197
-base-commit: ce5a6076f08cd758cc57c3df5aa6b89556efa84e
+diff --git a/pkgs/by-name/sn/snicat/deps.nix b/pkgs/by-name/sn/snicat/deps.nix
+new file mode 100644
+index 000000000000..dca575f88344
+--- /dev/null
++++ b/pkgs/by-name/sn/snicat/deps.nix
+@@ -0,0 +1,12 @@
++[
++  {
++    goPackagePath = "github.com/therootcompany/sclient";
++    fetch = {
++      type = "FromGitHub";
++      owner = "therootcompany";
++      repo = "sclient";
++      rev = "v1.5.0";
++      sha256 = "sha256-NAFTOx2sm92K+d746Z5UpB1HGsJI6cJgmh+YTyVkJ0w=";
++    };
++  }
++]
+diff --git a/pkgs/by-name/sn/snicat/package.nix b/pkgs/by-name/sn/snicat/package.nix
+new file mode 100644
+index 000000000000..e7e9e6f3ab53
+--- /dev/null
++++ b/pkgs/by-name/sn/snicat/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, buildGoPackage
++, fetchFromGitHub
++}:
++buildGoPackage rec {
++  pname = "snicat";
++  version = "0.0.1";
++
++  src = fetchFromGitHub {
++    owner = "CTFd";
++    repo = "snicat";
++    rev = version;
++    hash = "sha256-fFlTBOz127le2Y7F9KKhbcldcyFEpAU5QiJ4VCAPs9Y=";
++  };
++
++  patchPhase = ''
++    runHook prePatch
++
++    substituteInPlace snicat.go \
++      --replace-warn "v0.0.0" "v${version}"
++
++    runHook postPatch
++  '';
++
++  goPackagePath = "github.com/CTFd/snicat";
++
++  goDeps = ./deps.nix;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm555 go/bin/snicat $out/bin/sc
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "TLS & SNI aware netcat";
++    homepage = "https://github.com/CTFd/snicat";
++    license = licenses.asl20;
++    mainProgram = "sc";
++    maintainers = with maintainers; [ felixalbrigtsen ];
++  };
++}

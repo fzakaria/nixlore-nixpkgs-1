@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsct: 2.1 -> 2.2
-Date: Sat, 27 Jan 2024 09:45:35 +0000
-Message-ID: <284128.merged.1706348735@nixpkgs.nixlore.dev>
-In-Reply-To: <284128@nixpkgs.nixlore.dev>
-References: <284128@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager not started after boot despite "enabled, preset enabled"
+Date: Sat, 27 Jan 2024 09:51:24 +0000
+Message-ID: <284205.c1913099132@nixpkgs.nixlore.dev>
+In-Reply-To: <284205@nixpkgs.nixlore.dev>
+References: <284205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284128
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284205#issuecomment-1913099132
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee3ad915fba695d4bc68552c7685d2cf75aac81a.
+related to #283717?

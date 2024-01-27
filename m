@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cringify: 0.1.1 -> 0.2.0
-Date: Sat, 27 Jan 2024 12:02:31 +0000
-Message-ID: <284038.c1913134791@nixpkgs.nixlore.dev>
-In-Reply-To: <284038@nixpkgs.nixlore.dev>
-References: <284038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs-replicate: 3.2.3 -> 3.2.4
+Date: Sat, 27 Jan 2024 12:54:15 +0000
+Message-ID: <284021.r1847078275@nixpkgs.nixlore.dev>
+In-Reply-To: <284021@nixpkgs.nixlore.dev>
+References: <284021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284038#issuecomment-1913134791
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284021#pullrequestreview-1847078275
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cringify
+Reviewed-by: alunduil <alunduil@users.noreply.github.com>

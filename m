@@ -1,27 +1,17 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Sat, 27 Jan 2024 03:53:37 +0000
-Message-ID: <283874.rc1468305920@nixpkgs.nixlore.dev>
-In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cling, xeus-cling: vendor llvm
+Date: Sat, 27 Jan 2024 03:55:28 +0000
+Message-ID: <283989.c1912962836@nixpkgs.nixlore.dev>
+In-Reply-To: <283989@nixpkgs.nixlore.dev>
+References: <283989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468305920
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283989#issuecomment-1912962836
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
-> [...]
-> -  installPhase = ''
-> +  installPhase = if stdenv.isDarwin then ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/Applications/"
-> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
-> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
-> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
+> using the latest cling rev on main and the the latest cling-llvm16 from the llvm fork will build in the above derivation and hello world works.
 
-Oh, shoot! I didn't even notice, thank you.
+Oh, great! Would you like to create a PR? I'll close mine in favour of yours.

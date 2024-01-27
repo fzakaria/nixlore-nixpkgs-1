@@ -1,38 +1,44 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] keycloak: 23.0.3 -> 23.0.4
-Date: Sat, 27 Jan 2024 22:56:38 +0000
-Message-ID: <284355.patch.e65478e0ba94@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/kubo: increase maximum UDP send buffer size
+Date: Sat, 27 Jan 2024 22:56:39 +0000
+Message-ID: <284355.patch.a61f36819752@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/e65478e0ba94ab474b4d7902d276e2cb1954432d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/a61f368197526d71e3e92755cd016deff000627b
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/keycloak/keycloak/compare/None...23.0.4
-(cherry picked from commit 3f544f646c425f9ca950590e7b26641873f11c09)
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In addition to increasing the maximum UDP receive buffer size in the Linux kernel, it is now recommended to do the same for the send buffer size.
+This is documented in https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes.
+The change to the documentation was made in June: https://github.com/quic-go/quic-go/wiki/UDP-Receive-Buffer-Size/_compare/5b5e58d2897751221fe7c42c28ddf4230462a60a.
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 14c38c848f25..646d2d83ed1c 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
-   '';
- in stdenv.mkDerivation rec {
-   pname = "keycloak";
--  version = "23.0.3";
-+  version = "23.0.4";
+Without this change, the Kubo daemon will output this warning:
+```
+failed to sufficiently increase send buffer size (was: 208 kiB, wanted: 2048 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+```
+This can be seen while running the NixOS tests.
+
+(cherry picked from commit b2f8b846f2f3462c61c74adb9233bbee397d815d)
+---
+ nixos/modules/services/network-filesystems/kubo.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
+index b6a81fedcfba..c19b0b5b29aa 100644
+--- a/nixos/modules/services/network-filesystems/kubo.nix
++++ b/nixos/modules/services/network-filesystems/kubo.nix
+@@ -287,8 +287,9 @@ in
+     environment.systemPackages = [ cfg.package ];
+     environment.variables.IPFS_PATH = fakeKuboRepo;
  
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    hash = "sha256-5K8+pfn1zoXzBWJevZBx+9kZmefs1AvPoshOKP/dkNY=";
-+    hash = "sha256-qvgYH/e+V++Tk39sgELTiUqyoEbBuUoCRNaCiM8ZuoA=";
-   };
+-    # https://github.com/lucas-clemente/quic-go/wiki/UDP-Receive-Buffer-Size
++    # https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes
+     boot.kernel.sysctl."net.core.rmem_max" = mkDefault 2500000;
++    boot.kernel.sysctl."net.core.wmem_max" = mkDefault 2500000;
  
-   nativeBuildInputs = [ makeWrapper jre ];
+     programs.fuse = mkIf cfg.autoMount {
+       userAllowOther = true;

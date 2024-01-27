@@ -1,27 +1,32 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doge: 3.6.0 -> 3.7.0
-Date: Sat, 27 Jan 2024 03:32:51 +0000
-Message-ID: <284141.rc1468296982@nixpkgs.nixlore.dev>
-In-Reply-To: <284141.rc1468274077@nixpkgs.nixlore.dev>
-References: <284141@nixpkgs.nixlore.dev> <284141.rc1468274077@nixpkgs.nixlore.dev>
+Subject: Package request: golink
+Date: Sat, 27 Jan 2024 03:43:42 +0000
+Message-ID: <284163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284141#discussion_r1468296982
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284163
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/do/doge/package.nix b/pkgs/by-name/do/doge/package.nix
-> @@ -6,22 +6,18 @@
-> [...]
-> -    # https://github.com/Olivia5k/doge/pull/66, adds a small doge
-> -    (fetchpatch {
-> -      url = "https://github.com/Olivia5k/doge/commit/14e3ccc0a3f1e91862492e20a34d008768a34039.patch";
-> -      hash = "sha256-3F+7F9RuoiVWoN+69T7tM871AXX1IQbHqFxD+S3TjxQ=";
-> -    })
-> -  ];
-> +  pyproject = true;
-> +  propagatedNativeBuildInputs = [python3Packages.setuptools];
+**Project description**
 
-nevermind it works with `nativeBuildInputs`
+> golink is a private shortlink service for your [tailnet](https://tailscale.com/kb/1136/tailnet/). It lets you create short, memorable links for the websites you and your team use most.
+
+**Metadata**
+
+* homepage URL: https://github.com/tailscale/golink
+* source URL: https://github.com/tailscale/golink
+* license: bsd3
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284163

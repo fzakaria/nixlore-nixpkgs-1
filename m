@@ -1,15 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] sweet-folders: init at unstable-2023-03-18
-Date: Sat, 27 Jan 2024 04:57:24 +0000
-Message-ID: <281867.c1912993123@nixpkgs.nixlore.dev>
-In-Reply-To: <281867@nixpkgs.nixlore.dev>
-References: <281867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Sat, 27 Jan 2024 09:20:23 +0000
+Message-ID: <281805.c1913090380@nixpkgs.nixlore.dev>
+In-Reply-To: <281805@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281867#issuecomment-1912993123
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#issuecomment-1913090380
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 can you give a look to this for merging?
+> This wraps dopewars so that it looks for the scoreboard file in ~/.local/share rather than the default /usr/share
+
+Thank you! :1st_place_medal:

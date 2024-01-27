@@ -1,19 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "spacefault" <spacefault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-x11.legacy_390: fix bug
-Date: Fri, 26 Jan 2024 22:59:51 +0000
-Message-ID: <277694.c1912804603@nixpkgs.nixlore.dev>
-In-Reply-To: <277694@nixpkgs.nixlore.dev>
-References: <277694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxmux: 0.1.1 -> 0.2.1
+Date: Sat, 27 Jan 2024 00:11:36 +0000
+Message-ID: <277968.r1846749923@nixpkgs.nixlore.dev>
+In-Reply-To: <277968@nixpkgs.nixlore.dev>
+References: <277968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277694#issuecomment-1912804603
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277968#pullrequestreview-1846749923
+X-GitHub-Login: spacefault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TheBrainScrambler automated way failed, you can follow instructions from github-actions bot
+Approved.
 
-there is also https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests
+Result of `nixpkgs-review pr 277968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-feel free to ping me
+  1 package built:
+
+- tuxmux
+
+Reviewed-by: spacefault <spacefault@users.noreply.github.com>

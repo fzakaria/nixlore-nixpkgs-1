@@ -1,39 +1,36 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/44] terraform-providers.doppler: 1.3.0 -> 1.4.0
-Date: Sat, 27 Jan 2024 05:10:49 +0000
-Message-ID: <284169.patch.f20c2b907772@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/44] terraform-providers.exoscale: 0.54.1 -> 0.55.0
+Date: Sat, 27 Jan 2024 05:10:50 +0000
+Message-ID: <284169.patch.6bffd0d120d2@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/f20c2b9077722177a1183b3f078a35d1f0fe4c1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/6bffd0d120d2ea7a4f29c5e2e21ecf57c492f531
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 167677ba190b..fee894d0a9a2 100644
+index fee894d0a9a2..0b0f13a678fe 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -363,13 +363,13 @@
-     "vendorHash": "sha256-XxltOTtCgmJ9wZX8Yw39HkwVVZb58kZjAH7jfKPhjKM="
+@@ -390,11 +390,11 @@
+     "vendorHash": "sha256-c40HqNBU0dXsidddgXuke8cSo/frAUKlxWMbsimiYMc="
    },
-   "doppler": {
--    "hash": "sha256-zebkytKTBZ1WRS8oSdW/5B7McnL5GBClN79igdjcMvs=",
-+    "hash": "sha256-YOJbeMFwEF+r4vOdKM5txdqPeYV1/8N/DKwlMjQiT6w=",
-     "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
-     "owner": "DopplerHQ",
-     "repo": "terraform-provider-doppler",
--    "rev": "v1.3.0",
-+    "rev": "v1.4.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-Z5GKIty78BUFF3VbTcsZKi437gw/kOIHEKkAYu3uB2o="
-+    "vendorHash": "sha256-qJ1mOuMyJ/f2/yCns7qY8zUt2lgDuBgzN0w1HCKBk7E="
+   "exoscale": {
+-    "hash": "sha256-HVNGzcX0l7E4jB6TiWSPG9XRmpKL6HIt2gaYiDLFOb4=",
++    "hash": "sha256-SDvW6VC8MwrAWhFGNFMNXA55FbMwSBs9BjX9gnqesZ8=",
+     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
+     "owner": "exoscale",
+     "repo": "terraform-provider-exoscale",
+-    "rev": "v0.54.1",
++    "rev": "v0.55.0",
+     "spdx": "MPL-2.0",
+     "vendorHash": null
    },
-   "elasticsearch": {
-     "hash": "sha256-a6kHN3w0sQCP+0+ZtFwcg9erfVBYkhNo+yOrnwweGWo=",

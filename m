@@ -1,43 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python311Packages.dissect-esedb: 3.10 -> 3.11
-Date: Sat, 27 Jan 2024 08:12:06 +0000
-Message-ID: <284190.patch.60dcaec1a58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python311Packages.dissect-extfs: 3.7 -> 3.8
+Date: Sat, 27 Jan 2024 08:12:07 +0000
+Message-ID: <284190.patch.39c4ec72981b@nixpkgs.nixlore.dev>
 In-Reply-To: <284190@nixpkgs.nixlore.dev>
 References: <284190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/60dcaec1a58acd66b2f7542257b0aa0f4d019731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284190/commits/39c4ec72981b92902507057dac43553810f7ec08
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.esedb/compare/refs/tags/3.10...3.11
+Diff: https://github.com/fox-it/dissect.extfs/compare/refs/tags/3.7...3.8
 
-Changelog: https://github.com/fox-it/dissect.esedb/releases/tag/3.11
+Changelog: https://github.com/fox-it/dissect.extfs/releases/tag/3.8
 ---
- pkgs/development/python-modules/dissect-esedb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect-extfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
-index 1253b9ebb9c8..b5ddf86dd548 100644
---- a/pkgs/development/python-modules/dissect-esedb/default.nix
-+++ b/pkgs/development/python-modules/dissect-esedb/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/dissect-extfs/default.nix b/pkgs/development/python-modules/dissect-extfs/default.nix
+index 86206ee27ac1..0659372ca5cf 100644
+--- a/pkgs/development/python-modules/dissect-extfs/default.nix
++++ b/pkgs/development/python-modules/dissect-extfs/default.nix
+@@ -11,16 +11,16 @@
  
  buildPythonPackage rec {
-   pname = "dissect-esedb";
--  version = "3.10";
-+  version = "3.11";
-   pyproject = true;
+   pname = "dissect-extfs";
+-  version = "3.7";
++  version = "3.8";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
      owner = "fox-it";
-     repo = "dissect.esedb";
+     repo = "dissect.extfs";
      rev = "refs/tags/${version}";
--    hash = "sha256-RlXnUD+KiBmntM/f7jEzdZ0Tdb8vPGvW0e3XoANaPnk=";
-+    hash = "sha256-ynrZqP3QXe+SXFB0Uz+tdH2jGj+hpHfarbEN2P1+r/8=";
+-    hash = "sha256-RsAWqtoarn/2sZU5dkQYt794dXGOr5fe68VgMNDBst4=";
++    hash = "sha256-yM9PTMI4/8oU2bvOCKdh5tT0gw9+6esV1auKSbupL0U=";
    };
  
    nativeBuildInputs = [

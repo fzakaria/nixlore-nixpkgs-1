@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/44] terraform-providers.datadog: 3.34.0 -> 3.35.0
-Date: Sat, 27 Jan 2024 05:10:48 +0000
-Message-ID: <284169.patch.f69e78ef3b28@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/44] terraform-providers.doppler: 1.3.0 -> 1.4.0
+Date: Sat, 27 Jan 2024 05:10:49 +0000
+Message-ID: <284169.patch.f20c2b907772@nixpkgs.nixlore.dev>
 In-Reply-To: <284169@nixpkgs.nixlore.dev>
 References: <284169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/f69e78ef3b28721388164b210b3ecad63fd67cb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284169/commits/f20c2b9077722177a1183b3f078a35d1f0fe4c1f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ce72d3092d27..167677ba190b 100644
+index 167677ba190b..fee894d0a9a2 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -290,13 +290,13 @@
-     "vendorHash": "sha256-ZCMSmOCPEMxCSpl3DjIUGPj1W/KNJgyjtHpmQ19JquA="
+@@ -363,13 +363,13 @@
+     "vendorHash": "sha256-XxltOTtCgmJ9wZX8Yw39HkwVVZb58kZjAH7jfKPhjKM="
    },
-   "datadog": {
--    "hash": "sha256-NEXA4oRPC+A8aDuecp45mQm3NbAQKIHR0GSfxDVkeUw=",
-+    "hash": "sha256-JH0QDASZLFU9beexGze0vg1qrQutgAeGSExwHnYRyKs=",
-     "homepage": "https://registry.terraform.io/providers/DataDog/datadog",
-     "owner": "DataDog",
-     "repo": "terraform-provider-datadog",
--    "rev": "v3.34.0",
-+    "rev": "v3.35.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-57cwm7RqCqDR9PmnBFMnrM2vTogCOlpXwvVwnBkkA0Y="
-+    "vendorHash": "sha256-eGOUtinVIi6R1R19nosw60I+DfdJNxmw3pBrS171tRI="
+   "doppler": {
+-    "hash": "sha256-zebkytKTBZ1WRS8oSdW/5B7McnL5GBClN79igdjcMvs=",
++    "hash": "sha256-YOJbeMFwEF+r4vOdKM5txdqPeYV1/8N/DKwlMjQiT6w=",
+     "homepage": "https://registry.terraform.io/providers/DopplerHQ/doppler",
+     "owner": "DopplerHQ",
+     "repo": "terraform-provider-doppler",
+-    "rev": "v1.3.0",
++    "rev": "v1.4.0",
+     "spdx": "Apache-2.0",
+-    "vendorHash": "sha256-Z5GKIty78BUFF3VbTcsZKi437gw/kOIHEKkAYu3uB2o="
++    "vendorHash": "sha256-qJ1mOuMyJ/f2/yCns7qY8zUt2lgDuBgzN0w1HCKBk7E="
    },
-   "dexidp": {
-     "hash": "sha256-3UgiOeAGpGG2mkImPDvb24WjV2mavhY0E12j7W+SJs8=",
+   "elasticsearch": {
+     "hash": "sha256-a6kHN3w0sQCP+0+ZtFwcg9erfVBYkhNo+yOrnwweGWo=",

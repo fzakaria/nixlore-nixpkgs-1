@@ -1,15 +1,40 @@
-From: "devzero" <devzero@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge pull request #279374 from NixOS/backport-278279-to-release-23.11
-Date: Sat, 27 Jan 2024 22:55:35 +0000
-Message-ID: <284355.patch.30d73d4d4ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] apktool: 2.9.0 -> 2.9.1
+Date: Sat, 27 Jan 2024 22:55:36 +0000
+Message-ID: <284355.patch.dbbb4c0d0dff@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/30d73d4d4ae1ac446cf3916710546002acd276dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/dbbb4c0d0dff3b448d0f41acbbee1b88849d611a
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 30d73d4d4ae1ac446cf3916710546002acd276dc is a merge and has no patch of its own.]
+(cherry picked from commit da05a5f95b470fb7c3453ff594f4216846916899)
+---
+ pkgs/development/tools/apktool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/apktool/default.nix b/pkgs/development/tools/apktool/default.nix
+index 01ec94b850a7..8ba23227888b 100644
+--- a/pkgs/development/tools/apktool/default.nix
++++ b/pkgs/development/tools/apktool/default.nix
+@@ -8,14 +8,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "apktool";
+-  version = "2.9.0";
++  version = "2.9.1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://bitbucket.org/iBotPeaches/apktool/downloads/apktool_${version}.jar"
+       "https://github.com/iBotPeaches/Apktool/releases/download/v${version}/apktool_${version}.jar"
+     ];
+-    hash = "sha256-5ez3WSl7hFvmSjpRRczDctuQWxWoAaIuocke4DxMemU=";
++    hash = "sha256-3nzoqhCay2Sef2nP6RAw/8INvMRu3Yq79sLR42z8zXs=";
+   };
+ 
+   dontUnpack = true;

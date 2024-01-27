@@ -1,51 +1,76 @@
-From: "ogoid" <ogoid@users.noreply.github.com>
+From: "ogoid" <1449961+ogoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quarto: 1.3.450 -> 1.4.549
-Date: Sat, 27 Jan 2024 16:07:25 +0000
-Message-ID: <284287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quarto: 1.3.450 -> 1.4.549
+Date: Sat, 27 Jan 2024 16:07:26 +0000
+Message-ID: <284287.patch.db1702efc6df@nixpkgs.nixlore.dev>
+In-Reply-To: <284287@nixpkgs.nixlore.dev>
+References: <284287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284287/commits/db1702efc6dfba670b94a0d17c5900e67928866f
 X-GitHub-Login: ogoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates quarto to latest release version.
-
-https://github.com/quarto-dev/quarto-cli/blob/v1.4.549/news/changelog-1.4.md
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quarto/default.nix       | 13 +++++--------
+ .../libraries/quarto/fix-deno-path.patch            |  8 --------
+ 2 files changed, 5 insertions(+), 16 deletions(-)
+ delete mode 100644 pkgs/development/libraries/quarto/fix-deno-path.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284287
-base-commit: 85bd29e2d64d2bc8de3b6c5ad245de6e2686c10d
+diff --git a/pkgs/development/libraries/quarto/default.nix b/pkgs/development/libraries/quarto/default.nix
+index 47cfae648294..1ae3a661ec0d 100644
+--- a/pkgs/development/libraries/quarto/default.nix
++++ b/pkgs/development/libraries/quarto/default.nix
+@@ -18,32 +18,29 @@
+ 
+ stdenv.mkDerivation (final: {
+   pname = "quarto";
+-  version = "1.3.450";
++  version = "1.4.549";
+   src = fetchurl {
+     url = "https://github.com/quarto-dev/quarto-cli/releases/download/v${final.version}/quarto-${final.version}-linux-amd64.tar.gz";
+-    sha256 = "sha256-bcj7SzEGfQxsw9P8WkcLrKurPupzwpgIGtxoE3KVwAU=";
++    sha256 = "sha256-YeA9QKdaSzKtgjybVz22IopYICqblflNE8nN8j3Xr3g=";
+   };
+ 
+   nativeBuildInputs = [
+     makeWrapper
+   ];
+ 
+-  patches = [
+-    ./fix-deno-path.patch
+-  ];
+-
+   postPatch = ''
+     # Compat for Deno >=1.26
+     substituteInPlace bin/quarto.js \
+       --replace 'Deno.setRaw(stdin.rid, ' 'Deno.stdin.setRaw(' \
+-      --replace 'Deno.setRaw(Deno.stdin.rid, ' 'Deno.stdin.setRaw('
++      --replace 'Deno.setRaw(Deno.stdin.rid, ' 'Deno.stdin.setRaw(' \
++      --replace ']))?.trim();' ']))?.trim().split(" ")[0];'
+   '';
+ 
+   dontStrip = true;
+ 
+   preFixup = ''
+     wrapProgram $out/bin/quarto \
+-      --prefix PATH : ${lib.makeBinPath [ deno ]} \
++      --prefix QUARTO_DENO : ${deno}/bin/deno \
+       --prefix QUARTO_PANDOC : ${pandoc}/bin/pandoc \
+       --prefix QUARTO_ESBUILD : ${esbuild}/bin/esbuild \
+       --prefix QUARTO_DART_SASS : ${dart-sass}/bin/dart-sass \
+diff --git a/pkgs/development/libraries/quarto/fix-deno-path.patch b/pkgs/development/libraries/quarto/fix-deno-path.patch
+deleted file mode 100644
+index 895419712ad8..000000000000
+--- a/pkgs/development/libraries/quarto/fix-deno-path.patch
++++ /dev/null
+@@ -1,8 +0,0 @@
+---- a/bin/quarto
+-+++ b/bin/quarto
+-@@ -125,4 +125,4 @@ fi
+- # Be sure to include any already defined QUARTO_DENO_OPTIONS
+- QUARTO_DENO_OPTIONS="--unstable --no-config --cached-only --allow-read --allow-write --allow-run --allow-env --allow-net --allow-ffi ${QUARTO_DENO_OPTIONS}"
+- 
+--"${QUARTO_DENO}" ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"
+-+deno ${QUARTO_ACTION} ${QUARTO_DENO_OPTIONS} ${QUARTO_DENO_EXTRA_OPTIONS} "${QUARTO_IMPORT_ARGMAP}" "${QUARTO_TARGET}" "$@"

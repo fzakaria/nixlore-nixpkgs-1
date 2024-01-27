@@ -1,31 +1,17 @@
-From: "Edmund Miller" <git@edmundmiller.dev>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] pixi: add edmundmiller to maintainers
-Date: Sat, 27 Jan 2024 19:57:43 +0000
-Message-ID: <284324.patch.8f064d0320bd@nixpkgs.nixlore.dev>
-In-Reply-To: <284324@nixpkgs.nixlore.dev>
-References: <284324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptor: 1.0.3 -> 1.1.0
+Date: Sat, 27 Jan 2024 19:59:30 +0000
+Message-ID: <284240.r1847238239@nixpkgs.nixlore.dev>
+In-Reply-To: <284240@nixpkgs.nixlore.dev>
+References: <284240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284324/commits/8f064d0320bd9c024d2680119485d28f1b48223b
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284240#pullrequestreview-1847238239
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
-index c7480786b17c..aa081c7e69a8 100644
---- a/pkgs/by-name/pi/pixi/package.nix
-+++ b/pkgs/by-name/pi/pixi/package.nix
-@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Package management made easy";
-     homepage = "https://pixi.sh/";
-     license = licenses.bsd3;
--    maintainers = with lib.maintainers; [ aaronjheng ];
-+    maintainers = with lib.maintainers; [ aaronjheng edmundmiller ];
-     mainProgram = "pixi";
-   };
- }
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

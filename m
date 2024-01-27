@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.trimesh: 4.0.10 -> 4.1.0
-Date: Sat, 27 Jan 2024 16:30:44 +0000
-Message-ID: <284219.merged.1706373044@nixpkgs.nixlore.dev>
-In-Reply-To: <284219@nixpkgs.nixlore.dev>
-References: <284219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.16.0 -> 2.16.1
+Date: Sat, 27 Jan 2024 16:31:37 +0000
+Message-ID: <284208.r1847121579@nixpkgs.nixlore.dev>
+In-Reply-To: <284208@nixpkgs.nixlore.dev>
+References: <284208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284208#pullrequestreview-1847121579
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cde62227849ef72db8444ebed913cd9919c227dc.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

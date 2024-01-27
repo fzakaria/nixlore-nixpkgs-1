@@ -1,17 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix appliance-repart-image NixOS VM test
-Date: Sat, 27 Jan 2024 16:30:13 +0000
-Message-ID: <284174.c1913249904@nixpkgs.nixlore.dev>
-In-Reply-To: <284174@nixpkgs.nixlore.dev>
-References: <284174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.trimesh: 4.0.10 -> 4.1.0
+Date: Sat, 27 Jan 2024 16:30:40 +0000
+Message-ID: <284219.r1847120063@nixpkgs.nixlore.dev>
+In-Reply-To: <284219@nixpkgs.nixlore.dev>
+References: <284219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284174#issuecomment-1913249904
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284219#pullrequestreview-1847120063
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I generally agree with @arianvp.
+Approved.
 
- @jmbaur are you sure that ovmf is the culprit? Maybe we just need to add an option to the qemu blockdevice declaration? I'll look into this soon too.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

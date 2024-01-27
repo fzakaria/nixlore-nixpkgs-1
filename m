@@ -1,41 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] vscode-extensions.llvm-org.lldb-vscode: use the default version of lldb
-Date: Sat, 27 Jan 2024 22:55:55 +0000
-Message-ID: <284355.patch.c6e7f5714590@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] rio: 0.0.33 -> 0.0.34
+Date: Sat, 27 Jan 2024 22:55:56 +0000
+Message-ID: <284355.patch.4b89056f137c@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/c6e7f571459028d2680ff455f2a8e648fbba7455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/4b89056f137c51576c776f0bc5984b8de7967b05
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 01ed48773cae383534aee759ea730191a82469ab)
+(cherry picked from commit fa07b7c27db4e57f9b598f1f479c6193fff35d76)
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/terminal-emulators/rio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c132ecb25215..2970aa0451dc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -7,7 +7,7 @@
- , nodePackages
- , python3Packages
- , jdk
--, llvmPackages_8
-+, llvmPackages
- , llvmPackages_14
- , nixpkgs-fmt
- , protobuf
-@@ -2154,7 +2154,7 @@ let
-         };
-       };
+diff --git a/pkgs/applications/terminal-emulators/rio/default.nix b/pkgs/applications/terminal-emulators/rio/default.nix
+index 8409ec883c52..afb380134b58 100644
+--- a/pkgs/applications/terminal-emulators/rio/default.nix
++++ b/pkgs/applications/terminal-emulators/rio/default.nix
+@@ -51,16 +51,16 @@ let
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "rio";
+-  version = "0.0.33";
++  version = "0.0.34";
  
--      llvm-org.lldb-vscode = llvmPackages_8.lldb;
-+      llvm-org.lldb-vscode = llvmPackages.lldb;
+   src = fetchFromGitHub {
+     owner = "raphamorim";
+     repo = "rio";
+     rev = "v${version}";
+-    hash = "sha256-/SpSOcxuEL2vsqbZAqbjTgnLhcyr0/ckfvcI1nwkWFg=";
++    hash = "sha256-UHA2j7NOPBl7qrCu5bWLHjpVgWxlydtj0F7lfAlQZXg=";
+   };
  
-       llvm-vs-code-extensions.vscode-clangd = buildVscodeMarketplaceExtension {
-         mktplcRef = {
+-  cargoHash = "sha256-hXO/hdHmYjbwR3Ae5VV/HB1SVp/jhY05fIxi04n7X/Y=";
++  cargoHash = "sha256-xqLticREnGxsuo2d7d3VaFWbGJ5A1L7GvDwV7qQ61xs=";
+ 
+   nativeBuildInputs = [
+     ncurses

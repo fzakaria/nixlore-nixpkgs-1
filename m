@@ -1,17 +1,17 @@
-From: "the-sun-will-rise-tomorrow" <the-sun-will-rise-tomorrow@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Fix chown in fakeRootCommands
-Date: Sat, 27 Jan 2024 09:43:34 +0000
-Message-ID: <281520.c1913096980@nixpkgs.nixlore.dev>
-In-Reply-To: <281520@nixpkgs.nixlore.dev>
-References: <281520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.44.2 -> 3.45.0
+Date: Sat, 27 Jan 2024 12:52:37 +0000
+Message-ID: <281315.r1847078049@nixpkgs.nixlore.dev>
+In-Reply-To: <281315@nixpkgs.nixlore.dev>
+References: <281315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281520#issuecomment-1913096980
-X-GitHub-Login: the-sun-will-rise-tomorrow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281315#pullrequestreview-1847078049
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#283300 was merged first, so I updated this to only add a test.
+Approved.
 
-CC @mplanchard @Mic92
+Reviewed-by: marsam <marsam@users.noreply.github.com>

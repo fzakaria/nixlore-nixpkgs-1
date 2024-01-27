@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dc3dd: init at 7.3.1
-Date: Sat, 27 Jan 2024 22:23:44 +0000
-Message-ID: <277966.rc1468670675@nixpkgs.nixlore.dev>
-In-Reply-To: <277966.rc1468670371@nixpkgs.nixlore.dev>
-References: <277966@nixpkgs.nixlore.dev> <277966.rc1468670371@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 22:41:58 +0000
+Message-ID: <277966.merged.1706395318@nixpkgs.nixlore.dev>
+In-Reply-To: <277966@nixpkgs.nixlore.dev>
+References: <277966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966#discussion_r1468670675
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277966
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dc/dc3dd/package.nix b/pkgs/by-name/dc/dc3dd/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A patched version of dd that includes a number of features useful for computer forensics";
-> +    mainProgram = "dc3dd";
-> +    homepage = "https://sourceforge.net/projects/dc3dd/";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = platforms.unix;
-> +    license = licenses.gpl3Plus; # Refer to https://sourceforge.net/p/dc3dd/code/HEAD/tree/COPYING
-
-@h7x4 fixed.
+Merged into master as 252a184c89ca50218937420bcb88125c2b6421b4.

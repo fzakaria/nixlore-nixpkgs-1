@@ -1,47 +1,55 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Quantenzitrone" <quantenzitrone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doge: 3.6.0 -> 3.7.0
-Date: Sat, 27 Jan 2024 00:14:54 +0000
-Message-ID: <284141@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doge: 3.6.0 -> 3.7.0
+Date: Sat, 27 Jan 2024 00:14:55 +0000
+Message-ID: <284141.patch.27656b614fde@nixpkgs.nixlore.dev>
+In-Reply-To: <284141@nixpkgs.nixlore.dev>
+References: <284141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284141/commits/27656b614fde92b904aca0b9e2c07c8a22002822
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/doge/package.nix | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284141
-base-commit: 7d021ca26b35606f3b0382b8811c51c0b65aef30
+diff --git a/pkgs/by-name/do/doge/package.nix b/pkgs/by-name/do/doge/package.nix
+index 975fbfa84922..d35d6708bdf2 100644
+--- a/pkgs/by-name/do/doge/package.nix
++++ b/pkgs/by-name/do/doge/package.nix
+@@ -2,26 +2,21 @@
+   lib,
+   python3Packages,
+   fetchFromGitHub,
+-  fetchpatch,
+ }:
+-python3Packages.buildPythonPackage rec {
++python3Packages.buildPythonApplication rec {
+   pname = "doge";
+-  version = "3.6.0";
++  version = "3.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Olivia5k";
+     repo = "doge";
+     rev = version;
+-    hash = "sha256-72nRghD5k0ofrlvV3hEdyrr6uzV4+8At1bOCmRZTxhk=";
++    hash = "sha256-LmEbDQUZe/3lg/Ze+WUNyYfC8zMr88/rn10sL0jgbGA=";
+   };
+ 
+-  patches = [
+-    # https://github.com/Olivia5k/doge/pull/66, adds a small doge
+-    (fetchpatch {
+-      url = "https://github.com/Olivia5k/doge/commit/14e3ccc0a3f1e91862492e20a34d008768a34039.patch";
+-      hash = "sha256-3F+7F9RuoiVWoN+69T7tM871AXX1IQbHqFxD+S3TjxQ=";
+-    })
+-  ];
++  pyproject = true;
++  nativeBuildInputs = [python3Packages.setuptools];
++  propagatedBuildInputs = [python3Packages.python-dateutil];
+ 
+   meta = {
+     homepage = "https://github.com/Olivia5k/doge";

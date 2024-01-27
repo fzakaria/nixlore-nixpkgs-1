@@ -1,17 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Sat, 27 Jan 2024 01:35:30 +0000
-Message-ID: <284135.c1912902679@nixpkgs.nixlore.dev>
-In-Reply-To: <284135@nixpkgs.nixlore.dev>
-References: <284135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rwpspread: init at 0.1.8
+Date: Sat, 27 Jan 2024 01:36:32 +0000
+Message-ID: <284144.r1846777888@nixpkgs.nixlore.dev>
+In-Reply-To: <284144@nixpkgs.nixlore.dev>
+References: <284144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284135#issuecomment-1912902679
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284144#pullrequestreview-1846777888
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @JulienMalka I have no issues with this commit. Are you asking about this?
+Approved.
 
-This PR is a new version of https://github.com/NixOS/nixpkgs/pull/273062, which created issues on your system. You confirm that this now applies without any issue ? :)
+Tested, seems to work fine. ~~The `wpaperd` integration is weird but I would blame that on the other app.~~ Integration works fine as well.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

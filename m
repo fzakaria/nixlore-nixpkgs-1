@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_ttf: 2.20.2 -> 2.22.0
-Date: Sat, 27 Jan 2024 23:04:54 +0000
-Message-ID: <284359.patch.63f7e0c1add7@nixpkgs.nixlore.dev>
-In-Reply-To: <284359@nixpkgs.nixlore.dev>
-References: <284359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.4.1 -> 0.5.0
+Date: Sat, 27 Jan 2024 23:07:03 +0000
+Message-ID: <284139.c1913361820@nixpkgs.nixlore.dev>
+In-Reply-To: <284139@nixpkgs.nixlore.dev>
+References: <284139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284359/commits/63f7e0c1add75b6a991e722f6d5ea8257e2fcff3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284139#issuecomment-1913361820
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/SDL2_ttf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Doesn't work under Darwin, however:
+>
+> ```shell
+> $ presenterm
+> dyld[2724]: Library not loaded: /private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib
+>   Referenced from: <245B66B2-85C9-3419-8D05-8FFAAF5AAFEE> /nix/store/6d3ddchgj49icap33hg0gl692yy310wy-presenterm-0.5.0/bin/presenterm
+>   Reason: tried: '/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/System/Volumes/Preboot/Cryptexes/OS/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/private/tmp/nix-build-presenterm-0.5.0.drv-0/source/target/aarch64-apple-darwin/release/build/sixel-sys-aa2caf6664e765f9/out/lib/libsixel.1.dylib' (no such file), '/usr/local/lib/libsixel.1.dylib' (no such file), '/usr/lib/libsixel.1.dylib' (no such file, not in dyld cache)
+> Abort trap: 6
+> ```
+>
+> Probably need a combination of `otool` and `install_name_tool` to fix this.
 
-diff --git a/pkgs/development/libraries/SDL2_ttf/default.nix b/pkgs/development/libraries/SDL2_ttf/default.nix
-index e46b9d9c537a..3407478b39b1 100644
---- a/pkgs/development/libraries/SDL2_ttf/default.nix
-+++ b/pkgs/development/libraries/SDL2_ttf/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2_ttf";
--  version = "2.20.2";
-+  version = "2.22.0";
- 
-   src = fetchurl {
-     url = "https://www.libsdl.org/projects/SDL_ttf/release/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-ncce2TSHUhsQeixKnKa/Q/ti9r3dXCawVea5FBiiIFM=";
-+    sha256 = "sha256-1Iy9HOR1ueF4IGvzty1Wtm2E1E9krAWAMyg5YjTWdyM=";
-   };
- 
-   configureFlags = [ "--disable-harfbuzz-builtin" ]
+This is weird. I have added a test that runs `presenter --help` after the `installPhase`.
+It works fine on `darwin`... Is it happening for you when simply running `presenterm --help` ?

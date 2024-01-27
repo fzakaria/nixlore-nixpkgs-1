@@ -1,30 +1,25 @@
-From: "Matthew_Cash" <matthew@matthew-cash.com>
+From: "Industrial" <Industrial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.autopep8: add meta.mainProgram
-Date: Sat, 27 Jan 2024 20:26:34 +0000
-Message-ID: <284328.patch.acc6248c52f5@nixpkgs.nixlore.dev>
-In-Reply-To: <284328@nixpkgs.nixlore.dev>
-References: <284328@nixpkgs.nixlore.dev>
+Subject: Package request: freqtrade
+Date: Sat, 27 Jan 2024 20:26:36 +0000
+Message-ID: <284329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284328/commits/acc6248c52f53af020188d2650a5481f43ccfa55
-X-GitHub-Login: MatthewCash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284329
+X-GitHub-Login: Industrial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/autopep8/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/autopep8/default.nix b/pkgs/development/python-modules/autopep8/default.nix
-index 9a177d7b4936..4bfffd8a780b 100644
---- a/pkgs/development/python-modules/autopep8/default.nix
-+++ b/pkgs/development/python-modules/autopep8/default.nix
-@@ -40,6 +40,7 @@ buildPythonPackage rec {
-     description = "A tool that automatically formats Python code to conform to the PEP 8 style guide";
-     homepage = "https://github.com/hhatto/autopep8";
-     license = licenses.mit;
-+    mainProgram = "autopep8";
-     maintainers = with maintainers; [ bjornfor ];
-   };
- }
+[Freqtrade](https://pypi.org/project/freqtrade/)
+
+**Metadata**
+
+* homepage URL: https://www.freqtrade.io/
+* source URL: https://pypi.org/project/freqtrade/
+* license: gpl3
+* platforms: unix, linux, darwin, ...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284329

@@ -1,19 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rwpspread: init at 0.1.8
-Date: Sat, 27 Jan 2024 01:36:32 +0000
-Message-ID: <284144.r1846777888@nixpkgs.nixlore.dev>
-In-Reply-To: <284144@nixpkgs.nixlore.dev>
-References: <284144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: move builder script in bin folder
+Date: Sat, 27 Jan 2024 01:39:06 +0000
+Message-ID: <284153.c1912903842@nixpkgs.nixlore.dev>
+In-Reply-To: <284153@nixpkgs.nixlore.dev>
+References: <284153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284144#pullrequestreview-1846777888
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284153#issuecomment-1912903842
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, seems to work fine. ~~The `wpaperd` integration is weird but I would blame that on the other app.~~ Integration works fine as well.
-
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+@delroth if you wanna review this

@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: woodpecker-*: 1.0.5 -> 2.0.0
-Date: Fri, 26 Jan 2024 21:30:44 +0000
-Message-ID: <267320.closed.1706304644@nixpkgs.nixlore.dev>
-In-Reply-To: <267320@nixpkgs.nixlore.dev>
-References: <267320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox: init at 4.46.3
+Date: Sat, 27 Jan 2024 17:12:09 +0000
+Message-ID: <267064.c1913263389@nixpkgs.nixlore.dev>
+In-Reply-To: <267064@nixpkgs.nixlore.dev>
+References: <267064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267320
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267064#issuecomment-1913263389
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there anything that needs to be done to get this PR merged?

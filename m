@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python311Packages.trimesh: 4.0.10 -> 4.1.0
-Date: Sat, 27 Jan 2024 16:30:40 +0000
-Message-ID: <284219.r1847120063@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jan 2024 16:30:44 +0000
+Message-ID: <284219.merged.1706373044@nixpkgs.nixlore.dev>
 In-Reply-To: <284219@nixpkgs.nixlore.dev>
 References: <284219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284219#pullrequestreview-1847120063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284219
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as cde62227849ef72db8444ebed913cd9919c227dc.

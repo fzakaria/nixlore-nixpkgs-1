@@ -1,15 +1,15 @@
 From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Merge pull request #283861 from traxys/nominatim_osmium
-Date: Sat, 27 Jan 2024 16:11:10 +0000
-Message-ID: <284288.patch.5638f0cc2f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] Merge pull request #283824 from a-n-n-a-l-e-e/faustlive-llvm-unpin
+Date: Sat, 27 Jan 2024 16:11:11 +0000
+Message-ID: <284288.patch.952b64947e0b@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/5638f0cc2f7631ee702b547799316c4255207475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/952b64947e0b1300600dda555db35d09122b9612
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5638f0cc2f7631ee702b547799316c4255207475 is a merge and has no patch of its own.]
+[nixlore: commit 952b64947e0b1300600dda555db35d09122b9612 is a merge and has no patch of its own.]

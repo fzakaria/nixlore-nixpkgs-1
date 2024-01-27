@@ -1,17 +1,28 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Sepero" <Sepero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC >= 9.6 TemplateHaskell doesn't work in pkgsStatic
-Date: Fri, 26 Jan 2024 14:33:26 +0000
-Message-ID: <275304.c1912162901@nixpkgs.nixlore.dev>
-In-Reply-To: <275304@nixpkgs.nixlore.dev>
-References: <275304@nixpkgs.nixlore.dev>
+Subject: Re: Lokinet useLocally messes up DNS
+Date: Sat, 27 Jan 2024 20:35:52 +0000
+Message-ID: <275512.c1913328784@nixpkgs.nixlore.dev>
+In-Reply-To: <275512@nixpkgs.nixlore.dev>
+References: <275512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275304#issuecomment-1912162901
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275512#issuecomment-1913328784
+X-GitHub-Login: Sepero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> new cross target logic prohibits native codegen now as well.
+After several days of testing, I have come to this conclusion, Lokinet and OpenNic DNS do not play well together.
 
-Does `now` refer to hadrian, ghc, or nixpkgs?
+To use Lokinet, it must be the First nameserver in /etc/resolv.conf or systemd-resolved, before OpenNic servers. Otherwise Lokinet addresses will not resolve.
+
+To use OpenNic servers, then they must come first before Lokinet. Otherwise OpenNic addresses will not resolve.
+
+
+So for now my solution is this:
+
+Use OpenNic servers in /etc/resolv.conf
+
+Whenever I want to access Lokinet servers, then I manually edit /etc/resolv.conf and insert `nameserver 127.3.2.1` as the first nameserver. Access Lokinet addresses as desired. When finished, then I manually remove the `nameserver 127.3.2.1`
+
+I assume such behavior can't be achieved declaratively, so I believe this issue is closed.

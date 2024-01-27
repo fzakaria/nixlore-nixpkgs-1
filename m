@@ -1,31 +1,15 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "devzero" <devzero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] dracula-theme: add msfjarvis as maintainer
-Date: Sat, 27 Jan 2024 22:56:41 +0000
-Message-ID: <284355.patch.7b0c84bc5b94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add silverbullet
+Date: Sat, 27 Jan 2024 22:59:10 +0000
+Message-ID: <284355.c1913359986@nixpkgs.nixlore.dev>
 In-Reply-To: <284355@nixpkgs.nixlore.dev>
 References: <284355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355/commits/7b0c84bc5b9495714be0da9de96c0ff8ba55271f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284355#issuecomment-1913359986
 X-GitHub-Login: devzero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9a3f68f06824cbde010d0ee3a8a5eb17a3828c0a)
----
- pkgs/data/themes/dracula-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/data/themes/dracula-theme/default.nix b/pkgs/data/themes/dracula-theme/default.nix
-index 6112b401bff6..e4cfce0adbe1 100644
---- a/pkgs/data/themes/dracula-theme/default.nix
-+++ b/pkgs/data/themes/dracula-theme/default.nix
-@@ -45,6 +45,6 @@ stdenvNoCC.mkDerivation {
-     homepage = "https://github.com/dracula/gtk";
-     license = licenses.gpl3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ alexarice ];
-+    maintainers = with maintainers; [ alexarice msfjarvis ];
-   };
- }
+I don't understand what I did wrong to cause these tests to fail, I thought I followed the docs religiously.  What did I do wrong?  I'm only trying to add a package and a maintainer.

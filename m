@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flacon: add required sox utility to bin path
-Date: Sat, 27 Jan 2024 13:30:48 +0000
-Message-ID: <281829.c1913157097@nixpkgs.nixlore.dev>
-In-Reply-To: <281829@nixpkgs.nixlore.dev>
-References: <281829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] sweet-folders: init at unstable-2023-03-18
+Date: Sat, 27 Jan 2024 14:41:06 +0000
+Message-ID: <281867.c1913175895@nixpkgs.nixlore.dev>
+In-Reply-To: <281867@nixpkgs.nixlore.dev>
+References: <281867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281829#issuecomment-1913157097
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281867#issuecomment-1913175895
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3340
+Sure :)

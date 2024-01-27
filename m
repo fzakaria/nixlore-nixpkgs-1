@@ -1,37 +1,85 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python311Packages.dissect-clfs: 1.1 -> 1.6
-Date: Sat, 27 Jan 2024 16:11:59 +0000
-Message-ID: <284288.patch.cd309fd2321e@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python311Packages.dissect: add new modules
+Date: Sat, 27 Jan 2024 16:12:00 +0000
+Message-ID: <284288.patch.1f4fea5a41f4@nixpkgs.nixlore.dev>
 In-Reply-To: <284288@nixpkgs.nixlore.dev>
 References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/cd309fd2321ec01c96f7675097891048bba8f6d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288/commits/1f4fea5a41f481b09db119955502f67557ece5ea
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fox-it/dissect.clfs/compare/refs/tags/1.1...1.6
-
-Changelog: https://github.com/fox-it/dissect.clfs/releases/tag/1.6
 ---
- pkgs/development/python-modules/dissect-clfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/dissect/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dissect-clfs/default.nix b/pkgs/development/python-modules/dissect-clfs/default.nix
-index 0f44c587c746..03284d72cc93 100644
---- a/pkgs/development/python-modules/dissect-clfs/default.nix
-+++ b/pkgs/development/python-modules/dissect-clfs/default.nix
-@@ -11,9 +11,9 @@
+diff --git a/pkgs/development/python-modules/dissect/default.nix b/pkgs/development/python-modules/dissect/default.nix
+index 2d15c4f5a720..eac1ba89fa55 100644
+--- a/pkgs/development/python-modules/dissect/default.nix
++++ b/pkgs/development/python-modules/dissect/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
++, dissect-btrfs
+ , dissect-cim
+ , dissect-clfs
+ , dissect-cobaltstrike
+@@ -8,11 +9,12 @@
+ , dissect-etl
+ , dissect-eventlog
+ , dissect-evidence
++, dissect-executable
+ , dissect-extfs
+ , dissect-fat
+ , dissect-ffs
+-, dissect-executable
+ , dissect-hypervisor
++, dissect-jffs
+ , dissect-ntfs
+ , dissect-ole
+ , dissect-regf
+@@ -26,6 +28,7 @@
+ , dissect-xfs
+ , fetchFromGitHub
+ , pythonOlder
++, pythonRelaxDepsHook
+ , setuptools
+ , setuptools-scm
+ }:
+@@ -33,7 +36,7 @@
  buildPythonPackage rec {
-   pname = "dissect-clfs";
-   version = "1.6";
+   pname = "dissect";
+   version = "3.11";
 -  format = "pyproject";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
+   disabled = pythonOlder "3.9";
  
-   src = fetchFromGitHub {
-     owner = "fox-it";
+@@ -44,12 +47,16 @@ buildPythonPackage rec {
+     hash = "sha256-6y+p+Ulc1Viu5s1AL/ecVtO4YRnmem/ZleY8xC4CJrU=";
+   };
+ 
++  pythonRelaxDeps = true;
++
+   nativeBuildInputs = [
++    pythonRelaxDepsHook
+     setuptools
+     setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = [
++    dissect-btrfs
+     dissect-cim
+     dissect-clfs
+     dissect-cobaltstrike
+@@ -63,6 +70,7 @@ buildPythonPackage rec {
+     dissect-fat
+     dissect-ffs
+     dissect-hypervisor
++    dissect-jffs
+     dissect-ntfs
+     dissect-ole
+     dissect-regf

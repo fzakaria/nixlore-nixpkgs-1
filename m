@@ -1,61 +1,39 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.napari-npe2: fix the build
-Date: Sat, 27 Jan 2024 00:03:41 +0000
-Message-ID: <284140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.napari-npe2: fix the build
+Date: Sat, 27 Jan 2024 00:03:42 +0000
+Message-ID: <284140.patch.ccd069c53df0@nixpkgs.nixlore.dev>
+In-Reply-To: <284140@nixpkgs.nixlore.dev>
+References: <284140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284140/commits/ccd069c53df09fa40f5104a0abe445f0da1e8f2d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 `tomli-w` dependency was missing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- napari (python311Packages.napari)
-- napari.dist (python311Packages.napari.dist)
-
-  2 packages built:
-
-- python311Packages.napari-npe2
-- python311Packages.napari-npe2.dist
-
 ---
+ pkgs/development/python-modules/napari-npe2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284140
-base-commit: 117fd19a779312853ece1c2e5d44021fe039b424
+diff --git a/pkgs/development/python-modules/napari-npe2/default.nix b/pkgs/development/python-modules/napari-npe2/default.nix
+index 64659858258b..95ae7bfb39bb 100644
+--- a/pkgs/development/python-modules/napari-npe2/default.nix
++++ b/pkgs/development/python-modules/napari-npe2/default.nix
+@@ -13,6 +13,7 @@
+ , pyyaml
+ , rich
+ , typer
++, tomli-w
+ }:
+ 
+ buildPythonPackage rec {
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+     pyyaml
+     rich
+     typer
++    tomli-w
+   ];
+ 
+   pythonImportsCheck = [

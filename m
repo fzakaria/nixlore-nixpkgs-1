@@ -1,22 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Sat, 27 Jan 2024 23:11:51 +0000
-Message-ID: <282148.c1913363095@nixpkgs.nixlore.dev>
-In-Reply-To: <282148@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peergos: init at 0.14.1
+Date: Sun, 28 Jan 2024 00:16:10 +0000
+Message-ID: <282470.c1913381397@nixpkgs.nixlore.dev>
+In-Reply-To: <282470@nixpkgs.nixlore.dev>
+References: <282470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#issuecomment-1913363095
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282470#issuecomment-1913381397
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @kirillrdy Hmm. That's a problem...
-> Is it better to have the older version that uses the other build method and keep working on this until we can be sure that it is reproducable?
+There are a number of reasons pull requests to nixpkgs can take a while to merge, but in my experience it can often be difficult to get the right person's eyes on a PR which can leave some PRs sitting for a while if not forever. It's complicated to manage volunteer reviewers on a scale as large as nixpkgs. Patience is definitely important, but a bit of gracious nudging can also help your cause. 
 
-I've tried  `nix-build -A ibus-engines.mozc.deps --check` several times and hash is stable for now, it would be good if we had a copy of old deps derivation so that we could see what changed
+You may have already gotten fortunate to have eyes on this PR from @dotlambda in that respect. Other things you can try to get more attention include pinging the other two assigned reviewers for this PR (sometimes assignment to review a PR lands in a different notification category than at-mentions) and mentioning this PR in a "review needed" thread on either Discord (unofficial) or Discourse. I don't have the links handy but there are nixos/nixpkgs groups for both of those services. The review threads/channels are pre-existing, so don't create a new thread, just a new post/comment.
 
-> Is it better to have the older version that uses the other build method and keep working on this until we can be sure that it is reproducable?
-
-I'll leave it up-to you to decide, we will have to update to newer version sooner or later and gyp builds are no longer supported
+Hope that helps.

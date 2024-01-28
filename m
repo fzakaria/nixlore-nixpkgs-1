@@ -1,84 +1,103 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/20] lomiri.lomiri-app-launch: 0.1.8 -> 0.1.9
-Date: Sun, 28 Jan 2024 13:29:15 +0000
-Message-ID: <284515.patch.30cb7f983f87@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/20] lomiri.lomiri-action-api: 1.1.2 -> 1.1.3
+Date: Sun, 28 Jan 2024 13:29:16 +0000
+Message-ID: <284515.patch.e5ee366c8b52@nixpkgs.nixlore.dev>
 In-Reply-To: <284515@nixpkgs.nixlore.dev>
 References: <284515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/30cb7f983f87ea649cadb3b14b14be84bc22419b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/e5ee366c8b522e123ee91cb60d86ab52bc9c7560
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/lomiri-app-launch/default.nix       | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ .../lomiri/qml/lomiri-action-api/default.nix  | 27 ++++++++-----------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-index 92139688b127..e8e0a35c8809 100644
---- a/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-+++ b/pkgs/desktops/lomiri/development/lomiri-app-launch/default.nix
-@@ -20,6 +20,7 @@
- , python3
- , systemd
- , ubports-click
+diff --git a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
+index 34a8f8740ac0..d3d23c68f8bf 100644
+--- a/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
++++ b/pkgs/desktops/lomiri/qml/lomiri-action-api/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-, fetchpatch
+ , gitUpdater
+ , testers
+ , cmake
+@@ -10,17 +9,18 @@
+ , pkg-config
+ , qtbase
+ , qtdeclarative
 +, validatePkgConfig
- , zeitgeist
- , withDocumentation ? true
- , doxygen
-@@ -29,7 +30,7 @@
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-app-launch";
--  version = "0.1.8";
-+  version = "0.1.9";
+   pname = "lomiri-action-api";
+-  version = "1.1.2";
++  version = "1.1.3";
  
-   outputs = [
-     "out"
-@@ -42,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/core/lomiri-app-launch";
+     repo = "development/core/lomiri-action-api";
      rev = finalAttrs.version;
--    hash = "sha256-NIBZk5H0bPwAwkI0Qiq2S9dZvchAFPBCHKi2inUVZmI=";
-+    hash = "sha256-vuu6tZ5eDJN2rraOpmrDddSl1cIFFBSrILKMJqcUDVc=";
+-    hash = "sha256-FOHjZ5F4IkjSn/SpZEz25CbTR/gaK4D7BRxDVSDuAl8=";
++    hash = "sha256-JDcUq7qEp6Z8TjdNspIz4FE/euH+ytGWa4rSxy4voiU=";
    };
  
+   outputs = [
+@@ -28,19 +28,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
+-  patches = [
+-    # Drop deprecated qt5_use_modules usage
+-    # Remove when https://gitlab.com/ubports/development/core/lomiri-action-api/-/merge_requests/4 merged & in release
+-    (fetchpatch {
+-      url = "https://gitlab.com/OPNA2608/lomiri-action-api/-/commit/ff1d7f7eb127f6a00a99e8b278c963899d0303f0.patch";
+-      hash = "sha256-nLUoRl260hMbtEPjOQJI/3w54xgFxjcxerAqNN5FU/0=";
+-    })
+-  ];
+-
    postPatch = ''
-@@ -50,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Queries QMake for broken Qt variable: '/build/qtbase-<commit>/$(out)/$(qtQmlPrefix)'
+     substituteInPlace qml/Lomiri/Action/CMakeLists.txt \
+-      --replace "\''${QT_IMPORTS_DIR}/Lomiri" '${qtbase.qtQmlPrefix}/Lomiri'
++      --replace 'exec_program(''${QMAKE_EXECUTABLE} ARGS "-query QT_INSTALL_QML" OUTPUT_VARIABLE QT_IMPORTS_DIR)' 'set(QT_IMPORTS_DIR "''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}")'
+   '';
  
-     # used pkg_get_variable, cannot replace prefix
-     substituteInPlace data/CMakeLists.txt \
--      --replace 'DESTINATION "''${SYSTEMD_USER_UNIT_DIR}"' 'DESTINATION "${placeholder "out"}/lib/systemd/user"'
-+      --replace 'pkg_get_variable(SYSTEMD_USER_UNIT_DIR systemd systemduserunitdir)' 'set(SYSTEMD_USER_UNIT_DIR "''${CMAKE_INSTALL_PREFIX}/lib/systemd/user")'
- 
-     substituteInPlace tests/jobs-systemd.cpp \
-       --replace '^(/usr)?' '^(/nix/store/\\w+-bash-.+)?'
-@@ -63,6 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-     dpkg # for setting LOMIRI_APP_LAUNCH_ARCH
-     gobject-introspection
+   strictDeps = true;
+@@ -48,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [
+     cmake
      pkg-config
 +    validatePkgConfig
-   ] ++ lib.optionals withDocumentation [
-     doxygen
-     python3Packages.breathe
-@@ -96,8 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+@@ -61,9 +53,11 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    cmakeFlags = [
--    "-DENABLE_MIRCLIENT=OFF"
--    "-DENABLE_TESTS=${lib.boolToString finalAttrs.doCheck}"
-+    (lib.cmakeBool "ENABLE_MIRCLIENT" false)
-+    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+-    "-DENABLE_TESTING=${lib.boolToString finalAttrs.finalPackage.doCheck}"
+-    "-Duse_libhud2=OFF" # Use vendored libhud2, TODO package libhud2 separately?
+-    "-DGENERATE_DOCUMENTATION=OFF" # QML docs need qdoc, https://github.com/NixOS/nixpkgs/pull/245379
++    (lib.cmakeBool "ENABLE_TESTING" finalAttrs.finalPackage.doCheck)
++    # Use vendored libhud2, TODO package libhud2 separately?
++    (lib.cmakeBool "use_libhud2" false)
++    # QML docs need qdoc, https://github.com/NixOS/nixpkgs/pull/245379
++    (lib.cmakeBool "GENERATE_DOCUMENTATION" false)
    ];
  
-   postBuild = lib.optionalString withDocumentation ''
-@@ -119,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+   dontWrapQtApps = true;
+@@ -83,6 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = with lib; {
-     description = "System and associated utilities to launch applications in a standard and confined way";
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-app-launch";
-+    changelog = "https://gitlab.com/ubports/development/core/lomiri-app-launch/-/blob/${finalAttrs.version}/ChangeLog";
-     license = licenses.gpl3Only;
+     description = "Allow applications to export actions in various forms to the Lomiri Shell";
+     homepage = "https://gitlab.com/ubports/development/core/lomiri-action-api";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-action-api/-/blob/${finalAttrs.version}/ChangeLog";
+     license = licenses.lgpl3Only;
      maintainers = teams.lomiri.members;
      platforms = platforms.linux;

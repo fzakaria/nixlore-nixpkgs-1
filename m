@@ -1,136 +1,76 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] treewide: disable tests for Go packages with many failing tests
-Date: Sun, 28 Jan 2024 16:39:12 +0000
-Message-ID: <284568.patch.2c66742df451@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] treewide: add missing checkInputs and setup test environment for Go packages
+Date: Sun, 28 Jan 2024 16:39:13 +0000
+Message-ID: <284568.patch.866b72be6c09@nixpkgs.nixlore.dev>
 In-Reply-To: <284568@nixpkgs.nixlore.dev>
 References: <284568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568/commits/2c66742df4512e580bc6fbc2bce4c5e6dc534f4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568/commits/866b72be6c095fa6a041d635776745c3904712bc
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/darkman/default.nix             |  3 +++
- .../applications/networking/cluster/argocd/default.nix |  2 ++
- .../applications/networking/cluster/calico/default.nix | 10 ++++++++++
- pkgs/tools/security/browserpass/default.nix            | 10 +++++++---
- pkgs/tools/security/crowdsec/default.nix               |  3 +++
- 5 files changed, 25 insertions(+), 3 deletions(-)
+ pkgs/by-name/cr/crossplane-cli/package.nix        |  4 ++++
+ pkgs/development/tools/database/atlas/default.nix | 11 ++++++++++-
+ pkgs/tools/admin/clair/default.nix                |  4 ++++
+ 3 files changed, 18 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/darkman/default.nix b/pkgs/applications/misc/darkman/default.nix
-index 1b33b9fac3ed..6103a7e372c2 100644
---- a/pkgs/applications/misc/darkman/default.nix
-+++ b/pkgs/applications/misc/darkman/default.nix
-@@ -30,6 +30,9 @@ buildGoModule rec {
-     runHook postBuild
-   '';
+diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
+index ef1d14299b5b..a7ffcb105abd 100644
+--- a/pkgs/by-name/cr/crossplane-cli/package.nix
++++ b/pkgs/by-name/cr/crossplane-cli/package.nix
+@@ -27,6 +27,10 @@ buildGoModule rec {
  
-+  # No test target in Makefile.
-+  doCheck = false;
-+
-   installPhase = ''
-     runHook preInstall
-     make PREFIX=$out install
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 37eca7125898..3c757068cadc 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -36,6 +36,8 @@ buildGoModule rec {
+   subPackages = [ "cmd/crank" ];
  
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  doCheck = false; # Too many tests are failing
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p $out/bin
-diff --git a/pkgs/applications/networking/cluster/calico/default.nix b/pkgs/applications/networking/cluster/calico/default.nix
-index 16bf611f3665..dacd7d129c0d 100644
---- a/pkgs/applications/networking/cluster/calico/default.nix
-+++ b/pkgs/applications/networking/cluster/calico/default.nix
-@@ -28,6 +28,8 @@ builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }:
-   };
- }) {
-   calico-apiserver = {
-+    # integration tests require network
-+    doCheck = false;
-     mainProgram = "apiserver";
-     subPackages = [
-       "apiserver/cmd/..."
-@@ -42,6 +44,8 @@ builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }:
-     ];
-   };
-   calico-cni-plugin = {
-+    # integration tests require network
-+    doCheck = false;
-     mainProgram = "calico";
-     subPackages = [
-       "cni-plugin/cmd/..."
-@@ -64,16 +68,22 @@ builtins.mapAttrs (pname: { doCheck ? true, mainProgram ? pname, subPackages }:
-     ];
-   };
-   calico-typha = {
-+    # integration tests require network
-+    doCheck = false;
-     subPackages = [
-       "typha/cmd/..."
-     ];
-   };
-   calicoctl = {
-+    # integration tests require network
-+    doCheck = false;
-     subPackages = [
-       "calicoctl/calicoctl"
-     ];
-   };
-   confd-calico = {
-+    # integration tests require network
-+    doCheck = false;
-     mainProgram = "confd";
-     subPackages = [
-       "confd"
-diff --git a/pkgs/tools/security/browserpass/default.nix b/pkgs/tools/security/browserpass/default.nix
-index 1dd2a27f1ec3..b11f93751e29 100644
---- a/pkgs/tools/security/browserpass/default.nix
-+++ b/pkgs/tools/security/browserpass/default.nix
-@@ -24,8 +24,6 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-CjuH4ANP2bJDeA+o+1j+obbtk5/NVLet/OFS3Rms4r0=";
- 
--  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--
-   postPatch = ''
-     # Because this Makefile will be installed to be used by the user, patch
-     # variables to be valid by default
-@@ -45,7 +43,13 @@ buildGoModule rec {
-     make browserpass
-   '';
- 
--  checkTarget = "test";
-+  # doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  # Fails with 'fork/exec /build/go-build2422243092/b088/request.test: no such file or directory'
-+  doCheck = false;
-+
-+  checkPhase = ''
-+    make test
++  preCheck = ''
++    export HOME=$TMPDIR
 +  '';
- 
-   installPhase = ''
-     make install
-diff --git a/pkgs/tools/security/crowdsec/default.nix b/pkgs/tools/security/crowdsec/default.nix
-index f9428bdd3170..ed7bb34134d5 100644
---- a/pkgs/tools/security/crowdsec/default.nix
-+++ b/pkgs/tools/security/crowdsec/default.nix
-@@ -33,6 +33,9 @@ buildGoModule rec {
- 
-   postBuild = "mv $GOPATH/bin/{crowdsec-cli,cscli}";
- 
-+  # Too many tests are failing.
-+  doCheck = false;
 +
    postInstall = ''
-     mkdir -p $out/share/crowdsec
-     cp -r ./config $out/share/crowdsec/
+     mv $out/bin/crank $out/bin/crossplane
+   '';
+diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
+index 7d275071ee4a..45417609d149 100644
+--- a/pkgs/development/tools/database/atlas/default.nix
++++ b/pkgs/development/tools/database/atlas/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, atlas }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++, testers
++, git
++, atlas
++}:
+ 
+ buildGoModule rec {
+   pname = "atlas";
+@@ -22,6 +29,8 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
++  nativeCheckInputs = [ git ];
++
+   postInstall = ''
+     installShellCompletion --cmd atlas \
+       --bash <($out/bin/atlas completion bash) \
+diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
+index 24e9640bc9ca..3a89ccbcc0e7 100644
+--- a/pkgs/tools/admin/clair/default.nix
++++ b/pkgs/tools/admin/clair/default.nix
+@@ -34,6 +34,10 @@ buildGoModule rec {
+     "-X main.Version=${version}"
+   ];
+ 
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/clair \
+       --prefix PATH : "${lib.makeBinPath [ rpm xz ]}"

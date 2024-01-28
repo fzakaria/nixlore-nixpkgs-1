@@ -1,18 +1,27 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-testing-small: 9.0-2025-02-21 -> 9.0-2026-01-08
-Date: Sun, 28 Jan 2024 05:30:37 +0000
-Message-ID: <280181.c1913459606@nixpkgs.nixlore.dev>
-In-Reply-To: <280181@nixpkgs.nixlore.dev>
-References: <280181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad-testing: 7.0-2024-01-07 -> 7.0-2024-01-27
+Date: Sun, 28 Jan 2024 06:37:12 +0000
+Message-ID: <280182.rc1468765333@nixpkgs.nixlore.dev>
+In-Reply-To: <280182.patch.3a43e5269a68@nixpkgs.nixlore.dev>
+References: <280182@nixpkgs.nixlore.dev> <280182.patch.3a43e5269a68@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280181#issuecomment-1913459606
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280182#discussion_r1468765333
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i don't know why this update was attempted via `kicad-testing-small`
-for the purpose of updating it is equivalent to `kicad-testing`
+> diff --git a/pkgs/applications/science/electronics/kicad/versions.nix b/pkgs/applications/science/electronics/kicad/versions.nix
+> @@ -25,14 +25,14 @@
+> [...]
+> +        sha256 =		"0wvk3wx5lm2jvyip6b96ja464hdzp9klb7b7ng5i3mdldabh0jba";
+>        };
+>      };
+>      libVersion = {
+> -      version =			"7.0-2024-01-07";
+> +      version =			"7.0-2024-01-27";
+>        libSources = {
+>          symbols.rev =		"eedf6c9ddac2816023e817d4dc91032f9d7390b9";
 
-and i don't recall why `kicad-small` and `kicad-unstable-small` don't get updated / why that exclusion doesn't apply here
+Are they really not changing?

@@ -1,17 +1,19 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2024.1.24 -> 2024.1.30
-Date: Sun, 28 Jan 2024 22:10:17 +0000
-Message-ID: <284499.r1847640571@nixpkgs.nixlore.dev>
-In-Reply-To: <284499@nixpkgs.nixlore.dev>
-References: <284499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snicat: init at 0.0.1
+Date: Sun, 28 Jan 2024 22:11:08 +0000
+Message-ID: <284197.c1913738142@nixpkgs.nixlore.dev>
+In-Reply-To: <284197@nixpkgs.nixlore.dev>
+References: <284197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284499#pullrequestreview-1847640571
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284197#issuecomment-1913738142
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284197` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+  1 package built:
+
+- snicat

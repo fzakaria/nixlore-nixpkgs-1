@@ -1,15 +1,31 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge pull request #281537 from NixOS/backport-281458-to-release-23.11
-Date: Sun, 28 Jan 2024 16:30:07 +0000
-Message-ID: <284565.patch.e64e1e95e3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] cgiserver.meta.mainProgram: init
+Date: Sun, 28 Jan 2024 16:30:08 +0000
+Message-ID: <284565.patch.a94a262a5428@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/e64e1e95e3b072cfd7d7f502bea4654234d7f118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/a94a262a5428df1b3469fe6d4e919b39c5569d45
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e64e1e95e3b072cfd7d7f502bea4654234d7f118 is a merge and has no patch of its own.]
+(cherry picked from commit 8ef536f3c9a2021ceb42585046c387efae46efdb)
+---
+ pkgs/servers/http/cgiserver/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/servers/http/cgiserver/default.nix b/pkgs/servers/http/cgiserver/default.nix
+index 59092d51ad37..f68216eb9348 100644
+--- a/pkgs/servers/http/cgiserver/default.nix
++++ b/pkgs/servers/http/cgiserver/default.nix
+@@ -15,6 +15,7 @@ buildGoModule rec {
+   meta = with lib; {
+     homepage = "https://src.anomalous.eu/cgiserver/about/";
+     description = "Lightweight web server for sandboxing CGI applications";
++    mainProgram = "cgiserver";
+     maintainers = with maintainers; [ qyliss ];
+     license = licenses.osl3;
+   };

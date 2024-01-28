@@ -1,17 +1,17 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 20230712-072601-f4abf8fd -> 20240127-113634-bbcac864
-Date: Sun, 28 Jan 2024 12:51:05 +0000
-Message-ID: <284377.c1913586113@nixpkgs.nixlore.dev>
-In-Reply-To: <284377@nixpkgs.nixlore.dev>
-References: <284377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: update musl patches for v255
+Date: Sun, 28 Jan 2024 12:51:06 +0000
+Message-ID: <284136.r1847530053@nixpkgs.nixlore.dev>
+In-Reply-To: <284136@nixpkgs.nixlore.dev>
+References: <284136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284377#issuecomment-1913586113
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284136#pullrequestreview-1847530053
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] reviewed the diff and commit messages
-- [x] made sure ofBorg build succeeded for all applicable platforms
-- [x] run nix-review for a reasonable amount of time without any failures (or marked preexisting failures as broken)
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

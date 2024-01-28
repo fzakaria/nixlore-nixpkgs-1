@@ -1,32 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prowler: init at 3.12.1
-Date: Sun, 28 Jan 2024 16:45:39 +0000
-Message-ID: <284544.c1913656588@nixpkgs.nixlore.dev>
-In-Reply-To: <284544@nixpkgs.nixlore.dev>
-References: <284544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jenkins: 2.426.2 -> 2.426.3
+Date: Sun, 28 Jan 2024 16:50:11 +0000
+Message-ID: <284262.c1913657733@nixpkgs.nixlore.dev>
+In-Reply-To: <284262@nixpkgs.nixlore.dev>
+References: <284262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284544#issuecomment-1913656588
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284262#issuecomment-1913657733
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- ghunt
-- ghunt.dist
-- prowler
-- prowler.dist
-- python311Packages.alive-progress
-- python311Packages.alive-progress.dist
-- python311Packages.awsipranges
-- python311Packages.awsipranges.dist
-- python312Packages.alive-progress
-- python312Packages.alive-progress.dist
-- python312Packages.awsipranges
-- python312Packages.awsipranges.dist
-- retool
-- retool.dist
+OfBorg is happy on all arch. Since it has been reviewed by 2 contributors and that I'm seeing ongoing exploitation attempts of the vulnerability being fixed here I'm going to self-merge.

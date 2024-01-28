@@ -1,57 +1,49 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clamtk: 6.17 -> 6.18
-Date: Sun, 28 Jan 2024 16:08:29 +0000
-Message-ID: <284558.patch.67244649eae2@nixpkgs.nixlore.dev>
-In-Reply-To: <284558@nixpkgs.nixlore.dev>
-References: <284558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ppsspp: 1.16.1 -> 1.17
+Date: Sun, 28 Jan 2024 16:14:17 +0000
+Message-ID: <284559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284558/commits/67244649eae2bc2c12a83175b2a15187b4f8ffce
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284559
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15c0e830d8dab9e094ad013314c9eece45700320)
----
- pkgs/by-name/cl/clamtk/package.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/cl/clamtk/package.nix b/pkgs/by-name/cl/clamtk/package.nix
-index de00d3ad9c02..3c85528a6e63 100644
---- a/pkgs/by-name/cl/clamtk/package.nix
-+++ b/pkgs/by-name/cl/clamtk/package.nix
-@@ -9,13 +9,13 @@
- 
- perlPackages.buildPerlPackage rec {
-   pname = "clamtk";
--  version = "6.17";
-+  version = "6.18";
- 
-   src = fetchFromGitHub {
-     owner = "dave-theunsub";
-     repo = "clamtk";
-     rev = "v${version}";
--    hash = "sha256-2tWVfRijf78OiKBpLUrZWFberIL8mjqtxvW/IjPn1IE=";
-+    hash = "sha256-ClBsBXbGj67zgrkA9EjgK7s3OmXOJA+xV5xLGOcMsbI=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook gobject-introspection ];
-@@ -46,11 +46,12 @@ perlPackages.buildPerlPackage rec {
-   installPhase = ''
-     runHook preInstall
- 
--    install -D lib/*.pm -t $out/lib/perl5/site_perl/ClamTk
--    install -D clamtk.desktop -t $out/share/applications
--    install -D images/* -t $out/share/pixmaps
--    install -D clamtk.1.gz -t $out/share/man/man1
--    install -D -m755 clamtk -t $out/bin
-+    install -Dm755 clamtk -t $out/bin
-+    install -Dm444 lib/*.pm -t $out/lib/perl5/site_perl/ClamTk
-+    install -Dm444 clamtk.desktop -t $out/share/applications
-+    install -Dm444 images/* -t $out/share/pixmaps
-+    install -Dm444 clamtk.1.gz -t $out/share/man/man1
-+    install -Dm444 {CHANGES,LICENSE,*.md} -t $out/share/doc/clamtk
- 
-     runHook postInstall
-   '';
+Closes https://github.com/NixOS/nixpkgs/pull/284450
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284559
+base-commit: 87d22e78994ed43b08739a972fd45e41e9633fe3

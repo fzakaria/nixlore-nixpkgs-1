@@ -1,32 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "madsbv" <madsbv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pywfa: fix version in METADATA
-Date: Sun, 28 Jan 2024 19:58:39 +0000
-Message-ID: <284603.patch.1fd10b1d2e21@nixpkgs.nixlore.dev>
-In-Reply-To: <284603@nixpkgs.nixlore.dev>
-References: <284603@nixpkgs.nixlore.dev>
+Subject: Build failure: wordnet
+Date: Sun, 28 Jan 2024 20:02:35 +0000
+Message-ID: <284604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284603/commits/1fd10b1d2e21d335cbcfae34d04c2ead1b19b54e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284604
+X-GitHub-Login: madsbv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/kcleal/pywfa/issues/11
----
- pkgs/development/python-modules/pywfa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/pywfa/default.nix b/pkgs/development/python-modules/pywfa/default.nix
-index 529417db9896..2aca36a07da7 100644
---- a/pkgs/development/python-modules/pywfa/default.nix
-+++ b/pkgs/development/python-modules/pywfa/default.nix
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "kcleal";
-     repo = "pywfa";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-oeVXK9uyH4E98tApKrA7dXifQYb41KuDTAZ40XgAaF8=";
-+    hash = "sha256-TeJ7Jq4LR+I1+zeMeBtHZa9dR+CRJJG5sT99tB227P8=";
-   };
- 
-   nativeBuildInputs = [
+Steps to reproduce the behavior:
+1. Build wordnet on nixos-unstable
+
+### Build log
+
+Full build log:
+https://gist.github.com/madsbv/387fc8b0daebca624181eb1b64ce7d82
+
+### Additional context
+
+I can build wordnet from source manually with gcc. It looks like nix builds it with clang, which errors.
+
+### Notify maintainers
+
+@wegank @trofi 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.3.0, macOS 14.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.19.2`
+ - nixpkgs: `/nix/store/j8j4iznlj9dinlnyaziayfhgyq6z1fcq-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284604

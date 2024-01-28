@@ -1,71 +1,41 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <fdschonborn@gmail.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] budgie.budgie-desktop: 10.8.2 -> 10.9
-Date: Sun, 28 Jan 2024 23:21:28 +0000
-Message-ID: <284633.patch.c7443adb155d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] nixosTests.budgie: Fix login subtest
+Date: Sun, 28 Jan 2024 23:21:29 +0000
+Message-ID: <284633.patch.6b5dd0640b58@nixpkgs.nixlore.dev>
 In-Reply-To: <284633@nixpkgs.nixlore.dev>
 References: <284633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284633/commits/c7443adb155d54d1c0fe81762181e27fd8d56df2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284633/commits/6b5dd0640b58ec457291573acffce19bd1211656
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <fdschonborn@gmail.com>
+After budgie-session is used.
 ---
- pkgs/desktops/budgie/budgie-desktop/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/tests/budgie.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/budgie/budgie-desktop/default.nix b/pkgs/desktops/budgie/budgie-desktop/default.nix
-index 04263c99a74f..585625226d86 100644
---- a/pkgs/desktops/budgie/budgie-desktop/default.nix
-+++ b/pkgs/desktops/budgie/budgie-desktop/default.nix
-@@ -8,7 +8,6 @@
- , glib
- , gnome
- , gnome-desktop
--, gnome-menus
- , graphene
- , gst_all_1
- , gtk-doc
-@@ -32,19 +31,20 @@
- , sassc
- , upower
- , vala
-+, xfce
- , wrapGAppsHook
- }:
+diff --git a/nixos/tests/budgie.nix b/nixos/tests/budgie.nix
+index 19d9b2bd0bed..fe0ed2cf80ed 100644
+--- a/nixos/tests/budgie.nix
++++ b/nixos/tests/budgie.nix
+@@ -33,14 +33,13 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     ''
+       with subtest("Wait for login"):
+           # wait_for_x() checks graphical-session.target, which is expected to be
+-          # inactive on Budgie before #228946 (i.e. systemd managed gnome-session) is
+-          # done on upstream.
+-          # https://github.com/BuddiesOfBudgie/budgie-desktop/blob/v10.7.2/src/session/budgie-desktop.in#L16
++          # inactive on Budgie before Budgie manages user session with systemd.
++          # https://github.com/BuddiesOfBudgie/budgie-desktop/blob/39e9f0895c978f76/src/session/budgie-desktop.in#L16
+           #
+           # Previously this was unconditionally touched by xsessionWrapper but was
+           # changed in #233981 (we have Budgie:GNOME in XDG_CURRENT_DESKTOP).
+           # machine.wait_for_x()
+-          machine.wait_until_succeeds('journalctl -t gnome-session-binary --grep "Entering running state"')
++          machine.wait_until_succeeds('journalctl -t budgie-session-binary --grep "Entering running state"')
+           machine.wait_for_file("${user.home}/.Xauthority")
+           machine.succeed("xauth merge ${user.home}/.Xauthority")
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "budgie-desktop";
--  version = "10.8.2";
-+  version = "10.9";
- 
-   src = fetchFromGitHub {
-     owner = "BuddiesOfBudgie";
-     repo = "budgie-desktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-K5XUYcFjDJCHhjb/UTO206+UT6lI2P7X1v3SqlYbwPM=";
-+    hash = "sha256-yyuLBzTDEQH7rBOWTYBvS+3x2mlbF34f7U7oOUO8BeA=";
-   };
- 
-   patches = [
-@@ -68,8 +68,6 @@ stdenv.mkDerivation (finalAttrs: {
-     budgie-screensaver
-     glib
-     gnome-desktop
--    gnome-menus
--    gnome.gnome-bluetooth_1_0
-     gnome.gnome-settings-daemon
-     gnome.mutter
-     gnome.zenity
-@@ -89,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
-     polkit
-     sassc
-     upower
-+    xfce.libxfce4windowing
-   ] ++ (with gst_all_1; [
-     gstreamer
-     gst-plugins-base

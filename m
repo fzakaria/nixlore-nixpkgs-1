@@ -1,32 +1,131 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gruvbox-gtk-theme: fix wrong commit version date
-Date: Sun, 28 Jan 2024 15:28:04 +0000
-Message-ID: <284549.patch.855f31939a04@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gruvbox-gtk-theme: move to by-name directory
+Date: Sun, 28 Jan 2024 15:28:05 +0000
+Message-ID: <284549.patch.14fcff73a902@nixpkgs.nixlore.dev>
 In-Reply-To: <284549@nixpkgs.nixlore.dev>
 References: <284549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284549/commits/855f31939a04715e6bb44caee3583cf78d135d53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284549/commits/14fcff73a9023c21bea17f61eab38f2ccfe6f8e6
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous `version` value related to the specified commit was wrong.
 ---
- pkgs/data/themes/gruvbox-gtk-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/gr/gruvbox-gtk-theme/package.nix | 42 +++++++++++++++++++
+ .../data/themes/gruvbox-gtk-theme/default.nix | 42 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 42 insertions(+), 44 deletions(-)
+ create mode 100644 pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+ delete mode 100644 pkgs/data/themes/gruvbox-gtk-theme/default.nix
 
-diff --git a/pkgs/data/themes/gruvbox-gtk-theme/default.nix b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-index b579f71d8b8b..042f23bebba3 100644
---- a/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-+++ b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
-@@ -6,7 +6,7 @@
- }:
- stdenvNoCC.mkDerivation {
-   pname = "gruvbox-gtk-theme";
--  version = "unstable-2023-05-26";
+diff --git a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+new file mode 100644
+index 000000000000..042f23bebba3
+--- /dev/null
++++ b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
+@@ -0,0 +1,42 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, gnome-themes-extra
++, gtk-engine-murrine
++}:
++stdenvNoCC.mkDerivation {
++  pname = "gruvbox-gtk-theme";
 +  version = "unstable-2023-05-28";
++
++  src = fetchFromGitHub {
++    owner = "Fausto-Korpsvart";
++    repo = "Gruvbox-GTK-Theme";
++    rev = "c0b7fb501938241a3b6b5734f8cb1f0982edc6b4";
++    hash = "sha256-Y+6HuWaVkNqlYc+w5wLkS2LpKcDtpeOpdHnqBmShm5Q=";
++  };
++
++  propagatedUserEnvPkgs = [
++    gtk-engine-murrine
++  ];
++
++  buildInputs = [
++    gnome-themes-extra
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/themes
++    cp -a themes/* $out/share/themes
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A Gtk theme based on the Gruvbox colour pallete";
++    homepage = "https://www.pling.com/p/1681313/";
++    license = licenses.gpl3Only;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.math-42 ];
++  };
++}
+diff --git a/pkgs/data/themes/gruvbox-gtk-theme/default.nix b/pkgs/data/themes/gruvbox-gtk-theme/default.nix
+deleted file mode 100644
+index 042f23bebba3..000000000000
+--- a/pkgs/data/themes/gruvbox-gtk-theme/default.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchFromGitHub
+-, gnome-themes-extra
+-, gtk-engine-murrine
+-}:
+-stdenvNoCC.mkDerivation {
+-  pname = "gruvbox-gtk-theme";
+-  version = "unstable-2023-05-28";
+-
+-  src = fetchFromGitHub {
+-    owner = "Fausto-Korpsvart";
+-    repo = "Gruvbox-GTK-Theme";
+-    rev = "c0b7fb501938241a3b6b5734f8cb1f0982edc6b4";
+-    hash = "sha256-Y+6HuWaVkNqlYc+w5wLkS2LpKcDtpeOpdHnqBmShm5Q=";
+-  };
+-
+-  propagatedUserEnvPkgs = [
+-    gtk-engine-murrine
+-  ];
+-
+-  buildInputs = [
+-    gnome-themes-extra
+-  ];
+-
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/share/themes
+-    cp -a themes/* $out/share/themes
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    description = "A Gtk theme based on the Gruvbox colour pallete";
+-    homepage = "https://www.pling.com/p/1681313/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.math-42 ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 52e1ebefbf71..2ceb01f7cbcc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29349,8 +29349,6 @@ with pkgs;
+     inherit (plasma5Packages) breeze-icons;
+   };
  
-   src = fetchFromGitHub {
-     owner = "Fausto-Korpsvart";
+-  gruvbox-gtk-theme = callPackage ../data/themes/gruvbox-gtk-theme { };
+-
+   gubbi-font = callPackage ../data/fonts/gubbi { };
+ 
+   gyre-fonts = callPackage ../data/fonts/gyre { };

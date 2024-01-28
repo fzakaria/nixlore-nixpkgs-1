@@ -1,106 +1,78 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] lomiri.history-service: 0.4 -> 0.5
-Date: Sun, 28 Jan 2024 13:29:22 +0000
-Message-ID: <284515.patch.0bf69ed44fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] lomiri.telephony-service: 0.5.2 -> 0.5.3
+Date: Sun, 28 Jan 2024 13:29:23 +0000
+Message-ID: <284515.patch.13f85dd93802@nixpkgs.nixlore.dev>
 In-Reply-To: <284515@nixpkgs.nixlore.dev>
 References: <284515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/0bf69ed44fdd4b22c1b900bcca6c4f4e9d54e574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/13f85dd93802bb750c90c7c9808aea002c491d6f
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/history-service/default.nix      | 24 ++++++++-----------
- 1 file changed, 10 insertions(+), 14 deletions(-)
+ .../services/telephony-service/default.nix    | 36 ++-----------------
+ 1 file changed, 3 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/services/history-service/default.nix b/pkgs/desktops/lomiri/services/history-service/default.nix
-index de8b614ae3ea..86866db3ce92 100644
---- a/pkgs/desktops/lomiri/services/history-service/default.nix
-+++ b/pkgs/desktops/lomiri/services/history-service/default.nix
-@@ -19,6 +19,7 @@
- , sqlite
- , telepathy
- , telepathy-mission-control
-+, validatePkgConfig
- , wrapQtAppsHook
- , xvfb-run
- }:
-@@ -28,13 +29,13 @@ let
+diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+index dd6966fccf10..63a426aa30e0 100644
+--- a/pkgs/desktops/lomiri/services/telephony-service/default.nix
++++ b/pkgs/desktops/lomiri/services/telephony-service/default.nix
+@@ -42,52 +42,22 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "history-service";
--  version = "0.4";
-+  version = "0.5";
+   pname = "telephony-service";
+-  version = "0.5.2";
++  version = "0.5.3";
  
    src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/core/history-service";
+     repo = "development/core/telephony-service";
      rev = finalAttrs.version;
--    hash = "sha256-oCX+moGQewzstbpddEYYp1kQdO2mVXpWJITfvzDzQDI=";
-+    hash = "sha256-m/ytJoHxW0q1vlVKK6Z9ovHzjoiS1AodCSGHTeKygfQ=";
+-    hash = "sha256-9KxM8UWTIBpMMPosar2ZV9W35WmCLIWXD1ulWtqCKxM=";
++    hash = "sha256-eLGwAJmBDDvSODQUNr/zcPA/0DdXtVBiS7vg+iIYPDo=";
    };
  
-   outputs = [
-@@ -43,38 +44,31 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
    patches = [
--    # Deprecation warnings with Qt5.15, allow disabling -Werror
--    # Remove when version > 0.4
+-    # Remove when version > 0.5.2
 -    (fetchpatch {
--      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/1370777952c6a2efb85f582ff8ba085c2c0e290a.patch";
--      hash = "sha256-Z/dFrFo7WoPZlKto6wNGeWdopsi8iBjmd5ycbqMKgxo=";
+-      name = "0001-telephony-service-CMakeLists-Fix-Cross-conditional-for-QT_INSTALL_QML-determining.patch";
+-      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/c19463444af257c263f35127284d9787f3522f1f.patch";
+-      hash = "sha256-Dr/uev/z4pEiV4/QRmQ15+6wrD8rh+8vRcfWIi8FBCU=";
 -    })
 -
-     # Drop deprecated qt5_use_modules usage
-     # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/36 merged & in release
+-    # Remove when version > 0.5.2
+-    (fetchpatch {
+-      name = "0002-telephony-service-tests-libtelephonyservice-CMakeLists-Fix-ProtocolTest-build.patch";
+-      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/d8f0f38f8b723569c03d601ac803b079ed51d09e.patch";
+-      hash = "sha256-asDEzh8Yg6LXl6fdwan6IhwLEuzmDfmHI+pjpxJRbeE=";
+-    })
+-
+-    # Remove when https://gitlab.com/ubports/development/core/telephony-service/-/merge_requests/89 merged & in release
+-    (fetchpatch2 {
+-      name = "0003-telephony-service-Add-more-better-GNUInstallDirs-variables-usage.patch";
+-      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/9a35a50c587ebfdfb1e08b54ffec0d2e6fef1950.patch";
+-      hash = "sha256-jGeJlwbyVr0WkyGKY7Lw5dY/V9yN43DpZmuli6oRho0=";
+-    })
+-
+     # Remove when https://gitlab.com/ubports/development/core/telephony-service/-/merge_requests/90 merged & in release
      (fetchpatch {
--      url = "https://gitlab.com/OPNA2608/history-service/-/commit/b36ab377aca93555b29d1471d6eaa706b5c843ca.patch";
-+      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/b36ab377aca93555b29d1471d6eaa706b5c843ca.patch";
-       hash = "sha256-mOpXqqd4JI7lHtcWDm9LGCrtB8ERge04jMpHIagDM2k=";
+-      name = "0004-telephony-service-CMakeLists-Make-tests-optional.patch";
++      name = "0001-telephony-service-CMakeLists-Make-tests-optional.patch";
+       url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/9a8297bcf9b34d77ffdae3dfe4ad2636022976fb.patch";
+       hash = "sha256-Za4ZGKnw9iz2RP1LzLhKrEJ1vLUufWk8J07LmWDW40E=";
      })
- 
-     # Add more / correct existing GNUInstallDirs usage
-     # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/37 merged & in release
-     (fetchpatch {
--      url = "https://gitlab.com/OPNA2608/history-service/-/commit/bb4dbdd16e80dcd286d8edfb86b08f0b61bc7fec.patch";
-+      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/bb4dbdd16e80dcd286d8edfb86b08f0b61bc7fec.patch";
-       hash = "sha256-C/XaygI663yaU06klQD9g0NnbqYxHSmzdbrRxcfiJkk=";
-     })
- 
-     # Correct version information
-     # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/38 merged & in release
-     (fetchpatch {
--      url = "https://gitlab.com/OPNA2608/history-service/-/commit/30d9fbee203205ec1ea8fd19c9b6eb54c080a9e2.patch";
--      hash = "sha256-vSZ1ii5Yhw7pB+Pd1pjWnW7JsQxKnn+LeuBKo6qZjQs=";
-+      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/98458126f9f494b124134fb35c198af0545f6a98.patch";
-+      hash = "sha256-4EfLsaueKTCovl8EilN30cmfNfg19wvyCsbKqOrXtuw=";
-     })
- 
-     # Make tests optional
-     # Remove when https://gitlab.com/ubports/development/core/history-service/-/merge_requests/39 merged & in release
-     (fetchpatch {
--      url = "https://gitlab.com/OPNA2608/history-service/-/commit/cb5c80cffc35611657244e15a7eb10edcd598ccd.patch";
-+      url = "https://gitlab.com/ubports/development/core/history-service/-/commit/cb5c80cffc35611657244e15a7eb10edcd598ccd.patch";
-       hash = "sha256-MFHGu4OMScdThq9htUgFMpezP7Ym6YTIZUHWol20wqw=";
-     })
-   ];
-@@ -131,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     pkg-config
-     sqlite
-+    validatePkgConfig
-     wrapQtAppsHook
+-
+-    # libphonenumber -> protobuf -> abseil-cpp demands C++14
+-    # But uses std::string_view which is C++17?
+-    # Remove when version > 0.5.2
+-    (fetchpatch {
+-      name = "0005-telephony-service-Upgrade-C++-standard-to-C++17.patch";
+-      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/b77349acb4ab3f857a55481eeaf2af1dcecfb775.patch";
+-      hash = "sha256-vNtelYu/I9lv8EkNn8gB6zNgLJ24Znp9HYmLG9olFe8=";
+-    })
    ];
  
-@@ -193,6 +188,7 @@ stdenv.mkDerivation (finalAttrs: {
-       Database location: ~/.local/share/history-service/history.sqlite
-     '';
-     homepage = "https://gitlab.com/ubports/development/core/history-service";
-+    changelog = "https://gitlab.com/ubports/development/core/history-service/-/blob/${finalAttrs.version}/ChangeLog";
-     license = licenses.gpl3Only;
-     maintainers = teams.lomiri.members;
-     platforms = platforms.linux;
+   postPatch = ''

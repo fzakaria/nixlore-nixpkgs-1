@@ -1,39 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: unstable-2024-01-22 -> unstable-2024-01-23
-Date: Sun, 28 Jan 2024 04:08:44 +0000
-Message-ID: <284406.patch.633d37d5f124@nixpkgs.nixlore.dev>
-In-Reply-To: <284406@nixpkgs.nixlore.dev>
-References: <284406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trayscale: support Darwin
+Date: Sun, 28 Jan 2024 04:10:48 +0000
+Message-ID: <284407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284406/commits/633d37d5f124be4b786cec5ee015e945072122a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284407
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/eigenmath/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I haven't actually run this yet. Waiting for someone to confirm it works.
 
-diff --git a/pkgs/applications/science/math/eigenmath/default.nix b/pkgs/applications/science/math/eigenmath/default.nix
-index 3cd9384ecf1f..e23d252e3f27 100644
---- a/pkgs/applications/science/math/eigenmath/default.nix
-+++ b/pkgs/applications/science/math/eigenmath/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "unstable-2024-01-22";
-+  version = "unstable-2024-01-23";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "db4b22cd536cefbdf0b6c928f11c793a5580da0b";
--    hash = "sha256-T1GXh1go08XVTToEg5Dq4BuwTCxxqYwQsx+c8g1RPxg=";
-+    rev = "1d55696b742fee0b4ef8e39b7a420c00c2f1e329";
-+    hash = "sha256-AQdCFKDUWfNKxZoWp82DdxUA2GiMGWyuyh7Fkofm9kc=";
-   };
- 
-   checkPhase = let emulator = stdenv.hostPlatform.emulator buildPackages; in ''
+## Description of changes
+It previously failed to build with
+```
+Building subPackage ./cmd/trayscale
+# fyne.io/systray
+systray_darwin.m:1:9: fatal error: 'Cocoa/Cocoa.h' file not found
+```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284407
+base-commit: 68330abc1b9e35007b4a7a35b6b896609e3274dd

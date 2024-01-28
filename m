@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "oliviacrain" <oliviacrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.blebox-uniapi: 2.2.0 -> 2.2.1
-Date: Sun, 28 Jan 2024 18:48:59 +0000
-Message-ID: <284555.merged.1706467739@nixpkgs.nixlore.dev>
-In-Reply-To: <284555@nixpkgs.nixlore.dev>
-References: <284555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] spotify-cli: init at 0.3.12
+Date: Sun, 28 Jan 2024 18:53:19 +0000
+Message-ID: <284327.rc1468919267@nixpkgs.nixlore.dev>
+In-Reply-To: <284327.patch.a77b1604d9a8@nixpkgs.nixlore.dev>
+References: <284327@nixpkgs.nixlore.dev> <284327.patch.a77b1604d9a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284555
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327#discussion_r1468919267
+X-GitHub-Login: oliviacrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f5a43ef7705bf61568d73df4bd3cffe1ebb124d.
+> diff --git a/pkgs/by-name/sp/spotify-cli/package.nix b/pkgs/by-name/sp/spotify-cli/package.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, python3Packages, fetchFromGitHub, buildPythonApplication }:
+> +
+> +buildPythonApplication rec {
+
+I believe structuring this differently would allow you to avoid listing this package under `all-packages.nix`:
+
+```suggestion
+{ lib, python3, fetchFromGitHub }:
+
+python3.pkgs.buildPythonApplication rec {
+```

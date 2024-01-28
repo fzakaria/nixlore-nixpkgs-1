@@ -1,19 +1,20 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] api-linter: 1.63.2 -> 1.63.3
-Date: Sun, 28 Jan 2024 17:17:53 +0000
-Message-ID: <284577.r1847593520@nixpkgs.nixlore.dev>
-In-Reply-To: <284577@nixpkgs.nixlore.dev>
-References: <284577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oam-tools: init at 0.1.2, easyeasm: init at 1.0.6
+Date: Sun, 28 Jan 2024 17:22:27 +0000
+Message-ID: <284560.c1913666683@nixpkgs.nixlore.dev>
+In-Reply-To: <284560@nixpkgs.nixlore.dev>
+References: <284560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284577#pullrequestreview-1847593520
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284560#issuecomment-1913666683
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@nixpkgs-merge-bot merge
+  2 packages built:
 
-Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
+- easyeasm
+- oam-tools

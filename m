@@ -1,38 +1,25 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picom: 11 -> 11.1
-Date: Sun, 28 Jan 2024 19:20:05 +0000
-Message-ID: <284599.patch.70e500d09eb3@nixpkgs.nixlore.dev>
-In-Reply-To: <284599@nixpkgs.nixlore.dev>
-References: <284599@nixpkgs.nixlore.dev>
+Subject: Re: `awesome` is missing inputs
+Date: Sun, 28 Jan 2024 19:22:32 +0000
+Message-ID: <284596.c1913696427@nixpkgs.nixlore.dev>
+In-Reply-To: <284596@nixpkgs.nixlore.dev>
+References: <284596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284599/commits/70e500d09eb366eb093c8f6f4cc44894bcc650af
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284596#issuecomment-1913696427
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/picom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jtojnar so I think this is what's happening:
 
-diff --git a/pkgs/applications/window-managers/picom/default.nix b/pkgs/applications/window-managers/picom/default.nix
-index 27b54b23fa84..ade2c1e0ddfe 100644
---- a/pkgs/applications/window-managers/picom/default.nix
-+++ b/pkgs/applications/window-managers/picom/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "picom";
--  version = "11";
-+  version = "11.1";
- 
-   src = fetchFromGitHub {
-     owner = "yshui";
-     repo = "picom";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-KIblpEEW33ZxxTYuQ/lbUGEJcVdmSWdNOrVCvhOY/OU=";
-+    hash = "sha256-vdR3HzBZxtth3zJD3vMSlrnBTbopidw7FGKOk69S0R0=";
-     fetchSubmodules = true;
-   };
- 
+quoting cmake's documentation:
+
+> The following variables may be set upon return. Two sets of values exist: One for the common case (`<XXX> = <prefix>`) and another for the information pkg-config provides when called with the `--static` option (`<XXX> = <prefix>_STATIC`).
+
+(https://cmake.org/cmake/help/latest/module/FindPkgConfig.html#command:pkg_check_modules)
+
+if I enter the dev shell for awesome and run `pkg-config --libs glib-2.0`, it succeeds. but `pkg-config --static --libs glib-2.0` does produce the errors I saw.
+
+I think the `<prefix>_STATIC` variables were not used, thus the build succeeds.

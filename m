@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.clarifai-grpc: 10.0.4 -> 10.0.9
-Date: Sun, 28 Jan 2024 05:08:07 +0000
-Message-ID: <284422.patch.7fe75f45f525@nixpkgs.nixlore.dev>
-In-Reply-To: <284422@nixpkgs.nixlore.dev>
-References: <284422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
+Date: Sun, 28 Jan 2024 05:10:52 +0000
+Message-ID: <284256.rc1468751848@nixpkgs.nixlore.dev>
+In-Reply-To: <284256.rc1468663013@nixpkgs.nixlore.dev>
+References: <284256@nixpkgs.nixlore.dev> <284256.rc1468663013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284422/commits/7fe75f45f5257ffa684d8801e54aaa730a3c9420
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256#discussion_r1468751848
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/clarifai-grpc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+> @@ -61,14 +61,11 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    postPatch = lib.optionalString stdenv.isDarwin ''
+> -    # Modify mac_common.cmake to find the ICD where nixpkgs puts it.
+> -    substituteInPlace mac_common.cmake \
+> -      --replace MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
+> +    # Modify cube/CMakeLists.txt to find the ICD where nixpkgs puts it.
+> +    substituteInPlace cube/CMakeLists.txt \
+> +      --replace-fail MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
 
-diff --git a/pkgs/development/python-modules/clarifai-grpc/default.nix b/pkgs/development/python-modules/clarifai-grpc/default.nix
-index 511605a8ad99..fec7e49c412c 100644
---- a/pkgs/development/python-modules/clarifai-grpc/default.nix
-+++ b/pkgs/development/python-modules/clarifai-grpc/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "clarifai-grpc";
--  version = "10.0.4";
-+  version = "10.0.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Clarifai";
-     repo = "clarifai-python-grpc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-jhM+UfyaliVmUH6e3ArZvZokB8lDKS/fx8376cZwlQM=";
-+    hash = "sha256-SDGkAlIUCfz4G1TyGjSd4M5Syl8sw/aeUHT6J5V7RKg=";
-   };
- 
-   nativeBuildInputs = [
+The cube demo requires `ibtool`, so it still needs to be disabled. There’s just no need to fix up its `CMakeFiles.txt` to have the correct ICD path since it won’t ever be built.

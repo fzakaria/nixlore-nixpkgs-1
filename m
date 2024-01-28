@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/shells-environment: allow int and float in environment variables
-Date: Sun, 28 Jan 2024 18:12:55 +0000
-Message-ID: <276818.rc1468913151@nixpkgs.nixlore.dev>
-In-Reply-To: <276818.rc1451798117@nixpkgs.nixlore.dev>
-References: <276818@nixpkgs.nixlore.dev> <276818.rc1451798117@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jan 2024 18:43:42 +0000
+Message-ID: <276818.rc1468917888@nixpkgs.nixlore.dev>
+In-Reply-To: <276818.patch.c5371710de5d@nixpkgs.nixlore.dev>
+References: <276818@nixpkgs.nixlore.dev> <276818.patch.c5371710de5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#discussion_r1468913151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276818#discussion_r1468917888
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,8 +20,8 @@ Content-Transfer-Encoding: 8bit
 > -      type = with types; attrsOf (oneOf [ (listOf str) str path ]);
 > -      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else "${v}");
 > +      type = with types; attrsOf (oneOf [ (listOf (oneOf [ float int str ])) float int str path ]);
-> +      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else toString v);
+> +      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" (map toString v) else toString v);
 
-> I don't get your question
-
-`lib.concatMapStringsSep ":" toString [ 1 2 3 true false "test" ]`
+```suggestion
+      apply = mapAttrs (n: v: if isList v then concatMapStringsSep ":" toString v else toString v);
+```

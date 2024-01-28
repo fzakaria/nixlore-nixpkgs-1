@@ -1,50 +1,54 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] matrix-synapse-unwrapped: 1.98.0 -> 1.99.0
-Date: Sun, 28 Jan 2024 16:30:04 +0000
-Message-ID: <284565.patch.88df57e16ca7@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] element-{web,desktop}: 1.11.53 -> 1.11.54
+Date: Sun, 28 Jan 2024 16:30:05 +0000
+Message-ID: <284565.patch.373883d94b69@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/88df57e16ca7361bc391396eb37308507059f741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/373883d94b696cca1e6a8655937a7b4c0232f69f
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/element-hq/synapse/compare/v1.98.0...v1.99.0
-
-Changelog: https://github.com/element-hq/synapse/releases/tag/v1.99.0
-(cherry picked from commit 35d3a70aa46f5f8f242ccfedb73822eaa70f303f)
+https://github.com/element-hq/element-desktop/releases/tag/v1.11.54
+https://github.com/element-hq/element-web/releases/tag/v1.11.54
+(cherry picked from commit 6d8bbfe2e86c18c2a22d90e7d02c4c4e0fe424a9)
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
+ pkgs/top-level/all-packages.nix                        |  2 +-
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 95973c8bcae0..9f542ac98e76 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.98.0";
-+  version = "1.99.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-irPExb8rwQjkPp0b3x5hJG4Ay6OnITWIGRPxBSoP/Dk=";
-+    hash = "sha256-NS0in7zUkIS+fI5gQEua9y1UXspEHWNCntyZHZCtfPg=";
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
+index a75cce34abe7..0d20072fc4b7 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.nix
++++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
+@@ -1,9 +1,9 @@
+ {
+-  "version" = "1.11.53";
++  "version" = "1.11.54";
+   "hashes" = {
+-    "desktopSrcHash" = "sha256-+fqRK7Qatciyu5zSZQBOqzv029J9FAJSa/XdRPCnIXs=";
+-    "desktopYarnHash" = "0w9hqiq1dwv6asl0bf5kvqjvm4nfpqvd0k4s0rd84fki5ysl3ijv";
+-    "webSrcHash" = "sha256-1J0/LUT9IvJVrok/Hx/JMWQ5TXxH4+dShP44Sjv+q6U=";
+-    "webYarnHash" = "01kl3qhiwrs018p9ddc97c6k9rgpqbxx6cikz1ld47rliqg4f444";
++    "desktopSrcHash" = "sha256-lKqcFe73UoGExSK7GGLiknLiRcaP3mIwLzqWdwOKHvQ=";
++    "desktopYarnHash" = "0v3j54a2ixik424za0iwj4sf60g934480jyp5lblhg7z8y5xqks8";
++    "webSrcHash" = "sha256-4cAa1QjM3N0xFcwwgFtUMJ2hh9uYDn+BE8tcsIuU4U0=";
++    "webYarnHash" = "13rbll0p4fmmmx3vqdyb5zlxy6zj6sbfklw5v73dacy0j8hzvz2i";
    };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42b5b077265d..3c6a6ab0a7df 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5243,7 +5243,7 @@ with pkgs;
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-DHKhEFXquWfHfk54mTehjchg3KsB4CfzElXMt5Mp+Vg=";
-+    hash = "sha256-FQhHpbp8Rkkqp6Ngly/HP8iWGlWh5CDaztgAwKB/afI=";
+   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+-    electron = electron_27;
++    electron = electron_28;
    };
- 
-   postPatch = ''
+   element-desktop-wayland = writeScriptBin "element-desktop" ''
+     #!/bin/sh

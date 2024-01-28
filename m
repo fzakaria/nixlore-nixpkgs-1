@@ -1,17 +1,29 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `awesome` is missing inputs
-Date: Sun, 28 Jan 2024 19:01:03 +0000
-Message-ID: <284596.c1913691138@nixpkgs.nixlore.dev>
-In-Reply-To: <284596@nixpkgs.nixlore.dev>
-References: <284596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
+Date: Sun, 28 Jan 2024 19:04:10 +0000
+Message-ID: <284580.rc1468920781@nixpkgs.nixlore.dev>
+In-Reply-To: <284580.rc1468909205@nixpkgs.nixlore.dev>
+References: <284580@nixpkgs.nixlore.dev> <284580.rc1468909205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284596#issuecomment-1913691138
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580#discussion_r1468920781
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm :thinking: 
+> diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    mkdir -p $out/share/icons
+> +    ${if colorVariants != [] then ''
+> +    name= cp -r \
+> +      ${lib.optionalString (colorVariants != []) toString colorVariants} \
+> +      $out/share/icons/
+> +    ''
+> +    else ''
+> +      cp -rf MB-Blueberry-Suru-GLOW MB-Cherry-Suru-GLOW MB-Lime-Suru-GLOW MB-Mango-Suru-GLOW MB-Pistachio-Suru-GLOW MB-Plum-Suru-GLOW Material-Black-Blueberry-Numix-FLAT Material-Black-Blueberry-Numix Material-Black-Blueberry-Suru Material-Black-Cherry-Numix-FLAT Material-Black-Cherry-Numix Material-Black-Cherry-Suru Material-Black-Lime-Numix-FLAT Material-Black-Lime-Numix Material-Black-Lime-Suru Material-Black-Mango-Numix-FLAT Material-Black-Mango-Numix Material-Black-Mango-Suru Material-Black-Pistachio-Numix-FLAT Material-Black-Pistachio-Numix Material-Black-Pistachio-Suru Material-Black-Plum-Numix-FLAT Material-Black-Plum-Numix Material-Black-Plum-Suru $out/share/icons/
 
-do the errors come from cmake calling `pkg-config` with `--static`? and since the static flags aren't used it causes no harm.
+> yes, like this 👍🏼
+
+Fixed.

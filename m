@@ -1,17 +1,20 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Ten0" <Ten0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotube: init at 3.4.1
-Date: Sun, 28 Jan 2024 18:59:41 +0000
-Message-ID: <282975.r1847614036@nixpkgs.nixlore.dev>
-In-Reply-To: <282975@nixpkgs.nixlore.dev>
-References: <282975@nixpkgs.nixlore.dev>
+Subject: Re: perf is potentially being miscompiled
+Date: Sun, 28 Jan 2024 19:25:32 +0000
+Message-ID: <282983.c1913697122@nixpkgs.nixlore.dev>
+In-Reply-To: <282983@nixpkgs.nixlore.dev>
+References: <282983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282975#pullrequestreview-1847614036
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282983#issuecomment-1913697122
+X-GitHub-Login: Ten0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Overall looks good, but 3.4.1 just got released so we might want to update to that before we merge this PR.
+My current workaround:
+```nix
+let pkgs12 = (import <nixpkgs> { config = { replaceStdenv = ({ pkgs }: pkgs.overrideCC pkgs.stdenv pkgs.gcc12); }; });
+in pkgs12.linuxKernel.packages.linux_6_7.perf
+```
+takes a while to compile (recompiles perl and its dependencies), probably sub-optimal, but works.

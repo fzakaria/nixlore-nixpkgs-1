@@ -1,20 +1,61 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jacob Moody" <moody@posixcafe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] nixos/resolved: add dnsovertls option
-Date: Sun, 28 Jan 2024 03:10:50 +0000
-Message-ID: <284395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/resolved: add dnsovertls option
+Date: Sun, 28 Jan 2024 03:10:51 +0000
+Message-ID: <284395.patch.5a0b0a7701ea@nixpkgs.nixlore.dev>
+In-Reply-To: <284395@nixpkgs.nixlore.dev>
+References: <284395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284395/commits/5a0b0a7701ea339b69fe25787f8932cba5027042
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #281055.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit dfc87b9048ebf19902077ce045d2e465880b35e1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/284395
-base-commit: a93f891e7511780bd9172e69db574242acc79043
+ nixos/modules/system/boot/resolved.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/nixos/modules/system/boot/resolved.nix b/nixos/modules/system/boot/resolved.nix
+index b898a6317962..0e0833e57b9a 100644
+--- a/nixos/modules/system/boot/resolved.nix
++++ b/nixos/modules/system/boot/resolved.nix
+@@ -94,6 +94,29 @@ in
+       '';
+     };
+ 
++    services.resolved.dnsovertls = mkOption {
++      default = "false";
++      example = "true";
++      type = types.enum [ "true" "opportunistic" "false" ];
++      description = lib.mdDoc ''
++        If set to
++        - `"true"`:
++            all DNS lookups will be encrypted. This requires
++            that the DNS server supports DNS-over-TLS and
++            has a valid certificate. If the hostname was specified
++            via the `address#hostname` format in {option}`services.resolved.domains`
++            then the specified hostname is used to validate its certificate.
++        - `"opportunistic"`:
++            all DNS lookups will attempt to be encrypted, but will fallback
++            to unecrypted requests if the server does not support DNS-over-TLS.
++            Note that this mode does allow for a malicious party to conduct a
++            downgrade attack by immitating the DNS server and pretending to not
++            support encryption.
++        - `"false"`:
++            all DNS lookups are done unencrypted.
++      '';
++    };
++
+     services.resolved.extraConfig = mkOption {
+       default = "";
+       type = types.lines;
+@@ -140,6 +163,7 @@ in
+           "Domains=${concatStringsSep " " cfg.domains}"}
+         LLMNR=${cfg.llmnr}
+         DNSSEC=${cfg.dnssec}
++        DNSOverTLS=${cfg.dnsovertls}
+         ${config.services.resolved.extraConfig}
+       '';
+ 

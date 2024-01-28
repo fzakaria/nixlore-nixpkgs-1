@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2023.12.8 -> 2023.12.9
-Date: Sun, 28 Jan 2024 08:33:55 +0000
-Message-ID: <284464.patch.5ab38f7147cb@nixpkgs.nixlore.dev>
-In-Reply-To: <284464@nixpkgs.nixlore.dev>
-References: <284464@nixpkgs.nixlore.dev>
+Subject: Cache cross toolchains on aarch64-darwin
+Date: Sun, 28 Jan 2024 08:35:04 +0000
+Message-ID: <284465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284464/commits/5ab38f7147cb865677ad65c29095fffb2300c560
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284465
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 39a950eab512..4b3b8c0e0c31 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -18,14 +18,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "esphome";
--  version = "2023.12.8";
-+  version = "2023.12.9";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-aDFp0lWltju31MJigmkXS0dcdALd5d2hXBRaPUCbMJ4=";
-+    hash = "sha256-8SHf6cbPYPZctjJgIuEb7eOJVi5hWNONyRnMXK0iBXc=";
-   };
- 
-   nativeBuildInputs = with python.pkgs; [
+`aarch64-darwin` is ~~slowly~~ quickly becoming the main darwin architecture. I think it would make sense to start binary caching cross toolchains for it.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build -f . pkgsCross.aarch64-multiplatform.<pkg>`
+2. It takes hours to build the cross toolchain before building the actual package
+
+### Expected behavior
+The toolchain should be binary cached so it starts building `<pkg>` (or its dependencies) immediately.
+
+### Additional context
+
+We currently list `supportedSystems ? [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" ]` in `release-cross.nix`.
+
+I presume we just need to add `aarch64-darwin` to it? I guess we also need to consider the additional build time this is going to add to Hydra?
+
+One alternative is also to drop `x86_64-darwin` if additional build time is a major problem. Though that probably uses different hardware? I'm not actually familiar with nixpkgs infra.
+
+### Notify maintainers
+
+@reckenrode @wegank @Ericson2314 @sternenseemann @Artturin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284465

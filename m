@@ -1,17 +1,28 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refurb: 1.27.0 -> 1.28.0
-Date: Sun, 28 Jan 2024 08:42:19 +0000
-Message-ID: <284318.r1847443315@nixpkgs.nixlore.dev>
-In-Reply-To: <284318@nixpkgs.nixlore.dev>
-References: <284318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20240125 -> 0.10.0.20240127
+Date: Sun, 28 Jan 2024 08:44:35 +0000
+Message-ID: <284461.c1913518046@nixpkgs.nixlore.dev>
+In-Reply-To: <284461@nixpkgs.nixlore.dev>
+References: <284461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284318#pullrequestreview-1847443315
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284461#issuecomment-1913518046
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: knl <knl@users.noreply.github.com>
+  10 packages built:
+
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

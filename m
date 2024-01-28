@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pylutron-caseta: 0.18.3 -> 0.19.0
-Date: Sun, 28 Jan 2024 08:30:05 +0000
-Message-ID: <284462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pylutron-caseta: 0.18.3 -> 0.19.0
+Date: Sun, 28 Jan 2024 08:30:06 +0000
+Message-ID: <284462.patch.2a611325acbf@nixpkgs.nixlore.dev>
+In-Reply-To: <284462@nixpkgs.nixlore.dev>
+References: <284462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284462/commits/2a611325acbff37d7fe6253e686ec83003bab87a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/gurumitts/pylutron-caseta/compare/refs/tags/v0.18.3...v0.19.0
 
 Changelog: https://github.com/gurumitts/pylutron-caseta/blob/v0.19.0/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pylutron-caseta/default.nix               | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284462
-base-commit: 36ef680218f030e706b14ad3b409064825bca87a
+diff --git a/pkgs/development/python-modules/pylutron-caseta/default.nix b/pkgs/development/python-modules/pylutron-caseta/default.nix
+index e069e902687f..c95a36aa8eca 100644
+--- a/pkgs/development/python-modules/pylutron-caseta/default.nix
++++ b/pkgs/development/python-modules/pylutron-caseta/default.nix
+@@ -1,37 +1,50 @@
+ { lib
+ , async-timeout
+ , buildPythonPackage
++, click
+ , cryptography
+ , fetchFromGitHub
++, hatchling
+ , pytest-asyncio
+ , pytest-timeout
+ , pytestCheckHook
+ , pythonOlder
+-, setuptools
++, xdg
++, zeroconf
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pylutron-caseta";
+-  version = "0.18.3";
+-  format = "pyproject";
++  version = "0.19.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "gurumitts";
+-    repo = pname;
++    repo = "pylutron-caseta";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tjmMu7LUne+hLLTXGqHhci9/PZiuQ10mQaARvL2sdIM=";
++    hash = "sha256-/xTHtzXEFGL2/oP1oVxJj7GO3fSZ5CwjXDdp6OLhlzM=";
+   };
+ 
+   nativeBuildInputs = [
+-    setuptools
++    hatchling
+   ];
+ 
+   propagatedBuildInputs = [
+     cryptography
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    async-timeout
+   ];
+ 
++  passthru.optional-dependencies = {
++    cli = [
++      click
++      xdg
++      zeroconf
++    ];
++  };
++
+   nativeCheckInputs = [
+     pytest-asyncio
+     pytest-timeout

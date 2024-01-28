@@ -1,54 +1,65 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [23.11] mbedtls: 3.5.1 -> 3.5.2, mbedtls_2: 2.28.6 -> 2.28.7
-Date: Sun, 28 Jan 2024 12:41:39 +0000
-Message-ID: <284506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mbedtls: 3.5.0 -> 3.5.1, mbedtls_2: 2.28.5 -> 2.28.6
+Date: Sun, 28 Jan 2024 12:41:40 +0000
+Message-ID: <284506.patch.9adcad5138f5@nixpkgs.nixlore.dev>
+In-Reply-To: <284506@nixpkgs.nixlore.dev>
+References: <284506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284506/commits/9adcad5138f510655a3abebd8f9aad014618c079
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Upstream license was updated from Apache-2.0 to Apache-2.0 OR
+GPL-2.0-or-later.
 
-CVE-2024-23170
-CVE-2024-23775
-
-Backport of #284131 and preceding bump.
-
-Also built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform` variants. Built on aarch64-linux - both versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/Mbed-TLS/mbedtls/blob/v3.5.1/ChangeLog
+Changelog: https://github.com/Mbed-TLS/mbedtls/blob/v2.28.6/ChangeLog
+(cherry picked from commit 9593d338a0561779fdd90028ce7fc438081a7a45)
 ---
+ pkgs/development/libraries/mbedtls/2.nix       | 4 ++--
+ pkgs/development/libraries/mbedtls/3.nix       | 4 ++--
+ pkgs/development/libraries/mbedtls/generic.nix | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284506
-base-commit: ff92eceeb3da1ec957746f3447b446aee9561972
+diff --git a/pkgs/development/libraries/mbedtls/2.nix b/pkgs/development/libraries/mbedtls/2.nix
+index 18793114c219..b5d8da101618 100644
+--- a/pkgs/development/libraries/mbedtls/2.nix
++++ b/pkgs/development/libraries/mbedtls/2.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
+ 
+ callPackage ./generic.nix {
+-  version = "2.28.5";
+-  hash = "sha256-Gl4UQMSvAwYbOi2b/AUMz+zgkOl1o0UA2VveF/3ek8o=";
++  version = "2.28.6";
++  hash = "sha256-1YyA3O0/u7Tcf8rhNmrMGF64/tnitQH65THpXa7N7P8=";
+ }
+diff --git a/pkgs/development/libraries/mbedtls/3.nix b/pkgs/development/libraries/mbedtls/3.nix
+index ca069cca1ead..fe463c43f91d 100644
+--- a/pkgs/development/libraries/mbedtls/3.nix
++++ b/pkgs/development/libraries/mbedtls/3.nix
+@@ -1,6 +1,6 @@
+ { callPackage }:
+ 
+ callPackage ./generic.nix {
+-  version = "3.5.0";
+-  hash = "sha256-uHHQmaAmFS8Vd7PrAfRpK+aNi3pJ76XBC7rFWcd16NU=";
++  version = "3.5.1";
++  hash = "sha256-HxsHcGbSExp1aG5yMR/J3kPL4zqnmNoN5T5wfV3APaw=";
+ }
+diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
+index 3ca0b491fb89..2e79a593b7c3 100644
+--- a/pkgs/development/libraries/mbedtls/generic.nix
++++ b/pkgs/development/libraries/mbedtls/generic.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.trustedfirmware.org/projects/mbed-tls/";
+     changelog = "https://github.com/Mbed-TLS/mbedtls/blob/${pname}-${version}/ChangeLog";
+     description = "Portable cryptographic and TLS library, formerly known as PolarSSL";
+-    license = licenses.asl20;
++    license = [ licenses.asl20 /* or */ licenses.gpl2Plus ];
+     platforms = platforms.all;
+     maintainers = with maintainers; [ raphaelr ];
+   };

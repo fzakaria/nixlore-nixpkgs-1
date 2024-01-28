@@ -1,19 +1,17 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fast-float: init at 6.0.0
-Date: Sun, 28 Jan 2024 22:07:20 +0000
-Message-ID: <284302.c1913737045@nixpkgs.nixlore.dev>
-In-Reply-To: <284302@nixpkgs.nixlore.dev>
-References: <284302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2024.1.24 -> 2024.1.30
+Date: Sun, 28 Jan 2024 22:10:17 +0000
+Message-ID: <284499.r1847640571@nixpkgs.nixlore.dev>
+In-Reply-To: <284499@nixpkgs.nixlore.dev>
+References: <284499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284302#issuecomment-1913737045
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284499#pullrequestreview-1847640571
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284302` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- fast-float
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

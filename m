@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.4.1 -> 4.5.0
-Date: Sun, 28 Jan 2024 09:41:37 +0000
-Message-ID: <284346.r1847467445@nixpkgs.nixlore.dev>
-In-Reply-To: <284346@nixpkgs.nixlore.dev>
-References: <284346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.8.2 -> 0.9.0
+Date: Sun, 28 Jan 2024 09:43:21 +0000
+Message-ID: <284298.c1913535203@nixpkgs.nixlore.dev>
+In-Reply-To: <284298@nixpkgs.nixlore.dev>
+References: <284298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284346#pullrequestreview-1847467445
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284298#issuecomment-1913535203
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works great :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+@ofborg build supersonic supersonic-wayland

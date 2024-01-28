@@ -1,27 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Sun, 28 Jan 2024 11:07:02 +0000
-Message-ID: <284010.rc1468821913@nixpkgs.nixlore.dev>
-In-Reply-To: <284010.rc1468820597@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev> <284010.rc1468820597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openscad-unstable: init at 2024-01-22
+Date: Sun, 28 Jan 2024 11:29:13 +0000
+Message-ID: <283651.merged.1706441353@nixpkgs.nixlore.dev>
+In-Reply-To: <283651@nixpkgs.nixlore.dev>
+References: <283651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1468821913
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283651
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    curl
-> +    pkg-config
-> +    protobuf
-> +    rustPlatform.bindgenHook
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    xcbuild.xcrun
-
-Should have read the other comments first, I see you haven't found a way around this yet :)
+Merged into master as e55adab288be297b7653f71ab224b90313d03013.

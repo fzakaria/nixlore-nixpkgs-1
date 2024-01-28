@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterburn: 5.4.3 -> 5.5.1
-Date: Sun, 28 Jan 2024 09:56:05 +0000
-Message-ID: <273863.merged.1706435765@nixpkgs.nixlore.dev>
-In-Reply-To: <273863@nixpkgs.nixlore.dev>
-References: <273863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bazel_6: Fix empty bzlmod lock file
+Date: Sun, 28 Jan 2024 17:02:26 +0000
+Message-ID: <273774.c1913661011@nixpkgs.nixlore.dev>
+In-Reply-To: <273774@nixpkgs.nixlore.dev>
+References: <273774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273863
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273774#issuecomment-1913661011
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e5bfeb8ffc58bd9677aa1c874b3df37fe369d28.
+Apologies I'm not very active these days, will look at https://github.com/NixOS/nixpkgs/pull/283480.

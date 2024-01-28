@@ -1,30 +1,52 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "gaurang-ingale" <gaurang-ingale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maplibre-gl-native: fix build with gcc 13
-Date: Sun, 28 Jan 2024 16:55:56 +0000
-Message-ID: <284574.patch.273af5cdaac5@nixpkgs.nixlore.dev>
-In-Reply-To: <284574@nixpkgs.nixlore.dev>
-References: <284574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make the Logseq package accept command line arguments
+Date: Sun, 28 Jan 2024 17:01:02 +0000
+Message-ID: <284575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284574/commits/273af5cdaac56b32c90ec6e435b4bd6f32150bbb
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284575
+X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/maplibre-gl-native/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
+Allow adding command line arguments to the Logseq package using Nix Overlays.
 
-diff --git a/pkgs/development/libraries/maplibre-gl-native/default.nix b/pkgs/development/libraries/maplibre-gl-native/default.nix
-index 65a5c266ee6a..722f51dc9a44 100644
---- a/pkgs/development/libraries/maplibre-gl-native/default.nix
-+++ b/pkgs/development/libraries/maplibre-gl-native/default.nix
-@@ -60,6 +60,7 @@ mkDerivation rec {
-     # Needed with GCC 12 but problematic with some old GCCs
-     "-Wno-error=use-after-free"
-   ]);
-+  env.CXXFLAGS = "-include cstdint";
- 
-   meta = with lib; {
-     description = "Open-source alternative to Mapbox GL Native";
+A good example of this is the Edge Browser package.
+
+https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284575
+base-commit: c35795053901c863246278bd277cdd0a9fff7501

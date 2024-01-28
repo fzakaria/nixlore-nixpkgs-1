@@ -1,62 +1,143 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gramps: clean up, drop old builder
-Date: Sun, 28 Jan 2024 23:35:12 +0000
-Message-ID: <284637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gramps: clean up, drop old builder
+Date: Sun, 28 Jan 2024 23:35:13 +0000
+Message-ID: <284637.patch.76db8612d3a2@nixpkgs.nixlore.dev>
+In-Reply-To: <284637@nixpkgs.nixlore.dev>
+References: <284637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284637/commits/76db8612d3a229b337568168d1bfa1decde51f34
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR contains some cleanup for the `gramps` package.
-I removed the old `installPhase`, and used some patches instead to fix some files not installing properly.
-
-I added the `disabled` attribute.
-
-I changed `pythonPath` to `propagatedBuildInputs`, not sure if it's exactly the same, but it seems to work fine.
-
-I had to manually add the `unittestCheckHook` so that tests run properly.
-
-I set `dontWrapGApps = true;` and added a `preFixup` hook so that the package doesn't get wrapped twice.
-
-I also modified some of the `meta` attributes:
-- set `mainProgram`
-- use `src.rev` inside `changelog`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gramps/default.nix | 72 +++++++++++------------
+ 1 file changed, 35 insertions(+), 37 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284637
-base-commit: ff5b2d7d00327321496052c87608b6d3f7f6d1ad
+diff --git a/pkgs/applications/misc/gramps/default.nix b/pkgs/applications/misc/gramps/default.nix
+index 7539b22087c3..9f7b3db6178e 100644
+--- a/pkgs/applications/misc/gramps/default.nix
++++ b/pkgs/applications/misc/gramps/default.nix
+@@ -21,13 +21,22 @@
+ }:
+ 
+ let
+-  inherit (pythonPackages) python buildPythonApplication;
++  inherit (pythonPackages) python buildPythonApplication pythonOlder;
+ in
+ buildPythonApplication rec {
+   version = "5.1.6";
+   pname = "gramps";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "gramps-project";
++    repo = "gramps";
++    rev = "v${version}";
++    hash = "sha256-BerkDXdFYfZ3rV5AeMo/uk53IN2U5z4GFs757Ar26v0=";
++  };
++
+   nativeBuildInputs = [
+     wrapGAppsHook
+     intltool
+@@ -36,12 +45,14 @@ buildPythonApplication rec {
+     pythonPackages.setuptools
+   ];
+ 
+-  nativeCheckInputs = [
+-    glibcLocales
+-    pythonPackages.jsonschema
+-    pythonPackages.mock
+-    pythonPackages.lxml
+-  ];
++  dontWrapGApps = true;
++
++  nativeCheckInputs = [ glibcLocales ] ++ (with pythonPackages; [
++    unittestCheckHook
++    jsonschema
++    mock
++    lxml
++  ]);
+ 
+   buildInputs = [ gtk3 pango gexiv2 ]
+     # Map support
+@@ -52,14 +63,7 @@ buildPythonApplication rec {
+     ++ lib.optional enableGhostscript ghostscript
+   ;
+ 
+-  src = fetchFromGitHub {
+-    owner = "gramps-project";
+-    repo = "gramps";
+-    rev = "v${version}";
+-    hash = "sha256-BerkDXdFYfZ3rV5AeMo/uk53IN2U5z4GFs757Ar26v0=";
+-  };
+-
+-  pythonPath = with pythonPackages; [
++  propagatedBuildInputs = with pythonPackages; [
+     bsddb3
+     pyicu
+     pygobject3
+@@ -75,34 +79,27 @@ buildPythonApplication rec {
+     })
+   ];
+ 
+-  # Same installPhase as in buildPythonApplication but without --old-and-unmanageble
+-  # install flag.
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p "$out/${python.sitePackages}"
+-
+-    export PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH"
+-
+-    ${python}/bin/${python.executable} setup.py install \
+-      --install-lib=$out/${python.sitePackages} \
+-      --prefix="$out"
+-
+-    eapth="$out/${python.sitePackages}/easy-install.pth"
+-    if [ -e "$eapth" ]; then
+-        # move colliding easy_install.pth to specifically named one
+-        mv "$eapth" $(dirname "$eapth")/${pname}-${version}.pth
+-    fi
+-
+-    rm -f "$out/${python.sitePackages}"/site.py*
++  # fix bug with resolving the resource-path - remove next release
++  postPatch = ''
++    substituteInPlace gramps/gen/utils/resourcepath.py \
++        --replace-fail "fp.readline()" "fp.readline().rstrip()"
++  '';
+ 
+-    runHook postInstall
++  # tell gramps where the share directory is - remove next release
++  postInstall = ''
++    echo $out/share > $out/${python.sitePackages}/gramps/gen/utils/resource-path
+   '';
+ 
+   preCheck = ''
+     export HOME=$TMPDIR
+   '';
+ 
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++    )
++  '';
++
+   # https://github.com/NixOS/nixpkgs/issues/149812
+   # https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-hooks-gobject-introspection
+   strictDeps = false;
+@@ -110,8 +107,9 @@ buildPythonApplication rec {
+   meta = with lib; {
+     description = "Genealogy software";
+     homepage = "https://gramps-project.org";
++    mainProgram = "gramps";
+     maintainers = with maintainers; [ jk pinpox ];
+-    changelog = "https://github.com/gramps-project/gramps/blob/v${version}/ChangeLog";
++    changelog = "https://github.com/gramps-project/gramps/blob/${src.rev}/ChangeLog";
+     longDescription = ''
+       Every person has their own story but they are also part of a collective
+       family history. Gramps gives you the ability to record the many details of

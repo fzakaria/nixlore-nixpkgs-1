@@ -1,45 +1,20 @@
-From: "bandithedoge" <bandithedoge@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lutris: add gstreamer and plugins to fhsenv
-Date: Sun, 28 Jan 2024 18:07:07 +0000
-Message-ID: <284593.patch.9d5d6bf10229@nixpkgs.nixlore.dev>
-In-Reply-To: <284593@nixpkgs.nixlore.dev>
-References: <284593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] fuchsia-cursor: init at 2.0.0
+Date: Sun, 28 Jan 2024 18:08:06 +0000
+Message-ID: <284594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284593/commits/9d5d6bf1022986677628b749e1906074bdc45372
-X-GitHub-Login: bandithedoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284594
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lutris/fhsenv.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Bot-based backport to `release-23.11`, triggered by a label in #284547.
 
-diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
-index 7f78b60f45bc..acdbf8835e31 100644
---- a/pkgs/applications/misc/lutris/fhsenv.nix
-+++ b/pkgs/applications/misc/lutris/fhsenv.nix
-@@ -12,6 +12,14 @@ let
-     libX11 libXrender libXrandr libxcb libXmu libpthreadstubs libXext libXdmcp
-     libXxf86vm libXinerama libSM libXv libXaw libXi libXcursor libXcomposite
-   ];
-+  gstreamerDeps = pkgs: with pkgs.gst_all_1; [
-+    gstreamer
-+    gst-plugins-base
-+    gst-plugins-good
-+    gst-plugins-ugly
-+    gst-plugins-bad
-+    gst-libav
-+  ];
- 
- in buildFHSEnv {
-   name = "lutris";
-@@ -121,6 +129,7 @@ in buildFHSEnv {
-     # Winetricks
-     fribidi
-   ] ++ xorgDeps pkgs
-+    ++ gstreamerDeps pkgs
-     ++ extraLibraries pkgs;
- 
-   extraInstallCommands = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284594
+base-commit: 966a2094c6f5355f5431b5888b6748f7938ddbbe

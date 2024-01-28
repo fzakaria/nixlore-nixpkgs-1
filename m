@@ -1,50 +1,47 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "Heinz Deinhart" <heinz@nix.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ddnet: 18.0.1 -> 18.0.2
-Date: Sun, 28 Jan 2024 13:32:30 +0000
-Message-ID: <284516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ddnet: 18.0.1 -> 18.0.2
+Date: Sun, 28 Jan 2024 13:32:31 +0000
+Message-ID: <284516.patch.21d450c05c81@nixpkgs.nixlore.dev>
+In-Reply-To: <284516@nixpkgs.nixlore.dev>
+References: <284516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284516/commits/21d450c05c817785262cb00579d5c817a7648388
 X-GitHub-Login: atemp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://ddnet.org/downloads/#18.0
 https://github.com/ddnet/ddnet/compare/18.0.1...18.0.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/ddnet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284516
-base-commit: e63efbf4e95d3ea3c147617e41cee3fb1dee5587
+diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
+index 796074a0d50c..8e078e13f683 100644
+--- a/pkgs/games/ddnet/default.nix
++++ b/pkgs/games/ddnet/default.nix
+@@ -35,19 +35,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddnet";
+-  version = "18.0.1";
++  version = "18.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ddnet";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-CgmFljI9/S544Hm9J4CEqvNgepPM02JgJZJ5HX1d3wU=";
++    hash = "sha256-ywHPs1bRLxx8nd1D5LgMKkSxVPEuqWxaLzF+1nqNkto=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}";
+     inherit src;
+-    hash = "sha256-oGZOgSPMnrzwEyUvXqdfquCWCFslPfD9C0vT8mILI+s=";
++    hash = "sha256-UPe1EMFwS1We2I9Ba8Ku2DTnnUFEl2wapfbDNiWMb1w";
+   };
+ 
+   nativeBuildInputs = [

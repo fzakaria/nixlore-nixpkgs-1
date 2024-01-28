@@ -1,15 +1,17 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_staging-23.11]_glib:_2.78.3_=E2=86=92?= =?utf-8?q?_2.78.4?=
-Date: Sun, 28 Jan 2024 07:35:08 +0000
-Message-ID: <284319.merged.1706427308@nixpkgs.nixlore.dev>
-In-Reply-To: <284319@nixpkgs.nixlore.dev>
-References: <284319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.clarifai-grpc: 10.0.4 -> 10.0.9
+Date: Sun, 28 Jan 2024 07:44:56 +0000
+Message-ID: <284422.r1847426467@nixpkgs.nixlore.dev>
+In-Reply-To: <284422@nixpkgs.nixlore.dev>
+References: <284422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284319
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284422#pullrequestreview-1847426467
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-23.11 as ac60eaff15a3a96bbec69d4316ab538f8f00d235.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

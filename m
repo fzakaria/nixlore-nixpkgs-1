@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.libknot: 3.3.3 -> 3.3.4
-Date: Sun, 28 Jan 2024 15:49:09 +0000
-Message-ID: <284554.patch.39a038962d27@nixpkgs.nixlore.dev>
-In-Reply-To: <284554@nixpkgs.nixlore.dev>
-References: <284554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yx: 1.0.0 -> 1.0.2
+Date: Sun, 28 Jan 2024 15:50:14 +0000
+Message-ID: <284353.merged.1706457014@nixpkgs.nixlore.dev>
+In-Reply-To: <284353@nixpkgs.nixlore.dev>
+References: <284353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284554/commits/39a038962d27cb74fe191b365cfcee72e228fe2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284353
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libknot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/libknot/default.nix b/pkgs/development/python-modules/libknot/default.nix
-index fd5b0451381b..f79e4d638eba 100644
---- a/pkgs/development/python-modules/libknot/default.nix
-+++ b/pkgs/development/python-modules/libknot/default.nix
-@@ -11,12 +11,12 @@
- 
- buildPythonPackage rec {
-   pname = "libknot";
--  version = "3.3.3";
-+  version = "3.3.4";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-w8VAA+llRg1xeAMRe7ISHo8H+qGi247jwOjTZHecFVM=";
-+    hash = "sha256-KRxc34lqOGuYJM2mUsYrjfiVCQNBxcQyO30wPLf17+Q=";
-   };
- 
-   postPatch = ''
+Merged into master as 933597089d3a23e086fff100ff0a10127a4b211c.

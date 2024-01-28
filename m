@@ -1,39 +1,20 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemmy: fix nginx config generation
-Date: Sun, 28 Jan 2024 16:17:34 +0000
-Message-ID: <284562.patch.c34a1d5135e9@nixpkgs.nixlore.dev>
-In-Reply-To: <284562@nixpkgs.nixlore.dev>
-References: <284562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] ungoogled-chromium: 120.0.6099.224-1 -> 121.0.6167.85-1
+Date: Sun, 28 Jan 2024 16:23:01 +0000
+Message-ID: <284563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284562/commits/c34a1d5135e95f0933d9d2f2ea405fee2335027e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284563
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/lemmy.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #284522.
 
-diff --git a/nixos/modules/services/web-apps/lemmy.nix b/nixos/modules/services/web-apps/lemmy.nix
-index bde9051a7033..968dcac93fab 100644
---- a/nixos/modules/services/web-apps/lemmy.nix
-+++ b/nixos/modules/services/web-apps/lemmy.nix
-@@ -204,7 +204,6 @@ in
-           };
-           "/" = {
-             # mixed frontend and backend requests, based on the request headers
--            proxyPass = "$proxpass";
-             recommendedProxySettings = true;
-             extraConfig = ''
-               set $proxpass "${ui}";
-@@ -220,6 +219,8 @@ in
- 
-               # Cuts off the trailing slash on URLs to make them valid
-               rewrite ^(.+)/+$ $1 permanent;
-+
-+              proxy_pass $proxpass;
-             '';
-           };
-         };
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284563
+base-commit: 40cd68265f115b8be2c1d7e8c79cbcc3eb5eaac7

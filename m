@@ -1,21 +1,15 @@
-From: "IogaMaster" <IogaMaster@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manix: 0.7.1 -> 0.8.0
-Date: Sun, 28 Jan 2024 06:52:35 +0000
-Message-ID: <280617.c1913477448@nixpkgs.nixlore.dev>
-In-Reply-To: <280617@nixpkgs.nixlore.dev>
-References: <280617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.ansible: 9.0.1 -> 9.1.0
+Date: Sun, 28 Jan 2024 07:04:10 +0000
+Message-ID: <280703.merged.1706425450@nixpkgs.nixlore.dev>
+In-Reply-To: <280703@nixpkgs.nixlore.dev>
+References: <280703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280617#issuecomment-1913477448
-X-GitHub-Login: IogaMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280703
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently an issue with manix.
-I don't believe it has anything to do with this pr.
-
-See here:
-```console
- nix run github:nix-community/manix -- mergeAttrs
-```
+Merged into master as a8c8224d8f866c39ae0a8b3ea0dfe667aa7dc450.

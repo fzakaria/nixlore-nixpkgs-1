@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "meain" <meain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 3.26.12 -> 4.1.0
-Date: Sun, 28 Jan 2024 11:19:12 +0000
-Message-ID: <282857.c1913559765@nixpkgs.nixlore.dev>
-In-Reply-To: <282857@nixpkgs.nixlore.dev>
-References: <282857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golines: 0.11.0 -> 0.12.2
+Date: Sun, 28 Jan 2024 11:56:46 +0000
+Message-ID: <282993.r1847516517@nixpkgs.nixlore.dev>
+In-Reply-To: <282993@nixpkgs.nixlore.dev>
+References: <282993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282857#issuecomment-1913559765
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282993#pullrequestreview-1847516517
+X-GitHub-Login: meain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-282857-to-release-23.11 origin/release-23.11
-cd .worktree/backport-282857-to-release-23.11
-git switch --create backport-282857-to-release-23.11
-git cherry-pick -x 946ac7831c493e622195dfd930eadbb11289ba7a
-```
+Reviewed-by: meain <meain@users.noreply.github.com>

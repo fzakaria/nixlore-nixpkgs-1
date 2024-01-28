@@ -1,49 +1,32 @@
 From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] avidemux: make install path match rpath; fix runtime
-Date: Sun, 28 Jan 2024 16:29:25 +0000
-Message-ID: <284565.patch.4aa7a80930f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] avidemux: fix double wrapped binaries
+Date: Sun, 28 Jan 2024 16:29:26 +0000
+Message-ID: <284565.patch.d587a1dd84bf@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/4aa7a80930f87eeae76a16d0ff29f4f38b01efce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/d587a1dd84bf7b6db8ddcfbc17f0ac3f106851a7
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 33b76fae22c03ce8e80e238d85a489de9050b153)
+(cherry picked from commit 5ebb08e320b5656d7bb0f9df70b9339b1f2a4d19)
 ---
- pkgs/applications/video/avidemux/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ pkgs/applications/video/avidemux/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
-index 856bc95a477d..6592173bb511 100644
+index 6592173bb511..06951debf5ac 100644
 --- a/pkgs/applications/video/avidemux/default.nix
 +++ b/pkgs/applications/video/avidemux/default.nix
-@@ -83,6 +83,11 @@ stdenv.mkDerivation rec {
+@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals withQT [ qttools qtbase ]
+     ++ lib.optional withVPX libvpx;
  
-     ln -s "$out/bin/avidemux3_${default}" "$out/bin/avidemux"
- 
-+    # make the install path match the rpath
-+    if [[ -d ''${!outputLib}/lib64 ]]; then
-+      mv ''${!outputLib}/lib64 ''${!outputLib}/lib
-+      ln -s lib ''${!outputLib}/lib64
-+    fi
-     fixupPhase
-   '';
- 
-@@ -93,13 +98,5 @@ stdenv.mkDerivation rec {
-     # "CPU not supported" errors on AArch64
-     platforms = [ "i686-linux" "x86_64-linux" ];
-     license = licenses.gpl2;
--    # Downstream we experience:
--    #
--    # https://github.com/NixOS/nixpkgs/issues/239424
--    #
--    # Upstream doesn't have a contact page / Bug tracker, so it's not easy to
--    # notify them about it. Using firejail might help, as some commented
--    # downstream.
--    broken = true;
-   };
- }
++  dontWrapQtApps = true;
++
+   buildCommand = let
+     wrapWith = makeWrapper: filename:
+       "${makeWrapper} ${filename} --set ADM_ROOT_DIR $out --prefix LD_LIBRARY_PATH : ${libXext}/lib";

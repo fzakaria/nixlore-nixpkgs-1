@@ -1,17 +1,23 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] craftos-pc: 2.8 -> 2.8.1
-Date: Sun, 28 Jan 2024 21:14:16 +0000
-Message-ID: <283733.c1913723892@nixpkgs.nixlore.dev>
-In-Reply-To: <283733@nixpkgs.nixlore.dev>
-References: <283733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
+Date: Sun, 28 Jan 2024 21:20:15 +0000
+Message-ID: <283956.c1913725389@nixpkgs.nixlore.dev>
+In-Reply-To: <283956@nixpkgs.nixlore.dev>
+References: <283956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283733#issuecomment-1913723892
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956#issuecomment-1913725389
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM. Do you want to wait for a review from the co-maintainer?
+> I don't think that's needed in this PR. Maybe move all of them at some point.
 
-I'm not really sure. I've had PRs for this package merged without his approval before, but I don't know what the convention in Nixpkgs is.
+Ok, I'll do a follow-up PR.
+
+
+
+> I'm not 100% sure about putting @andersk into `.meta.maintainers` of this new version unless they say OK.
+
+I have set myself as the only maintainer.

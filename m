@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osmo-mgw: 1.12.0 -> 1.12.2
-Date: Sun, 28 Jan 2024 07:01:43 +0000
-Message-ID: <284452.patch.e05cd68db5b2@nixpkgs.nixlore.dev>
-In-Reply-To: <284452@nixpkgs.nixlore.dev>
-References: <284452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: fix build issue due to missing `cstdint` include
+Date: Sun, 28 Jan 2024 07:05:34 +0000
+Message-ID: <284364.rc1468771807@nixpkgs.nixlore.dev>
+In-Reply-To: <284364.rc1468688457@nixpkgs.nixlore.dev>
+References: <284364@nixpkgs.nixlore.dev> <284364.rc1468688457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284452/commits/e05cd68db5b27711999590369af8890771769a8a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284364#discussion_r1468771807
+X-GitHub-Login: mfrischknecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/osmocom/osmo-mgw/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/graphics/djv/default.nix b/pkgs/applications/graphics/djv/default.nix
+> @@ -111,6 +111,11 @@ stdenv.mkDerivation rec {
+>    patches = [
+>      # Pull fix ending upstream inclusion for gcc-12+ support:
+>      #   https://github.com/darbyjohnston/DJV/pull/477
+> +    (fetchpatch {
 
-diff --git a/pkgs/servers/osmocom/osmo-mgw/default.nix b/pkgs/servers/osmocom/osmo-mgw/default.nix
-index d08dfe52f942..fb94451aaadd 100644
---- a/pkgs/servers/osmocom/osmo-mgw/default.nix
-+++ b/pkgs/servers/osmocom/osmo-mgw/default.nix
-@@ -14,13 +14,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "osmo-mgw";
--  version = "1.12.0";
-+  version = "1.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "osmo-mgw";
-     rev = version;
--    hash = "sha256-vsOaWlO6y6qV1XcH/jNjvFzApIHqNrPDzZtDoTIMA5k=";
-+    hash = "sha256-RE16qzL8CXjGzoDniB8gBF0fsIaWzDuIvpdQ/5vUdug=";
-   };
- 
-   postPatch = ''
+The comment above actually applies to all 3 patches that were already listed, and the new one is the only commit that was left out in that list: https://github.com/darbyjohnston/DJV/pull/477/commits
+
+My guess is that it wasn't included, because it wasn't strictly necessary to build DJV *yet* (before GCC 13).
+
+Would you want to include a comment for each one of them instead? Or should we fetch the entire PR as a patch instead?
+
+(Since it has been merged, this link should be stable: https://github.com/darbyjohnston/DJV/pull/477.patch)

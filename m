@@ -1,32 +1,49 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] avidemux: fix double wrapped binaries
-Date: Sun, 28 Jan 2024 17:48:13 +0000
-Message-ID: <284585.patch.d587a1dd84bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] restic: 0.16.2 -> 0.16.3
+Date: Sun, 28 Jan 2024 17:48:14 +0000
+Message-ID: <284585.patch.0d61b9e01da8@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/d587a1dd84bf7b6db8ddcfbc17f0ac3f106851a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/0d61b9e01da8e48e0742537a34970af7fb108d7c
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ebb08e320b5656d7bb0f9df70b9339b1f2a4d19)
+https://restic.net/blog/2024-01-14/restic-0.16.3-released/
+(cherry picked from commit d9693db39660f946da9fc2ecad11308101997a54)
 ---
- pkgs/applications/video/avidemux/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/backup/restic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
-index 6592173bb511..06951debf5ac 100644
---- a/pkgs/applications/video/avidemux/default.nix
-+++ b/pkgs/applications/video/avidemux/default.nix
-@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals withQT [ qttools qtbase ]
-     ++ lib.optional withVPX libvpx;
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 72220f17d26e..0fbfaa693aac 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -3,13 +3,13 @@
  
-+  dontWrapQtApps = true;
-+
-   buildCommand = let
-     wrapWith = makeWrapper: filename:
-       "${makeWrapper} ${filename} --set ADM_ROOT_DIR $out --prefix LD_LIBRARY_PATH : ${libXext}/lib";
+ buildGoModule rec {
+   pname = "restic";
+-  version = "0.16.2";
++  version = "0.16.3";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    hash = "sha256-Qrbg8/f1ne+7c+mnUc/8CoZBjiGLohJXnu0cnc0pT4g=";
++    hash = "sha256-nPOCncqdnwhmWrT11evBD4r5hpRb3DTdRej4zh4Q8lg=";
+   };
+ 
+   patches = [
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     ./0001-Skip-testing-restore-with-permission-failure.patch
+   ];
+ 
+-  vendorHash = "sha256-Ctg6bln5kzGs7gDLo9zUpsbSybKOtHFuHvHG3cxCfac=";
++  vendorHash = "sha256-stz76S2dwVlBuGW9R7+Uqs51Xsq7L/4pgTqUZnu7YCQ=";
+ 
+   subPackages = [ "cmd/restic" ];
+ 

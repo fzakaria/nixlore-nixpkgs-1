@@ -1,37 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] xwayland: 23.2.3 -> 23.2.4
-Date: Sun, 28 Jan 2024 16:29:44 +0000
-Message-ID: <284565.patch.3dec84c7adfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] Merge pull request #281351 from NixOS/backport-281349-to-release-23.11
+Date: Sun, 28 Jan 2024 16:29:45 +0000
+Message-ID: <284565.patch.568b90c86e7a@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/3dec84c7adfca5d96e3690fa24f802945402b13b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/568b90c86e7a72bdf3bbabc14e25ade44e66635a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b22cec4600677335e32a6956abf0af7bf3302cc)
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index facde1667747..643209d3aacb 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -45,11 +45,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "23.2.3";
-+  version = "23.2.4";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    sha256 = "sha256-652apyMsR0EsiDXsFal8V18DVjcmx4d1T/DAGb0H4wI=";
-+    sha256 = "sha256-qZ4Vm20NMwmLO2qyKoi/zs4jyLnQynLFNcVdywaBtGs=";
-   };
- 
-   depsBuildBuild = [
+[nixlore: commit 568b90c86e7a72bdf3bbabc14e25ade44e66635a is a merge and has no patch of its own.]

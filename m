@@ -1,27 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/transfer-sh: init
-Date: Sun, 28 Jan 2024 16:47:20 +0000
-Message-ID: <283660.rc1468900910@nixpkgs.nixlore.dev>
-In-Reply-To: <283660.rc1468877237@nixpkgs.nixlore.dev>
-References: <283660@nixpkgs.nixlore.dev> <283660.rc1468877237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Sun, 28 Jan 2024 17:08:50 +0000
+Message-ID: <283860.c1913662852@nixpkgs.nixlore.dev>
+In-Reply-To: <283860@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283660#discussion_r1468900910
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#issuecomment-1913662852
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/transfer-sh.nix b/nixos/modules/services/misc/transfer-sh.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +            ReadWritePaths = if localProvider then cfg.settings.BASEDIR else null;
-> +            RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-> +            RestrictNamespaces = true;
-> +            RestrictRealtime = true;
-> +            StateDirectory = "transfer.sh";
-> +            SystemCallArchitectures = [ "native" ];
-> +            SystemCallFilter = [ "@system-service" ];
-> +            WorkingDirectory = "/var/lib/transfer.sh";
-
-Fixed.
+Also, @ambroisie and @Steinhagen, not strictly related to this PR: What do you think of [this followup change](https://github.com/lucasbergman/nixpkgs/commit/5b76f12684d39eacc50aa45df85ce8a721604f2c), and do you think it could go here or in its own PR (or neither)? I have a 4K screen, and Java UIs are unusable without that flag I give as an example in the commit message.

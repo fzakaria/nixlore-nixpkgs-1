@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gruvbox-gtk-theme: fix wrong commit version date
-Date: Sun, 28 Jan 2024 15:39:35 +0000
-Message-ID: <284549.c1913637640@nixpkgs.nixlore.dev>
-In-Reply-To: <284549@nixpkgs.nixlore.dev>
-References: <284549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: unstable-2024-01-16 -> unstable-2024-01-24
+Date: Sun, 28 Jan 2024 15:39:42 +0000
+Message-ID: <284426.merged.1706456382@nixpkgs.nixlore.dev>
+In-Reply-To: <284426@nixpkgs.nixlore.dev>
+References: <284426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284549#issuecomment-1913637640
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284426
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3347
+Merged into master as 1ac9ef2649bde6be5aebfa110f6d5bd58e00546e.

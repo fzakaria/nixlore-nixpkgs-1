@@ -1,29 +1,27 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
-Date: Sun, 28 Jan 2024 01:29:32 +0000
-Message-ID: <283874.rc1468708972@nixpkgs.nixlore.dev>
-In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
-References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Sun, 28 Jan 2024 01:55:52 +0000
+Message-ID: <283860.rc1468713154@nixpkgs.nixlore.dev>
+In-Reply-To: <283860.rc1468676300@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev> <283860.rc1468676300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468708972
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#discussion_r1468713154
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
-> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> -  installPhase = ''
-> +  installPhase = if stdenv.isDarwin then ''
-> +    runHook preInstall
+> +  version = "2023.3_5064";
 > +
-> +    mkdir -p "$out/Applications/"
-> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
-> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
-> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
+> +  src = fetchzip {
+> +    url = "https://infinitekind.com/stabledl/${finalAttrs.version}/moneydance-linux.tar.gz";
+> +    hash = "sha256-jHr1V/gV1seenw2Q0/G405lTiabEYEsOS8p/XyByrtM=";
+> +  };
+> +
+> +  passthru = { inherit jdk; };
 
-So, to test, I reverted Mullvad Browser to 13.0.7 to see what happened with the update mechanism (and maybe figure out if it would work reasonably without `policies.json`). It attempted to automatically download and install the update and then just didn't do anything. Then after closing the app, it wouldn't re-launch. 
-
-So, getting the .app to work with `policies.json` is an absolute priority before this PR can be merged because the auto-update mechanism breaks Mullvad Browser when built with Nix. :thumbsdown:
+Oh, that makes sense. Done!

@@ -1,15 +1,15 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Merge pull request #281428 from NixOS/backport-280781-to-release-23.11
-Date: Sun, 28 Jan 2024 16:29:56 +0000
-Message-ID: <284565.patch.e5882af22c3b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_043/100]_Merge_pull_request_#281277_from_ethorsoe/backpo?= =?utf-8?q?rt-281143-to-release-2=E2=80=A6?=
+Date: Sun, 28 Jan 2024 16:29:57 +0000
+Message-ID: <284565.patch.f8b79fe735d2@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/e5882af22c3ba9f876b832e57288ed0539cc537b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/f8b79fe735d2d24a4c0b1b93b352eea75a10dd91
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e5882af22c3ba9f876b832e57288ed0539cc537b is a merge and has no patch of its own.]
+[nixlore: commit f8b79fe735d2d24a4c0b1b93b352eea75a10dd91 is a merge and has no patch of its own.]

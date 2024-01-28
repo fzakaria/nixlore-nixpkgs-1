@@ -1,29 +1,29 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] uid_wrapper: add changelog
-Date: Sun, 28 Jan 2024 16:36:58 +0000
-Message-ID: <284567.patch.0cffa218b362@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] socket_wrapper: add changelog
+Date: Sun, 28 Jan 2024 16:36:59 +0000
+Message-ID: <284567.patch.16287431fbea@nixpkgs.nixlore.dev>
 In-Reply-To: <284567@nixpkgs.nixlore.dev>
 References: <284567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284567/commits/0cffa218b36239dc381f0a95b5a58e6cfbeb641e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284567/commits/16287431fbeacae3e9412f39a59f4c98d4968975
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/uid_wrapper/default.nix | 1 +
+ pkgs/development/libraries/socket_wrapper/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/libraries/uid_wrapper/default.nix b/pkgs/development/libraries/uid_wrapper/default.nix
-index 93b45ef96538..88e446eccadb 100644
---- a/pkgs/development/libraries/uid_wrapper/default.nix
-+++ b/pkgs/development/libraries/uid_wrapper/default.nix
+diff --git a/pkgs/development/libraries/socket_wrapper/default.nix b/pkgs/development/libraries/socket_wrapper/default.nix
+index 0a7f5ac91eaa..c3b98a5dd304 100644
+--- a/pkgs/development/libraries/socket_wrapper/default.nix
++++ b/pkgs/development/libraries/socket_wrapper/default.nix
 @@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://git.samba.org/?p=uid_wrapper.git;a=summary;";
+     homepage = "https://git.samba.org/?p=socket_wrapper.git;a=summary;";
      license = licenses.bsd3;
      platforms = platforms.all;
-+    changelog = "https://git.samba.org/?p=uid_wrapper.git;a=blob;f=CHANGELOG;hb=HEAD";
++    changelog = "https://git.samba.org/?p=socket_wrapper.git;a=blob;f=CHANGELOG;hb=HEAD";
    };
  }

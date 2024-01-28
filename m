@@ -1,53 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pysqlrecon: init at 0.1.3
-Date: Sun, 28 Jan 2024 18:05:38 +0000
-Message-ID: <284592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pysqlrecon: init at 0.1.3
+Date: Sun, 28 Jan 2024 18:05:39 +0000
+Message-ID: <284592.patch.1cd1df5c954d@nixpkgs.nixlore.dev>
+In-Reply-To: <284592@nixpkgs.nixlore.dev>
+References: <284592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284592/commits/1cd1df5c954d06bb975b5ce9d6644cf1241dca49
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Offensive MSSQL toolkit
 
 https://github.com/Tw1sm/PySQLRecon
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/py/pysqlrecon/package.nix | 46 ++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/py/pysqlrecon/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284592
-base-commit: 5ad9903c16126a7d949101687af0aa589b1d7d3d
+diff --git a/pkgs/by-name/py/pysqlrecon/package.nix b/pkgs/by-name/py/pysqlrecon/package.nix
+new file mode 100644
+index 000000000000..40bff60e14c8
+--- /dev/null
++++ b/pkgs/by-name/py/pysqlrecon/package.nix
+@@ -0,0 +1,46 @@
++{ lib
++, fetchFromGitHub
++, python3
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "pysqlrecon";
++  version = "0.1.3";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Tw1sm";
++    repo = "PySQLRecon";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-IxIYJo2wG8xqetBqgUOePNWPSx9FaZPhqhOFy3kG6Uk=";
++  };
++
++  pythonRelaxDeps = [
++    "rich"
++    "typer"
++  ];
++
++  nativeBuildInputs = with python3.pkgs; [
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    impacket
++    rich
++    typer
++  ];
++
++  pythonImportsCheck = [
++    "pysqlrecon"
++  ];
++
++  meta = with lib; {
++    description = "Offensive MSSQL toolkit";
++    homepage = "https://github.com/Tw1sm/PySQLRecon";
++    changelog = "https://github.com/Tw1sm/PySQLRecon/blob/${version}/CHANGELOG.md";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "pysqlrecon";
++  };
++}

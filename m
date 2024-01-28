@@ -1,27 +1,19 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compressFirmwareXz: rewrite
-Date: Sun, 28 Jan 2024 10:06:32 +0000
-Message-ID: <284473.rc1468809216@nixpkgs.nixlore.dev>
-In-Reply-To: <284473.rc1468807509@nixpkgs.nixlore.dev>
-References: <284473@nixpkgs.nixlore.dev> <284473.rc1468807509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_rpi5: init at 6.1.63-stable_20231123
+Date: Sun, 28 Jan 2024 10:08:12 +0000
+Message-ID: <284391.c1913541953@nixpkgs.nixlore.dev>
+In-Reply-To: <284391@nixpkgs.nixlore.dev>
+References: <284391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284473#discussion_r1468809216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284391#issuecomment-1913541953
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/kernel/compress-firmware.py b/pkgs/build-support/kernel/compress-firmware.py
-> @@ -0,0 +1,70 @@
-> [...]
-> +)
-> +def main(source: pathlib.Path, destination: pathlib.Path):
-> +    files_to_compress = {}
-> +
-> +    for path in source.rglob("*"):
-> +        if path.is_file():
-> +            out_path = destination / path.relative_to(source)
-> +            out_path = out_path.with_suffix(out_path.suffix + '.xz')
+There's this note in linux-kernels.nix about not adding new vendor kernels:
 
-Does it need to be a path after this point?
+>     # NOTE: PLEASE DO NOT ADD NEW VENDOR KERNELS TO NIXPKGS.
+>     # New vendor kernels should go to nixos-hardware instead.
+>     # e.g. https://github.com/NixOS/nixos-hardware/tree/master/microsoft/surface/kernel

@@ -1,32 +1,19 @@
-From: "James Robinson" <james.robinson@raspberrypi.org>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update default.nix
-Date: Sun, 28 Jan 2024 10:20:55 +0000
-Message-ID: <284480.patch.a901e99a431a@nixpkgs.nixlore.dev>
-In-Reply-To: <284480@nixpkgs.nixlore.dev>
-References: <284480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webcord: 4.6.1 -> 4.7.0
+Date: Sun, 28 Jan 2024 10:22:17 +0000
+Message-ID: <284458.r1847481211@nixpkgs.nixlore.dev>
+In-Reply-To: <284458@nixpkgs.nixlore.dev>
+References: <284458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284480/commits/a901e99a431ad2574f6567b2acdf11114779219e
-X-GitHub-Login: jrobinson-uk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284458#pullrequestreview-1847481211
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file name has extra "." in it
----
- pkgs/games/worldofgoo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/worldofgoo/default.nix b/pkgs/games/worldofgoo/default.nix
-index 4b38c86fbdce..660fa0bce9e0 100644
---- a/pkgs/games/worldofgoo/default.nix
-+++ b/pkgs/games/worldofgoo/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-   helpMsg = ''
-     We cannot download the full version automatically, as you require a license.
-     Once you have bought a license, you need to add your downloaded version to the nix store.
--    You can do this by using "nix-prefetch-url file://\$PWD/${pname}.Linux${version}.sh"
-+    You can do this by using "nix-prefetch-url file://\$PWD/${pname}.Linux.${version}.sh"
-     in the directory where you saved it.
-   '';
- 
+good job @r-ryantm
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

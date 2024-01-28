@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uxplay: 1.68.1 -> 1.68.2
-Date: Sun, 28 Jan 2024 10:15:13 +0000
-Message-ID: <284479.patch.f890d3c87e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <284479@nixpkgs.nixlore.dev>
-References: <284479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: add patch for CVE-2023-6693
+Date: Sun, 28 Jan 2024 10:15:28 +0000
+Message-ID: <284249.c1913544111@nixpkgs.nixlore.dev>
+In-Reply-To: <284249@nixpkgs.nixlore.dev>
+References: <284249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284479/commits/f890d3c87e4db9c061a0009f99e28c05c9bdb756
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284249#issuecomment-1913544111
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uxplay/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/servers/uxplay/default.nix b/pkgs/servers/uxplay/default.nix
-index c453c63e6f08..0eecf8e8c59c 100644
---- a/pkgs/servers/uxplay/default.nix
-+++ b/pkgs/servers/uxplay/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uxplay";
--  version = "1.68.1";
-+  version = "1.68.2";
- 
-   src = fetchFromGitHub {
-     owner = "FDH2";
-     repo = "UxPlay";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9/fzEaOIgkBnEkmwemMEPTmxMOi1/PYhD9zbb/s2huM=";
-+    hash = "sha256-Ax2RhIIWb7BvBvE8GQlR3lwTSA5P5Qpj45cOc8xZNtY=";
-   };
- 
-   postPatch = ''
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-284249-to-release-23.11 origin/release-23.11
+cd .worktree/backport-284249-to-release-23.11
+git switch --create backport-284249-to-release-23.11
+git cherry-pick -x a23d18b80feeb2f00cbf67bab599a72c57726afb
+```

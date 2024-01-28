@@ -1,49 +1,194 @@
-From: "networkException" <git@nwex.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] ungoogled-chromium: 120.0.6099.216-1 -> 120.0.6099.224-1
-Date: Sun, 28 Jan 2024 17:49:35 +0000
-Message-ID: <284585.patch.76b47320cfa8@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] fusuma: 3.1.0 -> 3.3.1
+Date: Sun, 28 Jan 2024 17:49:36 +0000
+Message-ID: <284585.patch.b6ce4fd1a809@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/76b47320cfa8f46f0f098549e453154b8dea8c3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/b6ce4fd1a8091b5b2a2e92520c0d11dd487ad7ba
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/01/stable-channel-update-for-desktop_16.html
-
-This update includes 4 security fixes. Google is aware of reports that
-an exploit for CVE-2024-0519 exists in the wild.
-
-CVEs:
-CVE-2024-0517 CVE-2024-0518 CVE-2024-0519
-
-(cherry picked from commit 05f7cd8e0d30ad0e78f5846755712e2f00d89433)
+(cherry picked from commit 1ccdf7c36905a785ba4451973928801cf0a02789)
 ---
- .../networking/browsers/chromium/upstream-info.nix     | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/tools/inputmethods/fusuma/Gemfile      |  6 ++--
+ pkgs/tools/inputmethods/fusuma/Gemfile.lock | 25 +++++++--------
+ pkgs/tools/inputmethods/fusuma/gemset.nix   | 35 +++++++--------------
+ 3 files changed, 27 insertions(+), 39 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index e1a6c01e510a..9b65636f140b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -28,12 +28,12 @@
-         version = "2023-10-23";
-       };
-       ungoogled-patches = {
--        hash = "sha256-qB1OrsfRCWfobKAAfcYJFmKc36ofF+VmjqPNbIPugJA=";
--        rev = "120.0.6099.216-1";
-+        hash = "sha256-feMWYdxQSgn1ZTdnXTYHUBi3pV1fsaAcKjbf+qHzYnU=";
-+        rev = "120.0.6099.224-1";
-       };
+diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile b/pkgs/tools/inputmethods/fusuma/Gemfile
+index deeb92357964..7cee961df4a0 100644
+--- a/pkgs/tools/inputmethods/fusuma/Gemfile
++++ b/pkgs/tools/inputmethods/fusuma/Gemfile
+@@ -1,13 +1,15 @@
+ source 'https://rubygems.org'
+-gem "fusuma"
++gem "fusuma", ">=3.0.0"
+ gem "fusuma-plugin-appmatcher"
+ gem "fusuma-plugin-keypress"
+ gem "fusuma-plugin-sendkey"
+-gem "fusuma-plugin-tap"
+ gem "fusuma-plugin-wmctrl"
+ 
+ # I've not activated the following plugins for the reasons given below.
+ 
++# tap has been archived by upstream
++# gem "fusuma-plugin-tap"
++
+ # touchscreen needs specific h/w support I don't have access to, so I can't confirm
+ # if it's problem free.  A quick check didn't reveal any problems.
+ #gem "fusuma-plugin-touchscreen"
+diff --git a/pkgs/tools/inputmethods/fusuma/Gemfile.lock b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
+index e6055e890d47..283d4c3fa5e1 100644
+--- a/pkgs/tools/inputmethods/fusuma/Gemfile.lock
++++ b/pkgs/tools/inputmethods/fusuma/Gemfile.lock
+@@ -1,35 +1,32 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    fusuma (3.1.0)
+-    fusuma-plugin-appmatcher (0.6.0)
+-      fusuma (~> 3.0)
++    fusuma (3.3.1)
++    fusuma-plugin-appmatcher (0.6.1)
++      fusuma (>= 3.0)
+       rexml
+       ruby-dbus
+-    fusuma-plugin-keypress (0.8.0)
+-      fusuma (~> 2.0)
++    fusuma-plugin-keypress (0.9.0)
++      fusuma (>= 3.1)
+     fusuma-plugin-sendkey (0.10.1)
+-      fusuma (~> 3.1)
++      fusuma (>= 3.1)
+       revdev
+-    fusuma-plugin-tap (0.4.2)
+-      fusuma (~> 2.0)
+     fusuma-plugin-wmctrl (1.3.1)
+-      fusuma (~> 3.1)
++      fusuma (>= 3.1)
+     revdev (0.2.1)
+-    rexml (3.2.5)
+-    ruby-dbus (0.19.0)
++    rexml (3.2.6)
++    ruby-dbus (0.23.1)
+       rexml
+ 
+ PLATFORMS
+   ruby
+ 
+ DEPENDENCIES
+-  fusuma
++  fusuma (>= 3.0.0)
+   fusuma-plugin-appmatcher
+   fusuma-plugin-keypress
+   fusuma-plugin-sendkey
+-  fusuma-plugin-tap
+   fusuma-plugin-wmctrl
+ 
+ BUNDLED WITH
+-   2.4.6
++   2.4.22
+diff --git a/pkgs/tools/inputmethods/fusuma/gemset.nix b/pkgs/tools/inputmethods/fusuma/gemset.nix
+index a118e56687d4..47d5f6215995 100644
+--- a/pkgs/tools/inputmethods/fusuma/gemset.nix
++++ b/pkgs/tools/inputmethods/fusuma/gemset.nix
+@@ -4,10 +4,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "163an1yv8lasbdmdjsj2a4byq1rljg7vf5z86ip33xpb9l133xmm";
++      sha256 = "13pbvmkjriq6myynv4gfismiqa9y7bfbvvrfcv25670l4zyiakhm";
+       type = "gem";
      };
--    hash = "sha256-yqk0bh68onWqML20Q8eDsTT9o+eKtta7kS9HL74do6Q=";
--    hash_deb_amd64 = "sha256-MxIyOXssQ1Ke5WZbBbB4FpDec+rn46m8+PbMdmxaQCA=";
--    version = "120.0.6099.216";
-+    hash = "sha256-HFQ7QAL4hcux3jmMmLYFNym3sfWR1o1hWV75bokID4I=";
-+    hash_deb_amd64 = "sha256-dFllEHRYH3yAPg3uaaCzdpiZxSLENEwmtIb/gg53/ZU=";
-+    version = "120.0.6099.224";
+-    version = "3.1.0";
++    version = "3.3.1";
+   };
+   fusuma-plugin-appmatcher = {
+     dependencies = ["fusuma" "rexml" "ruby-dbus"];
+@@ -15,10 +15,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "28e8c59d5984a5723510f19868c37c363bec93e51f6cb7a573170cf7f5b9189f";
++      sha256 = "1qkir4a657znq0fnx91lik7bw5kyq54jwhiy2zrlplln78xs5yai";
+       type = "gem";
+     };
+-    version = "0.6.0";
++    version = "0.6.1";
+   };
+   fusuma-plugin-keypress = {
+     dependencies = ["fusuma"];
+@@ -26,10 +26,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "045c1820d909307abb1d232c0cf26bbd88eafa0453004124c07b15fff5d680de";
++      sha256 = "0as95haqa943i740xs7czcaibb8lvy4gn6kr8nbldq20nly64bih";
+       type = "gem";
+     };
+-    version = "0.8.0";
++    version = "0.9.0";
+   };
+   fusuma-plugin-sendkey = {
+     dependencies = ["fusuma" "revdev"];
+@@ -37,29 +37,18 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "f792fec194b611d5d79b93b6694876292c43bee55635d9422f885b6509eeb765";
++      sha256 = "0rdpxq4nanw85x1djdanwnz46b19fr46kdlkkgbxa4dnjk0zx4pp";
+       type = "gem";
+     };
+     version = "0.10.1";
+   };
+-  fusuma-plugin-tap = {
+-    dependencies = ["fusuma"];
+-    groups = ["default"];
+-    platforms = [];
+-    source = {
+-      remotes = ["https://rubygems.org"];
+-      sha256 = "0jlw08iw20fpykjglzj4c2fy3z13zsnmi63zbfpn0gmvs05869ys";
+-      type = "gem";
+-    };
+-    version = "0.4.2";
+-  };
+   fusuma-plugin-wmctrl = {
+     dependencies = ["fusuma"];
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "067939b2d8b99cf8fce43be40341cda3de3371596a8a4fb24eb13ca84c0bffe5";
++      sha256 = "1rgz1d6ahg5i9sr4z2kab5qk7pm3rm0h7r1vwkygi75rv2r3jy86";
+       type = "gem";
+     };
+     version = "1.3.1";
+@@ -79,10 +68,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "08ximcyfjy94pm1rhcx04ny1vx2sk0x4y185gzn86yfsbzwkng53";
++      sha256 = "05i8518ay14kjbma550mv0jm8a6di8yp5phzrd8rj44z9qnrlrp0";
+       type = "gem";
+     };
+-    version = "3.2.5";
++    version = "3.2.6";
+   };
+   ruby-dbus = {
+     dependencies = ["rexml"];
+@@ -90,9 +79,9 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "18zbsr03drpx7mknm927i2kz5b49s0lwmrbmsdknfa674z0xy6sm";
++      sha256 = "0hf9y5lbi1xcadc2fw87wlif75s1359c2wwlvvd0gag7cq5dm0pm";
+       type = "gem";
+     };
+-    version = "0.19.0";
++    version = "0.23.1";
    };
  }

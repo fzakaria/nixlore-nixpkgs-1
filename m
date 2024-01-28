@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] woodpecker-*: 1.0.5 -> 2.2.2
-Date: Sun, 28 Jan 2024 14:09:26 +0000
-Message-ID: <284109.c1913609401@nixpkgs.nixlore.dev>
-In-Reply-To: <284109@nixpkgs.nixlore.dev>
-References: <284109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfd: init at 2.1.0
+Date: Sun, 28 Jan 2024 14:12:01 +0000
+Message-ID: <284500.r1847549803@nixpkgs.nixlore.dev>
+In-Reply-To: <284500@nixpkgs.nixlore.dev>
+References: <284500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284109#issuecomment-1913609401
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284500#pullrequestreview-1847549803
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1418
+Reviewed-by: geri1701 <geri1701@users.noreply.github.com>

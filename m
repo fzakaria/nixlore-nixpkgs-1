@@ -1,15 +1,39 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] Merge pull request #282066 from NixOS/backport-271867-to-release-23.11
-Date: Sun, 28 Jan 2024 16:30:51 +0000
-Message-ID: <284565.patch.b0936f7a52d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] dnsperf: 2.13.1 -> 2.14.0
+Date: Sun, 28 Jan 2024 16:30:52 +0000
+Message-ID: <284565.patch.490fd7b5223a@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/b0936f7a52d5d551a396bf907787fc968b20db35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/490fd7b5223a762a7d0b116396ee3a58886cfec5
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b0936f7a52d5d551a396bf907787fc968b20db35 is a merge and has no patch of its own.]
+(cherry picked from commit 7112965044297a8acd7960a6c07915543324a828)
+---
+ pkgs/tools/networking/dnsperf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dnsperf/default.nix b/pkgs/tools/networking/dnsperf/default.nix
+index 7c8913a7f430..5be21155feea 100644
+--- a/pkgs/tools/networking/dnsperf/default.nix
++++ b/pkgs/tools/networking/dnsperf/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dnsperf";
+-  version = "2.13.1";
++  version = "2.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "DNS-OARC";
+     repo = "dnsperf";
+     rev = "v${version}";
+-    hash = "sha256-iNTuLcN9bsBPyXZ8SL96moFaI2pTcEhFey8+4xo9iyk=";
++    hash = "sha256-eDDVNFMjj+0wEBe1qO6r4Bai554Sp+EmP86reJ/VXGk=";
+   };
+ 
+   nativeBuildInputs = [

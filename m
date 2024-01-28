@@ -1,82 +1,53 @@
-From: "shard" <sh7user@gmail.com>
+From: "Sander van der Burg" <svanderburg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] scalpel: init at 2.1
-Date: Sun, 28 Jan 2024 17:48:48 +0000
-Message-ID: <284585.patch.c8464cfe4281@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] vice: 3.7.1 -> 3.8
+Date: Sun, 28 Jan 2024 17:48:49 +0000
+Message-ID: <284585.patch.7422fe1cb8b6@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/c8464cfe4281d70268c33e1ac76c08fcd41a1c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/7422fe1cb8b63251315d001bf24de9c495fe2f10
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ec01e69b48345d32cf8f2a6e02782a727167451)
+(cherry picked from commit 94368076f77f9d393c7082c4b785a1ff6330b7c8)
 ---
- pkgs/by-name/sc/scalpel/package.nix | 56 +++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/sc/scalpel/package.nix
+ pkgs/applications/emulators/vice/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
-new file mode 100644
-index 000000000000..94246fff8682
---- /dev/null
-+++ b/pkgs/by-name/sc/scalpel/package.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, fetchFromGitHub
-+, stdenv
-+, autoconf
-+, automake
-+, libtool
-+, tre
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "scalpel";
-+  version = "2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "sleuthkit";
-+    repo = "scalpel";
-+    rev = "35e1367ef2232c0f4883c92ec2839273c821dd39";
-+    hash = "sha256-0lqU1CAcWXNw9WFa29BXla1mvABlzWV+hcozZyfR0oE=";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    tre
-+  ];
-+
-+  postPatch = ''
-+    sed -i \
-+      -e 's|#define\s*SCALPEL_DEFAULT_CONFIG_FILE\s.*"scalpel.conf"|#define SCALPEL_DEFAULT_CONFIG_FILE "${placeholder "out"}/share/scalpel/scalpel.conf"|' \
-+      src/scalpel.h
-+  '';
-+
-+  env.CXXFLAGS = "-std=c++14" + lib.optionalString  stdenv.cc.isClang " -Wno-error=reserved-user-defined-literal";
-+
-+  preConfigure = ''
-+    ./bootstrap
-+  '';
-+
-+  configureFlags = [
-+    "--with-pic"
-+  ];
-+
-+  postInstall = ''
-+    install -Dm644 scalpel.conf -t $out/share/scalpel/
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/sleuthkit/scalpel";
-+    description = "Recover files based on their headers, footers and internal data structures, based on Foremost";
-+    mainProgram = "scalpel";
-+    maintainers = with maintainers; [ shard7 ];
-+    platforms = platforms.unix;
-+    license = with licenses; [ asl20 ];
-+  };
-+})
+diff --git a/pkgs/applications/emulators/vice/default.nix b/pkgs/applications/emulators/vice/default.nix
+index 0b6dac328653..7b3a12a4131d 100644
+--- a/pkgs/applications/emulators/vice/default.nix
++++ b/pkgs/applications/emulators/vice/default.nix
+@@ -4,6 +4,7 @@
+ , bison
+ , flex
+ , perl
++, curl
+ , libpng
+ , giflib
+ , alsa-lib
+@@ -25,11 +26,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vice";
+-  version = "3.7.1";
++  version = "3.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/vice-emu/vice-${version}.tar.gz";
+-    sha256 = "sha256-fjgR5gJNsGmL+8MhuzJFckRriFPQG0Bz8JhllXsMq5g=";
++    sha256 = "sha256-HX3E0PK7zCqHG7lU/0pd9jBI3qnBb18em8gmD6QaEAQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     alsa-lib
++    curl
+     giflib
+     gtk3
+     glew

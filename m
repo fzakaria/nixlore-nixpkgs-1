@@ -1,19 +1,15 @@
-From: "eryngion" <eryngion@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: bcachefs-tools fails to cross-compile
-Date: Sun, 28 Jan 2024 05:53:44 +0000
-Message-ID: <283926.c1913463589@nixpkgs.nixlore.dev>
-In-Reply-To: <283926@nixpkgs.nixlore.dev>
-References: <283926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] staging-next-23.11 iteration 3 - 2024-01-26
+Date: Sun, 28 Jan 2024 07:12:12 +0000
+Message-ID: <284049.c1913481867@nixpkgs.nixlore.dev>
+In-Reply-To: <284049@nixpkgs.nixlore.dev>
+References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283926#issuecomment-1913463589
-X-GitHub-Login: eryngion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049#issuecomment-1913481867
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And after that we need to pass something like
-```Nix
-"-j $(NIX_BUILD_CORES) --target ${stdenv.hostPlatform.rust.rustcTargetSpec}"
-```
-to cargo (or maybe directly to rustc?) somewhere. And we're spoiled for choice here: from `CARGO_TOOLCHAIN` in the Makefile to `CARGO_BUILD_JOBS` and `CARGO_BUILD_TARGET` env variables to maybe even `NIX_RUSTFLAGS`.
+Hydra's been busy about this.  I expect the rebuilding will take a couple more days, and then we'll see if we avoided any significant regressions.

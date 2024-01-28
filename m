@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuilding doesn't seem to relink pipewire-pulse service/socket files
-Date: Sun, 28 Jan 2024 19:41:15 +0000
-Message-ID: <284600.c1913701076@nixpkgs.nixlore.dev>
-In-Reply-To: <284600@nixpkgs.nixlore.dev>
-References: <284600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] api-linter: 1.63.2 -> 1.63.3
+Date: Sun, 28 Jan 2024 19:45:53 +0000
+Message-ID: <284577.merged.1706471153@nixpkgs.nixlore.dev>
+In-Reply-To: <284577@nixpkgs.nixlore.dev>
+References: <284577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284600#issuecomment-1913701076
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284577
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Delete everything in ~/.config/systemd, generally.
+Merged into master as fc60a9c6d2191e991f61a02ff8a678515fe17f6e.

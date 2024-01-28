@@ -1,26 +1,29 @@
-From: "o-az" <o-az@users.noreply.github.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] biome: 1.4.1 -> 1.5.3
-Date: Sun, 28 Jan 2024 04:47:56 +0000
-Message-ID: <283962.c1913450260@nixpkgs.nixlore.dev>
-In-Reply-To: <283962@nixpkgs.nixlore.dev>
-References: <283962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-browser: add macos support
+Date: Sun, 28 Jan 2024 04:59:08 +0000
+Message-ID: <283874.rc1468750056@nixpkgs.nixlore.dev>
+In-Reply-To: <283874.rc1468106033@nixpkgs.nixlore.dev>
+References: <283874@nixpkgs.nixlore.dev> <283874.rc1468106033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283962#issuecomment-1913450260
-X-GitHub-Login: o-az
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283874#discussion_r1468750056
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The source has a hash mismatch:
-> 
-> ```
-> unpacking source archive /build/v1.5.3.tar.gz
-> error: hash mismatch in fixed-output derivation '/nix/store/54pn6a636mgyvgdd62n6dyywlafi6cfr-source.drv':
->          specified: sha256-0xLpZIqBaM4hTWsJzkVZMuDySFSXCLpQm/maCaXDJQo=
->             got:    sha256-70LHsmS01ssD4yCbHfBouV+NyhMIlBbX0jcHFu8aLMw=
-> ```
-> 
-> And also need to update the cargo hash to `sha256-wf6X6aY1O9EABQ6sDNAb3XsVrC0lgUtpgoieiPZ7r3k=`.
+> diff --git a/pkgs/applications/networking/browsers/mullvad-browser/default.nix b/pkgs/applications/networking/browsers/mullvad-browser/default.nix
+> @@ -235,7 +264,16 @@ stdenv.mkDerivation rec {
+> [...]
+> -  installPhase = ''
+> +  installPhase = if stdenv.isDarwin then ''
+> +    runHook preInstall
+> +
+> +    mkdir -p "$out/Applications/"
+> +    cp -r "Mullvad Browser/Mullvad Browser.app" "$out/Applications"
+> +    chmod +x "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser"
+> +    makeWrapper "$out/Applications/Mullvad Browser.app/Contents/MacOS/mullvadbrowser" "$out/bin/mullvad-browser"
 
-thank you. Updated!
+I think that at this point, Mullvad Browser's current packaging for MacOS makes it essentially incompatible with Nix. I have filed an upstream issue with Mullvad Browser to (hopefully) address this: https://github.com/mullvad/mullvad-browser/issues/219#issue-2103969667
+
+I will plan on waiting for a response there before continuing with this. I _really_ hope they give my feedback some serious consideration. 🤞🏻

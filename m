@@ -1,31 +1,36 @@
-From: "D3vil0p3r" <crazysnob@live.it>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] openvpn: adding missing mainProgram value
-Date: Sun, 28 Jan 2024 16:30:26 +0000
-Message-ID: <284565.patch.646bb5858983@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] ocenaudio: fix desktop file
+Date: Sun, 28 Jan 2024 16:30:27 +0000
+Message-ID: <284565.patch.92e9e8ab8f35@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/646bb5858983e71fc17967359a2565a6dc2bb09c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/92e9e8ab8f3505ee4016ef2caa568d6f7ece9aca
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 204c3d6d388a65a844c4974da63ca89019235779)
+(cherry picked from commit 948af8a6c84ebdeddd4a90171c6166e8ee6c36f5)
 ---
- pkgs/tools/networking/openvpn/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/oc/ocenaudio/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index 87cbd6881e27..2b451cefe810 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -62,6 +62,7 @@ let
+diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
+index 155be35c9229..711ff62fa6ab 100644
+--- a/pkgs/by-name/oc/ocenaudio/package.nix
++++ b/pkgs/by-name/oc/ocenaudio/package.nix
+@@ -42,6 +42,12 @@ stdenv.mkDerivation rec {
+     dpkg -x $src $out
+     cp -av $out/opt/ocenaudio/* $out
+     rm -rf $out/opt
++    mv $out/usr/share $out/share
++    rm -rf $out/usr
++    substituteInPlace $out/share/applications/ocenaudio.desktop \
++      --replace "/opt/ocenaudio/bin/ocenaudio" "ocenaudio"
++    mkdir -p $out/share/licenses/ocenaudio
++    mv $out/bin/ocenaudio_license.txt $out/share/licenses/ocenaudio/LICENSE
  
-         meta = with lib; {
-           description = "A robust and highly flexible tunneling application";
-+          mainProgram = "openvpn";
-           downloadPage = "https://openvpn.net/community-downloads/";
-           homepage = "https://openvpn.net/";
-           license = licenses.gpl2Only;
+     # Create symlink bzip2 library
+     ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0

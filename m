@@ -1,47 +1,92 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deeptools: fix build
-Date: Sun, 28 Jan 2024 20:21:29 +0000
-Message-ID: <284607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deeptools: fix build
+Date: Sun, 28 Jan 2024 20:21:30 +0000
+Message-ID: <284607.patch.ac3e621e7fc5@nixpkgs.nixlore.dev>
+In-Reply-To: <284607@nixpkgs.nixlore.dev>
+References: <284607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284607/commits/ac3e621e7fc5501dd77dab6267de4a6a1a1b107e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/biology/deeptools/default.nix     | 36 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 29 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284607
-base-commit: 48f6e0d2866ef7168f42f30ed9601c70fdc49899
+diff --git a/pkgs/applications/science/biology/deeptools/default.nix b/pkgs/applications/science/biology/deeptools/default.nix
+index a199e41d50aa..a7a1f77dfe90 100644
+--- a/pkgs/applications/science/biology/deeptools/default.nix
++++ b/pkgs/applications/science/biology/deeptools/default.nix
+@@ -1,19 +1,25 @@
+-{ lib, python, fetchFromGitHub }:
+-with python.pkgs;
+-buildPythonApplication rec {
+-  pname = "deepTools";
++{ lib
++, python3
++, fetchFromGitHub
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "deeptools";
+   version = "3.5.4";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "deeptools";
+     repo = "deepTools";
+     rev = version;
+-    sha256 = "sha256-A8YdlMptmJyxWW0EYLjXFIWjIO/mttEC7VYdlCe9MaI=";
++    hash = "sha256-A8YdlMptmJyxWW0EYLjXFIWjIO/mttEC7VYdlCe9MaI=";
+   };
+ 
+-  format = "pyproject";
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools
++  ];
+ 
+-  propagatedBuildInputs = [
++  propagatedBuildInputs = with python3.pkgs; [
+     numpy
+     numpydoc
+     scipy
+@@ -26,7 +32,21 @@ buildPythonApplication rec {
+     importlib-metadata
+   ];
+ 
+-  nativeCheckInputs = [ pytest ];
++  nativeCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  preCheck = ''
++    export PATH="$out/bin:$PATH"
++  '';
++
++  disabledTestPaths = [
++    # tests trip on `len(sys.argv) == 1`
++    "deeptools/test/test_bigwigAverage.py"
++    "deeptools/test/test_bigwigCompare_and_multiBigwigSummary.py"
++    "deeptools/test/test_heatmapper.py"
++    "deeptools/test/test_multiBamSummary.py"
++  ];
+ 
+   meta = with lib; {
+     homepage = "https://deeptools.readthedocs.io/en/develop";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ef7ee1bd9ebd..ac428acd9c94 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -38886,7 +38886,7 @@ with pkgs;
+     python3 = python311;
+   };
+ 
+-  deeptools = callPackage ../applications/science/biology/deeptools { python = python3; };
++  deeptools = callPackage ../applications/science/biology/deeptools { };
+ 
+   deep-translator = with python3Packages; toPythonApplication deep-translator;
+ 

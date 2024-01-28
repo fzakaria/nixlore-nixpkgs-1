@@ -1,16 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach: fix pgo configure flags
+Subject: [PATCH 1/1] buildMozillaMach: fix pgo configure flags
 Date: Sun, 28 Jan 2024 03:19:39 +0000
-Message-ID: <284387.c1913431029@nixpkgs.nixlore.dev>
-In-Reply-To: <284387@nixpkgs.nixlore.dev>
-References: <284387@nixpkgs.nixlore.dev>
+Message-ID: <284399.patch.1f7e2f443720@nixpkgs.nixlore.dev>
+In-Reply-To: <284399@nixpkgs.nixlore.dev>
+References: <284399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284387#issuecomment-1913431029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284399/commits/1f7e2f44372053bcf6293ba5938ca76f02757391
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #284399
+This broke when support for opt-in __structuredAttrs was added in
+238a6053.
+
+Fixes: #283563
+(cherry picked from commit 72b7e5491b1575b12dc3f3deb2d536d2cd0e1f56)
+---
+ pkgs/applications/networking/browsers/firefox/common.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 4396d7e85d41..1c95b667a4e7 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -320,11 +320,9 @@ buildStdenv.mkDerivation {
+           unset 'configureFlagsArray[i]'
+         fi
+       done
+-      configureFlagsArray+=(
+-        "--enable-profile-use=cross"
+-        "--with-pgo-profile-path="$TMPDIR/merged.profdata""
+-        "--with-pgo-jarlog="$TMPDIR/jarlog""
+-      )
++      appendToVar configureFlags --enable-profile-use=cross
++      appendToVar configureFlags --with-pgo-profile-path=$TMPDIR/merged.profdata
++      appendToVar configureFlags --with-pgo-jarlog=$TMPDIR/jarlog
+       ${lib.optionalString stdenv.hostPlatform.isMusl ''
+         LDFLAGS="$OLD_LDFLAGS"
+         unset OLD_LDFLAGS

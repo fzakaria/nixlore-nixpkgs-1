@@ -1,52 +1,88 @@
-From: "zeuner" <zeuner@users.noreply.github.com>
+From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python.pkgs.pyserini: init at 0.23.0
-Date: Sun, 28 Jan 2024 08:41:45 +0000
-Message-ID: <284467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python.pkgs.nmslib: init at 2.1.2
+Date: Sun, 28 Jan 2024 08:41:46 +0000
+Message-ID: <284467.patch.aa31894e5628@nixpkgs.nixlore.dev>
+In-Reply-To: <284467@nixpkgs.nixlore.dev>
+References: <284467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284467/commits/aa31894e562847739bd8acad09c301ddf46de972
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A Python toolkit for reproducible information retrieval research with sparse and dense representations
-
-Includes the commit from https://github.com/NixOS/nixpkgs/pull/281222 it depends on to enable CI.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../python-modules/nmslib/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nmslib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284467
-base-commit: 1760e72fe21b934e3afc7e8d64f8615a42c342c5
+diff --git a/pkgs/development/python-modules/nmslib/default.nix b/pkgs/development/python-modules/nmslib/default.nix
+new file mode 100644
+index 000000000000..0febfd683397
+--- /dev/null
++++ b/pkgs/development/python-modules/nmslib/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, numpy
++, psutil
++, pybind11
++}:
++
++buildPythonPackage rec {
++  pname = "nmslib";
++  version = "2.1.2";
++
++  src = fetchPypi {
++    inherit version;
++    pname = "fixed-install-nmslib";
++    hash = "sha256-RYTI79skdpHeHyOvopuL8TcT29kZK2jzf3sQpB3Rigs=";
++  };
++
++  postPatch = ''
++    substituteInPlace PKG-INFO setup.py \
++      --replace fixed-install-nmslib ${pname}
++    mv fixed_install_nmslib.egg-info ${pname}.egg-info
++    cd ${pname}.egg-info
++    substituteInPlace PKG-INFO \
++      --replace fixed-install-nmslib ${pname}
++    substituteInPlace SOURCES.txt \
++      --replace fixed_install_nmslib ${pname}
++    cd ..
++  '';
++
++  propagatedBuildInputs = [
++    numpy
++    psutil
++  ];
++
++  nativeCheckInputs = [
++    pybind11
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/nmslib/nmslib";
++    license = licenses.asl20;
++    description = ''
++      an efficient cross-platform similarity search library
++      and a toolkit for evaluation of similarity search methods
++    '';
++    maintainers = [ maintainers.gm6k ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 00bf747cdebe..cd081688c27c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8373,6 +8373,8 @@ self: super: with self; {
+ 
+   nmapthon2 = callPackage ../development/python-modules/nmapthon2 { };
+ 
++  nmslib = callPackage ../development/python-modules/nmslib { };
++
+   amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };
+ 
+   amaranth = callPackage ../development/python-modules/amaranth { };

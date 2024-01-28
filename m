@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdk_aac: 2.0.2 -> 2.0.3
-Date: Sun, 28 Jan 2024 12:20:15 +0000
-Message-ID: <275960.merged.1706444415@nixpkgs.nixlore.dev>
-In-Reply-To: <275960@nixpkgs.nixlore.dev>
-References: <275960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update hardened profile to new recommendations
+Date: Sun, 28 Jan 2024 19:25:27 +0000
+Message-ID: <275579.merged.1706469927@nixpkgs.nixlore.dev>
+In-Reply-To: <275579@nixpkgs.nixlore.dev>
+References: <275579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275960
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275579
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cd3f30e7d9279e5ff8bd7d5c53a99fbbeef42749.
+Merged into master as 6dd56e1483bb1a4313a0d97a8884b2f9755e4f49.

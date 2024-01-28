@@ -1,36 +1,15 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] ocenaudio: fix desktop file
-Date: Sun, 28 Jan 2024 17:49:14 +0000
-Message-ID: <284585.patch.92e9e8ab8f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] Merge pull request #281783 from NixOS/backport-281535-to-release-23.11
+Date: Sun, 28 Jan 2024 17:49:15 +0000
+Message-ID: <284585.patch.7ab29b221154@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/92e9e8ab8f3505ee4016ef2caa568d6f7ece9aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/7ab29b221154790fd60484e29931d1732f4692fb
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 948af8a6c84ebdeddd4a90171c6166e8ee6c36f5)
----
- pkgs/by-name/oc/ocenaudio/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
-index 155be35c9229..711ff62fa6ab 100644
---- a/pkgs/by-name/oc/ocenaudio/package.nix
-+++ b/pkgs/by-name/oc/ocenaudio/package.nix
-@@ -42,6 +42,12 @@ stdenv.mkDerivation rec {
-     dpkg -x $src $out
-     cp -av $out/opt/ocenaudio/* $out
-     rm -rf $out/opt
-+    mv $out/usr/share $out/share
-+    rm -rf $out/usr
-+    substituteInPlace $out/share/applications/ocenaudio.desktop \
-+      --replace "/opt/ocenaudio/bin/ocenaudio" "ocenaudio"
-+    mkdir -p $out/share/licenses/ocenaudio
-+    mv $out/bin/ocenaudio_license.txt $out/share/licenses/ocenaudio/LICENSE
- 
-     # Create symlink bzip2 library
-     ln -s ${bzip2.out}/lib/libbz2.so.1 $out/lib/libbz2.so.1.0
+[nixlore: commit 7ab29b221154790fd60484e29931d1732f4692fb is a merge and has no patch of its own.]

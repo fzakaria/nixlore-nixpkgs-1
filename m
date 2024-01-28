@@ -1,27 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnlpy: init at 0.1.5
-Date: Sun, 28 Jan 2024 10:13:34 +0000
-Message-ID: <281134.rc1468811848@nixpkgs.nixlore.dev>
-In-Reply-To: <281134.rc1468539562@nixpkgs.nixlore.dev>
-References: <281134@nixpkgs.nixlore.dev> <281134.rc1468539562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell-innovation: 8.2.1 -> 8.3.0
+Date: Sun, 28 Jan 2024 11:07:06 +0000
+Message-ID: <281321.c1913556811@nixpkgs.nixlore.dev>
+In-Reply-To: <281321@nixpkgs.nixlore.dev>
+References: <281321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281134#discussion_r1468811848
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281321#issuecomment-1913556811
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wgnlpy/default.nix b/pkgs/development/python-modules/wgnlpy/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, cryptography
-> +, pyroute2
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "wgnlpy";
-> +  version = "0.1.5";
-> +  format = "pyproject";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I've updated and tested it. Thanks for the hint!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3345

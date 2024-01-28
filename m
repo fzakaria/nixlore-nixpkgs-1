@@ -1,78 +1,90 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] lomiri.telephony-service: 0.5.2 -> 0.5.3
-Date: Sun, 28 Jan 2024 13:29:23 +0000
-Message-ID: <284515.patch.13f85dd93802@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] lomiri.lomiri-indicator-network: 1.0.1 -> 1.0.2
+Date: Sun, 28 Jan 2024 13:29:24 +0000
+Message-ID: <284515.patch.8a60d8dada9d@nixpkgs.nixlore.dev>
 In-Reply-To: <284515@nixpkgs.nixlore.dev>
 References: <284515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/13f85dd93802bb750c90c7c9808aea002c491d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/8a60d8dada9da16146d58879c6f246bce771f486
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/telephony-service/default.nix    | 36 ++-----------------
- 1 file changed, 3 insertions(+), 33 deletions(-)
+ .../lomiri-indicator-network/default.nix      | 24 ++++---------------
+ 1 file changed, 5 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/services/telephony-service/default.nix b/pkgs/desktops/lomiri/services/telephony-service/default.nix
-index dd6966fccf10..63a426aa30e0 100644
---- a/pkgs/desktops/lomiri/services/telephony-service/default.nix
-+++ b/pkgs/desktops/lomiri/services/telephony-service/default.nix
-@@ -42,52 +42,22 @@ let
- in
+diff --git a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
+index ccabf1da7eca..25cf5f7d528e 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-indicator-network/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-, fetchpatch
+ , gitUpdater
+ , nixosTests
+ , testers
+@@ -27,17 +26,18 @@
+ , python3
+ , qtdeclarative
+ , qtbase
++, validatePkgConfig
+ }:
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "telephony-service";
--  version = "0.5.2";
-+  version = "0.5.3";
+   pname = "lomiri-indicator-network";
+-  version = "1.0.1";
++  version = "1.0.2";
  
    src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/core/telephony-service";
+     repo = "development/core/lomiri-indicator-network";
      rev = finalAttrs.version;
--    hash = "sha256-9KxM8UWTIBpMMPosar2ZV9W35WmCLIWXD1ulWtqCKxM=";
-+    hash = "sha256-eLGwAJmBDDvSODQUNr/zcPA/0DdXtVBiS7vg+iIYPDo=";
+-    hash = "sha256-rJKWhW082ndVPEQHjuSriKtl0zQw86adxiINkZQq1hY=";
++    hash = "sha256-9AQCWCZFbt4XcmKsjoTXJlWOm02/kBhpPxbHRtftNFM=";
    };
  
-   patches = [
--    # Remove when version > 0.5.2
--    (fetchpatch {
--      name = "0001-telephony-service-CMakeLists-Fix-Cross-conditional-for-QT_INSTALL_QML-determining.patch";
--      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/c19463444af257c263f35127284d9787f3522f1f.patch";
--      hash = "sha256-Dr/uev/z4pEiV4/QRmQ15+6wrD8rh+8vRcfWIi8FBCU=";
--    })
--
--    # Remove when version > 0.5.2
--    (fetchpatch {
--      name = "0002-telephony-service-tests-libtelephonyservice-CMakeLists-Fix-ProtocolTest-build.patch";
--      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/d8f0f38f8b723569c03d601ac803b079ed51d09e.patch";
--      hash = "sha256-asDEzh8Yg6LXl6fdwan6IhwLEuzmDfmHI+pjpxJRbeE=";
--    })
--
--    # Remove when https://gitlab.com/ubports/development/core/telephony-service/-/merge_requests/89 merged & in release
--    (fetchpatch2 {
--      name = "0003-telephony-service-Add-more-better-GNUInstallDirs-variables-usage.patch";
--      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/9a35a50c587ebfdfb1e08b54ffec0d2e6fef1950.patch";
--      hash = "sha256-jGeJlwbyVr0WkyGKY7Lw5dY/V9yN43DpZmuli6oRho0=";
--    })
--
-     # Remove when https://gitlab.com/ubports/development/core/telephony-service/-/merge_requests/90 merged & in release
-     (fetchpatch {
--      name = "0004-telephony-service-CMakeLists-Make-tests-optional.patch";
-+      name = "0001-telephony-service-CMakeLists-Make-tests-optional.patch";
-       url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/9a8297bcf9b34d77ffdae3dfe4ad2636022976fb.patch";
-       hash = "sha256-Za4ZGKnw9iz2RP1LzLhKrEJ1vLUufWk8J07LmWDW40E=";
-     })
--
--    # libphonenumber -> protobuf -> abseil-cpp demands C++14
--    # But uses std::string_view which is C++17?
--    # Remove when version > 0.5.2
--    (fetchpatch {
--      name = "0005-telephony-service-Upgrade-C++-standard-to-C++17.patch";
--      url = "https://gitlab.com/ubports/development/core/telephony-service/-/commit/b77349acb4ab3f857a55481eeaf2af1dcecfb775.patch";
--      hash = "sha256-vNtelYu/I9lv8EkNn8gB6zNgLJ24Znp9HYmLG9olFe8=";
--    })
+   outputs = [
+@@ -46,22 +46,6 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
    ];
  
+-  patches = [
+-    # Remove when version > 1.0.1
+-    (fetchpatch {
+-      name = "0001-lomiri-indicator-network-Make-less-assumptions-about-where-files-will-end-up.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/commit/065212b22ab9aa8d25a61b5482ad6511e4c8510b.patch";
+-      hash = "sha256-WrDTBKusK1808W8LZRGWaTOExu7gKpYBvkQ8hzoHoHk=";
+-    })
+-
+-    # Remove when version > 1.0.1
+-    (fetchpatch {
+-      name = "0002-lomiri-indicator-network-Honour-CMAKE_INSTALL_DOCDIR_fordocumentation-installation.patch";
+-      url = "https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/commit/79b9e12313f765ab6e95b4d4dfefbdbca50ef3c6.patch";
+-      hash = "sha256-vRfdegEi892UlrC9c1+5Td7CHLh7u0foPggLNBfc8lw=";
+-    })
+-  ];
+-
    postPatch = ''
+     # Queried via pkg-config, would need to override a prefix variable
+     # Needs CMake 3.28 or higher to do as part of the call, https://github.com/NixOS/nixpkgs/pull/275284
+@@ -79,6 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     intltool
+     pkg-config
+     qtdeclarative
++    validatePkgConfig
+   ];
+ 
+   buildInputs = [
+@@ -138,6 +123,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Ayatana indiator exporting the network settings menu through D-Bus";
+     homepage = "https://gitlab.com/ubports/development/core/lomiri-indicator-network";
++    changelog = "https://gitlab.com/ubports/development/core/lomiri-indicator-network/-/blob/${finalAttrs.version}/ChangeLog";
+     license = licenses.gpl3Only;
+     maintainers = teams.lomiri.members;
+     platforms = platforms.linux;

@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: announce removal of `buildFlags` and `buildFlagsArray`
-Date: Sun, 28 Jan 2024 18:40:21 +0000
-Message-ID: <279391.c1913686266@nixpkgs.nixlore.dev>
-In-Reply-To: <279391@nixpkgs.nixlore.dev>
-References: <279391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.recursive-pth-loader: rename from recursivePthLoader
+Date: Sun, 28 Jan 2024 23:40:43 +0000
+Message-ID: <279384.merged.1706485243@nixpkgs.nixlore.dev>
+In-Reply-To: <279384@nixpkgs.nixlore.dev>
+References: <279384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279391#issuecomment-1913686266
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279384
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on latest staging to resolve merge conflicts.
+Merged into master as da47763cb8b69d3f2f77d0559eafa51166464e86.

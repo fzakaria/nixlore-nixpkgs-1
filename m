@@ -1,54 +1,47 @@
-From: "Yaya" <github@uwu.is>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] element-{web,desktop}: 1.11.53 -> 1.11.54
-Date: Sun, 28 Jan 2024 17:48:52 +0000
-Message-ID: <284585.patch.373883d94b69@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] wamr: 1.3.0 -> 1.3.1
+Date: Sun, 28 Jan 2024 17:48:53 +0000
+Message-ID: <284585.patch.37c9a081b48c@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/373883d94b696cca1e6a8655937a7b4c0232f69f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/37c9a081b48c8d03498d17acccc8ea76f3e73791
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-desktop/releases/tag/v1.11.54
-https://github.com/element-hq/element-web/releases/tag/v1.11.54
-(cherry picked from commit 6d8bbfe2e86c18c2a22d90e7d02c4c4e0fe424a9)
+(cherry picked from commit d92b5376526cee94f3b6be90a6e7a149ca7b3b9c)
 ---
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- pkgs/top-level/all-packages.nix                        |  2 +-
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/interpreters/wamr/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index a75cce34abe7..0d20072fc4b7 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.53";
-+  "version" = "1.11.54";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-+fqRK7Qatciyu5zSZQBOqzv029J9FAJSa/XdRPCnIXs=";
--    "desktopYarnHash" = "0w9hqiq1dwv6asl0bf5kvqjvm4nfpqvd0k4s0rd84fki5ysl3ijv";
--    "webSrcHash" = "sha256-1J0/LUT9IvJVrok/Hx/JMWQ5TXxH4+dShP44Sjv+q6U=";
--    "webYarnHash" = "01kl3qhiwrs018p9ddc97c6k9rgpqbxx6cikz1ld47rliqg4f444";
-+    "desktopSrcHash" = "sha256-lKqcFe73UoGExSK7GGLiknLiRcaP3mIwLzqWdwOKHvQ=";
-+    "desktopYarnHash" = "0v3j54a2ixik424za0iwj4sf60g934480jyp5lblhg7z8y5xqks8";
-+    "webSrcHash" = "sha256-4cAa1QjM3N0xFcwwgFtUMJ2hh9uYDn+BE8tcsIuU4U0=";
-+    "webYarnHash" = "13rbll0p4fmmmx3vqdyb5zlxy6zj6sbfklw5v73dacy0j8hzvz2i";
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 42b5b077265d..3c6a6ab0a7df 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5243,7 +5243,7 @@ with pkgs;
+diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
+index f7761d5037f9..56f8274828ca 100644
+--- a/pkgs/development/interpreters/wamr/default.nix
++++ b/pkgs/development/interpreters/wamr/default.nix
+@@ -6,17 +6,21 @@
  
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
-     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
--    electron = electron_27;
-+    electron = electron_28;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wamr";
+-  version = "1.3.0";
++  version = "1.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasm-micro-runtime";
+     rev = "WAMR-${finalAttrs.version}";
+-    hash = "sha256-h+IwCdufimmkVk2XUAFtDcV+5dJWohRc1kmh3zgDKIg=";
++    hash = "sha256-brQ0hYRN44kT/khlKagAmqgkE3ALkN5IqB3fj+YmtHE=";
    };
-   element-desktop-wayland = writeScriptBin "element-desktop" ''
-     #!/bin/sh
+ 
+   nativeBuildInputs = [ cmake ];
+ 
++  cmakeFlags = lib.optionals stdenv.isDarwin [
++    "-DCMAKE_OSX_DEPLOYMENT_TARGET=${stdenv.targetPlatform.darwinSdkVersion}"
++  ];
++
+   sourceRoot = let
+     platform = if stdenv.isLinux then
+         "linux"

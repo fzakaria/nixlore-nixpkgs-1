@@ -1,54 +1,43 @@
-From: "shard" <sh7user@gmail.com>
+From: "David Leung" <265220+dhl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] assetfinder: init at v0.1.1
-Date: Sun, 28 Jan 2024 17:49:26 +0000
-Message-ID: <284585.patch.751ac37665bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] chromium: 120.0.6099.216 -> 120.0.6099.224
+Date: Sun, 28 Jan 2024 17:49:27 +0000
+Message-ID: <284585.patch.d1b73d6e9901@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/751ac37665bb181076a909ab89708078934fc179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/d1b73d6e99017bfa454b4d51ee02327e46bd92e3
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fee90fca570fe4c595584bc3b72acde9fbdf8ef1)
----
- pkgs/by-name/as/assetfinder/package.nix | 28 +++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/as/assetfinder/package.nix
+https://chromereleases.googleblog.com/2024/01/stable-channel-update-for-desktop_16.html
 
-diff --git a/pkgs/by-name/as/assetfinder/package.nix b/pkgs/by-name/as/assetfinder/package.nix
-new file mode 100644
-index 000000000000..f307b5ec62ed
---- /dev/null
-+++ b/pkgs/by-name/as/assetfinder/package.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoPackage
-+}:
-+
-+buildGoPackage rec {
-+  pname = "assetfinder";
-+  version = "0.1.1";
-+
-+  goPackagePath = "github.com/tomnomnom/assetfinder";
-+
-+  src = fetchFromGitHub {
-+    owner = "tomnomnom";
-+    repo = "assetfinder";
-+    rev = "v${version}";
-+    hash = "sha256-7+YF1VXBcFehKw9JzurmXNu8yeZPdqfQEuaqwtR4AuA=";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/tomnomnom/assetfinder";
-+    description = "Find domains and subdomains related to a given domain";
-+    mainProgram = "assetfinder";
-+    maintainers = with maintainers; [ shard7 ];
-+    platforms = platforms.unix;
-+    sourceProvenance = with sourceTypes; [ fromSource binaryNativeCode ];
-+    license = with licenses; [ mit ];
-+  };
-+}
+This update includes 4 security fix.
+
+CVEs:
+CVE-2024-0517 CVE-2024-0518 CVE-2024-0519
+
+(cherry picked from commit 57e7a0274efbf304f76fa814d625ad8fcc4f3268)
+---
+ .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 1f90598bbb55..e1a6c01e510a 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -15,9 +15,9 @@
+         version = "2023-10-23";
+       };
+     };
+-    hash = "sha256-yqk0bh68onWqML20Q8eDsTT9o+eKtta7kS9HL74do6Q=";
+-    hash_deb_amd64 = "sha256-MxIyOXssQ1Ke5WZbBbB4FpDec+rn46m8+PbMdmxaQCA=";
+-    version = "120.0.6099.216";
++    hash = "sha256-HFQ7QAL4hcux3jmMmLYFNym3sfWR1o1hWV75bokID4I=";
++    hash_deb_amd64 = "sha256-dFllEHRYH3yAPg3uaaCzdpiZxSLENEwmtIb/gg53/ZU=";
++    version = "120.0.6099.224";
+   };
+   ungoogled-chromium = {
+     deps = {

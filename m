@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
-Date: Sun, 28 Jan 2024 04:43:18 +0000
-Message-ID: <284256.rc1468748234@nixpkgs.nixlore.dev>
-In-Reply-To: <284256.rc1468663013@nixpkgs.nixlore.dev>
-References: <284256@nixpkgs.nixlore.dev> <284256.rc1468663013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogdl: 0.7.3 -> 1.0.0
+Date: Sun, 28 Jan 2024 04:44:54 +0000
+Message-ID: <284409.r1847394745@nixpkgs.nixlore.dev>
+In-Reply-To: <284409@nixpkgs.nixlore.dev>
+References: <284409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256#discussion_r1468748234
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284409#pullrequestreview-1847394745
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
-> @@ -61,14 +61,11 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    postPatch = lib.optionalString stdenv.isDarwin ''
-> -    # Modify mac_common.cmake to find the ICD where nixpkgs puts it.
-> -    substituteInPlace mac_common.cmake \
-> -      --replace MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
-> +    # Modify cube/CMakeLists.txt to find the ICD where nixpkgs puts it.
-> +    substituteInPlace cube/CMakeLists.txt \
-> +      --replace-fail MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
+Approved.
 
-Dropped. Thanks!
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

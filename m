@@ -1,45 +1,17 @@
-From: "Gaurang Ingale" <61673439+gaurang-ingale@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Make the Logseq package accept command line arguments
-Date: Sun, 28 Jan 2024 17:01:03 +0000
-Message-ID: <284575.patch.c1cf85dbc3f3@nixpkgs.nixlore.dev>
-In-Reply-To: <284575@nixpkgs.nixlore.dev>
-References: <284575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-license: 0.6.0 -> 0.6.1
+Date: Sun, 28 Jan 2024 17:09:11 +0000
+Message-ID: <284573.r1847592294@nixpkgs.nixlore.dev>
+In-Reply-To: <284573@nixpkgs.nixlore.dev>
+References: <284573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284575/commits/c1cf85dbc3f32270886b20e6c9bb256b7bf44be1
-X-GitHub-Login: gaurang-ingale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284573#pullrequestreview-1847592294
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow adding command line arguments to the Logseq package using Nix Overlays.
+Approved.
 
-
-A good example of this is the Edge Browser package.
-
-https://github.com/NixOS/nixpkgs/blob/nixos-23.11/pkgs/applications/networking/browsers/microsoft-edge/browser.nix
----
- pkgs/applications/misc/logseq/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index 837efc04491b..a71eae9677d6 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -7,6 +7,8 @@
- , electron_27
- , git
- , nix-update-script
-+# allow a way to add permanent command line arguments to this package using overlays. e.g "--enable-features=UseOzonePlatform"
-+, commandLineArgs ? ""
- }:
- 
- stdenv.mkDerivation (finalAttrs: let
-@@ -61,6 +63,7 @@ in {
-       --set "LOCAL_GIT_DIRECTORY" ${git} \
-       --add-flags $out/share/${pname}/resources/app \
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+      --add-flags ${lib.escapeShellArg commandLineArgs} \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib ]}"
-   '';
- 
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

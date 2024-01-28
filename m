@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dissect-extfs: 3.7 -> 3.8
-Date: Sun, 28 Jan 2024 16:03:40 +0000
-Message-ID: <284470.merged.1706457820@nixpkgs.nixlore.dev>
-In-Reply-To: <284470@nixpkgs.nixlore.dev>
-References: <284470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytest-django: fix build in Darwin sandbox
+Date: Sun, 28 Jan 2024 16:03:51 +0000
+Message-ID: <284401.r1847578687@nixpkgs.nixlore.dev>
+In-Reply-To: <284401@nixpkgs.nixlore.dev>
+References: <284401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284470
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284401#pullrequestreview-1847578687
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30c13b8680faf33dadcb274755bf307fbae12eab.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

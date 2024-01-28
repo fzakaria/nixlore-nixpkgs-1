@@ -1,60 +1,146 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.types.unique: Check inner type deeply
-Date: Sun, 28 Jan 2024 13:15:37 +0000
-Message-ID: <284512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.types.unique: Check inner type deeply
+Date: Sun, 28 Jan 2024 13:15:38 +0000
+Message-ID: <284512.patch.b78ba9bc68b0@nixpkgs.nixlore.dev>
+In-Reply-To: <284512@nixpkgs.nixlore.dev>
+References: <284512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284512/commits/b78ba9bc68b003288d56bab62693ea28e2cdfd76
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Provide a safe alternative to `uniq` because of
-- #284381
-
 This doesn't change uniq. Why not?
 
-- In NixOS it seems that uniq is mostly used with simple types that are fully checked by t.check.
+- In NixOS it seems that uniq is only used with
+  simple types that are fully checked by t.check.
 
 - It exists for much longer and is used more widely.
 
-- I believe we should deprecate it, because unique was already better.
+- I believe we should deprecate it, because unique was
+  already better.
 
-- `unique` can be a proving ground, and `uniq` can be changed, deprecated or whatnot later.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- unique can be a proving ground.
 ---
+ lib/options.nix                    | 33 +++++++++++++++++++++++++-----
+ lib/tests/modules.sh               | 10 +++++++++
+ lib/tests/modules/types-unique.nix | 27 ++++++++++++++++++++++++
+ lib/types.nix                      |  2 +-
+ 4 files changed, 66 insertions(+), 6 deletions(-)
+ create mode 100644 lib/tests/modules/types-unique.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284512
-base-commit: f369f59ae4e44ac46d5e5fb2416d39158bd9609d
+diff --git a/lib/options.nix b/lib/options.nix
+index 9c10dfc8b36a..03ae32d22916 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -254,13 +254,36 @@ rec {
+     else if all isInt list && all (x: x == head list) list then head list
+     else throw "Cannot merge definitions of `${showOption loc}'. Definition values:${showDefs defs}";
+ 
++  /*
++    Require a single definition.
++
++    WARNING: Does not perform nested checks, as this does not run the merge function!
++    */
+   mergeOneOption = mergeUniqueOption { message = ""; };
+ 
+-  mergeUniqueOption = { message }: loc: defs:
+-    if length defs == 1
+-    then (head defs).value
+-    else assert length defs > 1;
+-      throw "The option `${showOption loc}' is defined multiple times while it's expected to be unique.\n${message}\nDefinition values:${showDefs defs}\n${prioritySuggestion}";
++  /*
++    Require a single definition.
++
++    NOTE: When the type is not checked completely by check, pass a merge function for further checking (of sub-attributes, etc).
++   */
++  mergeUniqueOption = args@{ message, merge ? null }:
++    let
++      notUnique = loc: defs:
++        assert length defs > 1;
++        throw "The option `${showOption loc}' is defined multiple times while it's expected to be unique.\n${message}\nDefinition values:${showDefs defs}\n${prioritySuggestion}";
++    in
++    if merge == null
++    # The inner conditional could be factored out, but this way we take advantage of partial application.
++    then
++      loc: defs:
++        if length defs == 1
++        then (head defs).value
++        else notUnique loc defs
++    else
++      loc: defs:
++        if length defs == 1
++        then merge loc defs
++        else notUnique loc defs;
+ 
+   /* "Merge" option definitions by checking that they all have the same value. */
+   mergeEqualOption = loc: defs:
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index a90ff4ad9a2f..1221ba7143f6 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -406,6 +406,16 @@ checkConfigOutput "{}" config.submodule.a ./emptyValues.nix
+ checkConfigError 'The option .int.a. is used but not defined' config.int.a ./emptyValues.nix
+ checkConfigError 'The option .nonEmptyList.a. is used but not defined' config.nonEmptyList.a ./emptyValues.nix
+ 
++# types.unique
++#   requires a single definition
++checkConfigError 'The option .examples\.merged. is defined multiple times while it.s expected to be unique' config.examples.merged.a ./types-unique.nix
++#   user message is printed
++checkConfigError 'We require a single definition, because seeing the whole value at once helps us maintain critical invariants of our system.' config.examples.merged.a ./types-unique.nix
++#   let the inner merge function check the values (on demand)
++checkConfigError 'A definition for option .examples\.badLazyType\.a. is not of type .string.' config.examples.badLazyType.a ./types-unique.nix
++#   overriding still works (unlike option uniqueness)
++checkConfigOutput '^"bee"$' config.examples.override.b ./types-unique.nix
++
+ ## types.raw
+ checkConfigOutput '^true$' config.unprocessedNestingEvaluates.success ./raw.nix
+ checkConfigOutput "10" config.processedToplevel ./raw.nix
+diff --git a/lib/tests/modules/types-unique.nix b/lib/tests/modules/types-unique.nix
+new file mode 100644
+index 000000000000..115be0126975
+--- /dev/null
++++ b/lib/tests/modules/types-unique.nix
+@@ -0,0 +1,27 @@
++{ lib, ... }:
++let
++  inherit (lib) mkOption types;
++in
++{
++  options.examples = mkOption {
++    type = types.lazyAttrsOf
++      (types.unique
++        { message = "We require a single definition, because seeing the whole value at once helps us maintain critical invariants of our system."; }
++        (types.attrsOf types.str));
++  };
++  imports = [
++    { examples.merged = { b = "bee"; }; }
++    { examples.override = lib.mkForce { b = "bee"; }; }
++  ];
++  config.examples = {
++    merged = {
++      a = "aye";
++    };
++    override = {
++      a = "aye";
++    };
++    badLazyType = {
++      a = true;
++    };
++  };
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index cea63c598321..284c8df24f67 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -629,7 +629,7 @@ rec {
+     unique = { message }: type: mkOptionType rec {
+       name = "unique";
+       inherit (type) description descriptionClass check;
+-      merge = mergeUniqueOption { inherit message; };
++      merge = mergeUniqueOption { inherit message; inherit (type) merge; };
+       emptyValue = type.emptyValue;
+       getSubOptions = type.getSubOptions;
+       getSubModules = type.getSubModules;

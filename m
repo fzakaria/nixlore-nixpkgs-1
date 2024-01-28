@@ -1,49 +1,46 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] laurel: 0.5.5 -> 0.5.6
-Date: Sun, 28 Jan 2024 17:49:05 +0000
-Message-ID: <284585.patch.3d7dbcfb56a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] gh: 2.39.1 -> 2.39.2
+Date: Sun, 28 Jan 2024 17:49:06 +0000
+Message-ID: <284585.patch.3c510772a4e8@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/3d7dbcfb56a1cff0729280da3f1185044628975b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/3c510772a4e8fd19ba9a7397989cedfc95ebab14
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/threathunters-io/laurel/releases/tag/v0.5.6
+Diff: https://github.com/cli/cli/compare/v2.39.1...v2.39.2
 
-diff: https://github.com/threathunters-io/laurel/compare/v0.5.5...v0.5.6
-
-(cherry picked from commit 72e75c4f02dc282553f0d4e6a13a807d0fb47439)
-
-Co-authored-by: R. Ryantm <ryantm-bot@ryantm.com>
+Changelog: https://github.com/cli/cli/releases/tag/v2.39.2
+(cherry picked from commit a90065790ea8fd86627a428a6c66fdb64764ba21)
 ---
- pkgs/servers/monitoring/laurel/default.nix | 6 +++---
+ pkgs/applications/version-management/gh/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/laurel/default.nix b/pkgs/servers/monitoring/laurel/default.nix
-index 9cddb34ffc74..8b26a04f2a05 100644
---- a/pkgs/servers/monitoring/laurel/default.nix
-+++ b/pkgs/servers/monitoring/laurel/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/applications/version-management/gh/default.nix b/pkgs/applications/version-management/gh/default.nix
+index cd3c6ce6dd13..622f5846f990 100644
+--- a/pkgs/applications/version-management/gh/default.nix
++++ b/pkgs/applications/version-management/gh/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "laurel";
--  version = "0.5.5";
-+  version = "0.5.6";
+ buildGoModule rec {
+   pname = "gh";
+-  version = "2.39.1";
++  version = "2.39.2";
  
    src = fetchFromGitHub {
-     owner = "threathunters-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-O1EdIEgg+QfOnnhcTpI1nwYjdLOWcdt90SQegn68AJI=";
-+    hash = "sha256-IGmpNSHGlQGJn4cvcXXWbIOWqsXizzp1azfT41B4rm4=";
+     owner = "cli";
+     repo = "cli";
+     rev = "v${version}";
+-    hash = "sha256-OvelaxyQNeh6h7wn4Z/vRicufOoxrTdmnWl9hKW00jU=";
++    hash = "sha256-6FjsUEroHpAjQj+7Z/C935LunYbgAzRvQI2pORiLo3s=";
    };
  
--  cargoHash = "sha256-wseysbjMkjPgKk7X9PpBck/IuafIFXfbRy+fPfR1CEY=";
-+  cargoHash = "sha256-jm1AWybDnpc1E4SWieQcsVwn8mxkJ5damMsXqg54LI8=";
+-  vendorHash = "sha256-RFForZy/MktbrNrcpp9G6VCB7A98liJvCxS0Yb16sMc=";
++  vendorHash = "sha256-jM9nwTMOTh+eXztLvHIwwH4qu3ZIMOtBrPEtByB9Ry8=";
  
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
-   buildInputs = [ acl ];
+   nativeBuildInputs = [ installShellFiles ];
+ 

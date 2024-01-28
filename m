@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuchsia-cursor: init at 2.0.0
-Date: Sun, 28 Jan 2024 15:13:09 +0000
-Message-ID: <284547.c1913629074@nixpkgs.nixlore.dev>
-In-Reply-To: <284547@nixpkgs.nixlore.dev>
-References: <284547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] woodpecker-*: 1.0.5 -> 2.2.2
+Date: Sun, 28 Jan 2024 15:19:03 +0000
+Message-ID: <284109.merged.1706455143@nixpkgs.nixlore.dev>
+In-Reply-To: <284109@nixpkgs.nixlore.dev>
+References: <284109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284547#issuecomment-1913629074
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284109
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3346
+Merged into master as 382935bf7adab151f8f574357c4846ec78672894.

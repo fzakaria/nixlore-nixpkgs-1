@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dovecot: do not include empty sieve_extensions and sieve_global_extensions
-Date: Sun, 28 Jan 2024 01:27:18 +0000
-Message-ID: <283109.c1913400597@nixpkgs.nixlore.dev>
-In-Reply-To: <283109@nixpkgs.nixlore.dev>
-References: <283109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compressFirmwareXz: fix links to directories
+Date: Sun, 28 Jan 2024 02:51:41 +0000
+Message-ID: <283110.c1913424686@nixpkgs.nixlore.dev>
+In-Reply-To: <283110@nixpkgs.nixlore.dev>
+References: <283110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283109#issuecomment-1913400597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283110#issuecomment-1913424686
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should convert it to a draft instead.
+This seems to break the loading of some amdgpu firmware, I'm still investigating.

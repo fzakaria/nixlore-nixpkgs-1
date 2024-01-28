@@ -1,91 +1,49 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] x11: sort pkg-config modules
-Date: Sun, 28 Jan 2024 16:29:42 +0000
-Message-ID: <284565.patch.221fae3c03da@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] xorg.xserver: 21.1.10 -> 21.1.11
+Date: Sun, 28 Jan 2024 16:29:43 +0000
+Message-ID: <284565.patch.b53a4e03b905@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/221fae3c03da03950a999a40c0c165d1996821b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/b53a4e03b90556483439fd0d65ef36ead5e91cac
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa83d552b8eaa16bcc058a0b3be0c3eae76dc0bd)
+(cherry picked from commit a3b999b17ff44a3a5bd25cb7fbaa3a2034f667df)
 ---
- pkgs/servers/x11/xorg/default.nix                    | 12 ++++++------
- pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl |  2 +-
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/x11/xorg/default.nix   | 6 +++---
+ pkgs/servers/x11/xorg/tarballs.list | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index ec79b05c4f65..b2919d5cca6e 100644
+index b2919d5cca6e..8786e0798627 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -1450,7 +1450,7 @@ self: with self; {
-     buildInputs = [ libX11 libXext xorgproto libXt ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xmuu" "xmu" ];
-+      pkgConfigModules = [ "xmu" "xmuu" ];
-       platforms = lib.platforms.unix;
+@@ -4159,11 +4159,11 @@ self: with self; {
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   xorgserver = callPackage ({ stdenv, pkg-config, fetchurl, xorgproto, openssl, libX11, libXau, libxcb, xcbutil, xcbutilwm, xcbutilimage, xcbutilkeysyms, xcbutilrenderutil, libXdmcp, libXfixes, libxkbfile, testers }: stdenv.mkDerivation (finalAttrs: {
+     pname = "xorg-server";
+-    version = "21.1.10";
++    version = "21.1.11";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/xserver/xorg-server-21.1.10.tar.xz";
+-      sha256 = "1l0iaq83vbl9jr34sa7v7630c5bnp64drlw8yg6c6yn5xyib7c6f";
++      url = "mirror://xorg/individual/xserver/xorg-server-21.1.11.tar.xz";
++      sha256 = "1vr6sc38sqipazsm61bcym2ggbgfgaamz7wf05mb31pvayyssg8x";
      };
-   })) {};
-@@ -1650,7 +1650,7 @@ self: with self; {
-     buildInputs = [ xorgproto libX11 libXext libXv ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xvmc-wrapper" "xvmc" ];
-+      pkgConfigModules = [ "xvmc" "xvmc-wrapper" ];
-       platforms = lib.platforms.unix;
-     };
-   })) {};
-@@ -1811,7 +1811,7 @@ self: with self; {
-     buildInputs = [ libxslt libpthreadstubs libXau xcbproto libXdmcp ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xcb-composite" "xcb-xtest" "xcb-record" "xcb-glx" "xcb-dpms" "xcb-xevie" "xcb-dri2" "xcb-shm" "xcb-sync" "xcb-xprint" "xcb-dri3" "xcb-screensaver" "xcb-render" "xcb-xkb" "xcb-xinput" "xcb-shape" "xcb-ge" "xcb-xfixes" "xcb" "xcb-damage" "xcb-present" "xcb-xf86dri" "xcb-xvmc" "xcb-randr" "xcb-xinerama" "xcb-xselinux" "xcb-xv" "xcb-res" ];
-+      pkgConfigModules = [ "xcb" "xcb-composite" "xcb-damage" "xcb-dbe" "xcb-dpms" "xcb-dri2" "xcb-dri3" "xcb-ge" "xcb-glx" "xcb-present" "xcb-randr" "xcb-record" "xcb-render" "xcb-res" "xcb-screensaver" "xcb-shape" "xcb-shm" "xcb-sync" "xcb-xevie" "xcb-xf86dri" "xcb-xfixes" "xcb-xinerama" "xcb-xinput" "xcb-xkb" "xcb-xprint" "xcb-xselinux" "xcb-xtest" "xcb-xv" "xcb-xvmc" ];
-       platforms = lib.platforms.unix;
-     };
-   })) {};
-@@ -2271,7 +2271,7 @@ self: with self; {
-     buildInputs = [ gperf libxcb xorgproto ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xcb-atom" "xcb-event" "xcb-aux" "xcb-util" ];
-+      pkgConfigModules = [ "xcb-atom" "xcb-aux" "xcb-event" "xcb-util" ];
-       platforms = lib.platforms.unix;
-     };
-   })) {};
-@@ -2391,7 +2391,7 @@ self: with self; {
-     buildInputs = [ gperf libxcb xorgproto ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xcb-icccm" "xcb-ewmh" ];
-+      pkgConfigModules = [ "xcb-ewmh" "xcb-icccm" ];
-       platforms = lib.platforms.unix;
-     };
-   })) {};
-@@ -4151,7 +4151,7 @@ self: with self; {
-     buildInputs = [ libXt ];
-     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-     meta = {
--      pkgConfigModules = [ "xf86vidmodeproto" "xineramaproto" "xproxymngproto" "glproto" "presentproto" "applewmproto" "xcmiscproto" "recordproto" "resourceproto" "printproto" "xcalibrateproto" "renderproto" "fontsproto" "dpmsproto" "kbproto" "videoproto" "dri2proto" "bigreqsproto" "dri3proto" "evieproto" "inputproto" "fixesproto" "lg3dproto" "xf86rushproto" "compositeproto" "xwaylandproto" "trapproto" "dmxproto" "xextproto" "xproto" "xf86dgaproto" "xf86miscproto" "xf86bigfontproto" "windowswmproto" "scrnsaverproto" "damageproto" "xf86driproto" "randrproto" "fontcacheproto" ];
-+      pkgConfigModules = [ "applewmproto" "bigreqsproto" "compositeproto" "damageproto" "dmxproto" "dpmsproto" "dri2proto" "dri3proto" "evieproto" "fixesproto" "fontcacheproto" "fontsproto" "glproto" "inputproto" "kbproto" "lg3dproto" "presentproto" "printproto" "randrproto" "recordproto" "renderproto" "resourceproto" "scrnsaverproto" "trapproto" "videoproto" "windowswmproto" "xcalibrateproto" "xcmiscproto" "xextproto" "xf86bigfontproto" "xf86dgaproto" "xf86driproto" "xf86miscproto" "xf86rushproto" "xf86vidmodeproto" "xineramaproto" "xproto" "xproxymngproto" "xwaylandproto" ];
-       platforms = lib.platforms.unix;
-     };
-   })) {};
-diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 175ee92208d8..94755a1637ba 100755
---- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-+++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -332,7 +332,7 @@ foreach my $pkg (sort (keys %pkgURLs)) {
- 
-     my $pcProvidesStr = "";
-     if (defined $pcProvides{$pkg}) {
--      $pcProvidesStr = join "", map { "\"" . $_ . "\" " } @{$pcProvides{$pkg}};
-+      $pcProvidesStr = join "", map { "\"" . $_ . "\" " } (sort @{$pcProvides{$pkg}});
-     }
- 
-     print OUT <<EOF
+     hardeningDisable = [ "bindnow" "relro" ];
+     strictDeps = true;
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index c7f54a0c0ecc..1234f05b9723 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -218,4 +218,4 @@ mirror://xorg/individual/util/lndir-1.0.4.tar.xz
+ mirror://xorg/individual/util/makedepend-1.0.8.tar.xz
+ mirror://xorg/individual/util/util-macros-1.20.0.tar.xz
+ mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz
+-mirror://xorg/individual/xserver/xorg-server-21.1.10.tar.xz
++mirror://xorg/individual/xserver/xorg-server-21.1.11.tar.xz

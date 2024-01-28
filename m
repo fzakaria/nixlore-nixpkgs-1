@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tigerbeetle: 0.14.175 -> 0.14.176
-Date: Sun, 28 Jan 2024 05:15:00 +0000
-Message-ID: <284423.patch.3c60abd12322@nixpkgs.nixlore.dev>
-In-Reply-To: <284423@nixpkgs.nixlore.dev>
-References: <284423@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] shellhub-agent: 0.13.6 -> 0.14.2
+Date: Sun, 28 Jan 2024 05:17:16 +0000
+Message-ID: <284424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284423/commits/3c60abd12322bf6bae9a8810c1ca814bcd3904aa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284424
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tigerbeetle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #281926.
 
-diff --git a/pkgs/by-name/ti/tigerbeetle/package.nix b/pkgs/by-name/ti/tigerbeetle/package.nix
-index 2edb32b891fa..4984c9af96b7 100644
---- a/pkgs/by-name/ti/tigerbeetle/package.nix
-+++ b/pkgs/by-name/ti/tigerbeetle/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tigerbeetle";
--  version = "0.14.175";
-+  version = "0.14.176";
- 
-   src = fetchFromGitHub {
-     owner = "tigerbeetle";
-     repo = "tigerbeetle";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-MabY6kfK/SZ2ps8RZkI6cDhMdHasc1fk6+PKBfVMRm0=";
-+    hash = "sha256-prvTE6fingEIzXk++FYP0J9dA9xeophU0LLcknmS2ZI=";
-   };
- 
-   nativeBuildInputs = [ custom_zig_hook ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284424
+base-commit: a93f891e7511780bd9172e69db574242acc79043

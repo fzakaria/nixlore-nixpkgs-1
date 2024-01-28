@@ -1,52 +1,49 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@gmail.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fbjni: fix broken build due to missing `cstdint` include
-Date: Sun, 28 Jan 2024 17:47:17 +0000
-Message-ID: <284584.patch.de6b59532ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <284584@nixpkgs.nixlore.dev>
-References: <284584@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] nightfox-gtk-theme: init at unstable-2023-05-28
+Date: Sun, 28 Jan 2024 17:48:01 +0000
+Message-ID: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284584/commits/de6b59532ca3f8443570e79ced4bdc1537158458
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC 13 stopped transitively including `cstdint` in various scenarios,
-breaking the build of `fbjni`. This issue has already been resolved
-upstream but is currently only merged in `main` [1] (there hasn't been
-a subsequent release yet).
+## Description of changes
 
-This change pulls in the respective commit as a patch, fixing the
-build until a new version of `fbjni` is relased.
+nightfox-gtk-theme: init at unstable-2023-05-28
 
-[1]: https://github.com/facebookincubator/fbjni/commit/59461eff6c7881d58e958287481e1f1cd99e08d3
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/fbjni/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/fbjni/default.nix b/pkgs/development/libraries/fbjni/default.nix
-index 1a5228f4d860..20d47cac1fa3 100644
---- a/pkgs/development/libraries/fbjni/default.nix
-+++ b/pkgs/development/libraries/fbjni/default.nix
-@@ -19,12 +19,20 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # Upstram fix for builds on GCC 13. Should be removable with next release after 0.5.1
-+    (fetchpatch {
-+      name = "add-cstdint-include.patch";
-+      url = "https://github.com/facebookincubator/fbjni/commit/59461eff6c7881d58e958287481e1f1cd99e08d3.patch";
-+      hash = "sha256-r27C+ODTCZdd1tEz3cevnNNyZlrRhq1jOzwnIYlkglM=";
-+    })
-+
-     # Part of https://github.com/facebookincubator/fbjni/pull/76
-     # fix cmake file installation directory
-     (fetchpatch {
-       url = "https://github.com/facebookincubator/fbjni/commit/ab02e60b5da28647bfcc864b0bb1b9a90504cdb1.patch";
-       sha256 = "sha256-/h6kosulRH/ZAU2u0zRSaNDK39jsnFt9TaSxyBllZqM=";
-     })
-+
-     # install headers
-     (fetchpatch {
-       url = "https://github.com/facebookincubator/fbjni/commit/74e125caa9a815244f1e6bd08eaba57d015378b4.patch";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284585
+base-commit: 15fcb26b3c43d93f3192a0e7d0720615c3104967

@@ -1,30 +1,38 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glslviewer: fix build with gcc 13
-Date: Sun, 28 Jan 2024 16:30:40 +0000
-Message-ID: <284566.patch.753ca44306fe@nixpkgs.nixlore.dev>
-In-Reply-To: <284566@nixpkgs.nixlore.dev>
-References: <284566@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python311Packages.afdko: fix tests due to new year
+Date: Sun, 28 Jan 2024 16:30:41 +0000
+Message-ID: <284565.patch.d21332443f2f@nixpkgs.nixlore.dev>
+In-Reply-To: <284565@nixpkgs.nixlore.dev>
+References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284566/commits/753ca44306fea3b2a0b6d7fd1cfc37ca84a5a56f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/d21332443f2f94fa9aa51fbe00adb9b14c15f94a
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/glslviewer/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+(partial cherry pick from commit
+9dbb6cc654601658c33773206382f2db008a056a)
 
-diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
-index 06016bec25b5..4be67a29e399 100644
---- a/pkgs/development/tools/glslviewer/default.nix
-+++ b/pkgs/development/tools/glslviewer/default.nix
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+(cherry picked from commit 72b445072a3ae6a8fa8d79d302135e62660fcb00)
+---
+ pkgs/development/python-modules/afdko/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/afdko/default.nix b/pkgs/development/python-modules/afdko/default.nix
+index 556261277ea0..398200eb593d 100644
+--- a/pkgs/development/python-modules/afdko/default.nix
++++ b/pkgs/development/python-modules/afdko/default.nix
+@@ -64,6 +64,11 @@ buildPythonPackage rec {
+     ./use-dynamic-system-antlr4-runtime.patch
+   ];
  
-   postPatch = ''
-     sed '1i#include <cstring>' -i src/tools/text.cpp # gcc12
-+    sed '8i#include <cstdint>' -i src/io/fs.cpp # gcc13
-   '';
- 
-   nativeBuildInputs = [ pkg-config ensureNewerSourcesForZipFilesHook python3Packages.six ];
++  # Happy new year
++  postPatch = ''
++    substituteInPlace tests/tx_data/expected_output/alt-missing-glif.pfb --replace 2023 2024
++  '';
++
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang (toString [
+     "-Wno-error=incompatible-function-pointer-types"
+     "-Wno-error=int-conversion"

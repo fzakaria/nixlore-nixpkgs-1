@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 20230712-072601-f4abf8fd -> 20240127-113634-bbcac864
+Subject: Re: [PATCH 0/1] systemd-stage-1: Fix hibernate-resume with systemd v255
 Date: Sun, 28 Jan 2024 12:52:21 +0000
-Message-ID: <284377.c1913586470@nixpkgs.nixlore.dev>
-In-Reply-To: <284377@nixpkgs.nixlore.dev>
-References: <284377@nixpkgs.nixlore.dev>
+Message-ID: <284496.r1847530270@nixpkgs.nixlore.dev>
+In-Reply-To: <284496@nixpkgs.nixlore.dev>
+References: <284496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284377#issuecomment-1913586470
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284496#pullrequestreview-1847530270
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1417
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>

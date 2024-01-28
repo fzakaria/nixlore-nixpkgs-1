@@ -1,15 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simple-dftd3: add python bindings
-Date: Sun, 28 Jan 2024 22:12:45 +0000
-Message-ID: <284057.merged.1706479965@nixpkgs.nixlore.dev>
-In-Reply-To: <284057@nixpkgs.nixlore.dev>
-References: <284057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snicat: init at 0.0.1
+Date: Sun, 28 Jan 2024 22:13:52 +0000
+Message-ID: <284197.r1847641142@nixpkgs.nixlore.dev>
+In-Reply-To: <284197@nixpkgs.nixlore.dev>
+References: <284197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284057
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284197#pullrequestreview-1847641142
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc279167b20580a12a6fd14e72d837a996f6afb1.
+Approved.
+
+Reviewed-by: raspher <raspher@users.noreply.github.com>

@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
-Date: Sun, 28 Jan 2024 11:43:56 +0000
-Message-ID: <281605.r1847508600@nixpkgs.nixlore.dev>
-In-Reply-To: <281605@nixpkgs.nixlore.dev>
-References: <281605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/avahi: fix mDNS name resolution
+Date: Sun, 28 Jan 2024 13:12:46 +0000
+Message-ID: <281819.c1913592260@nixpkgs.nixlore.dev>
+In-Reply-To: <281819@nixpkgs.nixlore.dev>
+References: <281819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#pullrequestreview-1847508600
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281819#issuecomment-1913592260
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Commit message still says "nixos/modules: ...", please change that also to "nixos/avahi: ...".

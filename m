@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] libredwg: apply patch for CVE-2023-26157
-Date: Sun, 28 Jan 2024 22:25:37 +0000
-Message-ID: <284579.r1847642908@nixpkgs.nixlore.dev>
-In-Reply-To: <284579@nixpkgs.nixlore.dev>
-References: <284579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edb: 1.3.0 -> 1.4.0
+Date: Sun, 28 Jan 2024 22:25:57 +0000
+Message-ID: <284625.c1913741813@nixpkgs.nixlore.dev>
+In-Reply-To: <284625@nixpkgs.nixlore.dev>
+References: <284625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284579#pullrequestreview-1847642908
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284625#issuecomment-1913741813
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284625` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64. `pkgsCross.aarch64-multiplatform` & `pkgsi686Linux` variants build.
+  1 package built:
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+- edb

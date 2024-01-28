@@ -1,30 +1,20 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd-stage-1: Fix hibernate-resume with systemd v255
-Date: Sun, 28 Jan 2024 11:53:44 +0000
-Message-ID: <284496.patch.6f1b17d4b839@nixpkgs.nixlore.dev>
-In-Reply-To: <284496@nixpkgs.nixlore.dev>
-References: <284496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic: 0.8.2 -> 0.9.0
+Date: Sun, 28 Jan 2024 11:54:00 +0000
+Message-ID: <284298.c1913570485@nixpkgs.nixlore.dev>
+In-Reply-To: <284298@nixpkgs.nixlore.dev>
+References: <284298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284496/commits/6f1b17d4b839c3f99df003106a4b4cea6f566133
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284298#issuecomment-1913570485
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/initrd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 284298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index 26cc016869b3..9641921fc795 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -57,6 +57,7 @@ let
-     "systemd-ask-password-console.service"
-     "systemd-fsck@.service"
-     "systemd-halt.service"
-+    "systemd-hibernate-resume.service"
-     "systemd-journald-audit.socket"
-     "systemd-journald-dev-log.socket"
-     "systemd-journald.service"
+  2 packages built:
+
+- supersonic
+- supersonic-wayland

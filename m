@@ -1,76 +1,51 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] treewide: add missing checkInputs and setup test environment for Go packages
-Date: Sun, 28 Jan 2024 16:39:13 +0000
-Message-ID: <284568.patch.866b72be6c09@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] treewide: override checkPhase in Go packages that also override buildPhase
+Date: Sun, 28 Jan 2024 16:39:14 +0000
+Message-ID: <284568.patch.910ea349d003@nixpkgs.nixlore.dev>
 In-Reply-To: <284568@nixpkgs.nixlore.dev>
 References: <284568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568/commits/866b72be6c095fa6a041d635776745c3904712bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568/commits/910ea349d003094f0b06cafe0f08827ec8566a5f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crossplane-cli/package.nix        |  4 ++++
- pkgs/development/tools/database/atlas/default.nix | 11 ++++++++++-
- pkgs/tools/admin/clair/default.nix                |  4 ++++
- 3 files changed, 18 insertions(+), 1 deletion(-)
+ pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix | 6 ++++++
+ pkgs/development/libraries/boringssl/default.nix            | 4 ++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/cr/crossplane-cli/package.nix b/pkgs/by-name/cr/crossplane-cli/package.nix
-index ef1d14299b5b..a7ffcb105abd 100644
---- a/pkgs/by-name/cr/crossplane-cli/package.nix
-+++ b/pkgs/by-name/cr/crossplane-cli/package.nix
-@@ -27,6 +27,10 @@ buildGoModule rec {
- 
-   subPackages = [ "cmd/crank" ];
- 
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-   postInstall = ''
-     mv $out/bin/crank $out/bin/crossplane
+diff --git a/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix b/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix
+index f745c8d942be..340d3a1b3448 100644
+--- a/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix
++++ b/pkgs/desktops/deepin/go-package/deepin-pw-check/default.nix
+@@ -52,6 +52,12 @@ buildGoModule rec {
+     runHook postBuild
    '';
-diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
-index 7d275071ee4a..45417609d149 100644
---- a/pkgs/development/tools/database/atlas/default.nix
-+++ b/pkgs/development/tools/database/atlas/default.nix
-@@ -1,4 +1,11 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles, testers, atlas }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, installShellFiles
-+, testers
-+, git
-+, atlas
-+}:
  
- buildGoModule rec {
-   pname = "atlas";
-@@ -22,6 +29,8 @@ buildGoModule rec {
- 
-   subPackages = [ "." ];
- 
-+  nativeCheckInputs = [ git ];
-+
-   postInstall = ''
-     installShellCompletion --cmd atlas \
-       --bash <($out/bin/atlas completion bash) \
-diff --git a/pkgs/tools/admin/clair/default.nix b/pkgs/tools/admin/clair/default.nix
-index 24e9640bc9ca..3a89ccbcc0e7 100644
---- a/pkgs/tools/admin/clair/default.nix
-+++ b/pkgs/tools/admin/clair/default.nix
-@@ -34,6 +34,10 @@ buildGoModule rec {
-     "-X main.Version=${version}"
-   ];
- 
-+  preCheck = ''
-+    export HOME=$TMPDIR
++  checkPhase = ''
++    runHook preCheck
++    make test
++    runHook postCheck
 +  '';
 +
-   postInstall = ''
-     wrapProgram $out/bin/clair \
-       --prefix PATH : "${lib.makeBinPath [ rpm xz ]}"
+   installPhase = ''
+     runHook preInstall
+     make install PREFIX="$out" PKG_FILE_DIR=$out/lib/pkgconfig PAM_MODULE_DIR=$out/etc/pam.d
+diff --git a/pkgs/development/libraries/boringssl/default.nix b/pkgs/development/libraries/boringssl/default.nix
+index 5cb04d05a08d..ebd375b302cd 100644
+--- a/pkgs/development/libraries/boringssl/default.nix
++++ b/pkgs/development/libraries/boringssl/default.nix
+@@ -43,6 +43,10 @@ buildGoModule {
+   # CMAKE_OSX_ARCHITECTURES is set to x86_64 by Nix, but it confuses boringssl on aarch64-linux.
+   cmakeFlags = [ "-GNinja" ] ++ lib.optionals (stdenv.isLinux) [ "-DCMAKE_OSX_ARCHITECTURES=" ];
+ 
++  checkPhase = ''
++    ninjaCheckPhase
++  '';
++
+   installPhase = ''
+     mkdir -p $bin/bin $dev $out/lib
+ 

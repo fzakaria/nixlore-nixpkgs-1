@@ -1,69 +1,38 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] Revert "linux: drop XEN on 32-bit"
-Date: Sun, 28 Jan 2024 17:49:32 +0000
-Message-ID: <284585.patch.9c39d7565934@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] brave: 1.61.114 -> 1.61.120
+Date: Sun, 28 Jan 2024 17:49:33 +0000
+Message-ID: <284585.patch.a864cdd3ea30@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/9c39d75659347e05044f1ce3aa6738d46bfeeb7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/a864cdd3ea30f9dd3ce9f6d445913c079e26b4bf
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 096639c548e2b0256309c92c53542e052eaa3761.
-
-The kernel bug that broke this has now been fixed, and we now set
-CONFIG_X86_GENERIC, which would have stopped us being affected by it anyway.
-
-(cherry picked from commit c02c74be074d27284bc948bc055821e3786fcfdb)
+https://community.brave.com/t/release-channel-1-61-120/526928
+(cherry picked from commit 038cd5f99bc4ac5d363a2f5d735713c2758884b2)
 ---
- .../linux/kernel/common-config.nix            | 34 +++++++++----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+ pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 639732c79202..2954ee8f78b9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -672,23 +672,23 @@ let
-       VBOXGUEST = option no;
-       DRM_VBOXVIDEO = option no;
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+index 6036f3915427..47a798a099c8 100644
+--- a/pkgs/applications/networking/browsers/brave/default.nix
++++ b/pkgs/applications/networking/browsers/brave/default.nix
+@@ -92,11 +92,11 @@ in
  
--      XEN                         = mkIf stdenv.is64bit (option yes);
--      XEN_DOM0                    = mkIf stdenv.is64bit (option yes);
--      PCI_XEN                     = mkIf stdenv.is64bit (option yes);
--      HVC_XEN                     = mkIf stdenv.is64bit (option yes);
--      HVC_XEN_FRONTEND            = mkIf stdenv.is64bit (option yes);
--      XEN_SYS_HYPERVISOR          = mkIf stdenv.is64bit (option yes);
--      SWIOTLB_XEN                 = mkIf stdenv.is64bit (option yes);
--      XEN_BACKEND                 = mkIf stdenv.is64bit (option yes);
--      XEN_BALLOON                 = mkIf stdenv.is64bit (option yes);
--      XEN_BALLOON_MEMORY_HOTPLUG  = mkIf stdenv.is64bit (option yes);
--      XEN_EFI                     = mkIf stdenv.is64bit (option yes);
--      XEN_HAVE_PVMMU              = mkIf stdenv.is64bit (option yes);
--      XEN_MCE_LOG                 = mkIf stdenv.is64bit (option yes);
--      XEN_PVH                     = mkIf stdenv.is64bit (option yes);
--      XEN_PVHVM                   = mkIf stdenv.is64bit (option yes);
--      XEN_SAVE_RESTORE            = mkIf stdenv.is64bit (option yes);
--      XEN_SELFBALLOONING          = mkIf stdenv.is64bit (whenOlder "5.3" yes);
-+      XEN                         = option yes;
-+      XEN_DOM0                    = option yes;
-+      PCI_XEN                     = option yes;
-+      HVC_XEN                     = option yes;
-+      HVC_XEN_FRONTEND            = option yes;
-+      XEN_SYS_HYPERVISOR          = option yes;
-+      SWIOTLB_XEN                 = option yes;
-+      XEN_BACKEND                 = option yes;
-+      XEN_BALLOON                 = option yes;
-+      XEN_BALLOON_MEMORY_HOTPLUG  = option yes;
-+      XEN_EFI                     = option yes;
-+      XEN_HAVE_PVMMU              = option yes;
-+      XEN_MCE_LOG                 = option yes;
-+      XEN_PVH                     = option yes;
-+      XEN_PVHVM                   = option yes;
-+      XEN_SAVE_RESTORE            = option yes;
-+      XEN_SELFBALLOONING          = whenOlder "5.3" yes;
+ stdenv.mkDerivation rec {
+   pname = "brave";
+-  version = "1.61.114";
++  version = "1.61.120";
  
-       # Enable device detection on virtio-mmio hypervisors
-       VIRTIO_MMIO_CMDLINE_DEVICES = yes;
+   src = fetchurl {
+     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
+-    hash = "sha256-AVL08Npg1nuvFJrd3rC2rCZeoLnPuQsgpvf2R623c6Y=";
++    hash = "sha256-pi33Zkp1CMaoQI9xgcsTo/VNxemHhjzLeQctq/qm5po=";
+   };
+ 
+   dontConfigure = true;

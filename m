@@ -1,70 +1,55 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] lomiri.lomiri-schemas: 0.1.3 -> 0.1.4
-Date: Sun, 28 Jan 2024 13:29:12 +0000
-Message-ID: <284515.patch.fe21f2ceae7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] lomiri.hfd-service: 0.2.1 -> 0.2.2
+Date: Sun, 28 Jan 2024 13:29:13 +0000
+Message-ID: <284515.patch.caad017639e2@nixpkgs.nixlore.dev>
 In-Reply-To: <284515@nixpkgs.nixlore.dev>
 References: <284515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/fe21f2ceae7dab7356909f6a2ab5acdad6403488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/caad017639e21c279eb6d9ed46e764608e69de8e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lomiri/data/lomiri-schemas/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ pkgs/desktops/lomiri/services/hfd-service/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-index c612011cbfff..4d1caf6eb873 100644
---- a/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-+++ b/pkgs/desktops/lomiri/data/lomiri-schemas/default.nix
-@@ -8,17 +8,18 @@
- , glib
- , intltool
- , pkg-config
-+, validatePkgConfig
- }:
+diff --git a/pkgs/desktops/lomiri/services/hfd-service/default.nix b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+index e9ae4a0fe2db..cdffee5edaef 100644
+--- a/pkgs/desktops/lomiri/services/hfd-service/default.nix
++++ b/pkgs/desktops/lomiri/services/hfd-service/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-schemas";
--  version = "0.1.3";
-+  version = "0.1.4";
+   pname = "hfd-service";
+-  version = "0.2.1";
++  version = "0.2.2";
  
    src = fetchFromGitLab {
      owner = "ubports";
-     repo = "development/core/lomiri-schemas";
+     repo = "development/core/hfd-service";
      rev = finalAttrs.version;
--    hash = "sha256-FrDUFqdD0KW2VG2pTA6LMb6/9PdNtQUlYTEo1vnW6QQ=";
-+    hash = "sha256-Pnn/Qh5EYEqmP8QFsZcSCpDL36++aeUUok3t9a1/1n0=";
+-    hash = "sha256-KcHwLTSdo86YCteUsPndoxmLf23SOEhROc5cJQ8GS1Q=";
++    hash = "sha256-OpT1vNjnyq66v54EoGOZOUb4HECD4WRJRh9hYMB0GI0=";
    };
  
-   strictDeps = true;
-@@ -28,6 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     glib # glib-compile-schemas
-     pkg-config
-     intltool
-+    validatePkgConfig
-   ];
- 
-   buildInputs = [
-@@ -36,8 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+@@ -59,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
    cmakeFlags = [
--    "-DGSETTINGS_LOCALINSTALL=ON"
--    "-DGSETTINGS_COMPILE=ON"
-+    (lib.cmakeBool "GSETTINGS_LOCALINSTALL" true)
-+    (lib.cmakeBool "GSETTINGS_COMPILE" true)
+-    "-DENABLE_LIBHYBRIS=OFF"
++    (lib.cmakeBool "ENABLE_LIBHYBRIS" false)
    ];
  
-   passthru = {
-@@ -48,6 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+   dontWrapQtApps = true;
+@@ -69,6 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
    meta = with lib; {
-     description = "GSettings / AccountsService schema files for Lomiri";
-     homepage = "https://gitlab.com/ubports/development/core/lomiri-schemas";
-+    changelog = "https://gitlab.com/ubports/development/core/lomiri-schemas/-/blob/${finalAttrs.version}/ChangeLog";
-     license = licenses.lgpl21Plus;
+     description = "DBus-activated service that manages human feedback devices such as LEDs and vibrators on mobile devices";
+     homepage = "https://gitlab.com/ubports/development/core/hfd-service";
++    changelog = "https://gitlab.com/ubports/development/core/hfd-service/-/blob/${finalAttrs.version}/ChangeLog";
+     license = licenses.lgpl3Only;
      maintainers = teams.lomiri.members;
      platforms = platforms.linux;

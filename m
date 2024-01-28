@@ -1,43 +1,30 @@
-From: "David Leung" <265220+dhl@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] chromium: 120.0.6099.216 -> 120.0.6099.224
+Subject: [PATCH 1/1] glslviewer: fix build with gcc 13
 Date: Sun, 28 Jan 2024 16:30:40 +0000
-Message-ID: <284565.patch.d1b73d6e9901@nixpkgs.nixlore.dev>
-In-Reply-To: <284565@nixpkgs.nixlore.dev>
-References: <284565@nixpkgs.nixlore.dev>
+Message-ID: <284566.patch.753ca44306fe@nixpkgs.nixlore.dev>
+In-Reply-To: <284566@nixpkgs.nixlore.dev>
+References: <284566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/d1b73d6e99017bfa454b4d51ee02327e46bd92e3
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284566/commits/753ca44306fea3b2a0b6d7fd1cfc37ca84a5a56f
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/01/stable-channel-update-for-desktop_16.html
-
-This update includes 4 security fix.
-
-CVEs:
-CVE-2024-0517 CVE-2024-0518 CVE-2024-0519
-
-(cherry picked from commit 57e7a0274efbf304f76fa814d625ad8fcc4f3268)
 ---
- .../networking/browsers/chromium/upstream-info.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/glslviewer/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 1f90598bbb55..e1a6c01e510a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,9 +15,9 @@
-         version = "2023-10-23";
-       };
-     };
--    hash = "sha256-yqk0bh68onWqML20Q8eDsTT9o+eKtta7kS9HL74do6Q=";
--    hash_deb_amd64 = "sha256-MxIyOXssQ1Ke5WZbBbB4FpDec+rn46m8+PbMdmxaQCA=";
--    version = "120.0.6099.216";
-+    hash = "sha256-HFQ7QAL4hcux3jmMmLYFNym3sfWR1o1hWV75bokID4I=";
-+    hash_deb_amd64 = "sha256-dFllEHRYH3yAPg3uaaCzdpiZxSLENEwmtIb/gg53/ZU=";
-+    version = "120.0.6099.224";
-   };
-   ungoogled-chromium = {
-     deps = {
+diff --git a/pkgs/development/tools/glslviewer/default.nix b/pkgs/development/tools/glslviewer/default.nix
+index 06016bec25b5..4be67a29e399 100644
+--- a/pkgs/development/tools/glslviewer/default.nix
++++ b/pkgs/development/tools/glslviewer/default.nix
+@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     sed '1i#include <cstring>' -i src/tools/text.cpp # gcc12
++    sed '8i#include <cstdint>' -i src/io/fs.cpp # gcc13
+   '';
+ 
+   nativeBuildInputs = [ pkg-config ensureNewerSourcesForZipFilesHook python3Packages.six ];

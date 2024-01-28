@@ -1,39 +1,15 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] apx: 2.2.0 -> 2.3.0
-Date: Sun, 28 Jan 2024 16:29:47 +0000
-Message-ID: <284565.patch.469b8c0eb311@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Merge pull request #281177 from NixOS/backport-244138-to-release-23.11
+Date: Sun, 28 Jan 2024 16:29:48 +0000
+Message-ID: <284565.patch.fc4e67c811b7@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/469b8c0eb311ae9974e82b1614489d082f8589e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/fc4e67c811b7681e72a0324be0144d627005ab3d
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 912bd1b2145d4f339e57959e2f3bad5e9275b3e8)
----
- pkgs/tools/package-management/apx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
-index 3ef16403f474..d24a5bc07106 100644
---- a/pkgs/tools/package-management/apx/default.nix
-+++ b/pkgs/tools/package-management/apx/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "apx";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Vanilla-OS";
-     repo = "apx";
-     rev = "v${version}";
--    hash = "sha256-za3QS0ZJuxSCt5xbYa/Kt4ARsDhUn34vJTy0fJoqr9U=";
-+    hash = "sha256-/RGL2mCfJiJInnt5zgc1xXPqZxXCAcoWIbky99okvL0=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit fc4e67c811b7681e72a0324be0144d627005ab3d is a merge and has no patch of its own.]

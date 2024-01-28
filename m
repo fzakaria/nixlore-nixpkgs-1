@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi-full: 20.1 -> 20.2
-Date: Sun, 28 Jan 2024 18:22:24 +0000
-Message-ID: <284576.closed.1706466144@nixpkgs.nixlore.dev>
-In-Reply-To: <284576@nixpkgs.nixlore.dev>
-References: <284576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] libredwg: apply patch for CVE-2023-26157
+Date: Sun, 28 Jan 2024 18:28:48 +0000
+Message-ID: <284579.c1913683418@nixpkgs.nixlore.dev>
+In-Reply-To: <284579@nixpkgs.nixlore.dev>
+References: <284579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284576
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284579#issuecomment-1913683418
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg eval

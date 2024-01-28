@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afterglow-cursors-recolored: init at 0-unstable-2023-10-04
-Date: Sun, 28 Jan 2024 21:51:40 +0000
-Message-ID: <284617.c1913733077@nixpkgs.nixlore.dev>
-In-Reply-To: <284617@nixpkgs.nixlore.dev>
-References: <284617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudrecon: init at 1.0.3
+Date: Sun, 28 Jan 2024 21:53:02 +0000
+Message-ID: <284581.r1847637645@nixpkgs.nixlore.dev>
+In-Reply-To: <284581@nixpkgs.nixlore.dev>
+References: <284581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284617#issuecomment-1913733077
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284581#pullrequestreview-1847637645
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3350
+Reviewed-by: raspher <raspher@users.noreply.github.com>

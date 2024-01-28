@@ -1,15 +1,19 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno : 1.39.2 -> 1.40.2
-Date: Sun, 28 Jan 2024 16:40:24 +0000
-Message-ID: <284366.merged.1706460024@nixpkgs.nixlore.dev>
-In-Reply-To: <284366@nixpkgs.nixlore.dev>
-References: <284366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refurb: 1.27.0 -> 1.28.0
+Date: Sun, 28 Jan 2024 16:42:12 +0000
+Message-ID: <284318.r1847588465@nixpkgs.nixlore.dev>
+In-Reply-To: <284318@nixpkgs.nixlore.dev>
+References: <284318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284318#pullrequestreview-1847588465
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 902d74314fae5eb824bc7b597bd4d39640345557.
+Approved.
+
+Tested basic functionality on x86_64-linux
+
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

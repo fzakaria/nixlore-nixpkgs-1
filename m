@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-gpt: init at 0.15
-Date: Sun, 28 Jan 2024 21:10:22 +0000
-Message-ID: <283643.merged.1706476222@nixpkgs.nixlore.dev>
-In-Reply-To: <283643@nixpkgs.nixlore.dev>
-References: <283643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Sun, 28 Jan 2024 21:12:07 +0000
+Message-ID: <284010.rc1468938541@nixpkgs.nixlore.dev>
+In-Reply-To: <284010.rc1468820257@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev> <284010.rc1468820257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283643
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1468938541
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 804c952399902e210ca8a0505ddc18e1eb34f17a.
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    Foundation
+> +    IOKit
+> +    Metal
+> +    Security
+> +    SystemConfiguration
+> +    VideoToolbox
+> +  ]) ++ lib.optionals stdenv.isLinux [
+> +    alsa-lib
+
+Ok sure, removed.

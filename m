@@ -1,15 +1,15 @@
-From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emilua: refactor
-Date: Sun, 28 Jan 2024 08:31:37 +0000
-Message-ID: <283805.reopened.1706430697@nixpkgs.nixlore.dev>
-In-Reply-To: <283805@nixpkgs.nixlore.dev>
-References: <283805@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python311Packages.aocd
+Date: Sun, 28 Jan 2024 08:39:05 +0000
+Message-ID: <283807.closed.1706431145@nixpkgs.nixlore.dev>
+In-Reply-To: <283807@nixpkgs.nixlore.dev>
+References: <283807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283805
-X-GitHub-Login: manipuladordedados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283807
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

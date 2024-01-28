@@ -1,88 +1,112 @@
 From: "Isidor Zeuner" <nix@quidecco.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python.pkgs.nmslib: init at 2.1.2
-Date: Sun, 28 Jan 2024 08:41:46 +0000
-Message-ID: <284467.patch.aa31894e5628@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python.pkgs.pyserini: init at 0.23.0
+Date: Sun, 28 Jan 2024 08:41:47 +0000
+Message-ID: <284467.patch.7ff15426591f@nixpkgs.nixlore.dev>
 In-Reply-To: <284467@nixpkgs.nixlore.dev>
 References: <284467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284467/commits/aa31894e562847739bd8acad09c301ddf46de972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284467/commits/7ff15426591f7456c65a1b4cc56887489dba5b6f
 X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nmslib/default.nix         | 49 +++++++++++++++++++
+ .../python-modules/pyserini/default.nix       | 73 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/nmslib/default.nix
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyserini/default.nix
 
-diff --git a/pkgs/development/python-modules/nmslib/default.nix b/pkgs/development/python-modules/nmslib/default.nix
+diff --git a/pkgs/development/python-modules/pyserini/default.nix b/pkgs/development/python-modules/pyserini/default.nix
 new file mode 100644
-index 000000000000..0febfd683397
+index 000000000000..56a1a6335717
 --- /dev/null
-+++ b/pkgs/development/python-modules/nmslib/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyserini/default.nix
+@@ -0,0 +1,73 @@
 +{ lib
 +, fetchPypi
++, fetchurl
 +, buildPythonPackage
-+, numpy
-+, psutil
++, pythonOlder
++, faiss
++, lightgbm
++, nmslib
++, onnxruntime
++, openai
++, openjdk
++, pandas
 +, pybind11
++, pyjnius
++, pyyaml
++, sentencepiece
++, spacy
++, tiktoken
++, torch
++, transformers
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "nmslib";
-+  version = "2.1.2";
++  pname = "pyserini";
++  version = "0.23.0";
++
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchPypi {
-+    inherit version;
-+    pname = "fixed-install-nmslib";
-+    hash = "sha256-RYTI79skdpHeHyOvopuL8TcT29kZK2jzf3sQpB3Rigs=";
++    inherit pname version;
++    hash = "sha256-poZkhJ4DldB+qIJr6Kdt+ux+UBE/5EtwMs1lytDrpXA=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace PKG-INFO setup.py \
-+      --replace fixed-install-nmslib ${pname}
-+    mv fixed_install_nmslib.egg-info ${pname}.egg-info
-+    cd ${pname}.egg-info
-+    substituteInPlace PKG-INFO \
-+      --replace fixed-install-nmslib ${pname}
-+    substituteInPlace SOURCES.txt \
-+      --replace fixed_install_nmslib ${pname}
-+    cd ..
++    sed -i "/pyserini_packages.remove('tests')/d" setup.py
 +  '';
 +
 +  propagatedBuildInputs = [
-+    numpy
-+    psutil
++    faiss
++    lightgbm
++    nmslib
++    onnxruntime
++    openjdk
++    openai
++    pandas
++    pybind11
++    pyjnius
++    pyyaml
++    sentencepiece
++    spacy
++    tiktoken
++    torch
++    transformers
 +  ];
 +
-+  nativeCheckInputs = [
-+    pybind11
-+  ];
++  preCheck = ''
++    export TRANSFORMERS_CACHE=$NIX_BUILD_TOP/cache
++  '';
++
++  # tests try to fetch files from the Internet
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/nmslib/nmslib";
++    homepage = "https://github.com/castorini/pyserini";
 +    license = licenses.asl20;
-+    description = ''
-+      an efficient cross-platform similarity search library
-+      and a toolkit for evaluation of similarity search methods
-+    '';
++    sourceProvenance = with sourceTypes; [
++      binaryBytecode
++      # contains Anserini (https://github.com/castorini/anserini) as .jar
++    ];
++    description = "A Python toolkit for reproducible information retrieval research with sparse and dense representations";
 +    maintainers = [ maintainers.gm6k ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00bf747cdebe..cd081688c27c 100644
+index cd081688c27c..d764f0426b43 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8373,6 +8373,8 @@ self: super: with self; {
+@@ -11209,6 +11209,8 @@ self: super: with self; {
  
-   nmapthon2 = callPackage ../development/python-modules/nmapthon2 { };
+   pyserial = callPackage ../development/python-modules/pyserial { };
  
-+  nmslib = callPackage ../development/python-modules/nmslib { };
++  pyserini = callPackage ../development/python-modules/pyserini { };
 +
-   amaranth-boards = callPackage ../development/python-modules/amaranth-boards { };
+   pysftp = callPackage ../development/python-modules/pysftp { };
  
-   amaranth = callPackage ../development/python-modules/amaranth { };
+   pyshp = callPackage ../development/python-modules/pyshp { };

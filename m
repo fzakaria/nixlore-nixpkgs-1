@@ -1,51 +1,91 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
-Date: Sun, 28 Jan 2024 17:29:54 +0000
-Message-ID: <284580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] material-black-colors: init at 0-unstable-2020-12-17
+Date: Sun, 28 Jan 2024 17:29:55 +0000
+Message-ID: <284580.patch.c2e3bdf541bc@nixpkgs.nixlore.dev>
+In-Reply-To: <284580@nixpkgs.nixlore.dev>
+References: <284580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580/commits/c2e3bdf541bc8a2a5a348c1b030815aeef8b2723
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-material-black-colors: init at unstable-2020-12-17
-
-![image](https://github.com/NixOS/nixpkgs/assets/83867734/868e2ac2-fa5a-44e3-b99a-328cb44d64ed)
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ma/material-black-colors/package.nix      | 66 +++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/ma/material-black-colors/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284580
-base-commit: 23575edc67cc3a08be9f04c4d2b1af4486351f9a
+diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
+new file mode 100644
+index 000000000000..3fff194ddd99
+--- /dev/null
++++ b/pkgs/by-name/ma/material-black-colors/package.nix
+@@ -0,0 +1,66 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, colorVariants ? [] # default: install all icons
++}:
++
++let
++  pname = "material-black-colors";
++  colorVariantList = [
++    "MB-Blueberry-Suru-GLOW"
++    "MB-Cherry-Suru-GLOW"
++    "MB-Lime-Suru-GLOW"
++    "MB-Mango-Suru-GLOW"
++    "MB-Pistachio-Suru-GLOW"
++    "MB-Plum-Suru-GLOW"
++    "Material-Black-Blueberry-Numix-FLAT"
++    "Material-Black-Blueberry-Numix"
++    "Material-Black-Blueberry-Suru"
++    "Material-Black-Cherry-Numix-FLAT"
++    "Material-Black-Cherry-Numix"
++    "Material-Black-Cherry-Suru"
++    "Material-Black-Lime-Numix-FLAT"
++    "Material-Black-Lime-Numix"
++    "Material-Black-Lime-Suru"
++    "Material-Black-Mango-Numix-FLAT"
++    "Material-Black-Mango-Numix"
++    "Material-Black-Mango-Suru"
++    "Material-Black-Pistachio-Numix-FLAT"
++    "Material-Black-Pistachio-Numix"
++    "Material-Black-Pistachio-Suru"
++    "Material-Black-Plum-Numix-FLAT"
++    "Material-Black-Plum-Numix"
++    "Material-Black-Plum-Suru"
++  ];
++
++in
++lib.checkListOfEnum "${pname}: color variants" colorVariantList colorVariants
++
++stdenvNoCC.mkDerivation {
++  inherit pname;
++  version = "0-unstable-2020-12-17";
++
++  src = fetchFromGitHub {
++    owner = "rtlewis88";
++    repo = "rtl88-Themes";
++    rev = "3864d851aac7f4e76cf23717aee104de234aef74";
++    hash = "sha256-BUJMd6Ltq16/HqqDbB5VDGIRSzLivXxNYZPT9sd6oTI=";
++  };
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/icons
++    cp -r ${lib.concatStringsSep " " (if colorVariants != [] then colorVariants else colorVariantList)} $out/share/icons/
++    runHook postInstall
++  '';
++
++  dontFixup = true;
++
++  meta = with lib; {
++    description = "Material Black Colors icons";
++    homepage = "https://github.com/rtlewis88/rtl88-Themes/tree/material-black-COLORS";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.all;
++    license = with licenses; [ gpl3Plus mit ];
++  };
++}

@@ -1,49 +1,40 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] compressFirmwareXz: fix symlink type check
-Date: Sun, 28 Jan 2024 11:00:17 +0000
-Message-ID: <284487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] compressFirmwareXz: fix symlink type check
+Date: Sun, 28 Jan 2024 11:00:18 +0000
+Message-ID: <284487.patch.a136def4f725@nixpkgs.nixlore.dev>
+In-Reply-To: <284487@nixpkgs.nixlore.dev>
+References: <284487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284487/commits/a136def4f7256146b32e3625e53dcdf7464165f9
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The previous version didn't work in the case of relative symlinks in
+subdirectories.  If "foo/bar" was a link to "baz", it would check for
+a link to "baz" in the root, rather than under "foo".
 
-This is an alternative to #284473 that makes a simple fix for the amdgpu firmware loading issue while avoiding a full rewrite.  It also adds the same checks from that PR to catch errors in future before they're introduced.
+We don't need to dereference the symlink ourselves for [ anyway, as it
+dereferences its arguments itself, so all we need to do to fix this is
+to pass it the link.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes: 14f83d5c6f98 ("compressFirmwareXz: fix links to directories")
 ---
+ pkgs/build-support/kernel/compress-firmware-xz.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284487
-base-commit: 22635a730a8e87f40f91fbcbc8dcbb0909a47d41
+diff --git a/pkgs/build-support/kernel/compress-firmware-xz.nix b/pkgs/build-support/kernel/compress-firmware-xz.nix
+index a69b31bb3bd0..437c89afe184 100644
+--- a/pkgs/build-support/kernel/compress-firmware-xz.nix
++++ b/pkgs/build-support/kernel/compress-firmware-xz.nix
+@@ -15,7 +15,7 @@ runCommand "${firmware.name}-xz" args ''
+           sh -c 'xz -9c -T1 -C crc32 --lzma2=dict=2MiB "${firmware}/$1" > "$1.xz"' --)
+   (cd ${firmware} && find lib/firmware -type l) | while read link; do
+       target="$(readlink "${firmware}/$link")"
+-      if [ -f $target ]; then
++      if [ -f "${firmware}/$link" ]; then
+         ln -vs -- "''${target/^${firmware}/$out}.xz" "$out/$link.xz"
+       else
+         ln -vs -- "''${target/^${firmware}/$out}" "$out/$link"

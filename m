@@ -1,15 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 20230712-072601-f4abf8fd -> 20240127-113634-bbcac864
-Date: Sun, 28 Jan 2024 14:12:25 +0000
-Message-ID: <284377.merged.1706451145@nixpkgs.nixlore.dev>
-In-Reply-To: <284377@nixpkgs.nixlore.dev>
-References: <284377@nixpkgs.nixlore.dev>
+Subject: Package request: ondsel
+Date: Sun, 28 Jan 2024 14:17:31 +0000
+Message-ID: <284524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284524
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4feedd7957670dbac653fe312b3d765663d747e9.
+**Project description**
+
+Open-source engineering suite forked from FreeCAD with many improvements.
+
+**Metadata**
+
+* homepage URL: https://ondsel.com/
+* source URL: https://github.com/Ondsel-Development/FreeCAD https://ondsel.com/download/
+* license: gpl2
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284524

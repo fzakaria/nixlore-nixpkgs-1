@@ -1,52 +1,76 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] prometheus: 2.48.1 -> 2.49.0
-Date: Sun, 28 Jan 2024 16:29:21 +0000
-Message-ID: <284565.patch.27601b8224c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] ocamlPackages.msat: init at 0.9.1
+Date: Sun, 28 Jan 2024 16:29:22 +0000
+Message-ID: <284565.patch.cc623eed3f07@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/27601b8224c898e29058cc74dfb0ac7a4646ee2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/cc623eed3f0759d564fafc387c883cf025cc907f
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/prometheus/prometheus/compare/v2.48.1...v2.49.0
-Changelog: https://github.com/prometheus/prometheus/blob/v2.49.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-(cherry picked from commit 6b4b34130330f3f54ffc997bfa52550c0e3a3004)
+(cherry picked from commit ae7eda48425372b3eabff0ef819dfc540826de5e)
 ---
- pkgs/servers/monitoring/prometheus/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../ocaml-modules/msat/default.nix            | 36 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/msat/default.nix
 
-diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
-index 76a0155e7dfd..01945f08ccdf 100644
---- a/pkgs/servers/monitoring/prometheus/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/default.nix
-@@ -31,10 +31,10 @@
- }:
+diff --git a/pkgs/development/ocaml-modules/msat/default.nix b/pkgs/development/ocaml-modules/msat/default.nix
+new file mode 100644
+index 000000000000..d5893dc55e04
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/msat/default.nix
+@@ -0,0 +1,36 @@
++{ lib, fetchFromGitHub, buildDunePackage
++, iter
++, containers
++, mdx
++}:
++
++buildDunePackage rec {
++  pname = "msat";
++  version = "0.9.1";
++
++  src = fetchFromGitHub {
++    owner = "Gbury";
++    repo = "mSAT";
++    rev = "v${version}";
++    hash = "sha256-ER7ZUejW+Zy3l2HIoFDYbR8iaKMvLZWaeWrOAAYXjG4=";
++  };
++
++  propagatedBuildInputs = [
++    iter
++  ];
++
++  postPatch = ''
++    substituteInPlace dune --replace mdx ocaml-mdx
++  '';
++
++  doCheck = true;
++  checkInputs = [ containers ];
++  nativeCheckInputs = [ mdx.bin ];
++
++  meta = {
++    description = "A modular sat/smt solver with proof output.";
++    homepage = "https://gbury.github.io/mSAT/";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 38edce4a3261..e36b9fe37455 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1171,6 +1171,8 @@ let
  
- let
--  version = "2.48.1";
-+  version = "2.49.0";
-   webUiStatic = fetchurl {
-     url = "https://github.com/prometheus/prometheus/releases/download/v${version}/prometheus-web-ui-${version}.tar.gz";
--    hash = "sha256-8by9sz0EtiVuyoXR32h4++Fy01CyO8DfcsqPK3pSWHc=";
-+    hash = "sha256-VchnXJ+WBHDywjwXtsT4q8CZLnGHkMbcU7MpShe5d78=";
-   };
- in
- buildGoModule rec {
-@@ -47,10 +47,10 @@ buildGoModule rec {
-     owner = "prometheus";
-     repo = "prometheus";
-     rev = "v${version}";
--    hash = "sha256-9vdbjqmIaomg0acWguWELIxmEZ9jVXYvFlAF+Uo3dMw=";
-+    hash = "sha256-l8gjOrDCQbglXc3wVvN4BriW9qw9sPVXmlYr6VVRXas=";
-   };
+     mrmime = callPackage ../development/ocaml-modules/mrmime { };
  
--  vendorHash = "sha256-OHTmAfhN+aPOJAIweW+GuvN2lNn2A+JeVU8chT1hqLU=";
-+  vendorHash = "sha256-fDT7YrnUfS93yseo+1mLrSGPBewm7CpcHPCz1kxM6Uo=";
- 
-   excludedPackages = [ "documentation/prometheus-mixin" ];
++    msat = callPackage ../development/ocaml-modules/msat { };
++
+     mtime_1 =  callPackage ../development/ocaml-modules/mtime/1_x.nix { };
+     mtime =  callPackage ../development/ocaml-modules/mtime { };
  

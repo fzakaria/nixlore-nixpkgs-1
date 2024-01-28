@@ -1,33 +1,33 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] cargo-llvm-cov: 0.6.0 -> 0.6.1
-Date: Sun, 28 Jan 2024 16:30:43 +0000
-Message-ID: <284565.patch.1c2722b65ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] cargo-llvm-cov: 0.6.1 -> 0.6.2
+Date: Sun, 28 Jan 2024 16:30:44 +0000
+Message-ID: <284565.patch.05789ff5fab0@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/1c2722b65ca20697e2c8df0c53875351515c2728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/05789ff5fab0468c92f97c14251c6deda21eec4c
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit cef27152d0c08f257316aa1679946296068d1e7b)
+(cherry picked from commit 8bbcdbf6f82042bf8ba092d01b59f362a4ba634d)
 ---
  pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index 6809aef43799..70a2ef738790 100644
+index 70a2ef738790..be81bb5ea788 100644
 --- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
 +++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
 @@ -26,7 +26,7 @@
  
  let
    pname = "cargo-llvm-cov";
--  version = "0.6.0";
-+  version = "0.6.1";
+-  version = "0.6.1";
++  version = "0.6.2";
  
    owner = "taiki-e";
    homepage = "https://github.com/${owner}/${pname}";
@@ -35,8 +35,8 @@ index 6809aef43799..70a2ef738790 100644
    cargoLock = fetchurl {
      name = "Cargo.lock";
      url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-n/LMICQ+38Y9PrzFh9uJ0ljmUrAxfue2l1HculuZ1x8=";
-+    sha256 = "sha256-H0r9E3SH5lemzXVzPu1X7ukBfYE5ZixUPhXbyBQnOO4=";
+-    sha256 = "sha256-H0r9E3SH5lemzXVzPu1X7ukBfYE5ZixUPhXbyBQnOO4=";
++    sha256 = "sha256-iML16yjSJsyDsr9F3gyp4XTu5Z9petSUQ0jXotU5tmw=";
      downloadToTemp = true;
      postFetch = ''
        tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
@@ -44,8 +44,8 @@ index 6809aef43799..70a2ef738790 100644
      inherit owner;
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-Q1Us7VhvWaCQP9Aik9Fd0rXLP/tuSHmc98+3HoY2YNY=";
-+    sha256 = "sha256-IKiC/Yyu+E/4mqgTA7JjUSCc/h1nK3U+3RL284NTxsc=";
+-    sha256 = "sha256-IKiC/Yyu+E/4mqgTA7JjUSCc/h1nK3U+3RL284NTxsc=";
++    sha256 = "sha256-1VfWs8f4i3YjH69A7X3/1WPxSIwPRF5osQ/1eqOUB8U=";
      leaveDotGit = true;
    };
  
@@ -53,8 +53,8 @@ index 6809aef43799..70a2ef738790 100644
      cp ${cargoLock} source/Cargo.lock
    '';
  
--  cargoSha256 = "sha256-42s/90clkRXkNIZZxZQRwhNxMdCvgiknkCs/hWsofw0=";
-+  cargoSha256 = "sha256-Qu7LJ3ghyudxE2B647wFOPnmKRWp/NUPTmPJO8lNiyk=";
+-  cargoSha256 = "sha256-Qu7LJ3ghyudxE2B647wFOPnmKRWp/NUPTmPJO8lNiyk=";
++  cargoSha256 = "sha256-9pOfhGnktEgyTbfK4roFU7t3qcgx2yRp17hJVKsvNqw=";
  
    # `cargo-llvm-cov` reads these environment variables to find these binaries,
    # which are needed to run the tests

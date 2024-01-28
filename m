@@ -1,69 +1,27 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nightfox-gtk-theme: init at unstable-2023-05-28
-Date: Sun, 28 Jan 2024 18:56:40 +0000
-Message-ID: <284598.patch.41f3ed416226@nixpkgs.nixlore.dev>
-In-Reply-To: <284598@nixpkgs.nixlore.dev>
-References: <284598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
+Date: Sun, 28 Jan 2024 18:58:50 +0000
+Message-ID: <284580.rc1468920052@nixpkgs.nixlore.dev>
+In-Reply-To: <284580.rc1468909205@nixpkgs.nixlore.dev>
+References: <284580@nixpkgs.nixlore.dev> <284580.rc1468909205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284598/commits/41f3ed41622643d2b2e970e37644baaa64023147
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580#discussion_r1468920052
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6079ea4699d91a3e2589d779f42543dc11f22c5)
----
- .../by-name/ni/nightfox-gtk-theme/package.nix | 43 +++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ni/nightfox-gtk-theme/package.nix
+> diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    mkdir -p $out/share/icons
+> +    ${if colorVariants != [] then ''
+> +    name= cp -r \
+> +      ${lib.optionalString (colorVariants != []) toString colorVariants} \
+> +      $out/share/icons/
+> +    ''
+> +    else ''
+> +      cp -rf MB-Blueberry-Suru-GLOW MB-Cherry-Suru-GLOW MB-Lime-Suru-GLOW MB-Mango-Suru-GLOW MB-Pistachio-Suru-GLOW MB-Plum-Suru-GLOW Material-Black-Blueberry-Numix-FLAT Material-Black-Blueberry-Numix Material-Black-Blueberry-Suru Material-Black-Cherry-Numix-FLAT Material-Black-Cherry-Numix Material-Black-Cherry-Suru Material-Black-Lime-Numix-FLAT Material-Black-Lime-Numix Material-Black-Lime-Suru Material-Black-Mango-Numix-FLAT Material-Black-Mango-Numix Material-Black-Mango-Suru Material-Black-Pistachio-Numix-FLAT Material-Black-Pistachio-Numix Material-Black-Pistachio-Suru Material-Black-Plum-Numix-FLAT Material-Black-Plum-Numix Material-Black-Plum-Suru $out/share/icons/
 
-diff --git a/pkgs/by-name/ni/nightfox-gtk-theme/package.nix b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-new file mode 100644
-index 000000000000..2e19c9ea50e2
---- /dev/null
-+++ b/pkgs/by-name/ni/nightfox-gtk-theme/package.nix
-@@ -0,0 +1,43 @@
-+{ lib
-+, stdenvNoCC
-+, fetchFromGitHub
-+, gnome-themes-extra
-+, gtk-engine-murrine
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "nightfox-gtk-theme";
-+  version = "unstable-2023-05-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "Fausto-Korpsvart";
-+    repo = "Nightfox-GTK-Theme";
-+    rev = "a8b01a28f2d1d9dd57d98d3708602b0d72340338";
-+    hash = "sha256-GrlKYCqO9vgRbPdPhugPBg2rYtDxzbQwRPtTBIyIyx4=";
-+  };
-+
-+  propagatedUserEnvPkgs = [
-+    gtk-engine-murrine
-+  ];
-+
-+  buildInputs = [
-+    gnome-themes-extra
-+  ];
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/themes
-+    cp -a themes/* $out/share/themes
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A GTK theme based on the Nightfox colour palette";
-+    homepage = "https://github.com/Fausto-Korpsvart/Nightfox-GTK-Theme";
-+    license = licenses.agpl3Plus;
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.unix;
-+  };
-+}
+yes, like this 👍🏼

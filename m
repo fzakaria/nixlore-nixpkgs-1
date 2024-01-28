@@ -1,19 +1,28 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "samos667" <samos667@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pkgs/stdenv/darwin:_move_bootstrap_files_defini?= =?utf-8?q?tions_to_bootstrap-fil=E2=80=A6?=
-Date: Sun, 28 Jan 2024 22:52:07 +0000
-Message-ID: <284628.r1847647125@nixpkgs.nixlore.dev>
-In-Reply-To: <284628@nixpkgs.nixlore.dev>
-References: <284628@nixpkgs.nixlore.dev>
+Subject: Re: Tide configure not present in $PATH
+Date: Sun, 28 Jan 2024 22:54:59 +0000
+Message-ID: <284624.c1913749146@nixpkgs.nixlore.dev>
+In-Reply-To: <284624@nixpkgs.nixlore.dev>
+References: <284624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284628#pullrequestreview-1847647125
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284624#issuecomment-1913749146
+X-GitHub-Login: samos667
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nix-instantiate . -A stdenv` returns the same paths for aarch64- and x86_64-darwin before and after cherry-picking this PR onto master. More alignment with Linux is usually a good thing. LGTM
-
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+I've tried to manually install tide 6.1.1 from github like this:
+```
+      {
+        name = "tide";
+        src = pkgs.fetchFromGitHub {
+          owner = "IlanCosman";
+          repo = "tide";
+          rev = "a34b0c2809f665e854d6813dd4b052c1b32a32b4";
+          sha256 = "sha256-ZyEk/WoxdX5Fr2kXRERQS1U1QHH3oVSyBQvlwYnEYyc=";
+        };
+      }
+```
+And I was able to run "tide configure" and make tide usable.
+![image](https://github.com/NixOS/nixpkgs/assets/50653464/4dd98e05-6d33-4594-897b-5e88ac48700c)

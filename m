@@ -1,49 +1,94 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/20] lomiri: OTA-4 update
-Date: Sun, 28 Jan 2024 13:29:09 +0000
-Message-ID: <284515@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/20] net-cpp: 3.1.0 -> 3.1.1
+Date: Sun, 28 Jan 2024 13:29:10 +0000
+Message-ID: <284515.patch.058d36f15933@nixpkgs.nixlore.dev>
+In-Reply-To: <284515@nixpkgs.nixlore.dev>
+References: <284515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284515/commits/058d36f159333791bd22dff0fa0e70cc8b69c75b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump all the Lomiri-related merged packages that are gonna be touched by Ubuntu Touch release OTA-4.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ne/net-cpp/package.nix | 25 ++++++-------------------
+ 1 file changed, 6 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284515
-base-commit: 39d04b4f941dda2ce9847e3349633e69b440b1f1
+diff --git a/pkgs/by-name/ne/net-cpp/package.nix b/pkgs/by-name/ne/net-cpp/package.nix
+index 3397d7820ce3..49f9c50721dd 100644
+--- a/pkgs/by-name/ne/net-cpp/package.nix
++++ b/pkgs/by-name/ne/net-cpp/package.nix
+@@ -16,6 +16,7 @@
+ , process-cpp
+ , properties-cpp
+ , python3
++, validatePkgConfig
+ }:
+ 
+ let
+@@ -25,13 +26,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "net-cpp";
+-  version = "3.1.0";
++  version = "3.1.1";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/core/lib-cpp/net-cpp";
+     rev = finalAttrs.version;
+-    hash = "sha256-qXKuFLmtPjdqTcBIM07xbRe3DnP7AzieCy7Tbjtl0uc=";
++    hash = "sha256-MSqdP3kGI9hDdxFv2a0yd5ZkFkf1lMurB+KDIZLR9jg=";
+   };
+ 
+   outputs = [
+@@ -41,22 +42,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   patches = [
+-    # Enable disabling of Werror
+-    # Remove when version > 3.1.0
+-    (fetchpatch {
+-      name = "0001-net-cpp-Add-ENABLE_WERROR-option.patch";
+-      url = "https://gitlab.com/ubports/development/core/lib-cpp/net-cpp/-/commit/0945180aa6dd38245688d5ebc11951b272e93dc4.patch";
+-      hash = "sha256-91YuEgV+Q9INN4BJXYwWgKUNHHtUYz3CG+ROTy24GIE=";
+-    })
+-
+-    # Enable opting out of tests
+-    # https://gitlab.com/ubports/development/core/lib-cpp/net-cpp/-/merge_requests/14
+-    (fetchpatch {
+-      name = "0002-net-cpp-Make-tests-optional.patch";
+-      url = "https://gitlab.com/OPNA2608/net-cpp/-/commit/cfbcd55446a4224a4c913ead3a370cd56d07a71b.patch";
+-      hash = "sha256-kt48txzmWNXyxvx3DWAJl7I90c+o3KlgveNQjPkhfxA=";
+-    })
+-
+     # Be more lenient with how quickly HTTP test server must be up, for slower hardware / archs
+     (fetchpatch {
+       url = "https://salsa.debian.org/ubports-team/net-cpp/-/raw/941d9eceaa66a06eabb1eb79554548b47d4a60ab/debian/patches/1007_wait-for-flask.patch";
+@@ -76,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     cmake
+     doxygen
+     graphviz
++    validatePkgConfig
+   ];
+ 
+   buildInputs = [
+@@ -98,7 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeFlags = [
+     # https://gitlab.com/ubports/development/core/lib-cpp/net-cpp/-/issues/4
+-    "-DENABLE_WERROR=OFF"
++    (lib.cmakeBool "ENABLE_WERROR" false)
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+@@ -114,6 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     description = "Simple yet beautiful networking API for C++11";
+     homepage = "https://gitlab.com/ubports/development/core/lib-cpp/net-cpp";
++    changelog = "https://gitlab.com/ubports/development/core/lib-cpp/net-cpp/-/blob/${finalAttrs.version}/ChangeLog";
+     license = licenses.lgpl3Only;
+     maintainers = teams.lomiri.members;
+     platforms = platforms.linux;

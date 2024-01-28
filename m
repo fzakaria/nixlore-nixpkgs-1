@@ -1,31 +1,27 @@
-From: "Isa" <hi@f2k1.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: set LimitNOFILE
-Date: Sun, 28 Jan 2024 18:17:43 +0000
-Message-ID: <284595.patch.62371dab100d@nixpkgs.nixlore.dev>
-In-Reply-To: <284595@nixpkgs.nixlore.dev>
-References: <284595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
+Date: Sun, 28 Jan 2024 18:18:47 +0000
+Message-ID: <284580.rc1468913950@nixpkgs.nixlore.dev>
+In-Reply-To: <284580.rc1468909205@nixpkgs.nixlore.dev>
+References: <284580@nixpkgs.nixlore.dev> <284580.rc1468909205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284595/commits/62371dab100d8f9eae15288363d75574121df34c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580#discussion_r1468913950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 24930dadca021613f2a20a0fcdd656e5be371749)
----
- nixos/modules/services/web-apps/mastodon.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    mkdir -p $out/share/icons
+> +    ${if colorVariants != [] then ''
+> +    name= cp -r \
+> +      ${lib.optionalString (colorVariants != []) toString colorVariants} \
+> +      $out/share/icons/
+> +    ''
+> +    else ''
+> +      cp -rf MB-Blueberry-Suru-GLOW MB-Cherry-Suru-GLOW MB-Lime-Suru-GLOW MB-Mango-Suru-GLOW MB-Pistachio-Suru-GLOW MB-Plum-Suru-GLOW Material-Black-Blueberry-Numix-FLAT Material-Black-Blueberry-Numix Material-Black-Blueberry-Suru Material-Black-Cherry-Numix-FLAT Material-Black-Cherry-Numix Material-Black-Cherry-Suru Material-Black-Lime-Numix-FLAT Material-Black-Lime-Numix Material-Black-Lime-Suru Material-Black-Mango-Numix-FLAT Material-Black-Mango-Numix Material-Black-Mango-Suru Material-Black-Pistachio-Numix-FLAT Material-Black-Pistachio-Numix Material-Black-Pistachio-Suru Material-Black-Plum-Numix-FLAT Material-Black-Plum-Numix Material-Black-Plum-Suru $out/share/icons/
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 40219edcd447..f28951dc65e6 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -133,6 +133,7 @@ let
-         RestartSec = 20;
-         EnvironmentFile = [ "/var/lib/mastodon/.secrets_env" ] ++ cfg.extraEnvFiles;
-         WorkingDirectory = cfg.package;
-+        LimitNOFILE = "1024000";
-         # System Call Filtering
-         SystemCallFilter = [ ("~" + lib.concatStringsSep " " systemCallsList) "@chown" "pipe" "pipe2" ];
-       } // cfgService;
+Not the list itself but the definition near the top of the file.

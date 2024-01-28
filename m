@@ -1,28 +1,16 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sun, 28 Jan 2024 00:39:11 +0000
-Message-ID: <270727.c1913388194@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jan 2024 07:21:17 +0000
+Message-ID: <270727.c1913483878@nixpkgs.nixlore.dev>
 In-Reply-To: <270727@nixpkgs.nixlore.dev>
 References: <270727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1913388194
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1913483878
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nyabinary @oluceps you're errors both stem from some third party dependency hooking into the `activationScripts`, expecting the `users` script to exist. This then of course fails. The third party tools need to interoperate with the new perlless mechanisms to work.
-
-What about this one? This happens when I enable ``system.etc.overlay.enable`` (also on that topic what does making the etc overlay immutable offer, what benefits and drawbacks?
-```console
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-error: builder for '/nix/store/y6z4q64j3pmrbrgdd2v6h5mm59knrd8d-etc-lowerdir.drv' failed with exit code 1;
-       last 1 log lines:
-       > cp: cannot stat '/etc/zoneinfo/America/New_York': No such file or directory
-       For full logs, run 'nix log /nix/store/y6z4q64j3pmrbrgdd2v6h5mm59knrd8d-etc-lowerdir.drv'.
-warning: killing stray builder process 368527 (bash -e /nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default-builder.sh)...
-error: 1 dependencies of derivation '/nix/store/g1fdfsym5m5db66bc4wn5li5yllwfdlv-nixos-system-nyan-24.05.20240125.ae5c332.drv' failed to build
-```
+Ok, so my issue can be fixed by removing the leading slash [here](https://github.com/NixOS/nixpkgs/blob/f7d3fbd8732307ce461f8f01e54db6be47240c93/nixos/modules/services/x11/xserver.nix#L713).
+But that is not a good solution in general, paths in nixpkgs / nixos simply do not adhere to a normal form

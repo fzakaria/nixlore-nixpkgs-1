@@ -1,17 +1,15 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg: compile with harfbuzz
-Date: Sun, 28 Jan 2024 11:42:47 +0000
-Message-ID: <283527.r1847508409@nixpkgs.nixlore.dev>
-In-Reply-To: <283527@nixpkgs.nixlore.dev>
-References: <283527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grafana: 10.2.3 -> 10.3.1, build frontend from source
+Date: Sun, 28 Jan 2024 12:37:22 +0000
+Message-ID: <283330.c1913582196@nixpkgs.nixlore.dev>
+In-Reply-To: <283330@nixpkgs.nixlore.dev>
+References: <283330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283527#pullrequestreview-1847508409
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283330#issuecomment-1913582196
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Fix: https://github.com/NixOS/nixpkgs/pull/284505

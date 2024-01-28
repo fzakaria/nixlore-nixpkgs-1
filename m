@@ -1,97 +1,49 @@
-From: "Brendan Golden" <7858375+Silver-Golden@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bitwarden directory connector: fix bad preStart
-Date: Sun, 28 Jan 2024 11:02:47 +0000
-Message-ID: <284488.patch.fe59b6d24ba1@nixpkgs.nixlore.dev>
-In-Reply-To: <284488@nixpkgs.nixlore.dev>
-References: <284488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] qemu: add patch for CVE-2023-6693
+Date: Sun, 28 Jan 2024 11:04:29 +0000
+Message-ID: <284489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284488/commits/fe59b6d24ba18fe0b364c55e9e86204c9cc2488f
-X-GitHub-Login: Silver-Golden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284489
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../bitwarden-directory-connector-cli.nix     | 64 +++++++++----------
- 1 file changed, 32 insertions(+), 32 deletions(-)
+(cherry picked from commit 9a9ed628da061820b9039a6795cb233f08816c76)
 
-diff --git a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-index 18c02e22fd7e..a55758322a75 100644
---- a/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-+++ b/nixos/modules/services/security/bitwarden-directory-connector-cli.nix
-@@ -277,42 +277,42 @@ in {
-           BITWARDENCLI_CONNECTOR_PLAINTEXT_SECRETS = "true";
-         };
- 
-+        preStart = ''
-+          set -eo pipefail
-+
-+          # create the config file
-+          ${lib.getExe cfg.package} data-file
-+          touch /tmp/data.json.tmp
-+          chmod 600 /tmp/data.json{,.tmp}
-+
-+          ${lib.getExe cfg.package} config server ${cfg.domain}
-+
-+          # now login to set credentials
-+          export BW_CLIENTID="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_id})"
-+          export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
-+          ${lib.getExe cfg.package} login
-+
-+          jq '.authenticatedAccounts[0] as $account
-+            | .[$account].directoryConfigurations.ldap |= $ldap_data
-+            | .[$account].directorySettings.organizationId |= $orgID
-+            | .[$account].directorySettings.sync |= $sync_data' \
-+            --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
-+            --arg orgID "''${BW_CLIENTID//organization.}" \
-+            --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
-+            /tmp/data.json \
-+            > /tmp/data.json.tmp
-+
-+          mv -f /tmp/data.json.tmp /tmp/data.json
-+
-+          # final config
-+          ${lib.getExe cfg.package} config directory 0
-+          ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
-+        '';
-+
-         serviceConfig = {
-           Type = "oneshot";
-           User = "${cfg.user}";
-           PrivateTmp = true;
--          preStart = ''
--            set -eo pipefail
--
--            # create the config file
--            ${lib.getExe cfg.package} data-file
--            touch /tmp/data.json.tmp
--            chmod 600 /tmp/data.json{,.tmp}
--
--            ${lib.getExe cfg.package} config server ${cfg.domain}
--
--            # now login to set credentials
--            export BW_CLIENTID="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_id})"
--            export BW_CLIENTSECRET="$(< ${escapeShellArg cfg.secrets.bitwarden.client_path_secret})"
--            ${lib.getExe cfg.package} login
--
--            jq '.authenticatedAccounts[0] as $account
--              | .[$account].directoryConfigurations.ldap |= $ldap_data
--              | .[$account].directorySettings.organizationId |= $orgID
--              | .[$account].directorySettings.sync |= $sync_data' \
--              --argjson ldap_data ${escapeShellArg cfg.ldap.finalJSON} \
--              --arg orgID "''${BW_CLIENTID//organization.}" \
--              --argjson sync_data ${escapeShellArg cfg.sync.finalJSON} \
--              /tmp/data.json \
--              > /tmp/data.json.tmp
--
--            mv -f /tmp/data.json.tmp /tmp/data.json
--
--            # final config
--            ${lib.getExe cfg.package} config directory 0
--            ${lib.getExe cfg.package} config ldap.password --secretfile ${cfg.secrets.ldap}
--          '';
--
-           ExecStart = "${lib.getExe cfg.package} sync";
-         };
-       };
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284489
+base-commit: a93f891e7511780bd9172e69db574242acc79043

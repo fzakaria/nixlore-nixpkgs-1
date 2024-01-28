@@ -1,20 +1,19 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc: remove leading slash from paths
-Date: Sun, 28 Jan 2024 17:22:14 +0000
-Message-ID: <284508.r1847594069@nixpkgs.nixlore.dev>
-In-Reply-To: <284508@nixpkgs.nixlore.dev>
-References: <284508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlsx: 1.1.5 -> 1.1.6
+Date: Sun, 28 Jan 2024 17:39:09 +0000
+Message-ID: <284543.c1913670751@nixpkgs.nixlore.dev>
+In-Reply-To: <284543@nixpkgs.nixlore.dev>
+References: <284543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284508#pullrequestreview-1847594069
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284543#issuecomment-1913670751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can confirm that cherry-picking 92b98478a830a7f7e6f65195aa1b2257798fe423 and a9161ceb5a3669ced280ce0805ad38470b5904b2 (just the composefs changes) fixes the issue as well as cherry-picking dff64f549e69a9fe83111628e0aae28654a1d6fc  (that changes the xserver module) individually.
-LGTM
+  1 package built:
 
-Reviewed-by: xaverdh <xaverdh@users.noreply.github.com>
+- tlsx

@@ -1,21 +1,20 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Sun, 28 Jan 2024 13:49:57 +0000
-Message-ID: <283860.r1847545575@nixpkgs.nixlore.dev>
-In-Reply-To: <283860@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ungoogled-chromium for macOS
+Date: Sun, 28 Jan 2024 14:25:09 +0000
+Message-ID: <283884.c1913614524@nixpkgs.nixlore.dev>
+In-Reply-To: <283884@nixpkgs.nixlore.dev>
+References: <283884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#pullrequestreview-1847545575
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283884#issuecomment-1913614524
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Vanilla chromium (`pkgs.chromium`) does not support darwin either.
+You might want to follow #247855 and #244152.
 
-Sorry, I missed one thing, otherwise LGTM.
+We (@networkException and I), as the currently only two `{ungoogled-,}chromium` maintainers left in nixpkgs, will not work on darwin support.
 
-I'll approve pending you apply that suggestion.
-
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+But I guess you could let those who work on adding `chromium-bin` for darwin in the issue/pr linked above know, that you are interested in an ungoogled variant as well.

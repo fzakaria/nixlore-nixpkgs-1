@@ -1,60 +1,69 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] cargo-llvm-cov: 0.6.1 -> 0.6.2
-Date: Sun, 28 Jan 2024 17:49:31 +0000
-Message-ID: <284585.patch.05789ff5fab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] Revert "linux: drop XEN on 32-bit"
+Date: Sun, 28 Jan 2024 17:49:32 +0000
+Message-ID: <284585.patch.9c39d7565934@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/05789ff5fab0468c92f97c14251c6deda21eec4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/9c39d75659347e05044f1ce3aa6738d46bfeeb7c
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit 8bbcdbf6f82042bf8ba092d01b59f362a4ba634d)
----
- pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+This reverts commit 096639c548e2b0256309c92c53542e052eaa3761.
 
-diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-index 70a2ef738790..be81bb5ea788 100644
---- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-+++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
-@@ -26,7 +26,7 @@
+The kernel bug that broke this has now been fixed, and we now set
+CONFIG_X86_GENERIC, which would have stopped us being affected by it anyway.
+
+(cherry picked from commit c02c74be074d27284bc948bc055821e3786fcfdb)
+---
+ .../linux/kernel/common-config.nix            | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 639732c79202..2954ee8f78b9 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -672,23 +672,23 @@ let
+       VBOXGUEST = option no;
+       DRM_VBOXVIDEO = option no;
  
- let
-   pname = "cargo-llvm-cov";
--  version = "0.6.1";
-+  version = "0.6.2";
+-      XEN                         = mkIf stdenv.is64bit (option yes);
+-      XEN_DOM0                    = mkIf stdenv.is64bit (option yes);
+-      PCI_XEN                     = mkIf stdenv.is64bit (option yes);
+-      HVC_XEN                     = mkIf stdenv.is64bit (option yes);
+-      HVC_XEN_FRONTEND            = mkIf stdenv.is64bit (option yes);
+-      XEN_SYS_HYPERVISOR          = mkIf stdenv.is64bit (option yes);
+-      SWIOTLB_XEN                 = mkIf stdenv.is64bit (option yes);
+-      XEN_BACKEND                 = mkIf stdenv.is64bit (option yes);
+-      XEN_BALLOON                 = mkIf stdenv.is64bit (option yes);
+-      XEN_BALLOON_MEMORY_HOTPLUG  = mkIf stdenv.is64bit (option yes);
+-      XEN_EFI                     = mkIf stdenv.is64bit (option yes);
+-      XEN_HAVE_PVMMU              = mkIf stdenv.is64bit (option yes);
+-      XEN_MCE_LOG                 = mkIf stdenv.is64bit (option yes);
+-      XEN_PVH                     = mkIf stdenv.is64bit (option yes);
+-      XEN_PVHVM                   = mkIf stdenv.is64bit (option yes);
+-      XEN_SAVE_RESTORE            = mkIf stdenv.is64bit (option yes);
+-      XEN_SELFBALLOONING          = mkIf stdenv.is64bit (whenOlder "5.3" yes);
++      XEN                         = option yes;
++      XEN_DOM0                    = option yes;
++      PCI_XEN                     = option yes;
++      HVC_XEN                     = option yes;
++      HVC_XEN_FRONTEND            = option yes;
++      XEN_SYS_HYPERVISOR          = option yes;
++      SWIOTLB_XEN                 = option yes;
++      XEN_BACKEND                 = option yes;
++      XEN_BALLOON                 = option yes;
++      XEN_BALLOON_MEMORY_HOTPLUG  = option yes;
++      XEN_EFI                     = option yes;
++      XEN_HAVE_PVMMU              = option yes;
++      XEN_MCE_LOG                 = option yes;
++      XEN_PVH                     = option yes;
++      XEN_PVHVM                   = option yes;
++      XEN_SAVE_RESTORE            = option yes;
++      XEN_SELFBALLOONING          = whenOlder "5.3" yes;
  
-   owner = "taiki-e";
-   homepage = "https://github.com/${owner}/${pname}";
-@@ -37,7 +37,7 @@ let
-   cargoLock = fetchurl {
-     name = "Cargo.lock";
-     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
--    sha256 = "sha256-H0r9E3SH5lemzXVzPu1X7ukBfYE5ZixUPhXbyBQnOO4=";
-+    sha256 = "sha256-iML16yjSJsyDsr9F3gyp4XTu5Z9petSUQ0jXotU5tmw=";
-     downloadToTemp = true;
-     postFetch = ''
-       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
-     inherit owner;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IKiC/Yyu+E/4mqgTA7JjUSCc/h1nK3U+3RL284NTxsc=";
-+    sha256 = "sha256-1VfWs8f4i3YjH69A7X3/1WPxSIwPRF5osQ/1eqOUB8U=";
-     leaveDotGit = true;
-   };
- 
-@@ -64,7 +64,7 @@ rustPlatform.buildRustPackage {
-     cp ${cargoLock} source/Cargo.lock
-   '';
- 
--  cargoSha256 = "sha256-Qu7LJ3ghyudxE2B647wFOPnmKRWp/NUPTmPJO8lNiyk=";
-+  cargoSha256 = "sha256-9pOfhGnktEgyTbfK4roFU7t3qcgx2yRp17hJVKsvNqw=";
- 
-   # `cargo-llvm-cov` reads these environment variables to find these binaries,
-   # which are needed to run the tests
+       # Enable device detection on virtio-mmio hypervisors
+       VIRTIO_MMIO_CMDLINE_DEVICES = yes;

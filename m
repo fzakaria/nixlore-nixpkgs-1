@@ -1,127 +1,82 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "shard" <sh7user@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] likwid: init at 5.3.0
-Date: Sun, 28 Jan 2024 16:30:00 +0000
-Message-ID: <284565.patch.bb5d7006a4ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] scalpel: init at 2.1
+Date: Sun, 28 Jan 2024 16:30:01 +0000
+Message-ID: <284565.patch.c8464cfe4281@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/bb5d7006a4ae291a75c151f0c0a7968556df6967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/c8464cfe4281d70268c33e1ac76c08fcd41a1c62
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f07c5f825635d983ae58e4fae5f9506a75e3c919)
+(cherry picked from commit 5ec01e69b48345d32cf8f2a6e02782a727167451)
 ---
- pkgs/by-name/li/likwid/cat-grep-sort-wc.patch | 20 +++++++++
- pkgs/by-name/li/likwid/nosetuid.patch         | 20 +++++++++
- pkgs/by-name/li/likwid/package.nix            | 45 +++++++++++++++++++
- 3 files changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
- create mode 100644 pkgs/by-name/li/likwid/nosetuid.patch
- create mode 100644 pkgs/by-name/li/likwid/package.nix
+ pkgs/by-name/sc/scalpel/package.nix | 56 +++++++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scalpel/package.nix
 
-diff --git a/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch b/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
+diff --git a/pkgs/by-name/sc/scalpel/package.nix b/pkgs/by-name/sc/scalpel/package.nix
 new file mode 100644
-index 000000000000..c94186577031
+index 000000000000..94246fff8682
 --- /dev/null
-+++ b/pkgs/by-name/li/likwid/cat-grep-sort-wc.patch
-@@ -0,0 +1,20 @@
-+--- a/src/access-daemon/accessDaemon.c	2024-01-10 14:26:18.519538418 +0100
-++++ b/src/access-daemon/accessDaemon.c	2024-01-10 14:30:44.090278291 +0100
-+@@ -201,7 +201,7 @@
-+ static int getNumberOfCPUs()
-+ {
-+     FILE* fpipe = NULL;
-+-    char cmd[1024] = "cat /proc/cpuinfo | grep \"processor\" | sort -u | wc -l";
-++    char cmd[1024] = "@coreutils@cat /proc/cpuinfo | @gnugrep@grep \"processor\" | @coreutils@sort -u | @coreutils@wc -l";
-+     char buff[1024];
-+     if ( !(fpipe = popen(cmd,"r")) )
-+     {
-+@@ -219,7 +219,7 @@
-+ static int getNumberOfSockets()
-+ {
-+     FILE* fpipe = NULL;
-+-    char cmd[1024] = "cat /proc/cpuinfo | grep \"physical id\" | sort -u | wc -l";
-++    char cmd[1024] = "@coreutils@cat /proc/cpuinfo | @gnugrep@grep \"physical id\" | @coreutils@sort -u | @coreutils@wc -l";
-+     char buff[1024];
-+     if ( !(fpipe = popen(cmd,"r")) )
-+     {
-diff --git a/pkgs/by-name/li/likwid/nosetuid.patch b/pkgs/by-name/li/likwid/nosetuid.patch
-new file mode 100644
-index 000000000000..5b583b355a36
---- /dev/null
-+++ b/pkgs/by-name/li/likwid/nosetuid.patch
-@@ -0,0 +1,20 @@
-+--- a/Makefile	2024-01-10 13:49:40.225104028 +0100
-++++ b/Makefile	2024-01-10 13:50:25.660033418 +0100
-+@@ -393,7 +393,7 @@
-+ install_daemon:
-+ 	@echo "===> INSTALL access daemon to $(ACCESSDAEMON)"
-+ 	@mkdir -p `dirname $(ACCESSDAEMON)`
-+-	install -m 4755 $(INSTALL_CHOWN) $(DAEMON_TARGET) $(ACCESSDAEMON)
-++	install -m 755 $(DAEMON_TARGET) $(ACCESSDAEMON)
-+ move_daemon:
-+ 	@echo "===> MOVE access daemon from $(ACCESSDAEMON) to $(INSTALLED_ACCESSDAEMON)"
-+ 	@mkdir -p `dirname $(INSTALLED_ACCESSDAEMON)`
-+@@ -430,7 +430,7 @@
-+ install_freq:
-+ 	@echo "===> INSTALL setFrequencies tool to $(SBINPREFIX)/$(FREQ_TARGET)"
-+ 	@mkdir -p $(SBINPREFIX)
-+-	@install -m 4755 $(INSTALL_CHOWN) $(FREQ_TARGET) $(SBINPREFIX)/$(FREQ_TARGET)
-++	@install -m 755 $(FREQ_TARGET) $(SBINPREFIX)/$(FREQ_TARGET)
-+ move_freq:
-+ 	@echo "===> MOVE setFrequencies tool from $(SBINPREFIX)/$(FREQ_TARGET) to $(INSTALLED_SBINPREFIX)/$(FREQ_TARGET)"
-+ 	@mkdir -p $(INSTALLED_SBINPREFIX)
-diff --git a/pkgs/by-name/li/likwid/package.nix b/pkgs/by-name/li/likwid/package.nix
-new file mode 100644
-index 000000000000..95fe029044fa
---- /dev/null
-+++ b/pkgs/by-name/li/likwid/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/sc/scalpel/package.nix
+@@ -0,0 +1,56 @@
 +{ lib
++, fetchFromGitHub
 +, stdenv
-+, fetchurl
-+, perl
-+, substituteAll
-+, coreutils
-+, gnugrep
++, autoconf
++, automake
++, libtool
++, tre
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "likwid";
-+  version = "5.3.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "scalpel";
++  version = "2.1";
 +
-+  src = fetchurl {
-+    url = "https://ftp.fau.de/pub/likwid/likwid-${version}.tar.gz";
-+    hash = "sha256-wpDlVMQlMSSsKriwVuFO5NI5ZrjJ+/oQuoH3WuVDzk4=";
++  src = fetchFromGitHub {
++    owner = "sleuthkit";
++    repo = "scalpel";
++    rev = "35e1367ef2232c0f4883c92ec2839273c821dd39";
++    hash = "sha256-0lqU1CAcWXNw9WFa29BXla1mvABlzWV+hcozZyfR0oE=";
 +  };
 +
-+  nativeBuildInputs = [ perl ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  patches = [
-+    ./nosetuid.patch
-+    (substituteAll {
-+      src = ./cat-grep-sort-wc.patch;
-+      coreutils = "${coreutils}/bin/";
-+      gnugrep = "${gnugrep}/bin/";
-+    })
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    tre
 +  ];
 +
-+  postPatch = "patchShebangs bench/ perl/";
++  postPatch = ''
++    sed -i \
++      -e 's|#define\s*SCALPEL_DEFAULT_CONFIG_FILE\s.*"scalpel.conf"|#define SCALPEL_DEFAULT_CONFIG_FILE "${placeholder "out"}/share/scalpel/scalpel.conf"|' \
++      src/scalpel.h
++  '';
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  env.CXXFLAGS = "-std=c++14" + lib.optionalString  stdenv.cc.isClang " -Wno-error=reserved-user-defined-literal";
++
++  preConfigure = ''
++    ./bootstrap
++  '';
++
++  configureFlags = [
++    "--with-pic"
++  ];
++
++  postInstall = ''
++    install -Dm644 scalpel.conf -t $out/share/scalpel/
++  '';
 +
 +  meta = with lib; {
-+    homepage = "https://hpc.fau.de/research/tools/likwid/";
-+    description = "Performance monitoring and benchmarking suite";
-+    license = licenses.gpl3Only;
-+    # Might work on ARM by appropriately setting COMPILER in config.mk
-+    platforms = intersectLists platforms.linux platforms.x86;
-+    maintainers = [ maintainers.vbgl ];
-+    mainProgram = "likwid-perfctr";
++    homepage = "https://github.com/sleuthkit/scalpel";
++    description = "Recover files based on their headers, footers and internal data structures, based on Foremost";
++    mainProgram = "scalpel";
++    maintainers = with maintainers; [ shard7 ];
++    platforms = platforms.unix;
++    license = with licenses; [ asl20 ];
 +  };
-+}
++})

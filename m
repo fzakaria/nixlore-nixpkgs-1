@@ -1,24 +1,28 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.maplibre-gl-native: fix build
-Date: Sun, 28 Jan 2024 21:04:11 +0000
-Message-ID: <283920.rc1468937550@nixpkgs.nixlore.dev>
-In-Reply-To: <283920.rc1468935528@nixpkgs.nixlore.dev>
-References: <283920@nixpkgs.nixlore.dev> <283920.rc1468935528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Sun, 28 Jan 2024 21:05:30 +0000
+Message-ID: <284010.rc1468937701@nixpkgs.nixlore.dev>
+In-Reply-To: <284010.rc1468820597@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev> <284010.rc1468820597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283920#discussion_r1468937550
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1468937701
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/maplibre-gl-native/default.nix b/pkgs/development/libraries/maplibre-gl-native/default.nix
-> @@ -30,6 +31,11 @@ mkDerivation rec {
->        url = "https://git.alpinelinux.org/aports/plain/testing/mapbox-gl-native/0002-skip-license-check.patch?id=6751a93dca26b0b3ceec9eb151272253a2fe497e";
->        sha256 = "1yybwzxbvn0lqb1br1fyg7763p2h117s6mkmywkl4l7qg9daa7ba";
->      })
-> +    (fetchpatch2 {
-> +      name = "cstdint.patch";
-> +      url = "https://git.alpinelinux.org/aports/plain/community/maplibre-gl-native/cstdint.patch?id=ae8edc6b02df388ef37a69c12a5df25dd8550238";
+> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    curl
+> +    pkg-config
+> +    protobuf
+> +    rustPlatform.bindgenHook
+> +  ] ++ lib.optionals stdenv.isDarwin [
+> +    xcbuild.xcrun
 
-Doesn't apply.
+Indeed, I am stuck on this specific issue.
+I guess that including `xcode` as a whole could help... If you have broader MacOS knowledge, don't hesitate to suggest another solution :)

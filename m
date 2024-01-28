@@ -1,32 +1,29 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] uid_wrapper: fix description
-Date: Sun, 28 Jan 2024 16:36:57 +0000
-Message-ID: <284567.patch.6dfc84ea0ec1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] uid_wrapper: add changelog
+Date: Sun, 28 Jan 2024 16:36:58 +0000
+Message-ID: <284567.patch.0cffa218b362@nixpkgs.nixlore.dev>
 In-Reply-To: <284567@nixpkgs.nixlore.dev>
 References: <284567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284567/commits/6dfc84ea0ec16e1ed45d38a65a1558bda9500c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284567/commits/0cffa218b36239dc381f0a95b5a58e6cfbeb641e
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(mistakenly copied from nss_wrapper)
 ---
- pkgs/development/libraries/uid_wrapper/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/uid_wrapper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/uid_wrapper/default.nix b/pkgs/development/libraries/uid_wrapper/default.nix
-index 61f7242b5d8c..93b45ef96538 100644
+index 93b45ef96538..88e446eccadb 100644
 --- a/pkgs/development/libraries/uid_wrapper/default.nix
 +++ b/pkgs/development/libraries/uid_wrapper/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkg-config ];
- 
-   meta = with lib; {
--    description = "A wrapper for the user, group and hosts NSS API";
-+    description = "A testing tool to fake privilege separation";
+@@ -16,5 +16,6 @@ stdenv.mkDerivation rec {
      homepage = "https://git.samba.org/?p=uid_wrapper.git;a=summary;";
      license = licenses.bsd3;
      platforms = platforms.all;
++    changelog = "https://git.samba.org/?p=uid_wrapper.git;a=blob;f=CHANGELOG;hb=HEAD";
+   };
+ }

@@ -1,8 +1,8 @@
 From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] craftos-pc: 2.8 -> 2.8.1
-Date: Sun, 28 Jan 2024 21:21:12 +0000
-Message-ID: <283733.closed.1706476872@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jan 2024 21:21:16 +0000
+Message-ID: <283733.reopened.1706476876@nixpkgs.nixlore.dev>
 In-Reply-To: <283733@nixpkgs.nixlore.dev>
 References: <283733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

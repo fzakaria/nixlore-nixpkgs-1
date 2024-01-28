@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxcontrib-confluencebuilder: 2.3.0 -> 2.4.0
-Date: Sun, 28 Jan 2024 10:02:25 +0000
-Message-ID: <276077.merged.1706436145@nixpkgs.nixlore.dev>
-In-Reply-To: <276077@nixpkgs.nixlore.dev>
-References: <276077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pyload: init module
+Date: Sun, 28 Jan 2024 14:09:27 +0000
+Message-ID: <276547.c1913609405@nixpkgs.nixlore.dev>
+In-Reply-To: <276547@nixpkgs.nixlore.dev>
+References: <276547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276077
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#issuecomment-1913609405
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 500a91e9565530abf8fd6f4f04ec485f97f2d0f1.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1418

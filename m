@@ -1,49 +1,106 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ppsspp: 1.16.1 -> 1.17
-Date: Sun, 28 Jan 2024 16:14:17 +0000
-Message-ID: <284559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ppsspp: refactor
+Date: Sun, 28 Jan 2024 16:14:18 +0000
+Message-ID: <284559.patch.a9d7bbb13757@nixpkgs.nixlore.dev>
+In-Reply-To: <284559@nixpkgs.nixlore.dev>
+References: <284559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284559/commits/a9d7bbb137571d0b5797c7a8b1fe8f40dd2ce5a6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/284450
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- cosmetic line breaks
+- use lib.cmake* functionalities
+- meta.longDescriptiom
+- meta.mainProgram
 ---
+ pkgs/by-name/pp/ppsspp/package.nix | 39 +++++++++++++++++++++---------
+ 1 file changed, 27 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284559
-base-commit: 87d22e78994ed43b08739a972fd45e41e9633fe3
+diff --git a/pkgs/by-name/pp/ppsspp/package.nix b/pkgs/by-name/pp/ppsspp/package.nix
+index 4b84faee15ab..4537d21b03cb 100644
+--- a/pkgs/by-name/pp/ppsspp/package.nix
++++ b/pkgs/by-name/pp/ppsspp/package.nix
+@@ -55,7 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     pkg-config
+     python3
+-  ] ++ lib.optional enableQt wrapQtAppsHook;
++  ] ++ lib.optionals enableQt [ wrapQtAppsHook ];
+ 
+   buildInputs = [
+     SDL2
+@@ -67,17 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+   ] ++ lib.optionals enableQt [
+     qtbase
+     qtmultimedia
+-  ] ++ lib.optional enableVulkan vulkan-loader
++  ] ++ lib.optionals enableVulkan [ vulkan-loader ]
+   ++ lib.optionals vulkanWayland [ wayland libffi ];
+ 
+   cmakeFlags = [
+-    "-DHEADLESS=${if enableQt then "OFF" else "ON"}"
+-    "-DOpenGL_GL_PREFERENCE=GLVND"
+-    "-DUSE_SYSTEM_FFMPEG=ON"
+-    "-DUSE_SYSTEM_LIBZIP=ON"
+-    "-DUSE_SYSTEM_SNAPPY=ON"
+-    "-DUSE_WAYLAND_WSI=${if vulkanWayland then "ON" else "OFF"}"
+-    "-DUSING_QT_UI=${if enableQt then "ON" else "OFF"}"
++    (lib.cmakeBool "HEADLESS" (!enableQt))
++    (lib.cmakeBool "USE_SYSTEM_FFMPEG" true)
++    (lib.cmakeBool "USE_SYSTEM_LIBZIP" true)
++    (lib.cmakeBool "USE_SYSTEM_SNAPPY" true)
++    (lib.cmakeBool "USE_WAYLAND_WSI" vulkanWayland)
++    (lib.cmakeBool "USING_QT_UI" enableQt)
++    (lib.cmakeFeature "OpenGL_GL_PREFERENCE" "GLVND")
+   ];
+ 
+   desktopItems = [
+@@ -98,7 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
+       runHook preInstall
+ 
+       mkdir -p $out/share/{applications,ppsspp,icons}
+-    '' + (if enableQt then ''
++    ''
++    + (if enableQt then ''
+       install -Dm555 PPSSPPQt $out/bin/ppsspp
+       wrapProgram $out/bin/ppsspp \
+     '' else ''
+@@ -106,9 +107,12 @@ stdenv.mkDerivation (finalAttrs: {
+       install -Dm555 PPSSPPSDL $out/share/ppsspp/
+       makeWrapper $out/share/ppsspp/PPSSPPSDL $out/bin/ppsspp \
+         --set SDL_VIDEODRIVER ${if forceWayland then "wayland" else "x11"} \
+-    '') + lib.optionalString enableVulkan ''
++    '')
++    + lib.optionalString enableVulkan ''
+         --prefix LD_LIBRARY_PATH : ${vulkanPath} \
+-    '' + "\n" + ''
++    ''
++    + ''
++
+       mv assets $out/share/ppsspp
+       mv ../icons/hicolor $out/share/icons
+ 
+@@ -119,8 +123,19 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://www.ppsspp.org/";
+     description = "A HLE Playstation Portable emulator, written in C++ ("
+                   + (if enableQt then "Qt" else "SDL + headless") + ")";
++    longDescription = ''
++      PPSSPP is a PSP emulator, which means that it can run games and other
++      software that was originally made for the Sony PSP.
++
++      The PSP had multiple types of software. The two most common are native PSP
++      games on UMD discs and downloadable games (that were stored in the
++      directory PSP/GAME on the "memory stick"). But there were also UMD Video
++      discs, and PS1 games that could run in a proprietary emulator. PPSSPP does
++      not run those.
++    '';
+     license = lib.licenses.gpl2Plus;
+     maintainers = [ lib.maintainers.AndersonTorres ];
++    mainProgram = "ppsspp";
+     platforms = lib.platforms.linux;
+   };
+ })

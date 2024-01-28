@@ -1,17 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing_1: fix build on musl
-Date: Sun, 28 Jan 2024 10:02:58 +0000
-Message-ID: <284471.r1847473070@nixpkgs.nixlore.dev>
-In-Reply-To: <284471@nixpkgs.nixlore.dev>
-References: <284471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compressFirmwareXz: rewrite
+Date: Sun, 28 Jan 2024 10:04:06 +0000
+Message-ID: <284473.rc1468808431@nixpkgs.nixlore.dev>
+In-Reply-To: <284473.rc1468807301@nixpkgs.nixlore.dev>
+References: <284473@nixpkgs.nixlore.dev> <284473.rc1468807301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284471#pullrequestreview-1847473070
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284473#discussion_r1468808431
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/kernel/compress-firmware.py b/pkgs/build-support/kernel/compress-firmware.py
+> @@ -0,0 +1,70 @@
+> [...]
+> +def compress_all(items: typing.Iterable[tuple[pathlib.Path, pathlib.Path]]):
+> +    cores = os.getenv("NIX_BUILD_CORES")
+> +    if cores is not None:
+> +        cores = int(cores)
+> +    multiprocessing.Pool(cores).starmap(compress_one, items, chunksize=16)
+> +
+> +
+> +@click.command()
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Not really, I can get rid of it.

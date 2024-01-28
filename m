@@ -1,34 +1,32 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] mysql80: 8.0.35 -> 8.0.36
-Date: Sun, 28 Jan 2024 16:45:35 +0000
-Message-ID: <284384.r1847588935@nixpkgs.nixlore.dev>
-In-Reply-To: <284384@nixpkgs.nixlore.dev>
-References: <284384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] prowler: init at 3.12.1
+Date: Sun, 28 Jan 2024 16:45:39 +0000
+Message-ID: <284544.c1913656588@nixpkgs.nixlore.dev>
+In-Reply-To: <284544@nixpkgs.nixlore.dev>
+References: <284544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284384#pullrequestreview-1847588935
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284544#issuecomment-1913656588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Everything build on x86_64 linux and tests are passing.
+  14 packages built:
 
-The darwin x86_64 ofborg build failure is a timeout that seems to be unrelated to this change.
-
-  10 packages built:
-
-- libmysqlconnectorcpp
-- mysql-workbench
-- mysql80
-- mysql80.static
-- python310Packages.mysql-connector
-- python310Packages.mysql-connector.dist
-- python311Packages.mysql-connector
-- python311Packages.mysql-connector.dist
-- sqlite3-to-mysql
-- sqlite3-to-mysql.dist
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+- ghunt
+- ghunt.dist
+- prowler
+- prowler.dist
+- python311Packages.alive-progress
+- python311Packages.alive-progress.dist
+- python311Packages.awsipranges
+- python311Packages.awsipranges.dist
+- python312Packages.alive-progress
+- python312Packages.alive-progress.dist
+- python312Packages.awsipranges
+- python312Packages.awsipranges.dist
+- retool
+- retool.dist

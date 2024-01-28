@@ -1,15 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Spotube
-Date: Sun, 28 Jan 2024 19:42:29 +0000
-Message-ID: <284081.c1913701384@nixpkgs.nixlore.dev>
-In-Reply-To: <284081@nixpkgs.nixlore.dev>
-References: <284081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
+Date: Sun, 28 Jan 2024 19:44:03 +0000
+Message-ID: <284256.rc1468926373@nixpkgs.nixlore.dev>
+In-Reply-To: <284256.rc1468663013@nixpkgs.nixlore.dev>
+References: <284256@nixpkgs.nixlore.dev> <284256.rc1468663013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284081#issuecomment-1913701384
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256#discussion_r1468926373
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Specifically, closed by #282975 (GitHub magic will automatically close this when the PR is merged)
+> diff --git a/pkgs/tools/graphics/vulkan-tools/default.nix b/pkgs/tools/graphics/vulkan-tools/default.nix
+> @@ -61,14 +61,11 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+>    postPatch = lib.optionalString stdenv.isDarwin ''
+> -    # Modify mac_common.cmake to find the ICD where nixpkgs puts it.
+> -    substituteInPlace mac_common.cmake \
+> -      --replace MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
+> +    # Modify cube/CMakeLists.txt to find the ICD where nixpkgs puts it.
+> +    substituteInPlace cube/CMakeLists.txt \
+> +      --replace-fail MoltenVK/icd/MoltenVK_icd.json MoltenVK_icd.json
+
+It’s not built, so this is resolved and can be disregarded.

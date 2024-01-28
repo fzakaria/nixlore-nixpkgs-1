@@ -1,35 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jicofo: 1.0-1059 -> 1.0-1062
-Date: Sun, 28 Jan 2024 01:26:57 +0000
-Message-ID: <284380.patch.f78674a31c56@nixpkgs.nixlore.dev>
-In-Reply-To: <284380@nixpkgs.nixlore.dev>
-References: <284380@nixpkgs.nixlore.dev>
+Subject: `types.uniq` ignores `merge`-based checks
+Date: Sun, 28 Jan 2024 01:27:41 +0000
+Message-ID: <284381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284380/commits/f78674a31c565c0d0048d28a785d0a6713b2726d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284381
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jicofo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/jicofo/default.nix b/pkgs/servers/jicofo/default.nix
-index d8d85b8f6599..b567c701ff7e 100644
---- a/pkgs/servers/jicofo/default.nix
-+++ b/pkgs/servers/jicofo/default.nix
-@@ -2,10 +2,10 @@
- 
- let
-   pname = "jicofo";
--  version = "1.0-1059";
-+  version = "1.0-1062";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "NlBRUI4j/5njFS/TtBTsaV/5ILFtqWd6SF+FqpGp1Uk=";
-+    sha256 = "bU7h7kjs2yu1O+qhKcs6C63DH/omo/R1+Ms40KHkjHU=";
-   };
- in
- stdenv.mkDerivation {
+Input validation is done by two option type functions, `check` and `merge`.
+`check` should only check up to WHNF.
+`merge` performs all other checks lazily as it returns the head and possibly other checks in returned thunks such as attribute values.
+
+`types.uniq` replaces `merge`, rendering any validation in `merge` completely ineffective.
+
+### Steps To Reproduce
+
+`module.nix`
+```nix
+{ lib, ... }:
+let
+  inherit (lib) mkOption types;
+in
+{
+  options.foo = mkOption {
+    type = types.uniq (types.attrsOf types.str);
+  };
+  config.foo = {
+    a = true;
+  };
+}
+```
+```
+nix-repl> (lib.evalModules { modules = [ ./module.nix ]; }).config.foo.a
+true
+```
+ `true` is not a string! :boom:
+
+### Expected behavior
+
+`uniq` and `unique` run the `merge` function on the single definition.
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@roberth @infinisil
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284381

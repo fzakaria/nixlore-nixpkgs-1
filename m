@@ -1,17 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "andreivolt" <andreivolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.58.0 -> 1.58.2
-Date: Sun, 28 Jan 2024 18:35:43 +0000
-Message-ID: <284369.r1847611013@nixpkgs.nixlore.dev>
-In-Reply-To: <284369@nixpkgs.nixlore.dev>
-References: <284369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] spotify-cli: init at 0.3.12
+Date: Sun, 28 Jan 2024 18:37:43 +0000
+Message-ID: <284327.c1913685602@nixpkgs.nixlore.dev>
+In-Reply-To: <284327@nixpkgs.nixlore.dev>
+References: <284327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284369#pullrequestreview-1847611013
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327#issuecomment-1913685602
+X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+@oliviacrain thanks for the feedback! let me know if all is well this time

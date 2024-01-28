@@ -1,52 +1,93 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] prowler: init at 3.12.1
-Date: Sun, 28 Jan 2024 15:04:07 +0000
-Message-ID: <284544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python311Packages.awsipranges: init at 0.3.3
+Date: Sun, 28 Jan 2024 15:04:08 +0000
+Message-ID: <284544.patch.5c8fbc5e8d9d@nixpkgs.nixlore.dev>
+In-Reply-To: <284544@nixpkgs.nixlore.dev>
+References: <284544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284544/commits/5c8fbc5e8d9d8ea8ef60f7b14ac5fcbdb833c513
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Security tool for AWS, Azure and GCP to perform Cloud Security best practices assessments
+Module to work with the AWS IP address ranges
 
-https://github.com/prowler-cloud/prowler
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/aws-samples/awsipranges
 ---
+ .../python-modules/awsipranges/default.nix    | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/awsipranges/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284544
-base-commit: e5116add88258f73b1549fd8990c147063a02d37
+diff --git a/pkgs/development/python-modules/awsipranges/default.nix b/pkgs/development/python-modules/awsipranges/default.nix
+new file mode 100644
+index 000000000000..036639c3cdb7
+--- /dev/null
++++ b/pkgs/development/python-modules/awsipranges/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pyopenssl
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "awsipranges";
++  version = "0.3.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "aws-samples";
++    repo = "awsipranges";
++    rev = "refs/tags/${version}";
++    hash = "sha256-ve1+0zkDDUGswtQoXhfESMcBzoNgUutxEhz43HXL4H8=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  nativeCheckInputs = [
++    pyopenssl
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "awsipranges"
++  ];
++
++  disabledTestPaths = [
++    # Tests require network access
++    "tests/data/test_syntax_and_semantics.py"
++    "tests/integration/test_package_apis.py"
++    "tests/unit/test_data_loading.py"
++  ];
++
++  meta = with lib; {
++    description = "Module to work with the AWS IP address ranges";
++    homepage = "https://github.com/aws-samples/awsipranges";
++    changelog = "https://github.com/aws-samples/awsipranges/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6375fac04d61..eae87e3743af 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1012,6 +1012,8 @@ self: super: with self; {
+ 
+   awsiotpythonsdk = callPackage ../development/python-modules/awsiotpythonsdk { };
+ 
++  awsipranges = callPackage ../development/python-modules/awsipranges { };
++
+   awslambdaric = callPackage ../development/python-modules/awslambdaric { };
+ 
+   awswrangler = callPackage ../development/python-modules/awswrangler { };

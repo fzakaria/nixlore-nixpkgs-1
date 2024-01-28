@@ -1,15 +1,42 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] Merge pull request #281292 from NixOS/backport-281204-to-release-23.11
-Date: Sun, 28 Jan 2024 17:48:16 +0000
-Message-ID: <284585.patch.cfb3294e45b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] linuxPackages.apfs: 0.3.5 -> 0.3.6
+Date: Sun, 28 Jan 2024 17:48:17 +0000
+Message-ID: <284585.patch.86ae77fae3da@nixpkgs.nixlore.dev>
 In-Reply-To: <284585@nixpkgs.nixlore.dev>
 References: <284585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/cfb3294e45b8c7d442a5c6f19f1337346d1bd0b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284585/commits/86ae77fae3da96aef6b561acb40ff9e4096a3d00
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cfb3294e45b8c7d442a5c6f19f1337346d1bd0b8 is a merge and has no patch of its own.]
+https://github.com/linux-apfs/linux-apfs-rw/releases/tag/v0.3.6
+(cherry picked from commit 9c7014841661dff7b882b78516bf97e099dfa8f2)
+---
+ pkgs/os-specific/linux/apfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/apfs/default.nix b/pkgs/os-specific/linux/apfs/default.nix
+index 98487799aa8a..0c8d7cb989d4 100644
+--- a/pkgs/os-specific/linux/apfs/default.nix
++++ b/pkgs/os-specific/linux/apfs/default.nix
+@@ -6,7 +6,7 @@
+ }:
+ 
+ let
+-  tag = "0.3.5";
++  tag = "0.3.6";
+ in
+ stdenv.mkDerivation {
+   pname = "apfs";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation {
+     owner = "linux-apfs";
+     repo = "linux-apfs-rw";
+     rev = "v${tag}";
+-    hash = "sha256-rKz9a4Z+tx63rhknQIl/zu/WIMjxxM0+NGyaxnzxLk4=";
++    hash = "sha256-k62PgUffBx6ZrWWLeX460adh/vv6XWxSmtEiwaWxiaU=";
+   };
+ 
+   hardeningDisable = [ "pic" ];

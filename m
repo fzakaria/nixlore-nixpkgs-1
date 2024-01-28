@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules: Add revision argument to callHackageDirect
-Date: Sun, 28 Jan 2024 18:54:47 +0000
-Message-ID: <284490.c1913689685@nixpkgs.nixlore.dev>
-In-Reply-To: <284490@nixpkgs.nixlore.dev>
-References: <284490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_rpi5: init at 6.1.63-stable_20231123
+Date: Sun, 28 Jan 2024 19:03:44 +0000
+Message-ID: <284391.c1913691749@nixpkgs.nixlore.dev>
+In-Reply-To: <284391@nixpkgs.nixlore.dev>
+References: <284391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284490#issuecomment-1913689685
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284391#issuecomment-1913691749
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Luckily for you, those functions are still undocumented in the nixpkgs manual so we can’t force you to update that …
-
-Tbh, I **did** grep the docs to update them, only to see that they are in fact not documented, yet, ... at which point I stopped ;)
+It would be good indeed if nixos-hardware could be built by Hydra.

@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: fix frontend build on aarch64
-Date: Sun, 28 Jan 2024 12:41:58 +0000
-Message-ID: <284505.c1913583415@nixpkgs.nixlore.dev>
-In-Reply-To: <284505@nixpkgs.nixlore.dev>
-References: <284505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] libbfio: init at 20221025
+Date: Sun, 28 Jan 2024 12:42:33 +0000
+Message-ID: <284502.r1847525775@nixpkgs.nixlore.dev>
+In-Reply-To: <284502@nixpkgs.nixlore.dev>
+References: <284502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284505#issuecomment-1913583415
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284502#pullrequestreview-1847525775
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be worth getting rid of the prebuilt version so it can't accidentally fall back?
+Approved.
+
+LGTM
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

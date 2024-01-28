@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] apache-airflow: 2.7.1 -> 2.7.3, fix build
-Date: Sun, 28 Jan 2024 19:39:28 +0000
-Message-ID: <284325.merged.1706470768@nixpkgs.nixlore.dev>
-In-Reply-To: <284325@nixpkgs.nixlore.dev>
-References: <284325@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Spotube
+Date: Sun, 28 Jan 2024 19:42:29 +0000
+Message-ID: <284081.c1913701384@nixpkgs.nixlore.dev>
+In-Reply-To: <284081@nixpkgs.nixlore.dev>
+References: <284081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284325
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284081#issuecomment-1913701384
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 58e2ab081f2c8b31d4a7329614f8ec370e3858e5.
+Specifically, closed by #282975 (GitHub magic will automatically close this when the PR is merged)

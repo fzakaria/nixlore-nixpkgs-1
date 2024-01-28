@@ -1,55 +1,69 @@
-From: "lucasnethaj" <lucasnethaj@users.noreply.github.com>
+From: "Lucas Rasmussen" <lucasnethaj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raylib: 4.5.0 -> 5.0
-Date: Sun, 28 Jan 2024 01:16:53 +0000
-Message-ID: <284378@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raylib: 4.5.0 -> 5.0
+Date: Sun, 28 Jan 2024 01:16:54 +0000
+Message-ID: <284378.patch.5d803d5b63b8@nixpkgs.nixlore.dev>
+In-Reply-To: <284378@nixpkgs.nixlore.dev>
+References: <284378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284378/commits/5d803d5b63b8313758329b4719422a41efcdec2e
 X-GitHub-Login: lucasnethaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+changelog: https://github.com/raysan5/raylib/releases/tag/5.0
 
-Release notes: https://github.com/raysan5/raylib/releases/tag/5.0
-Full changelog: https://github.com/raysan5/raylib/blob/master/CHANGELOG#L1-L244
-
-Notable changes (Breaking api):
-> [rcore] REMOVED: PLATFORM_RPI (#3232) by michaelfiber
-> [rtext] RENAMED: LoadFont*() parameter names for consistency and coherence by raysan5
-> [rtextures] REMOVED: GenImageGradientH() and GenImageGradientV() by danemadsen
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+raylib: remove libpulse and libasound patch
 ---
+ pkgs/development/libraries/raylib/default.nix | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284378
-base-commit: b95879a53b898a42f5f4633fa9fbaa6eae9f04e2
+diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+index e655645cd866..bb59eb9d654c 100644
+--- a/pkgs/development/libraries/raylib/default.nix
++++ b/pkgs/development/libraries/raylib/default.nix
+@@ -25,13 +25,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "raylib";
+-  version = "4.5.0";
++  version = "5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "raysan5";
+     repo = "raylib";
+     rev = finalAttrs.version;
+-    hash = "sha256-Uqqzq5shDp0AgSBT5waHBNUkEu0LRj70SNOlR5R2yAM=";
++    hash = "sha256-gEstNs3huQ1uikVXOW4uoYnIDr5l8O9jgZRTX1mkRww=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -56,20 +56,17 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru.tests = [ raylib-games ];
+ 
+   patches = [
+-    # Patch version in CMakeList to 4.5.0
+-    # Remove this when updating to a new revision
++    # Patch version in CMakeLists.txt to 5.0.0
++    # The library author doesn't use cmake, so when updating this package please
++    # check that the resulting library extension matches the version
++    # and remove/update this patch (resulting library name should match
++    # libraylib.so.${finalAttrs.version}
+     (fetchpatch {
+-      url = "https://github.com/raysan5/raylib/commit/0d4db7ad7f6fd442ed165ebf8ab8b3f4033b04e7.patch";
+-      hash = "sha256-RGokbQAwJAZm2FU2VNwraE3xko8E+RLLFjUfDRXeKhA=";
++      url = "https://github.com/raysan5/raylib/commit/032cc497ca5aaca862dc926a93c2a45ed8017737.patch";
++      hash = "sha256-qsX5AwyQaGoRsbdszOO7tUF9dR+AkEFi4ebNkBVHNEY=";
+     })
+   ];
+ 
+-  # fix libasound.so/libpulse.so not being found
+-  preFixup = ''
+-    ${lib.optionalString alsaSupport "patchelf --add-needed ${alsa-lib}/lib/libasound.so $out/lib/libraylib.so.${finalAttrs.version}"}
+-    ${lib.optionalString pulseSupport "patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/libraylib.so.${finalAttrs.version}"}
+-  '';
+-
+   meta = with lib; {
+     description = "A simple and easy-to-use library to enjoy videogames programming";
+     homepage = "https://www.raylib.com/";

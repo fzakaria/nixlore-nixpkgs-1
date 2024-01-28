@@ -1,10 +1,12 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] grafana: fix frontend build on aarch64
-Date: Sun, 28 Jan 2024 12:37:15 +0000
-Message-ID: <284505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] grafana: fix frontend build on aarch64
+Date: Sun, 28 Jan 2024 12:37:16 +0000
+Message-ID: <284505.patch.905bcfabe10c@nixpkgs.nixlore.dev>
+In-Reply-To: <284505@nixpkgs.nixlore.dev>
+References: <284505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284505/commits/905bcfabe10c5dfc823f2769c2fb8632adca8927
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 I think it works on x86_64 because it fallback to the prebuilt version and they only added prebuilt ARM binaries in 2.2.0 https://github.com/parcel-bundler/watcher/commit/062bca4887f17a2f448c11a99bfc2f826eb98c3e
 - @tgerbet
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/monitoring/grafana/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284505
-base-commit: f58fe0f36dbbef39b3f5ec8542a02dece7c9559b
+diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+index 3b4d930d4537..53ca53651243 100644
+--- a/pkgs/servers/monitoring/grafana/default.nix
++++ b/pkgs/servers/monitoring/grafana/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, buildGoModule, fetchFromGitHub, removeReferencesTo
+ , tzdata, wire
+-, yarn, nodejs, cacert
++, yarn, nodejs, python3, cacert
+ , jq, moreutils
+ , nix-update-script, nixosTests
+ }:
+@@ -74,7 +74,7 @@ buildGoModule rec {
+ 
+   vendorHash = "sha256-Gf2A22d7/8xU/ld7kveqGonVKGFCArGNansPRGhfyXM=";
+ 
+-  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo ];
++  nativeBuildInputs = [ wire yarn jq moreutils removeReferencesTo python3 ];
+ 
+   postPatch = ''
+     ${patchAwayGrafanaE2E}
+@@ -121,6 +121,14 @@ buildGoModule rec {
+ 
+     # Setup node_modules
+     export HOME="$(mktemp -d)"
++
++    # Help node-gyp find Node.js headers
++    # (see https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/javascript.section.md#pitfalls-javascript-yarn2nix-pitfalls)
++    mkdir -p $HOME/.node-gyp/${nodejs.version}
++    echo 9 > $HOME/.node-gyp/${nodejs.version}/installVersion
++    ln -sfv ${nodejs}/include $HOME/.node-gyp/${nodejs.version}
++    export npm_config_nodedir=${nodejs}
++
+     yarn config set enableTelemetry 0
+     yarn config set cacheFolder $offlineCache
+     yarn --immutable-cache

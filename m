@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tlsx: 1.1.5 -> 1.1.6
-Date: Sun, 28 Jan 2024 17:39:09 +0000
-Message-ID: <284543.c1913670751@nixpkgs.nixlore.dev>
-In-Reply-To: <284543@nixpkgs.nixlore.dev>
-References: <284543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grafana: fix frontend build on aarch64
+Date: Sun, 28 Jan 2024 17:39:29 +0000
+Message-ID: <284505.merged.1706463569@nixpkgs.nixlore.dev>
+In-Reply-To: <284505@nixpkgs.nixlore.dev>
+References: <284505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284543#issuecomment-1913670751
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284505
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tlsx
+Merged into master as cff853ca15c4bb2ff6d7c47ea601570553de5793.

@@ -1,43 +1,24 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordnet: fix build on `clang-16`
-Date: Sun, 28 Jan 2024 20:18:41 +0000
-Message-ID: <284606.patch.23f28ec0a9d4@nixpkgs.nixlore.dev>
-In-Reply-To: <284606@nixpkgs.nixlore.dev>
-References: <284606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: mask Linux-only buildInputs on other platforms
+Date: Sun, 28 Jan 2024 20:18:42 +0000
+Message-ID: <284605.c1913710363@nixpkgs.nixlore.dev>
+In-Reply-To: <284605@nixpkgs.nixlore.dev>
+References: <284605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284606/commits/23f28ec0a9d4b5c743df2a5a5ad2ab5088fbcbbe
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284605#issuecomment-1913710363
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on `darwin` by default and on `linux`
-when `clang` is used explicitly:
+Result of `nixpkgs-review pr 284605` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-    $ nix build --impure --expr 'with import <nixpkgs> {}; wordnet.override { stdenv = clangStdenv; }' -L
-    ...
-    wordnet> wn.c:132:1: error: type specifier missing, defaults to 'int'; ISO C99 and later do not support implicit int [-Wimplicit-int]
-    wordnet> main(int argc,char *argv[])
-    wordnet> ^
-    wordnet> int
+  2 packages marked as broken and skipped:
 
-The change disables warnings turned to errors on clang-16+.
----
- pkgs/applications/misc/wordnet/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- mongodb-4_4
+- mongodb-5_0
 
-diff --git a/pkgs/applications/misc/wordnet/default.nix b/pkgs/applications/misc/wordnet/default.nix
-index 88cc16ae7645..fccd7585e41e 100644
---- a/pkgs/applications/misc/wordnet/default.nix
-+++ b/pkgs/applications/misc/wordnet/default.nix
-@@ -18,6 +18,9 @@ stdenv.mkDerivation rec {
-     sed "13i#define USE_INTERP_RESULT 1" -i src/stubs.c
-   '';
- 
-+  # Fails the build on clang-16 and on upcoming gcc-14.
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=implicit-int";
-+
-   # Needs the path to `tclConfig.sh' and `tkConfig.sh'.
-   configureFlags = [
-     "--with-tcl=${tcl}/lib"
+  1 package built:
+
+- mongodb (mongodb-6_0)

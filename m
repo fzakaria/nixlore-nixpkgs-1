@@ -1,57 +1,53 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] lib.types.attrTag: Remove tags from description
-Date: Sun, 28 Jan 2024 15:40:10 +0000
-Message-ID: <284551.patch.475a55b2f043@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] doc/option-types: Add attrTag example
+Date: Sun, 28 Jan 2024 15:40:11 +0000
+Message-ID: <284551.patch.c0f54d3dea04@nixpkgs.nixlore.dev>
 In-Reply-To: <284551@nixpkgs.nixlore.dev>
 References: <284551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551/commits/475a55b2f0433d5324817ab9882102db65e3733e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284551/commits/c0f54d3dea047729d754dc2419ecfe8ab2cce23b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can find them in the sub-options now.
 ---
- lib/tests/modules.sh | 12 ++++++------
- lib/types.nix        |  3 ++-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ .../development/option-types.section.md       | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 318efc4c3d05..b1994ff31638 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -105,12 +105,12 @@ checkConfigError '.*A definition for option .bad. is not of type .non-empty .lis
+diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+index cf9422291d9f..6bf579ff7802 100644
+--- a/nixos/doc/manual/development/option-types.section.md
++++ b/nixos/doc/manual/development/option-types.section.md
+@@ -318,6 +318,30 @@ If the built-in Nix value types provide enough distinction, you simplify your sy
+     the attribute set (`attr1`, etc) and whose value must be of the accompanying
+     type.
  
- # types.attrTag
- checkConfigOutput '^true$' config.okChecks ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.syntaxError. is not of type .attribute-tagged union of left, right' config.intStrings.syntaxError ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.syntaxError2. is not of type .attribute-tagged union of left, right' config.intStrings.syntaxError2 ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.syntaxError3. is not of type .attribute-tagged union of left, right' config.intStrings.syntaxError3 ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.syntaxError4. is not of type .attribute-tagged union of left, right' config.intStrings.syntaxError4 ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.mergeError. is not of type .attribute-tagged union of left, right' config.intStrings.mergeError ./types-attrTag.nix
--checkConfigError 'A definition for option .intStrings\.badTagError. is not of type .attribute-tagged union of left, right' config.intStrings.badTagError ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.syntaxError. is not of type .attribute-tagged union' config.intStrings.syntaxError ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.syntaxError2. is not of type .attribute-tagged union' config.intStrings.syntaxError2 ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.syntaxError3. is not of type .attribute-tagged union' config.intStrings.syntaxError3 ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.syntaxError4. is not of type .attribute-tagged union' config.intStrings.syntaxError4 ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.mergeError. is not of type .attribute-tagged union' config.intStrings.mergeError ./types-attrTag.nix
-+checkConfigError 'A definition for option .intStrings\.badTagError. is not of type .attribute-tagged union' config.intStrings.badTagError ./types-attrTag.nix
- checkConfigError 'A definition for option .intStrings\.badTagTypeError\.left. is not of type .signed integer.' config.intStrings.badTagTypeError.left ./types-attrTag.nix
- checkConfigError 'A definition for option .nested\.right\.left. is not of type .signed integer.' config.nested.right.left ./types-attrTag.nix
++    This type appears in the documentation as _attribute-tagged union_.
++
++    Example:
++
++    ```nix
++    types.attrTag {
++      bounce = mkOption {
++        description = "Send back a packet explaining why it wasn't forwarded.";
++        type = submodule {
++          options.errorMessage = mkOption { … };
++        };
++      };
++      forward = mkOption {
++        description = "Forward the packet.";
++        type = submodule {
++          options.destination = mkOption { … };
++        };
++      };
++      ignore = mkOption {
++        description = "Drop the packet without sending anything back.";
++        type = submodule {};
++      };
++    }
++    ```
  
-diff --git a/lib/types.nix b/lib/types.nix
-index 02532a991e98..7fe7b5d92eac 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -644,7 +644,8 @@ rec {
-       in
-       mkOptionType {
-         name = "attrTag";
--        description = "attribute-tagged union of ${choicesStr}";
-+        description = "attribute-tagged union";
-+        descriptionClass = "noun";
-         getSubOptions = prefix:
-           mapAttrs
-             (tagName: tagOption: {
+ ## Composed types {#sec-option-types-composed}
+ 

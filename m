@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.35.131 -> 4.36.138
-Date: Sun, 28 Jan 2024 01:55:41 +0000
-Message-ID: <281644.c1913409213@nixpkgs.nixlore.dev>
-In-Reply-To: <281644@nixpkgs.nixlore.dev>
-References: <281644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shellhub-agent: 0.13.6 -> 0.14.2
+Date: Sun, 28 Jan 2024 05:16:43 +0000
+Message-ID: <281926.merged.1706419003@nixpkgs.nixlore.dev>
+In-Reply-To: <281926@nixpkgs.nixlore.dev>
+References: <281926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281644#issuecomment-1913409213
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281926
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #284385
+Merged into master as 64bae68b3559b0d7893c23467c020b4f58d043df.

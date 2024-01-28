@@ -1,51 +1,79 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "leo60228" <leo@60228.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_rpi5: init at 6.1.63-stable_20231123
-Date: Sun, 28 Jan 2024 02:55:50 +0000
-Message-ID: <284391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_rpi5: init at 6.1.63-stable_20231123
+Date: Sun, 28 Jan 2024 02:55:51 +0000
+Message-ID: <284391.patch.d590e2afd0ac@nixpkgs.nixlore.dev>
+In-Reply-To: <284391@nixpkgs.nixlore.dev>
+References: <284391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284391/commits/d590e2afd0ac61f4c6510fc2f969cbdda789dc56
 X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Builds the BCM2712/Raspberry Pi 5 defconfig for linux-rpi. linux_rpi4 works, but uses 4K pages instead of 16K, and is thus not recommended by Raspberry Pi.
-
-Relates to #260754.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/linux-rpi.nix | 1 +
+ pkgs/top-level/aliases.nix                  | 2 ++
+ pkgs/top-level/linux-kernels.nix            | 9 +++++++++
+ 3 files changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284391
-base-commit: 0a4f48c0cc4042545bb91f3add125f21be7c292f
+diff --git a/pkgs/os-specific/linux/kernel/linux-rpi.nix b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+index ee6516045470..8e2a5e85cb24 100644
+--- a/pkgs/os-specific/linux/kernel/linux-rpi.nix
++++ b/pkgs/os-specific/linux/kernel/linux-rpi.nix
+@@ -21,6 +21,7 @@ lib.overrideDerivation (buildLinux (args // {
+     "2" = "bcm2709_defconfig";
+     "3" = if stdenv.hostPlatform.isAarch64 then "bcmrpi3_defconfig" else "bcm2709_defconfig";
+     "4" = "bcm2711_defconfig";
++    "5" = "bcm2712_defconfig";
+   }.${toString rpiVersion};
+ 
+   features = {
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 796bc920e574..d66b69becb3b 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -569,6 +569,7 @@ mapAliases ({
+   linuxPackages_rpi2 = linuxKernel.packages.linux_rpi2;
+   linuxPackages_rpi3 = linuxKernel.packages.linux_rpi3;
+   linuxPackages_rpi4 = linuxKernel.packages.linux_rpi4;
++  linuxPackages_rpi5 = linuxKernel.packages.linux_rpi5;
+   linuxPackages_rt_5_10 = linuxKernel.packages.linux_rt_5_10;
+   linuxPackages_rt_5_15 = linuxKernel.packages.linux_rt_5_15;
+   linuxPackages_rt_5_4 = linuxKernel.packages.linux_rt_5_4;
+@@ -595,6 +596,7 @@ mapAliases ({
+   linux_rpi2 = linuxKernel.kernels.linux_rpi2;
+   linux_rpi3 = linuxKernel.kernels.linux_rpi3;
+   linux_rpi4 = linuxKernel.kernels.linux_rpi4;
++  linux_rpi5 = linuxKernel.kernels.linux_rpi5;
+ 
+   # Added 2021-04-04
+   linuxPackages_xen_dom0 = linuxPackages;
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 9017edd70126..6c0dc070b449 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -96,6 +96,14 @@ in {
+       rpiVersion = 4;
+     };
+ 
++    linux_rpi5 = callPackage ../os-specific/linux/kernel/linux-rpi.nix {
++      kernelPatches = with kernelPatches; [
++        bridge_stp_helper
++        request_key_helper
++      ];
++      rpiVersion = 5;
++    };
++
+     linux_4_19 = callPackage ../os-specific/linux/kernel/mainline.nix {
+       branch = "4.19";
+       kernelPatches =
+@@ -615,6 +623,7 @@ in {
+     linux_rpi2 = packagesFor kernels.linux_rpi2;
+     linux_rpi3 = packagesFor kernels.linux_rpi3;
+     linux_rpi4 = packagesFor kernels.linux_rpi4;
++    linux_rpi5 = packagesFor kernels.linux_rpi5;
+      __attrsFailEvaluation = true;
+   };
+ 

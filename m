@@ -1,15 +1,19 @@
-From: "rhododendrox" <rhododendrox@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Sun, 28 Jan 2024 08:54:17 +0000
-Message-ID: <270691.c1913520354@nixpkgs.nixlore.dev>
-In-Reply-To: <270691@nixpkgs.nixlore.dev>
-References: <270691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Sun, 28 Jan 2024 10:38:00 +0000
+Message-ID: <270727.c1913549935@nixpkgs.nixlore.dev>
+In-Reply-To: <270727@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1913520354
-X-GitHub-Login: rhododendrox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1913549935
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres the pr made it's way into master, you can merge this if you want.
+> But that is not a good solution in general, paths in nixpkgs / nixos simply do not adhere to a normal form
+
+Maybe they should, can't you otherwise define both environment.etc."/X11/xorg.conf.d/10-evdev.conf" and environment.etc."X11/xorg.conf.d/10-evdev.conf" at the same time? (What would that do?)
+
+But yeah, in any case I think this shouldn't be relied upon and the python script should probably use a more robust path construction method that at least strips out multiple slashes. os.path.join could maybe work.

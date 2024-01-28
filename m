@@ -1,70 +1,39 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] nixos/kubo: cleanup
-Date: Sun, 28 Jan 2024 16:29:46 +0000
-Message-ID: <284565.patch.5afebcafac10@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] apx: 2.2.0 -> 2.3.0
+Date: Sun, 28 Jan 2024 16:29:47 +0000
+Message-ID: <284565.patch.469b8c0eb311@nixpkgs.nixlore.dev>
 In-Reply-To: <284565@nixpkgs.nixlore.dev>
 References: <284565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/5afebcafac10af0190f24acaa3a538f06543e83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284565/commits/469b8c0eb311ae9974e82b1614489d082f8589e5
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add note explaining why enabling the Kubo daemon won't fully work immediately and requires logging in again
-- Use `builtins.isList addrIn` instead of `builtins.typeOf addrIn == "list"`
-- Fix indentation
-
-(cherry picked from commit a4c451fd3757a0920bc8d4f41b8979609c2ff2a8)
+(cherry picked from commit 912bd1b2145d4f339e57959e2f3bad5e9275b3e8)
 ---
- .../modules/services/network-filesystems/kubo.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/tools/package-management/apx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/kubo.nix b/nixos/modules/services/network-filesystems/kubo.nix
-index c19b0b5b29aa..8cac16367dac 100644
---- a/nixos/modules/services/network-filesystems/kubo.nix
-+++ b/nixos/modules/services/network-filesystems/kubo.nix
-@@ -52,7 +52,7 @@ let
+diff --git a/pkgs/tools/package-management/apx/default.nix b/pkgs/tools/package-management/apx/default.nix
+index 3ef16403f474..d24a5bc07106 100644
+--- a/pkgs/tools/package-management/apx/default.nix
++++ b/pkgs/tools/package-management/apx/default.nix
+@@ -7,13 +7,13 @@
  
-   multiaddrsToListenStreams = addrIn:
-     let
--      addrs = if builtins.typeOf addrIn == "list"
-+      addrs = if builtins.isList addrIn
-       then addrIn else [ addrIn ];
-       unfilteredResult = map multiaddrToListenStream addrs;
-     in
-@@ -60,7 +60,7 @@ let
+ buildGoModule rec {
+   pname = "apx";
+-  version = "2.2.0";
++  version = "2.3.0";
  
-   multiaddrsToListenDatagrams = addrIn:
-     let
--      addrs = if builtins.typeOf addrIn == "list"
-+      addrs = if builtins.isList addrIn
-       then addrIn else [ addrIn ];
-       unfilteredResult = map multiaddrToListenDatagram addrs;
-     in
-@@ -99,7 +99,12 @@ in
+   src = fetchFromGitHub {
+     owner = "Vanilla-OS";
+     repo = "apx";
+     rev = "v${version}";
+-    hash = "sha256-za3QS0ZJuxSCt5xbYa/Kt4ARsDhUn34vJTy0fJoqr9U=";
++    hash = "sha256-/RGL2mCfJiJInnt5zgc1xXPqZxXCAcoWIbky99okvL0=";
+   };
  
-     services.kubo = {
- 
--      enable = mkEnableOption (lib.mdDoc "Interplanetary File System (WARNING: may cause severe network degradation)");
-+      enable = mkEnableOption (lib.mdDoc ''
-+        the Interplanetary File System (WARNING: may cause severe network degradation).
-+        NOTE: after enabling this option and rebuilding your system, you need to log out
-+        and back in for the `IPFS_PATH` environment variable to be present in your shell.
-+        Until you do that, the CLI tools won't be able to talk to the daemon by default
-+      '');
- 
-       package = mkOption {
-         type = types.package;
-@@ -279,8 +284,8 @@ in
-       {
-         assertion = !((lib.versionAtLeast cfg.package.version "0.21") && (builtins.hasAttr "Experimental" cfg.settings) && (builtins.hasAttr "AcceleratedDHTClient" cfg.settings.Experimental));
-         message = ''
--    The `services.kubo.settings.Experimental.AcceleratedDHTClient` option was renamed to `services.kubo.settings.Routing.AcceleratedDHTClient` in Kubo 0.21.
--  '';
-+          The `services.kubo.settings.Experimental.AcceleratedDHTClient` option was renamed to `services.kubo.settings.Routing.AcceleratedDHTClient` in Kubo 0.21.
-+        '';
-       }
-     ];
- 
+   vendorHash = null;

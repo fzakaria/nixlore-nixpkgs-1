@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamtk: 6.16 -> 6.17
-Date: Sun, 28 Jan 2024 12:36:10 +0000
-Message-ID: <275354.c1913581877@nixpkgs.nixlore.dev>
-In-Reply-To: <275354@nixpkgs.nixlore.dev>
-References: <275354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_fritzing_1.0.1_=E2=86=92_1.0.2?=
+Date: Sun, 28 Jan 2024 23:47:08 +0000
+Message-ID: <275458.closed.1706485628@nixpkgs.nixlore.dev>
+In-Reply-To: <275458@nixpkgs.nixlore.dev>
+References: <275458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275354#issuecomment-1913581877
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275458
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #284504
+Closed.

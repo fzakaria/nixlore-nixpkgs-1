@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.langchain-core: 0.1.11 -> 0.1.16
-Date: Sun, 28 Jan 2024 02:59:09 +0000
-Message-ID: <284392.patch.cef74fca195c@nixpkgs.nixlore.dev>
-In-Reply-To: <284392@nixpkgs.nixlore.dev>
-References: <284392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] CoreFoundation: apply hook to correct platform
+Date: Sun, 28 Jan 2024 03:01:19 +0000
+Message-ID: <284288.c1913426822@nixpkgs.nixlore.dev>
+In-Reply-To: <284288@nixpkgs.nixlore.dev>
+References: <284288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284392/commits/cef74fca195c570c2229c020e6866294b94d73b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284288#issuecomment-1913426822
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I want to try dropping the hook as an alternate solution. I’m going to make the change locally and see what breaks and if I can successfully build the cross-compilation test case.
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index 3268ed2e2275..8e8309874f1e 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.1.11";
-+  version = "0.1.16";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "langchain_core";
-     inherit version;
--    hash = "sha256-StS1ltv9vIOTyW1AmDuXrsFlqwumZDC+rnPj2HnBOg0=";
-+    hash = "sha256-jLVG7tMYAJ7hqKOB0QgHTt3wOVrmHrJD2wDXbh4mXok=";
-   };
- 
-   nativeBuildInputs = [
+The open-source CF was dropped from the stdenv in 23.11 because it was causing crashes on macOS 14 due to hardening that was added to the system CoreFoundation. Being able to swap implementations is not expected to be restored because of that, so it might be easiest to treat CoreFoundation as just a normal framework.

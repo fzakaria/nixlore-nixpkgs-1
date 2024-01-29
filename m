@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.tesla-fleet-api: init at 0.2.3
-Date: Mon, 29 Jan 2024 23:19:36 +0000
-Message-ID: <284863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.tesla-fleet-api: init at 0.2.3
+Date: Mon, 29 Jan 2024 23:19:37 +0000
+Message-ID: <284863.patch.0fff874154b1@nixpkgs.nixlore.dev>
+In-Reply-To: <284863@nixpkgs.nixlore.dev>
+References: <284863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284863/commits/0fff874154b195a8ca47dd5fa29cb897475d8700
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,73 @@ Content-Transfer-Encoding: 8bit
 Python library for Tesla Fleet API and Teslemetry
 
 https://github.com/Teslemetry/python-tesla-fleet-api
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tesla-fleet-api/default.nix               | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tesla-fleet-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284863
-base-commit: 60a88b426c9616e42f2a2fa6bea2757a69027559
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+new file mode 100644
+index 000000000000..508e4f665975
+--- /dev/null
++++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, pythonOlder
++, aiohttp
++}:
++
++buildPythonPackage rec {
++  pname = "tesla-fleet-api";
++  version = "0.2.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.10";
++
++  src = fetchFromGitHub {
++    owner = "Teslemetry";
++    repo = "python-tesla-fleet-api";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-sijFbwHRgTQXurg0bl5vH8NIGb2pR9XIQod7PJ6/rvY=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  # Module has no tests
++  doCheck  =false;
++
++  pythonImportsCheck = [
++    "tesla_fleet_api"
++  ];
++
++  meta = with lib; {
++    description = "Python library for Tesla Fleet API and Teslemetry";
++    homepage = "https://github.com/Teslemetry/python-tesla-fleet-api";
++    changelog = "https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f625410bf8d1..cd1a45a2f1d8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14282,6 +14282,8 @@ self: super: with self; {
+ 
+   tern = callPackage ../development/python-modules/tern { };
+ 
++  tesla-fleet-api = callPackage ../development/python-modules/tesla-fleet-api { };
++
+   tesla-powerwall = callPackage ../development/python-modules/tesla-powerwall { };
+ 
+   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };

@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-23.11] deno: 1.38.2 -> 1.40.2
-Date: Mon, 29 Jan 2024 15:29:52 +0000
-Message-ID: <284750.c1914937224@nixpkgs.nixlore.dev>
-In-Reply-To: <284750@nixpkgs.nixlore.dev>
-References: <284750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
+Date: Mon, 29 Jan 2024 15:30:09 +0000
+Message-ID: <284724.c1914937900@nixpkgs.nixlore.dev>
+In-Reply-To: <284724@nixpkgs.nixlore.dev>
+References: <284724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284750#issuecomment-1914937224
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1914937900
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, this does not build  -.-
+BTW, I wonder when the default will move from 6.1 to 6.6.  (I couldn't think of a better place to post this.)

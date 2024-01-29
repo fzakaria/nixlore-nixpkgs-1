@@ -1,34 +1,54 @@
-From: =?utf-8?q?Kristoffer_S=C3=B8holm?= <k.soeholm@gmail.com>
+From: "gaurang-ingale" <gaurang-ingale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] nginxModules.zstd: 0.1.0 -> 0.1.1
-Date: Mon, 29 Jan 2024 21:29:05 +0000
-Message-ID: <284842.patch.c3bd0c1ad627@nixpkgs.nixlore.dev>
-In-Reply-To: <284842@nixpkgs.nixlore.dev>
-References: <284842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fix: microsoft-edge: msedge-sandbox hardened kernel
+Date: Mon, 29 Jan 2024 21:35:01 +0000
+Message-ID: <284843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/c3bd0c1ad62789d6536223cf2b3510ec0b6ab892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284843
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c19bd6631327933501f5d00f2d23557428dc05c)
----
- pkgs/servers/http/nginx/modules.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index e1ef395f9d92..a1e9eabdb3d9 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -1029,8 +1029,8 @@ let self = {
-       name = "zstd";
-       owner = "tokers";
-       repo = "zstd-nginx-module";
--      rev = "0.1.0";
--      hash = "sha256-8SBU9hJnKtNrwbpioy+Z/mfiVuqAx+U1t64m5tfEy6o=";
-+      rev = "0.1.1";
-+      hash = "sha256-1gCV7uUsuYnZfb9e8VfjWkUloVINOUH5qzeJ03kIHgs=";
-     };
- 
-     inputs = [ zstd ];
+Give msedge-sandbox correct permissions in the nix store for the microsoft-edge package
+
+Error:
+`[138912:138912:0129/220258.693964:FATAL:setuid_sandbox_host.cc(158)] The SUID sandbox helper binary was found, but is not configured correctly. Rather than run without sandboxing I'm aborting now. You need to make sure that /nix/store/fv50g3b07d4r4v4si427c4xfkq2rbva9-microsoft-edge-stable-120.0.2210.77/opt/microsoft/msedge/msedge-sandbox is owned by root and has mode 4755.
+[0129/220258.695679:ERROR:process_memory_range.cc(75)] read out of range
+Trace/breakpoint trap (core dumped)`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284843
+base-commit: 7eb48c319fba665695f268b339cefe42e88662d3

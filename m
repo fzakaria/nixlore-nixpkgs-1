@@ -1,27 +1,17 @@
 From: "aaronmondal" <aaronmondal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Mon, 29 Jan 2024 16:32:51 +0000
-Message-ID: <284507.rc1469864576@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 16:37:27 +0000
+Message-ID: <284507.rc1469871983@nixpkgs.nixlore.dev>
 In-Reply-To: <284507.r1849115728@nixpkgs.nixlore.dev>
 References: <284507@nixpkgs.nixlore.dev> <284507.r1849115728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1469864576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1469871983
 X-GitHub-Login: aaronmondal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit.nix b/nixos/modules/services/hardware/nvidia-container-toolkit.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +            ${pkgs.jq}/bin/jq \
-> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "/run/current-system/sw/bin/nvidia-smi", "containerPath": "/usr/bin/nvidia-smi", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
-> +            ${pkgs.jq}/bin/jq \
-> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "${pkgs.glibc}/lib", "containerPath": "${pkgs.glibc}/lib", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
-> +            ${pkgs.jq}/bin/jq \
-> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "${pkgs.linuxPackages.nvidia_x11}/lib", "containerPath": "${pkgs.linuxPackages.nvidia_x11}/lib", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
-> +            ${pkgs.jq}/bin/jq \
-> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk", "containerPath": "/usr/bin/nvidia-ctk", "options": ["ro", "nosuid", "nodev", "bind"] }' > /run/cdi/nvidia-container-toolkit.json
 
-Are these the paths that would usually mounted if someone uses the ctk on, let's say, ubuntu? AFAIR the default that the nix version generates is `/run/current-system/sw/bin/xxx` which probably doesn't act nicely with 99% of tools. The `/usr/bin/` seems better.
+I wonder whether nvidia would be open to accept something like this upstream. They already have custom setups for debian and RHEL. Maybe they'd accept it in https://github.com/NVIDIA/nvidia-container-toolkit/tree/main/packaging? Or would that be counterproductive?

@@ -1,15 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-ai-generativelanguage: 0.4.0 -> 0.5.0
-Date: Mon, 29 Jan 2024 08:37:52 +0000
-Message-ID: <283021.merged.1706517472@nixpkgs.nixlore.dev>
-In-Reply-To: <283021@nixpkgs.nixlore.dev>
-References: <283021@nixpkgs.nixlore.dev>
+Subject: Re: budgie should be independent of cinnamon
+Date: Mon, 29 Jan 2024 08:39:57 +0000
+Message-ID: <282584.c1914211433@nixpkgs.nixlore.dev>
+In-Reply-To: <282584@nixpkgs.nixlore.dev>
+References: <282584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283021
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282584#issuecomment-1914211433
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 628d668a9c136c65a3b54b80434f720e00e81cb6.
+mkForce and mkDefault are functions which you put before the value, changing the overwrite priority of that value.
+
+In your case it would look something like this:
+```nix
+environment.sessionVariables.NIX_GSETTINGS_OVERRIDES_DIR = lib.mkForce "/nix/store/ynzry4q4ww1664z8293rqvbykfigznfy-cinnamon-gsettings-overrides/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas";
+```
+
+Also don't forget to include lib in your input in this case.

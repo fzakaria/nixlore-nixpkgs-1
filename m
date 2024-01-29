@@ -1,15 +1,19 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nist-feed: init at unstable-2024-01-20
-Date: Mon, 29 Jan 2024 17:34:41 +0000
-Message-ID: <284782.closed.1706549681@nixpkgs.nixlore.dev>
-In-Reply-To: <284782@nixpkgs.nixlore.dev>
-References: <284782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
+Date: Mon, 29 Jan 2024 17:42:33 +0000
+Message-ID: <284724.c1915249167@nixpkgs.nixlore.dev>
+In-Reply-To: <284724@nixpkgs.nixlore.dev>
+References: <284724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284782
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1915249167
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> > This gives only the support for the aarch64 SIMD operations, there's a bunch of work to do for 6.7 because of various changes in the API: here's a public list of patches for it #271703.
+> 
+> But we're talking about 6.6, the LTS.
+
+Apologies… I confused things.

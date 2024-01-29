@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord-ptb: 0.0.64 -> 0.0.66
-Date: Mon, 29 Jan 2024 07:23:33 +0000
-Message-ID: <282762.closed.1706513013@nixpkgs.nixlore.dev>
-In-Reply-To: <282762@nixpkgs.nixlore.dev>
-References: <282762@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `aws-shell`
+Date: Mon, 29 Jan 2024 07:28:39 +0000
+Message-ID: <282730.c1914109811@nixpkgs.nixlore.dev>
+In-Reply-To: <282730@nixpkgs.nixlore.dev>
+References: <282730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282762
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282730#issuecomment-1914109811
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That project seems abandoned. Are you sure it's still of any use? See https://github.com/awslabs/aws-shell/issues.

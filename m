@@ -1,27 +1,20 @@
-From: "averagebit" <averagebit@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qsreplace: init at 0.0.3
-Date: Mon, 29 Jan 2024 03:01:00 +0000
-Message-ID: <284660.rc1469029226@nixpkgs.nixlore.dev>
-In-Reply-To: <284660.rc1469015253@nixpkgs.nixlore.dev>
-References: <284660@nixpkgs.nixlore.dev> <284660.rc1469015253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] sigal: 2.3 -> 2.4
+Date: Mon, 29 Jan 2024 03:01:34 +0000
+Message-ID: <284664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284660#discussion_r1469029226
-X-GitHub-Login: averagebit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284664
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qs/qsreplace/package.nix b/pkgs/by-name/qs/qsreplace/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/tomnomnom/qsreplace";
-> +    description = "Accept URLs on stdin, replace all query string values with a user-supplied value, only output each combination of query string parameters once per host and path.";
-> +    mainProgram = "qsreplace";
-> +    maintainers = with maintainers; [averagebit];
-> +    platforms = platforms.unix;
-> +    sourceProvenance = with sourceTypes; [fromSource binaryNativeCode];
+Bot-based backport to `release-23.11`, triggered by a label in #274590.
 
-Oversight, on my part, should not be there.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284664
+base-commit: da33deae34a869896c1dfd052608f9001cfb73a5

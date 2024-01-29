@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.123.8 -> 0.123.9
-Date: Mon, 29 Jan 2024 02:25:20 +0000
-Message-ID: <283036.merged.1706495120@nixpkgs.nixlore.dev>
-In-Reply-To: <283036@nixpkgs.nixlore.dev>
-References: <283036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youplot: init at 0.4.5
+Date: Mon, 29 Jan 2024 02:58:33 +0000
+Message-ID: <282952.r1847754543@nixpkgs.nixlore.dev>
+In-Reply-To: <282952@nixpkgs.nixlore.dev>
+References: <282952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283036
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282952#pullrequestreview-1847754543
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7885a600680e62983c5f001e177bb39e13f2a9e7.
+Approved.
+
+LGTM but I've never touched Ruby packages before, so someone who has should have a quick look.
+
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

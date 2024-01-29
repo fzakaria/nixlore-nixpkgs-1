@@ -1,51 +1,43 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] deno: fix darwin build
-Date: Mon, 29 Jan 2024 11:27:11 +0000
-Message-ID: <284750.patch.de61167109c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] deno: 1.39.0 -> 1.39.1
+Date: Mon, 29 Jan 2024 11:27:12 +0000
+Message-ID: <284750.patch.79a4d12a1665@nixpkgs.nixlore.dev>
 In-Reply-To: <284750@nixpkgs.nixlore.dev>
 References: <284750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284750/commits/de61167109c52ce592df60d4ef8e2c23524dff6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284750/commits/79a4d12a166573aa7ee962c1781ce372386b3895
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Provide missing framework
-Fix substitution to avoid using lld
-
-(cherry picked from commit 5206e2075ba2b6f655ca70093a314c7abbc11cce)
+(cherry picked from commit 25f831dea6df6a87bd91c39e6dcacf39f5cb6074)
 ---
- pkgs/development/web/deno/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index 5ab831adb2d9..054f5ba9cb47 100644
+index 054f5ba9cb47..ae2d9e9e26c3 100644
 --- a/pkgs/development/web/deno/default.nix
 +++ b/pkgs/development/web/deno/default.nix
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.39.0";
++  version = "1.39.1";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-TiMwbiMIbhbLzTGndl3BpvX63ojydlCeylR9o5E+ZRk=";
++    hash = "sha256-Rlt8gRlZlxC/axHsicbQizoMNbQJsv6egZXj4SKUARw=";
+   };
+ 
+-  cargoHash = "sha256-JXghF5lwpO898/BWC8srCN0B/ClF9VpW2C1l2nXcH50=";
++  cargoHash = "sha256-P0g5rhnSjMd9bD7/FBYaRyXwbeC5nAjDBA2EsQ4gfXA=";
+ 
    postPatch = ''
      # upstream uses lld on aarch64-darwin for faster builds
-     # within nix lld looks for CoreFoundation rather than CoreFoundation.tbd and fails
--    substituteInPlace .cargo/config.toml --replace '"-C", "link-arg=-fuse-ld=lld"' ""
-+    substituteInPlace .cargo/config.toml --replace "-fuse-ld=lld " ""
-   '';
- 
-   # uses zlib-ng but can't dynamically link yet
-@@ -41,7 +41,14 @@ rustPlatform.buildRustPackage rec {
-   ];
-   buildInputs = lib.optionals stdenv.isDarwin (
-     [ libiconv darwin.libobjc ] ++
--    (with darwin.apple_sdk.frameworks; [ Security CoreServices Metal Foundation QuartzCore ])
-+    (with darwin.apple_sdk_11_0.frameworks; [
-+      Security
-+      CoreServices
-+      Metal
-+      MetalPerformanceShaders
-+      Foundation
-+      QuartzCore
-+    ])
-   );
- 
-   # work around "error: unknown warning group '-Wunused-but-set-parameter'"

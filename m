@@ -1,19 +1,19 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
-Date: Mon, 29 Jan 2024 17:42:33 +0000
-Message-ID: <284724.c1915249167@nixpkgs.nixlore.dev>
-In-Reply-To: <284724@nixpkgs.nixlore.dev>
-References: <284724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 3.92.23 -> 3.93.36
+Date: Mon, 29 Jan 2024 17:43:45 +0000
+Message-ID: <284767.r1849361437@nixpkgs.nixlore.dev>
+In-Reply-To: <284767@nixpkgs.nixlore.dev>
+References: <284767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1915249167
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284767#pullrequestreview-1849361437
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This gives only the support for the aarch64 SIMD operations, there's a bunch of work to do for 6.7 because of various changes in the API: here's a public list of patches for it #271703.
-> 
-> But we're talking about 6.6, the LTS.
+Approved.
 
-Apologies… I confused things.
+Tested, works for me.
+
+Reviewed-by: mjm <mjm@users.noreply.github.com>

@@ -1,17 +1,32 @@
-From: "mfrischknecht" <mfrischknecht@users.noreply.github.com>
+From: "lucasbergman" <lucasbergman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commandergenius: 2.3.3 -> 3.5.0
-Date: Mon, 29 Jan 2024 19:08:07 +0000
-Message-ID: <284039.c1915382195@nixpkgs.nixlore.dev>
-In-Reply-To: <284039@nixpkgs.nixlore.dev>
-References: <284039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
+Date: Mon, 29 Jan 2024 19:33:03 +0000
+Message-ID: <283860.c1915420585@nixpkgs.nixlore.dev>
+In-Reply-To: <283860@nixpkgs.nixlore.dev>
+References: <283860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284039#issuecomment-1915382195
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#issuecomment-1915420585
+X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @hce FYI: I haven't yet had the opportunity to test whether this version actually runs properly. I started the patch while traveling and currently have only remote access to a headless NixOS system. I should be able to do so in a couple of days.
+> @lucasbergman I think it's fine to add it now.
 
-Update: Tested with Commander Keen 1, builds and runs fine for me.
+:+1:
+
+> I would make the same suggestion about using something like `lib.concatMapStringSep " " (flag: "--add-flags ${lib.escapeShellArg arg}") jvmFlags;`.
+
+Okay, you and I have circled around this a long time. Forgive me, but I think I've got a way of doing this that is decently explicit and readable but not too cute. I've verified experimentally that this works even if your list of flags contains values with spaces or cursed characters like `'`. Rationale:
+
+1. IMO `--add-flags` is meant to loop over many flags and dump them on the command line; that's why its name is plural. 
+2. There's no way to avoid double-escaping, and I _think_ this is simplest way to encode that in one spot.
+
+This is a Nix string literal with a shell script that calls a shell script? function? to generate another shell script. It's a miracle that it's not even crazier.
+
+So, what do you think? :rofl:
+
+> I would also rename the commit to `moneydance: add 'jvmFlags'`.
+
+Love it. Done.

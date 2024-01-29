@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 2.4.0 -> 2.4.3
-Date: Mon, 29 Jan 2024 14:03:02 +0000
-Message-ID: <284771.r1848751318@nixpkgs.nixlore.dev>
-In-Reply-To: <284771@nixpkgs.nixlore.dev>
-References: <284771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-or-update-comment from 3.1.0 to 4.0.0
+Date: Mon, 29 Jan 2024 14:05:21 +0000
+Message-ID: <284755.merged.1706537121@nixpkgs.nixlore.dev>
+In-Reply-To: <284755@nixpkgs.nixlore.dev>
+References: <284755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284771#pullrequestreview-1848751318
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284755
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as e28e15cd2310f3484e426c7b765bc4cd8e4e7a92.

@@ -1,17 +1,19 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS with systemd-boot results in "security hole" warnings
-Date: Mon, 29 Jan 2024 09:16:52 +0000
-Message-ID: <279362.c1914272040@nixpkgs.nixlore.dev>
-In-Reply-To: <279362@nixpkgs.nixlore.dev>
-References: <279362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcs: 4.8.0 -> 5.20.4, adopt, refactor
+Date: Mon, 29 Jan 2024 09:23:28 +0000
+Message-ID: <279271.c1914283453@nixpkgs.nixlore.dev>
+In-Reply-To: <279271@nixpkgs.nixlore.dev>
+References: <279271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279362#issuecomment-1914272040
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279271#issuecomment-1914283453
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not aware of any encrypted storage drivers for UEFI.
+Doesn't build:
 
-FWIW, Grub does support encrypting the boot partition, for the hyper paranoid. I've done it before along with secureboot to prevent the possibility of an evil maid attack.
+```
+> chmod: cannot access 'vendor/github.com/richardwilkes/pdf': No such file or directory
+```

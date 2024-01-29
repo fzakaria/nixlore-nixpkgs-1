@@ -1,17 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
-Date: Mon, 29 Jan 2024 17:16:51 +0000
-Message-ID: <284724.c1915204182@nixpkgs.nixlore.dev>
-In-Reply-To: <284724@nixpkgs.nixlore.dev>
-References: <284724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] gtrash: init at 0.0.5
+Date: Mon, 29 Jan 2024 17:18:18 +0000
+Message-ID: <284809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1915204182
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284809
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This gives only the support for the aarch64 SIMD operations, there's a bunch of work to do for 6.7 because of various changes in the API: here's a public list of patches for it #271703.
+Bot-based backport to `release-23.11`, triggered by a label in #281705.
 
-But we're talking about 6.6, the LTS.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284809
+base-commit: c145e40b60a0b657d428425ffd67d87b38493f6f

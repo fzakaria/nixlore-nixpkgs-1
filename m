@@ -1,12 +1,12 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
-Date: Mon, 29 Jan 2024 15:53:11 +0000
-Message-ID: <279716.rc1469805903@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 15:54:16 +0000
+Message-ID: <279716.rc1469807435@nixpkgs.nixlore.dev>
 In-Reply-To: <279716.patch.793e45463a62@nixpkgs.nixlore.dev>
 References: <279716@nixpkgs.nixlore.dev> <279716.patch.793e45463a62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#discussion_r1469805903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#discussion_r1469807435
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,141 @@
 > [...]
 > +
-> +let
-> +  cfg = config.services.qbittorrent-nox;
-> +in {
-> +  options = {
-> +    services = {
-> +      qbittorrent-nox = {
-> +        enable = mkEnableOption (lib.mdDoc "qbittorrent-nox daemon");
-
-Related to my proposition to rename the module:
+> +        web = {
+> +          port = mkOption {
+> +            type = types.port;
+> +            default = 8080;
+> +            description = lib.mdDoc ''
+> +              qbittorrent-nox web UI port.
+> +            '';
 
 ```suggestion
-        enable = mkEnableOption (lib.mdDoc "qBittorent daemon");
+            description = lib.mdDoc "qBittorent web UI port"';
 ```

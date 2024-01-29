@@ -1,49 +1,55 @@
-From: "carlosvigil" <carlosvigil@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Simplify the current, breaking, Keyd module & configs
-Date: Mon, 29 Jan 2024 16:27:48 +0000
-Message-ID: <284797@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-23.11] clipcat: 0.13.0 -> 0.16.4
+Date: Mon, 29 Jan 2024 16:28:36 +0000
+Message-ID: <284798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284797
-X-GitHub-Login: carlosvigil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284798
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Dictionary/Object based config of Keyd has resulted in many (closed) issues and overcomplicated solutions. The original config structure is an INI styled `\n` seperated file. The current implementation is exceedingly complicated for what should be a `\n` seperated string or array/list.
+## Description of changes
 
-It also blocks the use of layout files. Keymap layouts can be `include`d in `.conf` files. The `keyd.<keyboards>` object creates `.conf` files with a forced `keyd.<keyboards>.ids` (resulting in : `[ids]\n"*"`) field, both results being explicitly forbidden by Keyd in their manpage under layouts.
+- clipcat: 0.13.0 -> 0.14.0
+- clipcat: 0.14.0 -> 0.15.0
+- clipcat: 0.15.0 -> 0.16.0
+- clipcat: 0.16.0 -> 0.16.1
+- clipcat: migrate to by-name
+- clipcat: 0.16.2 -> 0.16.3
+- clipcat: 0.16.3 -> 0.16.4
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install the latest Keyd from stable or unstable (2.4.2/2.4.3)
-2. Port a keyd config to the nix options for the keyd package
+## Things done
 
-### Expected behavior
-The clear, concise configurability of Keyd as intended by its design. Produce layout files with no file extention, and without a forced `[ids]` field. Allow the use of a simple string to write `.conf` files. Allow access to the Keyd binary.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-Maintainers should experience how this exacerbates the UX, by porting original keyd configs to the current form of various dictionaries: which don't allow certain symbols on either `<key>` or `<value>`, all keys and values possibly requiring individual wrapping in quotations, and then semicolon termination on each, then, subsequent wraps of curly braces. All to find out it doesn't work, and also without access to the keyd binary for easier debugging. Then, compare that experience to building and configuring Keyd on any other linux distribution in 5-15 minutes. Perhaps that will deliver the undertanding that dictionaries are an exceedingly nonoptimal solution to a `\n` terminated string.
-
-### Notify maintainers
-
-@woojiq @peterhoeg
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.74, NixOS, 24.05 (Uakari), 24.05pre576254.ae5c332cbb58`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/284797
+GitHub: https://github.com/NixOS/nixpkgs/pull/284798
+base-commit: d05a0bc6af978b3b137f0f8251b1e6f2d3af91d3

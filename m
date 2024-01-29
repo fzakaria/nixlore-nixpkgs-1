@@ -1,29 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/stdenv/linux: update i686-unknown-linux-gnu bootstrap-files
-Date: Mon, 29 Jan 2024 10:52:54 +0000
-Message-ID: <284542.c1914440451@nixpkgs.nixlore.dev>
-In-Reply-To: <284542@nixpkgs.nixlore.dev>
-References: <284542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnuradio3_{9,8}: fix build
+Date: Mon, 29 Jan 2024 10:53:54 +0000
+Message-ID: <284481.rc1469417105@nixpkgs.nixlore.dev>
+In-Reply-To: <284481.rc1469322412@nixpkgs.nixlore.dev>
+References: <284481@nixpkgs.nixlore.dev> <284481.rc1469322412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284542#issuecomment-1914440451
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284481#discussion_r1469417105
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these two tests are racy against `dummy` file contents:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31666,12 +31666,13 @@ with pkgs;
+>        };
+>      };
+>    };
+> -  gnuradio3_8 = disable-warnings-if-gcc13 (callPackage ../applications/radio/gnuradio/wrapper.nix {
 
-
-```
-tests/add.sh:path1=$(nix-store --add ./dummy)
-
-tests/check.sh:echo -n > ./dummy
-tests/check.sh:echo 'Hello World' > ./dummy
-
-tests/init.sh:echo 'Hello World' > ./dummy
-```
-
-I was fixed in a few commits a while ago: https://github.com/NixOS/nix/commit/02dd6bb610e55a009cd7a4c83639698d3a7acaa2, https://github.com/NixOS/nix/commit/08dcd22582d65e73f29df79b3765e76cea8f3314
-
-And was backported to `2.3` branch in https://github.com/NixOS/nix/commit/0776aa11c9e5864e8666dc9dfa670b55e9d6764f 2 weeks ago. Next release should make the test less flaky.
+Interesting, it failed in my local test https://gist.github.com/chuangzhu/658ab70024fea247959c5f00aa914fee

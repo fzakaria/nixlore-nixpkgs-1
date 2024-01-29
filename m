@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildbot: 3.10.1 -> 3.11.0
-Date: Mon, 29 Jan 2024 05:01:27 +0000
-Message-ID: <283880.merged.1706504487@nixpkgs.nixlore.dev>
-In-Reply-To: <283880@nixpkgs.nixlore.dev>
-References: <283880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp_202401: init at 20240116.0
+Date: Mon, 29 Jan 2024 05:45:50 +0000
+Message-ID: <283956.merged.1706507150@nixpkgs.nixlore.dev>
+In-Reply-To: <283956@nixpkgs.nixlore.dev>
+References: <283956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283880
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283956
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3be0f4c18aae0e174fe57160029060642d12a107.
+Merged into master as a56885d1cfca61b8b18e6aec15a11980c1cdfac0.

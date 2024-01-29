@@ -1,59 +1,27 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sway-contrib.grimshot: add licence to it
-Date: Mon, 29 Jan 2024 07:12:31 +0000
-Message-ID: <284709.patch.da8f66f46c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <284709@nixpkgs.nixlore.dev>
-References: <284709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smile: init at 2.9.0
+Date: Mon, 29 Jan 2024 07:12:44 +0000
+Message-ID: <284708.rc1469158052@nixpkgs.nixlore.dev>
+In-Reply-To: <284708.patch.478609bbfc3b@nixpkgs.nixlore.dev>
+References: <284708@nixpkgs.nixlore.dev> <284708.patch.478609bbfc3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284709/commits/da8f66f46c4f60fad3b054c5c80cec98692ab8fa
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284708#discussion_r1469158052
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sway-contrib/default.nix | 6 +++---
- pkgs/development/lua-modules/lib.nix            | 1 +
- 2 files changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "An emoji picker for linux, with custom tags support and localization";
+> +    homepage = "https://github.com/mijorus/smile";
+> +    license = licenses.gpl3Plus;
+> +    mainProgram = "smile";
+> +    maintainers = with maintainers; [ ];
 
-diff --git a/pkgs/applications/misc/sway-contrib/default.nix b/pkgs/applications/misc/sway-contrib/default.nix
-index df5ad07b1c5a..07469cbb4d6e 100644
---- a/pkgs/applications/misc/sway-contrib/default.nix
-+++ b/pkgs/applications/misc/sway-contrib/default.nix
-@@ -31,7 +31,7 @@ let
- in
- {
- 
--grimshot = stdenv.mkDerivation rec {
-+grimshot = stdenv.mkDerivation (finalAttrs: {
-   inherit version src;
- 
-   pname = "grimshot";
-@@ -70,12 +70,12 @@ grimshot = stdenv.mkDerivation rec {
-     fi
-   '';
- 
--  meta = with lib; {
-+  meta = with lib; meta // {
-     description = "A helper for screenshots within sway";
-     maintainers = with maintainers; [ evils ];
-     mainProgram = "grimshot";
-   };
--};
-+});
- 
- 
- inactive-windows-transparency = python3Packages.buildPythonApplication rec {
-diff --git a/pkgs/development/lua-modules/lib.nix b/pkgs/development/lua-modules/lib.nix
-index 189e3464e81a..936fb28f28d0 100644
---- a/pkgs/development/lua-modules/lib.nix
-+++ b/pkgs/development/lua-modules/lib.nix
-@@ -114,6 +114,7 @@ rec {
-       zipAttrsWithLast = lib.attrsets.zipAttrsWith (name: lib.lists.last);
- 
-       # example externalDeps': [ { name = "CRYPTO"; dep = pkgs.openssl; } ]
-+      # TODO rework
-       externalDeps' = lib.filter (dep: !lib.isDerivation dep) externalDeps;
- 
-       externalDepsDirs = map
+@koppor?

@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump peter-evans/create-or-update-comment from 3.1.0 to 4.0.0
-Date: Mon, 29 Jan 2024 14:05:21 +0000
-Message-ID: <284755.merged.1706537121@nixpkgs.nixlore.dev>
-In-Reply-To: <284755@nixpkgs.nixlore.dev>
-References: <284755@nixpkgs.nixlore.dev>
+Subject: Re: fd -x "smth {}": Command not found
+Date: Mon, 29 Jan 2024 14:06:42 +0000
+Message-ID: <284764.c1914765519@nixpkgs.nixlore.dev>
+In-Reply-To: <284764@nixpkgs.nixlore.dev>
+References: <284764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284755
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284764#issuecomment-1914765519
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e28e15cd2310f3484e426c7b765bc4cd8e4e7a92.
+remove the quotes around the command
+https://www.mankier.com/1/fd

@@ -1,15 +1,27 @@
-From: "HexSleeves" <HexSleeves@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manix: 0.7.1 -> 0.8.0
-Date: Mon, 29 Jan 2024 13:37:37 +0000
-Message-ID: <280617.c1914712861@nixpkgs.nixlore.dev>
-In-Reply-To: <280617@nixpkgs.nixlore.dev>
-References: <280617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cook-cli: init at 0.7.1
+Date: Mon, 29 Jan 2024 16:39:19 +0000
+Message-ID: <280610.rc1469875054@nixpkgs.nixlore.dev>
+In-Reply-To: <280610.rc1469498322@nixpkgs.nixlore.dev>
+References: <280610@nixpkgs.nixlore.dev> <280610.rc1469498322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280617#issuecomment-1914712861
-X-GitHub-Login: HexSleeves
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280610#discussion_r1469875054
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bryango looks good. I'm not able to push this through since it's @IogaMaster pr. I'll let them review and push through
+> diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config openssl ];
+> +
+> +  buildInputs = [
+> +    openssl
+> +  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
+> +
+> +  postPatch = ''
+> +    cp -r ${passthru.ui}/* "ui/public"
+
+Yeah this makes sense. I had to do `rm -rf "ui/public"` before making the symbolic link.

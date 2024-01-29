@@ -1,52 +1,51 @@
-From: "panda2134" <me@panda2134.site>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.*: fix remote development server
-Date: Mon, 29 Jan 2024 23:02:56 +0000
-Message-ID: <284857.patch.778c94c57f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <284857@nixpkgs.nixlore.dev>
-References: <284857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-kasa: 0.6.1 -> 0.6.2
+Date: Mon, 29 Jan 2024 23:10:30 +0000
+Message-ID: <284858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857/commits/778c94c57f7a4a003d5fd916842622463a017a95
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284858
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/153335#issuecomment-1859223732 for details
----
- .../patches/jetbrains-remote-dev.patch        | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+Diff: https://github.com/python-kasa/python-kasa/compare/refs/tags/0.6.1...0.6.2
 
-diff --git a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
-index 7a1a66bf062f..4ec7810a38cd 100644
---- a/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
-+++ b/pkgs/applications/editors/jetbrains/patches/jetbrains-remote-dev.patch
-@@ -1,17 +1,20 @@
- --- a/plugins/remote-dev-server/bin/launcher.sh
- +++ b/plugins/remote-dev-server/bin/launcher.sh
--@@ -366,6 +366,8 @@
-+@@ -322,7 +322,7 @@ fi
-+ # ---------------------------------------------------------------------
-+ # Configure fonts and fontconfig
-+ # ---------------------------------------------------------------------
-+-if [ $IS_DARWIN -ne 1 ]; then
-++if false; then
-+   FONTS_CONFIGURATION_BASE_PATH="$REMOTE_DEV_SERVER_DIR/selfcontained/fontconfig"
-+   if [ ! -d "$FONTS_CONFIGURATION_BASE_PATH" ]; then
-+     echo "ERROR! Unable to locate font configuration source directory in self-contained distribution: '$FONTS_CONFIGURATION_BASE_PATH'." 1>&2
-+@@ -371,6 +371,8 @@ else
-    REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=1
-  fi
--
-+ 
- +REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS=0
- +
-  if [ $REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS -eq 1 ]; then
-    SELFCONTAINED_LIBS="$REMOTE_DEV_SERVER_DIR/selfcontained/lib"
-    if [ ! -d "$SELFCONTAINED_LIBS" ]; then
--@@ -596,3 +598,5 @@
--     "$LAUNCHER" "$STARTER_COMMAND" "$PROJECT_PATH" "$@"
--     ;;
-- esac
--+
--+unset REMOTE_DEV_SERVER_USE_SELF_CONTAINED_LIBS
+Changelog: https://github.com/python-kasa/python-kasa/blob/0.6.2/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284858
+base-commit: 1d68d6da8617af503b0b3484ece87ae7216714bf

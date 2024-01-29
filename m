@@ -1,20 +1,23 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "jooooscha" <jooooscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oam-tools: init at 0.1.2, easyeasm: init at 1.0.6
-Date: Mon, 29 Jan 2024 11:29:26 +0000
-Message-ID: <284560.c1914500570@nixpkgs.nixlore.dev>
-In-Reply-To: <284560@nixpkgs.nixlore.dev>
-References: <284560@nixpkgs.nixlore.dev>
+Subject: Build failure: veracrypt on hydra
+Date: Mon, 29 Jan 2024 11:32:10 +0000
+Message-ID: <284751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284560#issuecomment-1914500570
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284751
+X-GitHub-Login: jooooscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284560` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I am not exactly sure if this belongs here, so please excuse me if this is not the right place.
+That being said, I noticed that the last `veracrypt` build in hydra was last build 2021: https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.veracrypt.x86_64-linux
 
-  2 packages built:
+Am not deep enough in to nixpkgs to know what exactly is causing this, nor do I know to fix this. But it seems to me that this is a bug and not as intended?
 
-- easyeasm
-- oam-tools
+Please correct me if I am wrong.
+
+Thanks for taking your time to look at this ❤️
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284751

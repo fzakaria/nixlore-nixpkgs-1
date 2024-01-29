@@ -1,55 +1,90 @@
-From: "Airradda" <git@airradda.com>
+From: "D3vil0p3r" <crazysnob@live.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] vesktop: add text-to-speech
-Date: Mon, 29 Jan 2024 21:28:04 +0000
-Message-ID: <284842.patch.ad0bacf62710@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] bulk_extractor: init at 2.0.6
+Date: Mon, 29 Jan 2024 21:28:05 +0000
+Message-ID: <284842.patch.30315d41814d@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/ad0bacf627106fe08900ef0e8e28c0685f2d8ac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/30315d41814df417c97c9ed5907371eac5421a41
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3eb1022a976d569e73144bf1f9b6940d22bd2b0a)
----
- pkgs/by-name/ve/vesktop/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+To be checked in https://github.com/NixOS/nixpkgs/issues/81418
 
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 773928d4186c..afc58f1917f1 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -17,6 +17,8 @@
- , moreutils
- , cacert
- , nodePackages
-+, speechd
-+, withTTS ? true
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vesktop";
-@@ -116,12 +118,12 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase =
-     let
-       # this is mainly required for venmic
--      libPath = lib.makeLibraryPath [
-+      libPath = lib.makeLibraryPath ([
-         libpulseaudio
-         libnotify
-         pipewire
-         gcc13Stdenv.cc.cc.lib
--      ];
-+      ] ++ lib.optional withTTS speechd);
-     in
-     ''
-       runHook preInstall
-@@ -139,6 +141,7 @@ stdenv.mkDerivation (finalAttrs: {
-       makeWrapper ${electron}/bin/electron $out/bin/vencorddesktop \
-         --prefix LD_LIBRARY_PATH : ${libPath} \
-         --add-flags $out/opt/Vesktop/resources/app.asar \
-+        ${lib.optionalString withTTS "--add-flags \"--enable-speech-dispatcher\""} \
-         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
- 
-       runHook postInstall
+(cherry picked from commit 01d482f26acd2cad1974d6f52115929da226fdae)
+---
+ pkgs/by-name/bu/bulk_extractor/package.nix | 62 ++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/bu/bulk_extractor/package.nix
+
+diff --git a/pkgs/by-name/bu/bulk_extractor/package.nix b/pkgs/by-name/bu/bulk_extractor/package.nix
+new file mode 100644
+index 000000000000..d15f4eaeedb1
+--- /dev/null
++++ b/pkgs/by-name/bu/bulk_extractor/package.nix
+@@ -0,0 +1,62 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, exiv2
++, flex
++, libewf
++, libxml2
++, openssl
++, tre
++, zlib
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "bulk_extractor";
++  version = "2.0.6";
++
++  src = fetchFromGitHub {
++    owner = "simsong";
++    repo = "bulk_extractor";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-LNdRN4pEA0rVEyKiBKGJgTKA4veVvsuP3ufiolHTk/s=";
++    fetchSubmodules = true;
++  };
++
++  enableParallelBuilding = true;
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [
++    exiv2
++    flex
++    libewf
++    libxml2
++    openssl
++    tre
++    zlib
++  ];
++
++  meta = with lib; {
++    description = "A digital forensics tool for extracting information from file systems";
++    longDescription = ''
++      bulk_extractor is a C++ program that scans a disk image, a file, or a
++      directory of files and extracts useful information without parsing
++      the file system or file system structures. The results are stored in
++      feature files that can be easily inspected, parsed, or processed with
++      automated tools.
++    '';
++    mainProgram = "bulk_extractor";
++    homepage = "https://github.com/simsong/bulk_extractor";
++    downloadPage = "http://downloads.digitalcorpora.org/downloads/bulk_extractor/";
++    changelog = "https://github.com/simsong/bulk_extractor/blob/${finalAttrs.src.rev}/ChangeLog";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = with platforms; unix ++ windows;
++    license = with licenses; [
++      mit
++      cpl10
++      gpl3Only
++      lgpl21Only
++      lgpl3Only
++      licenses.openssl
++    ];
++  };
++})

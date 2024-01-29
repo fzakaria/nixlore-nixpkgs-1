@@ -1,27 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nist-feed: init at 0-unstable-2024-01-20
-Date: Mon, 29 Jan 2024 20:07:25 +0000
-Message-ID: <284812.rc1470143440@nixpkgs.nixlore.dev>
-In-Reply-To: <284812.rc1470108017@nixpkgs.nixlore.dev>
-References: <284812@nixpkgs.nixlore.dev> <284812.rc1470108017@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Mon, 29 Jan 2024 20:08:27 +0000
+Message-ID: <284736.c1915474216@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812#discussion_r1470143440
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1915474216
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nist-feed/package.nix b/pkgs/by-name/ni/nist-feed/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +      --replace "/usr/local/bin/nist-feed" $out/bin/nist-feed
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 nist-feed -D $out/bin/nist-feed
-> +    wrapProgram "$out/bin/nist-feed" \
-> +      --prefix PATH : "$out/bin:${lib.makeBinPath [ jq killall libnotify ]}"
+> Seems healthy?
 
-I suppose that would be for `cp`, `mv`, `rm`, etc. I think coreutils is pretty much guaranteed (although I might be wrong), so maybe we could try removing `busybox`.
+Yeah, seems health *to me*. More importantly, I guess, it looks like my own, that is working fine with mathematica.
+
+I wonder if it is a Qt issue, actually. However, I tried removing any Qt settings from my system configuration plus unsetting any Qt env variable and mathematica is still working fine...

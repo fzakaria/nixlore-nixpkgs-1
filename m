@@ -1,17 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradio3_{9,8}: fix build
-Date: Mon, 29 Jan 2024 09:46:41 +0000
-Message-ID: <284481.c1914324524@nixpkgs.nixlore.dev>
-In-Reply-To: <284481@nixpkgs.nixlore.dev>
-References: <284481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemenu: 0.6.16 -> 0.6.17
+Date: Mon, 29 Jan 2024 09:48:07 +0000
+Message-ID: <284441.r1848244081@nixpkgs.nixlore.dev>
+In-Reply-To: <284441@nixpkgs.nixlore.dev>
+References: <284441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284481#issuecomment-1914324524
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284441#pullrequestreview-1848244081
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On a different topic, I'm investigating locally if upstream issue [gnuradio/gnuradio#3801](https://github.com/gnuradio/gnuradio/issues/3801) is indeed fixed.
+Approved.
 
-Not fixed...
+Works for me on x86-64.
+
+Reviewed-by: Schweber <Schweber@users.noreply.github.com>

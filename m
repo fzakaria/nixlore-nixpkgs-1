@@ -1,27 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Mon, 29 Jan 2024 12:59:54 +0000
-Message-ID: <283768.rc1469559243@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 13:00:18 +0000
+Message-ID: <283768.rc1469559681@nixpkgs.nixlore.dev>
+In-Reply-To: <283768@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1469559243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1469559681
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-> @@ -1,34 +1,69 @@
-> [...]
-> +  NETCLIENT_INIT_TYPE = if lib.meta.availableOn stdenv.hostPlatform systemd then "systemd" else "";
-> +
-> +  postInstall = ''
-> +    wrapperArgs=()
-> +    for var in "''${!NETCLIENT_@}" ; do
-> +      test -n "''${!var}" || continue
-> +      wrapperArgs+=( --set "$var" "''${!var}" )
-> +    done
+> diff --git a/pkgs/by-name/ne/netmaker-pro/package.nix b/pkgs/by-name/ne/netmaker-pro/package.nix
+> @@ -0,0 +1 @@
+> +{ callPackage }: callPackage ../netmaker/package.nix { isPro = true; }
 
-We should do this in nix code since the two variables are already in nix code.
+This should be in all-packages.nix

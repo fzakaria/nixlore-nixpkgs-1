@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddcci-plasmoid: init at 0.1.10
-Date: Mon, 29 Jan 2024 11:30:40 +0000
-Message-ID: <283006.c1914502609@nixpkgs.nixlore.dev>
-In-Reply-To: <283006@nixpkgs.nixlore.dev>
-References: <283006@nixpkgs.nixlore.dev>
+Subject: Re: budgie should be independent of cinnamon
+Date: Mon, 29 Jan 2024 11:45:07 +0000
+Message-ID: <282584.c1914525502@nixpkgs.nixlore.dev>
+In-Reply-To: <282584@nixpkgs.nixlore.dev>
+References: <282584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283006#issuecomment-1914502609
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282584#issuecomment-1914525502
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we really need this? You can override powerdevil to handle DDC/CI, or use the kernel module.
+Also would probably be better to replace the path with
+ `"${pkgs.cinnamon.cinnamon-gsettings-overrides}/share/gsettings-schemas/nixos-gsettings-overrides/glib-2.0/schemas"` to prevent future breakage

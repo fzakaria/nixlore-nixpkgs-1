@@ -1,38 +1,43 @@
 From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] composefs: 1.0.2 -> 1.0.3
-Date: Mon, 29 Jan 2024 16:07:59 +0000
-Message-ID: <284793.patch.0672c66c6a64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] composefs: inherit nixosTests
+Date: Mon, 29 Jan 2024 16:08:00 +0000
+Message-ID: <284793.patch.542b6bf2e82b@nixpkgs.nixlore.dev>
 In-Reply-To: <284793@nixpkgs.nixlore.dev>
 References: <284793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284793/commits/0672c66c6a64d83127852fbd49265a203ce364e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284793/commits/542b6bf2e82bf5468572af3cc112ac7a462a8950
 X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/composefs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/composefs/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/composefs/package.nix b/pkgs/by-name/co/composefs/package.nix
-index eec9ef0de853..d83acd06e24b 100644
+index d83acd06e24b..6d0b6b9319b9 100644
 --- a/pkgs/by-name/co/composefs/package.nix
 +++ b/pkgs/by-name/co/composefs/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "composefs";
--  version = "1.0.2";
-+  version = "1.0.3";
+@@ -16,6 +16,7 @@
+ , fsverity-utils
+ , nix-update-script
+ , testers
++, nixosTests
  
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "composefs";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ViZkmuLFV5DN1nqWKGl+yaqhYUEOztZ1zGpxjr1U/dw=";
-+    hash = "sha256-YmredtZZKMjzJW/kxiTUmdgO/1iPIKzJsuJz8DeEdGM=";
+ , fuseSupport ? lib.meta.availableOn stdenv.hostPlatform fuse3
+ , enableValgrindCheck ? false
+@@ -69,7 +70,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+-    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    tests = {
++      # Broken on aarch64 unrelated to this package: https://github.com/NixOS/nixpkgs/issues/291398
++      inherit (nixosTests) activation-etc-overlay-immutable activation-etc-overlay-mutable;
++      pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    };
    };
  
-   strictDeps = true;
+   meta = {

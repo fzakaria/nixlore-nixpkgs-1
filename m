@@ -1,48 +1,93 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smile: init at 2.9.0
-Date: Mon, 29 Jan 2024 07:12:29 +0000
-Message-ID: <284708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smile: init at 2.9.0
+Date: Mon, 29 Jan 2024 07:12:30 +0000
+Message-ID: <284708.patch.478609bbfc3b@nixpkgs.nixlore.dev>
+In-Reply-To: <284708@nixpkgs.nixlore.dev>
+References: <284708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284708/commits/478609bbfc3b4158ed65b0234371ed05d740904b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/282819
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sm/smile/package.nix | 68 +++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smile/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284708
-base-commit: c3b53b6103a7c0a04b72aeb88fd9e70547007ef8
+diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
+new file mode 100644
+index 000000000000..1c95965fde22
+--- /dev/null
++++ b/pkgs/by-name/sm/smile/package.nix
+@@ -0,0 +1,68 @@
++{ lib
++, python3
++, fetchFromGitHub
++, desktop-file-utils
++, glib
++, gobject-introspection
++, gtk4
++, meson
++, ninja
++, wrapGAppsHook4
++, libadwaita
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "smile";
++  version = "2.9.0";
++  format = "other";
++
++  src = fetchFromGitHub {
++    owner = "mijorus";
++    repo = "smile";
++    rev = version;
++    hash = "sha256-tXbRel+rtaE2zPO8NOc4X+Ktk4PdRHBMtpsGLbvuHZk=";
++  };
++
++  postPatch = ''
++    patchShebangs build-aux/meson/postinstall.py
++
++    substituteInPlace build-aux/meson/postinstall.py \
++      --replace-fail gtk-update-icon-cache gtk4-update-icon-cache
++  '';
++
++  nativeBuildInputs = [
++    desktop-file-utils # for update-desktop-database
++    glib # for glib-compile-resources
++    gobject-introspection
++    gtk4 # for gtk4-update-icon-cache
++    meson
++    ninja
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    dbus-python
++    manimpango
++    pygobject3
++  ];
++
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
++  meta = {
++    changelog = "https://smile.mijorus.it/changelog";
++    description = "An emoji picker for linux, with custom tags support and localization";
++    downloadPage = "https://github.com/mijorus/smile";
++    homepage = "https://mijorus.it/projects/smile/";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "smile";
++    maintainers = with lib.maintainers; [ koppor ];
++  };
++}

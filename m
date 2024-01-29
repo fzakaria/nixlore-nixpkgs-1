@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradio3_{9,8}: fix build
-Date: Mon, 29 Jan 2024 20:40:00 +0000
-Message-ID: <284481.c1915524276@nixpkgs.nixlore.dev>
-In-Reply-To: <284481@nixpkgs.nixlore.dev>
-References: <284481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autopep8: add meta.mainProgram
+Date: Mon, 29 Jan 2024 20:58:13 +0000
+Message-ID: <284328.merged.1706561893@nixpkgs.nixlore.dev>
+In-Reply-To: <284328@nixpkgs.nixlore.dev>
+References: <284328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284481#issuecomment-1915524276
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284328
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh actually this `pkgs/by-name` check failure should be fixed now that I merged https://github.com/NixOS/nixpkgs/pull/284765. So the next time you push to this PR, `pkgs/by-name` CI should turn green
+Merged into master as 08cdbf1b4644b570c9ac6a3989e8db74a7ebd75d.

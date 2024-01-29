@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] shellhub-agent: 0.13.6 -> 0.14.2
-Date: Mon, 29 Jan 2024 11:52:56 +0000
-Message-ID: <284424.r1848492031@nixpkgs.nixlore.dev>
-In-Reply-To: <284424@nixpkgs.nixlore.dev>
-References: <284424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.riot: 0.0.5 -> 0.0.7
+Date: Mon, 29 Jan 2024 12:07:40 +0000
+Message-ID: <284417.merged.1706530060@nixpkgs.nixlore.dev>
+In-Reply-To: <284417@nixpkgs.nixlore.dev>
+References: <284417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284424#pullrequestreview-1848492031
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284417
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as ec79a038c4d4077261cc9fcdb07d3bcdeef59670.

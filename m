@@ -1,82 +1,71 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.cryptolyzer: refactor
+Subject: [PATCH 1/6] python311Packages.pynndescent: fix build
 Date: Mon, 29 Jan 2024 18:58:06 +0000
-Message-ID: <284820.patch.43419d317f82@nixpkgs.nixlore.dev>
-In-Reply-To: <284820@nixpkgs.nixlore.dev>
-References: <284820@nixpkgs.nixlore.dev>
+Message-ID: <284821.patch.11f47cd86f77@nixpkgs.nixlore.dev>
+In-Reply-To: <284821@nixpkgs.nixlore.dev>
+References: <284821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284820/commits/43419d317f82eb0bfbbaec6121dd4469becd5a12
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284821/commits/11f47cd86f77572d8a1d60445797e7409df6c265
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cryptolyzer/default.nix    | 31 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 5 deletions(-)
+ .../python-modules/pynndescent/default.nix    | 21 ++++---------------
+ 1 file changed, 4 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cryptolyzer/default.nix b/pkgs/development/python-modules/cryptolyzer/default.nix
-index 27c5150f3715..93f680a6238d 100644
---- a/pkgs/development/python-modules/cryptolyzer/default.nix
-+++ b/pkgs/development/python-modules/cryptolyzer/default.nix
-@@ -1,19 +1,25 @@
- { lib
- , attrs
-+, beautifulsoup4
- , buildPythonPackage
- , certvalidator
-+, colorama
- , cryptoparser
-+, dnspython
- , fetchPypi
-+, pathlib2
-+, pyfakefs
-+, python-dateutil
- , pythonOlder
- , requests
--, six
+diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
+index 9817ba9935d9..beb9da6bd327 100644
+--- a/pkgs/development/python-modules/pynndescent/default.nix
++++ b/pkgs/development/python-modules/pynndescent/default.nix
+@@ -8,6 +8,7 @@
+ , numba
+ , scikit-learn
+ , scipy
 +, setuptools
- , urllib3
+ , pytestCheckHook
+ , pythonOlder
  }:
- 
+@@ -15,7 +16,7 @@
  buildPythonPackage rec {
-   pname = "cryptolyzer";
-   version = "0.12.1";
+   pname = "pynndescent";
+   version = "0.5.11";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
-@@ -23,13 +29,28 @@ buildPythonPackage rec {
-     hash = "sha256-1Ec57A5lCjy9FsA3vDmCyfOeHZaQz01FNiKyNV3eJfc=";
+@@ -24,12 +25,8 @@ buildPythonPackage rec {
+     hash = "sha256-b0TO2dWp2iyH2bL/8wu1MIVAwGV2BeTVzeftMnW7rVA=";
    };
  
-+  postPatch = ''
-+    substituteInPlace requirements.txt  \
-+      --replace-warn "attrs>=20.3.0,<22.0.1" "attrs>=20.3.0" \
-+      --replace-warn "bs4" "beautifulsoup4"
-+  '';
-+
+-  patches = [
+-    # https://github.com/lmcinnes/pynndescent/pull/224
+-    (fetchpatch {
+-      url = "https://github.com/lmcinnes/pynndescent/commit/86e0d716a3a4d5f4e6a0a3c2952f6fe339524e96.patch";
+-      hash = "sha256-dfnT5P9Qsn/nSAr4Ysqo/olbLLfoZXvBRz33yzhN3J4=";
+-    })
 +  nativeBuildInputs = [
 +    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
--    certvalidator
-     attrs
--    six
--    urllib3
-+    beautifulsoup4
-+    certvalidator
-+    colorama
-     cryptoparser
-+    dnspython
-+    pathlib2
-+    pyfakefs
-+    python-dateutil
-     requests
-+    urllib3
    ];
  
-   # Tests require networking
+   propagatedBuildInputs = [
+@@ -46,16 +43,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests = [
+-    # numpy.core._exceptions._UFuncNoLoopError
+-    "test_sparse_nn_descent_query_accuracy_angular"
+-    "test_nn_descent_query_accuracy_angular"
+-    "test_alternative_distances"
+-    # scipy: ValueError: Unknown Distance Metric: wminkowski
+-    # https://github.com/scikit-learn/scikit-learn/pull/21741
+-    "test_weighted_minkowski"
+-  ];
+-
+   pythonImportsCheck = [
+     "pynndescent"
+   ];

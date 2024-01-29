@@ -1,91 +1,118 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.safety-schemas: init at 0.0.2
-Date: Mon, 29 Jan 2024 06:35:06 +0000
-Message-ID: <284703.patch.9771361a3248@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.safety: 2.3.5 -> 3.0.1
+Date: Mon, 29 Jan 2024 06:35:07 +0000
+Message-ID: <284703.patch.056504729d0a@nixpkgs.nixlore.dev>
 In-Reply-To: <284703@nixpkgs.nixlore.dev>
 References: <284703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284703/commits/9771361a3248d5a424457f0c5c4e63ba4f5e7689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284703/commits/056504729d0ab9335b3c1842158938433b510c67
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/pyupio/safety/blob/3.0.1/CHANGELOG.md
 ---
- .../python-modules/safety-schemas/default.nix | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/safety-schemas/default.nix
+ .../python-modules/safety/default.nix         | 45 ++++++++++++++-----
+ 1 file changed, 35 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/safety-schemas/default.nix b/pkgs/development/python-modules/safety-schemas/default.nix
-new file mode 100644
-index 000000000000..0f9724e95f65
---- /dev/null
-+++ b/pkgs/development/python-modules/safety-schemas/default.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, hatchling
-+, pythonRelaxDepsHook
-+, dparse
-+, packaging
+diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
+index bb367629b5a3..dee37f85eeb4 100644
+--- a/pkgs/development/python-modules/safety/default.nix
++++ b/pkgs/development/python-modules/safety/default.nix
+@@ -5,33 +5,46 @@
+ , pythonRelaxDepsHook
+ , setuptools
+ , click
++, urllib3
+ , requests
+ , packaging
+ , dparse
+ , ruamel-yaml
++, jinja2
++, marshmallow
++, authlib
++, jwt
++, rich
++, typer
 +, pydantic
-+, ruamel-yaml
++, safety-schemas
 +, typing-extensions
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "safety-schemas";
-+  version = "0.0.2";
+ , pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "safety";
+-  version = "2.3.5";
++  version = "3.0.1";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+-  format = "pyproject";
 +  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "safety_schemas";
-+    inherit version;
-+    hash = "sha256-fRsEDsBkgPBc/2tF6nqT4JyJQt+GT7DQHd62fDI8+ow=";
-+  };
-+
-+  nativeBuildInputs = [
-+    hatchling
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-pgwR+JUvQSy7Fl1wyx9nOjtDorqak84R+X5qTeg0qjo=";
++    hash = "sha256-HyAA8DZS86C/xn+P0emLxXI8y3bhXLG91oVFw9gD3wE=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace safety/safety.py \
+-      --replace "telemetry=True" "telemetry=False"
++      --replace-fail "telemetry=True" "telemetry=False"
+     substituteInPlace safety/util.py \
+-      --replace "telemetry=True" "telemetry=False"
++      --replace-fail "telemetry = True" "telemetry = False"
+     substituteInPlace safety/cli.py \
+-      --replace "telemetry', default=True" "telemetry', default=False"
++      --replace-fail "disable-optional-telemetry', default=False" \
++                     "disable-optional-telemetry', default=True"
++    substituteInPlace safety/scan/finder/handlers.py \
++      --replace-fail "telemetry=True" "telemetry=False"
+   '';
+ 
+   nativeBuildInputs = [
+@@ -41,15 +54,28 @@ buildPythonPackage rec {
+ 
+   pythonRelaxDeps = [
+     "packaging"
 +    "dparse"
-+  ];
-+
-+  propagatedBuildInputs = [
-+    dparse
-+    packaging
++    "authlib"
++    "pydantic"
+   ];
+ 
+   propagatedBuildInputs = [
+     setuptools
+     click
++    urllib3
+     requests
+     packaging
+     dparse
+     ruamel-yaml
++    jinja2
++    marshmallow
++    authlib
++    jwt
++    rich
++    typer
 +    pydantic
-+    ruamel-yaml
++    safety-schemas
 +    typing-extensions
-+  ];
-+
-+  pythonImportsCheck = [ "safety_schemas" ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Schemas for Safety CLI";
-+    homepage = "https://pypi.org/project/safety-schemas/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b90813500e44..1fa3cb17cd59 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13166,6 +13166,8 @@ self: super: with self; {
+   ];
  
-   safety = callPackage ../development/python-modules/safety { };
+   nativeCheckInputs = [
+@@ -61,9 +87,8 @@ buildPythonPackage rec {
+     "test_announcements_if_is_not_tty"
+     "test_check_live"
+     "test_check_live_cached"
+-    "test_check_vulnerabilities"
+-    "test_license"
+-    "test_chained_review"
++    "test_get_packages_licenses_without_api_key"
++    "test_validate_with_policy_file_using_invalid_keyword"
+   ];
  
-+  safety-schemas = callPackage ../development/python-modules/safety-schemas { };
-+
-   sagemaker = callPackage ../development/python-modules/sagemaker { };
- 
-   salmon-mail = callPackage ../development/python-modules/salmon-mail { };
+   preCheck = ''

@@ -1,21 +1,31 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/regreet: use proper user in tmpfiles
-Date: Mon, 29 Jan 2024 12:54:48 +0000
-Message-ID: <284722.c1914640435@nixpkgs.nixlore.dev>
-In-Reply-To: <284722@nixpkgs.nixlore.dev>
-References: <284722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.gitlike-commands: 0.2.1 -> 0.3.0
+Date: Mon, 29 Jan 2024 12:59:49 +0000
+Message-ID: <284757.c1914648848@nixpkgs.nixlore.dev>
+In-Reply-To: <284757@nixpkgs.nixlore.dev>
+References: <284757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284722#issuecomment-1914640435
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284757#issuecomment-1914648848
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks! with this it seems to get further:
+Result of `nixpkgs-review pr 284757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> panicked at /build/regreet-0.1.1-vendor.tar.gz/reln4/src/lib.rs:110:17:
-> called `Result::unwrap()` on an `Err` value: BoolError {mesage: Failed to initialize GTK", filename: "/build/regreet-0.1.1-vendor.tar.gz/gtk4/src/rt.rs", function: "gtk4::rt", line: 153 }
+  6 packages marked as broken and skipped:
 
-i believe this means the PR is an improvement and should be merged, tho i'm not sure if this new issue belongs over here or at the upstream.
-if this version works for someone else i'd be curious to copy their setup to narrow down my issue.
+- ha-mqtt-discoverable-cli
+- ha-mqtt-discoverable-cli.dist
+- python311Packages.ha-mqtt-discoverable
+- python311Packages.ha-mqtt-discoverable.dist
+- python312Packages.ha-mqtt-discoverable
+- python312Packages.ha-mqtt-discoverable.dist
+
+  4 packages built:
+
+- python311Packages.gitlike-commands
+- python311Packages.gitlike-commands.dist
+- python312Packages.gitlike-commands
+- python312Packages.gitlike-commands.dist

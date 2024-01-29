@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 0.6.7 -> 0.6.9
-Date: Mon, 29 Jan 2024 04:35:14 +0000
-Message-ID: <283455.c1913945866@nixpkgs.nixlore.dev>
-In-Reply-To: <283455@nixpkgs.nixlore.dev>
-References: <283455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild: Handle too-long tmpdir paths on macOS
+Date: Mon, 29 Jan 2024 05:30:26 +0000
+Message-ID: <283406.c1913990495@nixpkgs.nixlore.dev>
+In-Reply-To: <283406@nixpkgs.nixlore.dev>
+References: <283406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283455#issuecomment-1913945866
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283406#issuecomment-1913990495
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in https://github.com/NixOS/nixpkgs/pull/284685
+@ofborg test nixos-rebuild-target-host

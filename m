@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brlcad: 7.34.2 -> 7.38.2
-Date: Mon, 29 Jan 2024 15:38:09 +0000
-Message-ID: <279705.rc1469781530@nixpkgs.nixlore.dev>
-In-Reply-To: <279705.rc1469763130@nixpkgs.nixlore.dev>
-References: <279705@nixpkgs.nixlore.dev> <279705.rc1469763130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
+Date: Mon, 29 Jan 2024 15:49:26 +0000
+Message-ID: <279716.rc1469800254@nixpkgs.nixlore.dev>
+In-Reply-To: <279716.patch.23fc6ca6acd5@nixpkgs.nixlore.dev>
+References: <279716@nixpkgs.nixlore.dev> <279716.patch.23fc6ca6acd5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279705#discussion_r1469781530
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#discussion_r1469800254
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/brlcad/default.nix b/pkgs/applications/graphics/brlcad/default.nix
-> @@ -11,17 +12,18 @@
-> [...]
->      rev = "refs/tags/rel-${lib.replaceStrings [ "." ] [ "-" ] version}";
-> -    hash = "sha256-oafu255xElEIk8p4yvNyR2maykUfxQui/L5MkicA+JA=";
-> +    hash = "sha256-Q6+PewMuEqsysq2/gS1VoMJfTBU7U/4tDm0XgNch/pI=";
->    };
->  
->    nativeBuildInputs = [
->      cmake
-> +    patchelf  # TODO remove
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,6 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> +      qbittorrent-nox = 327;
 
-Removed
+This shouldn't be done anymore, you should use (in order of preference):
+
+* systemd's `DynamicUser` (potentially with `User` if you need a named user)
+* `users.users.<name>`.
+
+Given the usual approach for HTPC/seedbox services, using `users.users` is probably the way to go.

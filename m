@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hatchling: 1.21.0 -> 1.21.1
-Date: Mon, 29 Jan 2024 04:39:25 +0000
-Message-ID: <284520.merged.1706503165@nixpkgs.nixlore.dev>
-In-Reply-To: <284520@nixpkgs.nixlore.dev>
-References: <284520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.4.1 -> 0.5.0
+Date: Mon, 29 Jan 2024 05:30:00 +0000
+Message-ID: <284139.c1913990134@nixpkgs.nixlore.dev>
+In-Reply-To: <284139@nixpkgs.nixlore.dev>
+References: <284139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284520
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284139#issuecomment-1913990134
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15f6c5b461333d3616aa5c0e2a76c25147565cc7.
+Thank you @GaetanLepage ☺️

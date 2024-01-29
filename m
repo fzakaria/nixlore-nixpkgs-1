@@ -1,29 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Mon, 29 Jan 2024 19:50:03 +0000
-Message-ID: <277661.rc1470123008@nixpkgs.nixlore.dev>
-In-Reply-To: <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev> <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 19:50:15 +0000
+Message-ID: <277661.rc1470123231@nixpkgs.nixlore.dev>
+In-Reply-To: <277661.rc1470103784@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev> <277661.rc1470103784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1470123008
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1470123231
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +      description = "Handheld Daemon";
+> +  pname = "handheld-daemon";
+> +  version = "1.1.0";
+> +  format = "pyproject";
 > +
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      restartIfChanged = true;
-> +
-> +      serviceConfig = {
-> +        ExecStart = "${ cfg.package }/bin/hhd --user ${ cfg.user }";
+> +  src = fetchFromGitHub {
+> +    owner = "hhd-dev";
+> +    repo = "hhd";
+> +    rev = "abe34c6841476f5b41afe30ee18ff3e510402d68";
 
-```suggestion
-        ExecStart = "${lib.getExe cfg.package} --user ${cfg.user}";
-```
+In general I prefer builds from GitHub; that way it's more obvious that the source is what you're building. Pypi tarballs are provided by the uploader, so can be quite different from the source on GitHub...

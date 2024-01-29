@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.aio-geojson-usgs-earthquakes: 0.2 -> 0.3, python311Packages.aio-geojson-nsw-rfs-incidents: 0.6 -> 0.7, python311Packages.aio-geojson-geonetnz-quakes: 0.15 -> 0.16
-Date: Mon, 29 Jan 2024 19:14:58 +0000
-Message-ID: <284728.merged.1706555698@nixpkgs.nixlore.dev>
-In-Reply-To: <284728@nixpkgs.nixlore.dev>
-References: <284728@nixpkgs.nixlore.dev>
+Subject: Re: Simplify the current, breaking, Keyd module & configs
+Date: Mon, 29 Jan 2024 19:15:46 +0000
+Message-ID: <284797.c1915394643@nixpkgs.nixlore.dev>
+In-Reply-To: <284797@nixpkgs.nixlore.dev>
+References: <284797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284797#issuecomment-1915394643
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf9e2b1bc0e19fa0991246ee7440ce6d97efe712.
+One more thing - we should probably make the socket dependent on the actual version (ref the comments) and stick it into `passthru' so we can reference it in the module rather than having it hardcoded twice.

@@ -1,19 +1,15 @@
-From: "mjm" <mjm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 3.92.23 -> 3.93.36
-Date: Mon, 29 Jan 2024 17:43:45 +0000
-Message-ID: <284767.r1849361437@nixpkgs.nixlore.dev>
-In-Reply-To: <284767@nixpkgs.nixlore.dev>
-References: <284767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armcord: makeWrapper -> makeBinaryWrapper
+Date: Mon, 29 Jan 2024 17:47:07 +0000
+Message-ID: <284803.merged.1706550427@nixpkgs.nixlore.dev>
+In-Reply-To: <284803@nixpkgs.nixlore.dev>
+References: <284803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284767#pullrequestreview-1849361437
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284803
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested, works for me.
-
-Reviewed-by: mjm <mjm@users.noreply.github.com>
+Merged into master as 1d2476c7d4680d6923d50e25e9729fbdbad541ce.

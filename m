@@ -1,40 +1,40 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] linux/hardened/patches/6.6: 6.6.12-hardened1 -> 6.6.13-hardened1
-Date: Mon, 29 Jan 2024 21:28:30 +0000
-Message-ID: <284842.patch.0ef491a4006e@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] matrix-sliding-sync: 0.99.14 -> 0.99.15
+Date: Mon, 29 Jan 2024 21:28:31 +0000
+Message-ID: <284842.patch.9f8a0927d9c3@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/0ef491a4006eec098aa8a2fd8135cef69ba20ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/9f8a0927d9c311403a7da26c7d82cba99ee8e704
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b160853ce70559268457a5c54c8fa064c264b270)
+https://github.com/matrix-org/sliding-sync/releases/tag/v0.99.15
+(cherry picked from commit 80b9bb0f366173837ba8db1c395d81a6983f52fd)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/matrix-synapse/sliding-sync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 6766c398b4da..918d8e8f16fb 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.6": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.6.12-hardened1.patch",
--            "sha256": "1avlbsf9z1q606wan1wkmgh7qwgzq7r8m2lk6glxhhv54chxv5k9",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.12-hardened1/linux-hardened-6.6.12-hardened1.patch"
-+            "name": "linux-hardened-6.6.13-hardened1.patch",
-+            "sha256": "108cpr6nidjha98g0x05vsqmdidjb9ikx4ggxjric76c5dsddg2l",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.6.13-hardened1/linux-hardened-6.6.13-hardened1.patch"
-         },
--        "sha256": "01a6czk6xz9syxvkb2yhbn3vypqy2mnjq7ni84x4nklw7n6frmqz",
--        "version": "6.6.12"
-+        "sha256": "1g60hblf4mywq3rivkqmz2n7a9arinxwh4g4n4x4xb8ysiyrxf48",
-+        "version": "6.6.13"
-     }
- }
+diff --git a/pkgs/servers/matrix-synapse/sliding-sync/default.nix b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+index a491be8e6eca..107f2c1abb8b 100644
+--- a/pkgs/servers/matrix-synapse/sliding-sync/default.nix
++++ b/pkgs/servers/matrix-synapse/sliding-sync/default.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "matrix-sliding-sync";
+-  version = "0.99.14";
++  version = "0.99.15";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "sliding-sync";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-C6osjpmz6cpqtzi2GEkLgNeXsF/Cfj9p1pPqYqxVg3Y=";
++    hash = "sha256-9JYR9fBxtv+3E+l+l26jryqEstnOUm657VsKsDRzD9g=";
+   };
+ 
+   vendorHash = "sha256-THjvc0TepIBFOTte7t63Dmadf3HMuZ9m0YzQMI5e5Pw=";

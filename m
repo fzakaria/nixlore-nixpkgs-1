@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pdm-backend: 2.1.7 -> 2.1.8
-Date: Mon, 29 Jan 2024 20:44:33 +0000
-Message-ID: <284657.merged.1706561073@nixpkgs.nixlore.dev>
-In-Reply-To: <284657@nixpkgs.nixlore.dev>
-References: <284657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xh: 0.20.1 -> 0.21.0
+Date: Mon, 29 Jan 2024 20:47:09 +0000
+Message-ID: <284687.merged.1706561229@nixpkgs.nixlore.dev>
+In-Reply-To: <284687@nixpkgs.nixlore.dev>
+References: <284687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284657
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284687
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fa5053a02d6810a037fc4e3c7fa8c32b9325ea5f.
+Merged into master as 7afa3f21a523c505a2f4178c17b9dcf0ae423a90.

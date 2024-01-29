@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
-Date: Mon, 29 Jan 2024 16:37:49 +0000
-Message-ID: <284724.merged.1706546269@nixpkgs.nixlore.dev>
-In-Reply-To: <284724@nixpkgs.nixlore.dev>
-References: <284724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] Linux kernels 2024-01-29
+Date: Mon, 29 Jan 2024 16:38:23 +0000
+Message-ID: <284801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284801
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bee5a980c13655d13b63c035d495608656c52a1a.
+Bot-based backport to `release-23.11`, triggered by a label in #284724.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284801
+base-commit: d05a0bc6af978b3b137f0f8251b1e6f2d3af91d3

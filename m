@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xh: 0.20.1 -> 0.21.0
-Date: Mon, 29 Jan 2024 04:40:03 +0000
-Message-ID: <284687.patch.c5d2f7033a34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xh: fix build on darwin
+Date: Mon, 29 Jan 2024 04:40:04 +0000
+Message-ID: <284687.patch.50390e918369@nixpkgs.nixlore.dev>
 In-Reply-To: <284687@nixpkgs.nixlore.dev>
 References: <284687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284687/commits/c5d2f7033a34ec2d476fd0ef950e4dfad9db462a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284687/commits/50390e918369d1715180035c117282a2a432540e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/xh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/xh/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix      | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/networking/xh/default.nix b/pkgs/tools/networking/xh/default.nix
-index 63ca778c6db4..770d1e1582ac 100644
+index 770d1e1582ac..a2cbf816fab7 100644
 --- a/pkgs/tools/networking/xh/default.nix
 +++ b/pkgs/tools/networking/xh/default.nix
-@@ -11,16 +11,16 @@
+@@ -5,7 +5,7 @@
+ , pkg-config
+ , withNativeTls ? true
+ , stdenv
+-, Security
++, darwin
+ , openssl
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "xh";
--  version = "0.20.1";
-+  version = "0.21.0";
+@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs = [ installShellFiles pkg-config ];
  
-   src = fetchFromGitHub {
-     owner = "ducaale";
-     repo = "xh";
-     rev = "v${version}";
--    sha256 = "sha256-e3AGegW0V7JK6iLy0PaMwSeA9+2wSouzX5QIYUg8HCk=";
-+    sha256 = "sha256-nsxXNlDycn7W7X+AthYCFQu8i2bEPQv7r2LCbc3gFrE=";
-   };
+   buildInputs = lib.optionals withNativeTls
+-    (if stdenv.isDarwin then [ Security ] else [ openssl ]);
++    (if stdenv.isDarwin then [ darwin.apple_sdk.frameworks.SystemConfiguration ] else [ openssl ]);
  
--  cargoSha256 = "sha256-JE8SKxc7fKlK637NCZnTKkbF4GNrrvJQ/2kGxK4WXpg=";
-+  cargoHash = "sha256-THj8tE12P/K+t/R1xUxo042FIX6JP3riCvm2a8zVEzw=";
+   # Get openssl-sys to use pkg-config
+   OPENSSL_NO_VENDOR = 1;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d35c2bd705df..b4bf644570c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32390,9 +32390,7 @@ with pkgs;
  
-   buildFeatures = lib.optional withNativeTls "native-tls";
+   ht = callPackage ../applications/editors/ht { };
+ 
+-  xh = callPackage ../tools/networking/xh {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  xh = callPackage ../tools/networking/xh { };
+ 
+   hubstaff = callPackage ../applications/misc/hubstaff { };
  

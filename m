@@ -1,19 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openapi-generator-cli: set mainProgram and use finalAttrs
-Date: Mon, 29 Jan 2024 07:16:39 +0000
-Message-ID: <284102.rc1469160964@nixpkgs.nixlore.dev>
-In-Reply-To: <284102.patch.11accf5936a2@nixpkgs.nixlore.dev>
-References: <284102@nixpkgs.nixlore.dev> <284102.patch.11accf5936a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfd: init at 2.1.0
+Date: Mon, 29 Jan 2024 07:17:18 +0000
+Message-ID: <284500.rc1469161424@nixpkgs.nixlore.dev>
+In-Reply-To: <284500.patch.063d872af885@nixpkgs.nixlore.dev>
+References: <284500@nixpkgs.nixlore.dev> <284500.patch.063d872af885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284102#discussion_r1469160964
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284500#discussion_r1469161424
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
-> @@ -35,10 +35,11 @@ let this = stdenv.mkDerivation rec {
->      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+> diff --git a/pkgs/by-name/do/docfd/package.nix b/pkgs/by-name/do/docfd/package.nix
+> @@ -0,0 +1,47 @@
+> +{ lib, ocamlPackages, fetchFromGitHub, python3, dune_3, makeWrapper, poppler_utils }:
+> +
+> +ocamlPackages.buildDunePackage rec {
+> +  pname = "docfd";
+> +  version = "2.1.0";
+> +
+> +  minimalOcamlVersion = "5.1";
 
-I think you might've missed one in `changelog`
+```suggestion
+  minimalOCamlVersion = "5.1";
+```
+
+Typo?

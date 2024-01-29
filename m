@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.0
-Date: Mon, 29 Jan 2024 22:34:58 +0000
-Message-ID: <283567.c1915694109@nixpkgs.nixlore.dev>
-In-Reply-To: <283567@nixpkgs.nixlore.dev>
-References: <283567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bugdom: 1.3.3 -> 1.3.4
+Date: Mon, 29 Jan 2024 22:37:11 +0000
+Message-ID: <283879.r1849903368@nixpkgs.nixlore.dev>
+In-Reply-To: <283879@nixpkgs.nixlore.dev>
+References: <283879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283567#issuecomment-1915694109
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283879#pullrequestreview-1849903368
+X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll change this PR to `0.1.4 -> 0.2.2` later this week
+Approved.
+
+Reviewed-by: luxzeitlos <luxzeitlos@users.noreply.github.com>

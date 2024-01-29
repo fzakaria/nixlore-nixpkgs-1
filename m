@@ -1,19 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] moneydance: init at 2023.3_5064
-Date: Mon, 29 Jan 2024 15:00:59 +0000
-Message-ID: <283860.c1914873366@nixpkgs.nixlore.dev>
-In-Reply-To: <283860@nixpkgs.nixlore.dev>
-References: <283860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] single-file-cli: init at 1.1.49
+Date: Mon, 29 Jan 2024 15:20:13 +0000
+Message-ID: <283878.c1914916849@nixpkgs.nixlore.dev>
+In-Reply-To: <283878@nixpkgs.nixlore.dev>
+References: <283878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283860#issuecomment-1914873366
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283878#issuecomment-1914916849
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lucasbergman I think it's fine to add it now.
+Thanks for feedback!
 
-I would make the same suggestion about using something like `lib.concatMapStringSep " " (flag: "--add-flags ${lib.escapeShellArg arg}") jvmFlags;`.
+> Builded, however i cannot use this cli.
 
-I would also rename the commit to `moneydance: add 'jvmFlags'`.
+Any errors? It needs to be passed the path to a browser executable with a flag -- my initial submission used a wrapper to provide one by default, but then would give errors if a user used a different one (due the duplicated argument), so I left it off to allow users to provide their own as needed.
+
+> Can you provide sample command to execute and test it works?
+
+Yes -- in the package itself, as a comment? Or here?
+
+> Could you add some tests to this package itself as well?
+
+Happy to, though this is a web scraper, so I assume the sandbox would make any tests fail.

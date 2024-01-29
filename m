@@ -1,31 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/trivial: bump oldestSupportedRelease to 23.11
-Date: Mon, 29 Jan 2024 17:10:37 +0000
-Message-ID: <284807.patch.e08ce8d1d12a@nixpkgs.nixlore.dev>
-In-Reply-To: <284807@nixpkgs.nixlore.dev>
-References: <284807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
+Date: Mon, 29 Jan 2024 17:11:01 +0000
+Message-ID: <284724.c1915193114@nixpkgs.nixlore.dev>
+In-Reply-To: <284724@nixpkgs.nixlore.dev>
+References: <284724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284807/commits/e08ce8d1d12a30de76768e8b03c2faf74351ad7f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1915193114
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Next stable ZFS 2.1.x and 2.2.x will support it. ([openzfs/zfs#15761](https://github.com/openzfs/zfs/pull/15761), [openzfs/zfs#15748](https://github.com/openzfs/zfs/pull/15748)), so given that I'm inclined to wait a little bit.
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index b2796096e8bc..f27cfb04f074 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -189,7 +189,7 @@ in {
-      they take effect as soon as the oldest release reaches end of life. */
-   oldestSupportedRelease =
-     # Update on master only. Do not backport.
--    2305;
-+    2311;
- 
-   /* Whether a feature is supported in all supported releases (at the time of
-      release branch-off, if applicable). See `oldestSupportedRelease`. */
+This gives only the support for the aarch64 SIMD operations, there's a bunch of work to do for 6.7 because of various changes in the API: here's a public list of patches for it https://github.com/NixOS/nixpkgs/pull/271703.

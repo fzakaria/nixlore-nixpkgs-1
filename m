@@ -1,35 +1,54 @@
 From: "averagebit" <averagebit@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add averagebit
-Date: Mon, 29 Jan 2024 02:21:24 +0000
-Message-ID: <284660.patch.aa6d222e64e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qsreplace: init at 0.0.3
+Date: Mon, 29 Jan 2024 02:21:25 +0000
+Message-ID: <284660.patch.b9689cbde0ce@nixpkgs.nixlore.dev>
 In-Reply-To: <284660@nixpkgs.nixlore.dev>
 References: <284660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284660/commits/aa6d222e64e20aa4b9be70efcabb29be5e5984fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284660/commits/b9689cbde0ce46d2b4d9ada83a5bfb20a460e25d
 X-GitHub-Login: averagebit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/qs/qsreplace/package.nix | 28 +++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/qs/qsreplace/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c3b9390e584c..5308a628a59c 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1904,6 +1904,12 @@
-     githubId = 1217745;
-     name = "Aldwin Vlasblom";
-   };
-+  averagebit = {
-+    email = "averagebit@pm.me";
-+    github = "averagebit";
-+    githubId = 97070581;
-+    name = "averagebit";
+diff --git a/pkgs/by-name/qs/qsreplace/package.nix b/pkgs/by-name/qs/qsreplace/package.nix
+new file mode 100644
+index 000000000000..a12c27e26ec5
+--- /dev/null
++++ b/pkgs/by-name/qs/qsreplace/package.nix
+@@ -0,0 +1,28 @@
++{ lib
++, fetchFromGitHub
++, buildGoPackage
++}:
++
++buildGoPackage rec {
++  pname = "qsreplace";
++  version = "0.0.3";
++
++  goPackagePath = "github.com/tomnomnom/qsreplace";
++
++  src = fetchFromGitHub {
++    owner = "tomnomnom";
++    repo = "qsreplace";
++    rev = "v${version}";
++    hash = "sha256-j9bqO2gp4RUxZHGBCIxI5nA3nD1dG4nCpJ1i4TM/fbo=";
 +  };
-   averelld = {
-     email = "averell+nixos@rxd4.com";
-     github = "averelld";
++
++  meta = with lib; {
++    homepage = "https://github.com/tomnomnom/qsreplace";
++    description = "Accept URLs on stdin, replace all query string values with a user-supplied value";
++    mainProgram = "qsreplace";
++    maintainers = with maintainers; [ averagebit ];
++    platforms = platforms.unix;
++    sourceProvenance = with sourceTypes; [ fromSource ];
++    license = licenses.mit;
++  };
++}

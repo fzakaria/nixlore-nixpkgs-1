@@ -1,43 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] netbird: 0.25.2 -> 0.25.4
-Date: Mon, 29 Jan 2024 21:28:17 +0000
-Message-ID: <284842.patch.3bd4b81848cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] pt2-clone: 1.65.1 -> 1.66.1
+Date: Mon, 29 Jan 2024 21:28:18 +0000
+Message-ID: <284842.patch.6baa3443b936@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/3bd4b81848cbd2f49be38d93a0644a046625f02b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/6baa3443b93644b98de79e455bc1c2937537979c
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b337427c7bfb4a10ecbdd60d5eb0b06fe4cf259)
+(cherry picked from commit 8dd30bcc639732f154030acb85352920dfc1921e)
 ---
- pkgs/tools/networking/netbird/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/pt2-clone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 5b5eaee20dc7..7555885ffcab 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,16 +31,16 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.25.2";
-+  version = "0.25.4";
+diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
+index 276fdbf32e2c..ba3692bd4b76 100644
+--- a/pkgs/applications/audio/pt2-clone/default.nix
++++ b/pkgs/applications/audio/pt2-clone/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pt2-clone";
+-  version = "1.65.1";
++  version = "1.66.1";
  
    src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
+     owner = "8bitbubsy";
+     repo = "pt2-clone";
      rev = "v${version}";
--    hash = "sha256-308t/yaFFabFC9nr1eN/SMF+uBBnpGaaWiWD0wm/dtI=";
-+    hash = "sha256-M6n7uD1HPG0RA8PqNc7misIM9+w3uoJDjRhRcBQZKZM=";
+-    sha256 = "sha256-0bZGiulLeAZ8bR0lj0Bm7te3T3YhxSOBFgMgWADRkIY=";
++    sha256 = "sha256-j7VPC1sj1Q+wL2TBgv06uYLPqym8F57HG1SRvj0Ggeo=";
    };
  
--  vendorHash = "sha256-3jjCAsqbD5HUM8972jGBxCiewSLh2aIRE68rpV03KqQ=";
-+  vendorHash = "sha256-HPP1XOOX0YShrsMFwmfJ1CZq9wHjqYSFK+a+b7FEFdc=";
- 
-   nativeBuildInputs = [ installShellFiles ] ++ lib.optional ui pkg-config;
- 
+   nativeBuildInputs = [ cmake ];

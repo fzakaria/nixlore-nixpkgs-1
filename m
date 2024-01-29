@@ -1,46 +1,47 @@
-From: "Kenos" <75338427+kenos1@users.noreply.github.com>
+From: "CobaltCause" <CobaltCause@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armcord: 3.2.5 -> 3.2.6
-Date: Mon, 29 Jan 2024 03:25:45 +0000
-Message-ID: <284669.patch.05be11b82bfa@nixpkgs.nixlore.dev>
-In-Reply-To: <284669@nixpkgs.nixlore.dev>
-References: <284669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulldown-cmark: 0.9.4 -> 0.9.5
+Date: Mon, 29 Jan 2024 03:27:17 +0000
+Message-ID: <284670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284669/commits/05be11b82bfac622d22e25bb059f72be78b99f4c
-X-GitHub-Login: juni-purr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284670
+X-GitHub-Login: CobaltCause
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ArmCord/ArmCord/releases/tag/v3.2.6
----
- .../networking/instant-messengers/armcord/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-index a48e9a4ebcf6..8d226bbb991d 100644
---- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-@@ -38,7 +38,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armcord";
--  version = "3.2.5";
-+  version = "3.2.6";
- 
-   src =
-     let
-@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
-       {
-         x86_64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
--          hash = "sha256-6zlYm4xuYpG+Bgsq5S+B/Zt9TRB2GZnueKAg2ywYLE4=";
-+          hash = "sha256-9AcxqCxhLAjYclaw6lri06R0PgQQeRHTbLJLEdhDCWU=";
-         };
-         aarch64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
--          hash = "sha256-HJu1lRa3zOTohsPMe23puHxg1VMWNR2aOjDQJqc4TqE=";
-+          hash = "sha256-/uk2slpNF1sSTW6z319Yg9yx/s45fJPvJQJpY11ULVw=";
-         };
-       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284670
+base-commit: ae09f7a5321315a5c2065ea1ae5383507b07a0eb

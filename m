@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paper-clip: 4.0 -> 5.0
-Date: Mon, 29 Jan 2024 05:57:39 +0000
-Message-ID: <284529.merged.1706507859@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 06:03:32 +0000
+Message-ID: <284529.r1847884534@nixpkgs.nixlore.dev>
 In-Reply-To: <284529@nixpkgs.nixlore.dev>
 References: <284529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284529
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284529#pullrequestreview-1847884534
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0201816178b4eebb20ba7996ff5bab223ddcac.
+I have tested the binary :+1: LGTM

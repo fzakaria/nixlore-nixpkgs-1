@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "luisnquin" <luisnquin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.libusermetrics: 1.3.0 -> 1.3.2
-Date: Mon, 29 Jan 2024 09:52:03 +0000
-Message-ID: <284730.c1914333821@nixpkgs.nixlore.dev>
-In-Reply-To: <284730@nixpkgs.nixlore.dev>
-References: <284730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgweb: 0.14.2 -> 0.14.3
+Date: Mon, 29 Jan 2024 09:57:27 +0000
+Message-ID: <284684.r1848267689@nixpkgs.nixlore.dev>
+In-Reply-To: <284684@nixpkgs.nixlore.dev>
+References: <284684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284730#issuecomment-1914333821
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284684#pullrequestreview-1848267689
+X-GitHub-Login: luisnquin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, OfBorg will just re-open this…
+Approved.
 
-Same as #262622, swallowed up into #284515.
+Reviewed-by: luisnquin <luisnquin@users.noreply.github.com>

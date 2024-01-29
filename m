@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Mon, 29 Jan 2024 22:09:42 +0000
-Message-ID: <284010.rc1470287163@nixpkgs.nixlore.dev>
-In-Reply-To: <284010.rc1468820597@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev> <284010.rc1468820597@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 22:10:12 +0000
+Message-ID: <284010.rc1470287643@nixpkgs.nixlore.dev>
+In-Reply-To: <284010.rc1468821570@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev> <284010.rc1468821570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1470287163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1470287643
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
 > @@ -0,0 +1,118 @@
 > [...]
+> +  };
 > +
-> +  nativeBuildInputs = [
-> +    curl
-> +    pkg-config
-> +    protobuf
-> +    rustPlatform.bindgenHook
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    xcbuild.xcrun
+> +  meta = with lib; {
+> +    description = "A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter";
+> +    homepage = "https://zed.dev";
+> +    changelog = "https://github.com/zed-industries/zed/releases/tag/v${version}";
+> +    license = with licenses; [ asl20 agpl3Only gpl3Only ];
+> +    maintainers = with maintainers; [ GaetanLepage ];
 
-Thank you very much @niklaskorz ! Let us wait for them to answer then.
+Done, thanks for the proposition !

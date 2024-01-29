@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "0xbe7a" <0xbe7a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smile: init at 2.9.0
-Date: Mon, 29 Jan 2024 07:12:44 +0000
-Message-ID: <284708.rc1469158052@nixpkgs.nixlore.dev>
-In-Reply-To: <284708.patch.478609bbfc3b@nixpkgs.nixlore.dev>
-References: <284708@nixpkgs.nixlore.dev> <284708.patch.478609bbfc3b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-ytmusic: 0.3.8 -> 0.3.9
+Date: Mon, 29 Jan 2024 07:12:55 +0000
+Message-ID: <284673.r1847962074@nixpkgs.nixlore.dev>
+In-Reply-To: <284673@nixpkgs.nixlore.dev>
+References: <284673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284708#discussion_r1469158052
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284673#pullrequestreview-1847962074
+X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/smile/package.nix b/pkgs/by-name/sm/smile/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "An emoji picker for linux, with custom tags support and localization";
-> +    homepage = "https://github.com/mijorus/smile";
-> +    license = licenses.gpl3Plus;
-> +    mainProgram = "smile";
-> +    maintainers = with maintainers; [ ];
+Approved.
 
-@koppor?
+Reviewed-by: 0xbe7a <0xbe7a@users.noreply.github.com>

@@ -1,60 +1,56 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] electron_28: 28.1.3 -> 28.1.4
-Date: Mon, 29 Jan 2024 21:27:49 +0000
-Message-ID: <284842.patch.f3b4851b9a11@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] electron_27: 27.2.2 -> 27.2.3
+Date: Mon, 29 Jan 2024 21:27:50 +0000
+Message-ID: <284842.patch.d77543030844@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/f3b4851b9a116943029ff72a26943e2f65e3da8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/d7754303084411bba17b15982ea1ee4bef6c33e3
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7cec4a17a9a72f5b108ca067d4d807fad19ed539)
+(cherry picked from commit da6ef06200e112408da2644f03cd8bdab38971d9)
 ---
- pkgs/development/tools/electron/info.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/tools/electron/info.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index f0ec96250977..93e8a06eae1f 100644
+index 93e8a06eae1f..bb1a62dab99e 100644
 --- a/pkgs/development/tools/electron/info.json
 +++ b/pkgs/development/tools/electron/info.json
-@@ -3,16 +3,16 @@
+@@ -895,10 +895,10 @@
          "deps": {
              "src/electron": {
                  "fetcher": "fetchFromGitHub",
--                "hash": "sha256-QY0JaQVI60WAzWNWDXZRejFODA+p0LMjYvk2CMF8czs=",
-+                "hash": "sha256-NncDuvceqh2QU7EeHaeyIBEp1kXpPLKkhXlqfqaRmGM=",
+-                "hash": "sha256-C9Oj6xuPFnj5Wh+VeeXc9AJ3Pgxq+SGn624OFWseO4M=",
++                "hash": "sha256-UHrY5DOwkkVS7j5WgY4vTWIH747jX/gMM3AfnxHc+do=",
                  "owner": "electron",
                  "repo": "electron",
--                "rev": "v28.1.3"
-+                "rev": "v28.1.4"
+-                "rev": "v27.2.2"
++                "rev": "v27.2.3"
              },
              "src": {
                  "fetcher": "fetchFromGitiles",
--                "hash": "sha256-7tGDiHumIfb5ST8tCNUCN7pjlcU+R13j68vYKTu0wiQ=",
-+                "hash": "sha256-4ET4+Yd0VwKS/Ze/KO3yhehAdmjCSswaoWmMTo+8KK8=",
-                 "url": "https://chromium.googlesource.com/chromium/src.git",
--                "rev": "120.0.6099.199",
-+                "rev": "120.0.6099.216",
-                 "postFetch": "rm -r $out/third_party/blink/web_tests; rm -r $out/third_party/hunspell/tests; rm -r $out/content/test/data; rm -r $out/courgette/testdata; rm -r $out/extensions/test/data; rm -r $out/media/test/data; "
-             },
-             "src/third_party/clang-format/script": {
-@@ -873,12 +873,12 @@
+@@ -1765,7 +1765,7 @@
                  "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
              }
          },
--        "version": "28.1.3",
-+        "version": "28.1.4",
-         "modules": "119",
--        "chrome": "120.0.6099.199",
-+        "chrome": "120.0.6099.216",
-         "node": "18.18.2",
-         "chromium": {
--            "version": "120.0.6099.199",
-+            "version": "120.0.6099.216",
-             "deps": {
-                 "gn": {
-                     "version": "2023-10-23",
+-        "version": "27.2.2",
++        "version": "27.2.3",
+         "modules": "118",
+         "chrome": "118.0.5993.159",
+         "node": "18.17.1",
+@@ -1780,8 +1780,8 @@
+                 }
+             }
+         },
+-        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ=",
+-        "electron_yarn_hash": "1rxijv3fspjfan7mmw4cmxcb231ny7gn72yzsdnqs0225alrjac0"
++        "electron_yarn_hash": "1rxijv3fspjfan7mmw4cmxcb231ny7gn72yzsdnqs0225alrjac0",
++        "chromium_npm_hash": "sha256-5cjqpYB45nw2gop54VP+tL7/0w63nQGfQ4x6a6KS7XQ="
+     },
+     "26": {
+         "deps": {

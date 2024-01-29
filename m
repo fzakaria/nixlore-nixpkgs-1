@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Mon, 29 Jan 2024 08:44:43 +0000
-Message-ID: <282148.rc1469247545@nixpkgs.nixlore.dev>
-In-Reply-To: <282148.patch.efa2193ff08c@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev> <282148.patch.efa2193ff08c@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 08:48:06 +0000
+Message-ID: <282148.rc1469251111@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1469247545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1469251111
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  fetchAttrs = {
 > +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
 
-I recommend to add     `disallowedReferences = [ "/nix/store" ]; `
-
-this check fails if you remove preInstall
+on a second thought, maybe its better to add it to buildBazelPackage depending how much more work we want to do. I'll leave it upto you to decide

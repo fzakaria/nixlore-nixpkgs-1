@@ -1,15 +1,19 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osmo-pcu: 1.3.1 -> 1.4.0
-Date: Mon, 29 Jan 2024 07:12:21 +0000
-Message-ID: <284442.merged.1706512341@nixpkgs.nixlore.dev>
-In-Reply-To: <284442@nixpkgs.nixlore.dev>
-References: <284442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openapi-generator-cli: set mainProgram and use finalAttrs
+Date: Mon, 29 Jan 2024 07:16:39 +0000
+Message-ID: <284102.rc1469160964@nixpkgs.nixlore.dev>
+In-Reply-To: <284102.patch.11accf5936a2@nixpkgs.nixlore.dev>
+References: <284102@nixpkgs.nixlore.dev> <284102.patch.11accf5936a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284442
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284102#discussion_r1469160964
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7b2023ee570ab73eae345de03a72b2b66fcb3c2.
+> diff --git a/pkgs/tools/networking/openapi-generator-cli/default.nix b/pkgs/tools/networking/openapi-generator-cli/default.nix
+> @@ -35,10 +35,11 @@ let this = stdenv.mkDerivation rec {
+>      sourceProvenance = with sourceTypes; [ binaryBytecode ];
+
+I think you might've missed one in `changelog`

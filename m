@@ -1,37 +1,49 @@
 From: "Tom Dohrmann" <erbse.13@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] emscriptenPackages.bzip2: init
-Date: Mon, 29 Jan 2024 16:07:24 +0000
-Message-ID: <284792.patch.c625b76f25bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] emscriptenPackages.libpng: init
+Date: Mon, 29 Jan 2024 16:07:25 +0000
+Message-ID: <284792.patch.58c495209638@nixpkgs.nixlore.dev>
 In-Reply-To: <284792@nixpkgs.nixlore.dev>
 References: <284792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284792/commits/c625b76f25bc282c54a7b0723edea862ee80e866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284792/commits/58c4952096381261ef46c5d36b9f9ccff6cafdb0
 X-GitHub-Login: Freax13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/emscripten-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/top-level/emscripten-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/emscripten-packages.nix b/pkgs/top-level/emscripten-packages.nix
-index f11d6457492c..3d0fb97b22ab 100644
+index 3d0fb97b22ab..0244a3d5bce9 100644
 --- a/pkgs/top-level/emscripten-packages.nix
 +++ b/pkgs/top-level/emscripten-packages.nix
-@@ -6,6 +6,14 @@ with pkgs;
- # https://github.com/NixOS/nixpkgs/pull/16208
+@@ -52,6 +52,26 @@ rec {
+       '';
+     });
  
- rec {
-+  bzip2 = (pkgs.bzip2.override {
++  libpng = (pkgs.libpng.override {
 +    stdenv = pkgs.emscriptenStdenv;
 +  }).overrideDerivation
 +    (old: {
-+      outputs = [ "out" ];
++      propagatedBuildInputs = [ zlib ];
++      nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkg-config ];
++
++      configurePhase = ''
++        HOME=$TMPDIR
++        mkdir -p .emscriptencache
++        export EM_CACHE=$(pwd)/.emscriptencache
++
++        export CPPFLAGS=`pkg-config --cflags zlib`
++        export LDFLAGS=`pkg-config --libs zlib`
++
++        emconfigure ./configure --prefix=$out --disable-shared --enable-static
++      '';
 +      doCheck = false;
 +    });
 +
-   json_c = (pkgs.json_c.override {
-     stdenv = pkgs.emscriptenStdenv;
-   }).overrideAttrs
+   libxml2 = (pkgs.libxml2.override {
+     stdenv = emscriptenStdenv;
+     pythonSupport = false;

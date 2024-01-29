@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.51.0
-Date: Mon, 29 Jan 2024 10:09:54 +0000
-Message-ID: <279591.c1914366489@nixpkgs.nixlore.dev>
-In-Reply-To: <279591@nixpkgs.nixlore.dev>
-References: <279591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/paperless: use nltk_data package as NLTK data source
+Date: Mon, 29 Jan 2024 10:33:01 +0000
+Message-ID: <279677.r1848346600@nixpkgs.nixlore.dev>
+In-Reply-To: <279677@nixpkgs.nixlore.dev>
+References: <279677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279591#issuecomment-1914366489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677#pullrequestreview-1848346600
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge conflict, please rebase and squash the commits.
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

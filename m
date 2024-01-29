@@ -1,95 +1,78 @@
-From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
+From: "Samuel Tardieu" <sam@rfc1149.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] gitkraken: devendor git
-Date: Mon, 29 Jan 2024 21:28:11 +0000
-Message-ID: <284842.patch.1873889a5f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] remove: rtthost
+Date: Mon, 29 Jan 2024 21:28:12 +0000
+Message-ID: <284842.patch.b2158429d8a9@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/1873889a5f369234bc01546b4e9f41bcbd4e9dd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/b2158429d8a967b02e45f887d153f62c1b1e7259
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53c6ef9577a00d3563a6c6ba7d86b6aaed823ad4)
----
- .../version-management/gitkraken/default.nix  | 35 +++++++++++++------
- 1 file changed, 25 insertions(+), 10 deletions(-)
+Since release 0.22, `rtthost` is built as part of `probe-rs`.
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 0e25f63765e1..19f95883797b 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -3,7 +3,8 @@
- , libX11, libXi, libxcb, libXext, libXcursor, glib, libXScrnSaver, libxkbfile, libXtst
- , nss, nspr, cups, fetchzip, expat, gdk-pixbuf, libXdamage, libXrandr, dbus
- , makeDesktopItem, openssl, wrapGAppsHook, at-spi2-atk, at-spi2-core, libuuid
--, e2fsprogs, krb5, libdrm, mesa, unzip, copyDesktopItems, libxshmfence, libxkbcommon
-+, e2fsprogs, krb5, libdrm, mesa, unzip, copyDesktopItems, libxshmfence, libxkbcommon, git
-+, libGL, zlib, cacert
- }:
- 
- with lib;
-@@ -91,12 +92,14 @@ let
-       mesa
-       libxshmfence
-       libxkbcommon
-+      libGL
-+      zlib
-     ];
- 
-     desktopItems = [ (makeDesktopItem {
--      name = pname;
--      exec = pname;
--      icon = pname;
-+      name = "GitKraken";
-+      exec = "gitkraken";
-+      icon = "gitkraken";
-       desktopName = "GitKraken";
-       genericName = "Git Client";
-       categories = [ "Development" ];
-@@ -112,25 +115,37 @@ let
-       mkdir -p $out/share/${pname}/
-       cp -R $src/* $out/share/${pname}
- 
--      mkdir -p $out/bin
--      ln -s $out/share/${pname}/${pname} $out/bin/
+(cherry picked from commit eaba29aaffb2dc063f90e418344f0fd0e35babc6)
+---
+ .../tools/rust/rtthost/default.nix            | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  5 ---
+ 2 files changed, 38 deletions(-)
+ delete mode 100644 pkgs/development/tools/rust/rtthost/default.nix
+
+diff --git a/pkgs/development/tools/rust/rtthost/default.nix b/pkgs/development/tools/rust/rtthost/default.nix
+deleted file mode 100644
+index 8352d4fe7142..000000000000
+--- a/pkgs/development/tools/rust/rtthost/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib
+-, stdenv
+-, rustPlatform
+-, fetchCrate
+-, pkg-config
+-, libusb1
+-, DarwinTools
+-, AppKit
+-}:
 -
-       mkdir -p $out/share/pixmaps
--      cp ${pname}.png $out/share/pixmaps/${pname}.png
-+      cp gitkraken.png $out/share/pixmaps/
- 
-       runHook postInstall
-     '';
- 
-     postFixup = ''
-       pushd $out/share/${pname}
--      for file in ${pname} chrome-sandbox chrome_crashpad_handler; do
-+      for file in gitkraken chrome-sandbox chrome_crashpad_handler; do
-         patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $file
-       done
- 
--      for file in $(find . -type f \( -name \*.node -o -name ${pname} -o -name \*.so\* \) ); do
-+      for file in $(find . -type f \( -name \*.node -o -name gitkraken -o -name git -o -name git-\* -o -name scalar -o -name \*.so\* \) ); do
-         patchelf --set-rpath ${libPath}:$out/share/${pname} $file || true
-       done
-       popd
-+
-+      # SSL and permissions fix for bundled nodegit
-+      pushd $out/share/${pname}/resources/app.asar.unpacked/node_modules/@axosoft/nodegit/build/Release
-+      mv nodegit-ubuntu-18.node nodegit-ubuntu-18-ssl-1.1.1.node
-+      mv nodegit-ubuntu-18-ssl-static.node nodegit-ubuntu-18.node
-+      chmod 755 nodegit-ubuntu-18.node
-+      popd
-+
-+      # Devendor bundled git
-+      rm -rf $out/share/${pname}/resources/app.asar.unpacked/git
-+      ln -s ${git} $out/share/${pname}/resources/app.asar.unpacked/git
-+
-+      # GitKraken expects the CA bundle to be located in the bundled git directory. Since we replace it with
-+      # the one from nixpkgs, which doesn't provide a CA bundle, we need to explicitly set its location at runtime
-+      makeWrapper $out/share/${pname}/gitkraken $out/bin/gitkraken --set GIT_SSL_CAINFO "${cacert}/etc/ssl/certs/ca-bundle.crt"
-     '';
+-rustPlatform.buildRustPackage rec {
+-  pname = "rtthost";
+-  version = "0.22.0";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-Pb7Df3JI6ACcJ81+9KZ8qMM5Y/VT0kO5kubC3g0Wtlk=";
+-  };
+-
+-  cargoHash = "sha256-Wb+ZPUrNA3LW4huT1QnyW8RKkh4Ow6gBT1VByHlEwGg=";
+-
+-  nativeBuildInputs = [ pkg-config ] ++ lib.optionals stdenv.isDarwin [ DarwinTools ];
+-
+-  buildInputs = [ libusb1 ] ++ lib.optionals stdenv.isDarwin [ AppKit ];
+-
+-  meta = with lib; {
+-    description = "RTT (Real-Time Transfer) client";
+-    homepage = "https://probe.rs/";
+-    changelog = "https://github.com/probe-rs/probe-rs/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ samueltardieu ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 394f5e591f88..7f7db7016435 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -744,11 +744,6 @@ with pkgs;
+     inherit (darwin) DarwinTools;
    };
  
+-  rtthost = callPackage ../development/tools/rust/rtthost {
+-    inherit (darwin.apple_sdk.frameworks) AppKit;
+-    inherit (darwin) DarwinTools;
+-  };
+-
+   mix2nix = callPackage ../development/tools/mix2nix {
+     elixir = elixir_1_14;
+   };

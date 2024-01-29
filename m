@@ -1,30 +1,17 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cook-cli: init at 0.7.1
-Date: Mon, 29 Jan 2024 07:27:31 +0000
-Message-ID: <280610.rc1469169918@nixpkgs.nixlore.dev>
-In-Reply-To: <280610.patch.c4ff7f4c1690@nixpkgs.nixlore.dev>
-References: <280610@nixpkgs.nixlore.dev> <280610.patch.c4ff7f4c1690@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 07:35:36 +0000
+Message-ID: <280610.c1914119749@nixpkgs.nixlore.dev>
+In-Reply-To: <280610@nixpkgs.nixlore.dev>
+References: <280610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280610#discussion_r1469169918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280610#issuecomment-1914119749
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +      mv public/ $out
-> +      runHook postInstall
-> +    '';
-> +  };
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/cooklang/cookcli/releases/tag/v${version}";
-> +    description = "A suite of tools to create shopping lists and maintain recipes.";
+> Hi @Janik-Haag, just a reminder about this PR. Any chance we can get it merged? I've just bumped the version from 0.7.0 to 0.7.1. Thanks!
 
-```suggestion
-    description = "A suite of tools to create shopping lists and maintain recipes";
-```
-we don't have dot's at the end of descriptions
+Finally got to reviewing it, sorry that it took so long I was sick for the last week or so.

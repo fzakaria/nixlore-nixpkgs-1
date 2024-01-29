@@ -1,64 +1,52 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "juni-purr" <juni-purr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pythonPackages.pynndescent
-Date: Mon, 29 Jan 2024 03:24:54 +0000
-Message-ID: <284668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] armcord: 3.2.5 -> 3.2.6
+Date: Mon, 29 Jan 2024 03:25:44 +0000
+Message-ID: <284669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284668
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284669
+X-GitHub-Login: juni-purr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
 
-Steps to reproduce the behavior:
-1. build pythonPackages.pynndescent
+## Description of changes
 
-### Build log
+https://github.com/ArmCord/ArmCord/releases/tag/v3.2.6
 
-```
-warning: Git tree '/home/dennis/repos/RoutineAI' is dirty
-evaluating derivation 'git+file:///home/dennis/repos/RoutineAI#devShells.x86_64-linux.default'direnv: ([direnv export zsh]) is taking a while to execute. Use CTRL-C to give up.
-error: builder for '/nix/store/zq2maq7q3jns86v8nsrxqqc7szvjdx1d-python3.11-pynndescent-0.5.11.drv' failed with exit code 1;
-       last 10 log lines:
-       > unpacking source archive /nix/store/bl0lk5m4i61libjq3zs8f1v1bsdfpd2z-pynndescent-0.5.11.tar.gz
-       > source root is pynndescent-0.5.11
-       > setting SOURCE_DATE_EPOCH to timestamp 1700506216 of file pynndescent-0.5.11/setup.cfg
-       > Running phase: patchPhase
-       > applying patch /nix/store/ddg3fz50r4fa3fzrhbq05qv062cz6x2b-86e0d716a3a4d5f4e6a0a3c2952f6fe339524e96.patch
-       > patching file pynndescent/tests/test_distances.py
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 5 out of 5 hunks ignored -- saving rejects to file pynndescent/tests/test_distances.py.rej
-       For full logs, run 'nix log /nix/store/zq2maq7q3jns86v8nsrxqqc7szvjdx1d-python3.11-pynndescent-0.5.11.drv'.
-error: 1 dependencies of derivation '/nix/store/1vr6s9f0y6kzp5gkgn534ni7ms7mml6i-python3-3.11.7-env.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/5jy0qqizgraywqm7pcyb3l6in47mramn-nix-shell-env.drv' failed to build
-```
+Related Issue: https://github.com/NixOS/nixpkgs/issues/284609
 
-### Notify maintainers
+## Things done
 
-@Mic92 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.13, NixOS, 24.05 (Uakari), 24.05.20240125.ae5c332`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/284668
+GitHub: https://github.com/NixOS/nixpkgs/pull/284669
+base-commit: fe5102bee6232b770cd60103daba9fd1cceb0e27

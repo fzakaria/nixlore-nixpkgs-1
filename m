@@ -1,27 +1,27 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nist-feed: init at 0-unstable-2024-01-20
-Date: Mon, 29 Jan 2024 19:55:23 +0000
-Message-ID: <284812.rc1470129562@nixpkgs.nixlore.dev>
-In-Reply-To: <284812.rc1470108017@nixpkgs.nixlore.dev>
-References: <284812@nixpkgs.nixlore.dev> <284812.rc1470108017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterglow-cursors-recolored: init at 0-unstable-2023-10-04
+Date: Mon, 29 Jan 2024 20:01:24 +0000
+Message-ID: <284617.rc1470136375@nixpkgs.nixlore.dev>
+In-Reply-To: <284617.rc1470090080@nixpkgs.nixlore.dev>
+References: <284617@nixpkgs.nixlore.dev> <284617.rc1470090080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812#discussion_r1470129562
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284617#discussion_r1470136375
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nist-feed/package.nix b/pkgs/by-name/ni/nist-feed/package.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/by-name/af/afterglow-cursors-recolored/package.nix b/pkgs/by-name/af/afterglow-cursors-recolored/package.nix
+> @@ -0,0 +1,161 @@
 > [...]
-> +      --replace "/usr/local/bin/nist-feed" $out/bin/nist-feed
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -Dm755 nist-feed -D $out/bin/nist-feed
-> +    wrapProgram "$out/bin/nist-feed" \
-> +      --prefix PATH : "$out/bin:${lib.makeBinPath [ jq killall libnotify ]}"
+> +  meta = with lib; {
+> +    description = "Recolors of the original Afterglow Cursors";
+> +    homepage = "https://github.com/TeddyBearKilla/Afterglow-Cursors-Recolored";
+> +    maintainers = with maintainers; [ d3vil0p3r ];
+> +    platforms = platforms.all;
+> +    license = licenses.gpl3Plus;
+> +  };
+> +}
 
-Yes for `curl`, for `busybox` mmm, not sure @h7x4 @octodi
+Hmm. Let's maybe leave it for now, and see if there are any more comments about it.

@@ -1,91 +1,124 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.svg-py: init at 1.4.2
-Date: Mon, 29 Jan 2024 23:11:01 +0000
-Message-ID: <284859.patch.e996236a8990@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.deebot-client: init at 5.0.0
+Date: Mon, 29 Jan 2024 23:11:02 +0000
+Message-ID: <284859.patch.c589bb1c7995@nixpkgs.nixlore.dev>
 In-Reply-To: <284859@nixpkgs.nixlore.dev>
 References: <284859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284859/commits/e996236a8990177e44d130f8dbd5180387b47a0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284859/commits/c589bb1c7995fca13e70c499935dbb17b64849e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Type-safe Python library to generate SVG files
+Deebot client library
 
-https://github.com/orsinium-labs/svg.py
+https://github.com/DeebotUniverse/client.py
 ---
- .../python-modules/svg-py/default.nix         | 49 +++++++++++++++++++
+ .../python-modules/deebot-client/default.nix  | 82 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/svg-py/default.nix
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deebot-client/default.nix
 
-diff --git a/pkgs/development/python-modules/svg-py/default.nix b/pkgs/development/python-modules/svg-py/default.nix
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
 new file mode 100644
-index 000000000000..f2971a0b4144
+index 000000000000..df62c36fd930
 --- /dev/null
-+++ b/pkgs/development/python-modules/svg-py/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -0,0 +1,82 @@
 +{ lib
++, aiohttp
++, aiomqtt
 +, buildPythonPackage
++, cachetools
++, defusedxml
++, docker
 +, fetchFromGitHub
-+, flit-core
++, numpy
++, pillow
++, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
-+, pyyaml
++, setuptools
++, setuptools-scm
++, svg-py
++, testfixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "svg-py";
-+  version = "1.4.2";
++  pname = "deebot-client";
++  version = "5.0.0";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
 +
 +  src = fetchFromGitHub {
-+    owner = "orsinium-labs";
-+    repo = "svg.py";
++    owner = "DeebotUniverse";
++    repo = "client.py";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-GbXPDYDq6zlsPJ/PAjR6OvarVrp7x3LGhseyTMwY8Dg=";
++    hash = "sha256-fBRP3ieeTIVtyNtRapmAr1utuLMp44C1hK/TAExy4Ok=";
 +  };
 +
 +  nativeBuildInputs = [
-+    flit-core
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    aiohttp
++    aiomqtt
++    cachetools
++    defusedxml
++    numpy
++    pillow
++    svg-py
 +  ];
 +
 +  nativeCheckInputs = [
++    docker
++    pytest-asyncio
 +    pytestCheckHook
-+    pyyaml
++    testfixtures
 +  ];
 +
 +  pythonImportsCheck = [
-+    "svg"
++    "deebot_client"
 +  ];
 +
-+  disabledTestPaths = [
-+    # Tests need additional files
-+    "tests/test_attributes.py"
++  disabledTests = [
++    # Tests require running container
++    "test_last_message_received_at"
++    "test_client_bot_subscription"
++    "test_client_reconnect_manual"
++    "test_p2p_success"
++    "test_p2p_not_supported"
++    "test_p2p_data_type_not_supported"
++    "test_p2p_to_late"
++    "test_p2p_parse_error"
++    "test_mqtt_task_exceptions"
++    "test_mqtt_task_exceptions"
++    "test_client_reconnect_on_broker_error"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Type-safe Python library to generate SVG files";
-+    homepage = "https://github.com/orsinium-labs/svg.py";
-+    changelog = "https://github.com/orsinium-labs/svg.py/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Deebot client library";
++    homepage = "https://github.com/DeebotUniverse/client.py";
++    changelog = "https://github.com/DeebotUniverse/client.py/releases/tag/${version}";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f625410bf8d1..69fc654a20e7 100644
+index 69fc654a20e7..ab13c3200152 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14014,6 +14014,8 @@ self: super: with self; {
+@@ -2760,6 +2760,8 @@ self: super: with self; {
  
-   svg-path = callPackage ../development/python-modules/svg-path { };
+   decopatch = callPackage ../development/python-modules/decopatch { };
  
-+  svg-py = callPackage ../development/python-modules/svg-py { };
++  deebot-client = callPackage ../development/python-modules/deebot-client { };
 +
-   svgelements = callPackage ../development/python-modules/svgelements { };
+   deemix = callPackage ../development/python-modules/deemix { };
  
-   svgwrite = callPackage ../development/python-modules/svgwrite { };
+   deep-chainmap = callPackage ../development/python-modules/deep-chainmap { };

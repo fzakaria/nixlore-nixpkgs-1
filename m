@@ -1,56 +1,56 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "bitfoo1" <bitfoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/strongswan-swanctl: add includes option for secrets
-Date: Mon, 29 Jan 2024 10:40:24 +0000
-Message-ID: <284742.patch.a3f067279851@nixpkgs.nixlore.dev>
-In-Reply-To: <284742@nixpkgs.nixlore.dev>
-References: <284742@nixpkgs.nixlore.dev>
+Subject: Rustdesk client not available on aarch64-darwin cause xdotool not on this platform
+Date: Mon, 29 Jan 2024 10:47:09 +0000
+Message-ID: <284743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284742/commits/a3f06727985162348e09baab2b076f5c1f759d12
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284743
+X-GitHub-Login: bitfoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/strongswan-swanctl/module.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+### Describe the bug
+As mentioned in the title. The rustdesk application seems not available on `aarch64-darwin` platform cause xdotool is not available.
 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-index a98850923955..c1f0aeb64e96 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/module.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-@@ -5,6 +5,9 @@ with (import ./param-lib.nix lib);
- 
- let
-   cfg = config.services.strongswan-swanctl;
-+  configFile = pkgs.writeText "swanctl.conf"
-+      ( (paramsToConf cfg.swanctl swanctlParams)
-+      + (concatMapStrings (i: "\ninclude ${i}") cfg.includes));
-   swanctlParams = import ./swanctl-params.nix lib;
- in  {
-   options.services.strongswan-swanctl = {
-@@ -21,6 +24,13 @@ in  {
-     };
- 
-     swanctl = paramsToOptions swanctlParams;
-+    includes = mkOption {
-+      type = types.listOf types.path;
-+      default = [];
-+      description = ''
-+        Extra configuration files to include in the swanctl configuration. This can be used to provide secret values from outside the nix store.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -31,8 +41,7 @@ in  {
-       }
-     ];
- 
--    environment.etc."swanctl/swanctl.conf".text =
--      paramsToConf cfg.swanctl swanctlParams;
-+    environment.etc."swanctl/swanctl.conf".source = configFile;
- 
-     # The swanctl command complains when the following directories don't exist:
-     # See: https://wiki.strongswan.org/projects/strongswan/wiki/Swanctldirectory
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add rustdesk to configuration.
+2. Try to install 
+3. Error:
+```
+error: Package ‘xdotool-3.20211022.1’ in /nix/store/kh5mw1hsalj27ha1wfvksljxyaikcmyb-source/pkgs/tools/X11/xdotool/default.nix:25 is not available on the requested hostPlatform:
+```
+### Expected behavior
+Application is installable
+
+### Additional context
+Using this on Macboot Pro M1 Pro
+
+### Notify maintainers
+
+@ocfox 
+@Leixb 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.3.0, macOS 14.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284743

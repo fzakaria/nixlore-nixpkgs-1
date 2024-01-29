@@ -1,15 +1,15 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.opentelemetry-instrumentation: 0.43b0 -> 1.16.0
-Date: Mon, 29 Jan 2024 16:05:11 +0000
-Message-ID: <284534.c1915022962@nixpkgs.nixlore.dev>
-In-Reply-To: <284534@nixpkgs.nixlore.dev>
-References: <284534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] mysql80: 8.0.35 -> 8.0.36
+Date: Mon, 29 Jan 2024 16:05:18 +0000
+Message-ID: <284384.merged.1706544318@nixpkgs.nixlore.dev>
+In-Reply-To: <284384@nixpkgs.nixlore.dev>
+References: <284384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284534#issuecomment-1915022962
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284384
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We'll need to update the whole opentelemetry "suite" that's failing before merging this.
+Merged into release-23.11 as 245232a95d48ec86485b95eab74b55a2ffea98c4.

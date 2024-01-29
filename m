@@ -1,34 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cachix: 1.6.1 -> 1.7
-Date: Mon, 29 Jan 2024 16:00:02 +0000
-Message-ID: <279600.c1915012453@nixpkgs.nixlore.dev>
-In-Reply-To: <279600@nixpkgs.nixlore.dev>
-References: <279600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
+Date: Mon, 29 Jan 2024 16:00:16 +0000
+Message-ID: <279716.rc1469816986@nixpkgs.nixlore.dev>
+In-Reply-To: <279716.patch.793e45463a62@nixpkgs.nixlore.dev>
+References: <279716@nixpkgs.nixlore.dev> <279716.patch.793e45463a62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279600#issuecomment-1915012453
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#discussion_r1469816986
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar how can I now override the nix package in cachix?
-The current variant gives an error
-```
-  nixpkgs.overlays = [
-    (self: super: {
-      cachix = super.cachix.override {
-        nix = pkgs.haskellPackages.hercules-ci-cnix-store.passthru.nixPackage.override { withAWS = false; };
-      };
-```
+> diff --git a/nixos/modules/services/torrent/qbittorrent-nox.nix b/nixos/modules/services/torrent/qbittorrent-nox.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +
+> +    services.qbittorrent-nox.package = mkDefault (pkgs.qbittorrent-nox);
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d '${cfg.dataDir}' 0770 ${cfg.user} ${cfg.group}"
+> +      "d '${cfg.dataDir}/.config' 0770 ${cfg.user} ${cfg.group}"
+> +      "d '${cfg.dataDir}/.config/qBittorrent' 0770 ${cfg.user} ${cfg.group}"
+> +    ];
 
-```
-       error: attribute 'override' missing
-
-       at /etc/nixos/generic/overlays/default.nix:16:16:
-
-           15|     (self: super: {
-           16|       cachix = super.cachix.override {
-             |                ^
-           17|         nix = pkgs.haskellPackages.hercules-ci-cnix-store.passthru.nixPackage.override { withAWS = false; };
-```
+Use `systemd.tmpfiles.settings`.

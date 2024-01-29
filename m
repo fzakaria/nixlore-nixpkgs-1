@@ -1,17 +1,27 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Golang: add support for the `gcflags` attribute
-Date: Mon, 29 Jan 2024 16:29:52 +0000
-Message-ID: <277609.c1915077186@nixpkgs.nixlore.dev>
-In-Reply-To: <277609@nixpkgs.nixlore.dev>
-References: <277609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
+Date: Mon, 29 Jan 2024 19:33:03 +0000
+Message-ID: <277661.rc1470103151@nixpkgs.nixlore.dev>
+In-Reply-To: <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev> <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277609#issuecomment-1915077186
-X-GitHub-Login: lopter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1470103151
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be happy if `dontStrip` was honored, and toggled the (builder controlled) use of `-s -w`.
+> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +, kmod
+> +, lib
+> +, python3
+> +, toybox
+> +}:
+> +python3.pkgs.buildPythonApplication rec {
+> +  pname = "handheld-daemon";
+> +  version = "1.1.0";
 
-I saved some (horrible) code to remove the `"-s"` and `"-w"` ldflags from almost all Golang packages in Nixpkgs, so if you wish I could take on that part.
+Worth bumping to 1.1.4? Apologies this has taken a while to get merged...

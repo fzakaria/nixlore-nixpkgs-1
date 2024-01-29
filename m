@@ -1,74 +1,44 @@
 From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] clipcat: 0.14.0 -> 0.15.0
-Date: Mon, 29 Jan 2024 16:28:38 +0000
-Message-ID: <284798.patch.bf2345cbc18d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] clipcat: 0.15.0 -> 0.16.0
+Date: Mon, 29 Jan 2024 16:28:39 +0000
+Message-ID: <284798.patch.f8811caf5fda@nixpkgs.nixlore.dev>
 In-Reply-To: <284798@nixpkgs.nixlore.dev>
 References: <284798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284798/commits/bf2345cbc18d142e01eb40abb4b5c433bd57939b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284798/commits/f8811caf5fda733e48378ba4f7034f7ec4bfa89a
 X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/xrelkd/clipcat/compare/v0.14.0...v0.15.0
-(cherry picked from commit dbf93cb933e92949f584bd967a38a8b5be0f1a3a)
+Diff: https://github.com/xrelkd/clipcat/compare/v0.15.0...v0.16.0
+(cherry picked from commit 82558eb0e83824447930a6766d93e0e37aee5508)
 ---
- pkgs/applications/misc/clipcat/default.nix | 23 +++++++---------------
- 1 file changed, 7 insertions(+), 16 deletions(-)
+ pkgs/applications/misc/clipcat/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/clipcat/default.nix b/pkgs/applications/misc/clipcat/default.nix
-index 7ba97bc7a9b4..64a3c4f3f893 100644
+index 64a3c4f3f893..539798647d1a 100644
 --- a/pkgs/applications/misc/clipcat/default.nix
 +++ b/pkgs/applications/misc/clipcat/default.nix
-@@ -2,42 +2,33 @@
- , fetchFromGitHub
- , rustPlatform
- , protobuf
--, xvfb-run
- , installShellFiles
- }:
+@@ -7,16 +7,16 @@
  
  rustPlatform.buildRustPackage rec {
    pname = "clipcat";
--  version = "0.14.0";
-+  version = "0.15.0";
+-  version = "0.15.0";
++  version = "0.16.0";
  
    src = fetchFromGitHub {
      owner = "xrelkd";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-Q9uGufIfqRLk3YJjaEEyu29JP8vSwUCe4ch9tf6Vz9g=";
-+    hash = "sha256-NuljH6cqgdtTJDkNv4w44s1UM4/R1gmpVyWpCzCJ3DU=";
+-    hash = "sha256-NuljH6cqgdtTJDkNv4w44s1UM4/R1gmpVyWpCzCJ3DU=";
++    hash = "sha256-9BilasXc/3FFPcKAgPvc0hIHP7NbOqRD8ZwIMRc/Y3M=";
    };
  
--  cargoHash = "sha256-9TPj4W+BSpHlOWkbiV7jNgjiYJjjw9j2c3o8vesrJeI=";
-+  cargoHash = "sha256-5+qa9/QGZyZBaO2kbvpP7Ybs1EXIO1MlPFm0PDTNqCQ=";
+-  cargoHash = "sha256-5+qa9/QGZyZBaO2kbvpP7Ybs1EXIO1MlPFm0PDTNqCQ=";
++  cargoHash = "sha256-zkeKhi0DiYqA5+KiU77ZJXRyhLUKVDmHvF7TG1URzo4=";
  
    nativeBuildInputs = [
      protobuf
-     installShellFiles
-   ];
- 
--  nativeCheckInputs = [
--    xvfb-run
-+  checkFlags = [
-+    # Some test cases interact with X11, skip them
-+    "--skip=test_x11_clipboard"
-+    "--skip=test_x11_primary"
-   ];
- 
--  useNextest = true;
--
--  # cargo-nextest help us retry the failed test cases
--  NEXTEST_RETRIES = 5;
--
--  # Some test cases interact with X11, we use xvfb-run here
--  checkPhase = ''
--    xvfb-run --auto-servernum cargo nextest run --release --workspace --no-fail-fast --no-capture
--  '';
--
-   postInstall = ''
-     for cmd in clipcatd clipcatctl clipcat-menu clipcat-notify; do
-       installShellCompletion --cmd $cmd \

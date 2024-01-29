@@ -1,76 +1,143 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <vincent@yaxi.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/github-runners: remove single runner module, rework default name, add `noDefaultLabels`
-Date: Mon, 29 Jan 2024 18:02:03 +0000
-Message-ID: <284814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/github-runners: remove superfluous usages of `lib`
+Date: Mon, 29 Jan 2024 18:02:04 +0000
+Message-ID: <284814.patch.ae140cd46896@nixpkgs.nixlore.dev>
+In-Reply-To: <284814@nixpkgs.nixlore.dev>
+References: <284814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284814/commits/ae140cd468965f93baed78dd7be82dd8dfde179a
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Reworks the NixOS module in a few ways:
-
-### Remove `services.github-runner`
-
-Before #176691, the only way to configure a single GitHub Actions Runner was through the module `services.github-runner`.
-Now that we have `services.github-runners.<name>` which allows configuration of multiple runners, there's no need to keep the old module around.                                                                                                               The PR removes `services.github-runner` through `mkRemovedOptionModule` which points the user to `services.github-runners.<name>`.
-I also added a release notes entry.
-
-### Default runner name
-
-So far, the registration used `networking.hostName` if the configuration does not set `name`.
-However, not setting `name` was only possible through `services.github-runner` which this PR removes; when using `services.github-runners.*` the `name` defaults to the attribute name.
-Since the runner configuration script defaults to the hostname if the `--name` option is not used, the PR now allows setting `name = null` but still defaults to the attribute name.
-
-### Add module option `noDefaultLabels`
-
-[v2.305.0](https://github.com/actions/runner/releases/tag/v2.305.0) added the configuration option `--no-default-labels` which our module didn't cover so far.
-The PR adds the module option `noDefaultLabels` and asserts that the configuration uses `extraLabels` if the option is set to `true`.
-### Documentation / Node runtime / Cosmetics
-
-Make the option documentation reflect that changing the `workDir` and the `ephemeral` triggers a new runner registration.
-The module option `nodeRuntimes` still accepted `node16` as a value which the package does not accept anymore (since we don't have Node.js 16 in nixpkgs anymore).                                                                                             Also removed some superfluous usages of `lib`.
-
-### Adapt `user` and add `group`
-
-While the documentation tells us that the service would only run as a systemd dynamic user if `user == null`, this was never the case. Even if someone set the `user` option, this would only influence the username but would still use a dynamically allocated user. This PR makes the service reflect the documentation.
-
-Also adds a new `group` option which complements the already existing `user` option. The effect of the `group` option also depends on the value `user` is set to. The option's documentation describes the behavior in detail.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../github-runner/options.nix                 | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284814
-base-commit: e4bac1087a2b5e66679f682a4126bebc17dc73a0
+diff --git a/nixos/modules/services/continuous-integration/github-runner/options.nix b/nixos/modules/services/continuous-integration/github-runner/options.nix
+index b9b1ea05e967..c5ae101e66dd 100644
+--- a/nixos/modules/services/continuous-integration/github-runner/options.nix
++++ b/nixos/modules/services/continuous-integration/github-runner/options.nix
+@@ -11,18 +11,18 @@ with lib;
+   enable = mkOption {
+     default = false;
+     example = true;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Whether to enable GitHub Actions runner.
+ 
+       Note: GitHub recommends using self-hosted runners with private repositories only. Learn more here:
+       [About self-hosted runners](https://docs.github.com/en/actions/hosting-your-own-runners/about-self-hosted-runners).
+     '';
+-    type = lib.types.bool;
++    type = types.bool;
+   };
+ 
+   url = mkOption {
+     type = types.str;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Repository to add the runner to.
+ 
+       Changing this option triggers a new runner registration.
+@@ -40,7 +40,7 @@ with lib;
+ 
+   tokenFile = mkOption {
+     type = types.path;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       The full path to a file which contains either
+ 
+       * a fine-grained personal access token (PAT),
+@@ -86,7 +86,7 @@ with lib;
+     baseType = types.strMatching "^$|^[[:alnum:]]([[:alnum:]_-]{0,61}[[:alnum:]])?$";
+   in mkOption {
+     type = if includeNameDefault then baseType else types.nullOr baseType;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Name of the runner to configure. Defaults to the hostname.
+ 
+       Changing this option triggers a new runner registration.
+@@ -101,7 +101,7 @@ with lib;
+ 
+   runnerGroup = mkOption {
+     type = types.nullOr types.str;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Name of the runner group to add this runner to (defaults to the default runner group).
+ 
+       Changing this option triggers a new runner registration.
+@@ -111,7 +111,7 @@ with lib;
+ 
+   extraLabels = mkOption {
+     type = types.listOf types.str;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Extra labels in addition to the default (`["self-hosted", "Linux", "X64"]`).
+ 
+       Changing this option triggers a new runner registration.
+@@ -122,7 +122,7 @@ with lib;
+ 
+   replace = mkOption {
+     type = types.bool;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Replace any existing runner with the same name.
+ 
+       Without this flag, registering a new runner with the same name fails.
+@@ -132,7 +132,7 @@ with lib;
+ 
+   extraPackages = mkOption {
+     type = types.listOf types.package;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Extra packages to add to `PATH` of the service to make them available to workflows.
+     '';
+     default = [ ];
+@@ -140,7 +140,7 @@ with lib;
+ 
+   extraEnvironment = mkOption {
+     type = types.attrs;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Extra environment variables to set for the runner, as an attrset.
+     '';
+     example = {
+@@ -151,7 +151,7 @@ with lib;
+ 
+   serviceOverrides = mkOption {
+     type = types.attrs;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Modify the systemd service. Can be used to, e.g., adjust the sandboxing options.
+       See {manpage}`systemd.exec(5)` for more options.
+     '';
+@@ -166,7 +166,7 @@ with lib;
+ 
+   ephemeral = mkOption {
+     type = types.bool;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       If enabled, causes the following behavior:
+ 
+       - Passes the `--ephemeral` flag to the runner configuration script
+@@ -184,7 +184,7 @@ with lib;
+ 
+   user = mkOption {
+     type = types.nullOr types.str;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       User under which to run the service. If null, will use a systemd dynamic user.
+     '';
+     default = null;
+@@ -193,7 +193,7 @@ with lib;
+ 
+   workDir = mkOption {
+     type = with types; nullOr str;
+-    description = lib.mdDoc ''
++    description = mdDoc ''
+       Working directory, available as `$GITHUB_WORKSPACE` during workflow runs
+       and used as a default for [repository checkouts](https://github.com/actions/checkout).
+       The service cleans this directory on every service start.

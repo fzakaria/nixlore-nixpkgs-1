@@ -1,52 +1,66 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvmetcfg: init at 0.1.0
-Date: Mon, 29 Jan 2024 01:06:39 +0000
-Message-ID: <284649.patch.53f570534750@nixpkgs.nixlore.dev>
-In-Reply-To: <284649@nixpkgs.nixlore.dev>
-References: <284649@nixpkgs.nixlore.dev>
+Subject: `regreet` crashing before launch: couldn't create log file '/var/log/regreet/log': Permission denied
+Date: Mon, 29 Jan 2024 01:13:33 +0000
+Message-ID: <284650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284649/commits/53f570534750a1f3cb5457d27106adde7e5dff92
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284650
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvmetcfg/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/nv/nvmetcfg/package.nix
+### Describe the bug
+i was just trying `regreet` but found it crash before launch
 
-diff --git a/pkgs/by-name/nv/nvmetcfg/package.nix b/pkgs/by-name/nv/nvmetcfg/package.nix
-new file mode 100644
-index 000000000000..9345d126c9c2
---- /dev/null
-+++ b/pkgs/by-name/nv/nvmetcfg/package.nix
-@@ -0,0 +1,27 @@
-+{ lib
-+, rustPlatform
-+, fetchFromGitHub
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nvmetcfg";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "vifino";
-+    repo = "nvmetcfg";
-+    rev = "v${version}";
-+    hash = "sha256-LoQTcHM6czzQ5ZwXcklFXf/7WlRsoJTF61UhQ56aleQ=";
-+  };
-+
-+  cargoHash = "sha256-yZ4UAx95f/cjeObBtzpiYtwDjgOgkKnD64yGe6ouVGw=";
-+
-+  meta = with lib; {
-+    description = "NVMe-oF Target Configuration Utility for Linux";
-+    homepage = "https://github.com/vifino/nvmetcfg";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ nickcao ];
-+    mainProgram = "nvmetcfg";
-+    platforms = platforms.linux;
-+  };
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. rebuild to enable regreet
+
+    ```nix
+    {
+      programs.regreet.enable = true;
+      services.greetd = {
+        enable = true;
+        settings = rec {
+          initial_session = {
+            user = "kiara";
+            command = "${pkgs.greetd.regreet}/bin/regreet";
+          };
+          default_session = initial_session;
+        };
+      };
+    }
+    ```
+
+2. reboot
+3. find crash with message `couldn't create log file '/var/log/regreet/log': Permission denied`
+
+### Expected behavior
+no crash
+
+### Screenshots
+-
+
+### Additional context
+this could also relate to the recent PR #257719
+
+### Notify maintainers
+
+@fufexan @CardboardTurkey
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.1-zen1, NixOS, 24.05 (Uakari), 24.05.20240123.b43bb23`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(kiara): `"home-manager"`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/j8j4iznlj9dinlnyaziayfhgyq6z1fcq-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284650

@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tesla-fleet-api: init at 0.2.3
-Date: Mon, 29 Jan 2024 23:30:06 +0000
-Message-ID: <284863.c1915756785@nixpkgs.nixlore.dev>
-In-Reply-To: <284863@nixpkgs.nixlore.dev>
-References: <284863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix: microsoft-edge: msedge-sandbox hardened kernel
+Date: Mon, 29 Jan 2024 23:35:45 +0000
+Message-ID: <284843.c1915762480@nixpkgs.nixlore.dev>
+In-Reply-To: <284843@nixpkgs.nixlore.dev>
+References: <284843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284863#issuecomment-1915756785
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284843#issuecomment-1915762480
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+suid wrappers get set with the security.wrappers option. I haven’t used it much so not sure how to use it with edge looking for a specific path.
 
-  2 packages built:
-
-- python311Packages.tesla-fleet-api
-- python311Packages.tesla-fleet-api.dist
+not immediately seeing chromium doing this. But how security.wrappers works is where I would start

@@ -1,71 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.pynndescent: fix build
-Date: Mon, 29 Jan 2024 18:58:06 +0000
-Message-ID: <284821.patch.11f47cd86f77@nixpkgs.nixlore.dev>
-In-Reply-To: <284821@nixpkgs.nixlore.dev>
-References: <284821@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.cryptolyzer: 0.12.1 -> 0.12.2
+Date: Mon, 29 Jan 2024 18:58:07 +0000
+Message-ID: <284820.patch.e4e094cfbb35@nixpkgs.nixlore.dev>
+In-Reply-To: <284820@nixpkgs.nixlore.dev>
+References: <284820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284821/commits/11f47cd86f77572d8a1d60445797e7409df6c265
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284820/commits/e4e094cfbb3572c2ef248b9fe4e56098637b9bb6
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://gitlab.com/coroner/cryptolyzer/-/blob/v0.12.2/CHANGELOG.md
 ---
- .../python-modules/pynndescent/default.nix    | 21 ++++---------------
- 1 file changed, 4 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/cryptolyzer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynndescent/default.nix b/pkgs/development/python-modules/pynndescent/default.nix
-index 9817ba9935d9..beb9da6bd327 100644
---- a/pkgs/development/python-modules/pynndescent/default.nix
-+++ b/pkgs/development/python-modules/pynndescent/default.nix
-@@ -8,6 +8,7 @@
- , numba
- , scikit-learn
- , scipy
-+, setuptools
- , pytestCheckHook
- , pythonOlder
- }:
-@@ -15,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/cryptolyzer/default.nix b/pkgs/development/python-modules/cryptolyzer/default.nix
+index 93f680a6238d..61d5a4a3f664 100644
+--- a/pkgs/development/python-modules/cryptolyzer/default.nix
++++ b/pkgs/development/python-modules/cryptolyzer/default.nix
+@@ -18,7 +18,7 @@
+ 
  buildPythonPackage rec {
-   pname = "pynndescent";
-   version = "0.5.11";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "cryptolyzer";
+-  version = "0.12.1";
++  version = "0.12.2";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-@@ -24,12 +25,8 @@ buildPythonPackage rec {
-     hash = "sha256-b0TO2dWp2iyH2bL/8wu1MIVAwGV2BeTVzeftMnW7rVA=";
+   disabled = pythonOlder "3.7";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "CryptoLyzer";
+     inherit version;
+-    hash = "sha256-1Ec57A5lCjy9FsA3vDmCyfOeHZaQz01FNiKyNV3eJfc=";
++    hash = "sha256-UffFdQ+MiB8kPzqnmWdnGRwAAM9wJwpUDK2bPvPvH0c=";
    };
  
--  patches = [
--    # https://github.com/lmcinnes/pynndescent/pull/224
--    (fetchpatch {
--      url = "https://github.com/lmcinnes/pynndescent/commit/86e0d716a3a4d5f4e6a0a3c2952f6fe339524e96.patch";
--      hash = "sha256-dfnT5P9Qsn/nSAr4Ysqo/olbLLfoZXvBRz33yzhN3J4=";
--    })
-+  nativeBuildInputs = [
-+    setuptools
-   ];
- 
-   propagatedBuildInputs = [
-@@ -46,16 +43,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # numpy.core._exceptions._UFuncNoLoopError
--    "test_sparse_nn_descent_query_accuracy_angular"
--    "test_nn_descent_query_accuracy_angular"
--    "test_alternative_distances"
--    # scipy: ValueError: Unknown Distance Metric: wminkowski
--    # https://github.com/scikit-learn/scikit-learn/pull/21741
--    "test_weighted_minkowski"
--  ];
--
-   pythonImportsCheck = [
-     "pynndescent"
-   ];
+   postPatch = ''

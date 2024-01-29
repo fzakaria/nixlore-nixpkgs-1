@@ -1,59 +1,46 @@
-From: "Leah Amelia Chen" <hi@pluie.me>
+From: "gaurang-ingale" <gaurang-ingale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] vesktop: add disable update checking patch
-Date: Mon, 29 Jan 2024 21:27:33 +0000
-Message-ID: <284842.patch.fd24091504e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] unison-ucm: 0.5.12 -> 0.5.13 (#281562)
+Date: Mon, 29 Jan 2024 21:27:34 +0000
+Message-ID: <284842.patch.d2a9c9ce6a08@nixpkgs.nixlore.dev>
 In-Reply-To: <284842@nixpkgs.nixlore.dev>
 References: <284842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/fd24091504e300ece51ba3e46b257f0ef5a2d3be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284842/commits/d2a9c9ce6a08c86a8bdcf1f5ad350bbc293aed73
 X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in [NixOS/nixpkgs#281669](https://github.com/NixOS/nixpkgs/pull/281669#issuecomment-1899451746), it might be more beneficial to disable the update checker
-and prevent the users from being annoyed to update to a version that's
-not yet built in Nixpkgs.
+(cherry picked from commit 7f167083de849811cd12d44ec37cbed4bb94f173)
 
-A builtin option for disabling the update checker does exist, however
-it's buried very deeply within Vesktop settings and normal users may not
-ever be aware of its existence — better to do it in Nixpkgs itself
-
-(cherry picked from commit e8b7dc9c267c8123d0b053616d4bcf3a3ead6b42)
+Co-authored-by: Rafael Fernández López <ereslibre@ereslibre.es>
 ---
- .../by-name/ve/vesktop/disable_update_checking.patch | 12 ++++++++++++
- pkgs/by-name/ve/vesktop/package.nix                  |  1 +
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/by-name/ve/vesktop/disable_update_checking.patch
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ve/vesktop/disable_update_checking.patch b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
-new file mode 100644
-index 000000000000..590951b675c0
---- /dev/null
-+++ b/pkgs/by-name/ve/vesktop/disable_update_checking.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/updater/main.ts b/src/updater/main.ts
-+index 059afb9..274802e 100644
-+--- a/src/updater/main.ts
-++++ b/src/updater/main.ts
-+@@ -77,6 +77,7 @@ function isOutdated(oldVersion: string, newVersion: string) {
-+ }
-+ 
-+ export async function checkUpdates() {
-++    return;
-+     if (Settings.store.checkUpdates === false) return;
-+ 
-+     try {
-diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
-index 74f52e2c9278..773928d4186c 100644
---- a/pkgs/by-name/ve/vesktop/package.nix
-+++ b/pkgs/by-name/ve/vesktop/package.nix
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index bad47d45e11a..ab1e8aeea6f2 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -11,17 +11,17 @@
  
-   patches = [
-     (substituteAll { inherit vencord; src = ./use_system_vencord.patch; })
-+    ./disable_update_checking.patch
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.12";
++  version = "0.5.13";
  
-   ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-naX80UdSAwFAGS04Zd5VyVS2KQWnotE4+mJxWYRXXNU=";
++      hash = "sha256-/iaL3jTwUeGhfPgZ08njopkOC5t4RY3zggn0n2zLTnw=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-RD6pHDQI8ssU/E8LzLXmqtedLCL5wZV/bO3KHIWiYN8=";
++      hash = "sha256-ZxuHpcyt0zxXMiltue99Tzrlvsrrb1cL3LNcGIo5NsI=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.

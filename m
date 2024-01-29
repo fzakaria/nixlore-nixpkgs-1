@@ -1,22 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
-Date: Mon, 29 Jan 2024 06:51:26 +0000
-Message-ID: <284580.rc1469141927@nixpkgs.nixlore.dev>
-In-Reply-To: <284580.patch.c2e3bdf541bc@nixpkgs.nixlore.dev>
-References: <284580@nixpkgs.nixlore.dev> <284580.patch.c2e3bdf541bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sbcl: 2.4.0 -> 2.4.1
+Date: Mon, 29 Jan 2024 06:52:54 +0000
+Message-ID: <284591.c1914068556@nixpkgs.nixlore.dev>
+In-Reply-To: <284591@nixpkgs.nixlore.dev>
+References: <284591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580#discussion_r1469141927
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284591#issuecomment-1914068556
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
-> @@ -0,0 +1,71 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +, colorVariants ? []
-
-It's not inherently clear that empty list means install all icons. It would be nice with a small comment here.
+Ah apparently the check by @infinisil checks for new top-level call and not for new _files_ being called from the top-level, so the directory has to be moved to `pkgs/by-name/sb/sbcl` and all the calls to it retargeted. But hopefully this shouldn't break anything in the process…

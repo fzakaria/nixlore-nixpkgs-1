@@ -1,42 +1,51 @@
-From: "gaurang-ingale" <gaurang-ingale@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix: microsoft-edge: msedge-sandbox hardened kernel
-Date: Mon, 29 Jan 2024 23:24:22 +0000
-Message-ID: <284843.c1915750904@nixpkgs.nixlore.dev>
-In-Reply-To: <284843@nixpkgs.nixlore.dev>
-References: <284843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dsmr-parser: 1.3.1 -> 1.3.2
+Date: Mon, 29 Jan 2024 23:28:44 +0000
+Message-ID: <284866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284843#issuecomment-1915750904
-X-GitHub-Login: gaurang-ingale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284866
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How are you getting the sandbox error to come up?. I’m not seeing it, I presume because it’s successfully setting up a user namespace
+Diff: https://github.com/ndokter/dsmr_parser/compare/refs/tags/v1.3.1...v1.3.2
 
-Thanks for the quick response.
+Changelog: https://github.com/ndokter/dsmr_parser/releases/tag/v1.3.2
 
-#### For some background info on the issue:
+## Description of changes
 
-##### It all started as follows:
+## Things done
 
-- Kernel currently in use (from the nixos-23.11 GitHub Branch using flakes)
-  - `linuxPackages_6_1_hardened`
-- Edge Browser Package (also from the nixos-23.11 GitHub Branch using flakes)
-- the normal linux kernel does not have any issues, as it does not apply hardening to unprivileged user namespaces.
-
-##### I have since tried the following
-- Use the microsoft-edge package from the unstable and master branch
-- All other packages were used from the nixos-23.11 branch
-
-##### Kernel Args
-- `kernel.unprivileged_userns_clone` was NOT enabled
-Reasoning: https://security.stackexchange.com/questions/209529/what-does-enabling-kernel-unprivileged-userns-clone-do
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Setting the `setuid` flag on the msedge-sandbox file should solve the issue, but for some reason I cannot set the setuid flag using the chmod command. Probably because only the root user can set setuid flags on files? My supposed fix is therefore not really a fix for this issue.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-Do you know how one could use [security.wrappers](https://search.nixos.org/options?channel=23.11&show=security.wrappers&from=0&size=50&sort=relevance&type=packages&query=security.wrappers) inside the mkDerivation of the microsoft-edge package?
+GitHub: https://github.com/NixOS/nixpkgs/pull/284866
+base-commit: 62748bdf4286c1b1a3eedb8a5bc4e9198e8c7610

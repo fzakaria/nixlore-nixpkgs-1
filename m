@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.aio-geojson-usgs-earthquakes: 0.2 -> 0.3
-Date: Mon, 29 Jan 2024 08:48:25 +0000
-Message-ID: <284728.patch.f562ab1814e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.aio-geojson-geonetnz-quakes: 0.15 -> 0.16
+Date: Mon, 29 Jan 2024 08:48:26 +0000
+Message-ID: <284728.patch.a90104212571@nixpkgs.nixlore.dev>
 In-Reply-To: <284728@nixpkgs.nixlore.dev>
 References: <284728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284728/commits/f562ab1814e1790cdde92b5e379fb62859c894bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284728/commits/a90104212571fe20f4678c93f97f83860aec1f24
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/exxamalte/python-aio-geojson-usgs-earthquakes/compare/refs/tags/v0.2...v0.3
+Diff: https://github.com/exxamalte/python-aio-geojson-geonetnz-quakes/compare/refs/tags/v0.15...v0.16
 
-Changelog: https://github.com/exxamalte/python-aio-geojson-usgs-earthquakes/blob/v0.3/CHANGELOG.md
+Changelog: https://github.com/exxamalte/python-aio-geojson-geonetnz-quakes/blob/v0.16/CHANGELOG.md
 ---
- .../aio-geojson-usgs-earthquakes/default.nix    | 17 +++++++++++------
+ .../aio-geojson-geonetnz-quakes/default.nix     | 17 +++++++++++------
  1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix b/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
-index 89a1fd75b8f2..339481624a35 100644
---- a/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-usgs-earthquakes/default.nix
+diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
+index f8daf10c3c1f..65973321f95b 100644
+--- a/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
 @@ -1,29 +1,34 @@
  { lib
  , aio-geojson-client
@@ -39,10 +39,10 @@ index 89a1fd75b8f2..339481624a35 100644
  }:
  
  buildPythonPackage rec {
-   pname = "aio-geojson-usgs-earthquakes";
--  version = "0.2";
+   pname = "aio-geojson-geonetnz-quakes";
+-  version = "0.15";
 -  format = "setuptools";
-+  version = "0.3";
++  version = "0.16";
 +  pyproject = true;
  
 -  disabled = pythonOlder "3.7";
@@ -50,10 +50,10 @@ index 89a1fd75b8f2..339481624a35 100644
  
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-geojson-usgs-earthquakes";
+     repo = "python-aio-geojson-geonetnz-quakes";
      rev = "refs/tags/v${version}";
--    hash = "sha256-ET8wcOep4tSZJXyL+XvfW2j9eKp6LrBk/g18ZlgLIzc=";
-+    hash = "sha256-Q9vBy5R5N5ihJdSMALo88qVYcFVs2/33lYRPdLej4S8=";
+-    hash = "sha256-/EPPEGLtiZBorZMnVg0NqwnHCbCXyZzz4449MzAYQx8=";
++    hash = "sha256-8OpmA3yHjUY+N5Obri4RWeuJiW916xGSWUYUgdpmjkw=";
    };
  
 +  nativeBuildInputs = [
@@ -63,12 +63,12 @@ index 89a1fd75b8f2..339481624a35 100644
    propagatedBuildInputs = [
      aio-geojson-client
      aiohttp
-@@ -37,7 +42,7 @@ buildPythonPackage rec {
-   ];
+@@ -33,7 +38,7 @@ buildPythonPackage rec {
+   __darwinAllowLocalNetworking = true;
  
-   checkInputs = [
+   nativeCheckInputs = [
 -    aresponses
 +    aioresponses
      pytest-asyncio
+     pytestCheckHook
    ];
- 

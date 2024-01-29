@@ -1,27 +1,22 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Mon, 29 Jan 2024 09:17:59 +0000
-Message-ID: <282148.rc1469286851@nixpkgs.nixlore.dev>
-In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ffmpeg: some clean-up
+Date: Mon, 29 Jan 2024 10:44:28 +0000
+Message-ID: <282338.rc1469405395@nixpkgs.nixlore.dev>
+In-Reply-To: <282338.rc1460549139@nixpkgs.nixlore.dev>
+References: <282338@nixpkgs.nixlore.dev> <282338.rc1460549139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1469286851
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282338#discussion_r1469405395
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-> @@ -1,89 +1,73 @@
-> [...]
-> -  configurePhase = ''
-> -    runHook preConfigure
-> +  inherit bazel;
->  
-> -    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
-> -    cd src && python build_mozc.py gyp --gypdir=${python3Packages.gyp}/bin --server_dir=$out/lib/mozc
-> +  fetchAttrs = {
-> +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -534,6 +531,12 @@ stdenv.mkDerivation (finalAttrs: {
+>      (enableFeature withZimg "libzimg")
+>      (enableFeature withZlib "zlib")
+>      (enableFeature withZmq "libzmq")
+> +  # Sort into the options above if version is the oldest supported version
 
-apologies, i just read documentation :-) cc @pineapplehunter
+Also sorting tools don't really work if they are inserted in between regular enableFeature options

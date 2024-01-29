@@ -1,15 +1,17 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.4.1 -> 0.5.0
-Date: Mon, 29 Jan 2024 05:30:00 +0000
-Message-ID: <284139.c1913990134@nixpkgs.nixlore.dev>
-In-Reply-To: <284139@nixpkgs.nixlore.dev>
-References: <284139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxclocker: 1.4.0 -> 1.5.0
+Date: Mon, 29 Jan 2024 05:35:00 +0000
+Message-ID: <284535.rc1469095920@nixpkgs.nixlore.dev>
+In-Reply-To: <284535.patch.284ed7b9144f@nixpkgs.nixlore.dev>
+References: <284535@nixpkgs.nixlore.dev> <284535.patch.284ed7b9144f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284139#issuecomment-1913990134
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284535#discussion_r1469095920
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @GaetanLepage ☺️
+> diff --git a/pkgs/by-name/tu/tuxclocker-plugins/package.nix b/pkgs/by-name/tu/tuxclocker-plugins/package.nix
+
+Remove `git` from arguments.

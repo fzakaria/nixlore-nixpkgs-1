@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass2csv: 1.1.0 -> 1.1.1
-Date: Mon, 29 Jan 2024 06:39:42 +0000
-Message-ID: <284704.rc1469134508@nixpkgs.nixlore.dev>
-In-Reply-To: <284704.patch.450099daddb9@nixpkgs.nixlore.dev>
-References: <284704@nixpkgs.nixlore.dev> <284704.patch.450099daddb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.1.49 -> 16.1.51
+Date: Mon, 29 Jan 2024 06:40:59 +0000
+Message-ID: <284620.c1914056271@nixpkgs.nixlore.dev>
+In-Reply-To: <284620@nixpkgs.nixlore.dev>
+References: <284620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284704#discussion_r1469134508
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284620#issuecomment-1914056271
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass2csv/default.nix b/pkgs/tools/security/pass2csv/default.nix
-> @@ -7,12 +7,12 @@
->  
->  buildPythonApplication rec {
->    pname = "pass2csv";
-> -  version = "1.1.0";
-> +  version = "1.1.1";
->    format = "pyproject";
-
-```suggestion
-  pyproject = true;
-```
+@ofborg build sageWithDoc

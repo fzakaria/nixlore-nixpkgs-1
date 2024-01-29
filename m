@@ -1,19 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.25.4 -> 0.25.5
-Date: Mon, 29 Jan 2024 07:47:58 +0000
-Message-ID: <284335.r1848010394@nixpkgs.nixlore.dev>
-In-Reply-To: <284335@nixpkgs.nixlore.dev>
-References: <284335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale-nginx-auth: 1.58.0 -> 1.58.2
+Date: Mon, 29 Jan 2024 07:51:44 +0000
+Message-ID: <284369.merged.1706514704@nixpkgs.nixlore.dev>
+In-Reply-To: <284369@nixpkgs.nixlore.dev>
+References: <284369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284335#pullrequestreview-1848010394
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284369
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fix for the NixOS test is here https://github.com/NixOS/nixpkgs/pull/284711
-
-Reviewed-by: misuzu <misuzu@users.noreply.github.com>
+Merged into master as 57ce9050ca1da0025dd472d89ebf8bdd05159904.

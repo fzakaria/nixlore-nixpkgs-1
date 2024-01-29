@@ -1,47 +1,52 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/moonraker: fix update_manager.enable_system_updates being [bool] and not bool
-Date: Mon, 29 Jan 2024 16:31:45 +0000
-Message-ID: <284800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/moonraker: fix update_manager.enable_system_updates being [bool] and not bool
+Date: Mon, 29 Jan 2024 16:31:46 +0000
+Message-ID: <284800.patch.392b32b2af4e@nixpkgs.nixlore.dev>
+In-Reply-To: <284800@nixpkgs.nixlore.dev>
+References: <284800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284800/commits/392b32b2af4ea9c02e1c360cdf6d8e337ed59f56
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/moonraker.nix | 23 ++++++++++++-----------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284800
-base-commit: 58c2a31a59bc10db8ce70727f418b45b6b41785a
+diff --git a/nixos/modules/services/misc/moonraker.nix b/nixos/modules/services/misc/moonraker.nix
+index 4e419aafa990..f043cc83bf05 100644
+--- a/nixos/modules/services/misc/moonraker.nix
++++ b/nixos/modules/services/misc/moonraker.nix
+@@ -103,17 +103,18 @@ in {
+ 
+   config = mkIf cfg.enable {
+     warnings = []
+-      ++ optional (cfg.settings.update_manager.enable_system_updates or false)
+-        ''Enabling update_manager is not supported on NixOS and will lead to non-removable warnings in some clients.''
+-      ++ optional (cfg.configDir != null)
+-        ''
+-          services.moonraker.configDir has been deprecated upstream and will be removed.
+-
+-          Action: ${
+-            if cfg.configDir == unifiedConfigDir then "Simply remove services.moonraker.configDir from your config."
+-            else "Move files from `${cfg.configDir}` to `${unifiedConfigDir}` then remove services.moonraker.configDir from your config."
+-          }
+-        '';
++      ++ (optional (head (cfg.settings.update_manager.enable_system_updates or [false])) ''
++        Enabling system updates is not supported on NixOS and will lead to non-removable warnings in some clients.
++      '')
++      ++ (optional (cfg.configDir != null) ''
++        services.moonraker.configDir has been deprecated upstream and will be removed.
++
++        Action: ${
++          if cfg.configDir == unifiedConfigDir
++          then "Simply remove services.moonraker.configDir from your config."
++          else "Move files from `${cfg.configDir}` to `${unifiedConfigDir}` then remove services.moonraker.configDir from your config."
++        }
++        '');
+ 
+     assertions = [
+       {

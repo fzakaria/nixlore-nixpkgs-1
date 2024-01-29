@@ -1,38 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "gaurang-ingale" <gaurang-ingale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
-Date: Mon, 29 Jan 2024 23:47:55 +0000
-Message-ID: <284867.rc1470378813@nixpkgs.nixlore.dev>
-In-Reply-To: <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
-References: <284867@nixpkgs.nixlore.dev> <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix: microsoft-edge: msedge-sandbox hardened kernel
+Date: Mon, 29 Jan 2024 23:48:32 +0000
+Message-ID: <284843.c1915776451@nixpkgs.nixlore.dev>
+In-Reply-To: <284843@nixpkgs.nixlore.dev>
+References: <284843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1470378813
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284843#issuecomment-1915776451
+X-GitHub-Login: gaurang-ingale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pa-notify/package.nix b/pkgs/by-name/pa/pa-notify/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  meta = {
-> +    homepage = "https://github.com/ikrivosheev/pa-notify";
-> +    description = "PulseAudio or PipeWire volume notification";
-> +    license = with lib.licenses; [ mit ];
-> +    maintainers = with lib.maintainers; [ juancmuller ];
-> +    mainProgram = "pa-notify";
-> +    platforms = lib.platforms.unix;
-> +  };
+> suid wrappers get set with the security.wrappers option. I haven’t used it much so not sure how to use it with edge looking for a specific path.
+>
+> not immediately seeing chromium doing this. But how security.wrappers works is where I would start
 
-`with lib;` is preferred for the `meta` attribute, and since licenses rarely change, we don't need to use an array for that.
-
-```suggestion
-  meta = with lib; {
-    homepage = "https://github.com/ikrivosheev/pa-notify";
-    description = "PulseAudio or PipeWire volume notification";
-    license = licenses.mit;
-    maintainers = with maintainers; [ juancmuller ];
-    mainProgram = "pa-notify";
-    platforms = platforms.unix;
-  };
-```
+Yeah, was thinking the same. I will study `security.wrappers` in the coming days to see how one could use it inside derivations directly.

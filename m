@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytrafikverket: 0.3.9.2 -> 0.3.10
-Date: Mon, 29 Jan 2024 08:35:06 +0000
-Message-ID: <284663.merged.1706517306@nixpkgs.nixlore.dev>
-In-Reply-To: <284663@nixpkgs.nixlore.dev>
-References: <284663@nixpkgs.nixlore.dev>
+Subject: Re: `regreet` crashing before launch: couldn't create log file '/var/log/regreet/log': Permission denied
+Date: Mon, 29 Jan 2024 08:36:44 +0000
+Message-ID: <284650.c1914206374@nixpkgs.nixlore.dev>
+In-Reply-To: <284650@nixpkgs.nixlore.dev>
+References: <284650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284650#issuecomment-1914206374
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f84d4ed52a3955cb1c8fa31ba669c87fca40b3a3.
+I think I see the problem. The directory is only writable by the user, and it's set to `greeter` (should not have been hardcoded), when in reality it should be `kiara`. I'll make a PR that fixes it.

@@ -1,51 +1,80 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "Michael Evans" <michaelgrahamevans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] confy: 0.7.0 -> 0.7.1
-Date: Mon, 29 Jan 2024 06:20:52 +0000
-Message-ID: <284700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] confy: 0.7.0 -> 0.7.1
+Date: Mon, 29 Jan 2024 06:20:53 +0000
+Message-ID: <284700.patch.3451d89dfeea@nixpkgs.nixlore.dev>
+In-Reply-To: <284700@nixpkgs.nixlore.dev>
+References: <284700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284700/commits/3451d89dfeea9336f192b51b0372076beed040ca
 X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://git.sr.ht/~fabrixxm/confy/refs/0.7.1): mostly translations, metadata and source formatting changes.
-
-In the nix file, I have sorted dependencies, clarified that the license is GPL3 _or later_, added `mainProgram` and switched to the `finalAttrs` pattern.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/confy/default.nix | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284700
-base-commit: fc9c35710e78e24a3d0a5839df2e53661d18f69b
+diff --git a/pkgs/applications/misc/confy/default.nix b/pkgs/applications/misc/confy/default.nix
+index b8e57bd84b95..5d9a97d95425 100644
+--- a/pkgs/applications/misc/confy/default.nix
++++ b/pkgs/applications/misc/confy/default.nix
+@@ -1,9 +1,9 @@
+-{ blueprint-compiler
++{ lib
++, blueprint-compiler
+ , desktop-file-utils
+ , fetchFromSourcehut
+ , gobject-introspection
+ , gtk4
+-, lib
+ , libadwaita
+ , libnotify
+ , meson
+@@ -14,25 +14,25 @@
+ , wrapGAppsHook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "confy";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromSourcehut {
+     owner = "~fabrixxm";
+     repo = "confy";
+-    rev = version;
+-    hash = "sha256-q8WASTNbiBuKb2tPQBmUL9ji60PRAPnYOTYxnUn0MAw=";
++    rev = finalAttrs.version;
++    hash = "sha256-BXQDnRRt2Kuqc1Gwx6Ba6BoEWhICTCsWWkGlBsStyT8=";
+   };
+ 
+   nativeBuildInputs = [
+     blueprint-compiler
+     desktop-file-utils
++    gobject-introspection
+     meson
+     ninja
+     pkg-config
+     wrapGAppsHook
+-    gobject-introspection
+   ];
+ 
+   buildInputs = [
+@@ -50,10 +50,11 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
++    changelog = "https://git.sr.ht/~fabrixxm/confy/refs/${finalAttrs.version}";
+     description = "Conferences schedule viewer";
+     homepage = "https://confy.kirgroup.net/";
+-    changelog = "https://git.sr.ht/~fabrixxm/confy/refs/${version}";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
++    mainProgram = "confy";
+     maintainers = with maintainers; [ michaelgrahamevans ];
+   };
+-}
++})

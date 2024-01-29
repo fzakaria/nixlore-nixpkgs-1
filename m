@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aseprite.skia: unpin icu58
-Date: Mon, 29 Jan 2024 20:55:55 +0000
-Message-ID: <283365.merged.1706561755@nixpkgs.nixlore.dev>
-In-Reply-To: <283365@nixpkgs.nixlore.dev>
-References: <283365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcp: 0.16.0 -> 0.18.1
+Date: Mon, 29 Jan 2024 23:32:29 +0000
+Message-ID: <283500.r1849964977@nixpkgs.nixlore.dev>
+In-Reply-To: <283500@nixpkgs.nixlore.dev>
+References: <283500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283365
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283500#pullrequestreview-1849964977
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c05035166dea7b14865e92359ef9d71a5aa823a.
+Approved.
+
+Checked program functionality.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

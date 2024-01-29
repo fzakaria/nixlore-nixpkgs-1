@@ -1,50 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "clogwyn55" <clogwyn55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.robotframework-seleniumlibrary: fix tests
-Date: Mon, 29 Jan 2024 02:09:32 +0000
-Message-ID: <284654.patch.4dd4cdf07a86@nixpkgs.nixlore.dev>
-In-Reply-To: <284654@nixpkgs.nixlore.dev>
-References: <284654@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kodiPackages.steam-launcher_3.5.1_=E2=86=92_3.7?= =?utf-8?q?.8?=
+Date: Mon, 29 Jan 2024 02:12:18 +0000
+Message-ID: <284655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284654/commits/4dd4cdf07a865f21b711e36ca35fb86edea1daff
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284655
+X-GitHub-Login: clogwyn55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 21 +++----------------
- 1 file changed, 3 insertions(+), 18 deletions(-)
+Current version was prior to [this commit](https://github.com/teeedubb/teeedubb-xbmc-repo/commit/2e7c6b477eca387e74fd9ec90878ae636d4830e3) and therefore broken. Error: "translatePath is not a method of xbmc."
 
-diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
-index d014d0441975..961d967b31e6 100644
---- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
-+++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
-@@ -41,24 +41,9 @@ buildPythonPackage rec {
-     robotstatuschecker
-   ];
- 
--  disabledTestPaths = [
--    # https://github.com/robotframework/SeleniumLibrary/issues/1804
--    "utest/test/keywords/test_webdrivercache.py"
--  ];
--
--  disabledTests = [
--    "test_create_opera_executable_path_not_set"
--    "test_create_opera_executable_path_set"
--    "test_create_opera_with_options"
--    "test_create_opera_with_service_log_path_real_path"
--    "test_get_executable_path"
--    "test_get_ff_profile_instance_FirefoxProfile"
--    "test_has_options"
--    "test_importer"
--    "test_log_file_with_index_exist"
--    "test_opera"
--    "test_single_method"
--  ];
-+  preCheck = ''
-+    mkdir utest/output_dir
-+  '';
- 
-   meta = with lib; {
-     changelog = "https://github.com/robotframework/SeleniumLibrary/blob/${src.rev}/docs/SeleniumLibrary-${version}.rst";
+- Package name: kodiPackages.steam-launcher
+- Latest released version: 3.7.8
+- Current version on the unstable channel: 3.5.1
+- Current version on the stable/release channel: 3.5.1
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@aanderse 
+
+---
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284655

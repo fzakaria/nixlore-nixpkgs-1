@@ -1,33 +1,29 @@
-From: "antheas" <antheas@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] handheld-daemon: init at 1.1.0
-Date: Mon, 29 Jan 2024 19:47:36 +0000
-Message-ID: <277661.rc1470120060@nixpkgs.nixlore.dev>
-In-Reply-To: <277661.rc1470103784@nixpkgs.nixlore.dev>
-References: <277661@nixpkgs.nixlore.dev> <277661.rc1470103784@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 19:50:03 +0000
+Message-ID: <277661.rc1470123008@nixpkgs.nixlore.dev>
+In-Reply-To: <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
+References: <277661@nixpkgs.nixlore.dev> <277661.patch.b960a217bd35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1470120060
-X-GitHub-Login: antheas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277661#discussion_r1470123008
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/nixos/modules/services/hardware/handheld-daemon.nix b/nixos/modules/services/hardware/handheld-daemon.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  pname = "handheld-daemon";
-> +  version = "1.1.0";
-> +  format = "pyproject";
+> +      description = "Handheld Daemon";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "hhd-dev";
-> +    repo = "hhd";
-> +    rev = "abe34c6841476f5b41afe30ee18ff3e510402d68";
+> +      wantedBy = [ "multi-user.target" ];
+> +
+> +      restartIfChanged = true;
+> +
+> +      serviceConfig = {
+> +        ExecStart = "${ cfg.package }/bin/hhd --user ${ cfg.user }";
 
-I don't know if it is helpful context, but hhd is versioned and also provided as a source tar ball from pypi.
-
-https://pypi.org/project/hhd/
-
-This nix pr builds from GitHub, but copr and aur both build from pypi.
-
-So it may be better without the v
+```suggestion
+        ExecStart = "${lib.getExe cfg.package} --user ${cfg.user}";
+```

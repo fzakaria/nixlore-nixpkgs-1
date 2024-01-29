@@ -1,49 +1,72 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ocamlPackages.lambdapi: use why3 built with the same version of OCaml
-Date: Mon, 29 Jan 2024 08:40:47 +0000
-Message-ID: <284719.patch.a7c970620f58@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] why3: move the OCaml library to its own dev output
+Date: Mon, 29 Jan 2024 08:40:48 +0000
+Message-ID: <284719.patch.1cdafc546a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <284719@nixpkgs.nixlore.dev>
 References: <284719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284719/commits/a7c970620f585f5172008a97d1e858912d556050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284719/commits/1cdafc546a3bd36c4700113539f18511237118d0
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39f625d0c789c650d28c3bc592dabe9feecd03c0)
+(cherry picked from commit fc9bf3f31e15657978200e81ef3d9e9f75e581ad)
 ---
- pkgs/development/ocaml-modules/lambdapi/default.nix | 3 +--
- pkgs/top-level/ocaml-packages.nix                   | 4 +++-
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/applications/science/logic/easycrypt/default.nix | 3 ++-
+ pkgs/applications/science/logic/why3/default.nix      | 7 +++++++
+ pkgs/development/tools/analysis/frama-c/default.nix   | 2 +-
+ 3 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lambdapi/default.nix b/pkgs/development/ocaml-modules/lambdapi/default.nix
-index ddb428f720ee..f4d1cdb717b7 100644
---- a/pkgs/development/ocaml-modules/lambdapi/default.nix
-+++ b/pkgs/development/ocaml-modules/lambdapi/default.nix
-@@ -19,8 +19,7 @@ buildDunePackage rec {
-   pname = "lambdapi";
-   version = "2.3.1";
+diff --git a/pkgs/applications/science/logic/easycrypt/default.nix b/pkgs/applications/science/logic/easycrypt/default.nix
+index 2ea2dea70718..3b1a2555d177 100644
+--- a/pkgs/applications/science/logic/easycrypt/default.nix
++++ b/pkgs/applications/science/logic/easycrypt/default.nix
+@@ -22,11 +22,12 @@ stdenv.mkDerivation rec {
+     batteries
+     dune-build-info
+     inifiles
++    why3
+     yojson
+     zarith
+   ];
  
--  minimalOCamlVersion = "4.08";
--  duneVersion = "3";
-+  minimalOCamlVersion = "4.12";
+-  propagatedBuildInputs = [ why3 ];
++  propagatedBuildInputs = [ why3.out ];
  
-   src = fetchurl {
-     url = "https://github.com/Deducteam/lambdapi/releases/download/${version}/lambdapi-${version}.tbz";
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e36b9fe37455..1b0af29f45f3 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -919,7 +919,9 @@ let
+   strictDeps = true;
  
-     lambda-term = callPackage ../development/ocaml-modules/lambda-term { };
+diff --git a/pkgs/applications/science/logic/why3/default.nix b/pkgs/applications/science/logic/why3/default.nix
+index 758d11e4252a..1676ca4c2a4f 100644
+--- a/pkgs/applications/science/logic/why3/default.nix
++++ b/pkgs/applications/science/logic/why3/default.nix
+@@ -55,8 +55,15 @@ stdenv.mkDerivation rec {
+     (lib.enableFeature ideSupport "ide")
+   ];
  
--    lambdapi = callPackage ../development/ocaml-modules/lambdapi { };
-+    lambdapi = callPackage ../development/ocaml-modules/lambdapi {
-+      why3 = pkgs.why3.override { ocamlPackages = self; };
-+    };
++  outputs = [ "out" "dev" ];
++
+   installTargets = [ "install" "install-lib" ];
  
-     lambdasoup = callPackage ../development/ocaml-modules/lambdasoup { };
++  postInstall = ''
++    mkdir -p $dev/lib
++    mv $out/lib/ocaml $dev/lib/
++  '';
++
+   passthru.withProvers = callPackage ./with-provers.nix {};
  
+   meta = with lib; {
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index e1a6b8c34162..e99c9df387e7 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -20,7 +20,7 @@ let
+     ppx_deriving_yojson
+     ppx_import
+     stdlib-shims
+-    why3
++    why3.dev
+     re
+     result
+     seq

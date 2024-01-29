@@ -1,71 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.robotframework: 6.1.1 -> 7.0
-Date: Mon, 29 Jan 2024 20:31:38 +0000
-Message-ID: <280422.c1915512491@nixpkgs.nixlore.dev>
-In-Reply-To: <280422@nixpkgs.nixlore.dev>
-References: <280422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proj-data: init at 1.16.0
+Date: Mon, 29 Jan 2024 20:49:51 +0000
+Message-ID: <280062.r1849735625@nixpkgs.nixlore.dev>
+In-Reply-To: <280062@nixpkgs.nixlore.dev>
+References: <280062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280422#issuecomment-1915512491
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280062#pullrequestreview-1849735625
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 280422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  20 packages marked as broken and skipped:
-
-- python312Packages.robomachine
-- python312Packages.robomachine.dist
-- python312Packages.robotframework
-- python312Packages.robotframework-databaselibrary
-- python312Packages.robotframework-databaselibrary.dist
-- python312Packages.robotframework-pythonlibcore
-- python312Packages.robotframework-pythonlibcore.dist
-- python312Packages.robotframework-requests
-- python312Packages.robotframework-requests.dist
-- python312Packages.robotframework-selenium2library
-- python312Packages.robotframework-selenium2library.dist
-- python312Packages.robotframework-seleniumlibrary
-- python312Packages.robotframework-seleniumlibrary.dist
-- python312Packages.robotframework-sshlibrary
-- python312Packages.robotframework-sshlibrary.dist
-- python312Packages.robotframework.dist
-- python312Packages.robotstatuschecker
-- python312Packages.robotstatuschecker.dist
-- python312Packages.robotsuite
-- python312Packages.robotsuite.dist
-
-  8 packages failed to build:
-
-- python311Packages.robotframework-databaselibrary
-- python311Packages.robotframework-databaselibrary.dist
-- python311Packages.robotframework-selenium2library
-- python311Packages.robotframework-selenium2library.dist
-- python311Packages.robotframework-seleniumlibrary
-- python311Packages.robotframework-seleniumlibrary.dist
-- python311Packages.robotstatuschecker
-- python311Packages.robotstatuschecker.dist
-
-  19 packages built:
-
-- geogram
-- geogram.bin
-- geogram.dev
-- geogram.doc
-- geogram.lib
-- python311Packages.robomachine
-- python311Packages.robomachine.dist
-- python311Packages.robotframework
-- python311Packages.robotframework-pythonlibcore
-- python311Packages.robotframework-pythonlibcore.dist
-- python311Packages.robotframework-requests
-- python311Packages.robotframework-requests.dist
-- python311Packages.robotframework-sshlibrary
-- python311Packages.robotframework-sshlibrary.dist
-- python311Packages.robotframework.dist
-- python311Packages.robotsuite
-- python311Packages.robotsuite.dist
-- renode
-- renode-unstable
+https://github.com/NixOS/nixpkgs/pull/280062/files#r1458004097 is still applicable.

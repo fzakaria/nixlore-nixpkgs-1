@@ -1,17 +1,17 @@
-From: "0xbe7a" <0xbe7a@users.noreply.github.com>
+From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-ytmusic: 0.3.8 -> 0.3.9
-Date: Mon, 29 Jan 2024 07:12:55 +0000
-Message-ID: <284673.r1847962074@nixpkgs.nixlore.dev>
-In-Reply-To: <284673@nixpkgs.nixlore.dev>
-References: <284673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
+Date: Mon, 29 Jan 2024 07:14:11 +0000
+Message-ID: <284706.c1914092217@nixpkgs.nixlore.dev>
+In-Reply-To: <284706@nixpkgs.nixlore.dev>
+References: <284706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284673#pullrequestreview-1847962074
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284706#issuecomment-1914092217
+X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Some checks failed because of API rate-limiting. I don't think I have permissions to rerun them.
 
-Reviewed-by: 0xbe7a <0xbe7a@users.noreply.github.com>
+Edit: I'll just rebase.

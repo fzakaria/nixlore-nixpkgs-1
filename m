@@ -1,35 +1,17 @@
-From: "Nico Pulido-Mateo" <pulido@iqo.uni-hannover.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typora: 1.8.6 -> 1.8.9
-Date: Mon, 29 Jan 2024 16:11:57 +0000
-Message-ID: <284794.patch.70f558e69947@nixpkgs.nixlore.dev>
-In-Reply-To: <284794@nixpkgs.nixlore.dev>
-References: <284794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Linux kernels 2024-01-29
+Date: Mon, 29 Jan 2024 16:13:55 +0000
+Message-ID: <284724.c1915044875@nixpkgs.nixlore.dev>
+In-Reply-To: <284724@nixpkgs.nixlore.dev>
+References: <284724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284794/commits/70f558e69947aba98c6af7762ae451abda43f195
-X-GitHub-Login: npulidomateo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284724#issuecomment-1915044875
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/typora/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Oh, I guess it makes sense to wait for ZFS to support it, at least if it happens within a couple months.
 
-diff --git a/pkgs/applications/editors/typora/default.nix b/pkgs/applications/editors/typora/default.nix
-index 5da53b328fd5..08e3d7c78fed 100644
---- a/pkgs/applications/editors/typora/default.nix
-+++ b/pkgs/applications/editors/typora/default.nix
-@@ -22,10 +22,10 @@
- 
- let
-   pname = "typora";
--  version = "1.8.6";
-+  version = "1.8.9";
-   src = fetchurl {
-     url = "https://download.typora.io/linux/typora_${version}_amd64.deb";
--    hash = "sha256-5hA9wEP3Hf3RxYC6KKe6JCiMEYKIHk9YhcA9tnSvirc=";
-+    hash = "sha256-1FAVY9NSvpZOCZJmNadx5ZlqfaCc2N3D+T/08F4TOzY=";
-   };
- 
-   typoraBase = stdenv.mkDerivation {
+I only wanted to state that I likely won't be able to participate in testing before bumping the default (as it was the case on 5.15 -> 6.1 at least).

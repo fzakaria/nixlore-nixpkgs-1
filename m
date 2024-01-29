@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlottie: Switch to CMake
-Date: Mon, 29 Jan 2024 13:54:49 +0000
-Message-ID: <280135.r1848733686@nixpkgs.nixlore.dev>
-In-Reply-To: <280135@nixpkgs.nixlore.dev>
-References: <280135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2022.10.1 -> 2023.11.3, build from source
+Date: Mon, 29 Jan 2024 13:58:08 +0000
+Message-ID: <280398.r1848740766@nixpkgs.nixlore.dev>
+In-Reply-To: <280398@nixpkgs.nixlore.dev>
+References: <280398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280135#pullrequestreview-1848733686
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280398#pullrequestreview-1848740766
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Thank you for putting in the effort! I just tested the application on x86_64-linux and can confirm the app is still working as expected :+1:
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

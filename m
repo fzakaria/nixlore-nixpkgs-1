@@ -1,15 +1,25 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polyphone: add desktop item
-Date: Mon, 29 Jan 2024 19:26:09 +0000
-Message-ID: <284827.r1849593292@nixpkgs.nixlore.dev>
-In-Reply-To: <284827@nixpkgs.nixlore.dev>
-References: <284827@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Mon, 29 Jan 2024 19:27:02 +0000
+Message-ID: <284736.c1915411568@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284827#pullrequestreview-1849593292
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1915411568
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these are usually called "desktop items" or "desktop entries" (although the first is used more in nixpkgs, hence `pkgs.makeDesktopItem`). Would you mind editing your commit message / PR title?
+I tried adding `dbus.lib` as a runtime dependency (sometimes adding libs with nix shell does not work properly). Could you try it to see if it makes any difference? I pushed to [my nixpkgs fork](https://github.com/rafaelrc7/nixpkgs/tree/mathematica/dbus-lib-fix).
+
+You can build it locally using:
+```sh
+NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:rafaelrc7/nixpkgs/mathematica/dbus-lib-fix#mathematica
+```
+
+And then running
+```sh
+./result/bin/mathematica
+```

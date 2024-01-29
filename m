@@ -1,53 +1,107 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "octodi" <octodi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] nist-feed: init at 0-unstable-2024-01-20
-Date: Mon, 29 Jan 2024 17:54:25 +0000
-Message-ID: <284812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/nist-feed: init module
+Date: Mon, 29 Jan 2024 17:54:26 +0000
+Message-ID: <284812.patch.e7a63eede37f@nixpkgs.nixlore.dev>
+In-Reply-To: <284812@nixpkgs.nixlore.dev>
+References: <284812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812/commits/e7a63eede37fa81dc2360c7ef633939e53c999a7
 X-GitHub-Login: octodi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added NIST-Feed [notifies you about the newest published CVEs according your filters](https://github.com/d3vil0p3r/nist-feed)
-
-https://github.com/d3vil0p3r/nist-feed
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Update nixos/modules/programs/nist-feed.nix
 ---
+ .../manual/release-notes/rl-2405.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/nist-feed.nix          | 54 +++++++++++++++++++
+ 3 files changed, 57 insertions(+)
+ create mode 100644 nixos/modules/programs/nist-feed.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284812
-base-commit: 5fd6c33068e0c63011559ec4711e26107e4d8b6b
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 9dfeb6c8fe76..758d74f65071 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -65,6 +65,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+ 
+ - [TuxClocker](https://github.com/Lurkki14/tuxclocker), a hardware control and monitoring program. Available as [programs.tuxclocker](#opt-programs.tuxclocker.enable).
+ 
++- [NIST-Feed](https://github.com/d3vil0p3r/nist-feed), notifies you about the newest published CVEs from NIST. Available as [programs.nist-feed](#opt-programs.nist-feed.enable).
++
+ - [RustDesk](https://rustdesk.com), a full-featured open source remote control alternative for self-hosting and security with minimal configuration. Alternative to TeamViewer.
+ 
+ - [systemd-lock-handler](https://git.sr.ht/~whynothugo/systemd-lock-handler/), a bridge between logind D-Bus events and systemd targets. Available as [services.systemd-lock-handler.enable](#opt-services.systemd-lock-handler.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 71498e397cb6..594ef8842621 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -222,6 +222,7 @@
+   ./programs/neovim.nix
+   ./programs/nethoscope.nix
+   ./programs/nexttrace.nix
++  ./programs/nist-feed.nix
+   ./programs/nix-index.nix
+   ./programs/nix-ld.nix
+   ./programs/nm-applet.nix
+diff --git a/nixos/modules/programs/nist-feed.nix b/nixos/modules/programs/nist-feed.nix
+new file mode 100644
+index 000000000000..3b2265bd3eb6
+--- /dev/null
++++ b/nixos/modules/programs/nist-feed.nix
+@@ -0,0 +1,54 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.nist-feed;
++in
++{
++  options = {
++    programs.nist-feed = {
++      enable = mkEnableOption (mdDoc "NIST Feed, which notifies you about the newest published CVEs");
++      package = mkPackageOption pkgs "nist-feed" { };
++      extraArgs = mkOption {
++        type = types.str;
++        default = "-l -s CRITICAL";
++        description = mdDoc ''
++          Arguments to provide to NIST-Feed, see a full list at https://github.com/D3vil0p3r/NIST-Feed/blob/main/README.md#nist-feed
++        '';
++      };
++
++      onCalendar = mkOption {
++        type = types.str;
++        default = "*:0/30";
++        description = mdDoc ''
++          How often NIST-Feed executes.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    systemd.user.services.nist-feed = {
++        wantedBy = [ "default.target" ];
++        description = "A notification daemon for CVEs";
++        path = [ pkgs.curl pkgs.busybox ];
++        serviceConfig = {
++          Type = "oneshot";
++          ExecStart = "${cfg.package}/bin/nist-feed ${cfg.extraArgs}";
++        };
++    };
++
++    systemd.user.timers.nist-feed = {
++        wantedBy = [ "default.target" ];
++        timerConfig = {
++          Unit = "nist-feed.service";
++          OnCalendar = cfg.onCalendar;
++          Persistent = "true";
++        };
++    };
++  };
++
++  meta.maintainers = with maintainers; [octodi];
++}

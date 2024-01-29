@@ -1,13 +1,13 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
-Date: Mon, 29 Jan 2024 18:10:48 +0000
-Message-ID: <268559.rc1470004268@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 18:22:01 +0000
+Message-ID: <268559.rc1470019384@nixpkgs.nixlore.dev>
 In-Reply-To: <268559.rc1469896727@nixpkgs.nixlore.dev>
 References: <268559@nixpkgs.nixlore.dev> <268559.rc1469896727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#discussion_r1470004268
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#discussion_r1470019384
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-Yujki2vGzaT8Ze5Usk8FPg8bn86MvyyPTiWuWwEw7Xs=";
 > +    inherit owner;
 
-I see, thanks. Good to know. I suppose this isn't an issue for the version? In such a case, you would probably want the source to change with the version, right?
+Yes exactly!

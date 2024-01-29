@@ -1,22 +1,24 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
-Date: Mon, 29 Jan 2024 09:59:25 +0000
-Message-ID: <284580.rc1469347253@nixpkgs.nixlore.dev>
-In-Reply-To: <284580.rc1469141927@nixpkgs.nixlore.dev>
-References: <284580@nixpkgs.nixlore.dev> <284580.rc1469141927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.aio-geojson-usgs-earthquakes: 0.2 -> 0.3, python311Packages.aio-geojson-nsw-rfs-incidents: 0.6 -> 0.7, python311Packages.aio-geojson-geonetnz-quakes: 0.15 -> 0.16
+Date: Mon, 29 Jan 2024 10:03:07 +0000
+Message-ID: <284728.c1914353763@nixpkgs.nixlore.dev>
+In-Reply-To: <284728@nixpkgs.nixlore.dev>
+References: <284728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580#discussion_r1469347253
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284728#issuecomment-1914353763
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-black-colors/package.nix b/pkgs/by-name/ma/material-black-colors/package.nix
-> @@ -0,0 +1,71 @@
-> +{ lib
-> +, stdenvNoCC
-> +, fetchFromGitHub
-> +, colorVariants ? []
+Result of `nixpkgs-review pr 284728` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixed
+  6 packages built:
+
+- home-assistant-component-tests.geonetnz_quakes
+- home-assistant-component-tests.usgs_earthquakes_feed
+- python311Packages.aio-geojson-geonetnz-quakes
+- python311Packages.aio-geojson-geonetnz-quakes.dist
+- python311Packages.aio-geojson-usgs-earthquakes
+- python311Packages.aio-geojson-usgs-earthquakes.dist

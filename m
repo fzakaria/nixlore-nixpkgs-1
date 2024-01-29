@@ -1,19 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf_25: 25.1 -> 25.2
-Date: Mon, 29 Jan 2024 08:21:32 +0000
-Message-ID: <284713.c1914183173@nixpkgs.nixlore.dev>
-In-Reply-To: <284713@nixpkgs.nixlore.dev>
-References: <284713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.glfw: 2.6.4 -> 2.6.5
+Date: Mon, 29 Jan 2024 08:25:03 +0000
+Message-ID: <284712.r1848070383@nixpkgs.nixlore.dev>
+In-Reply-To: <284712@nixpkgs.nixlore.dev>
+References: <284712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284713#issuecomment-1914183173
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284712#pullrequestreview-1848070383
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 284713` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Windowing and events work.
 
-- protobuf_25
+Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>

@@ -2,14 +2,14 @@ From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.riot: 0.0.5 -> 0.0.6
 Date: Mon, 29 Jan 2024 12:08:58 +0000
-Message-ID: <276121.c1914563322@nixpkgs.nixlore.dev>
+Message-ID: <276121.closed.1706530138@nixpkgs.nixlore.dev>
 In-Reply-To: <276121@nixpkgs.nixlore.dev>
 References: <276121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276121#issuecomment-1914563322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276121
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Subsumed by #284417
+Closed without merging.

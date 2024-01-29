@@ -1,22 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.hasPkgConfigModules: misc fixes
-Date: Mon, 29 Jan 2024 14:58:06 +0000
-Message-ID: <284652.rc1469720334@nixpkgs.nixlore.dev>
-In-Reply-To: <284652.rc1469281732@nixpkgs.nixlore.dev>
-References: <284652@nixpkgs.nixlore.dev> <284652.rc1469281732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.8.0 -> 0.8.2
+Date: Mon, 29 Jan 2024 15:00:21 +0000
+Message-ID: <284589.merged.1706540421@nixpkgs.nixlore.dev>
+In-Reply-To: <284589@nixpkgs.nixlore.dev>
+References: <284589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284652#discussion_r1469720334
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284589
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-> @@ -30,18 +30,19 @@ runCommand testName {
->          }
->          package.meta;
->    } ''
-> +    touch "$out"
-
-Got in as part of https://github.com/NixOS/nixpkgs/pull/284740
+Merged into master as 46ab2388ca0ab6b6a7d6294da84afa54a7dc239f.

@@ -1,78 +1,20 @@
-From: "Mihai Fufezan" <fufexan@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/regreet: use proper user in tmpfiles
-Date: Mon, 29 Jan 2024 08:44:11 +0000
-Message-ID: <284722.patch.bc77f0e7194f@nixpkgs.nixlore.dev>
-In-Reply-To: <284722@nixpkgs.nixlore.dev>
-References: <284722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-23.11] Linux Hardened Kernels 2024-01-27
+Date: Mon, 29 Jan 2024 08:44:39 +0000
+Message-ID: <284723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284722/commits/bc77f0e7194ff3cda8113503d74b7010030754ca
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284723
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/regreet.nix | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #284602.
 
-diff --git a/nixos/modules/programs/regreet.nix b/nixos/modules/programs/regreet.nix
-index d865b1008b45..d3990a9fbf49 100644
---- a/nixos/modules/programs/regreet.nix
-+++ b/nixos/modules/programs/regreet.nix
-@@ -7,6 +7,7 @@
- let
-   cfg = config.programs.regreet;
-   settingsFormat = pkgs.formats.toml { };
-+  user = config.services.greetd.settings.default_session.user;
- in
- {
-   options.programs.regreet = {
-@@ -25,7 +26,10 @@ in
-       '';
-     };
- 
--    package = lib.mkPackageOption pkgs [ "greetd" "regreet" ] { };
-+    package = lib.mkPackageOption pkgs [
-+      "greetd"
-+      "regreet"
-+    ] { };
- 
-     settings = lib.mkOption {
-       type = settingsFormat.type;
-@@ -157,14 +161,19 @@ in
-       "greetd/regreet.css" =
-         if lib.isPath cfg.extraCss then { source = cfg.extraCss; } else { text = cfg.extraCss; };
- 
--      "greetd/regreet.toml".source = settingsFormat.generate "regreet.toml" cfg.settings;
-+      "greetd/regreet.toml".source =
-+        if lib.isPath cfg.settings then
-+          cfg.settings
-+        else
-+          settingsFormat.generate "regreet.toml" cfg.settings;
-     };
- 
-     systemd.tmpfiles.settings."10-regreet" =
-       let
-         defaultConfig = {
--          user = "greeter";
--          group = config.users.users.${config.services.greetd.settings.default_session.user}.group;
-+          inherit user;
-+          group =
-+            if config.users.users.${user}.group != "" then config.users.users.${user}.group else "greeter";
-           mode = "0755";
-         };
-         dataDir =
-@@ -177,5 +186,12 @@ in
-         "/var/log/regreet".d = defaultConfig;
-       }
-       // dataDir;
-+
-+    assertions = [
-+      {
-+        assertion = (config.users.users.${user} or { }) != { };
-+        message = "regreet: user ${user} does not exist. Please create it before referencing it.";
-+      }
-+    ];
-   };
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284723
+base-commit: f4a8d6d5324c327dcc2d863eb7f3cc06ad630df4

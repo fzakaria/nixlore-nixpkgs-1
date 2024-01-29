@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "k3a" <k3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_stretchly_1.8.1_=E2=86=92_1.15.1?=
-Date: Mon, 29 Jan 2024 22:56:48 +0000
-Message-ID: <282827.closed.1706569008@nixpkgs.nixlore.dev>
-In-Reply-To: <282827@nixpkgs.nixlore.dev>
-References: <282827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffuse: 0.8.2 -> 0.9.0
+Date: Mon, 29 Jan 2024 22:57:51 +0000
+Message-ID: <282644.c1915721742@nixpkgs.nixlore.dev>
+In-Reply-To: <282644@nixpkgs.nixlore.dev>
+References: <282644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282827
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282644#issuecomment-1915721742
+X-GitHub-Login: k3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It works fine, just like the previous version. While testing it, I finally found out how to fix missing icons (the problem which was there in the previous version too). I will send a separate PR for that once this one is merged.

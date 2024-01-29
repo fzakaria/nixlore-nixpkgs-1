@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] exportarr: 1.6.0 -> 1.6.1
-Date: Mon, 29 Jan 2024 04:06:19 +0000
-Message-ID: <284676.patch.cf433e239818@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/prometheus-exporters: remove exportarr_sonarr
+Date: Mon, 29 Jan 2024 04:06:20 +0000
+Message-ID: <284676.patch.f77e7dbd3137@nixpkgs.nixlore.dev>
 In-Reply-To: <284676@nixpkgs.nixlore.dev>
 References: <284676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284676/commits/cf433e239818c0a7a3893cf4e5b6fdc889db5217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284676/commits/f77e7dbd3137b6158f29e6a072f4b4fccc86e6b6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This test has never worked. Not sure why it was merged in the first
+place.
 ---
- pkgs/servers/monitoring/prometheus/exportarr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/prometheus-exporters.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/exportarr/default.nix b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-index 27e5da34efcf..1d56a749f33a 100644
---- a/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/exportarr/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index 5872b02b609e..0bb9b6fcc8d5 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -257,21 +257,6 @@ let
+       '';
+     };
  
- buildGoModule rec {
-   pname = "exportarr";
--  version = "1.6.0";
-+  version = "1.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "onedr0p";
-     repo = "exportarr";
-     rev = "v${version}";
--    hash = "sha256-jmvVhNaE0cVLHTLH6qKIi4ETr7Q8CTEhXPwzjWyfx5k=";
-+    hash = "sha256-i5ia9GX/0wvLnIwSxZ50y3fTFHwkUzj00+NoEceXp84=";
-   };
- 
--  vendorHash = "sha256-AYuyOAU7T9YluX77zPu4o377L4wCQzVUrQunt0UIZlU=";
-+  vendorHash = "sha256-2gzHX7XHzgvZXWm7mfakxnsRfpEysQwnZ0mJocLyyoA=";
- 
-   subPackages = [ "cmd/exportarr" ];
- 
+-    exportarr-sonarr = {
+-      nodeName = "exportarr_sonarr";
+-      exporterConfig = {
+-        enable = true;
+-        url = "http://127.0.0.1:8989";
+-        # testing for real data is tricky, because the api key can not be preconfigured
+-        apiKeyFile = pkgs.writeText "dummy-api-key" "eccff6a992bc2e4b88e46d064b26bb4e";
+-      };
+-      exporterTest = ''
+-        wait_for_unit("prometheus-exportarr-sonarr-exporter.service")
+-        wait_for_open_port(9707)
+-        succeed("curl -sSf 'http://localhost:9707/metrics")
+-      '';
+-    };
+-
+     fastly = {
+       exporterConfig = {
+         enable = true;

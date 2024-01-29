@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pynndescent: fix build
-Date: Mon, 29 Jan 2024 10:51:36 +0000
-Message-ID: <284690.r1848383050@nixpkgs.nixlore.dev>
-In-Reply-To: <284690@nixpkgs.nixlore.dev>
-References: <284690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_3: backport tests/check.sh / tests/add.sh race fix
+Date: Mon, 29 Jan 2024 10:51:59 +0000
+Message-ID: <284744.c1914438881@nixpkgs.nixlore.dev>
+In-Reply-To: <284744@nixpkgs.nixlore.dev>
+References: <284744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284690#pullrequestreview-1848383050
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284744#issuecomment-1914438881
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Line 4: `fetchpatch` could also be removed.
+The test still fails, probably needs more fixes. Dropping for now.

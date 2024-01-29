@@ -1,62 +1,17 @@
-From: "Darragh Elliott" <me@delliott.xyz>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ddns-updater: init at 2.6.0
-Date: Mon, 29 Jan 2024 18:59:39 +0000
-Message-ID: <284822.patch.c12078dfa0d9@nixpkgs.nixlore.dev>
-In-Reply-To: <284822@nixpkgs.nixlore.dev>
-References: <284822@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Mon, 29 Jan 2024 19:02:44 +0000
+Message-ID: <284736.c1915374111@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284822/commits/c12078dfa0d9c807f7a9382a21e3c7a728e49f6c
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1915374111
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddns-updater/package.nix | 37 ++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/dd/ddns-updater/package.nix
+I can't reproduce this problem.
 
-diff --git a/pkgs/by-name/dd/ddns-updater/package.nix b/pkgs/by-name/dd/ddns-updater/package.nix
-new file mode 100644
-index 000000000000..b68479082f65
---- /dev/null
-+++ b/pkgs/by-name/dd/ddns-updater/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+buildGoModule rec {
-+  pname = "ddns-updater";
-+  version = "2.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "qdm12";
-+    repo = "ddns-updater";
-+    rev = "v${version}";
-+    hash = "sha256-NU6KXVjggsXVCKImGqbB1AXcph+ycRfkk5S4JNq0cHg=";
-+  };
-+
-+  vendorHash = "sha256-Ibrv0m3Tz/5JbkHYmiJ9Ijo37fjHc7TP100K7ZTwO8I=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  subPackages = [ "cmd/updater" ];
-+
-+  postInstall = ''
-+    mv $out/bin/updater $out/bin/ddns-updater
-+  '';
-+
-+  meta = with lib; {
-+    description = "Container to update DNS records periodically with WebUI for many DNS providers";
-+    homepage = "https://github.com/qdm12/ddns-updater";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ delliott ];
-+    mainProgram = "ddns-updater";
-+  };
-+}
+Is the dbus service ( `services.dbus`) enabled in your config? If not, could you enable it for testing?

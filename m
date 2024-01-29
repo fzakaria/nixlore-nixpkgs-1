@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documenso cannot be started on NixOS
-Date: Mon, 29 Jan 2024 21:15:40 +0000
-Message-ID: <284354.c1915584953@nixpkgs.nixlore.dev>
-In-Reply-To: <284354@nixpkgs.nixlore.dev>
-References: <284354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond-unstable: 2.25.11 -> 2.25.12
+Date: Mon, 29 Jan 2024 21:24:05 +0000
+Message-ID: <284348.r1849799531@nixpkgs.nixlore.dev>
+In-Reply-To: <284348@nixpkgs.nixlore.dev>
+References: <284348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284354#issuecomment-1915584953
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284348#pullrequestreview-1849799531
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-completely understand, thank you for your efforts in trying to fix this!
+Approved.
+
+lgtm and passes a smoke test
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>

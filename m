@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "averagebit" <averagebit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pytrafikverket: 0.3.9.2 -> 0.3.10
-Date: Mon, 29 Jan 2024 02:54:48 +0000
-Message-ID: <284663.patch.4540dd587265@nixpkgs.nixlore.dev>
-In-Reply-To: <284663@nixpkgs.nixlore.dev>
-References: <284663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qsreplace: init at 0.0.3
+Date: Mon, 29 Jan 2024 03:01:00 +0000
+Message-ID: <284660.rc1469029226@nixpkgs.nixlore.dev>
+In-Reply-To: <284660.rc1469015253@nixpkgs.nixlore.dev>
+References: <284660@nixpkgs.nixlore.dev> <284660.rc1469015253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284663/commits/4540dd587265cefdd18eb8903a831e9c83db5a5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284660#discussion_r1469029226
+X-GitHub-Login: averagebit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytrafikverket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/qs/qsreplace/package.nix b/pkgs/by-name/qs/qsreplace/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/tomnomnom/qsreplace";
+> +    description = "Accept URLs on stdin, replace all query string values with a user-supplied value, only output each combination of query string parameters once per host and path.";
+> +    mainProgram = "qsreplace";
+> +    maintainers = with maintainers; [averagebit];
+> +    platforms = platforms.unix;
+> +    sourceProvenance = with sourceTypes; [fromSource binaryNativeCode];
 
-diff --git a/pkgs/development/python-modules/pytrafikverket/default.nix b/pkgs/development/python-modules/pytrafikverket/default.nix
-index 9a60920dd7b8..d880602a5123 100644
---- a/pkgs/development/python-modules/pytrafikverket/default.nix
-+++ b/pkgs/development/python-modules/pytrafikverket/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytrafikverket";
--  version = "0.3.9.2";
-+  version = "0.3.10";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NxxuyLnzJ8T2jaQ761O943rpBbNwp/F4PygyQULkXzw=";
-+    hash = "sha256-B3K9wDFj7uSgs6BsJUnD6r2JVcH7u7UrbVXUTMGqmQE=";
-   };
- 
-   nativeBuildInputs = [
+Oversight, on my part, should not be there.

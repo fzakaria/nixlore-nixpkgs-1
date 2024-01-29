@@ -1,43 +1,27 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] clipcat: 0.16.3 -> 0.16.4
-Date: Mon, 29 Jan 2024 16:28:43 +0000
-Message-ID: <284798.patch.c5022184ee91@nixpkgs.nixlore.dev>
-In-Reply-To: <284798@nixpkgs.nixlore.dev>
-References: <284798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/dovecot: fix sieve script config generation
+Date: Mon, 29 Jan 2024 16:31:15 +0000
+Message-ID: <284749.rc1469862282@nixpkgs.nixlore.dev>
+In-Reply-To: <284749.patch.522d660f2512@nixpkgs.nixlore.dev>
+References: <284749@nixpkgs.nixlore.dev> <284749.patch.522d660f2512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284798/commits/c5022184ee9144881a853580ce0934e17498310b
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284749#discussion_r1469862282
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1deb29f9f4bd96abee0fcf82b7d2472ff1973227)
----
- pkgs/by-name/cl/clipcat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -14,7 +14,7 @@ let
+>    baseDir = "/run/dovecot2";
+>    stateDir = "/var/lib/dovecot";
+>  
+> -  sieveScriptSettings = mapAttrs' (to: from: nameValuePair "sieve_${to}" "${stateDir}/sieve/${from}") cfg.sieve.scripts;
+> +  sieveScriptSettings = mapAttrs' (to: from: nameValuePair "sieve_${to}" "${stateDir}/sieve/${to}") cfg.sieve.scripts;
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index dcfac9214963..1345482f0a38 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.16.3";
-+  version = "0.16.4";
- 
-   src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-571qS6pgXyt8GNVFMGFU3bKgOFDG/k4K53LK+UJgPKc=";
-+    hash = "sha256-gYg1czSwUm1zJUkw5SMk6C4yDfHcwjWnnHJftDLNvfs=";
-   };
- 
--  cargoHash = "sha256-Ey7GOKtHLlljzyiEtoCH7zrKo4s4kJivHDPB7x0C3k0=";
-+  cargoHash = "sha256-e32DGV7/ueT25Lx318aGZEHRnUGxCn0J5/K3dgT02Ug=";
- 
-   nativeBuildInputs = [
-     protobuf
+```suggestion
+  sieveScriptSettings = mapAttrs' (to: _: nameValuePair "sieve_${to}" "${stateDir}/sieve/${to}") cfg.sieve.scripts;
+```
+
+Let's silence the second argument to not let people think this is a mistake.

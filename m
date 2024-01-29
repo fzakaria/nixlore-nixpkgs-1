@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Mon, 29 Jan 2024 09:11:13 +0000
-Message-ID: <282148.rc1469278448@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jan 2024 09:17:59 +0000
+Message-ID: <282148.rc1469286851@nixpkgs.nixlore.dev>
 In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
 References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1469278448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1469286851
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  fetchAttrs = {
 > +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
 
-we are trying to do it on FOD, to prevent references to build inputs. what would empty allowedReferences do ?
+apologies, i just read documentation :-) cc @pineapplehunter

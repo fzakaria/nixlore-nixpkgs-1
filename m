@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qpdf: 11.6.3 -> 11.8.0
-Date: Mon, 29 Jan 2024 11:31:20 +0000
-Message-ID: <276186.merged.1706527880@nixpkgs.nixlore.dev>
-In-Reply-To: <276186@nixpkgs.nixlore.dev>
-References: <276186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.riot: 0.0.5 -> 0.0.6
+Date: Mon, 29 Jan 2024 12:08:58 +0000
+Message-ID: <276121.c1914563322@nixpkgs.nixlore.dev>
+In-Reply-To: <276121@nixpkgs.nixlore.dev>
+References: <276121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276186
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276121#issuecomment-1914563322
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 26ce5c7ae450f421a0c592b57b6f5181787220ef.
+Subsumed by #284417

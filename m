@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dalfox: 2.9.1 -> 2.9.2
-Date: Mon, 29 Jan 2024 03:58:43 +0000
-Message-ID: <284674.patch.6a0b7afdaaa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dalfox: add ldflags
+Date: Mon, 29 Jan 2024 03:58:44 +0000
+Message-ID: <284674.patch.6a53d1509399@nixpkgs.nixlore.dev>
 In-Reply-To: <284674@nixpkgs.nixlore.dev>
 References: <284674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284674/commits/6a0b7afdaaa67684643b91676d1d5723271e569f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284674/commits/6a53d1509399bf897c8cf6859713513148a97243
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/dalfox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/dalfox/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/security/dalfox/default.nix b/pkgs/tools/security/dalfox/default.nix
-index 8c72a93d340f..ada0b08b7a4b 100644
+index ada0b08b7a4b..b41ca04f7798 100644
 --- a/pkgs/tools/security/dalfox/default.nix
 +++ b/pkgs/tools/security/dalfox/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "dalfox";
--  version = "2.9.1";
-+  version = "2.9.2";
+@@ -9,13 +9,18 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "hahwul";
-     repo = pname;
+-    repo = pname;
++    repo = "dalfox";
      rev = "refs/tags/v${version}";
--    sha256 = "sha256-7wSmPmS8m+rYhYlREzKlPUiUfDvru9zwFFvSCDq6JY8=";
-+    sha256 = "sha256-sKW6UYSPgXkZbLiOeYru/XpG/Cpvvhwos6Z5J/WxjXo=";
+-    sha256 = "sha256-sKW6UYSPgXkZbLiOeYru/XpG/Cpvvhwos6Z5J/WxjXo=";
++    hash = "sha256-sKW6UYSPgXkZbLiOeYru/XpG/Cpvvhwos6Z5J/WxjXo=";
    };
  
--  vendorHash = "sha256-W+37EL3e7G+U0EZUDuVqjZpfIf5+HcirH8NVsC+1NvA=";
-+  vendorHash = "sha256-0eNaH82iCmxaie+nA9qxEWb8Uq6LaEQoU9wRFJ+GFv0=";
+   vendorHash = "sha256-0eNaH82iCmxaie+nA9qxEWb8Uq6LaEQoU9wRFJ+GFv0=";
  
++  ldflags = [
++    "-w"
++    "-s"
++  ];
++
    # Tests require network access
    doCheck = false;
+ 

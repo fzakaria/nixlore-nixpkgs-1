@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Budgie Desktop 10.9
-Date: Mon, 29 Jan 2024 13:58:15 +0000
-Message-ID: <284633.merged.1706536695@nixpkgs.nixlore.dev>
-In-Reply-To: <284633@nixpkgs.nixlore.dev>
-References: <284633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmagnet: 0.4.1 -> 0.5.1
+Date: Mon, 29 Jan 2024 13:58:24 +0000
+Message-ID: <284752.merged.1706536704@nixpkgs.nixlore.dev>
+In-Reply-To: <284752@nixpkgs.nixlore.dev>
+References: <284752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284633
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 850bac2305d157280e56255f760297c37321f2a1.
+Merged into master as 45829daafd68ec47143ecf825437122938d04366.

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `aws-shell`
-Date: Mon, 29 Jan 2024 07:28:39 +0000
-Message-ID: <282730.c1914109811@nixpkgs.nixlore.dev>
-In-Reply-To: <282730@nixpkgs.nixlore.dev>
-References: <282730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readarr: 0.3.14.2358 -> 0.3.17.2409
+Date: Mon, 29 Jan 2024 07:46:00 +0000
+Message-ID: <283007.merged.1706514360@nixpkgs.nixlore.dev>
+In-Reply-To: <283007@nixpkgs.nixlore.dev>
+References: <283007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282730#issuecomment-1914109811
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That project seems abandoned. Are you sure it's still of any use? See https://github.com/awslabs/aws-shell/issues.
+Merged into master as 911027477ccdfece53f1e267122a63f8a539767f.

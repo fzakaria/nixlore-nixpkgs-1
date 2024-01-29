@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Mon, 29 Jan 2024 22:10:12 +0000
-Message-ID: <284010.rc1470287643@nixpkgs.nixlore.dev>
-In-Reply-To: <284010.rc1468821570@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev> <284010.rc1468821570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.0
+Date: Mon, 29 Jan 2024 22:34:58 +0000
+Message-ID: <283567.c1915694109@nixpkgs.nixlore.dev>
+In-Reply-To: <283567@nixpkgs.nixlore.dev>
+References: <283567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1470287643
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283567#issuecomment-1915694109
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "A high-performance, multiplayer code editor from the creators of Atom and Tree-sitter";
-> +    homepage = "https://zed.dev";
-> +    changelog = "https://github.com/zed-industries/zed/releases/tag/v${version}";
-> +    license = with licenses; [ asl20 agpl3Only gpl3Only ];
-> +    maintainers = with maintainers; [ GaetanLepage ];
-
-Done, thanks for the proposition !
+I'll change this PR to `0.1.4 -> 0.2.2` later this week

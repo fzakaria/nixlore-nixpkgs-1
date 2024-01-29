@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
-Date: Mon, 29 Jan 2024 16:05:12 +0000
-Message-ID: <279716.c1915022974@nixpkgs.nixlore.dev>
-In-Reply-To: <279716@nixpkgs.nixlore.dev>
-References: <279716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.48.0 -> 0.51.0
+Date: Mon, 29 Jan 2024 17:32:35 +0000
+Message-ID: <279591.c1915232705@nixpkgs.nixlore.dev>
+In-Reply-To: <279591@nixpkgs.nixlore.dev>
+References: <279591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#issuecomment-1915022974
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279591#issuecomment-1915232705
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also unsure whether we still need to use `lib.mdDoc` (maybe for backporting? I will have to check).
-
-I would also argue that `with lib;` over the whole file is over-reaching. I'd be fine with using it in the `options = ...` block though.
+@ofborg build erlang-ls erlang-ls.passthru.tests

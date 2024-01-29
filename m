@@ -1,44 +1,56 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "elijahimmer" <elijahimmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Mon, 29 Jan 2024 19:50:07 +0000
-Message-ID: <284736.c1915446220@nixpkgs.nixlore.dev>
-In-Reply-To: <284736@nixpkgs.nixlore.dev>
-References: <284736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zotero: Add meta.mainProgram
+Date: Mon, 29 Jan 2024 19:50:50 +0000
+Message-ID: <284831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1915446220
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284831
+X-GitHub-Login: elijahimmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running `sudo systemctl status dbus` gives me this:
-```
-● dbus.service - D-Bus System Message Bus
-     Loaded: loaded (/etc/systemd/system/dbus.service; linked; preset: enabled)
-    Drop-In: /nix/store/4rbsgdcd1lg85r7ifs3yi45ljblf1xph-system-units/dbus.service.d
-             └─overrides.conf
-     Active: active (running) since Sat 2024-01-27 23:23:43 PST; 1 day 12h ago
-TriggeredBy: ● dbus.socket
-       Docs: man:dbus-daemon(1)
-   Main PID: 1264 (dbus-daemon)
-         IP: 0B in, 0B out
-         IO: 12.2M read, 3.0M written
-      Tasks: 1 (limit: 33496)
-     Memory: 5.9M
-        CPU: 55.253s
-     CGroup: /system.slice/dbus.service
-             └─1264 /nix/store/0b86bshwvbd6a7nwdqsb9p4yqlk6hi9a-dbus-1.14.10/bin/dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only
 
-Jan 29 10:50:19 ulysses-legion-r7000 dbus-daemon[1264]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.6' (uid=0 pid=1361 comm="/nix/store/va1qpcmq3ywv749qhs0i71i8cf1dz6jm-networ" label="kernel")
-Jan 29 10:50:19 ulysses-legion-r7000 dbus-daemon[1264]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
-Jan 29 10:59:42 ulysses-legion-r7000 dbus-daemon[1264]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.871' (uid=1000 pid=200502 comm="/etc/profiles/per-user/ulysses/bin/flameshot gui" label="kernel")
-Jan 29 10:59:42 ulysses-legion-r7000 dbus-daemon[1264]: [system] Successfully activated service 'org.freedesktop.hostname1'
-Jan 29 11:02:17 ulysses-legion-r7000 dbus-daemon[1264]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.6' (uid=0 pid=1361 comm="/nix/store/va1qpcmq3ywv749qhs0i71i8cf1dz6jm-networ" label="kernel")
-Jan 29 11:02:18 ulysses-legion-r7000 dbus-daemon[1264]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
-Jan 29 11:02:43 ulysses-legion-r7000 dbus-daemon[1264]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.6' (uid=0 pid=1361 comm="/nix/store/va1qpcmq3ywv749qhs0i71i8cf1dz6jm-networ" label="kernel")
-Jan 29 11:02:43 ulysses-legion-r7000 dbus-daemon[1264]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
-Jan 29 11:32:31 ulysses-legion-r7000 dbus-daemon[1264]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.6' (uid=0 pid=1361 comm="/nix/store/va1qpcmq3ywv749qhs0i71i8cf1dz6jm-networ" label="kernel")
-Jan 29 11:32:31 ulysses-legion-r7000 dbus-daemon[1264]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
-```
-Seems healthy?
+## Description of changes
+
+The lib.getExe function's feature of assuming the program name from the package is depracated, and it says to specify it here.
+
+I was not sure whether I should do zotero itself, or .zotero-wrapped. I put just zotero here, but I will change it if it should be the wrapped version.
+
+I didn't see any `meta.mainProgam` use the wrapped one, so I didn't use it here.
+
+## Things done
+
+Added `meta.mainProgram` to the `zotero` package
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284831
+base-commit: 24e3450a8527c4ca836d502635b08f77c6cc34ee

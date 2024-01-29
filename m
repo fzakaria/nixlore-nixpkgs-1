@@ -1,40 +1,165 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.sagemaker: 2.204.0 -> 2.205.0
-Date: Mon, 29 Jan 2024 03:05:59 +0000
-Message-ID: <284665.patch.d8fdaffa4821@nixpkgs.nixlore.dev>
-In-Reply-To: <284665@nixpkgs.nixlore.dev>
-References: <284665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testers.hasPkgConfigModules: misc fixes
+Date: Mon, 29 Jan 2024 03:07:05 +0000
+Message-ID: <284652.c1913883905@nixpkgs.nixlore.dev>
+In-Reply-To: <284652@nixpkgs.nixlore.dev>
+References: <284652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284665/commits/d8fdaffa4821298a17c581d3d41dc40319461eb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284652#issuecomment-1913883905
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sagemaker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 284652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sagemaker/default.nix b/pkgs/development/python-modules/sagemaker/default.nix
-index f3bba5c1a12e..34c0f37435e7 100644
---- a/pkgs/development/python-modules/sagemaker/default.nix
-+++ b/pkgs/development/python-modules/sagemaker/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "sagemaker";
--  version = "2.204.0";
-+  version = "2.205.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "aws";
-     repo = "sagemaker-python-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Bku13l4CPz1SYNpqnnteE97jX+X9sv6ea9X2tiZzeXY=";
-+    hash = "sha256-TqPTzmJZa6ntxEIv/M9m6pvk9g0CcJW0PPyUJtwHNpk=";
-   };
- 
-   nativeBuildInputs = [
+  147 packages built:
+
+- tests.pkg-config.defaultPkgConfigPackages.IL
+- tests.pkg-config.defaultPkgConfigPackages.ImageMagick
+- tests.pkg-config.defaultPkgConfigPackages.MagickWand
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Concurrent
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Core
+- tests.pkg-config.defaultPkgConfigPackages.Qt5DBus
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Gui
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Network
+- tests.pkg-config.defaultPkgConfigPackages.Qt5OpenGL
+- tests.pkg-config.defaultPkgConfigPackages.Qt5OpenGLExtensions
+- tests.pkg-config.defaultPkgConfigPackages.Qt5PrintSupport
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Qml
+- tests.pkg-config.defaultPkgConfigPackages.Qt5QmlModels
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Quick
+- tests.pkg-config.defaultPkgConfigPackages.Qt5QuickTest
+- tests.pkg-config.defaultPkgConfigPackages.Qt5QuickWidgets
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Sql
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Test
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Widgets
+- tests.pkg-config.defaultPkgConfigPackages.Qt5Xml
+- tests.pkg-config.defaultPkgConfigPackages.SoapySDR
+- tests.pkg-config.defaultPkgConfigPackages.alsa
+- tests.pkg-config.defaultPkgConfigPackages.alsa-topology
+- tests.pkg-config.defaultPkgConfigPackages.bzip2
+- tests.pkg-config.defaultPkgConfigPackages.cairo-gobject
+- tests.pkg-config.defaultPkgConfigPackages.cairo-pdf
+- tests.pkg-config.defaultPkgConfigPackages.cairo-ps
+- tests.pkg-config.defaultPkgConfigPackages.cairo-svg
+- tests.pkg-config.defaultPkgConfigPackages.egl
+- tests.pkg-config.defaultPkgConfigPackages.fftw3
+- tests.pkg-config.defaultPkgConfigPackages.fftw3f
+- tests.pkg-config.defaultPkgConfigPackages.form
+- tests.pkg-config.defaultPkgConfigPackages.formw
+- tests.pkg-config.defaultPkgConfigPackages.freealut
+- tests.pkg-config.defaultPkgConfigPackages.freetype2
+- tests.pkg-config.defaultPkgConfigPackages.geos
+- tests.pkg-config.defaultPkgConfigPackages.gl
+- tests.pkg-config.defaultPkgConfigPackages.glew
+- tests.pkg-config.defaultPkgConfigPackages.glu
+- tests.pkg-config.defaultPkgConfigPackages.glut
+- tests.pkg-config.defaultPkgConfigPackages.gnome-keyring-1
+- tests.pkg-config.defaultPkgConfigPackages.hidapi-hidraw
+- tests.pkg-config.defaultPkgConfigPackages.hidapi-libusb
+- tests.pkg-config.defaultPkgConfigPackages.icu-i18n
+- tests.pkg-config.defaultPkgConfigPackages.icu-io
+- tests.pkg-config.defaultPkgConfigPackages.icu-uc
+- tests.pkg-config.defaultPkgConfigPackages.imlib2
+- tests.pkg-config.defaultPkgConfigPackages.jack
+- tests.pkg-config.defaultPkgConfigPackages.lapack
+- tests.pkg-config.defaultPkgConfigPackages.libR
+- tests.pkg-config.defaultPkgConfigPackages.libavutil
+- tests.pkg-config.defaultPkgConfigPackages.libb2
+- tests.pkg-config.defaultPkgConfigPackages.libbrotlidec
+- tests.pkg-config.defaultPkgConfigPackages.libbrotlienc
+- tests.pkg-config.defaultPkgConfigPackages.libcrypto
+- tests.pkg-config.defaultPkgConfigPackages.libcurl
+- tests.pkg-config.defaultPkgConfigPackages.libecpg
+- tests.pkg-config.defaultPkgConfigPackages.libecpg_compat
+- tests.pkg-config.defaultPkgConfigPackages.libgsasl
+- tests.pkg-config.defaultPkgConfigPackages.libidn
+- tests.pkg-config.defaultPkgConfigPackages.libjpeg
+- tests.pkg-config.defaultPkgConfigPackages.liblzma
+- tests.pkg-config.defaultPkgConfigPackages.libmagic
+- tests.pkg-config.defaultPkgConfigPackages.libmnl
+- tests.pkg-config.defaultPkgConfigPackages.libnotify
+- tests.pkg-config.defaultPkgConfigPackages.libpcap
+- tests.pkg-config.defaultPkgConfigPackages.libpcre
+- tests.pkg-config.defaultPkgConfigPackages.libpcre2-16
+- tests.pkg-config.defaultPkgConfigPackages.libpcre2-32
+- tests.pkg-config.defaultPkgConfigPackages.libpcre2-8
+- tests.pkg-config.defaultPkgConfigPackages.libpcre2-posix
+- tests.pkg-config.defaultPkgConfigPackages.libpgtypes
+- tests.pkg-config.defaultPkgConfigPackages.libpng
+- tests.pkg-config.defaultPkgConfigPackages.libpq
+- tests.pkg-config.defaultPkgConfigPackages.libpulse
+- tests.pkg-config.defaultPkgConfigPackages.libpulse-mainloop-glib
+- tests.pkg-config.defaultPkgConfigPackages.libpulse-simple
+- tests.pkg-config.defaultPkgConfigPackages.libqrencode
+- tests.pkg-config.defaultPkgConfigPackages.librtlsdr
+- tests.pkg-config.defaultPkgConfigPackages.libsass
+- tests.pkg-config.defaultPkgConfigPackages.libsctp
+- tests.pkg-config.defaultPkgConfigPackages.libsecp256k1
+- tests.pkg-config.defaultPkgConfigPackages.libsodium
+- tests.pkg-config.defaultPkgConfigPackages.libssh2
+- tests.pkg-config.defaultPkgConfigPackages.libssl
+- tests.pkg-config.defaultPkgConfigPackages.libstatgrab
+- tests.pkg-config.defaultPkgConfigPackages.libsystemd
+- tests.pkg-config.defaultPkgConfigPackages.libturbojpeg
+- tests.pkg-config.defaultPkgConfigPackages.libudev
+- tests.pkg-config.defaultPkgConfigPackages.libzip
+- tests.pkg-config.defaultPkgConfigPackages.libzmq
+- tests.pkg-config.defaultPkgConfigPackages.menu
+- tests.pkg-config.defaultPkgConfigPackages.menuw
+- tests.pkg-config.defaultPkgConfigPackages.ncurses
+- tests.pkg-config.defaultPkgConfigPackages.ncurses++
+- tests.pkg-config.defaultPkgConfigPackages.ncurses++w
+- tests.pkg-config.defaultPkgConfigPackages.ncursesw
+- tests.pkg-config.defaultPkgConfigPackages.netsnmp
+- tests.pkg-config.defaultPkgConfigPackages.nix-cmd
+- tests.pkg-config.defaultPkgConfigPackages.nix-expr
+- tests.pkg-config.defaultPkgConfigPackages.nix-main
+- tests.pkg-config.defaultPkgConfigPackages.nix-store
+- tests.pkg-config.defaultPkgConfigPackages.odbc
+- tests.pkg-config.defaultPkgConfigPackages.ompi
+- tests.pkg-config.defaultPkgConfigPackages.ompi-c
+- tests.pkg-config.defaultPkgConfigPackages.ompi-cxx
+- tests.pkg-config.defaultPkgConfigPackages.ompi-f77
+- tests.pkg-config.defaultPkgConfigPackages.ompi-f90
+- tests.pkg-config.defaultPkgConfigPackages.ompi-fort
+- tests.pkg-config.defaultPkgConfigPackages.openblas
+- tests.pkg-config.defaultPkgConfigPackages.openssl (tests.testers.hasPkgConfigModules.openssl-has-openssl)
+- tests.pkg-config.defaultPkgConfigPackages.orte
+- tests.pkg-config.defaultPkgConfigPackages.panel
+- tests.pkg-config.defaultPkgConfigPackages.panelw
+- tests.pkg-config.defaultPkgConfigPackages.pangocairo
+- tests.pkg-config.defaultPkgConfigPackages.poppler-glib
+- tests.pkg-config.defaultPkgConfigPackages.python
+- tests.pkg-config.defaultPkgConfigPackages.sdl2
+- tests.pkg-config.defaultPkgConfigPackages.sndfile
+- tests.pkg-config.defaultPkgConfigPackages.sqlite3
+- tests.pkg-config.defaultPkgConfigPackages.taglib
+- tests.pkg-config.defaultPkgConfigPackages.taglib_c
+- tests.pkg-config.defaultPkgConfigPackages.tdjson
+- tests.pkg-config.defaultPkgConfigPackages.tensorflow
+- tests.pkg-config.defaultPkgConfigPackages.uuid
+- tests.pkg-config.defaultPkgConfigPackages.wayland-client
+- tests.pkg-config.defaultPkgConfigPackages.wayland-cursor
+- tests.pkg-config.defaultPkgConfigPackages.wayland-scanner
+- tests.pkg-config.defaultPkgConfigPackages.wayland-server
+- tests.pkg-config.defaultPkgConfigPackages.x11
+- tests.pkg-config.defaultPkgConfigPackages.xau
+- tests.pkg-config.defaultPkgConfigPackages.xcursor
+- tests.pkg-config.defaultPkgConfigPackages.xerces-c
+- tests.pkg-config.defaultPkgConfigPackages.xext
+- tests.pkg-config.defaultPkgConfigPackages.xft
+- tests.pkg-config.defaultPkgConfigPackages.xi
+- tests.pkg-config.defaultPkgConfigPackages.xinerama
+- tests.pkg-config.defaultPkgConfigPackages.xkbcommon
+- tests.pkg-config.defaultPkgConfigPackages.xpm
+- tests.pkg-config.defaultPkgConfigPackages.xrandr
+- tests.pkg-config.defaultPkgConfigPackages.xrender
+- tests.pkg-config.defaultPkgConfigPackages.xscrnsaver
+- tests.pkg-config.defaultPkgConfigPackages.xtst
+- tests.pkg-config.defaultPkgConfigPackages.xxf86vm
+- tests.pkg-config.defaultPkgConfigPackages.zlib (tests.testers.hasPkgConfigModules.zlib-has-meta-pkgConfigModules ,tests.testers.hasPkgConfigModules.zlib-has-zlib)
+- tests.testers.hasPkgConfigModules.openssl-has-all-meta-pkgConfigModules
+- tests.testers.hasPkgConfigModules.zlib-does-not-have-ylib

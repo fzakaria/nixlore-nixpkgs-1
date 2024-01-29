@@ -1,19 +1,33 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "azazel75" <azazel75@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_[Backport_release-23.11]_why3:_1.7.0_=E2=86=92_?= =?utf-8?q?1.7.1_&_related_fixes_&_improvements?=
-Date: Mon, 29 Jan 2024 12:08:09 +0000
-Message-ID: <284719.r1848518942@nixpkgs.nixlore.dev>
-In-Reply-To: <284719@nixpkgs.nixlore.dev>
-References: <284719@nixpkgs.nixlore.dev>
+Subject: Python package preshed 4.0.0 has been yanked
+Date: Mon, 29 Jan 2024 12:12:15 +0000
+Message-ID: <284758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284719#pullrequestreview-1848518942
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284758
+X-GitHub-Login: azazel75
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Version 4.0.0 for Python package preshed has been yanked, see https://pypi.org/p roject/preshed/4.0.0/#history current version should be 3.0.9 
 
-Tested locally (with success).
+### Steps To Reproduce
+None
 
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+### Additional context
+Preshed 4.0.0 is a buildInput of spacy, 3.7.2. but it fails to build with this version... but I will open another issue for that
+
+### Notify maintainers
+
+@mweinelt 
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284758

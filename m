@@ -1,15 +1,15 @@
-From: "jpaju" <jpaju@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helix-gpt: init at 0.15
-Date: Mon, 29 Jan 2024 20:35:59 +0000
-Message-ID: <283643.c1915518974@nixpkgs.nixlore.dev>
-In-Reply-To: <283643@nixpkgs.nixlore.dev>
-References: <283643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacedrive: 0.1.4 -> 0.2.0
+Date: Mon, 29 Jan 2024 20:38:02 +0000
+Message-ID: <283567.c1915521704@nixpkgs.nixlore.dev>
+In-Reply-To: <283567@nixpkgs.nixlore.dev>
+References: <283567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283643#issuecomment-1915518974
-X-GitHub-Login: jpaju
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283567#issuecomment-1915521704
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome stuff! Would supporting `aarch64-darwin` be possible in the future?
+0.2.2 is out

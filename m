@@ -1,15 +1,16 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: fahclient
-Date: Mon, 29 Jan 2024 17:17:18 +0000
-Message-ID: <281698.closed.1706548638@nixpkgs.nixlore.dev>
-In-Reply-To: <281698@nixpkgs.nixlore.dev>
-References: <281698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtrash: init at 0.0.5
+Date: Mon, 29 Jan 2024 17:18:19 +0000
+Message-ID: <281705.c1915206938@nixpkgs.nixlore.dev>
+In-Reply-To: <281705@nixpkgs.nixlore.dev>
+References: <281705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281698
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281705#issuecomment-1915206938
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.11`:
+- #284809

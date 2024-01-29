@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aioopenexchangerates: 0.4.6 -> 0.4.7
-Date: Mon, 29 Jan 2024 14:37:39 +0000
-Message-ID: <284725.merged.1706539059@nixpkgs.nixlore.dev>
-In-Reply-To: <284725@nixpkgs.nixlore.dev>
-References: <284725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] vscode-extensions.davidanson.vscode-markdownlint: 0.53.0 -> 0.54.0
+Date: Mon, 29 Jan 2024 14:37:46 +0000
+Message-ID: <284781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284725
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284781
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2ef07988bb809d24406ffceafa83c3b95b26297.
+Bot-based backport to `release-23.11`, triggered by a label in #284720.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284781
+base-commit: d2e13807788d0f27d288e930f7d757792a7243cd

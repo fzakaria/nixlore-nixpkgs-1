@@ -1,57 +1,51 @@
-From: "dependabot" <dependabot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] build(deps): bump peter-evans/create-or-update-comment
-Date: Mon, 29 Jan 2024 11:48:16 +0000
-Message-ID: <284755.patch.55aa36292773@nixpkgs.nixlore.dev>
-In-Reply-To: <284755@nixpkgs.nixlore.dev>
-References: <284755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.frigidaire: 0.18.13 -> 0.18.15
+Date: Mon, 29 Jan 2024 11:50:10 +0000
+Message-ID: <284756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284755/commits/55aa3629277347a8aca1fa4f2692e1498b42dbd7
-X-GitHub-Login: dependabot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284756
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps [peter-evans/create-or-update-comment](https://github.com/peter-evans/create-or-update-comment) from 3.1.0 to 4.0.0.
-- [Release notes](https://github.com/peter-evans/create-or-update-comment/releases)
-- [Commits](https://github.com/peter-evans/create-or-update-comment/compare/23ff15729ef2fc348714a3bb66d2f655ca9066f2...71345be0265236311c031f5c7866368bd1eff043)
+Diff: https://github.com/bm1549/frigidaire/compare/refs/tags/0.18.13...0.18.15
+
+Changelog: https://github.com/bm1549/frigidaire/releases/tag/0.18.15
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-updated-dependencies:
-- dependency-name: peter-evans/create-or-update-comment
-  dependency-type: direct:production
-  update-type: version-update:semver-major
-...
 
-Signed-off-by: dependabot[bot] <support@github.com>
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- .github/workflows/periodic-merge-24h.yml | 2 +-
- .github/workflows/periodic-merge-6h.yml  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
-index 9ce6a7c74cc1..270283bff478 100644
---- a/.github/workflows/periodic-merge-24h.yml
-+++ b/.github/workflows/periodic-merge-24h.yml
-@@ -56,7 +56,7 @@ jobs:
-           github_token: ${{ secrets.GITHUB_TOKEN }}
- 
-       - name: Comment on failure
--        uses: peter-evans/create-or-update-comment@23ff15729ef2fc348714a3bb66d2f655ca9066f2 # v3.1.0
-+        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
-         if: ${{ failure() }}
-         with:
-           issue-number: 105153
-diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
-index f3151ead6a0f..61a489ad7156 100644
---- a/.github/workflows/periodic-merge-6h.yml
-+++ b/.github/workflows/periodic-merge-6h.yml
-@@ -50,7 +50,7 @@ jobs:
-           github_token: ${{ secrets.GITHUB_TOKEN }}
- 
-       - name: Comment on failure
--        uses: peter-evans/create-or-update-comment@23ff15729ef2fc348714a3bb66d2f655ca9066f2 # v3.1.0
-+        uses: peter-evans/create-or-update-comment@71345be0265236311c031f5c7866368bd1eff043 # v4.0.0
-         if: ${{ failure() }}
-         with:
-           issue-number: 105153
+GitHub: https://github.com/NixOS/nixpkgs/pull/284756
+base-commit: 5d34f071b571e51af419889b257339d520109c98

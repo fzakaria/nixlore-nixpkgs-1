@@ -1,15 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "umlx5h" <umlx5h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snazy: 0.52.7 -> 0.52.17
-Date: Mon, 29 Jan 2024 17:24:11 +0000
-Message-ID: <284699.merged.1706549051@nixpkgs.nixlore.dev>
-In-Reply-To: <284699@nixpkgs.nixlore.dev>
-References: <284699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] gtrash: init at 0.0.5
+Date: Mon, 29 Jan 2024 17:26:16 +0000
+Message-ID: <284809.r1849315912@nixpkgs.nixlore.dev>
+In-Reply-To: <284809@nixpkgs.nixlore.dev>
+References: <284809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284699
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284809#pullrequestreview-1849315912
+X-GitHub-Login: umlx5h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cab7f97c7b28bf4ecf61677818be8ae72e4f2c0.
+Approved.
+
+LGTM
+
+Reviewed-by: umlx5h <umlx5h@users.noreply.github.com>

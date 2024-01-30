@@ -1,27 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
-Date: Tue, 30 Jan 2024 08:27:10 +0000
-Message-ID: <284867.rc1470761325@nixpkgs.nixlore.dev>
-In-Reply-To: <284867.rc1470550657@nixpkgs.nixlore.dev>
-References: <284867@nixpkgs.nixlore.dev> <284867.rc1470550657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.0 -> 3.2.1
+Date: Tue, 30 Jan 2024 08:27:28 +0000
+Message-ID: <284819.c1916309253@nixpkgs.nixlore.dev>
+In-Reply-To: <284819@nixpkgs.nixlore.dev>
+References: <284819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1470761325
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284819#issuecomment-1916309253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pa-notify/package.nix b/pkgs/by-name/pa/pa-notify/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +  ];
-> +
-> +  buildInputs = [
-> +    extra-cmake-modules
-> +    glib.dev
+Result of `nixpkgs-review pr 284819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just out of curiosity, could I ask why? It seems to be used in the source.
+  2 packages built:
+
+- checkov
+- checkov.dist

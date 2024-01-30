@@ -1,15 +1,15 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nextpnr: 0.6 -> 0.7
-Date: Tue, 30 Jan 2024 18:45:49 +0000
-Message-ID: <284132.merged.1706640349@nixpkgs.nixlore.dev>
-In-Reply-To: <284132@nixpkgs.nixlore.dev>
-References: <284132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.5.7 -> 1.5.8
+Date: Tue, 30 Jan 2024 19:08:02 +0000
+Message-ID: <284241.merged.1706641682@nixpkgs.nixlore.dev>
+In-Reply-To: <284241@nixpkgs.nixlore.dev>
+References: <284241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284132
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284241
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1d8df0bd9ca006408cf4403fce6f1c9cbe0827e.
+Merged into master as c762005190797bc4498cb785f1557e204f9db8a4.

@@ -1,50 +1,87 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ncnn: 20231027 -> 20240102 and fix build
-Date: Tue, 30 Jan 2024 13:08:05 +0000
-Message-ID: <284998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ncnn: 20231027 -> 20240102 and fix build
+Date: Tue, 30 Jan 2024 13:08:06 +0000
+Message-ID: <284998.patch.74e0cd35f6aa@nixpkgs.nixlore.dev>
+In-Reply-To: <284998@nixpkgs.nixlore.dev>
+References: <284998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284998/commits/74e0cd35f6aa9cdd3f576771c1de836eec005072
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-fix: https://github.com/NixOS/nixpkgs/issues/284941
-closes: https://github.com/NixOS/nixpkgs/pull/278326
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/ncnn/cmakelists.patch           | 23 +++++++++++++------
+ pkgs/development/libraries/ncnn/default.nix   |  6 ++---
+ 2 files changed, 18 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284998
-base-commit: 664a237237902451b1f9adb535ac6e388ed97867
+diff --git a/pkgs/development/libraries/ncnn/cmakelists.patch b/pkgs/development/libraries/ncnn/cmakelists.patch
+index bdb3063acec4..a43d7b0c4b72 100644
+--- a/pkgs/development/libraries/ncnn/cmakelists.patch
++++ b/pkgs/development/libraries/ncnn/cmakelists.patch
+@@ -1,18 +1,27 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index c453d23e..66b4aa24 100644
++index 785e2cd..459024d 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -560,6 +560,8 @@ if(NCNN_VULKAN)
+-                 message(WARNING "GLSLANG_TARGET_DIR must be defined! NCNN_SYSTEM_GLSLANG will be turned off.")
++@@ -589,7 +589,8 @@ endif()
++ if(NCNN_VULKAN)
++     if(NCNN_SYSTEM_GLSLANG)
++         find_package(Threads)
++-        find_package(glslang QUIET)
+++        find_package(SPIRV-Tools-opt REQUIRED)
+++        find_package(glslang REQUIRED)
++         if(glslang_FOUND)
++             add_library(glslang ALIAS glslang::glslang)
++             add_library(SPIRV ALIAS glslang::SPIRV)
++@@ -601,7 +602,6 @@ if(NCNN_VULKAN)
+                  set(NCNN_SYSTEM_GLSLANG OFF)
+              else()
+-+                include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
+-+                include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
+                  include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
+-                 include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
++-                include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
+                  if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++                     # hlsl support can be optional
++                     include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
+ diff --git a/src/ncnn.pc.in b/src/ncnn.pc.in
+-index b580fcee..be2becd0 100644
++index b580fce..be2becd 100644
+ --- a/src/ncnn.pc.in
+ +++ b/src/ncnn.pc.in
+ @@ -1,6 +1,6 @@
+diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
+index 69967eae160d..71b4bbc8fd42 100644
+--- a/pkgs/development/libraries/ncnn/default.nix
++++ b/pkgs/development/libraries/ncnn/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ncnn";
+-  version = "20231027";
++  version = "20240102";
+ 
+   src = fetchFromGitHub {
+     owner = "Tencent";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-ak/5QTOptg5M2I+3olnrBK6JZ01haIE6oh+sagEboAc=";
++    hash = "sha256-kk70oLY+2QJOkyYq10whLRMxBuibQMWMOBA9dcbKf/I=";
+   };
+ 
+   patches = [
+@@ -33,8 +33,6 @@ stdenv.mkDerivation rec {
+     "-DNCNN_BUILD_TOOLS=0"
+     "-DNCNN_SYSTEM_GLSLANG=1"
+     "-DNCNN_PYTHON=0" # Should be an attribute
+-
+-    "-DGLSLANG_TARGET_DIR=${glslang}/lib/cmake"
+   ];
+ 
+   nativeBuildInputs = [ cmake ];

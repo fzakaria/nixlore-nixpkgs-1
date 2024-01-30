@@ -1,20 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizincide: 2.5.5 -> 2.8.2
-Date: Tue, 30 Jan 2024 12:29:41 +0000
-Message-ID: <284990.rc1471130772@nixpkgs.nixlore.dev>
-In-Reply-To: <284990.patch.b2c07d4a3487@nixpkgs.nixlore.dev>
-References: <284990@nixpkgs.nixlore.dev> <284990.patch.b2c07d4a3487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvmetcfg: init at 0.1.0
+Date: Tue, 30 Jan 2024 12:30:20 +0000
+Message-ID: <284649.merged.1706617820@nixpkgs.nixlore.dev>
+In-Reply-To: <284649@nixpkgs.nixlore.dev>
+References: <284649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284990#discussion_r1471130772
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284649
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-> @@ -1,8 +1,8 @@
-> -{ lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
-> +{ lib, stdenv, fetchFromGitHub, qt6, minizinc, makeWrapper, Cocoa }:
-
-Did you forget to include the changes in `pkgs/top-level/all-packages.nix`?
+Merged into master as 51ca16b452e91aab72d07b6a9996b449a682b1de.

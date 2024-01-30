@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-pi: 4.4.0 -> 4.5.0
-Date: Sun, 28 Jan 2024 10:39:04 +0000
-Message-ID: <272715.merged.1706438344@nixpkgs.nixlore.dev>
-In-Reply-To: <272715@nixpkgs.nixlore.dev>
-References: <272715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wg-access-server: init at 0.12.1
+Date: Tue, 30 Jan 2024 13:08:22 +0000
+Message-ID: <272895.c1916809544@nixpkgs.nixlore.dev>
+In-Reply-To: <272895@nixpkgs.nixlore.dev>
+References: <272895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272715
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272895#issuecomment-1916809544
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ac23e94c8f6e0e8205dbcde925f075ead1107b9.
+Result of `nixpkgs-review pr 272895` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wg-access-server
+
+LGTM, any objects to merge @nevivurn?

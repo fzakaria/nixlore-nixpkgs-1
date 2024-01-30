@@ -1,47 +1,61 @@
-From: "rolfschr" <rolfschr@users.noreply.github.com>
+From: =?utf-8?q?Rolf_Schr=C3=B6der?= <rolf.schr@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] lighthouse: add `package` option to service
-Date: Tue, 30 Jan 2024 13:54:37 +0000
-Message-ID: <285005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] lighthouse: add `package` option to service
+Date: Tue, 30 Jan 2024 13:54:38 +0000
+Message-ID: <285005.patch.6b3b48cb7cc0@nixpkgs.nixlore.dev>
+In-Reply-To: <285005@nixpkgs.nixlore.dev>
+References: <285005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285005/commits/6b3b48cb7cc072c3213b7ef51d126bf84231d6e8
 X-GitHub-Login: rolfschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/blockchain/ethereum/lighthouse.nix     | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285005
-base-commit: 8c7be35ba5d40d8fbd3c05549fe8480e23722d92
+diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+index 863e737d908a..586cde61e50f 100644
+--- a/nixos/modules/services/blockchain/ethereum/lighthouse.nix
++++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
+@@ -207,12 +207,19 @@ in {
+         default = "";
+         example = "";
+       };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.lighthouse;
++        defaultText = literalExpression "pkgs.lighthouse";
++        description = lib.mdDoc "The lighthouse package that should be used.";
++      };
+     };
+   };
+ 
+   config = mkIf (cfg.beacon.enable || cfg.validator.enable) {
+ 
+-    environment.systemPackages = [ pkgs.lighthouse ] ;
++    environment.systemPackages = [ cfg.package ] ;
+ 
+     networking.firewall = mkIf cfg.beacon.enable {
+       allowedTCPPorts = mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
+@@ -229,7 +236,7 @@ in {
+         # make sure the chain data directory is created on first run
+         mkdir -p ${cfg.beacon.dataDir}/${cfg.network}
+ 
+-        ${pkgs.lighthouse}/bin/lighthouse beacon_node \
++        ${cfg.package}/bin/lighthouse beacon_node \
+           --disable-upnp \
+           ${lib.optionalString cfg.beacon.disableDepositContractSync "--disable-deposit-contract-sync"} \
+           --port ${toString cfg.beacon.port} \
+@@ -277,7 +284,7 @@ in {
+         # make sure the chain data directory is created on first run
+         mkdir -p ${cfg.validator.dataDir}/${cfg.network}
+ 
+-        ${pkgs.lighthouse}/bin/lighthouse validator_client \
++        ${cfg.package}/bin/lighthouse validator_client \
+           --network ${cfg.network} \
+           --beacon-nodes ${lib.concatStringsSep "," cfg.validator.beaconNodes} \
+           --datadir ${cfg.validator.dataDir}/${cfg.network} \

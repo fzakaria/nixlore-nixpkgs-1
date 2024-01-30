@@ -1,47 +1,36 @@
 From: "Felix Albrigtsen" <felix@albrigtsen.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] netsurf.libparserutils: 0.2.4 -> 0.2.5
-Date: Tue, 30 Jan 2024 23:20:59 +0000
-Message-ID: <285118.patch.1d4c4c8c88a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] netsurf.libsvgtiny: 0.1.7 -> 0.1.8
+Date: Tue, 30 Jan 2024 23:21:00 +0000
+Message-ID: <285118.patch.6777670fca9e@nixpkgs.nixlore.dev>
 In-Reply-To: <285118@nixpkgs.nixlore.dev>
 References: <285118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118/commits/1d4c4c8c88a5f11c62b5b30b106b995f72470d45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118/commits/6777670fca9e13030f035d0f72b5b10ffadbf36b
 X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/netsurf/libparserutils.nix          | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libparserutils.nix b/pkgs/applications/networking/browsers/netsurf/libparserutils.nix
-index 411495b8e215..a7db88925768 100644
---- a/pkgs/applications/networking/browsers/netsurf/libparserutils.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libparserutils.nix
-@@ -3,20 +3,22 @@
- , fetchurl
- , perl
- , buildsystem
-+, iconv
- }:
+diff --git a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+index 19b523ce50ff..a672a7b7cde9 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libsvgtiny.nix
+@@ -12,11 +12,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "netsurf-libparserutils";
--  version = "0.2.4";
-+  version = "0.2.5";
+   pname = "netsurf-libsvgtiny";
+-  version = "0.1.7";
++  version = "0.1.8";
  
    src = fetchurl {
-     url = "http://download.netsurf-browser.org/libs/releases/libparserutils-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-MiuuYbMMzt4+MFv26uJBSSBkl3W8X/HRtogBKjxJR9g=";
-+    hash = "sha256-MX7VxxjxeSe1chl0uuXeMsP9bQVdsTGtMbQxKgMu0Tk=";
+     url = "http://download.netsurf-browser.org/libs/releases/libsvgtiny-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-LA3PlS8c2ILD6VQB75RZ8W27U8XT5FEjObL563add4E=";
++    hash = "sha256-w1cifwLoP7KnaxK5ARkaCCIp2x8Ac2Lo8xx1RRDCoBw=";
    };
  
-   buildInputs = [
-     perl
-     buildsystem
-+    iconv
-   ];
- 
-   makeFlags = [
+   nativeBuildInputs = [

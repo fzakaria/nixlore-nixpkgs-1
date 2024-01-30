@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Tue, 30 Jan 2024 03:09:26 +0000
-Message-ID: <270691.c1915994249@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2024 03:17:47 +0000
+Message-ID: <270691.c1916000460@nixpkgs.nixlore.dev>
 In-Reply-To: <270691@nixpkgs.nixlore.dev>
 References: <270691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1915994249
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1916000460
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mental note: fixup authorship of last commit
+No worries. Unfortunately, no luck there. :(

@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zaninime" <zaninime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qcad: 3.29.2.0 -> 3.29.3.1
-Date: Tue, 30 Jan 2024 12:24:40 +0000
-Message-ID: <284992.patch.55b7a72d7813@nixpkgs.nixlore.dev>
-In-Reply-To: <284992@nixpkgs.nixlore.dev>
-References: <284992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obsidian: fix wayland support
+Date: Tue, 30 Jan 2024 12:25:12 +0000
+Message-ID: <284971.rc1471122241@nixpkgs.nixlore.dev>
+In-Reply-To: <284971.rc1471041516@nixpkgs.nixlore.dev>
+References: <284971@nixpkgs.nixlore.dev> <284971.rc1471041516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284992/commits/55b7a72d78137f5d3dada85ac21ad6611cc59824
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284971#discussion_r1471122241
+X-GitHub-Login: zaninime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/qcad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -52,7 +57,9 @@ let
+>        mkdir -p $out/bin
+>        makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+>          --add-flags $out/share/obsidian/app.asar \
+> -        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
+> +        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
+> +        --add-flags ${lib.escapeShellArg commandLineArgs} \
 
-diff --git a/pkgs/applications/misc/qcad/default.nix b/pkgs/applications/misc/qcad/default.nix
-index 9a560934a253..9ab33ad29492 100644
---- a/pkgs/applications/misc/qcad/default.nix
-+++ b/pkgs/applications/misc/qcad/default.nix
-@@ -18,14 +18,14 @@
- 
- mkDerivation rec {
-   pname = "qcad";
--  version = "3.29.2.0";
-+  version = "3.29.3.1";
- 
-   src = fetchFromGitHub {
-     name = "qcad-${version}-src";
-     owner = "qcad";
-     repo = "qcad";
-     rev = "v${version}";
--    sha256 = "sha256-7SX0hBSySY8AgmIwVjuszrfdfVKZ8axQzkpON9mjHgg=";
-+    sha256 = "sha256-QPBiEoOseNUzAWQHPEBq6O0jg8ed5dH+8xlyRCct0g4=";
-   };
- 
-   patches = [
+Nice!

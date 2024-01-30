@@ -1,26 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.29 -> 1.34.30
-Date: Tue, 30 Jan 2024 20:24:03 +0000
-Message-ID: <285054.c1917830258@nixpkgs.nixlore.dev>
-In-Reply-To: <285054@nixpkgs.nixlore.dev>
-References: <285054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.38-27 -> 2.38-44 and patch for glibc possible memory corruption in qsort()
+Date: Tue, 30 Jan 2024 20:32:20 +0000
+Message-ID: <285050.c1917841490@nixpkgs.nixlore.dev>
+In-Reply-To: <285050@nixpkgs.nixlore.dev>
+References: <285050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285054#issuecomment-1917830258
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285050#issuecomment-1917841490
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://www.qualys.com/2024/01/30/qsort.txt
 
-  8 packages built:
+> 2024-01-16: We backported commit b9390ba to all current and past stable
+> versions of the glibc, and sent this patch and a draft of our advisory
+> to the linux-distros@openwall (to piggyback on the glibc embargo for
+> CVE-2023-6246). They immediately acknowledged receipt of our email.
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
+The related patch seems to be missing in https://sourceware.org/git/?p=glibc.git;a=log;h=refs/heads/release/2.38/master 
+
+I used the Debian patch in the meantime...

@@ -1,15 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayr: 0.27.1 -> 0.27.3
-Date: Tue, 30 Jan 2024 19:51:21 +0000
-Message-ID: <284909.merged.1706644281@nixpkgs.nixlore.dev>
-In-Reply-To: <284909@nixpkgs.nixlore.dev>
-References: <284909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Tue, 30 Jan 2024 19:53:47 +0000
+Message-ID: <284874.rc1471866439@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284909
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#discussion_r1471866439
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cb1fbf54af041ad0b69c365866321aa80fb6f27.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -256,6 +256,28 @@ rec {
+>      # String to return if condition is true
+>      string: if cond then string else "";
+>  
+> +  /* Like `optionalString`, but returns `null` if `cond` is false.
+
+This is not a good name. Maybe `nullableString`?

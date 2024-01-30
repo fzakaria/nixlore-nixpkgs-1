@@ -1,15 +1,17 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "o-az" <o-az@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_rpi3: fix build failure due to wrong Kconfig
-Date: Tue, 30 Jan 2024 08:31:31 +0000
-Message-ID: <284035.c1916315519@nixpkgs.nixlore.dev>
-In-Reply-To: <284035@nixpkgs.nixlore.dev>
-References: <284035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] biome: 1.4.1 -> 1.5.3
+Date: Tue, 30 Jan 2024 09:11:31 +0000
+Message-ID: <283962.c1916383762@nixpkgs.nixlore.dev>
+In-Reply-To: <283962@nixpkgs.nixlore.dev>
+References: <283962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284035#issuecomment-1916315519
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283962#issuecomment-1916383762
+X-GitHub-Login: o-az
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new error should also be addressed. Please take another look.
+@honnip how can I make it build in CI?
+
+All CI jobs are either passed or not ran

@@ -1,53 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pygitguardian: 1.13.0 -> 1.13.0
-Date: Tue, 30 Jan 2024 20:46:59 +0000
-Message-ID: <285088.patch.171c12414aa1@nixpkgs.nixlore.dev>
-In-Reply-To: <285088@nixpkgs.nixlore.dev>
-References: <285088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] tests.nixpkgs-check-by-name: Syntactic `callPackage` detection and allow new package variants
+Date: Tue, 30 Jan 2024 20:48:05 +0000
+Message-ID: <285089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285088/commits/171c12414aa17eea1f32a6aeb15ac4f87ed26735
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GitGuardian/py-gitguardian/compare/refs/tags/v1.13.0...v1.13.0
+## Description of changes
 
-Changelog: https://github.com/GitGuardian/py-gitguardian/blob/1.13.0/CHANGELOG.md
+This fixes a false positive with the `pkgs/by-name` CI check, where it thinks that a new package defined using `callPackage` is introduced, but it's really just something that happens to use `callPackage` underneath.
+
+This caused the check to mistakenly fail for at least these PRs:
+- https://github.com/NixOS/nixpkgs/pull/256115
+- https://github.com/NixOS/nixpkgs/pull/278607
+- https://github.com/NixOS/nixpkgs/pull/282929
+- https://github.com/NixOS/nixpkgs/pull/284591
+- https://github.com/NixOS/nixpkgs/pull/284602
+- https://github.com/NixOS/nixpkgs/pull/286267
+- https://github.com/NixOS/nixpkgs/pull/285681
+
+The fix is very involved, because the new code parses the file where each attribute is defined (usually `all-packages.nix`) and syntactically checks whether its definition location is of the form `<attr> = callPackage <file> <arg>`.
+
+The nice thing about this is that this pretty much this code has to be written anyways in order to do the [automated migration](https://github.com/NixOS/nixpkgs/pull/211832).
+
+Furthermore, the last commit fixes another small problem that causes the check to fail for https://github.com/NixOS/nixpkgs/pull/284964, since the same code is touched for these fixes.
+
+Best reviewed commit-by-commit
+
+This work is sponsored by [Antithesis](https://antithesis.com/) and [Tweag](https://www.tweag.io/) :sparkles:
+
+## Things done
+
+- Added tests for the changed/added code
+- Added comments and documentation to the changed/added code
+
 ---
- pkgs/development/python-modules/pygitguardian/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygitguardian/default.nix b/pkgs/development/python-modules/pygitguardian/default.nix
-index ad97cd944250..1c2a5324306d 100644
---- a/pkgs/development/python-modules/pygitguardian/default.nix
-+++ b/pkgs/development/python-modules/pygitguardian/default.nix
-@@ -15,16 +15,16 @@
- 
- buildPythonPackage rec {
-   pname = "pygitguardian";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "GitGuardian";
-     repo = "py-gitguardian";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ybl6QOLb1xE6v0D1C2wKMsSU+r2gWzj24Q4pPIMBsCY=";
-+    hash = "sha256-LRzyZAusCo4uZlXFWoRPIfPgAGO4sP0KCGYOICNZ6f4=";
-   };
- 
-   pythonRelaxDeps = [
-@@ -69,6 +69,7 @@ buildPythonPackage rec {
-     "test_quota_overview"
-     "test_rate_limit"
-     "test_sca_client_scan_diff"
-+    "test_sca_scan_all_with_params"
-     "test_sca_scan_directory_invalid_tar"
-     "test_sca_scan_directory"
-     "test_versions_from_headers"
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285089
+base-commit: 18559625bceca9f7d3af88b05e237f25efa9b947

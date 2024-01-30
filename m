@@ -1,29 +1,26 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.prophet: add darwin support
-Date: Tue, 30 Jan 2024 08:42:22 +0000
-Message-ID: <284963.patch.5b1391b08065@nixpkgs.nixlore.dev>
-In-Reply-To: <284963@nixpkgs.nixlore.dev>
-References: <284963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.dsmr-parser: 1.3.1 -> 1.3.2
+Date: Tue, 30 Jan 2024 08:42:31 +0000
+Message-ID: <284866.c1916334598@nixpkgs.nixlore.dev>
+In-Reply-To: <284866@nixpkgs.nixlore.dev>
+References: <284866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284963/commits/5b1391b08065d996e87d98e3a6e96856e16b5883
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284866#issuecomment-1916334598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/prophet/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 284866` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/prophet/default.nix b/pkgs/development/python-modules/prophet/default.nix
-index 5a8e2dfc1fc6..07ee3e76021b 100644
---- a/pkgs/development/python-modules/prophet/default.nix
-+++ b/pkgs/development/python-modules/prophet/default.nix
-@@ -66,6 +66,5 @@ buildPythonPackage rec {
-     homepage = "https://facebook.github.io/prophet/";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ tomasajt ];
--    platforms = lib.platforms.linux; # cmdstanpy doesn't currently build on darwin
-   };
- }
+  1 package failed to build:
+
+- home-assistant-component-tests.dsmr
+
+  4 packages built:
+
+- python311Packages.dsmr-parser
+- python311Packages.dsmr-parser.dist
+- python312Packages.dsmr-parser
+- python312Packages.dsmr-parser.dist

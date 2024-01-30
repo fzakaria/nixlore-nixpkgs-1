@@ -1,30 +1,19 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xxHash: set meta.mainProgram
-Date: Tue, 30 Jan 2024 21:40:46 +0000
-Message-ID: <285099.patch.14180d27f97a@nixpkgs.nixlore.dev>
-In-Reply-To: <285099@nixpkgs.nixlore.dev>
-References: <285099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "acpid: Disable network access"
+Date: Tue, 30 Jan 2024 21:50:33 +0000
+Message-ID: <285100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285099/commits/14180d27f97a808457ef82e2b5adf9d3d3ca2f29
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285100
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/xxHash/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Reverts NixOS/nixpkgs#281529
 
-diff --git a/pkgs/development/libraries/xxHash/default.nix b/pkgs/development/libraries/xxHash/default.nix
-index f7631de1bf29..c78fc302afe4 100644
---- a/pkgs/development/libraries/xxHash/default.nix
-+++ b/pkgs/development/libraries/xxHash/default.nix
-@@ -37,6 +37,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/Cyan4973/xxHash";
-     license = with licenses; [ bsd2 gpl2 ];
-+    mainProgram = "xxhsum";
-     maintainers = with maintainers; [ orivej ];
-     platforms = platforms.all;
-   };
+https://github.com/NixOS/nixpkgs/issues/284168
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285100
+base-commit: 18559625bceca9f7d3af88b05e237f25efa9b947

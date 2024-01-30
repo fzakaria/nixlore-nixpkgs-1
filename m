@@ -1,53 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python311Packages.python-homewizard-energy: 4.1.1 -> 4.2.2
-Date: Tue, 30 Jan 2024 23:56:29 +0000
-Message-ID: <285124.patch.7605be6416e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python311Packages.insteon-frontend-home-assistant: 0.3.5-1 -> 0.5.0
+Date: Tue, 30 Jan 2024 23:56:30 +0000
+Message-ID: <285124.patch.f4e83ac38d76@nixpkgs.nixlore.dev>
 In-Reply-To: <285124@nixpkgs.nixlore.dev>
 References: <285124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285124/commits/7605be6416e198af5f8d5134a72a467e1a07fc50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285124/commits/f4e83ac38d76dbf3a1eccdff0efe2efc794b14d9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/DCSBL/python-homewizard-energy/compare/refs/tags/v4.1.1...v4.2.2
-
-Changelog: https://github.com/homewizard/python-homewizard-energy/releases/tag/v4.2.0
-           https://github.com/homewizard/python-homewizard-energy/releases/tag/v4.2.1
-           https://github.com/homewizard/python-homewizard-energy/releases/tag/v4.2.2
+Changelog: https://github.com/pyinsteon/insteon-panel/releases/tag/0.4.0
+           https://github.com/pyinsteon/insteon-panel/releases/tag/0.5.0
 ---
- .../python-modules/python-homewizard-energy/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../default.nix                               | 19 ++++---------------
+ 1 file changed, 4 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index ca6c2770db46..7ecd509f9b5d 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -13,8 +13,8 @@
+diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+index 2a6e9f0556a9..7c8536e1466a 100644
+--- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
++++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
+@@ -4,33 +4,22 @@
+ , fetchPypi
+ , pythonOlder
+ , setuptools
+-, wheel
+ }:
  
  buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "4.1.1";
+   pname = "insteon-frontend-home-assistant";
+-  version = "0.3.5-1";
 -  format = "pyproject";
-+  version = "4.2.2";
++  version = "0.5.0";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.9";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
  
-@@ -22,12 +22,12 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-p7uwodjC+wTGrlKf4i4ZRTPg9Qh9krsmwPpWNdF6J4U=";
-+    hash = "sha256-CNSZBH+D74Y71k7Ws0OlgN1/i/lWXlkz6MC3IXL5ycQ=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-R+P4pgKbLvf0mwpSDoujCvlJe/yS+nvSJ7ewLVOOg/0=";
++    hash = "sha256-NZwnx8tlXnsVCk4nvNjOg3cjSr2CnjqWcZG7xFTC2wA=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'version = "0.0.0"' 'version = "${version}"'
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"'
-   '';
- 
+-  patches = [
+-    # https://github.com/pyinsteon/insteon-panel/pull/33
+-    (fetchpatch {
+-      name = "unpin-setuptools.patch";
+-      url = "https://github.com/pyinsteon/insteon-panel/commit/2297eb05668907edd03633f244e5876990e340c7.patch";
+-      hash = "sha256-kTu1+IwDrcdqelyK/vfhxw8MQBis5I1jag7YTytKQhs=";
+-    })
+-  ];
+-
    nativeBuildInputs = [
+     setuptools
+-    wheel
+   ];
+ 
+   # upstream has no tests

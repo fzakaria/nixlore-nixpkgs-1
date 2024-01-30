@@ -1,17 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
-Date: Tue, 30 Jan 2024 07:51:45 +0000
-Message-ID: <284867.r1850432315@nixpkgs.nixlore.dev>
-In-Reply-To: <284867@nixpkgs.nixlore.dev>
-References: <284867@nixpkgs.nixlore.dev>
+Subject: Re: `arrow-cpp` build failure on x86_64-linux as of `fb15daf1`
+Date: Tue, 30 Jan 2024 07:52:16 +0000
+Message-ID: <284878.c1916257140@nixpkgs.nixlore.dev>
+In-Reply-To: <284878@nixpkgs.nixlore.dev>
+References: <284878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#pullrequestreview-1850432315
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284878#issuecomment-1916257140
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+I suspect that other builds that run in parallel on the same host cause some flakiness in the tests. Hydra hasn't had any trouble building arrow in the past couple of weeks.

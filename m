@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.2.0 -> 8.2.1
-Date: Tue, 30 Jan 2024 17:15:10 +0000
-Message-ID: <285002.c1917520055@nixpkgs.nixlore.dev>
-In-Reply-To: <285002@nixpkgs.nixlore.dev>
-References: <285002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] keycloak: 23.0.4 -> 23.0.5
+Date: Tue, 30 Jan 2024 17:15:54 +0000
+Message-ID: <285036.r1851910533@nixpkgs.nixlore.dev>
+In-Reply-To: <285036@nixpkgs.nixlore.dev>
+References: <285036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285002#issuecomment-1917520055
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285036#pullrequestreview-1851910533
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing `qemu` test on `x86_64-linux` appears to be flaky, the same drv built fine in https://github.com/NixOS/nixpkgs/pull/284874/checks?check_run_id=21024017819
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

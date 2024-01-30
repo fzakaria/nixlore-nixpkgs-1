@@ -1,17 +1,17 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sbcl: 2.4.0 -> 2.4.1
-Date: Tue, 30 Jan 2024 21:07:24 +0000
-Message-ID: <284591.c1917895086@nixpkgs.nixlore.dev>
-In-Reply-To: <284591@nixpkgs.nixlore.dev>
-References: <284591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Linux Hardened Kernels 2024-01-27
+Date: Tue, 30 Jan 2024 21:07:41 +0000
+Message-ID: <284602.c1917895527@nixpkgs.nixlore.dev>
+In-Reply-To: <284602@nixpkgs.nixlore.dev>
+References: <284602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284591#issuecomment-1917895086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284602#issuecomment-1917895527
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry this is a false positive, feel free to ignore! I'm currently working on a fix
+> You can ignore the `pkgs/by-name` check failure, that's a bug I'll fix this week.
 
 https://github.com/NixOS/nixpkgs/pull/285089

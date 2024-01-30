@@ -1,82 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python311Packages.pygit2: refactor
-Date: Tue, 30 Jan 2024 19:51:17 +0000
-Message-ID: <285074.patch.2add75a2cf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python311Packages.git-annex-adapter: refactor
+Date: Tue, 30 Jan 2024 19:51:18 +0000
+Message-ID: <285074.patch.ee3db79b0791@nixpkgs.nixlore.dev>
 In-Reply-To: <285074@nixpkgs.nixlore.dev>
 References: <285074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285074/commits/2add75a2cf3377f175926088c8e5156f44c4e7d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285074/commits/ee3db79b07912f63d38d2777e8ac2c5f0685444c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pygit2/default.nix  | 10 ++++++++--
- pkgs/development/python-modules/scmrepo/default.nix |  4 ++--
- 2 files changed, 10 insertions(+), 4 deletions(-)
+ .../git-annex-adapter/default.nix             | 46 +++++++++++++------
+ 1 file changed, 32 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index a2366f9cbac9..0a2e73c3c18e 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -10,14 +10,15 @@
- , pycparser
- , pytestCheckHook
- , pythonOlder
+diff --git a/pkgs/development/python-modules/git-annex-adapter/default.nix b/pkgs/development/python-modules/git-annex-adapter/default.nix
+index 1279be5e9d3f..10e6ce7ef0e7 100644
+--- a/pkgs/development/python-modules/git-annex-adapter/default.nix
++++ b/pkgs/development/python-modules/git-annex-adapter/default.nix
+@@ -1,20 +1,31 @@
+-{ lib, buildPythonPackage, isPy3k, fetchFromGitHub, fetchpatch, substituteAll
+-, python, util-linux, pygit2, gitMinimal, git-annex, cacert
++{ lib
++, buildPythonPackage
++, cacert
++, fetchFromGitHub
++, fetchpatch
++, git-annex
++, gitMinimal
++, pygit2
++, pytestCheckHook
++, python
++, pythonOlder
 +, setuptools
++, substituteAll
++, util-linux
  }:
  
  buildPythonPackage rec {
-   pname = "pygit2";
-   version = "1.14.0";
+   pname = "git-annex-adapter";
+   version = "0.2.2";
 -  format = "setuptools";
 +  pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
+-  disabled = !isPy3k;
++  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -28,6 +29,10 @@ buildPythonPackage rec {
-     export DYLD_LIBRARY_PATH="${libgit2}/lib"
-   '';
+-  # No tests in PyPI tarball
+   src = fetchFromGitHub {
+     owner = "alpernebbi";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0666vqspgnvmfs6j3kifwyxr6zmxjs0wlwis7br4zcq0gk32zgdx";
++    repo = "git-annex-adapter";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vb0vxnwAs0/yOjpyyoGWvX6Tu+cuziGNdnXbdzXexhg=";
+   };
+ 
+   patches = [
+@@ -37,17 +48,24 @@ buildPythonPackage rec {
+     })
+   ];
  
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
-   buildInputs = [
-     libgit2
++  propagatedBuildInputs = [
++    pygit2
++    cacert
++  ];
++
+   nativeCheckInputs = [
+     gitMinimal
+     util-linux # `rev` is needed in tests/test_process.py
++    pytestCheckHook
    ];
-@@ -65,6 +70,7 @@ buildPythonPackage rec {
+ 
+-  propagatedBuildInputs = [ pygit2 cacert ];
+-
+-  checkPhase = ''
+-    ${python.interpreter} -m unittest
+-  '';
+-  pythonImportsCheck = [ "git_annex_adapter" ];
++  pythonImportsCheck = [
++    "git_annex_adapter"
++  ];
+ 
    meta = with lib; {
-     description = "A set of Python bindings to the libgit2 shared library";
-     homepage = "https://github.com/libgit2/pygit2";
-+    changelog = "https://github.com/libgit2/pygit2/blob/v${version}/CHANGELOG.md";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ ];
-   };
-diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
-index 6faf74e51aa1..611949ae6515 100644
---- a/pkgs/development/python-modules/scmrepo/default.nix
-+++ b/pkgs/development/python-modules/scmrepo/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "scmrepo";
--  version = "2.0.4";
-+  version = "2.1.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-gBGfL6Xet7ASdwRTFJ5nHpyeXi/pqlrL9o5nC3m48hk=";
-+    hash = "sha256-KG7Y+1qqsgDwgRYsb3XbZnF6FduHJCAEizfuugBi0Go=";
-   };
- 
-   nativeBuildInputs = [
+     homepage = "https://github.com/alpernebbi/git-annex-adapter";

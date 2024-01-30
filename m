@@ -1,15 +1,15 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.72.2 -> 1.73.2
-Date: Tue, 30 Jan 2024 14:11:24 +0000
-Message-ID: <284813.merged.1706623884@nixpkgs.nixlore.dev>
-In-Reply-To: <284813@nixpkgs.nixlore.dev>
-References: <284813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.282 -> 1.2.284
+Date: Tue, 30 Jan 2024 14:11:38 +0000
+Message-ID: <284879.merged.1706623898@nixpkgs.nixlore.dev>
+In-Reply-To: <284879@nixpkgs.nixlore.dev>
+References: <284879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284879
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7fc0df368d212db342c2a30b822102fafe7ab4e.
+Merged into master as 95ab2647380e8d334041e35ba2d2bbfc9ab82ba6.

@@ -1,17 +1,24 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ardishko" <ardishko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/boot.uki: allow partial overrides of default UKI settings
-Date: Tue, 30 Jan 2024 23:38:38 +0000
-Message-ID: <285114.r1852609580@nixpkgs.nixlore.dev>
-In-Reply-To: <285114@nixpkgs.nixlore.dev>
-References: <285114@nixpkgs.nixlore.dev>
+Subject: Package request: Nexus Mods App
+Date: Tue, 30 Jan 2024 23:47:26 +0000
+Message-ID: <285121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285114#pullrequestreview-1852609580
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285121
+X-GitHub-Login: ardishko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A mod installer, creator and manager for all your popular games
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+**Metadata**
+
+* homepage URL: https://github.com/Nexus-Mods/NexusMods.App
+* source URL: https://github.com/Nexus-Mods/NexusMods.App
+* license: gpl3+
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285121

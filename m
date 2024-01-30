@@ -1,27 +1,27 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
-Date: Tue, 30 Jan 2024 09:41:30 +0000
-Message-ID: <278984.rc1470876085@nixpkgs.nixlore.dev>
-In-Reply-To: <278984.rc1470875334@nixpkgs.nixlore.dev>
-References: <278984@nixpkgs.nixlore.dev> <278984.rc1470875334@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2024 09:42:47 +0000
+Message-ID: <278984.rc1470878534@nixpkgs.nixlore.dev>
+In-Reply-To: <278984.patch.32abbb17cd1a@nixpkgs.nixlore.dev>
+References: <278984@nixpkgs.nixlore.dev> <278984.patch.32abbb17cd1a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1470876085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1470878534
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/drbd/driver.nix b/pkgs/os-specific/linux/drbd/driver.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -2469,6 +2469,12 @@
 > [...]
-> +  name = "drbd-${version}-${kernel.version}";
-> +  version = "9.2.7";
-> +  sha256 = "1355ns10z0fjgqsdpf09qfy01j8lg2n7zy4kclmar3s798n3mh56";
-> +
-> +  src = fetchurl {
-> +    url = "https://pkg.linbit.com//downloads/drbd/9/drbd-${version}.tar.gz";
-> +    inherit sha256;
+>      name = "Timo Triebensky";
+>    };
+> +  birkb = {
+> +    email = "birk@batchworks.de";
+> +    github = "birkb";
+> +    githubId = 10164833;
+> +    name = "Birk Bohne";
 > +  };
 
-is there a reason to not just write the hash in the fetcher?
+please split this into it's own commit called `maintainers: add birkb`

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sip: 6.8.0 -> 6.8.1
-Date: Tue, 30 Jan 2024 11:54:46 +0000
-Message-ID: <281180.c1916681442@nixpkgs.nixlore.dev>
-In-Reply-To: <281180@nixpkgs.nixlore.dev>
-References: <281180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpio: 2.14 -> 2.15
+Date: Tue, 30 Jan 2024 13:05:53 +0000
+Message-ID: <281226.c1916805112@nixpkgs.nixlore.dev>
+In-Reply-To: <281226@nixpkgs.nixlore.dev>
+References: <281226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281180#issuecomment-1916681442
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281226#issuecomment-1916805112
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/6
+@GrahamcOfBorg eval

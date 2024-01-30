@@ -1,21 +1,19 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Tue, 30 Jan 2024 20:44:03 +0000
-Message-ID: <284874.c1917861371@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ad-ldap-enum: init at 0-unstable-2023-02-10
+Date: Tue, 30 Jan 2024 20:58:59 +0000
+Message-ID: <285040.r1852350629@nixpkgs.nixlore.dev>
+In-Reply-To: <285040@nixpkgs.nixlore.dev>
+References: <285040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1917861371
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285040#pullrequestreview-1852350629
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @baloo It can't be right that it's impossible to update EFI vars, since the script that generates the variables template works by launching a qemu VM and running a firmware program to update them, and my Windows VM is able to update the boot order. Where are you seeing this issue?
+Approved.
 
-The moment secureboot is turned on, the SMM handler for qemu seems to make it impossible to update variables.
-That occurs with lanzaboote test suite (when pulling changes from #284925) :
-```
-nix build 'github:baloo/lanzaboote/baloo/qemu-smm#checks.x86_64-linux.basic' -j 12 -L
-```
+LGTM. Thank you @h7x4
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

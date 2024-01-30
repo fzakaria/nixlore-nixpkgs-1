@@ -1,17 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "blinry" <blinry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntopng: 5.6 -> 6.0
-Date: Tue, 30 Jan 2024 15:44:46 +0000
-Message-ID: <284855.r1851660716@nixpkgs.nixlore.dev>
-In-Reply-To: <284855@nixpkgs.nixlore.dev>
-References: <284855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] COPYING: 2023 -> 2024
+Date: Tue, 30 Jan 2024 15:51:37 +0000
+Message-ID: <285023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284855#pullrequestreview-1851660716
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285023
+X-GitHub-Login: blinry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This updates the COPYING file to the current year.
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285023
+base-commit: bed631549e4759ece200ac80bbd6fe2b65607640

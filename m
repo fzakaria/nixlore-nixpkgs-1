@@ -1,47 +1,56 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "WilliButz" <willibutz@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/boot.uki: allow partial overrides of default UKI settings
-Date: Tue, 30 Jan 2024 23:03:28 +0000
-Message-ID: <285114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/boot.uki: allow partial overrides of default UKI settings
+Date: Tue, 30 Jan 2024 23:03:29 +0000
+Message-ID: <285114.patch.ccff74953242@nixpkgs.nixlore.dev>
+In-Reply-To: <285114@nixpkgs.nixlore.dev>
+References: <285114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285114/commits/ccff74953242cf66ac72bc6268148d4421586aba
 X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Previously any user-provided config for boot.uki.settings would need to
+either specify a full set of config for ukify or a combination of
+mkOptionDefault to merge the "settings" attribute set with the module's
+defaults and then mkOverride or mkForce to override a contained
+attribute.
 
-Previously any user-provided config for boot.uki.settings would need to either specify a full set of config for ukify or a combination of mkOptionDefault to merge the "settings" attribute set with the module's defaults and then mkOverride or mkForce to override a contained attribute.
-
-Now it is possible to trivially override parts of the module's default config, such as the initrd or kernel command line, but overriding the full set of settings now requires mkOverride / mkForce.
-
-## Things done
-
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Now it is possible to trivially override parts of the module's default
+config, such as the initrd or kernel command line, but overriding the
+full set of settings now requires mkOverride / mkForce.
 ---
+ nixos/modules/system/boot/uki.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285114
-base-commit: 898c3061fe986764e0d12e2aef45984317c6f6d8
+diff --git a/nixos/modules/system/boot/uki.nix b/nixos/modules/system/boot/uki.nix
+index 63c4e0c0e391..63a7cbc5967b 100644
+--- a/nixos/modules/system/boot/uki.nix
++++ b/nixos/modules/system/boot/uki.nix
+@@ -51,16 +51,16 @@ in
+     else
+       "nixos");
+ 
+-    boot.uki.settings = lib.mkOptionDefault {
++    boot.uki.settings = {
+       UKI = {
+-        Linux = "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
+-        Initrd = "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
+-        Cmdline = "init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}";
+-        Stub = "${pkgs.systemd}/lib/systemd/boot/efi/linux${efiArch}.efi.stub";
+-        Uname = "${config.boot.kernelPackages.kernel.modDirVersion}";
+-        OSRelease = "@${config.system.build.etc}/etc/os-release";
++        Linux = lib.mkOptionDefault "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}";
++        Initrd = lib.mkOptionDefault "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}";
++        Cmdline = lib.mkOptionDefault "init=${config.system.build.toplevel}/init ${toString config.boot.kernelParams}";
++        Stub = lib.mkOptionDefault "${pkgs.systemd}/lib/systemd/boot/efi/linux${efiArch}.efi.stub";
++        Uname = lib.mkOptionDefault "${config.boot.kernelPackages.kernel.modDirVersion}";
++        OSRelease = lib.mkOptionDefault "@${config.system.build.etc}/etc/os-release";
+         # This is needed for cross compiling.
+-        EFIArch = efiArch;
++        EFIArch = lib.mkOptionDefault efiArch;
+       };
+     };
+ 

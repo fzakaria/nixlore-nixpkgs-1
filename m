@@ -1,21 +1,37 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia `withPackages` fails with packages outside of registry
-Date: Mon, 29 Jan 2024 22:38:06 +0000
-Message-ID: <279853.c1915697677@nixpkgs.nixlore.dev>
-In-Reply-To: <279853@nixpkgs.nixlore.dev>
-References: <279853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchFromGitHub: drop unzip
+Date: Tue, 30 Jan 2024 10:25:14 +0000
+Message-ID: <279934.c1916531889@nixpkgs.nixlore.dev>
+In-Reply-To: <279934@nixpkgs.nixlore.dev>
+References: <279934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279853#issuecomment-1915697677
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279934#issuecomment-1916531889
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought about this a little more and I'm currently thinking it may not be necessary to augment the registry.
+Since, this commit, the invidious update script is broken.
+More precisely, `nix-prefetch -I nixpkgs=. 'invidious'` fails with
+```
+error:
+       … while evaluating attribute 'bash_vars'
 
-I think the thing to do is to trace through the [Pkg.jl](https://github.com/JuliaLang/Pkg.jl) source (at the version tags corresponding to the Julia release(s) of interest!) and see what it does when you try to add a git repo package.
+         at «none»:0: (source not available)
 
-It may be that we need to detect when a certain package is not available in the registry, and use that alternate `Pkg.jl` code path. You can see that we had to duplicate some `Pkg.jl` code [here](https://github.com/NixOS/nixpkgs/blob/4299aee00ffcb68ecdc5c9a2befc244a61bec5be/pkgs/development/julia-modules/package-closure.nix#L15), I'm thinking this is where we'll need to add some additional logic.
+       … while evaluating attribute 'drv_path'
 
-I haven't had time to get into this yet, but if you want to dig in I'd be happy to assist.
+         at «none»:0: (source not available)
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: attribute 'override' missing
+
+       at /scratch/alya/galepage/nixpkgs/pkgs/build-support/fetchgithub/default.nix:31:47:
+
+           30|   # is more stable in that case.
+           31|   fetcher = if useFetchGit then fetchgit else fetchzip.override { withUnzip = false; };
+             |                                               ^
+           32|   privateAttrs = lib.optionalAttrs private {
+```

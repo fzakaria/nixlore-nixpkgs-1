@@ -1,27 +1,17 @@
-From: "cpick" <cpick@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: consistently use nixpkgs-unstable and "nixpkgs repository"
-Date: Tue, 30 Jan 2024 18:31:57 +0000
-Message-ID: <284097.c1917653571@nixpkgs.nixlore.dev>
-In-Reply-To: <284097@nixpkgs.nixlore.dev>
-References: <284097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextpnr: 0.6 -> 0.7
+Date: Tue, 30 Jan 2024 18:45:41 +0000
+Message-ID: <284132.r1852095960@nixpkgs.nixlore.dev>
+In-Reply-To: <284132@nixpkgs.nixlore.dev>
+References: <284132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284097#issuecomment-1917653571
-X-GitHub-Login: cpick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284132#pullrequestreview-1852095960
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you for the fix!
+Approved.
 
-Happy to!
-
-> Please update your PR title
-
-I had read and tried to follow the commit conventions, but I'm not sure what change the pull request title needs?  Should I change "Nixpkgs manual:" to "doc:"?  Happy to make any changes here.
-
-> and squash the commits to follow the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
-
-For what it's worth I originally had these changes as one commit, but the first commit convention said "create a commit for each logical unit" I had interpreted to mean that a separate commit was needed for each logically-different change.
-
-In any event, this pull request is now squashed!
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

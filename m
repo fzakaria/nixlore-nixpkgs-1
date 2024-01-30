@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: fix crash on startup
-Date: Tue, 30 Jan 2024 05:36:18 +0000
-Message-ID: <284586.merged.1706592978@nixpkgs.nixlore.dev>
-In-Reply-To: <284586@nixpkgs.nixlore.dev>
-References: <284586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.19.0 -> 2.19.1
+Date: Tue, 30 Jan 2024 05:50:51 +0000
+Message-ID: <284918.r1850276090@nixpkgs.nixlore.dev>
+In-Reply-To: <284918@nixpkgs.nixlore.dev>
+References: <284918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284586
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284918#pullrequestreview-1850276090
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b8f8e0cd9a072620f3054d066acbcc7d5566dd3.
+Approved.
+
+Reviewed-by: happyalu <happyalu@users.noreply.github.com>

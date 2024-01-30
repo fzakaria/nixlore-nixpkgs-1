@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: 0.8.0 -> 0.8.1
-Date: Tue, 30 Jan 2024 11:24:15 +0000
-Message-ID: <284428.merged.1706613855@nixpkgs.nixlore.dev>
-In-Reply-To: <284428@nixpkgs.nixlore.dev>
-References: <284428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] darwin.moltenvk: 1.2.4 -> 1.2.7
+Date: Tue, 30 Jan 2024 12:20:20 +0000
+Message-ID: <284256.merged.1706617220@nixpkgs.nixlore.dev>
+In-Reply-To: <284256@nixpkgs.nixlore.dev>
+References: <284256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284428
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284256
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae4e6de5b3c6dd077aa90b0e3ac3c0c9bcf45532.
+Merged into master as a940bf9292bbf7766762a73b2795a75a96c39622.

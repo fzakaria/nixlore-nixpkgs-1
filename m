@@ -1,87 +1,49 @@
-From: "Manuel Frischknecht" <manuel.frischknecht@macd.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grandorgue: 3.11.0 -> 3.14.0
-Date: Tue, 30 Jan 2024 21:16:11 +0000
-Message-ID: <285095.patch.be671135143f@nixpkgs.nixlore.dev>
-In-Reply-To: <285095@nixpkgs.nixlore.dev>
-References: <285095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-lovelace-modules.mushroom: 3.2.4 -> 3.3.0
+Date: Tue, 30 Jan 2024 21:18:08 +0000
+Message-ID: <285096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285095/commits/be671135143f960d0817154c781f270167c6427a
-X-GitHub-Login: mfrischknecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285096
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`grandorgue` failed to build because GCC 13 stopped transitively
-including some headers like `cstdint` in a lot of situations,
-leading to many references to types like `uint8_t` in old C++
-code breaking unless the respective include statements were
-included directly in the referring code.
+https://github.com/piitaya/lovelace-mushroom/releases/tag/v3.3.0
 
-This build issue is already fixed upstream, and updating the
-package to the current release (3.14.0) fixes the build.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/audio/grandorgue/default.nix | 31 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/grandorgue/default.nix b/pkgs/applications/audio/grandorgue/default.nix
-index 9856b81c92b8..6ca3f39a9dc0 100644
---- a/pkgs/applications/audio/grandorgue/default.nix
-+++ b/pkgs/applications/audio/grandorgue/default.nix
-@@ -1,18 +1,34 @@
--{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, fftwFloat, alsa-lib
--, zlib, wavpack, wxGTK32, udev, jackaudioSupport ? false, libjack2
--, imagemagick, libicns, makeWrapper, Cocoa
--, includeDemo ? true }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, fftwFloat
-+, alsa-lib
-+, zlib
-+, wavpack
-+, wxGTK32
-+, udev
-+, jackaudioSupport ? false
-+, libjack2
-+, imagemagick
-+, libicns
-+, yaml-cpp
-+, makeWrapper
-+, Cocoa
-+, includeDemo ? true
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "grandorgue";
--  version = "3.11.0";
-+  version = "3.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "GrandOrgue";
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "sha256-l1KqER/vkNwgKLXIFUzHnYLw2ivGNP7hRiKhIOzn7pw=";
-+    hash = "sha256-kPz11V2yNmBe80egNLYxh/m2B1nDca3C5sGbEnrkqnw=";
-   };
- 
-   postPatch = ''
-@@ -24,7 +40,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkg-config imagemagick libicns makeWrapper ];
- 
--  buildInputs = [ fftwFloat zlib wavpack wxGTK32 ]
-+  buildInputs = [ fftwFloat zlib wavpack wxGTK32 yaml-cpp ]
-     ++ lib.optionals stdenv.isLinux [ alsa-lib udev ]
-     ++ lib.optionals stdenv.isDarwin [ Cocoa ]
-     ++ lib.optional jackaudioSupport libjack2;
-@@ -53,5 +69,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.puzzlewolf ];
-+    mainProgram = "GrandOrgue";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285096
+base-commit: 18559625bceca9f7d3af88b05e237f25efa9b947

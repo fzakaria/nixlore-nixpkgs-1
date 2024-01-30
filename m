@@ -1,15 +1,27 @@
 From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpaw: 23.9.1 -> 24.1.0
-Date: Tue, 30 Jan 2024 12:00:44 +0000
-Message-ID: <284974.c1916690407@nixpkgs.nixlore.dev>
-In-Reply-To: <284974@nixpkgs.nixlore.dev>
-References: <284974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sirius: 7.4.3 -> 7.5.2
+Date: Tue, 30 Jan 2024 12:01:09 +0000
+Message-ID: <284975.rc1471086989@nixpkgs.nixlore.dev>
+In-Reply-To: <284975.rc1470988094@nixpkgs.nixlore.dev>
+References: <284975@nixpkgs.nixlore.dev> <284975.rc1470988094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284974#issuecomment-1916690407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284975#discussion_r1471086989
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python3Packages.gpaw
+> diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+> @@ -37,20 +38,15 @@ assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-s4rO+dePvtvn41wxCvbqgQGrEckWmfng7sPX2M8OPB0=";
+> +    hash = "sha256-DYie6ufgZNqg7ohlIed3Bo+sqLKHOxWXTwAkea2guLk=";
+>    };
+>  
+> -  postPatch = ''
+> -    substituteInPlace src/gpu/acc_blas_api.hpp \
+
+Yep, my bad. Too much going on right now.

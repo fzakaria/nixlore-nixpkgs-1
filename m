@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/qemu: Support System Management Mode
-Date: Tue, 30 Jan 2024 17:39:36 +0000
-Message-ID: <284925.c1917562944@nixpkgs.nixlore.dev>
-In-Reply-To: <284925@nixpkgs.nixlore.dev>
-References: <284925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: 0.9.20 -> 0.9.22
+Date: Tue, 30 Jan 2024 17:43:11 +0000
+Message-ID: <284811.c1917568825@nixpkgs.nixlore.dev>
+In-Reply-To: <284811@nixpkgs.nixlore.dev>
+References: <284811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284925#issuecomment-1917562944
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284811#issuecomment-1917568825
+X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, it's broken there.
+#281974

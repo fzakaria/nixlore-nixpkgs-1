@@ -1,57 +1,104 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libcamera-qcam: init
-Date: Tue, 30 Jan 2024 08:59:10 +0000
-Message-ID: <284964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libcamera-qcam: init
+Date: Tue, 30 Jan 2024 08:59:11 +0000
+Message-ID: <284964.patch.9ec316831f68@nixpkgs.nixlore.dev>
+In-Reply-To: <284964@nixpkgs.nixlore.dev>
+References: <284964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284964/commits/9ec316831f68bdb51691e37b3861dcbe006ad797
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libcamera provides a more helpful debugging gui, which however needs qt, so is undesirable in the default case (which is why it was disabled initially).
+libcamera provides a more helpful debugging gui, which however needs qt,
+so is undesirable in the default case (which is why it was disabled
+initially).
 
-Introduce a withQcam boolean flag, which will enable building it with qcam, and expose it as a toplevel libcamera-qcam attribute.
+Introduce a withQcam boolean flag, which will enable building it with
+qcam, and expose it as a toplevel libcamera-qcam attribute.
 
 This helped debugging the new ipu6 softisp camera stack.
 
-The Qt 6 support patch is already circulating on the upstream mailing list, however it doesn't apply cleanly.
-Use the version from
-https://copr-dist-git.fedorainfracloud.org/cgit/jwrdegoede/ipu6-softisp/libcamera.git/tree/0001-apps-qcam-Port-to-Qt-6.patch?h=f39 which has been rebased to apply.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Qt 6 support patch is already circulating on the upstream mailing
+list, however it doesn't apply cleanly. As discussed in
+https://github.com/NixOS/nixpkgs/pull/284964, we opted to not ship
+that patch, but rather use qt5 for now, as KDE seems to maintain a Qt5
+patchset that we track.
 ---
+ pkgs/development/libraries/libcamera/default.nix | 14 +++++++++-----
+ pkgs/top-level/all-packages.nix                  |  2 ++
+ 2 files changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284964
-base-commit: 6544d7a7eb3d8914160cb51c82af870baaa6d049
+diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+index 5079c0219da1..a6a0fe8fa7c3 100644
+--- a/pkgs/development/libraries/libcamera/default.nix
++++ b/pkgs/development/libraries/libcamera/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , fetchgit
+ , lib
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -17,6 +18,9 @@
+ , python3
+ , python3Packages
+ , systemd # for libudev
++, withQcam ? false
++, qt5 # withQcam
++, libtiff # withQcam
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -59,7 +63,7 @@ stdenv.mkDerivation rec {
+     libyaml
+ 
+     gtest
+-  ];
++  ] ++ lib.optionals withQcam [ libtiff qt5.qtbase qt5.qttools ];
+ 
+   nativeBuildInputs = [
+     meson
+@@ -73,22 +77,22 @@ stdenv.mkDerivation rec {
+     graphviz
+     doxygen
+     openssl
+-  ];
++  ] ++ lib.optional withQcam qt5.wrapQtAppsHook;
+ 
+   mesonFlags = [
+     "-Dv4l2=true"
+-    "-Dqcam=disabled"
++    "-Dqcam=${if withQcam then "enabled" else "disabled"}"
+     "-Dlc-compliance=disabled" # tries unconditionally to download gtest when enabled
+     # Avoid blanket -Werror to evade build failures on less
+     # tested compilers.
+     "-Dwerror=false"
+-    ];
++  ];
+ 
+   # Fixes error on a deprecated declaration
+   env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
+ 
+   # Silence fontconfig warnings about missing config
+-  FONTCONFIG_FILE = makeFontsConf { fontDirectories = []; };
++  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+ 
+   # libcamera signs the IPA module libraries at install time, but they are then
+   # modified by stripping and RPATH fixup. Therefore, we need to generate the
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0b1144d99cfa..dd9c57c58316 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22465,6 +22465,8 @@ with pkgs;
+ 
+   libcamera = callPackage ../development/libraries/libcamera { };
+ 
++  libcamera-qcam = callPackage ../development/libraries/libcamera { withQcam = true; };
++
+   libcanberra = callPackage ../development/libraries/libcanberra {
+     inherit (darwin.apple_sdk.frameworks) Carbon CoreServices AppKit;
+   };

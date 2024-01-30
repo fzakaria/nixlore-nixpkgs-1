@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_PACKAGENAME_OLDVERSION_=E2=86=92_NEWVERSION?=
-Date: Tue, 30 Jan 2024 09:46:25 +0000
-Message-ID: <284853.closed.1706607985@nixpkgs.nixlore.dev>
-In-Reply-To: <284853@nixpkgs.nixlore.dev>
-References: <284853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Tue, 30 Jan 2024 09:47:09 +0000
+Message-ID: <284874.c1916452988@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284853
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1916452988
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The QEMU update looks good, but why is it part of this PR?

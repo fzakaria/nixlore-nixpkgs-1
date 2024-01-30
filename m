@@ -1,15 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bisect-rustc: 0.6.7 -> 0.6.8
-Date: Tue, 30 Jan 2024 14:21:51 +0000
-Message-ID: <284927.merged.1706624511@nixpkgs.nixlore.dev>
-In-Reply-To: <284927@nixpkgs.nixlore.dev>
-References: <284927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 23.0.4 -> 23.0.5
+Date: Tue, 30 Jan 2024 14:22:52 +0000
+Message-ID: <284931.r1851419155@nixpkgs.nixlore.dev>
+In-Reply-To: <284931@nixpkgs.nixlore.dev>
+References: <284931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284931#pullrequestreview-1851419155
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df732915929967c45f2c82c9fd5eea7e52178c2a.
+Approved.
+
+Looks safe: https://www.keycloak.org/docs/latest/upgrading/index.html#migrating-to-23-0-5
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

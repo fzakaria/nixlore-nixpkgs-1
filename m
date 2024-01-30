@@ -1,37 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vdrPlugins.markad: 3.4.5 -> 3.4.6
-Date: Tue, 30 Jan 2024 08:16:55 +0000
-Message-ID: <284958.patch.f9e2a6f011b3@nixpkgs.nixlore.dev>
-In-Reply-To: <284958@nixpkgs.nixlore.dev>
-References: <284958@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Tue, 30 Jan 2024 08:22:30 +0000
+Message-ID: <284736.c1916301442@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284958/commits/f9e2a6f011b3724892c34a2e46152b4085ca4b2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1916301442
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/vdr/markad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The relevant code to the error message is [here](https://github.com/qt/qtbase/blob/26993046283605a806f34ba604e7dcef20f34ba5/src/dbus/qdbus_symbols.cpp#L106), which tries to load `libdbus-1` by the function defined [here](https://github.com/qt/qtbase/blob/26993046283605a806f34ba604e7dcef20f34ba5/src/dbus/qdbus_symbols.cpp#L36). Therefore, the existence of the error means the failure to load the specific library, irrelevant to the status of the dbus service.
 
-diff --git a/pkgs/applications/video/vdr/markad/default.nix b/pkgs/applications/video/vdr/markad/default.nix
-index a8ad7c6f3728..c0672821558b 100644
---- a/pkgs/applications/video/vdr/markad/default.nix
-+++ b/pkgs/applications/video/vdr/markad/default.nix
-@@ -19,12 +19,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "vdr-markad";
--  version = "3.4.5";
-+  version = "3.4.6";
- 
-   src = fetchFromGitHub {
-     repo = "vdr-plugin-markad";
-     owner = "kfb77";
--    sha256 = "sha256-qg3Y449n0xPMQSEn8QwvFC1FA8/MfhY0KPHPHGbApbA=";
-+    sha256 = "sha256-fixkalZAPz0iO1SmshsO0vYc2sksH2lrStsSOEcdZ1g=";
-     rev = "V${version}";
-   };
- 
+Mathematica should have a dependency on dbus similar to the following:
+
+```
+│   │   ├───/nix/store/vw8rfrcf4rqc72a5z6lzy4sgn7p6c11z-dbus-1.14.10-lib
+│   │   │   ├───/nix/store/7jiqcrg061xi5clniy7z5pvkc4jiaqav-glibc-2.38-27 [...]
+│   │   │   ├───/nix/store/qj7ran7zb6bjhclbnj4k8by422gj1y9f-systemd-minimal-255.2
+```
+
+Could you please use tools like `strace` to see which file the program tries to load and the result of the corresponding system call?

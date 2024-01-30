@@ -1,51 +1,90 @@
-From: "Dekker1" <Dekker1@users.noreply.github.com>
+From: "Jip J. Dekker" <jip@dekker.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minizincide: 2.5.5 -> 2.8.2
-Date: Tue, 30 Jan 2024 12:17:25 +0000
-Message-ID: <284990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minizincide: 2.5.5 -> 2.8.2
+Date: Tue, 30 Jan 2024 12:17:26 +0000
+Message-ID: <284990.patch.b2c07d4a3487@nixpkgs.nixlore.dev>
+In-Reply-To: <284990@nixpkgs.nixlore.dev>
+References: <284990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284990/commits/b2c07d4a3487248b3e712f4434e50904e16eda06
 X-GitHub-Login: Dekker1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Small update to the MiniZincIDE package to ensure its working state again for its latest version, including a small update to make it work on Darwin.
-
-This would resolve #265073.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/minizinc/ide.nix | 26 ++++++++++++++++---------
+ pkgs/top-level/all-packages.nix         |  4 +++-
+ 2 files changed, 20 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284990
-base-commit: 5a09b85268509aaffa0f1bb8160b5023fa7bdffb
+diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
+index bacd769271e4..ce115971f944 100644
+--- a/pkgs/development/tools/minizinc/ide.nix
++++ b/pkgs/development/tools/minizinc/ide.nix
+@@ -1,26 +1,34 @@
+-{ lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
++{ lib, stdenv, fetchFromGitHub, qtbase, qmake, qtwebsockets, minizinc, makeWrapper, Cocoa }:
+ 
+-mkDerivation rec {
++let
++  executableLoc = if stdenv.isDarwin then "$out/Applications/MiniZincIDE.app/Contents/MacOS/MiniZincIDE" else "$out/bin/MiniZincIDE";
++in
++stdenv.mkDerivation rec {
+   pname = "minizinc-ide";
+-  version = "2.5.5";
++  version = "2.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "MiniZinc";
+     repo = "MiniZincIDE";
+     rev = version;
+-    sha256 = "sha256-0U3KFRDam8psbCaEOcrwqzICAy1oBgo8SFEiR/PMqZk=";
++    hash = "sha256-3L/hulNI7e2wE9gMt2h3mS0ubHZ4kcVpwALCmWQtv7A=";
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ qmake ];
+-  buildInputs = [ qtbase qtwebengine qtwebkit ];
++  nativeBuildInputs = [ qmake makeWrapper ];
++  buildInputs = [ qtbase qtwebsockets ] ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+   sourceRoot = "${src.name}/MiniZincIDE";
+ 
+   dontWrapQtApps = true;
+ 
+-  postInstall = ''
+-    wrapProgram $out/bin/MiniZincIDE --prefix PATH ":" ${lib.makeBinPath [ minizinc ]}
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p $out/Applications
++    mv $out/bin/MiniZincIDE.app $out/Applications/
++  '' + ''
++    wrapProgram ${executableLoc} \
++      --prefix PATH ":" ${lib.makeBinPath [ minizinc ]} \
++      --set QT_QPA_PLATFORM_PLUGIN_PATH "${qtbase}/lib/qt-6/plugins/platforms"
+   '';
+ 
+   meta = with lib; {
+@@ -34,7 +42,7 @@ mkDerivation rec {
+       It is a subset of the higher-level language Zinc.
+     '';
+     license = licenses.mpl20;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = [ maintainers.dtzWill ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6e4f05d4756..b93252ef45cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19574,7 +19574,9 @@ with pkgs;
+   minify = callPackage ../development/web/minify { };
+ 
+   minizinc = callPackage ../development/tools/minizinc { };
+-  minizincide = libsForQt5.callPackage ../development/tools/minizinc/ide.nix { };
++  minizincide = qt6Packages.callPackage ../development/tools/minizinc/ide.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Cocoa;
++  };
+ 
+   mkcert = callPackage ../development/tools/misc/mkcert { };
+ 

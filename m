@@ -2,14 +2,14 @@ From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] db-rest: 6.0.3 -> 6.0.4
 Date: Tue, 30 Jan 2024 15:09:44 +0000
-Message-ID: <284787.c1917116943@nixpkgs.nixlore.dev>
+Message-ID: <284787.closed.1706627384@nixpkgs.nixlore.dev>
 In-Reply-To: <284787@nixpkgs.nixlore.dev>
 References: <284787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284787#issuecomment-1917116943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284787
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #285015
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Tue, 30 Jan 2024 09:47:09 +0000
-Message-ID: <284874.c1916452988@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslviewer: fix build with gcc 13
+Date: Tue, 30 Jan 2024 09:48:45 +0000
+Message-ID: <284566.merged.1706608125@nixpkgs.nixlore.dev>
+In-Reply-To: <284566@nixpkgs.nixlore.dev>
+References: <284566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1916452988
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284566
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The QEMU update looks good, but why is it part of this PR?
+Merged into master as 2bd7d617620d97b4947469c742fc05d7a4595849.

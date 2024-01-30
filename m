@@ -1,15 +1,22 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libcamera-qcam: init
-Date: Tue, 30 Jan 2024 22:35:53 +0000
-Message-ID: <284964.merged.1706654153@nixpkgs.nixlore.dev>
-In-Reply-To: <284964@nixpkgs.nixlore.dev>
-References: <284964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Tue, 30 Jan 2024 22:36:21 +0000
+Message-ID: <284874.rc1472064489@nixpkgs.nixlore.dev>
+In-Reply-To: <284874.rc1471866439@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev> <284874.rc1471866439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284964
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#discussion_r1472064489
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f02a086fe7673a17836a1033888f7717dcc46e6.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -256,6 +256,28 @@ rec {
+>      # String to return if condition is true
+>      string: if cond then string else "";
+>  
+> +  /* Like `optionalString`, but returns `null` if `cond` is false.
+
+Rebased on #285108

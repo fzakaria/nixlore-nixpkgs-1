@@ -1,51 +1,51 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace: 6.6 -> 6.7
-Date: Tue, 30 Jan 2024 17:44:04 +0000
-Message-ID: <285038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace: 6.6 -> 6.7
+Date: Tue, 30 Jan 2024 17:44:05 +0000
+Message-ID: <285038.patch.a48232a475ff@nixpkgs.nixlore.dev>
+In-Reply-To: <285038@nixpkgs.nixlore.dev>
+References: <285038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285038/commits/a48232a475ff1a30d823f2eeacb7409da5da4e6d
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
 ChangeLog: https://github.com/strace/strace/releases/tag/v6.7
 
-Adds `elfutils` for `-kk` (show source lines of execution stack trace). Increases the closure size from 44.0M to 59.4M (+35%).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adds `elfutils` for `-kk` (show source lines of execution stack trace).
+Increases the closure size from 44.0M to 59.4M (+35%).
 ---
+ pkgs/development/tools/misc/strace/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285038
-base-commit: dad88c029e2644adfde882f73e9338fd39058a3f
+diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
+index 591eaeaa1ae2..d851aa217b5f 100644
+--- a/pkgs/development/tools/misc/strace/default.nix
++++ b/pkgs/development/tools/misc/strace/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, stdenv, fetchurl, perl, libunwind, buildPackages, gitUpdater }:
++{ lib, stdenv, fetchurl, perl, libunwind, buildPackages, gitUpdater, elfutils }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "strace";
+-  version = "6.6";
++  version = "6.7";
+ 
+   src = fetchurl {
+     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-QhtBhsBrcFFj5k3IXycevc9nZgr4ZnKDFH1ehZ/IqWw=";
++    sha256 = "sha256-IJAgHho/8yhG9P5CHBFjsV9EC7OOMTVdCfgtOUmSKvc=";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   # On RISC-V platforms, LLVM's libunwind implementation is unsupported by strace.
+   # The build will silently fall back and -k will not work on RISC-V.
+-  buildInputs = [ libunwind ]; # support -k
++  buildInputs = [ libunwind elfutils ]; # support -k and -kk
+ 
+   configureFlags = [ "--enable-mpers=check" ];
+ 

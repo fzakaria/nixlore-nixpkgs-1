@@ -1,48 +1,36 @@
 From: "Felix Albrigtsen" <felix@albrigtsen.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] netsurf.libcss: 0.9.1 -> 0.9.2
-Date: Tue, 30 Jan 2024 23:20:53 +0000
-Message-ID: <285118.patch.fb21e1e1c987@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] netsurf.libdom: 0.4.1 -> 0.4.2
+Date: Tue, 30 Jan 2024 23:20:54 +0000
+Message-ID: <285118.patch.ab07a6f9e28a@nixpkgs.nixlore.dev>
 In-Reply-To: <285118@nixpkgs.nixlore.dev>
 References: <285118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118/commits/fb21e1e1c987b4899e0149aff120df556abe3465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118/commits/ab07a6f9e28ac64d839c2034d7310f6b48ba0e10
 X-GitHub-Login: felixalbrigtsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.netsurf-browser.org/projects/libcss/#changes-0.9.2
-
-Also fixes building with clang, e.g. on darwin.
 ---
- pkgs/applications/networking/browsers/netsurf/libcss.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/netsurf/libdom.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/netsurf/libcss.nix b/pkgs/applications/networking/browsers/netsurf/libcss.nix
-index 66a3a4057d85..4b54f013449b 100644
---- a/pkgs/applications/networking/browsers/netsurf/libcss.nix
-+++ b/pkgs/applications/networking/browsers/netsurf/libcss.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/applications/networking/browsers/netsurf/libdom.nix b/pkgs/applications/networking/browsers/netsurf/libdom.nix
+index 328bed30f17d..2f198021fafb 100644
+--- a/pkgs/applications/networking/browsers/netsurf/libdom.nix
++++ b/pkgs/applications/networking/browsers/netsurf/libdom.nix
+@@ -11,11 +11,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "netsurf-libcss";
--  version = "0.9.1";
-+  version = "0.9.2";
+   pname = "netsurf-libdom";
+-  version = "0.4.1";
++  version = "0.4.2";
  
    src = fetchurl {
-     url = "http://download.netsurf-browser.org/libs/releases/libcss-${finalAttrs.version}-src.tar.gz";
--    hash = "sha256-0tzhbpM5Lo1qcglCDUfC1Wo4EXAaDoGnJPxUHGPTxtw=";
-+    hash = "sha256-LfIVu+w01R1gwaBLAbLfTV0Y9RDx86evS4DN21ZxFU4=";
+     url = "http://download.netsurf-browser.org/libs/releases/libdom-${finalAttrs.version}-src.tar.gz";
+-    hash = "sha256-mO4HJHHlXiCMmHjlFcQQrUYso2+HtK/L7K0CPzos70o=";
++    hash = "sha256-0F5FrxZUcBTCsKOuzzZw+hPUGfUFs/X8esihSR/DDzw=";
    };
  
    nativeBuildInputs = [ pkg-config ];
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   env.NIX_CFLAGS_COMPILE = toString [
-     "-Wno-error=implicit-fallthrough"
--    "-Wno-error=maybe-uninitialized"
-+    "-Wno-error=${if stdenv.cc.isGNU then "maybe-uninitialized" else "uninitialized"}"
-   ];
- 
-   meta = {

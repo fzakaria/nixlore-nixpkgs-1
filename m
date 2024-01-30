@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntopng: 5.6 -> 6.0
+Subject: Re: [PATCH 0/1] apt-dater: pull missing `xxd` dependency
 Date: Tue, 30 Jan 2024 13:57:35 +0000
-Message-ID: <284855.c1916910317@nixpkgs.nixlore.dev>
-In-Reply-To: <284855@nixpkgs.nixlore.dev>
-References: <284855@nixpkgs.nixlore.dev>
+Message-ID: <284860.merged.1706623055@nixpkgs.nixlore.dev>
+In-Reply-To: <284860@nixpkgs.nixlore.dev>
+References: <284860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284855#issuecomment-1916910317
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284860
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't test upgrading from a previous version, but I did deploy this version and it worked.
-
-Since I haven't deployed any older version on the system, I can't tell if anything relevant changed.
+Merged into master as 67268a69c34437350bc8774699b72863209ff9e1.

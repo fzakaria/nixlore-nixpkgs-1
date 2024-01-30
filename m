@@ -1,27 +1,25 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Tue, 30 Jan 2024 16:24:39 +0000
-Message-ID: <283768.rc1471549482@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.patch.ad828be1ca61@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] magma: general fixups
+Date: Tue, 30 Jan 2024 18:35:22 +0000
+Message-ID: <283777.c1917659389@nixpkgs.nixlore.dev>
+In-Reply-To: <283777@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1471549482
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#issuecomment-1917659389
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-> @@ -1,34 +1,61 @@
-> [...]
-> -  version = "0.22.0";
-> +  version = "unstable-2024-01-26";
->  
->    src = fetchFromGitHub {
-> -    owner = "gravitl";
-> +    # TODO: switch to upstream after https://github.com/gravitl/netclient/pull/682
-> +    #owner = "gravitl";
-> +    owner = "nazarewk";
+> Looks like the `magma-hip` version is having some trouble at the install phase.
 
-Might be better to have this PR as patches and keep the upstream repo? Not sure what's generally preferred but that's what I usually see.
+Well that's not good -- I'll see if I can figure out what's happening.
+
+> Should `install -Dm755 ../testing/run_{tests,summarize}.py -t "$test/bin/"` be `install -Dm755 ./testing/run_{tests,summarize}.py -t "$test/bin/"`?
+
+`../testing` is correct as CMake doesn't copy the python scripts to the build directory, so we have to retrieve them from the source directory (thus going up one level). I added a note in a comment to make that more clear.
+
+EDIT: I think I found the install failure with ROCm -- Magma doesn't produce any tests for sparse solvers (maybe it doesn't support sparsity with ROCm yet?) and so the install command wasn't receiving any files as an argument because the shell glob didn't match any files :(
+
+EDIT2: Should be fixed in the latest. @Madouura would you mind trying again?

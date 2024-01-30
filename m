@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlottie: Switch to CMake
-Date: Tue, 30 Jan 2024 08:13:41 +0000
-Message-ID: <280135.merged.1706602421@nixpkgs.nixlore.dev>
-In-Reply-To: <280135@nixpkgs.nixlore.dev>
-References: <280135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: add java bindings
+Date: Tue, 30 Jan 2024 11:54:49 +0000
+Message-ID: <280279.c1916681496@nixpkgs.nixlore.dev>
+In-Reply-To: <280279@nixpkgs.nixlore.dev>
+References: <280279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280135
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280279#issuecomment-1916681496
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 335ba078b34003ecf85d9f804a7f0b673437db74.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/week-in-geospatial-team/37035/6

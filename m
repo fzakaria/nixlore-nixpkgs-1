@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.41 -> 0.0.42
-Date: Tue, 30 Jan 2024 19:42:24 +0000
-Message-ID: <285012.c1917764946@nixpkgs.nixlore.dev>
-In-Reply-To: <285012@nixpkgs.nixlore.dev>
-References: <285012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exportarr: 1.6.0 -> 1.6.1
+Date: Tue, 30 Jan 2024 19:46:30 +0000
+Message-ID: <284676.c1917771256@nixpkgs.nixlore.dev>
+In-Reply-To: <284676@nixpkgs.nixlore.dev>
+References: <284676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285012#issuecomment-1917764946
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284676#issuecomment-1917771256
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285070
+@fpletz I now see, that the test is not working.
+
+Maybe you ping me next time and I fix it. But just removing the code, without even trying to fix it, is not a great idea.
+
+Maybe I will resubmit a PR and assign it to you. I hope that is fine.

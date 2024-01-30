@@ -1,19 +1,26 @@
-From: "angerman" <angerman@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GHC >= 9.6 TemplateHaskell doesn't work in pkgsStatic
-Date: Mon, 29 Jan 2024 23:35:43 +0000
-Message-ID: <275304.c1915762455@nixpkgs.nixlore.dev>
-In-Reply-To: <275304@nixpkgs.nixlore.dev>
-References: <275304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yarn-berry: 4.0.1 -> 4.1.0
+Date: Tue, 30 Jan 2024 06:37:16 +0000
+Message-ID: <275387.rc1470658108@nixpkgs.nixlore.dev>
+In-Reply-To: <275387.patch.b4aa3fab8764@nixpkgs.nixlore.dev>
+References: <275387@nixpkgs.nixlore.dev> <275387.patch.b4aa3fab8764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275304#issuecomment-1915762455
-X-GitHub-Login: angerman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275387#discussion_r1470658108
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The haskell.nix builder for GHC work around this by sidestepping hadrians build and install process and doing it a bit more explicit.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4698,6 +4698,11 @@
+>      githubId = 32810399;
+>      name = "Diffumist";
+>    };
+> +  DimitarNestorov = {
+> +    name = "Dimitar Nestorov";
+> +    github = "DimitarNestorov";
+> +    githubId = 8790386;
+> +  };
 
-https://github.com/input-output-hk/haskell.nix/blob/6eaafcdf04bab7be745d1aa4f74d2cc85700042b/compiler/ghc/default.nix#L787
-
-I'm not even sure Hadrian can (or should be fixed). The proper solution seems to just bin it outright and build GHC with cabal only.
+please put this in it's own commit called `maintainers: add DimitarNestorov`.

@@ -1,106 +1,50 @@
-From: "Gary Guo" <gary@garyguo.net>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sweethome3d: upgrade JDK/JRE
-Date: Tue, 30 Jan 2024 10:38:00 +0000
-Message-ID: <284982.patch.ba45aa9f6edf@nixpkgs.nixlore.dev>
-In-Reply-To: <284982@nixpkgs.nixlore.dev>
-References: <284982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] androidStudioPackages.latest: 2023.3.1.5 -> 2023.3.1.7
+Date: Tue, 30 Jan 2024 10:39:10 +0000
+Message-ID: <284983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284982/commits/ba45aa9f6edfc2efcc3640568ea3914513638a82
-X-GitHub-Login: nbdd0121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284983
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The comment about 6.5 is no longer relevant.
-I have tested building and running with latest JDK/JRE and it works well,
-with more updated look & feel.
----
- pkgs/applications/misc/sweethome3d/default.nix | 10 ++++------
- pkgs/applications/misc/sweethome3d/editors.nix | 10 ++++------
- 2 files changed, 8 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/sweethome3d/default.nix b/pkgs/applications/misc/sweethome3d/default.nix
-index bc3e1f4b7d25..2c8f9993fed5 100644
---- a/pkgs/applications/misc/sweethome3d/default.nix
-+++ b/pkgs/applications/misc/sweethome3d/default.nix
-@@ -3,9 +3,7 @@
- , fetchurl
- , makeWrapper
- , makeDesktopItem
--# sweethome3d 6.5.2 does not yet fully build&run with jdk 9 and later?
--, jdk8
--, jre8
-+, jdk
- , ant
- , gtk3
- , gsettings-desktop-schemas
-@@ -43,7 +41,7 @@ let
-     };
- 
-     postPatch = ''
--      addAutoPatchelfSearchPath ${jre8}/lib/openjdk/jre/lib/
-+      addAutoPatchelfSearchPath ${jdk}/lib/openjdk/lib/
-       autoPatchelf lib
- 
-       # Nix cannot see the runtime references to the paths we just patched in
-@@ -53,7 +51,7 @@ let
-     '';
- 
-     nativeBuildInputs = [ makeWrapper unzip autoPatchelfHook ];
--    buildInputs = [ ant jdk8 p7zip gtk3 gsettings-desktop-schemas libXxf86vm ];
-+    buildInputs = [ ant jdk p7zip gtk3 gsettings-desktop-schemas libXxf86vm ];
- 
-     buildPhase = ''
-       runHook preBuild
-@@ -76,7 +74,7 @@ let
- 
-       cp "${sweethome3dItem}/share/applications/"* $out/share/applications
- 
--      makeWrapper ${jre8}/bin/java $out/bin/$exec \
-+      makeWrapper ${jdk}/bin/java $out/bin/$exec \
-         --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
-         --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL ]}" \
-         --add-flags "-Dsun.java2d.opengl=true -jar $out/share/java/${module}-${version}.jar -cp $out/share/java/Furniture.jar:$out/share/java/Textures.jar:$out/share/java/Help.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
-diff --git a/pkgs/applications/misc/sweethome3d/editors.nix b/pkgs/applications/misc/sweethome3d/editors.nix
-index f12f059e22af..d5cdebb76282 100644
---- a/pkgs/applications/misc/sweethome3d/editors.nix
-+++ b/pkgs/applications/misc/sweethome3d/editors.nix
-@@ -3,9 +3,7 @@
- , fetchurl
- , makeWrapper
- , makeDesktopItem
--# sweethome3d 6.5.2 does not yet fully build&run with jdk 9 and later?
--, jdk8
--, jre8
-+, jdk
- , ant
- , gtk3
- , gsettings-desktop-schemas
-@@ -44,7 +42,7 @@ let
-     };
- 
-     nativeBuildInputs = [ makeWrapper unzip ];
--    buildInputs = [ ant jre8 jdk8 gtk3 gsettings-desktop-schemas ];
-+    buildInputs = [ ant jdk gtk3 gsettings-desktop-schemas ];
- 
-     postPatch = ''
-       sed -i -e 's,../SweetHome3D,${applicationSrc},g' build.xml
-@@ -54,7 +52,7 @@ let
-     buildPhase = ''
-       runHook preBuild
- 
--      ant -lib ${applicationSrc}/libtest -lib ${applicationSrc}/lib -lib ${jdk8}/lib
-+      ant -lib ${applicationSrc}/libtest -lib ${applicationSrc}/lib -lib ${jdk}/lib
- 
-       runHook postBuild
-     '';
-@@ -64,7 +62,7 @@ let
-       mkdir -p $out/share/{java,applications}
-       cp ${module}-${version}.jar $out/share/java/.
-       cp "${editorItem}/share/applications/"* $out/share/applications
--      makeWrapper ${jre8}/bin/java $out/bin/$exec \
-+      makeWrapper ${jdk}/bin/java $out/bin/$exec \
-         --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
-         --add-flags "-jar $out/share/java/${module}-${version}.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
-     '';
+2023.3.1.6: https://androidstudio.googleblog.com/2024/01/android-studio-jellyfish-202331-canary_24.html
+2023.3.1.7: https://androidstudio.googleblog.com/2024/01/android-studio-jellyfish-202331-canary_26.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284983
+base-commit: 53741d33030a0bb3b1176c47593771442b482ae4

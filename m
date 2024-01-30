@@ -1,20 +1,61 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] vscode: 1.84.2 -> 1.85.1
-Date: Tue, 30 Jan 2024 18:43:15 +0000
-Message-ID: <285048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.84.2 -> 1.85.1
+Date: Tue, 30 Jan 2024 18:43:16 +0000
+Message-ID: <285048.patch.b0468b2452a3@nixpkgs.nixlore.dev>
+In-Reply-To: <285048@nixpkgs.nixlore.dev>
+References: <285048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285048/commits/b0468b2452a3f3ada830e6551b0f0778c99c4822
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #274499.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 70c8ee0c9292450cd7263f1fbdea63f6909073e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285048
-base-commit: 5b8cd3c2523ab08051ef5d5a5f8164aee3e67410
+ pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index a784455f70e5..9d094c9eaf29 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -30,21 +30,21 @@ let
+   archive_fmt = if stdenv.isDarwin then "zip" else "tar.gz";
+ 
+   sha256 = {
+-    x86_64-linux = "1vdgc4mnysij2sf87d5dfh0yw9j2a58lvmnwzzsj1icaydhkhfjy";
+-    x86_64-darwin = "0zxky35ifgjwb6p41mi3z34fvn49fpl09r1n9kp46ip8mqsm7gm7";
+-    aarch64-linux = "0qv0gbkfx78a393x44g6zmi5gs57d2cnjqlwfv0yrhkgi5s8v1ma";
+-    aarch64-darwin = "1rl4256h8i52akzy8g2bkydsi5llp05qqj0jr2di896x4niw57iz";
+-    armv7l-linux = "18mcf5x3h3mwlvhkl86b2wcl0adj7pr4aqr12va07mwlh2fp83h4";
++    x86_64-linux = "1z692zp413vgla0ln04rf2fnx0giy2rgglmi6q1jk9b7wmlrsrh1";
++    x86_64-darwin = "00d143mgrx5s7qdsxp93j04wz2xcgm8rkb5gj1a2czjcjvpsyjmv";
++    aarch64-linux = "1b5fjxfgjr7rak23kmnapqbbimd6f7q5fjiwbcclxwyl0cqa0d3j";
++    aarch64-darwin = "0zv81nj767741i9p2i5ac5ql9pm9snz6lg1zqvvw3rps3d5vwysz";
++    armv7l-linux = "11zms120dagscnxrr5xpivcxipbmahf2sy68a4bmcjk1nqnvcsgh";
+   }.${system} or throwSystem;
+ in
+   callPackage ./generic.nix rec {
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+-    version = "1.84.2";
++    version = "1.85.1";
+     pname = "vscode" + lib.optionalString isInsiders "-insiders";
+ 
+     # This is used for VS Code - Remote SSH test
+-    rev = "1a5daa3a0231a0fbba4f14db7ec463cf99d7768e";
++    rev = "0ee08df0cf4527e40edc9aa28f4b5bd38bbff2b2";
+ 
+     executableName = "code" + lib.optionalString isInsiders "-insiders";
+     longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
+@@ -68,7 +68,7 @@ in
+       src = fetchurl {
+         name = "vscode-server-${rev}.tar.gz";
+         url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
+-        sha256 = "18kx7szx1v7dk0qqsw6cf40zd8mrc7a8snvm6i1n8q039d9mx2jz";
++        sha256 = "06672ynsr7bxzkgdi1ghmrb6ki0y1ypmakk7w51r599vi1bjfnr0";
+       };
+     };
+ 

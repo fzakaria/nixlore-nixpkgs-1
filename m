@@ -1,22 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuradio3_{9,8}: fix build
-Date: Tue, 30 Jan 2024 01:48:01 +0000
-Message-ID: <284481.rc1470483181@nixpkgs.nixlore.dev>
-In-Reply-To: <284481.rc1469322412@nixpkgs.nixlore.dev>
-References: <284481@nixpkgs.nixlore.dev> <284481.rc1469322412@nixpkgs.nixlore.dev>
+Subject: Re: fastfetch on darwin-x86_64 doesn't render correctly
+Date: Tue, 30 Jan 2024 02:15:54 +0000
+Message-ID: <284271.c1915939563@nixpkgs.nixlore.dev>
+In-Reply-To: <284271@nixpkgs.nixlore.dev>
+References: <284271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284481#discussion_r1470483181
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284271#issuecomment-1915939563
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31666,12 +31666,13 @@ with pkgs;
->        };
->      };
->    };
-> -  gnuradio3_8 = disable-warnings-if-gcc13 (callPackage ../applications/radio/gnuradio/wrapper.nix {
-
-I guess Darwin uses LLVM so it's not affected by the GCC update. For Linux however, there seems to be some ABI incompatibility between boost and GCC 12's libstdc++
+Looks like it's been that way for a while. https://github.com/NixOS/nixpkgs/issues/253545 was reported previously, but didn't realize it was x86 specific when looking at it before. But, similar to what I responded with in that issue... it appears NixOS is reporting that information about OS version with your nix-info command, too. Which seems like a darwin x86 thing with nix?

@@ -1,35 +1,49 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Tue, 30 Jan 2024 08:42:04 +0000
-Message-ID: <284736.c1916333880@nixpkgs.nixlore.dev>
-In-Reply-To: <284736@nixpkgs.nixlore.dev>
-References: <284736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.{cmdstanpy,prophet}: add darwin support
+Date: Tue, 30 Jan 2024 08:42:20 +0000
+Message-ID: <284963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1916333880
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284963
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On GNU/Linux, Qt uses `dlopen` and `dlsym`:
-```
-$ grep -r dlopen
-qlibrary.cpp:        // and dlopen is known to crash while opening them
-qlibrary.cpp:            // we need to dlopen() it before we can parse the metadata for further
-qmachparser.cpp:                // have been dlopened(), so skip validity check if that's the case.
-qlibrary_unix.cpp:    // emscripten does not support dlopen when using static linking
-qlibrary_unix.cpp:    // library is reloaded with dlopen() at a later time.
-qlibrary_unix.cpp:    // native library name first to avoid unnecessary calls to dlopen().
-qlibrary_unix.cpp:            hnd = dlopen(QFile::encodeName(attempt), dlFlags);
-qlibrary_unix.cpp:                hnd = dlopen(QFile::encodeName(attemptFromBundle.replace(u'/', u'_')), dlFlags);
-qlibrary_unix.cpp:                // We only want to continue if dlopen failed due to that the shared library did not exist.
-qlibrary_unix.cpp:            hnd = dlopen(QFile::encodeName(attempt), dlFlags);
+## Description of changes
 
-$ grep -r dlsym
-qlibrary_unix.cpp:                JniOnLoadPtr jniOnLoad = reinterpret_cast<JniOnLoadPtr>(dlsym(hnd, "JNI_OnLoad"));
-qlibrary_unix.cpp:    return QFunctionPointer(dlsym(RTLD_DEFAULT, symbol));
-qlibrary_unix.cpp:    return QFunctionPointer(dlsym(handle, symbol));
-qlibrary_unix.cpp:    QFunctionPointer address = QFunctionPointer(dlsym(pHnd.loadAcquire(), symbol));
-```
-So, I think you need to look for calls to these two functions with regard to `libdbus-1`.
+Tested on aarch64-darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/284963
+base-commit: dbbcf3e28c92309cc7e8d6a3878010e86c7a360b

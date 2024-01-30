@@ -1,49 +1,114 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/kernel-rust: test against 6.7 and testing (6.8rc1)
-Date: Tue, 30 Jan 2024 17:13:22 +0000
-Message-ID: <285035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/kernel-rust: test against 6.7 and testing (6.8rc1)
+Date: Tue, 30 Jan 2024 17:13:23 +0000
+Message-ID: <285035.patch.37ac24e2c7e9@nixpkgs.nixlore.dev>
+In-Reply-To: <285035@nixpkgs.nixlore.dev>
+References: <285035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285035/commits/37ac24e2c7e991a8ff5759bc5ae0f6f1d218a0cb
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In #283893 we realized that not only 6.7, but also testing is affected.
+And with more stable kernels following, we'll probably want to test
+against all of them whether Rust support is working fine. As long as
+it's not the default at least, then we should probably move this to
+`kernel-generic`.
 
-## Description of changes
-In #283893 we realized that not only 6.7, but also testing is affected. And with more stable kernels following, we'll probably want to test against all of them whether Rust support is working fine. As long as it's not the default at least, then we should probably move this to `kernel-generic`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Every kernel that's new enough to support `rust-out-of-tree-module` (and
+`linux_testing`) is part of this text matrix.
 ---
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/kernel-rust.nix | 65 ++++++++++++++++++++++---------------
+ 2 files changed, 40 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285035
-base-commit: 671803b6919f2814222ce25b8789927c8b03738e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 81bd36cf0e34..a8be55193824 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -451,7 +451,7 @@ in {
+   kerberos = handleTest ./kerberos/default.nix {};
+   kernel-generic = handleTest ./kernel-generic.nix {};
+   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix {};
+-  kernel-rust = runTestOn ["x86_64-linux"] ./kernel-rust.nix;
++  kernel-rust = handleTestOn ["x86_64-linux"] ./kernel-rust.nix {};
+   keter = handleTest ./keter.nix {};
+   kexec = handleTest ./kexec.nix {};
+   keycloak = discoverTests (import ./keycloak.nix);
+diff --git a/nixos/tests/kernel-rust.nix b/nixos/tests/kernel-rust.nix
+index 80eb38693677..1f269173ec2e 100644
+--- a/nixos/tests/kernel-rust.nix
++++ b/nixos/tests/kernel-rust.nix
+@@ -1,30 +1,43 @@
+-{ pkgs, ... }: {
+-  name = "kernel-rust";
+-  meta = with pkgs.lib.maintainers; {
+-    maintainers = [ blitz ];
+-  };
++{ system ? builtins.currentSystem
++, config ? { }
++, pkgs ? import ../.. { inherit system config; }
++}:
+ 
+-  nodes.machine = { config, pkgs, ... }:
+-    {
+-      boot.kernelPackages = pkgs.linuxPackages_testing;
++let
++  inherit (pkgs.lib) const filterAttrs mapAttrs;
+ 
+-      boot.extraModulePackages = [
+-        config.boot.kernelPackages.rust-out-of-tree-module
+-      ];
+-
+-      boot.kernelPatches = [
+-        {
+-          name = "Rust Support";
+-          patch = null;
+-          features = {
+-            rust = true;
+-          };
+-        }
+-      ];
++  kernelRustTest = kernelPackages: import ./make-test-python.nix ({ lib, ... }: {
++    name = "kernel-rust";
++    meta.maintainers = with lib.maintainers; [ blitz ma27 ];
++    nodes.machine = { config, ... }: {
++      boot = {
++        inherit kernelPackages;
++        extraModulePackages = [ config.boot.kernelPackages.rust-out-of-tree-module ];
++        kernelPatches = [
++          {
++            name = "Rust Support";
++            patch = null;
++            features = {
++              rust = true;
++            };
++          }
++        ];
++      };
+     };
++    testScript = ''
++      machine.wait_for_unit("default.target")
++      machine.succeed("modprobe rust_out_of_tree")
++    '';
++  });
+ 
+-  testScript = ''
+-    machine.wait_for_unit("default.target")
+-    machine.succeed("modprobe rust_out_of_tree")
+-  '';
+-}
++  kernels = {
++    inherit (pkgs.linuxKernel.packages) linux_testing;
++  }
++  // filterAttrs
++    (const (x: let
++      inherit (builtins.tryEval (
++        x.rust-out-of-tree-module or null != null
++      )) success value;
++    in success && value))
++    pkgs.linuxKernel.vanillaPackages;
++in mapAttrs (const kernelRustTest) kernels

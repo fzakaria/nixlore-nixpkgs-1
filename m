@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyproj: change data dir priorities
-Date: Tue, 30 Jan 2024 11:54:50 +0000
-Message-ID: <282139.c1916681513@nixpkgs.nixlore.dev>
-In-Reply-To: <282139@nixpkgs.nixlore.dev>
-References: <282139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
+Date: Tue, 30 Jan 2024 12:29:57 +0000
+Message-ID: <282358.c1916741838@nixpkgs.nixlore.dev>
+In-Reply-To: <282358@nixpkgs.nixlore.dev>
+References: <282358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282139#issuecomment-1916681513
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#issuecomment-1916741838
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Maybe, we can put the tests of `pydantic-settings` in its `passthru.tests` so that it breaks the dependency chain?
 
-https://discourse.nixos.org/t/week-in-geospatial-team/37035/6
+Sounds good, anyway this PR should target staging.

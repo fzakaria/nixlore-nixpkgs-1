@@ -1,27 +1,27 @@
-From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsclient-commands: init at unstable-2023-09-22
-Date: Tue, 30 Jan 2024 06:28:20 +0000
-Message-ID: <276376.rc1470650480@nixpkgs.nixlore.dev>
-In-Reply-To: <276376.rc1470289180@nixpkgs.nixlore.dev>
-References: <276376@nixpkgs.nixlore.dev> <276376.rc1470289180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/pyload: init module
+Date: Tue, 30 Jan 2024 07:22:33 +0000
+Message-ID: <276547.rc1470695183@nixpkgs.nixlore.dev>
+In-Reply-To: <276547.rc1459971978@nixpkgs.nixlore.dev>
+References: <276547@nixpkgs.nixlore.dev> <276547.rc1459971978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276376#discussion_r1470650480
-X-GitHub-Login: Janik-Haag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276547#discussion_r1470695183
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/emacsclient-commands/package.nix b/pkgs/by-name/em/emacsclient-commands/package.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/nixos/modules/services/networking/pyload.nix b/nixos/modules/services/networking/pyload.nix
+> @@ -0,0 +1,145 @@
 > [...]
-> +
-> +  vendorHash = "sha256-8oREed2Igz5UvUTDdOFwW5wQQy3H8Xj8epxo6gqnZFA=";
-> +
-> +  buildInputs = [ gnumake ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    DESTDIR=$out/ make install
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [ "@system-service" "~@resources" "~@privileged" ];
+> +        UMask = "0002";
+> +        CapabilityBoundingSet = [
+> +          "~CAP_BLOCK_SUSPEND"
 
-make install also does the go build as far as I can tell so I think it's fine, but I might be wrong
+I guess it doesn't matter too much, as long as it works. I'll mark it as resolved

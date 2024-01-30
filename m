@@ -1,15 +1,15 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Tue, 30 Jan 2024 14:58:38 +0000
-Message-ID: <284874.c1917077982@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2024 15:03:35 +0000
+Message-ID: <284874.c1917088255@nixpkgs.nixlore.dev>
 In-Reply-To: <284874@nixpkgs.nixlore.dev>
 References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1917077982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1917088255
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens OK, inlined into the main derivation.
+@adamcstephens Updated flag name for SMM.

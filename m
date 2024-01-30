@@ -1,42 +1,26 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsMusl.pam: fix build
-Date: Tue, 30 Jan 2024 19:34:01 +0000
-Message-ID: <285063.patch.9f0215d1896f@nixpkgs.nixlore.dev>
-In-Reply-To: <285063@nixpkgs.nixlore.dev>
-References: <285063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cyclonedx-python-lib: 6.4.0 -> 6.4.1
+Date: Tue, 30 Jan 2024 19:37:59 +0000
+Message-ID: <285060.c1917754274@nixpkgs.nixlore.dev>
+In-Reply-To: <285060@nixpkgs.nixlore.dev>
+References: <285060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285063/commits/9f0215d1896f1d8b2e35195a4b653ff1dff06349
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285060#issuecomment-1917754274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/pam/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 285060` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/pam/default.nix b/pkgs/os-specific/linux/pam/default.nix
-index 116fd06d511c..c956dfad4c64 100644
---- a/pkgs/os-specific/linux/pam/default.nix
-+++ b/pkgs/os-specific/linux/pam/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, buildPackages, fetchurl
-+{ lib, stdenv, buildPackages, fetchurl, fetchpatch
- , flex, cracklib, db4, gettext, audit, libxcrypt
- , nixosTests
- , autoreconfHook269, pkg-config-unwrapped
-@@ -15,6 +15,13 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./suid-wrapper-path.patch
-+
-+    # Backport fix for missing include breaking musl builds.
-+    (fetchpatch {
-+      name = "pam_namespace-stdint.h.patch";
-+      url = "https://github.com/linux-pam/linux-pam/commit/cc9d40b7cdbd3e15ccaa324a0dda1680ef9dea13.patch";
-+      hash = "sha256-tCnH2yPO4dBbJOZA0fP2gm1EavHRMEJyfzB5Vy7YjAA=";
-+    })
-   ];
- 
-   # Case-insensitivity workaround for https://github.com/linux-pam/linux-pam/issues/569
+  8 packages built:
+
+- checkov
+- checkov.dist
+- pip-audit
+- pip-audit.dist
+- python311Packages.cyclonedx-python-lib
+- python311Packages.cyclonedx-python-lib.dist
+- python312Packages.cyclonedx-python-lib
+- python312Packages.cyclonedx-python-lib.dist

@@ -1,24 +1,28 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bandwhich: 0.21.1 -> 0.22.2
-Date: Tue, 30 Jan 2024 22:36:29 +0000
-Message-ID: <284761.c1918028159@nixpkgs.nixlore.dev>
-In-Reply-To: <284761@nixpkgs.nixlore.dev>
-References: <284761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jaxlib-bin: use correct cuda releases
+Date: Tue, 30 Jan 2024 22:36:32 +0000
+Message-ID: <285037.rc1472064724@nixpkgs.nixlore.dev>
+In-Reply-To: <285037.rc1471756169@nixpkgs.nixlore.dev>
+References: <285037@nixpkgs.nixlore.dev> <285037.rc1471756169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284761#issuecomment-1918028159
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285037#discussion_r1472064724
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 were you aware of the release notes for `v0.22.2` and the new way to generate shell completions and the man page, listed as the one and only change between `v0.22.1` and `v0.22.2`[^1][^2]?
+> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+> @@ -146,15 +162,18 @@ buildPythonPackage {
+>    inherit version;
+>    format = "wheel";
+>  
+> -  disabled = !(pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11" || pythonVersion == "3.12");
+> +  # Note that the prebuilt jaxlib binary requires specific version of CUDA to
+> +  # work. The cuda12 jaxlib binaries only works with CUDA 12.2, and cuda11
+> +  # jaxlib binaries only works with CUDA 11.8.
+> +  disabled = !((cudaVersion == "11.8" && (pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11")) || (cudaVersion == "12.2" && (pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11" || pythonVersion == "3.12")));
 
-If so, can you share why you did not decide to implement those?
+Good point. I have updated the logic here following the suggestion. Now `broken` is used to report violation of package constraints.
 
-Also, would you mind adding release note links to your commit message/PR, in addition to the link of the diff, where possible, in the future?
-
-Follow-up PR for shell files: #285103
-
-[^1]: https://github.com/imsnif/bandwhich/releases/tag/v0.22.2
-[^2]: https://github.com/imsnif/bandwhich/compare/v0.22.1...v0.22.2
+One small thing is that I was not able to write `(gpuSrcs ? gpuSrcVersionString)` in the expression for `broken`, because it will evaluate to `false`. However, explicitly writing `cuda${cudaVersion}-${pythonVersion}` there seems to work.

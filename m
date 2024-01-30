@@ -1,19 +1,23 @@
-From: "breakds" <breakds@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `jaxlibWithCuda` on 23.11 does not use CUDA
-Date: Tue, 30 Jan 2024 01:41:25 +0000
-Message-ID: <282184.c1915907193@nixpkgs.nixlore.dev>
-In-Reply-To: <282184@nixpkgs.nixlore.dev>
-References: <282184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dust: rename from du-dust
+Date: Tue, 30 Jan 2024 02:12:15 +0000
+Message-ID: <282233.rc1470501315@nixpkgs.nixlore.dev>
+In-Reply-To: <282233.rc1470394650@nixpkgs.nixlore.dev>
+References: <282233@nixpkgs.nixlore.dev> <282233.rc1470394650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282184#issuecomment-1915907193
-X-GitHub-Login: breakds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282233#discussion_r1470501315
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working on the fix for `jaxlib-bin`. Not sure what is the best way to test it though. I am thinking about:
+> diff --git a/pkgs/by-name/du/dust/package.nix b/pkgs/by-name/du/dust/package.nix
+> @@ -1,22 +1,22 @@
+>  { stdenv, lib, fetchFromGitHub, rustPlatform, AppKit, installShellFiles }:
+>  
+>  rustPlatform.buildRustPackage rec {
+> -  pname = "du-dust";
+> +  pname = "dust";
 
-1. Create the fix in a branch
-2. Create a `flake.nix` that points to that branch
-3. Test `jaxlib-bin` with CUDA 11 and 12 on 3.9 through 3.12
+Absolutely, you raise a valid point. If necessary, I'm prepared to revert this change.

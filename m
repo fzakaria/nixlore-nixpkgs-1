@@ -1,15 +1,17 @@
-From: "peterbecich" <peterbecich@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: update `http-io-streams`
-Date: Tue, 30 Jan 2024 07:29:23 +0000
-Message-ID: <284439.c1916229521@nixpkgs.nixlore.dev>
-In-Reply-To: <284439@nixpkgs.nixlore.dev>
-References: <284439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] echidna: 2.2.1 -> 2.2.2
+Date: Tue, 30 Jan 2024 08:03:07 +0000
+Message-ID: <284511.c1916272714@nixpkgs.nixlore.dev>
+In-Reply-To: <284511@nixpkgs.nixlore.dev>
+References: <284511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284439#issuecomment-1916229521
-X-GitHub-Login: peterbecich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284511#issuecomment-1916272714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done. This also updated the Hackage index.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3358

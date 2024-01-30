@@ -1,51 +1,53 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@uni-jena.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sirius: 7.4.3 -> 7.5.2
-Date: Tue, 30 Jan 2024 09:52:22 +0000
-Message-ID: <284975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] umpire: init at 2023.06.0
+Date: Tue, 30 Jan 2024 09:52:23 +0000
+Message-ID: <284975.patch.f740da26ec7f@nixpkgs.nixlore.dev>
+In-Reply-To: <284975@nixpkgs.nixlore.dev>
+References: <284975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284975/commits/f740da26ec7f8497f15e89c621e70fab2f7038d5
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to the latest sirius DFT planewave code: https://github.com/electronic-structure/SIRIUS/releases/tag/v7.5.2
-
-Now requires umpire for building: https://github.com/LLNL/Umpire
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/um/umpire/package.nix | 28 ++++++++++++++++++++++++++++
+ 1 file changed, 28 insertions(+)
+ create mode 100644 pkgs/by-name/um/umpire/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284975
-base-commit: c94d63a52752188a52f3855e846b0edc4bfa49c8
+diff --git a/pkgs/by-name/um/umpire/package.nix b/pkgs/by-name/um/umpire/package.nix
+new file mode 100644
+index 000000000000..d4fac1cd541c
+--- /dev/null
++++ b/pkgs/by-name/um/umpire/package.nix
+@@ -0,0 +1,28 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, cmake
++}:
++
++stdenv.mkDerivation rec {
++  pname = "umpire";
++  version = "2023.06.0";
++
++  src = fetchFromGitHub {
++    owner = "LLNL";
++    repo = "umpire";
++    rev = "v${version}";
++    hash = "sha256-gdwr0ACCfkrtlVROPhxM7zT7SaCo2Eg1etrPFN4JHaA=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    description = "Application-focused API for memory management on NUMA & GPU architectures";
++    homepage = "https://github.com/LLNL/Umpire";
++    maintainers = with maintainers; [ sheepforce ];
++    license = with licenses; [ mit ];
++    platforms = [ "x86_64-linux" ];
++  };
++}

@@ -1,15 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] obsidian: fix wayland support
-Date: Tue, 30 Jan 2024 10:08:02 +0000
-Message-ID: <284971.c1916496040@nixpkgs.nixlore.dev>
-In-Reply-To: <284971@nixpkgs.nixlore.dev>
-References: <284971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/no-x-libs: add gpg-tui
+Date: Tue, 30 Jan 2024 10:08:58 +0000
+Message-ID: <284735.r1850770885@nixpkgs.nixlore.dev>
+In-Reply-To: <284735@nixpkgs.nixlore.dev>
+References: <284735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284971#issuecomment-1916496040
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284735#pullrequestreview-1850770885
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase and follow [NixOS Commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions) instead of Conventional Commits
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

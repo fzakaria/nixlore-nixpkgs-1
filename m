@@ -1,45 +1,67 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Sleepful" <Sleepful@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.uuseg:_15.0.0_=E2=86=92_15.1.0?=
-Date: Tue, 30 Jan 2024 05:11:47 +0000
-Message-ID: <284920.patch.5f0c2adecfd4@nixpkgs.nixlore.dev>
-In-Reply-To: <284920@nixpkgs.nixlore.dev>
-References: <284920@nixpkgs.nixlore.dev>
+Subject: nix-build inside docker: `error: path '/nix/var/nix/profiles/per-user/root/channels/nixpkgs' is a symlink`
+Date: Tue, 30 Jan 2024 05:29:01 +0000
+Message-ID: <284921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284920/commits/5f0c2adecfd4c508b3f599d1e15efd8466e9aee8
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284921
+X-GitHub-Login: Sleepful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uuseg/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+I was not having this issue until recently.
 
-diff --git a/pkgs/development/ocaml-modules/uuseg/default.nix b/pkgs/development/ocaml-modules/uuseg/default.nix
-index 6a97c5bbc33a..a277bffd85f3 100644
---- a/pkgs/development/ocaml-modules/uuseg/default.nix
-+++ b/pkgs/development/ocaml-modules/uuseg/default.nix
-@@ -1,4 +1,5 @@
- { lib, stdenv, fetchurl, ocaml, findlib, ocamlbuild, topkg, uucp, uutf, cmdliner
-+, version ? if lib.versionAtLeast ocaml.version "4.14" then "15.1.0" else "15.0.0"
- , cmdlinerSupport ? lib.versionAtLeast cmdliner.version "1.1"
- }:
- 
-@@ -10,11 +11,14 @@ in
- stdenv.mkDerivation rec {
- 
-   name = "ocaml${ocaml.version}-${pname}-${version}";
--  version = "15.0.0";
-+  inherit version;
- 
-   src = fetchurl {
-     url = "${webpage}/releases/${pname}-${version}.tbz";
--    sha256 = "sha256-q8x3bia1QaKpzrWFxUmLWIraKqby7TuPNGvbSjkY4eM=";
-+    hash = {
-+      "15.1.0" = "sha256-IPI3Wd51HzX4n+uGcgc04us29jMjnKbGgVEAdp0CVMU=";
-+      "15.0.0" = "sha256-q8x3bia1QaKpzrWFxUmLWIraKqby7TuPNGvbSjkY4eM=";
-+    }."${version}";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ocamlbuild topkg ];
+building inside macOS, I have a dockerfile, it uses `FROM nixos/nix` but I also tried with `FROM nixos/nix:latest` and `FROM nixos/nix:master`. `docker pull nixos/nix`.
+
+The dockerfile is large but it fails early, something like...
+```dockerfile
+FROM nixos/nix:master
+RUN bash $(nix-build '<nixpkgs>' -A gnu-config)/config.guess
+
+# filter-syscalls is necssary to avoid a weird error
+# https://github.com/NixOS/nix/issues/5258
+RUN echo "filter-syscalls = false" >> /etc/nix/nix.conf
+
+# get latest nixpkgs-unstable
+RUN nix-channel --update
+RUN nix-channel --list 
+
+COPY ./nix/. /
+RUN nix-build base.nix
+```
+Run it with `docker build . --platform linux/amd64`
+And it fails with the following error:
+```bash
+#13 19.15        … while evaluating attribute 'installPhase' of derivation 'security-wrapper-chsh-x86_64-unknown-linux-musl'
+#13 19.15          at /nix/var/nix/profiles/per-user/root/channels/nixpkgs/nixos/modules/security/wrappers/wrapper.nix:16:3:
+#13 19.15        error: path '/nix/var/nix/profiles/per-user/root/channels/nixpkgs' is a symlink
+#13 ERROR: process "/bin/sh -c nix-build --show-trace --no-out-link base.nix" did not complete successfully: exit code: 1
+```
+The base.nix is really simple, just
+```nix
+let
+  nixos = import <nixpkgs/nixos> {
+    configuration = import ./base-configuration.nix;
+  };
+in
+  nixos.system
+```
+```nix
+# base-configuration.nix
+{ pkgs, modulesPath, lib, ... }:
+{
+  imports = [ "${modulesPath}/virtualisation/amazon-image.nix" ];
+  networking.hostName = "ec2-NixOS";
+  system.stateVersion = "23.05";
+}
+```
+That's it.
+
+For now the workaround is passing-in the real nixpkgs directory:
+```dockerfile
+RUN nix-build -I nixpkgs=`realpath /nix/var/nix/profiles/per-user/root/channels/nixpkgs` --show-trace --no-out-link base.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/284921

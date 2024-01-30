@@ -1,15 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Tue, 30 Jan 2024 21:05:13 +0000
-Message-ID: <284874.c1917892017@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aioftp: 0.22.2 -> 0.22.3
+Date: Tue, 30 Jan 2024 21:05:16 +0000
+Message-ID: <285013.r1852360523@nixpkgs.nixlore.dev>
+In-Reply-To: <285013@nixpkgs.nixlore.dev>
+References: <285013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1917892017
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285013#pullrequestreview-1852360523
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, are you saying that is the qemu command line when the tests fail? Looking at https://github.com/baloo/lanzaboote/blob/baloo/qemu-smm/nix/tests/lanzaboote.nix plus `nixos/modules/virtualisation/qemu-vm.nix` I don't see where `cfi.pflash01` is set to `secure = on`.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,49 +1,108 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nbenes.gh@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] openblas: update URLs, upstream repo was moved
-Date: Tue, 30 Jan 2024 08:25:31 +0000
-Message-ID: <284960@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openblas: update URLs, upstream repo was moved
+Date: Tue, 30 Jan 2024 08:25:32 +0000
+Message-ID: <284960.patch.48dc1dba06b1@nixpkgs.nixlore.dev>
+In-Reply-To: <284960@nixpkgs.nixlore.dev>
+References: <284960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284960/commits/48dc1dba06b1fdf5376d71a6cfe55cdbc4f118aa
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upstream was moved from https://github.com/xianyi/OpenBLAS -> https://github.com/OpenMathLib/OpenBLAS (with redirect). #278429 updated the pkg, but missed the URL change.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/opencv/4.x.nix        |  2 +-
+ .../libraries/science/math/openblas/default.nix  | 16 ++++++++--------
+ .../development/python-modules/numpy/default.nix |  2 +-
+ 3 files changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284960
-base-commit: 6544d7a7eb3d8914160cb51c82af870baaa6d049
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 48cc2adc6c75..7bb2649ff894 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -233,7 +233,7 @@ let
+   printEnabled = enabled: if enabled then "ON" else "OFF";
+   withOpenblas = (enableBlas && blas.provider.pname == "openblas");
+   #multithreaded openblas conflicts with opencv multithreading, which manifest itself in hung tests
+-  #https://github.com/xianyi/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
++  #https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
+   openblas_ = blas.provider.override { singleThreaded = true; };
+ 
+   inherit (cudaPackages) cudaFlags cudaVersion;
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index 4138ece9af5b..643e8033e0ad 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -6,14 +6,14 @@
+ # Multi-threaded applications must not call a threaded OpenBLAS
+ # (the only exception is when an application uses OpenMP as its
+ # *only* form of multi-threading). See
+-#     https://github.com/xianyi/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
+-#     https://github.com/xianyi/OpenBLAS/issues/2543
++#     https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
++#     https://github.com/OpenMathLib/OpenBLAS/issues/2543
+ # This flag builds a single-threaded OpenBLAS using the flags
+ # stated in thre.
+ , singleThreaded ? false
+ , buildPackages
+ # Select a specific optimization target (other than the default)
+-# See https://github.com/xianyi/OpenBLAS/blob/develop/TargetList.txt
++# See https://github.com/OpenMathLib/OpenBLAS/blob/develop/TargetList.txt
+ , target ? null
+ # Select whether DYNAMIC_ARCH is enabled or not.
+ , dynamicArch ? null
+@@ -146,7 +146,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchFromGitHub {
+-    owner = "xianyi";
++    owner = "OpenMathLib";
+     repo = "OpenBLAS";
+     rev = "v${version}";
+     hash = "sha256-AA3+x3SXkcg3g7bROZYLpWAbxnRedmQBZPe+rBJKxJ8=";
+@@ -206,10 +206,10 @@ stdenv.mkDerivation rec {
+         else stdenv.hostPlatform != stdenv.buildPlatform;
+     # This disables automatic build job count detection (which honours neither enableParallelBuilding nor NIX_BUILD_CORES)
+     # and uses the main make invocation's job count, falling back to 1 if no parallelism is used.
+-    # https://github.com/xianyi/OpenBLAS/blob/v0.3.20/getarch.c#L1781-L1792
++    # https://github.com/OpenMathLib/OpenBLAS/blob/v0.3.20/getarch.c#L1781-L1792
+     MAKE_NB_JOBS = 0;
+   } // (lib.optionalAttrs singleThreaded {
+-    # As described on https://github.com/xianyi/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
++    # As described on https://github.com/OpenMathLib/OpenBLAS/wiki/Faq/4bded95e8dc8aadc70ce65267d1093ca7bdefc4c#multi-threaded
+     USE_THREAD = false;
+     USE_LOCKING = true; # available with openblas >= 0.3.7
+     USE_OPENMP = false; # openblas will refuse building with both USE_OPENMP=1 and USE_THREAD=0
+@@ -220,7 +220,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     # Write pkgconfig aliases. Upstream report:
+-    # https://github.com/xianyi/OpenBLAS/issues/1740
++    # https://github.com/OpenMathLib/OpenBLAS/issues/1740
+     for alias in blas cblas lapack; do
+       cat <<EOF > $out/lib/pkgconfig/$alias.pc
+ Name: $alias
+@@ -257,7 +257,7 @@ EOF
+   meta = with lib; {
+     description = "Basic Linear Algebra Subprograms";
+     license = licenses.bsd3;
+-    homepage = "https://github.com/xianyi/OpenBLAS";
++    homepage = "https://github.com/OpenMathLib/OpenBLAS";
+     platforms = attrNames configs;
+     maintainers = with maintainers; [ ttuegel ];
+   };
+diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+index ff50cf872f9c..039e571695f8 100644
+--- a/pkgs/development/python-modules/numpy/default.nix
++++ b/pkgs/development/python-modules/numpy/default.nix
+@@ -114,7 +114,7 @@ in buildPythonPackage rec {
+ 
+   # we default openblas to build with 64 threads
+   # if a machine has more than 64 threads, it will segfault
+-  # see https://github.com/xianyi/OpenBLAS/issues/2993
++  # see https://github.com/OpenMathLib/OpenBLAS/issues/2993
+   preConfigure = ''
+     sed -i 's/-faltivec//' numpy/distutils/system_info.py
+     export OMP_NUM_THREADS=$((NIX_BUILD_CORES > 64 ? 64 : NIX_BUILD_CORES))

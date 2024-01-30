@@ -1,27 +1,23 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nist-feed: init at 0-unstable-2024-01-20
-Date: Tue, 30 Jan 2024 06:10:33 +0000
-Message-ID: <284812.rc1470637622@nixpkgs.nixlore.dev>
-In-Reply-To: <284812.rc1470097391@nixpkgs.nixlore.dev>
-References: <284812@nixpkgs.nixlore.dev> <284812.rc1470097391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio: fix disabledForGRafter deprecation message
+Date: Tue, 30 Jan 2024 06:15:11 +0000
+Message-ID: <284908.rc1470641054@nixpkgs.nixlore.dev>
+In-Reply-To: <284908.patch.299c7fee7631@nixpkgs.nixlore.dev>
+References: <284908@nixpkgs.nixlore.dev> <284908.patch.299c7fee7631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812#discussion_r1470637622
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284908#discussion_r1470641054
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nist-feed.nix b/nixos/modules/programs/nist-feed.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +with lib;
-> +
-> +let
-> +  cfg = config.programs.nist-feed;
-> +in
-> +{
-> +  options = {
-> +    programs.nist-feed = {
+> diff --git a/pkgs/development/gnuradio-modules/mkDerivation.nix b/pkgs/development/gnuradio-modules/mkDerivation.nix
+> @@ -15,7 +15,7 @@ else
+>  if builtins.hasAttr "disabledForGRafter" args then
+>  throw ''
+>    `disabledForGRafter` is superseded by `disabled`.
+> -  Use `disabled = gnuradioAtLeast "${unwrapped.versionAttr.major}";` instead.
+> +  Use `disabled = gnuradioAtLeast "${args.disabledForGRafter}";` instead.
 
-I think it would be better to classify it as a program, rather than a service. The boundary is confusing though 😕
+Hmm :) Indeed a hard to spot mistake!

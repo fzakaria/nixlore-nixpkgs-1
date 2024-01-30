@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgpdump: 0.35 -> 0.36
-Date: Tue, 30 Jan 2024 04:49:49 +0000
-Message-ID: <284914.patch.7ff9e9f8ac5a@nixpkgs.nixlore.dev>
-In-Reply-To: <284914@nixpkgs.nixlore.dev>
-References: <284914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pa-notify: init at 1.5.0
+Date: Tue, 30 Jan 2024 04:52:22 +0000
+Message-ID: <284867.rc1470588593@nixpkgs.nixlore.dev>
+In-Reply-To: <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
+References: <284867@nixpkgs.nixlore.dev> <284867.patch.4de6f32046c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284914/commits/7ff9e9f8ac5aa25fedff9036b5ddf6d4382cdd43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284867#discussion_r1470588593
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/pgpdump/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pa/pa-notify/package.nix b/pkgs/by-name/pa/pa-notify/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-356qwSxxxAUNJajsVjH3zqGAZQwMOcoLPSKPZdsCmBM=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    extra-cmake-modules
+> +    glib.dev
 
-diff --git a/pkgs/tools/security/pgpdump/default.nix b/pkgs/tools/security/pgpdump/default.nix
-index 60dc724d5aa9..9ebe0d920027 100644
---- a/pkgs/tools/security/pgpdump/default.nix
-+++ b/pkgs/tools/security/pgpdump/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgpdump";
--  version = "0.35";
-+  version = "0.36";
- 
-   src = fetchFromGitHub {
-     owner = "kazu-yamamoto";
-     repo = "pgpdump";
-     rev = "v${version}";
--    sha256 = "sha256-GjPy/feF437WtDqbEn1lGwWayWtvKhqsyJFMuH3IFl4=";
-+    sha256 = "sha256-JKedgHCTDnvLyLR3nGl4XFAaxXDU1TgHrxPMlRFwtBo=";
-   };
- 
-   buildInputs = lib.optionals supportCompressedPackets [ zlib bzip2 ];
+```suggestion
+    glib
+```

@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minikN" <minikN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yuzuPackages.compat-list: unstable-2024-01-27 -> unstable-2024-01-30
-Date: Tue, 30 Jan 2024 21:56:32 +0000
-Message-ID: <285102.patch.0be5fc9802fe@nixpkgs.nixlore.dev>
-In-Reply-To: <285102@nixpkgs.nixlore.dev>
-References: <285102@nixpkgs.nixlore.dev>
+Subject: Re: Cannot load `amdgpu` after updating flake
+Date: Tue, 30 Jan 2024 22:00:34 +0000
+Message-ID: <285092.c1917967430@nixpkgs.nixlore.dev>
+In-Reply-To: <285092@nixpkgs.nixlore.dev>
+References: <285092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285102/commits/0be5fc9802fe24b93cdde0dd5e0b2fb30fda5ce0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285092#issuecomment-1917967430
+X-GitHub-Login: minikN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/yuzu/compat-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> @minikN Sorry! ad-blocker was too aggressive :)
+> 
+> Yeah, that's definitely the same issue.
+> 
+> > Not sure why it needs to be present in nixos-unstable if I have nixpkgs-unstable as an input and it's present there.
+> 
+> I'm not sure what you mean by this. Your system seems to be using nixos-unstable. I don't see a reference to nixpkgs-unstable in there.
 
-diff --git a/pkgs/applications/emulators/yuzu/compat-list.nix b/pkgs/applications/emulators/yuzu/compat-list.nix
-index e95d2099e2d1..8b285d825558 100644
---- a/pkgs/applications/emulators/yuzu/compat-list.nix
-+++ b/pkgs/applications/emulators/yuzu/compat-list.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, unstableGitUpdater }:
- stdenv.mkDerivation {
-   pname = "yuzu-compatibility-list";
--  version = "unstable-2024-01-27";
-+  version = "unstable-2024-01-30";
- 
-   src = fetchFromGitHub {
-     owner = "flathub";
-     repo = "org.yuzu_emu.yuzu";
--    rev = "c01bdbbfda3e2558930fcced63b6d02b646f881b";
--    hash = "sha256-TDmzBxeJq4gJvU88hJaXN7U3PYOqI1OrkenlH1GJo8g=";
-+    rev = "82194fa23ec35545ade47cc3dc2035b2b07badcb";
-+    hash = "sha256-LsQZml8I43fZDFACtVZpc76/62Pv11Z6bm8w/9hTHdI=";
-   };
- 
-   buildCommand = ''
+Sorry, just realized that I'm indeed using `nixos-unstable`. I just read up on it on the wiki:
+
+> For [Nix](https://nixos.wiki/wiki/Nix) users, nixpkgs-unstable is the bleeding-edge, where packages pass only basic build tests and are upgraded continuously.
+For [NixOS](https://nixos.wiki/wiki/NixOS) users, nixos-unstable is the bleeding-edge, where packages pass build tests and integration tests on a VM, and are tested from the perspective of being an operative system (this means things like the X server, KDE, various servers, and lower level details like installing bootloaders and runnning the nixos installation steps are also tested).
+
+This means because I'm running NixOS and not just nix, I need to wait until that PR get's to `nixos-unstable`, is that correct?

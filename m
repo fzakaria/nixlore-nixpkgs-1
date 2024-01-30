@@ -1,15 +1,17 @@
-From: "sigmonsays" <sigmonsays@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_distrobox_1.5.0.2_=E2=86=92_1.6.0.1?=
-Date: Tue, 30 Jan 2024 13:26:14 +0000
-Message-ID: <284999.c1916845464@nixpkgs.nixlore.dev>
-In-Reply-To: <284999@nixpkgs.nixlore.dev>
-References: <284999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Tue, 30 Jan 2024 13:26:42 +0000
+Message-ID: <284874.c1916846191@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284999#issuecomment-1916845464
-X-GitHub-Login: sigmonsays
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1916846191
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just found https://github.com/NixOS/nixpkgs/pull/268800
+> @alyssais The `OVMFMSVars` derivation uses qemu to populate the nvram image, and it hangs on `8.2.0` (but not prior versions of qemu nor on `8.2.1`).
+
+Would make more sense in a separate PR IMO.  There's no point holding up a simple QEMU update for the other stuff here.

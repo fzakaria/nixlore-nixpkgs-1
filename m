@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octopus: add mpi and libvdwxc support
-Date: Tue, 30 Jan 2024 10:43:39 +0000
-Message-ID: <284973.c1916564536@nixpkgs.nixlore.dev>
-In-Reply-To: <284973@nixpkgs.nixlore.dev>
-References: <284973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins.markad: 3.4.5 -> 3.4.6
+Date: Tue, 30 Jan 2024 10:46:03 +0000
+Message-ID: <284958.merged.1706611563@nixpkgs.nixlore.dev>
+In-Reply-To: <284958@nixpkgs.nixlore.dev>
+References: <284958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284973#issuecomment-1916564536
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284958
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the future, can you please put the reformatting in a separate commit. That makes it easier to review, i.e. to see the relevant changes.
+Merged into master as 7d14b72db9068699f9de57faf8ec5ebba6093849.

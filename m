@@ -1,22 +1,24 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Tue, 30 Jan 2024 22:36:21 +0000
-Message-ID: <284874.rc1472064489@nixpkgs.nixlore.dev>
-In-Reply-To: <284874.rc1471866439@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev> <284874.rc1471866439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.21.1 -> 0.22.2
+Date: Tue, 30 Jan 2024 22:36:29 +0000
+Message-ID: <284761.c1918028159@nixpkgs.nixlore.dev>
+In-Reply-To: <284761@nixpkgs.nixlore.dev>
+References: <284761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#discussion_r1472064489
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284761#issuecomment-1918028159
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -256,6 +256,28 @@ rec {
->      # String to return if condition is true
->      string: if cond then string else "";
->  
-> +  /* Like `optionalString`, but returns `null` if `cond` is false.
+@SuperSandro2000 were you aware of the release notes for `v0.22.2` and the new way to generate shell completions and the man page, listed as the one and only change between `v0.22.1` and `v0.22.2`[^1][^2]?
 
-Rebased on #285108
+If so, can you share why you did not decide to implement those?
+
+Also, would you mind adding release note links to your commit message/PR, in addition to the link of the diff, where possible, in the future?
+
+Follow-up PR for shell files: #285103
+
+[^1]: https://github.com/imsnif/bandwhich/releases/tag/v0.22.2
+[^2]: https://github.com/imsnif/bandwhich/compare/v0.22.1...v0.22.2

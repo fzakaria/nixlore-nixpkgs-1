@@ -1,53 +1,39 @@
 From: "Otavio Salvador" <otavio@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.oelint-parser: 2.13.11 -> 3.0.2
-Date: Tue, 30 Jan 2024 18:10:47 +0000
-Message-ID: <285043.patch.17715b06ad81@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitbake-language-server: 0.0.7 -> 0.0.8
+Date: Tue, 30 Jan 2024 18:10:48 +0000
+Message-ID: <285043.patch.372d3f597600@nixpkgs.nixlore.dev>
 In-Reply-To: <285043@nixpkgs.nixlore.dev>
 References: <285043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285043/commits/17715b06ad8109074f93bba257a678e8655c7209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285043/commits/372d3f597600fe696a7d11bab64a4cb94add0658
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/oelint-parser/default.nix           | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/bi/bitbake-language-server/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index 3b9afa0d6c93..c646e355cc0d 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -2,23 +2,27 @@
- , nix-update-script
- , fetchPypi
- , buildPythonPackage
-+, deprecated
- , regex
- , pip
- }:
+diff --git a/pkgs/by-name/bi/bitbake-language-server/package.nix b/pkgs/by-name/bi/bitbake-language-server/package.nix
+index 97cc8a63fc66..68b536d1319c 100644
+--- a/pkgs/by-name/bi/bitbake-language-server/package.nix
++++ b/pkgs/by-name/bi/bitbake-language-server/package.nix
+@@ -6,14 +6,14 @@
  
- buildPythonPackage rec {
-   pname = "oelint-parser";
--  version = "2.13.11";
-+  version = "3.0.2";
-   format = "setuptools";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "bitbake-language-server";
+-  version = "0.0.7";
++  version = "0.0.8";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "oelint_parser";
--    hash = "sha256-Hr+2S4AGx0W+rrMFdAlN7/OcDTFYivZVYknD/sHWMDs=";
-+    hash = "sha256-8Gagk3ijAlmIp0MQwuJ2REIUcoTlvdNcCK9k2RY8DOA=";
+   src = fetchFromGitHub {
+     owner = "Freed-Wu";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-FQKZtrzfjEkAIyzrJvI7qiB4gV2yAH9w1fwO6oLPhNc=";
++    hash = "sha256-WJpa2LP95vrJG/OjiLSx8zEPO5ZOw66M5s3r2dufQJA=";
    };
  
-   buildInputs = [ pip ];
--  propagatedBuildInputs = [ regex ];
-+  propagatedBuildInputs = [
-+    deprecated
-+    regex
-+  ];
-   pythonImportsCheck = [ "oelint_parser" ];
- 
-   # Fail to run inside the code the build.
+   nativeBuildInputs = with python3.pkgs; [

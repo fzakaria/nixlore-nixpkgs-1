@@ -1,26 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizincide: 2.5.5 -> 2.8.2
-Date: Tue, 30 Jan 2024 13:19:15 +0000
-Message-ID: <284990.rc1471195605@nixpkgs.nixlore.dev>
-In-Reply-To: <284990.patch.b2c07d4a3487@nixpkgs.nixlore.dev>
-References: <284990@nixpkgs.nixlore.dev> <284990.patch.b2c07d4a3487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] signal-desktop: 6.44.0 -> 6.45.1, signal-desktop (aarch64): 6.42.0 -> 6.44.0
+Date: Tue, 30 Jan 2024 13:19:20 +0000
+Message-ID: <285000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284990#discussion_r1471195605
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285000
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/minizinc/ide.nix b/pkgs/development/tools/minizinc/ide.nix
-> @@ -1,26 +1,33 @@
-> -{ lib, mkDerivation, fetchFromGitHub, qtbase, qtwebengine, qtwebkit, qmake, minizinc }:
-> +{ lib, stdenv, fetchFromGitHub, qtbase, qmake, qtwebsockets, minizinc, makeWrapper, Cocoa }:
->  
-> -mkDerivation rec {
-> +let
-> +  executableLoc = if stdenv.isDarwin then "$out/bin/MiniZincIDE.app/Contents/MacOS/MiniZincIDE" else "$out/bin/MiniZincIDE";
+Bot-based backport to `release-23.11`, triggered by a label in #284059.
 
-```suggestion
-  executableLoc = if stdenv.isDarwin then "$out/Applications/MiniZincIDE.app/Contents/MacOS/MiniZincIDE" else "$out/bin/MiniZincIDE";
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285000
+base-commit: 2037ee5d01cf2e028c453a4c0545eb852260d977

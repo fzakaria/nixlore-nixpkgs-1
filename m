@@ -1,24 +1,15 @@
-From: "ImBearChild" <ImBearChild@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qt: Newly introduced QML import mechanism breaks KDE application
-Date: Tue, 30 Jan 2024 07:38:26 +0000
-Message-ID: <284912.c1916240269@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jan 2024 07:40:08 +0000
+Message-ID: <284912.c1916242320@nixpkgs.nixlore.dev>
 In-Reply-To: <284912@nixpkgs.nixlore.dev>
 References: <284912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284912#issuecomment-1916240269
-X-GitHub-Login: ImBearChild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284912#issuecomment-1916242320
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you post the values of `QML2_IMPORT_PATH` and `NIXPKGS_QT5_QML_IMPORT_PATH` in the environment you're running it from? Also, does this still happen if running with those variables unset?
-
-Here is my environment.
-```
-> echo $QML2_IMPORT_PATH
-/home/tux/.local/share/flatpak/exports/lib/qt-5.15.12/qml /home/tux/.local/share/flatpak/exports/lib/qt-6/qml /var/lib/flatpak/exports/lib/qt-5.15.12/qml /var/lib/flatpak/exports/lib/qt-6/qml /home/tux/.nix-profile/lib/qt-5.15.12/qml /home/tux/.nix-profile/lib/qt-6/qml /nix/profile/lib/qt-5.15.12/qml /nix/profile/lib/qt-6/qml /home/tux/.local/state/nix/profile/lib/qt-5.15.12/qml /home/tux/.local/state/nix/profile/lib/qt-6/qml /etc/profiles/per-user/tux/lib/qt-5.15.12/qml /etc/profiles/per-user/tux/lib/qt-6/qml /nix/var/nix/profiles/default/lib/qt-5.15.12/qml /nix/var/nix/profiles/default/lib/qt-6/qml /run/current-system/sw/lib/qt-5.15.12/qml /run/current-system/sw/lib/qt-6/qml
-> echo $NIXPKGS_QT5_QML_IMPORT_PATH
-/nix/store/vf2r9zn0ihpqi6lp28xmldc4k7d9ypb0-knewstuff-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/jgk0pv19g7yj65nnvy8y6bw74qbvk0sv-kirigami2-5.114.0/lib/qt-5.15.12/qml /nix/store/l9mnrc2vvk7jw16jfsdf471fnzhk3kpc-qtgraphicaleffects-5.15.12/lib/qt-5.15.12/qml /nix/store/rk0903b4k7d280659fayg70rdhk9ls1d-qtquickcontrols2-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/rcnjzrimzvpss7cfrrpmmhx5wvibsqzy-knotifications-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/7gzdz1rwp9vk7bwm3xy1b5k73nmy4sff-solid-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/a57p9ixwn0nr327safznipx0kabmg57v-sonnet-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/zmk6613nkxlp13cgm9yjv5wnwr2q5nk0-ki18n-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/svr0mlvdv3yfmyw0vi95c2n87a92y864-qtwayland-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/prd0pir18952hmffb3jxl3ga6y7yy1cr-qtquickcontrols-5.15.12/lib/qt-5.15.12/qml /nix/store/nzkswdwizy03q3nh1gsij7gxjif9zfl6-qtdeclarative-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/ng9i7ffd9r31w79c53j1mcg3vp0k7lqj-plasma-workspace-5.27.10/lib/qt-5.15.12/qml /nix/store/3irm4x0c6alpi8ypg1kn1awvb0r5hmki-qqc2-desktop-style-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/24rs8g1sc0r74cp0cyag3wrrf6zq9vqs-kuserfeedback-1.3.0/lib/qt-5.15.12/qml /nix/store/0x7wl17hn4iinzv2ls7qkxara6mya1nd-kpipewire-5.27.10/lib/qt-5.15.12/qml /nix/store/csvzlfkxrmvl3ikdm3yi3v6c9mhicy2w-kquickcharts-5.114.0/lib/qt-5.15.12/qml /nix/store/16pkvg8mwfhacl3y2vjzsqzizmksa10x-kholidays-5.114.0/lib/qt-5.15.12/qml /nix/store/460wwfkz2f0dn1ncifiwc6dbqrdgq46c-prison-5.114.0/lib/qt-5.15.12/qml /nix/store/gnmm5jdr0rb6ql7ahvnd6c1b0dqmm512-libksysguard-5.27.10-bin/lib/qt-5.15.12/qml /nix/store/2w3r9igflr940iyridqyk2kx5qpbmpj4-qtwebengine-5.15.16-bin/lib/qt-5.15.12/qml /nix/store/3hwxl2c9gni4abn4kml30ypbpn87kn99-qtwebchannel-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/j6gwmggjpc0w65kwzwxf3766n8q3vqn3-qtlocation-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/3ad9l8ildd3zmlq90vinyxcsh0jhg30l-kwin-5.27.10/lib/qt-5.15.12/qml /nix/store/zmj7368kq514qlvvmf5bbsx80ybbccv9-qtvirtualkeyboard-5.15.12/lib/qt-5.15.12/qml /nix/store/3hycqyz4xv9hps6ga7sn78az77fcwq74-qtsensors-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/i36cmvgv74282xmjli9cpsrisw7f2qd6-syntax-highlighting-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/9l9pg8zp0gy9i8pp4yspm21vq9665mk4-qtxmlpatterns-5.15.12/lib/qt-5.15.12/qml /nix/store/i7nmmfp5y5lbb58mvd3maqk6gpkf135w-krunner-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/724qygkpnb3f2gq58rgch8sirh0b36cc-plasma-framework-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/q8rvw32z1n48y3r2pgfzdfyfylgmyyv0-kpeople-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/vf2r9zn0ihpqi6lp28xmldc4k7d9ypb0-knewstuff-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/jgk0pv19g7yj65nnvy8y6bw74qbvk0sv-kirigami2-5.114.0/lib/qt-5.15.12/qml /nix/store/l9mnrc2vvk7jw16jfsdf471fnzhk3kpc-qtgraphicaleffects-5.15.12/lib/qt-5.15.12/qml /nix/store/rk0903b4k7d280659fayg70rdhk9ls1d-qtquickcontrols2-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/0j9s21dfdzhxm806rv6g90kv5163vjnw-kitemmodels-5.114.0/lib/qt-5.15.12/qml /nix/store/9cvm0m753c1xvl3z9lmhyvx6s1bsjv8c-kcmutils-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/d68swbzk4pkjq1rq5iicm24cs8xbd506-kdeclarative-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/x9767dxm6lqfqyjpgcfs9r4642nsm30p-kactivities-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/c24d5fxl7zmcf29zyfvbwsllz9mqzv3k-baloo-5.114.0/lib/qt-5.15.12/qml /nix/store/rcnjzrimzvpss7cfrrpmmhx5wvibsqzy-knotifications-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/7gzdz1rwp9vk7bwm3xy1b5k73nmy4sff-solid-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/a57p9ixwn0nr327safznipx0kabmg57v-sonnet-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/cgcw47irjz040b69lvy9vh5zbvfnn4cv-qtmultimedia-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/zmk6613nkxlp13cgm9yjv5wnwr2q5nk0-ki18n-5.114.0-bin/lib/qt-5.15.12/qml /nix/store/svr0mlvdv3yfmyw0vi95c2n87a92y864-qtwayland-5.15.12-bin/lib/qt-5.15.12/qml /nix/store/prd0pir18952hmffb3jxl3ga6y7yy1cr-qtquickcontrols-5.15.12/lib/qt-5.15.12/qml /nix/store/nzkswdwizy03q3nh1gsij7gxjif9zfl6-qtdeclarative-5.15.12-bin/lib/qt-5.15.12/qml
-```
-This still occurs when running with `env -uNIXPKGS_QT5_QML_IMPORT_PATH -uQML2_IMPORT_PATH`.
+Can you run it with `QT_LOGGING_RULES=qt.qml.import=true` and post the log?

@@ -1,19 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exportarr: 1.6.0 -> 1.6.1
-Date: Tue, 30 Jan 2024 19:46:30 +0000
-Message-ID: <284676.c1917771256@nixpkgs.nixlore.dev>
-In-Reply-To: <284676@nixpkgs.nixlore.dev>
-References: <284676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayr: 0.27.1 -> 0.27.3
+Date: Tue, 30 Jan 2024 19:51:21 +0000
+Message-ID: <284909.merged.1706644281@nixpkgs.nixlore.dev>
+In-Reply-To: <284909@nixpkgs.nixlore.dev>
+References: <284909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284676#issuecomment-1917771256
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284909
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz I now see, that the test is not working.
-
-Maybe you ping me next time and I fix it. But just removing the code, without even trying to fix it, is not a great idea.
-
-Maybe I will resubmit a PR and assign it to you. I hope that is fine.
+Merged into master as 4cb1fbf54af041ad0b69c365866321aa80fb6f27.

@@ -1,53 +1,51 @@
-From: "averagebit" <averagebit@users.noreply.github.com>
+From: "averagebit" <averagebit@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] meg: init at 0.3.0
-Date: Tue, 30 Jan 2024 01:33:19 +0000
-Message-ID: <284885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] meg: init at 0.3.0
+Date: Tue, 30 Jan 2024 01:33:20 +0000
+Message-ID: <284885.patch.e69cc136ec65@nixpkgs.nixlore.dev>
+In-Reply-To: <284885@nixpkgs.nixlore.dev>
+References: <284885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284885/commits/e69cc136ec65f34332f84cc7b8ebdfa4905508c1
 X-GitHub-Login: averagebit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fetch many paths for many hosts without flooding hosts
-
-See:
-https://github.com/tomnomnom/meg
-https://repology.org/project/meg/information
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Aleksana <alexander.huang.y@gmail.com>
 ---
+ pkgs/by-name/me/meg/package.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+ create mode 100644 pkgs/by-name/me/meg/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284885
-base-commit: f113a5403d136de4bfc05bf544c63ccc05ba0405
+diff --git a/pkgs/by-name/me/meg/package.nix b/pkgs/by-name/me/meg/package.nix
+new file mode 100644
+index 000000000000..bd059c65f730
+--- /dev/null
++++ b/pkgs/by-name/me/meg/package.nix
+@@ -0,0 +1,25 @@
++{ lib
++, fetchFromGitHub
++, buildGoModule
++}:
++buildGoModule rec {
++  pname = "meg";
++  version = "0.3.0";
++
++  vendorHash = "sha256-kQsGRmK7Qqz36whd6RI7Gecj40MM0o/fgRv7a+4yGZI=";
++
++  src = fetchFromGitHub {
++    owner = "tomnomnom";
++    repo = "meg";
++    rev = "v${version}";
++    hash = "sha256-uhfPNpvuuC9kBYUBCGE6X46TeZ5QxIcnDQ4HRrn2mT4=";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/tomnomnom/meg";
++    description = "Fetch many paths for many hosts without flooding hosts";
++    mainProgram = "meg";
++    maintainers = with maintainers; [ averagebit ];
++    license = licenses.mit;
++  };
++}

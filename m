@@ -1,50 +1,92 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] tests.nixpkgs-check-by-name: Syntactic `callPackage` detection and allow new package variants
-Date: Tue, 30 Jan 2024 20:48:05 +0000
-Message-ID: <285089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] tests.nixpkgs-check-by-name: LineIndex functionality, semantics, tests
+Date: Tue, 30 Jan 2024 20:48:06 +0000
+Message-ID: <285089.patch.ed892915b8a7@nixpkgs.nixlore.dev>
+In-Reply-To: <285089@nixpkgs.nixlore.dev>
+References: <285089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089/commits/ed892915b8a7cf156d49c07ac1ef36321981d722
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This fixes a false positive with the `pkgs/by-name` CI check, where it thinks that a new package defined using `callPackage` is introduced, but it's really just something that happens to use `callPackage` underneath.
-
-This caused the check to mistakenly fail for at least these PRs:
-- https://github.com/NixOS/nixpkgs/pull/256115
-- https://github.com/NixOS/nixpkgs/pull/278607
-- https://github.com/NixOS/nixpkgs/pull/282929
-- https://github.com/NixOS/nixpkgs/pull/284591
-- https://github.com/NixOS/nixpkgs/pull/284602
-- https://github.com/NixOS/nixpkgs/pull/286267
-- https://github.com/NixOS/nixpkgs/pull/285681
-
-The fix is very involved, because the new code parses the file where each attribute is defined (usually `all-packages.nix`) and syntactically checks whether its definition location is of the form `<attr> = callPackage <file> <arg>`.
-
-The nice thing about this is that this pretty much this code has to be written anyways in order to do the [automated migration](https://github.com/NixOS/nixpkgs/pull/211832).
-
-Furthermore, the last commit fixes another small problem that causes the check to fail for https://github.com/NixOS/nixpkgs/pull/284964, since the same code is touched for these fixes.
-
-Best reviewed commit-by-commit
-
-This work is sponsored by [Antithesis](https://antithesis.com/) and [Tweag](https://www.tweag.io/) :sparkles:
-
-## Things done
-
-- Added tests for the changed/added code
-- Added comments and documentation to the changed/added code
-
+- `fromlinecolumn` is added to be almost the reverse of `line`.
+  This is needed in the future to get from `builtins.unsafeGetAttrPos`
+  locations to the index for rnix
+- Previously the semantics for newline indices were not really defined,
+  now they are, and make more sense.
+- Now there's a unit test for these functions
 ---
+ pkgs/test/nixpkgs-check-by-name/src/utils.rs | 48 +++++++++++++++++++-
+ 1 file changed, 46 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285089
-base-commit: 18559625bceca9f7d3af88b05e237f25efa9b947
+diff --git a/pkgs/test/nixpkgs-check-by-name/src/utils.rs b/pkgs/test/nixpkgs-check-by-name/src/utils.rs
+index 7e0198dede42..9a5d12748918 100644
+--- a/pkgs/test/nixpkgs-check-by-name/src/utils.rs
++++ b/pkgs/test/nixpkgs-check-by-name/src/utils.rs
+@@ -35,12 +35,13 @@ impl LineIndex {
+         // the vec
+         for split in s.split_inclusive('\n') {
+             index += split.len();
+-            newlines.push(index);
++            newlines.push(index - 1);
+         }
+         LineIndex { newlines }
+     }
+ 
+-    /// Returns the line number for a string index
++    /// Returns the line number for a string index.
++    /// If the index points to a newline, returns the line number before the newline
+     pub fn line(&self, index: usize) -> usize {
+         match self.newlines.binary_search(&index) {
+             // +1 because lines are 1-indexed
+@@ -48,4 +49,47 @@ impl LineIndex {
+             Err(x) => x + 1,
+         }
+     }
++
++    /// Returns the string index for a line and column.
++    pub fn fromlinecolumn(&self, line: usize, column: usize) -> usize {
++        // If it's the 1th line, the column is the index
++        if line == 1 {
++            // But columns are 1-indexed
++            column - 1
++        } else {
++            // For the nth line, we add the index of the (n-1)st newline to the column,
++            // and remove one more from the index since arrays are 0-indexed.
++            // Then add the 1-indexed column to get not the newline index itself,
++            // but rather the index of the position on the next line
++            self.newlines[line - 2] + column
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn line_index() {
++        let line_index = LineIndex::new("a\nbc\n\ndef\n");
++
++        let pairs = [
++            (0, 1, 1),
++            (1, 1, 2),
++            (2, 2, 1),
++            (3, 2, 2),
++            (4, 2, 3),
++            (5, 3, 1),
++            (6, 4, 1),
++            (7, 4, 2),
++            (8, 4, 3),
++            (9, 4, 4),
++        ];
++
++        for (index, line, column) in pairs {
++            assert_eq!(line_index.line(index), line);
++            assert_eq!(line_index.fromlinecolumn(line, column), index);
++        }
++    }
+ }

@@ -1,23 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
-Date: Tue, 30 Jan 2024 11:54:51 +0000
-Message-ID: <280874.rc1471079875@nixpkgs.nixlore.dev>
-In-Reply-To: <280874.rc1470676474@nixpkgs.nixlore.dev>
-References: <280874@nixpkgs.nixlore.dev> <280874.rc1470676474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6Packages.qwlroots: init at 0.1.0
+Date: Tue, 30 Jan 2024 13:34:05 +0000
+Message-ID: <280569.c1916860780@nixpkgs.nixlore.dev>
+In-Reply-To: <280569@nixpkgs.nixlore.dev>
+References: <280569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874#discussion_r1471079875
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280569#issuecomment-1916860780
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/antu-icon-theme/default.nix b/pkgs/data/icons/antu-icon-theme/default.nix
-> @@ -0,0 +1,30 @@
-> +{ lib, stdenvNoCC, fetchFromGitLab, gtk3 }:
-> +
-> +stdenvNoCC.mkDerivation rec {
-> +  pname = "antu-icon-theme";
-> +  version = "ff16444b";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I believe guidelines were updated recently, and unstable without previous version tags should be prefixed with `0-` (i.e. `0-unstable-YYYY-MM-DD`): https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3360

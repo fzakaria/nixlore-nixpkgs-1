@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "herberteuler" <herberteuler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu: 8.2.0 -> 8.2.1
-Date: Tue, 30 Jan 2024 17:18:19 +0000
-Message-ID: <285002.c1917525738@nixpkgs.nixlore.dev>
-In-Reply-To: <285002@nixpkgs.nixlore.dev>
-References: <285002@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Tue, 30 Jan 2024 17:31:10 +0000
+Message-ID: <284736.c1917548653@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285002#issuecomment-1917525738
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1917548653
+X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's a known issue.  It's a timeout I think.
+My apologies. `dlopen` and `dlsym` are not system calls, so we are looking for something lower-level, e.g. `open`. On the other hand, certain logs may appear when you also capture the logs from subprocesses (`strace -f`).

@@ -1,22 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.hasPkgConfigModules: misc fixes
-Date: Tue, 30 Jan 2024 18:53:06 +0000
-Message-ID: <284652.rc1471786791@nixpkgs.nixlore.dev>
-In-Reply-To: <284652.rc1469281732@nixpkgs.nixlore.dev>
-References: <284652@nixpkgs.nixlore.dev> <284652.rc1469281732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] keycloak: 23.0.4 -> 23.0.5
+Date: Tue, 30 Jan 2024 18:53:30 +0000
+Message-ID: <285036.merged.1706640810@nixpkgs.nixlore.dev>
+In-Reply-To: <285036@nixpkgs.nixlore.dev>
+References: <285036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284652#discussion_r1471786791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285036
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/hasPkgConfigModules/tester.nix b/pkgs/build-support/testers/hasPkgConfigModules/tester.nix
-> @@ -30,18 +30,19 @@ runCommand testName {
->          }
->          package.meta;
->    } ''
-> +    touch "$out"
-
-Do we really need the warnings?
+Merged into release-23.11 as 052da229779411d93b7be6e3c3fb9348292b78ca.

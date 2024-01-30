@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/db-rest: init
-Date: Tue, 30 Jan 2024 18:46:12 +0000
-Message-ID: <268133.r1852066806@nixpkgs.nixlore.dev>
-In-Reply-To: <268133@nixpkgs.nixlore.dev>
-References: <268133@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking Issue] systemd v255
+Date: Tue, 30 Jan 2024 22:30:42 +0000
+Message-ID: <268521.c1918013783@nixpkgs.nixlore.dev>
+In-Reply-To: <268521@nixpkgs.nixlore.dev>
+References: <268521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268133#pullrequestreview-1852066806
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268521#issuecomment-1918013783
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a few comments
+I think it would be nice, but it may or may not need some special support from nixos; I'm not sure what all is involved here

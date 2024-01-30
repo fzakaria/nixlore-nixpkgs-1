@@ -1,19 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Boot failure after 0dfe2e9
-Date: Tue, 30 Jan 2024 21:18:05 +0000
-Message-ID: <284403.c1917910674@nixpkgs.nixlore.dev>
-In-Reply-To: <284403@nixpkgs.nixlore.dev>
-References: <284403@nixpkgs.nixlore.dev>
+Subject: Re: acpid's ac-power handler not executing scripts/commands on changes to the charging state
+Date: Tue, 30 Jan 2024 21:34:22 +0000
+Message-ID: <284168.c1917932709@nixpkgs.nixlore.dev>
+In-Reply-To: <284168@nixpkgs.nixlore.dev>
+References: <284168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284403#issuecomment-1917910674
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284168#issuecomment-1917932709
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, the kernel RIP was actually a bug that was exposed by the missing firmware:
-
-https://lists.freedesktop.org/archives/amd-gfx/2024-January/103874.html
-
-It should have just failed to load, but not crashed.
+This was broken by: [acpid: Disable network access ](https://github.com/NixOS/nixpkgs/commit/fb8b20d90e69d93b6886a4cb80039ca185b73b89) @rht 
+https://github.com/NixOS/nixpkgs/pull/281529

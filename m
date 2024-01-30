@@ -1,28 +1,48 @@
-From: "minikN" <minikN@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot load `amdgpu` after updating flake
-Date: Tue, 30 Jan 2024 22:00:34 +0000
-Message-ID: <285092.c1917967430@nixpkgs.nixlore.dev>
-In-Reply-To: <285092@nixpkgs.nixlore.dev>
-References: <285092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bandwhich: add shell completions and man page, add `meta.changelog`
+Date: Tue, 30 Jan 2024 22:11:37 +0000
+Message-ID: <285103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285092#issuecomment-1917967430
-X-GitHub-Login: minikN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285103
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @minikN Sorry! ad-blocker was too aggressive :)
-> 
-> Yeah, that's definitely the same issue.
-> 
-> > Not sure why it needs to be present in nixos-unstable if I have nixpkgs-unstable as an input and it's present there.
-> 
-> I'm not sure what you mean by this. Your system seems to be using nixos-unstable. I don't see a reference to nixpkgs-unstable in there.
+## Description of changes
 
-Sorry, just realized that I'm indeed using `nixos-unstable`. I just read up on it on the wiki:
+Pre v0.22.0, shell completions and the man page were static and heavily outdated.
 
-> For [Nix](https://nixos.wiki/wiki/Nix) users, nixpkgs-unstable is the bleeding-edge, where packages pass only basic build tests and are upgraded continuously.
-For [NixOS](https://nixos.wiki/wiki/NixOS) users, nixos-unstable is the bleeding-edge, where packages pass build tests and integration tests on a VM, and are tested from the perspective of being an operative system (this means things like the X server, KDE, various servers, and lower level details like installing bootloaders and runnning the nixos installation steps are also tested).
+v0.22.0 then removed those entirely.
 
-This means because I'm running NixOS and not just nix, I need to wait until that PR get's to `nixos-unstable`, is that correct?
+v0.22.2 then re-added shell completions and the man page, but this time natively generated on build time (assuming $BANDWHICH_GEN_DIR is set).
+
+Technically, shell completions for PowerShell and Elvish are generated as well, but we don't install those, since our installShellCompletions does not support those shells.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285103
+base-commit: 241fca1ecee7a023be5aa1ee77c1df11319cd49d

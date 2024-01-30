@@ -1,62 +1,34 @@
 From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] nixos/keepalived: enable reload
-Date: Tue, 30 Jan 2024 15:20:54 +0000
-Message-ID: <285017.patch.3f1aa4fdc646@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] keepalived: test failover
+Date: Tue, 30 Jan 2024 15:20:55 +0000
+Message-ID: <285017.patch.f91f1ea61b7f@nixpkgs.nixlore.dev>
 In-Reply-To: <285017@nixpkgs.nixlore.dev>
 References: <285017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285017/commits/3f1aa4fdc64693b7cdefdeb754094c872866d86d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285017/commits/f91f1ea61b7f73d19dd70e12648dccc5a14647ee
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/keepalived/default.nix         | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ nixos/tests/keepalived.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-index 599dfd52e271..63a9d276be8b 100644
---- a/nixos/modules/services/networking/keepalived/default.nix
-+++ b/nixos/modules/services/networking/keepalived/default.nix
-@@ -318,27 +318,32 @@ in
-     };
- 
-     systemd.services.keepalived = let
--      finalConfigFile = if cfg.secretFile == null then keepalivedConf else "/run/keepalived/keepalived.conf";
-+      finalConfigFile = "/run/keepalived/keepalived.conf";
-+      populateSecrets =  ''
-+        umask 077
-+        ${pkgs.envsubst}/bin/envsubst -i "${keepalivedConf}" > ${finalConfigFile}
-+      '';
-     in {
-       description = "Keepalive Daemon (LVS and VRRP)";
-       after = [ "network.target" "network-online.target" "syslog.target" ];
-       wants = [ "network-online.target" ];
-+      reloadIfChanged = true;
-+      restartTriggers = [ pkgs.keepalived cfg.snmp.enable ];
-       serviceConfig = {
-         Type = "forking";
-         PIDFile = pidFile;
-         KillMode = "process";
-         RuntimeDirectory = "keepalived";
-         EnvironmentFile = lib.optional (cfg.secretFile != null) cfg.secretFile;
--        ExecStartPre = lib.optional (cfg.secretFile != null)
--        (pkgs.writeShellScript "keepalived-pre-start" ''
--          umask 077
--          ${pkgs.envsubst}/bin/envsubst -i "${keepalivedConf}" > ${finalConfigFile}
--        '');
-+        ExecStartPre = pkgs.writeShellScript "keepalived-pre-start" populateSecrets;
-         ExecStart = "${pkgs.keepalived}/sbin/keepalived"
-           + " -f ${finalConfigFile}"
-           + " -p ${pidFile}"
-           + optionalString cfg.snmp.enable " --snmp";
--        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+        ExecReload = pkgs.writeShellScript "keepalived-reload" ''
-+          ${populateSecrets}
-+          ${pkgs.coreutils}/bin/kill -HUP $MAINPID
-+        '';
-         Restart = "always";
-         RestartSec = "1s";
-       };
+diff --git a/nixos/tests/keepalived.nix b/nixos/tests/keepalived.nix
+index ce291514591f..36751038d1c5 100644
+--- a/nixos/tests/keepalived.nix
++++ b/nixos/tests/keepalived.nix
+@@ -39,5 +39,11 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
+     node2.wait_until_succeeds("ip addr show dev eth1 | grep -q 192.168.1.200")
+     node1.fail("ip addr show dev eth1 | grep -q 192.168.1.200")
+     node1.succeed("ping -c1 192.168.1.200")
++
++    with subtest("failover"):
++      node2.block()
++      node1.wait_until_succeeds("ip addr show dev eth1 | grep -q 192.168.1.200")
++      node2.unblock()
++      node1.wait_until_fails("ip addr show dev eth1 | grep -q 192.168.1.200")
+   '';
+ })

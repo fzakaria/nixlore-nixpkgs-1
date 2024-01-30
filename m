@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faas-cli: 0.16.22 -> 0.16.23
-Date: Tue, 30 Jan 2024 01:14:16 +0000
-Message-ID: <284883.patch.aac575320dac@nixpkgs.nixlore.dev>
-In-Reply-To: <284883@nixpkgs.nixlore.dev>
-References: <284883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.robotframework-databaselibrary: add missing dependency
+Date: Tue, 30 Jan 2024 01:22:40 +0000
+Message-ID: <284854.c1915886305@nixpkgs.nixlore.dev>
+In-Reply-To: <284854@nixpkgs.nixlore.dev>
+References: <284854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284883/commits/aac575320dacfac0bd0779d2d7a082df9495dd60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284854#issuecomment-1915886305
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/faas-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 284854` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-index e96315197a03..9eaadd43cedb 100644
---- a/pkgs/development/tools/faas-cli/default.nix
-+++ b/pkgs/development/tools/faas-cli/default.nix
-@@ -18,13 +18,13 @@ let
- in
- buildGoModule rec {
-   pname = "faas-cli";
--  version = "0.16.22";
-+  version = "0.16.23";
- 
-   src = fetchFromGitHub {
-     owner = "openfaas";
-     repo = "faas-cli";
-     rev = version;
--    sha256 = "sha256-m9pdP+ADNPWzrs4VPcdwE7I3aiaBtSb3i1qpFxMIdM4=";
-+    sha256 = "sha256-QbMwokFHaISvsNuHy/Do90bvXtwaJmie/hDLybuy2qk=";
-   };
- 
-   vendorHash = null;
+  4 packages marked as broken and skipped:
+
+- python312Packages.robotframework-databaselibrary
+- python312Packages.robotframework-databaselibrary.dist
+- python312Packages.robotframework-excellib
+- python312Packages.robotframework-excellib.dist
+
+  4 packages built:
+
+- python311Packages.robotframework-databaselibrary
+- python311Packages.robotframework-databaselibrary.dist
+- python311Packages.robotframework-excellib
+- python311Packages.robotframework-excellib.dist

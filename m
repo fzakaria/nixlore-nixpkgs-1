@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
-Date: Tue, 30 Jan 2024 12:29:57 +0000
-Message-ID: <282358.c1916741838@nixpkgs.nixlore.dev>
-In-Reply-To: <282358@nixpkgs.nixlore.dev>
-References: <282358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] md4c: 0.4.8 -> 0.5.1
+Date: Tue, 30 Jan 2024 12:53:24 +0000
+Message-ID: <282159.c1916782657@nixpkgs.nixlore.dev>
+In-Reply-To: <282159@nixpkgs.nixlore.dev>
+References: <282159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#issuecomment-1916741838
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282159#issuecomment-1916782657
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe, we can put the tests of `pydantic-settings` in its `passthru.tests` so that it breaks the dependency chain?
-
-Sounds good, anyway this PR should target staging.
+@ofborg build qt6.qtwebengine

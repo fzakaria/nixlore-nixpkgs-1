@@ -1,74 +1,31 @@
 From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/systemd-boot: Test SMM support
-Date: Tue, 30 Jan 2024 06:01:13 +0000
-Message-ID: <284925.patch.e4bfdfe75a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fixup
+Date: Tue, 30 Jan 2024 06:01:14 +0000
+Message-ID: <284925.patch.334a48a9f9b9@nixpkgs.nixlore.dev>
 In-Reply-To: <284925@nixpkgs.nixlore.dev>
 References: <284925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284925/commits/e4bfdfe75a8ec949c7f9c462681908dcb0b18a16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284925/commits/334a48a9f9b9d96191d59def672afb32b478d112
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/systemd-boot.nix | 45 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
+ pkgs/applications/virtualization/OVMF/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
-index c0b37a230df0..7de42a3a21c9 100644
---- a/nixos/tests/systemd-boot.nix
-+++ b/nixos/tests/systemd-boot.nix
-@@ -111,6 +111,51 @@ in
-     '';
-   };
- 
-+  smm = makeTest {
-+    name = "systemd-boot";
-+    meta.maintainers = with pkgs.lib.maintainers; [ raitobezarius baloo ];
-+
-+    nodes.machine = { pkgs, lib, ... }: {
-+      imports = [ common ];
-+      specialisation.something.configuration = {
-+        environment.etc."something".text = "foobar";
-+      };
-+
-+      virtualisation.efi.systemManagementModeEnforcement = true;
-+    };
-+
-+    testScript = ''
-+      machine.start(allow_reboot = True)
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.succeed("test -e /boot/loader/entries/nixos-generation-1.conf")
-+
-+      # Ensure we actually booted using systemd-boot
-+      # Magic number is the vendor UUID used by systemd-boot.
-+      machine.succeed(
-+          "test -e /sys/firmware/efi/efivars/LoaderEntrySelected-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"
-+      )
-+
-+      machine.succeed("test ! -e /etc/something")
-+      machine.succeed("bootctl set-oneshot nixos-generation-1-specialisation-something.conf")
-+
-+      # Give a second for systemd to set it all up
-+      import time
-+      time.sleep(1)
-+
-+      # Systemd asked systemd-boot to boot in the specialisation next boot
-+      machine.succeed("test -e /sys/firmware/efi/efivars/LoaderEntryOneShot-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
-+
-+      machine.reboot()
-+      machine.wait_for_unit("multi-user.target")
-+
-+      machine.succeed("grep foobar /etc/something")
-+
-+      # This was a one-shot boot
-+      machine.succeed("test ! -e /sys/firmware/efi/efivars/LoaderEntryOneShot-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f")
-+    '';
-+  };
-+
-   memtest86 = makeTest {
-     name = "systemd-boot-memtest86";
-     meta.maintainers = with pkgs.lib.maintainers; [ Enzime julienmalka ];
+diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
+index ec197b679db9..20f45b3bd77f 100644
+--- a/pkgs/applications/virtualization/OVMF/default.nix
++++ b/pkgs/applications/virtualization/OVMF/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, nixosTests, lib, edk2, util-linux, nasm, acpica-tools, llvmPackages
+ , csmSupport ? false, seabios
+ , fdSize2MB ? csmSupport
+-, fdSize4MB ? false
++, fdSize4MB ? secureBoot
+ , secureBoot ? false
+ , httpSupport ? false
+ , tpmSupport ? false

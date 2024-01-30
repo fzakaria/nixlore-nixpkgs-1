@@ -1,32 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/34] cudaPackages: enable cross-compilation (take two)
-Date: Tue, 30 Jan 2024 18:40:52 +0000
-Message-ID: <279952.c1917668694@nixpkgs.nixlore.dev>
-In-Reply-To: <279952@nixpkgs.nixlore.dev>
-References: <279952@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
+Date: Tue, 30 Jan 2024 20:55:49 +0000
+Message-ID: <279638.c1917878190@nixpkgs.nixlore.dev>
+In-Reply-To: <279638@nixpkgs.nixlore.dev>
+References: <279638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279952#issuecomment-1917668694
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638#issuecomment-1917878190
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh joy, looks like `cc-wrapper` (by way of `stdenvAdapters.useLibsFrom`) might not be creating some symlinks we need.
-
-
-```console
-[connorbaker@nixos-desktop:~/nixpkgs]$ ls "$(nix eval --raw --impure .#pkgsCross.aarch64-multiplatform.gcc12Stdenv.cc.out.outPath)/bin"
-warning: Git tree '/home/connorbaker/nixpkgs' is dirty
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
-aarch64-unknown-linux-gnu-addr2line  aarch64-unknown-linux-gnu-c++filt  aarch64-unknown-linux-gnu-gcc      aarch64-unknown-linux-gnu-nm       aarch64-unknown-linux-gnu-size
-aarch64-unknown-linux-gnu-ar         aarch64-unknown-linux-gnu-cpp      aarch64-unknown-linux-gnu-gprof    aarch64-unknown-linux-gnu-objcopy  aarch64-unknown-linux-gnu-strings
-aarch64-unknown-linux-gnu-as         aarch64-unknown-linux-gnu-dwp      aarch64-unknown-linux-gnu-ld       aarch64-unknown-linux-gnu-objdump  aarch64-unknown-linux-gnu-strip
-aarch64-unknown-linux-gnu-c++        aarch64-unknown-linux-gnu-elfedit  aarch64-unknown-linux-gnu-ld.bfd   aarch64-unknown-linux-gnu-ranlib
-aarch64-unknown-linux-gnu-cc         aarch64-unknown-linux-gnu-g++      aarch64-unknown-linux-gnu-ld.gold  aarch64-unknown-linux-gnu-readelf
-
-[connorbaker@nixos-desktop:~/nixpkgs]$ ls "$(nix eval --raw --impure .#pkgsCross.aarch64-multiplatform.cudaPackages.backendStdenv.cc.out.outPath)/bin"
-warning: Git tree '/home/connorbaker/nixpkgs' is dirty
-warning: Nix search path entry '/nix/var/nix/profiles/per-user/root/channels' does not exist, ignoring
-addr2line  ar  as  c++filt  dwp  elfedit  gprof  ld  ld.bfd  ld.gold  nm  objcopy  objdump  ranlib  readelf  size  strings  strip
-```
+Any news on this @piegamesde? Thanks so much!

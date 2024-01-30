@@ -1,35 +1,84 @@
 From: =?utf-8?q?Bj=C3=B6rn_Eyselein?= <bjoern.eyselein@uni-wuerzburg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer: add b-eyselein
-Date: Tue, 30 Jan 2024 12:53:48 +0000
-Message-ID: <284996.patch.beff827f7921@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ondsel: init at 204.1.0
+Date: Tue, 30 Jan 2024 12:53:49 +0000
+Message-ID: <284996.patch.23d9bb208d8e@nixpkgs.nixlore.dev>
 In-Reply-To: <284996@nixpkgs.nixlore.dev>
 References: <284996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996/commits/beff827f79210c6616c7c3fb3538372c169daea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996/commits/23d9bb208d8ee19c79caae05bce866ae74def649
 X-GitHub-Login: b-eyselein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Apply suggestions from code review
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f1c8a4fc74de..2b06201676b2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -2460,6 +2460,12 @@
-     githubId = 9730330;
-     name = "Benoit de Chezelles";
-   };
-+  b-eyselein = {
-+    email = "b.eyselein@gmail.com";
-+    github = "b-eyselein";
-+    githubId = 7056902;
-+    name = "Björn Eyselein";
+Co-authored-by: h7x4 <h7x4@nani.wtf>
+
+prepare for other envs, mark as broken on darwin & arm linux
+
+fix rebase errors
+
+ondsel: init at 204.1.0
+---
+ pkgs/by-name/on/ondsel/package.nix | 50 ++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/on/ondsel/package.nix
+
+diff --git a/pkgs/by-name/on/ondsel/package.nix b/pkgs/by-name/on/ondsel/package.nix
+new file mode 100644
+index 000000000000..229d32944299
+--- /dev/null
++++ b/pkgs/by-name/on/ondsel/package.nix
+@@ -0,0 +1,50 @@
++{ appimageTools, lib, stdenv, fetchurl }:
++
++let
++  pname = "ondsel";
++  version = "2024.1.0";
++  patch = "35694";
++
++  inherit (stdenv.hostPlatform) system;
++  throwSystem = throw "Unsupported system: ${system}";
++
++  suffix = {
++    x86_64-linux = "Linux-x86_64.AppImage";
++    # aarch64-linux = "Linux-aarch64.AppImage";
++    # x86_64-darwin = "macOS-intel-x86_64.dmg";
++    # aarch64-darwin = "macOS-apple-silicon-arm64.dmg";
++  }.${system} or throwSystem;
++
++  src = fetchurl {
++    url = "https://github.com/Ondsel-Development/FreeCAD/releases/download/${version}/Ondsel_ES_${version}.${patch}-${suffix}";
++    sha256 = {
++      x86_64-linux = "sha256-UNltd0fF2MvVbmANcEaqgEBsrerxqnGCHZXMLGp6OKw=";
++    }.${system} or throwSystem;
 +  };
-   bezmuth = {
-     email = "benkel97@protonmail.com";
-     name = "Ben Kelly";
++
++  meta = with lib; {
++    description = "An engineering suite with an open-source heart (Solo version)";
++    homepage = "https://www.ondsel.com";
++    license = licenses.lgpl2Plus;
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++    maintainers = with maintainers; [ b-eyselein ];
++    mainProgram = "ondsel";
++    broken = stdenv.isDarwin || (stdenv.isLinux && stdenv.isAarch64);
++  };
++
++
++in
++appimageTools.wrapType2 rec {
++  inherit pname version src meta;
++
++  extraInstallCommands =
++    let contents = appimageTools.extractType2 { inherit pname version src; };
++    in ''
++      mv $out/bin/ondsel-${version} $out/bin/ondsel
++      install -m 444 -D ${contents}/com.ondsel.ES.desktop $out/share/applications/ondsel.desktop
++      substituteInPlace $out/share/applications/ondsel.desktop \
++        --replace-fail 'Exec=AppRun' 'Exec=ondsel'
++      cp -r ${contents}/usr/share/icons $out/share
++    '';
++}
++

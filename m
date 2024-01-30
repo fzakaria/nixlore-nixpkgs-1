@@ -1,17 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: update extraConfig to settings in service docs.
-Date: Tue, 30 Jan 2024 10:48:21 +0000
-Message-ID: <284980.r1850865481@nixpkgs.nixlore.dev>
-In-Reply-To: <284980@nixpkgs.nixlore.dev>
-References: <284980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sirius: 7.4.3 -> 7.5.2
+Date: Tue, 30 Jan 2024 10:48:33 +0000
+Message-ID: <284975.rc1470998110@nixpkgs.nixlore.dev>
+In-Reply-To: <284975.rc1470988094@nixpkgs.nixlore.dev>
+References: <284975@nixpkgs.nixlore.dev> <284975.rc1470988094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284980#pullrequestreview-1850865481
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284975#discussion_r1470998110
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/si/sirius/package.nix b/pkgs/by-name/si/sirius/package.nix
+> @@ -37,20 +38,15 @@ assert builtins.elem gpuBackend [ "none" "cuda" "rocm" ];
+> [...]
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-s4rO+dePvtvn41wxCvbqgQGrEckWmfng7sPX2M8OPB0=";
+> +    hash = "sha256-DYie6ufgZNqg7ohlIed3Bo+sqLKHOxWXTwAkea2guLk=";
+>    };
+>  
+> -  postPatch = ''
+> -    substituteInPlace src/gpu/acc_blas_api.hpp \
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Yes, but for now the requirement to patch this is gone at all in this release, so no need for either anymore. :)

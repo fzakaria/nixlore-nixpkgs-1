@@ -1,15 +1,31 @@
-From: "MordragT" <MordragT@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comfyui: init
-Date: Tue, 30 Jan 2024 16:57:21 +0000
-Message-ID: <268378.c1917485923@nixpkgs.nixlore.dev>
-In-Reply-To: <268378@nixpkgs.nixlore.dev>
-References: <268378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/db-rest: init
+Date: Tue, 30 Jan 2024 18:31:40 +0000
+Message-ID: <268133.rc1471756966@nixpkgs.nixlore.dev>
+In-Reply-To: <268133.patch.8785ef0a2d4d@nixpkgs.nixlore.dev>
+References: <268133@nixpkgs.nixlore.dev> <268133.patch.8785ef0a2d4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#issuecomment-1917485923
-X-GitHub-Login: MordragT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268133#discussion_r1471756966
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nonetrix I believe comfyui is using the intel extension for pytorch for the intel arc implementation. I tried to make that work on Nixos in the past but it required some libraries not currently packaged in nixos e.g. dpcpp for sycl. I've tried to package that (dpcpp) but its pretty hard to package a llvm compiler.. at least for me. Maybe one can also reuse some existing binary packages from python or intel but nevertheless this is probably? out of scope for this PR
+> diff --git a/nixos/modules/services/misc/db-rest.nix b/nixos/modules/services/misc/db-rest.nix
+> @@ -0,0 +1,187 @@
+> [...]
+> +      package = mkPackageOption pkgs "db-rest" { };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    assertions = [
+> +      {
+> +        assertion = !(cfg.redis.createLocally && (cfg.redis.host != null || cfg.redis.port != null));
+
+Maybe something like this would be more accurate?
+
+```suggestion
+        assertion = (cfg.redis.enable && !cfg.redis.createLocally) -> (cfg.redis.host != null && cfg.redis.port != null);
+```

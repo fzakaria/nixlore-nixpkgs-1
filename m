@@ -1,54 +1,51 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] db-rest: 6.0.3 -> 6.0.4
-Date: Tue, 30 Jan 2024 20:40:40 +0000
-Message-ID: <285087.patch.ca7dc5197c71@nixpkgs.nixlore.dev>
-In-Reply-To: <285087@nixpkgs.nixlore.dev>
-References: <285087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pygitguardian: 1.13.0 -> 1.13.0
+Date: Tue, 30 Jan 2024 20:46:58 +0000
+Message-ID: <285088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285087/commits/ca7dc5197c71f97dc7d86a2de58c7575354deea2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285088
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e426c6dc6a2a1a0661d75b02ef005dbc6da24aa2)
----
- pkgs/servers/db-rest/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+Diff: https://github.com/GitGuardian/py-gitguardian/compare/refs/tags/v1.13.0...v1.13.0
 
-diff --git a/pkgs/servers/db-rest/default.nix b/pkgs/servers/db-rest/default.nix
-index 8eab440e523b..8594dccbbd00 100644
---- a/pkgs/servers/db-rest/default.nix
-+++ b/pkgs/servers/db-rest/default.nix
-@@ -7,7 +7,7 @@
- }:
- buildNpmPackage rec {
-   pname = "db-rest";
--  version = "6.0.3";
-+  version = "6.0.4";
- 
-   nodejs = nodejs_18;
- 
-@@ -15,19 +15,10 @@ buildNpmPackage rec {
-     owner = "derhuerst";
-     repo = pname;
-     rev = version;
--    hash = "sha256-kHT8/8ivqcP6YRBvkZ4jpJ/xBMM1PddLgV1Z/MFmSTM=";
-+    hash = "sha256-guiAtPOvU/yqspq+G+mTSIFqBp6Kl0JZBPfjPC+ZM1g=";
-   };
- 
--  patches = [
--    # add files and bin property to package.json
--    # keep until https://github.com/derhuerst/db-rest/pull/37 is merged and released
--    (fetchpatch {
--      url = "https://github.com/derhuerst/db-rest/commit/7d2c8bebdd5e8152b181748e3c36683ecf9e71c9.patch";
--      hash = "sha256-KyNcvSJLQrX8BO/4814wefeeC+s0pvM2ng44q6diU24=";
--    })
--  ];
--
--  npmDepsHash = "sha256-d/Qs194TU4ooy6GsBsZhrf5H1iPCUnlieBgtuqfAtkQ=";
-+  npmDepsHash = "sha256-lJT344HpHJFN3QO6kVAj1NhRFTwS+EVkR0ePbtIguFo=";
- 
-   preConfigure = ''
-     patchShebangs ./build/index.js
+Changelog: https://github.com/GitGuardian/py-gitguardian/blob/1.13.0/CHANGELOG.md
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285088
+base-commit: d8ce85a045c4d139b62f11df03dabd983d4386c3

@@ -1,18 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: rename from du-dust
-Date: Tue, 30 Jan 2024 00:11:54 +0000
-Message-ID: <282233.c1915806346@nixpkgs.nixlore.dev>
-In-Reply-To: <282233@nixpkgs.nixlore.dev>
-References: <282233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Tue, 30 Jan 2024 00:25:09 +0000
+Message-ID: <282148.rc1470409350@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282233#issuecomment-1915806346
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1470409350
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit of digging as to why it can be renamed now:
-- 2018 April: The `dust` attribute was already taken by https://github.com/pixie-lang/dust: https://github.com/NixOS/nixpkgs/pull/39123
-- 2022 May: The previous `dust` gets removed and turned into an alias: https://github.com/NixOS/nixpkgs/pull/169664
-- 2023 October: The aliases added before 2023 get cleaned up: https://github.com/NixOS/nixpkgs/pull/258462, making the `dust` attribute up for grabs :)
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+> @@ -1,89 +1,73 @@
+> [...]
+> -  configurePhase = ''
+> -    runHook preConfigure
+> +  inherit bazel;
+>  
+> -    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
+> -    cd src && python build_mozc.py gyp --gypdir=${python3Packages.gyp}/bin --server_dir=$out/lib/mozc
+> +  fetchAttrs = {
+> +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
+
+yeah, you are right, allowedReferences and disallowedReferences doesn't work, my guess is because when nix does scanning, its already a tarball

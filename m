@@ -1,33 +1,19 @@
-From: "Harsh Shandilya" <me@msfjarvis.dev>
+From: "johannwagner" <johannwagner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.latest: 2023.3.1.5 -> 2023.3.1.7
-Date: Tue, 30 Jan 2024 10:39:11 +0000
-Message-ID: <284983.patch.e770f7fe70a8@nixpkgs.nixlore.dev>
-In-Reply-To: <284983@nixpkgs.nixlore.dev>
-References: <284983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/strongswan-swanctl: add includes option for secrets
+Date: Tue, 30 Jan 2024 10:40:12 +0000
+Message-ID: <284742.r1850848249@nixpkgs.nixlore.dev>
+In-Reply-To: <284742@nixpkgs.nixlore.dev>
+References: <284742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284983/commits/e770f7fe70a870436f4fffc41654f20ae162bd4c
-X-GitHub-Login: msfjarvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284742#pullrequestreview-1850848249
+X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 15db790b6a1f..5a0ec24a3808 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -18,8 +18,8 @@ let
-     sha256Hash = "sha256-cFEPgFAKkFx0d7PC4fTElTQVrBZMQs0RL3wR+hqTh2I=";
-   };
-   latestVersion = {
--    version = "2023.3.1.5"; # "Android Studio Jellyfish | 2023.3.1 Canary 5"
--    sha256Hash = "sha256-cxlACtSpDBoM5KHAWCEvqPbuKnvH7aDzOo3P+Folgqk=";
-+    version = "2023.3.1.7"; # "Android Studio Jellyfish | 2023.3.1 Canary 7"
-+    sha256Hash = "sha256-PnhqSKgxs0XQ5cm/PB11Oms2p1aAibXKe52QC+8lX8c=";
-   };
- in {
-   # Attributes are named by their corresponding release channels
+We need to include the `includes` into the restart triggers, otherwise updated secrets are not applied.
+
+Edit: We discussed this and this is a limitation of our used secrets module. We need to solve this problem in the secrets module.

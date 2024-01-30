@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deepin: move distribution.info back to deepin-desktop-base
-Date: Tue, 30 Jan 2024 13:50:13 +0000
-Message-ID: <280549.merged.1706622613@nixpkgs.nixlore.dev>
-In-Reply-To: <280549@nixpkgs.nixlore.dev>
-References: <280549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint.plugins.printtimegenius: 2.2.8 -> 2.3.1
+Date: Tue, 30 Jan 2024 18:22:03 +0000
+Message-ID: <280164.c1917636287@nixpkgs.nixlore.dev>
+In-Reply-To: <280164@nixpkgs.nixlore.dev>
+References: <280164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280549
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280164#issuecomment-1917636287
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5116ea824d4b303de700c8f392f9698b7b7eac9d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3362

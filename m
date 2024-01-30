@@ -1,62 +1,95 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python311Packages.insteon-frontend-home-assistant: 0.3.5-1 -> 0.5.0
-Date: Tue, 30 Jan 2024 23:56:30 +0000
-Message-ID: <285124.patch.f4e83ac38d76@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] home-assistant: 2024.1.5 -> 2024.1.6
+Date: Tue, 30 Jan 2024 23:56:31 +0000
+Message-ID: <285124.patch.d202100e9350@nixpkgs.nixlore.dev>
 In-Reply-To: <285124@nixpkgs.nixlore.dev>
 References: <285124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285124/commits/f4e83ac38d76dbf3a1eccdff0efe2efc794b14d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285124/commits/d202100e935059bd929beaf210ca5c0cce248522
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pyinsteon/insteon-panel/releases/tag/0.4.0
-           https://github.com/pyinsteon/insteon-panel/releases/tag/0.5.0
+https://github.com/home-assistant/core/releases/tag/2024.1.6
 ---
- .../default.nix                               | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+ .../home-assistant/component-packages.nix     |  3 ++-
+ pkgs/servers/home-assistant/default.nix       | 24 ++++++++++++++++---
+ 2 files changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-index 2a6e9f0556a9..7c8536e1466a 100644
---- a/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-+++ b/pkgs/development/python-modules/insteon-frontend-home-assistant/default.nix
-@@ -4,33 +4,22 @@
- , fetchPypi
- , pythonOlder
- , setuptools
--, wheel
- }:
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index a00b6523d995..4c663a1ad9f8 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "insteon-frontend-home-assistant";
--  version = "0.3.5-1";
--  format = "pyproject";
-+  version = "0.5.0";
-+  pyproject = true;
+ {
+-  version = "2024.1.5";
++  version = "2024.1.6";
+   components = {
+     "3_day_blinds" = ps: with ps; [
+     ];
+@@ -1676,6 +1676,7 @@
+       aiohttp-zlib-ng
+       fnv-hash-fast
+       gcal-sync
++      ical
+       oauth2client
+       psutil-home-assistant
+       sqlalchemy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 17e142b6ab43..9585fa8c600b 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -46,6 +46,24 @@ let
+         ];
+       });
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
++      aiohttp = super.aiohttp.overridePythonAttrs (old: rec {
++        version = "3.9.3";
++        src = fetchFromGitHub {
++          owner = "aio-libs";
++          repo = "aiohttp";
++          rev = "refs/tags/v${version}";
++          hash = "sha256-dEeMHruFJ1o0J6VUJcpUk7LhEC8sV8hUKXoKcd618lE=";
++        };
++        nativeCheckInputs = with self; [
++          freezegun
++          gunicorn
++          pytest-mock
++          pytestCheckHook
++          python-on-whales
++          re-assert
++        ];
++      });
++
+       aionotion = super.aionotion.overridePythonAttrs (oldAttrs: rec {
+         version = "2023.05.5";
+         src = fetchFromGitHub {
+@@ -448,7 +466,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-R+P4pgKbLvf0mwpSDoujCvlJe/yS+nvSJ7ewLVOOg/0=";
-+    hash = "sha256-NZwnx8tlXnsVCk4nvNjOg3cjSr2CnjqWcZG7xFTC2wA=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2024.1.5";
++  hassVersion = "2024.1.6";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -466,13 +484,13 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-6HPHoUpS2WXbYx7Tbqp9LLo25DyNzNd/THpSo7Y43Jw=";
++    hash = "sha256-zCpdOl16ZkO9mr0nYZg1mlnGNaPaX0RALFEDRHGfKvM=";
    };
  
--  patches = [
--    # https://github.com/pyinsteon/insteon-panel/pull/33
--    (fetchpatch {
--      name = "unpin-setuptools.patch";
--      url = "https://github.com/pyinsteon/insteon-panel/commit/2297eb05668907edd03633f244e5876990e340c7.patch";
--      hash = "sha256-kTu1+IwDrcdqelyK/vfhxw8MQBis5I1jag7YTytKQhs=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     setuptools
--    wheel
-   ];
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-cptN6NgB/1qnvz+/EqDBQiH2vSQsOeSljSVFZBFXR5Y=";
++    hash = "sha256-ipAw+vqePa5KA/Gqhl3WsQbzmzMXjmVx0NvbrM84SKg=";
+   };
  
-   # upstream has no tests
+   nativeBuildInputs = with python.pkgs; [

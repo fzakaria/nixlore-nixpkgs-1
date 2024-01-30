@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mailcore2: fix build
-Date: Tue, 30 Jan 2024 09:51:46 +0000
-Message-ID: <283372.merged.1706608306@nixpkgs.nixlore.dev>
-In-Reply-To: <283372@nixpkgs.nixlore.dev>
-References: <283372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subxt: 0.33.0 -> 0.34.0
+Date: Tue, 30 Jan 2024 14:16:32 +0000
+Message-ID: <283463.c1916964707@nixpkgs.nixlore.dev>
+In-Reply-To: <283463@nixpkgs.nixlore.dev>
+References: <283463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283372
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283463#issuecomment-1916964707
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd400a95851b5275a1b3226f0ff259274b70ab00.
+Result of `nixpkgs-review pr 283463` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- subxt

@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pywfa: fix version in METADATA
-Date: Tue, 30 Jan 2024 16:19:56 +0000
-Message-ID: <284603.c1917406878@nixpkgs.nixlore.dev>
-In-Reply-To: <284603@nixpkgs.nixlore.dev>
-References: <284603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
+Date: Tue, 30 Jan 2024 16:20:35 +0000
+Message-ID: <284804.c1917408444@nixpkgs.nixlore.dev>
+In-Reply-To: <284804@nixpkgs.nixlore.dev>
+References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284603#issuecomment-1917406878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#issuecomment-1917408444
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we fetch from PyPI instead?
+> Result of `nixpkgs-review pr 284804` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> 1 package failed to build:
+> 
+>     * paper-plane
 
-Not sure, there are also no tests that we could miss (or at least I didn't see them immediately)
+Now I'd guess what happened on your machine because I can't afford a macOS device ;(

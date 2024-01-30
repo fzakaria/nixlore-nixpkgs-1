@@ -1,52 +1,71 @@
-From: "rsniezek" <rsniezek@users.noreply.github.com>
+From: "Radoslaw Sniezek" <radoslaw.sniezek@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/usbguard - add usbguard-notifier option and service
-Date: Tue, 30 Jan 2024 10:29:07 +0000
-Message-ID: <284979@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/usbguard - add usbguard-notifier option and service
+Date: Tue, 30 Jan 2024 10:29:08 +0000
+Message-ID: <284979.patch.b7fa40d5a642@nixpkgs.nixlore.dev>
+In-Reply-To: <284979@nixpkgs.nixlore.dev>
+References: <284979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284979/commits/b7fa40d5a642a1c2271a884faa6e1bee024e30a6
 X-GitHub-Login: rsniezek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a option to usbguard module to enable a systemd service with usbguard-notifier application. The application displays pop-ups when new USB devices are detected allowing the users for easy accept/reject actions without going to command line.
-
-## Description of changes
-
-I have no idea how to test this. The service part is taken from my configuration.nix and is working. the option is copy pasted and edited from other option. I'm not sure about the systemPackages optional assignment if it's done correctly.
-I will appreciate instructions on how to test this and will appreciate any pointers on improvements.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a option to usbguard module to enable a systemd service with usbguard-notifier application.
+The application displays pop-ups when new USB devices are detected allowing the users
+for easy accept/reject actions without going to command line.
 ---
+ nixos/modules/services/security/usbguard.nix | 25 +++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284979
-base-commit: 53741d33030a0bb3b1176c47593771442b482ae4
+diff --git a/nixos/modules/services/security/usbguard.nix b/nixos/modules/services/security/usbguard.nix
+index f167fbb2eca8..1c4ec3a2e9d1 100644
+--- a/nixos/modules/services/security/usbguard.nix
++++ b/nixos/modules/services/security/usbguard.nix
+@@ -157,6 +157,14 @@ in
+         '';
+       };
+ 
++      notifierEnable = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Enable also usbguard-notifier with usbguard daemon.
++        '';
++      };
++
+       dbus.enable = mkEnableOption (lib.mdDoc "USBGuard dbus daemon");
+     };
+   };
+@@ -166,7 +174,7 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    environment.systemPackages = [ cfg.package ];
++    environment.systemPackages = if cfg.notifierEnable then [ cfg.package pkgs.usbguard-notifier ] else [ cfg.package ];
+ 
+     systemd.services = {
+       usbguard = {
+@@ -228,6 +236,21 @@ in
+ 
+         aliases = [ "dbus-org.usbguard.service" ];
+       };
++
++      usbguard-notifier = mkIf cfg.notifierEnable {
++        description = "USBGuard Notifier Service";
++
++        wantedBy = [ "multi-user.target" ];
++        requires = [ "usbguard.service" ];
++
++        serviceConfig = {
++          Type = "simple";
++          BusName = "org.usbguard1";
++          ExecStart = "${pkgs.usbguard-notifier}/bin/usbguard-notifier";
++          Restart = "on-failure";
++        };
++
++      };
+     };
+ 
+     security.polkit.extraConfig =

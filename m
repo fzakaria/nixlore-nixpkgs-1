@@ -1,19 +1,31 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: update extraConfig to settings in service docs.
-Date: Tue, 30 Jan 2024 12:32:29 +0000
-Message-ID: <284980.c1916746140@nixpkgs.nixlore.dev>
-In-Reply-To: <284980@nixpkgs.nixlore.dev>
-References: <284980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: remove default systemd dependencies
+Date: Tue, 30 Jan 2024 12:32:47 +0000
+Message-ID: <284627.c1916746606@nixpkgs.nixlore.dev>
+In-Reply-To: <284627@nixpkgs.nixlore.dev>
+References: <284627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284980#issuecomment-1916746140
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284627#issuecomment-1916746606
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just pinging maintainers and @SuperSandro2000 (because you were the author of previous PR).
+As another data point, `ufw.service` on Ubuntu has the following `[Unit]` section:
 
-(I can't request reviewers because I'm not in the Nix organization, yet.)
+```
+[Unit]
+Description=Uncomplicated firewall
+Documentation=man:ufw(8)
+DefaultDependencies=no
+Before=network-pre.target
+Wants=network-pre.target local-fs.target
+After=local-fs.target
+```
 
-@lukegb @gador @erikarvstedt @leona-ya
+They use `DefaultDependencies=no`, but have `local-fs.target` in there (and don't have the `shutdown.target` in conflicts). Maybe because they don't want to turn the firewall off on shutdown?
+
+https://github.com/systemd/systemd/issues/10210 also mentions about some (surprising to some) behaviour if `DefaultDependencies=no`.
+
+It feels like we're all moving in some muddy waters, I'd feel more comfortable if we'd get some clarity first.

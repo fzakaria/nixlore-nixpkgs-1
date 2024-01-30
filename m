@@ -1,50 +1,17 @@
-From: "ajs124" <git@ajs124.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openldap: don't use openssl_legacy anymore
-Date: Tue, 30 Jan 2024 16:29:17 +0000
-Message-ID: <285030.patch.d0fd0aa42e12@nixpkgs.nixlore.dev>
-In-Reply-To: <285030@nixpkgs.nixlore.dev>
-References: <285030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
+Date: Tue, 30 Jan 2024 16:31:27 +0000
+Message-ID: <284804.c1917432017@nixpkgs.nixlore.dev>
+In-Reply-To: <284804@nixpkgs.nixlore.dev>
+References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285030/commits/d0fd0aa42e12dc389c2f9488c397140ffec9fc4d
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#issuecomment-1917432017
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openldap/default.nix | 5 +++++
- pkgs/top-level/all-packages.nix                 | 4 +---
- 2 files changed, 6 insertions(+), 3 deletions(-)
+> Possibly forgot `darwin.apple_sdk.frameworks`.
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index faa70d68a426..aa04ff683bfd 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -99,6 +99,11 @@ stdenv.mkDerivation rec {
- 
-     # skip flaky tests
-     rm -f tests/scripts/test063-delta-multiprovider
-+
-+    # https://bugs.openldap.org/show_bug.cgi?id=10009
-+    # can probably be re-added once https://github.com/cyrusimap/cyrus-sasl/pull/772
-+    # has made it to a release
-+    rm -f tests/scripts/test076-authid-rewrite
-   '';
- 
-   doCheck = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d8cb2b021154..c372099e1346 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24302,9 +24302,7 @@ with pkgs;
- 
-   openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
- 
--  openldap = callPackage ../development/libraries/openldap {
--    openssl = openssl_legacy;
--  };
-+  openldap = callPackage ../development/libraries/openldap { };
- 
-   opencolorio = darwin.apple_sdk_11_0.callPackage ../development/libraries/opencolorio {
-     inherit (darwin.apple_sdk_11_0.frameworks) Carbon GLUT Cocoa;
+I know for sure, but what's next?

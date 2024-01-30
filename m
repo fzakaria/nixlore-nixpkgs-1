@@ -1,19 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ad-ldap-enum: init at 0-unstable-2023-02-10
-Date: Tue, 30 Jan 2024 20:58:59 +0000
-Message-ID: <285040.r1852350629@nixpkgs.nixlore.dev>
-In-Reply-To: <285040@nixpkgs.nixlore.dev>
-References: <285040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Tue, 30 Jan 2024 20:59:58 +0000
+Message-ID: <284874.c1917884475@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285040#pullrequestreview-1852350629
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1917884475
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Thank you @h7x4
-
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+@baloo You need to pass `-global driver=cfi.pflash01,property=secure,value=on` to qemu.

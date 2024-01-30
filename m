@@ -1,60 +1,90 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "John Hui" <j-hui@cs.columbia.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] obs-webkitgtk: init at unstable-2023-11-10
-Date: Tue, 30 Jan 2024 02:37:19 +0000
-Message-ID: <284887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] obs-webkitgtk: init
+Date: Tue, 30 Jan 2024 02:37:20 +0000
+Message-ID: <284887.patch.e3729ffcd8da@nixpkgs.nixlore.dev>
+In-Reply-To: <284887@nixpkgs.nixlore.dev>
+References: <284887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887/commits/e3729ffcd8da486769d075e12182efe1564950f7
 X-GitHub-Login: j-hui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add `obs-webkitgtk` plugin, which is an alternative "Browser" source to the default `obs-browser` plugin (based on CEF).
-
-To test this, I built OBS with this plugin using the following derivation:
-```nix
-{ pkgs ? import ../nixpkgs/default.nix {} }:
-(pkgs.wrapOBS {
-  plugins = [
-    pkgs.obs-studio-plugins.obs-webkitgtk
-  ];
-})
-```
-Ran `nix-build` and `./results/bin/obs` to test.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/obs-studio/plugins/default.nix      |  2 +
+ .../obs-studio/plugins/obs-webkitgtk.nix      | 51 +++++++++++++++++++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/applications/video/obs-studio/plugins/obs-webkitgtk.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/284887
-base-commit: 3f5fab2290686ab31cb0e2676c06428df7529534
+diff --git a/pkgs/applications/video/obs-studio/plugins/default.nix b/pkgs/applications/video/obs-studio/plugins/default.nix
+index 7c92feb1cb20..1ae2ddc9724f 100644
+--- a/pkgs/applications/video/obs-studio/plugins/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/default.nix
+@@ -78,6 +78,8 @@
+ 
+   obs-websocket = qt6Packages.callPackage ./obs-websocket.nix { }; # Websocket 4.x compatibility for OBS Studio 28+
+ 
++  obs-webkitgtk = callPackage ./obs-webkitgtk.nix { };
++
+   wlrobs = callPackage ./wlrobs.nix { };
+ 
+   waveform = callPackage ./waveform { };
+diff --git a/pkgs/applications/video/obs-studio/plugins/obs-webkitgtk.nix b/pkgs/applications/video/obs-studio/plugins/obs-webkitgtk.nix
+new file mode 100644
+index 000000000000..7a59efc795b2
+--- /dev/null
++++ b/pkgs/applications/video/obs-studio/plugins/obs-webkitgtk.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, obs-studio
++, webkitgtk
++, glib-networking
++, meson
++, cmake
++, pkg-config
++, ninja
++, wrapGAppsHook
++}:
++
++stdenv.mkDerivation rec {
++  pname = "obs-webkitgtk";
++  version = "ddf230852c3c338e69b248bdf453a0630f1298a7";
++
++  src = fetchFromGitHub {
++    owner = "fzwoch";
++    repo = "obs-webkitgtk";
++    rev = version;
++    hash = "sha256-DU2w9dRgqWniTE76KTAtFdxIN82VKa/CS6ZdfNcTMto=";
++  };
++
++  buildInputs = [
++    obs-studio
++    webkitgtk
++    glib-networking
++  ];
++
++  nativeBuildInputs = [
++    meson
++    cmake
++    pkg-config
++    ninja
++    wrapGAppsHook
++  ];
++
++  postPatch = ''
++    substituteInPlace ./obs-webkitgtk.c \
++      --replace 'g_file_read_link("/proc/self/exe", NULL)' "g_strdup(\"$out/lib/obs-plugins\")"
++  '';
++
++  meta = with lib; {
++    description = "Yet another OBS Studio browser source";
++    homepage = "https://github.com/fzwoch/obs-webkitgtk";
++    maintainers = with maintainers; [ j-hui ];
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++  };
++}

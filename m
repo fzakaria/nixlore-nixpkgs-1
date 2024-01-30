@@ -1,27 +1,15 @@
 From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
-Date: Tue, 30 Jan 2024 07:03:33 +0000
-Message-ID: <280874.rc1470678743@nixpkgs.nixlore.dev>
-In-Reply-To: <280874.patch.1cc61aba47f6@nixpkgs.nixlore.dev>
-References: <280874@nixpkgs.nixlore.dev> <280874.patch.1cc61aba47f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pio: init at 0.4.0
+Date: Tue, 30 Jan 2024 08:56:13 +0000
+Message-ID: <280590.r1850552849@nixpkgs.nixlore.dev>
+In-Reply-To: <280590@nixpkgs.nixlore.dev>
+References: <280590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874#discussion_r1470678743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280590#pullrequestreview-1850552849
 X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/antu-icon-theme/default.nix b/pkgs/data/icons/antu-icon-theme/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  src = fetchFromGitLab {
-> +    owner = "froodo_alexis";
-> +    repo = "antu-icons";
-> +    rev = version;
-> +    sha256 = "sha256-CLcr+X/b0moVEBV0O/dzCDq4w5G2+KRLUBdqKm0eAKA=";
-> +  };
-> +
-> +  nativeBuildInputs = [ gtk3 ];
-
-why are you including gtk3?
+please squash the `pio:` commits into `pio: init at 0.4.0` since nixpkgs tries to keep a atomic commit history, otherwise this seems good to go.

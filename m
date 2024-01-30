@@ -1,47 +1,32 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] OVMF: Expose flag to require SMM with secure boot
-Date: Tue, 30 Jan 2024 00:25:03 +0000
-Message-ID: <284874.patch.0703a70295c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] OVMF: Use larger flash size with secure boot.
+Date: Tue, 30 Jan 2024 00:25:04 +0000
+Message-ID: <284874.patch.d68a84a55a49@nixpkgs.nixlore.dev>
 In-Reply-To: <284874@nixpkgs.nixlore.dev>
 References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874/commits/0703a70295c335490abe01f45fe68aee65118d7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874/commits/d68a84a55a49e40108662a3f974be18e631eb790
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Debian claims the default is too small.
 ---
- pkgs/applications/virtualization/OVMF/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/applications/virtualization/OVMF/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index 63c137c220c2..909581cc8f21 100644
+index 909581cc8f21..e6c1f274afdd 100644
 --- a/pkgs/applications/virtualization/OVMF/default.nix
 +++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -3,6 +3,7 @@
+@@ -1,7 +1,7 @@
+ { stdenv, nixosTests, lib, edk2, util-linux, nasm, acpica-tools, llvmPackages
+ , csmSupport ? false, seabios
  , fdSize2MB ? csmSupport
- , fdSize4MB ? false
+-, fdSize4MB ? false
++, fdSize4MB ? secureBoot
  , secureBoot ? false
-+, systemManagementModeRequired ? secureBoot && stdenv.hostPlatform.isx86
+ , systemManagementModeRequired ? secureBoot && stdenv.hostPlatform.isx86
  , httpSupport ? false
- , tpmSupport ? false
- , tlsSupport ? false
-@@ -36,6 +37,8 @@ let
- 
- in
- 
-+assert systemManagementModeRequired -> stdenv.hostPlatform.isx86;
-+
- edk2.mkDerivation projectDscPath (finalAttrs: {
-   pname = "OVMF";
-   inherit version;
-@@ -54,6 +57,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
-     ++ lib.optionals debug [ "-D DEBUG_ON_SERIAL_PORT=TRUE" ]
-     ++ lib.optionals sourceDebug [ "-D SOURCE_DEBUG_ENABLE=TRUE" ]
-     ++ lib.optionals secureBoot [ "-D SECURE_BOOT_ENABLE=TRUE" ]
-+    ++ lib.optionals systemManagementModeRequired [ "-D SMM_REQUIRE=TRUE" ]
-     ++ lib.optionals csmSupport [ "-D CSM_ENABLE" ]
-     ++ lib.optionals fdSize2MB ["-D FD_SIZE_2MB"]
-     ++ lib.optionals fdSize4MB ["-D FD_SIZE_4MB"]

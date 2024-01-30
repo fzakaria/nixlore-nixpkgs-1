@@ -1,42 +1,49 @@
-From: "minneelyyyy" <minneelyyyy@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Proton titles on Steam are launching but the screen is completely blank or frozen.
-Date: Tue, 30 Jan 2024 22:24:03 +0000
-Message-ID: <285105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.vscode-json-languageserver: set meta.mainProgram
+Date: Tue, 30 Jan 2024 22:26:32 +0000
+Message-ID: <285106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285105
-X-GitHub-Login: minneelyyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285106
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When I launch games such as Deep Rock Galactic, Fallout: New Vegas, or Farming Simulator 19, the screen will be completely black. When I alt tab, sometimes that will be replaced with a more recent frame from the game. I've tested a few versions of proton and direct X in DRG and it will not work. I can still hear audio so I know the game is actually running. When I ran with mangohud and got a more recent frame by alt tabbing it even reported a regular fps and resource usage.
+## Description of changes
 
-Freddy Fazbear's Pizzeria Simulator worked fine. I think it's a 3D issue.
+Explicitly sets `meta.mainProgram` to `vscode-json-languageserver`.
 
-I'm not sure if my DE has anything to do with it. I'm using Enlightenment.
+## Things done
 
-I use a GTX 1060, I have the proprietary Nvidia drivers installed (production).
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install steam via configuration.nix
-2. attempt to play Deep Rock Galactic or one of the other games mentioned.
-
-### Expected behavior
-The games should display the frames being rendered on screen.
-
-### Metadata
-```console
-[mins@nixos:~]$  nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.3640.56911ef3403a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285105
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285106
+base-commit: 241fca1ecee7a023be5aa1ee77c1df11319cd49d

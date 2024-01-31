@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlas: 0.17.0 -> 0.18.0
-Date: Wed, 31 Jan 2024 13:17:28 +0000
-Message-ID: <280424.c1919086676@nixpkgs.nixlore.dev>
-In-Reply-To: <280424@nixpkgs.nixlore.dev>
-References: <280424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vvvvvv: 2.3.6 -> 2.4
+Date: Wed, 31 Jan 2024 15:43:51 +0000
+Message-ID: <280240.c1919372079@nixpkgs.nixlore.dev>
+In-Reply-To: <280240@nixpkgs.nixlore.dev>
+References: <280240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280424#issuecomment-1919086676
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280240#issuecomment-1919372079
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285270
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3372

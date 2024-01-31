@@ -1,26 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blockbench: 4.8.1 -> 4.9.4, build from source, rename package
-Date: Wed, 31 Jan 2024 06:38:09 +0000
-Message-ID: <279795.rc1472365654@nixpkgs.nixlore.dev>
-In-Reply-To: <279795.rc1472224002@nixpkgs.nixlore.dev>
-References: <279795@nixpkgs.nixlore.dev> <279795.rc1472224002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systembus-notify: fix dbus connection failure
+Date: Wed, 31 Jan 2024 10:53:32 +0000
+Message-ID: <280054.rc1472651009@nixpkgs.nixlore.dev>
+In-Reply-To: <280054.patch.6016aed621da@nixpkgs.nixlore.dev>
+References: <280054@nixpkgs.nixlore.dev> <280054.patch.6016aed621da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279795#discussion_r1472365654
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280054#discussion_r1472651009
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/blockbench/package.nix b/pkgs/by-name/bl/blockbench/package.nix
-> @@ -0,0 +1,83 @@
-> +{ lib
-> +, buildNpmPackage
-> +, fetchFromGitHub
-> +, imagemagick
-> +, makeWrapper
-> +, makeDesktopItem
-> +, copyDesktopItems
-> +, electron # Note: running with electron_26 leads to a crash after a few seconds
+> diff --git a/pkgs/applications/misc/systembus-notify/default.nix b/pkgs/applications/misc/systembus-notify/default.nix
+> @@ -17,7 +17,9 @@ let
+>        Type = "exec";
+>        ExecStart = "@out@/bin/systembus-notify";
+>        PrivateTmp = true;
+> -      ProtectHome = true;
+> +      # NB. We cannot `ProtectHome`, or it would block session dbus access.
+> +      InaccessiblePaths = "/home";
 
-Ah, I see you clarified the comment. Sounds good to me now.
+Should this include `/root` as well? [The man page](https://www.freedesktop.org/software/systemd/man/255/systemd.exec.html) says that is included when `true`.

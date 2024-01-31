@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _0xproto: 1.500 -> 1.601
-Date: Wed, 31 Jan 2024 12:22:49 +0000
-Message-ID: <285195.merged.1706703769@nixpkgs.nixlore.dev>
-In-Reply-To: <285195@nixpkgs.nixlore.dev>
-References: <285195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
+Date: Wed, 31 Jan 2024 12:22:55 +0000
+Message-ID: <285241.c1919003386@nixpkgs.nixlore.dev>
+In-Reply-To: <285241@nixpkgs.nixlore.dev>
+References: <285241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285195
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#issuecomment-1919003386
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1771f17f40a5772cfba6fc2dba6ac9c8b0ba48d.
+Followed @oxalica and @linsui's request.

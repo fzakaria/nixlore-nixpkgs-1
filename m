@@ -1,26 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.30.02 -> 6.30.04
-Date: Wed, 31 Jan 2024 20:11:47 +0000
-Message-ID: <285339.c1919870525@nixpkgs.nixlore.dev>
-In-Reply-To: <285339@nixpkgs.nixlore.dev>
-References: <285339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.dash: 2.14.2 -> 2.15.0
+Date: Wed, 31 Jan 2024 20:12:42 +0000
+Message-ID: <285344.r1854743247@nixpkgs.nixlore.dev>
+In-Reply-To: <285344@nixpkgs.nixlore.dev>
+References: <285344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285339#issuecomment-1919870525
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285344#pullrequestreview-1854743247
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
+The `das` package fails to build, but that's not related to the PR.
+The yarn hash didn't change, so that's fine also.
 
-- hepmc3
-- ns-3
-- python311Packages.hepmc3
-- python312Packages.hepmc3
-- root
-- root.debug
-- xfitter
-- yoda-with-root
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

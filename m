@@ -1,29 +1,58 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jezcope" <jezcope@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add clarification on logical unit for each commit
-Date: Wed, 31 Jan 2024 09:40:17 +0000
-Message-ID: <285193.rc1472552514@nixpkgs.nixlore.dev>
-In-Reply-To: <285193.rc1472362930@nixpkgs.nixlore.dev>
-References: <285193@nixpkgs.nixlore.dev> <285193.rc1472362930@nixpkgs.nixlore.dev>
+Subject: Build failure: samsung-unified-linux-driver
+Date: Wed, 31 Jan 2024 09:43:38 +0000
+Message-ID: <285237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285193#discussion_r1472552514
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285237
+X-GitHub-Login: jezcope
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -509,7 +510,11 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
-> [...]
->  [commit-conventions]: #commit-conventions
->  
-> -- Create a commit for each logical unit.
-> +- Create a commit for each logical unit at the Nixpkgs level.
-> +  This means that you should rarely break multiple changes in the same file into different logical units, because that's too fine-grained at the Nixpkgs level.
-> +  Some cases where you'd do so are when each change is linked to a different change in Nixpkgs as a whole.
-> +  For example, if you're refactoring multiple files due to the same change, this is considered a logical unit, and should be in the same commit.
-> +  However, fixing different packages due to unrelated issues should ideally be in different commits, even if they're included in the same PR.
+### Steps To Reproduce
 
-> There are too many combinations of what a committer/merger thinks should be merged with a squash commit or not
+Steps to reproduce the behavior:
+1. `nix build github:nixos/nixpkgs/nixos-unstable#samsung-unified-linux-driver`
 
-I think most effective way to reduce back-and-forth between reviewers and contributors would be to give contributors room for "ideally one, but up to 3 commits per package/module/unit per PR", before a reviewer have grounds to request a squash. This would allow a commit for both the intended change, a bump and a cleanup commit. "3" is subject to bikeshedding
+### Build log
+```
+trying http://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-4.01.17.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+^M  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0^M  0     0    0     0    0     0      0      0 --:--:-- -->
+curl: (7) Failed to connect to www.bchemnet.com port 80 after 164 ms: Couldn't connect to server
+error: cannot download UnifiedLinuxDriver-4.01.17.tar.gz from any mirror
+```
+### Additional context
+
+Looks like the site where this was hosted has gone offline. I was getting a different error yesterday, a server error stating that the account had gone over quota, but now www.bchemnet.com is refusing all connections.
+
+The file is still available on the Wayback Machine at <https://web.archive.org/web/20230427084635/http://www.bchemnet.com/suldr/driver/UnifiedLinuxDriver-4.01.17.tar.gz>.
+
+### Notify maintainers
+
+@jokogr
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.0, NixOS, 24.05 (Uakari), 24.05.20240127.c002c6a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.3`
+ - channels(jez): `""`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/0g53xyh39z3y90p4d8r341wbqyjy1zhl-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285237

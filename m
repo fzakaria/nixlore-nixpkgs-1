@@ -1,94 +1,75 @@
 From: "lelgenio" <lelgenio@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] krita-plugin-gmic: init at 3.2.4.1
-Date: Wed, 31 Jan 2024 04:19:02 +0000
-Message-ID: <285177.patch.d4bb486c8df4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc: add krita plugins section
+Date: Wed, 31 Jan 2024 04:19:03 +0000
+Message-ID: <285177.patch.1816172445bb@nixpkgs.nixlore.dev>
 In-Reply-To: <285177@nixpkgs.nixlore.dev>
 References: <285177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177/commits/d4bb486c8df40b44acf6909c0a7ce9f875c1d933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177/commits/1816172445bb714c9b4766f93c90aeb7f9b7e58f
 X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/krita/wrapper.nix  |  6 ++-
- pkgs/by-name/kr/krita-plugin-gmic/package.nix | 51 +++++++++++++++++++
- 2 files changed, 56 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/kr/krita-plugin-gmic/package.nix
+ doc/packages/index.md         |  1 +
+ doc/packages/krita.section.md | 37 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 doc/packages/krita.section.md
 
-diff --git a/pkgs/applications/graphics/krita/wrapper.nix b/pkgs/applications/graphics/krita/wrapper.nix
-index ff6158e23e1a..6d62412e5662 100644
---- a/pkgs/applications/graphics/krita/wrapper.nix
-+++ b/pkgs/applications/graphics/krita/wrapper.nix
-@@ -2,7 +2,11 @@
- , libsForQt5
- , symlinkJoin
- , unwrapped ? libsForQt5.callPackage ./. { }
--, binaryPlugins ? [ ]
-+, krita-plugin-gmic
-+, binaryPlugins ? [
-+    # Default plugins provided by upstream appimage
-+    krita-plugin-gmic
-+  ]
- }:
- 
- symlinkJoin {
-diff --git a/pkgs/by-name/kr/krita-plugin-gmic/package.nix b/pkgs/by-name/kr/krita-plugin-gmic/package.nix
+diff --git a/doc/packages/index.md b/doc/packages/index.md
+index 1f45018ffc4a..38dba5b3498f 100644
+--- a/doc/packages/index.md
++++ b/doc/packages/index.md
+@@ -14,6 +14,7 @@ fish.section.md
+ fuse.section.md
+ ibus.section.md
+ kakoune.section.md
++krita.section.md
+ linux.section.md
+ locales.section.md
+ etc-files.section.md
+diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
 new file mode 100644
-index 000000000000..4cd46efd083a
+index 000000000000..ba427bd62ba1
 --- /dev/null
-+++ b/pkgs/by-name/kr/krita-plugin-gmic/package.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, extra-cmake-modules
-+, fftw
-+, krita
-+, libsForQt5
-+}:
++++ b/doc/packages/krita.section.md
+@@ -0,0 +1,37 @@
++# Krita {#sec-krita}
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "krita-plugin-gmic";
-+  version = "3.2.4.1";
++## Python plugins {#krita-python-plugins}
 +
-+  src = fetchFromGitHub {
-+    owner = "amyspark";
-+    repo = "gmic";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-SYE8kGvN7iD5OqiEEZpB/eRle67PrB5DojMC79qAQtg=";
-+  };
-+  sourceRoot = "${finalAttrs.src.name}/gmic-qt";
-+  dontWrapQtApps = true;
++"pykrita" plugins should be installed following
++[Krita's manual](https://docs.krita.org/en/user_manual/python_scripting/install_custom_python_plugin.html).
++This generally involves extracting the extension to `~/.local/share/krita/pykrita/`.
 +
-+  postPatch = ''
-+    patchShebangs \
-+      translations/filters/csv2ts.sh \
-+      translations/lrelease.sh
-+  '';
++## Binary plugins {#krita-binary-plugins}
 +
-+  nativeBuildInputs = [ cmake extra-cmake-modules ];
++Binary plugins are Dynamically Linked Libraries to be loaded by Krita.
 +
-+  buildInputs = [
-+    fftw
-+    krita.unwrapped
-+    libsForQt5.kcoreaddons
-+    libsForQt5.qttools
-+  ];
++_Note: You most likely won't need to deal with binary plugins,
++all known plugins are bundled and enabled by default._
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "GMIC_QT_HOST" "krita-plugin")
-+    # build krita's gmic instead of using the one from nixpkgs
-+    (lib.cmakeBool "ENABLE_SYSTEM_GMIC" false)
-+  ];
++### Installing binary plugins {#krita-install-binary-plugins}
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/amyspark/gmic";
-+    description = "GMic plugin for Krita";
-+    license = lib.licenses.cecill21;
-+    maintainers = with maintainers; [ lelgenio ];
-+  };
-+})
++You can choose what plugins are added to Krita by overriding the
++`binaryPlugins` attribute.
++
++If you want to add plugins instead of replacing, you can read the
++list of previous plugins via `pkgs.krita.binaryPlugins`:
++
++```nix
++(pkgs.krita.override (old: {
++    binaryPlugins = old.binaryPlugins ++ [ your-plugin ];
++}))
++```
++
++### Example structure of a binary plugin {#krita-binary-plugin-structure}
++
++```
++/nix/store/00000000000000000000000000000000-krita-plugin-example-1.2.3
++└── lib
++   └── kritaplugins
++      └── krita_example.so
++```

@@ -1,15 +1,16 @@
-From: "alexpyattaev" <alexpyattaev@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: betterbird graphic bug
-Date: Tue, 30 Jan 2024 20:50:32 +0000
-Message-ID: <273848.c1917870591@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 12:18:56 +0000
+Message-ID: <273848.c1918997296@nixpkgs.nixlore.dev>
 In-Reply-To: <273848@nixpkgs.nixlore.dev>
 References: <273848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1917870591
-X-GitHub-Login: alexpyattaev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1918997296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same problem here, is there any solution to this? I have tried pulling vaapi library into betterbird env and it does not appear to achieve anything.
+What graphics card are you using?
+Are you using wayland? If so try disabling it in betterbird with ``MOZ_ENABLE_WAYLAND=0``.

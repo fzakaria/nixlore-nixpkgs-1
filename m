@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpio: 2.14 -> 2.15
-Date: Wed, 31 Jan 2024 12:29:37 +0000
-Message-ID: <281226.merged.1706704177@nixpkgs.nixlore.dev>
-In-Reply-To: <281226@nixpkgs.nixlore.dev>
-References: <281226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] umr: unstable-2022-08-23 -> 1.0.8
+Date: Wed, 31 Jan 2024 15:25:25 +0000
+Message-ID: <281348.c1919333160@nixpkgs.nixlore.dev>
+In-Reply-To: <281348@nixpkgs.nixlore.dev>
+References: <281348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281226
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281348#issuecomment-1919333160
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 50adc5a275dee57e8b3599c0b2f325e7eb009321.
+> Could you test the advanced use-case?
+
+That would be debugging GPU hangs, which is a rather complicated thing. It needs two machines, an application that hangs the GPU and then one would use umr to look at the hanging state from the second machine.
+I don’t have enough time to test it myself.
+
+On the other hand, I never experienced problems with umr (updates), so I think it’s fine to push updates without testing all the things :)

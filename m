@@ -1,48 +1,55 @@
-From: "oxcl" <oxcl@users.noreply.github.com>
+From: "oxcl" <oxcl@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add gruvbox-material-gtk
-Date: Wed, 31 Jan 2024 10:13:22 +0000
-Message-ID: <285244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add gruvbox-material-gtk
+Date: Wed, 31 Jan 2024 10:13:23 +0000
+Message-ID: <285244.patch.73f8fbd8e8ab@nixpkgs.nixlore.dev>
+In-Reply-To: <285244@nixpkgs.nixlore.dev>
+References: <285244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285244/commits/73f8fbd8e8abc5dbbd4bb8770adc4f754482daf4
 X-GitHub-Login: oxcl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-this pull request adds [gruvbox-material-gtk](https://github.com/TheGreatMcPain/gruvbox-material-gtk), a theme for GTK, Gnome, Cinnamon, XFCE, Unity, Plank and Icons.
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../themes/gruvbox-material-gtk/default.nix   | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/data/themes/gruvbox-material-gtk/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285244
-base-commit: 3c792aa73aedc3e2dff3e653ba017b37a79ec3b6
+diff --git a/pkgs/data/themes/gruvbox-material-gtk/default.nix b/pkgs/data/themes/gruvbox-material-gtk/default.nix
+new file mode 100644
+index 000000000000..84815e41ffe7
+--- /dev/null
++++ b/pkgs/data/themes/gruvbox-material-gtk/default.nix
+@@ -0,0 +1,30 @@
++{lib, stdenv, fetchFromGitHub, gtk-engine-murrine }: 
++
++stdenv.mkDerivation rec {
++  name = "gruvbox-material-gtk";
++
++  src = fetchFromGitHub {
++    owner = "TheGreatMcPain";
++    repo = "gruvbox-material-gtk";
++    rev = "a1295d8bcd4dfbd0cd6793d7b1583b442438ed89";
++    hash = "sha256-VumO8F4ZrFI6GZU1XXaw4MCnP+Nla1rVS3uuSUzpl9E=";
++  };
++
++  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/themes
++    cp -r themes/* $out/share/themes
++    mkdir -p $out/share/icons
++    cp -r icons/* $out/share/icons
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Gruvbox Material for GTK, Gnome, Cinnamon, XFCE, Unity, Plank and Icons";
++    homepage = "https://github.com/TheGreatMcPain/gruvbox-material-gtk";
++    license = licenses.mit;
++    platforms = platforms.all;
++  };
++}

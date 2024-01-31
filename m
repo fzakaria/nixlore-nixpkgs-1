@@ -1,17 +1,43 @@
-From: "flemzord" <flemzord@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moon: 1.20.0 -> 1.20.1
-Date: Wed, 31 Jan 2024 06:53:03 +0000
-Message-ID: <285126.r1853004130@nixpkgs.nixlore.dev>
-In-Reply-To: <285126@nixpkgs.nixlore.dev>
-References: <285126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.types-pytz: 2023.3.1.1 -> 2023.4.0.20240130
+Date: Wed, 31 Jan 2024 06:56:15 +0000
+Message-ID: <285075.c1918497828@nixpkgs.nixlore.dev>
+In-Reply-To: <285075@nixpkgs.nixlore.dev>
+References: <285075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285126#pullrequestreview-1853004130
-X-GitHub-Login: flemzord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285075#issuecomment-1918497828
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 285075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: flemzord <flemzord@users.noreply.github.com>
+  6 packages failed to build:
+
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist
+
+  16 packages built:
+
+- home-assistant-component-tests.ridwell
+- home-assistant-component-tests.simplisafe
+- python311Packages.aioridwell
+- python311Packages.aioridwell.dist
+- python311Packages.django-stubs
+- python311Packages.django-stubs.dist
+- python311Packages.djangorestframework-stubs
+- python311Packages.djangorestframework-stubs.dist
+- python311Packages.pyngo
+- python311Packages.pyngo.dist
+- python311Packages.simplisafe-python
+- python311Packages.simplisafe-python.dist
+- python311Packages.types-pytz
+- python311Packages.types-pytz.dist
+- python312Packages.types-pytz
+- python312Packages.types-pytz.dist

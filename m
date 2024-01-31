@@ -1,46 +1,20 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.0.55 -> 1.0.57
-Date: Wed, 31 Jan 2024 00:29:58 +0000
-Message-ID: <285132.patch.6678a0242bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <285132@nixpkgs.nixlore.dev>
-References: <285132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] wasmtime: 16.0.0 -> 17.0.0
+Date: Wed, 31 Jan 2024 00:31:19 +0000
+Message-ID: <285133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285132/commits/6678a0242bcb962750d9834afc6c706fa66020af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285133
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9b0753c1f5ee6ed2454bdebaed1941864644fb1)
----
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #283853.
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index e192b4a229de..1906fb318efe 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.0.55";
-+  version = "1.0.57";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-9HcHM5ao0lSGctvjYQZNb5wlNsYPTD3NtPDZA/kHJdY=";
-+    hash = "sha256-3syV4zPoSJtMiogmRu90pYTwNw2T/dRKFWczYI2J1r0=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-fU9tpN+tVlwbTNWinylcRACSLhDD/uPPGW6GNWm/tvo=";
-+  cargoHash = "sha256-w1BVh7/L4+CXTgjkQKzbzgqw3XE49hYrkWtaNmcfDi4=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285133
+base-commit: 109c9bd95b93ee907520197f09191eeed6d14718

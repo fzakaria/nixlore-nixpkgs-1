@@ -1,15 +1,15 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clairvoyant: 3.1.2 -> 3.1.3
-Date: Wed, 31 Jan 2024 07:00:10 +0000
-Message-ID: <285165.closed.1706684410@nixpkgs.nixlore.dev>
-In-Reply-To: <285165@nixpkgs.nixlore.dev>
-References: <285165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferium: 4.4.1 -> 4.5.0
+Date: Wed, 31 Jan 2024 07:00:21 +0000
+Message-ID: <285181.merged.1706684421@nixpkgs.nixlore.dev>
+In-Reply-To: <285181@nixpkgs.nixlore.dev>
+References: <285181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285165
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285181
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7f934c6a0389e764e087fe728289e6f0d8ffbaa0.

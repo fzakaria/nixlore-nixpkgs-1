@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blockbench: 4.8.1 -> 4.9.4, build from source, rename package
-Date: Wed, 31 Jan 2024 02:13:32 +0000
-Message-ID: <279795.rc1472224002@nixpkgs.nixlore.dev>
-In-Reply-To: <279795.patch.a391b6ba1449@nixpkgs.nixlore.dev>
-References: <279795@nixpkgs.nixlore.dev> <279795.patch.a391b6ba1449@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 06:13:43 +0000
+Message-ID: <279795.rc1472349665@nixpkgs.nixlore.dev>
+In-Reply-To: <279795.rc1472224002@nixpkgs.nixlore.dev>
+References: <279795@nixpkgs.nixlore.dev> <279795.rc1472224002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279795#discussion_r1472224002
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279795#discussion_r1472349665
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +, copyDesktopItems
 > +, electron # Note: running with electron_26 leads to a crash after a few seconds
 
-This comment is outdated. Does `electron_28` work fine?
+I am not sure I get what you mean, does it not crash for you with `electron_26`? And yes, it seems to work with `electron_28`.

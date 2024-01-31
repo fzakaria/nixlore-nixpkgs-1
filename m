@@ -1,43 +1,29 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Similar derivations: cargo-espflash and espflash
-Date: Wed, 31 Jan 2024 09:57:02 +0000
-Message-ID: <285240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update environment helpers in dockerTools docs, add fakeNss section
+Date: Wed, 31 Jan 2024 09:57:57 +0000
+Message-ID: <285223.rc1472578596@nixpkgs.nixlore.dev>
+In-Reply-To: <285223.patch.0445c39047e7@nixpkgs.nixlore.dev>
+References: <285223@nixpkgs.nixlore.dev> <285223.patch.0445c39047e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285240
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285223#discussion_r1472578596
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+> @@ -902,102 +902,192 @@ The `name` argument is the name of the derivation output, which defaults to `fro
+> [...]
+> +See [](#sec-fakeNss).
+>  
+>  ### shadowSetup {#ssec-pkgs-dockerTools-shadowSetup}
+>  
+> -This constant string is a helper for setting up the base files for managing users and groups, only if such files don't exist already. It is suitable for being used in a [`buildImage` `runAsRoot`](#ex-dockerTools-buildImage-runAsRoot) script for cases like in the example below:
+> +This is a script that sets up files needed for [`shadow`](https://github.com/shadow-maint/shadow) to work (using the `shadow` package from Nixpkgs), and provides all its binaries in `PATH` to allow follow-up scripts to use them.
+> +It is similar to [`fakeNss`](#sssec-pkgs-dockerTools-helpers-fakeNss), but only sets up a `root` user with different values for the home directory and the shell to use, in addition to setting up files for [PAM](https://en.wikipedia.org/wiki/Linux_PAM) and a {manpage}`login.defs(5)` file.
+> +Due to how it sets up everything for `shadow` to work, you can add any extra users and/or groups yourself with its utilities.
 
-Recently (https://github.com/NixOS/nixpkgs/pull/275490) the new package `espflash` was added to nixpkgs.
-But the outputs are extremely similar to the existing package `cargo-espflash`, except that it doesn't contain the cargo wrapper executable:
-
+```suggestion
+You can add any extra users and/or groups yourself with `shadow`'s commands.
 ```
-$ nix build .#espflash
-$ find ./result/
-./result/
-./result/bin
-./result/bin/espflash
-$ nix build .#cargo-espflash
-$ find ./result/
-./result/
-./result/bin
-./result/bin/cargo-espflash
-./result/bin/espflash
-```
-
-and the nixpkgs source files for [espflash](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/embedded/espflash/default.nix) and the existing [cargo-espflash](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/rust/cargo-espflash/default.nix) are very similar as well.
-
-Does it really make sense to have them as completly separate derivations? It confused me for a while trying to find out if there were any non-obvious differences.
-
-@matthiasbeyer @newAM
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/285240

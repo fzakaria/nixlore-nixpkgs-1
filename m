@@ -1,147 +1,54 @@
 From: "William Boulanger" <willbou2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] element-desktop-nightly: added package
-Date: Wed, 31 Jan 2024 04:23:04 +0000
-Message-ID: <285179.patch.eec12c3e585d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] element-desktop-nightly: removed some trailing whitespaces
+Date: Wed, 31 Jan 2024 04:23:05 +0000
+Message-ID: <285179.patch.d36373d3d425@nixpkgs.nixlore.dev>
 In-Reply-To: <285179@nixpkgs.nixlore.dev>
 References: <285179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285179/commits/eec12c3e585db18aa7d44d13a00bb2bde8739b89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285179/commits/d36373d3d425b358433788b1321f8eba7f8543dd
 X-GitHub-Login: willbou1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../element-desktop-nightly/default.nix       | 122 ++++++++++++++++++
- 1 file changed, 122 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/element-desktop-nightly/default.nix
+ .../element-desktop-nightly/default.nix                   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/element-desktop-nightly/default.nix b/pkgs/applications/networking/instant-messengers/element-desktop-nightly/default.nix
-new file mode 100644
-index 000000000000..b6b86d1ad894
---- /dev/null
+index b6b86d1ad894..9502183ed159 100644
+--- a/pkgs/applications/networking/instant-messengers/element-desktop-nightly/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/element-desktop-nightly/default.nix
-@@ -0,0 +1,122 @@
-+{ stdenv, fetchurl, dpkg, lib,
-+alsaLib, atk, cairo, cups, curl, dbus, expat, fontconfig, freetype, gdk-pixbuf, glib, glibc, gnome2, gnome3, gtk3, libappindicator-gtk3, libdrm, libGL, libnotify, libpulseaudio, libsecret, libv4l, libxkbcommon, mesa, nspr, nss, pango, sqlcipher, systemd, wrapGAppsHook, xdg-utils, xorg, at-spi2-atk, libuuid, at-spi2-core }:
+@@ -65,12 +65,12 @@ let
+     src = if stdenv.hostPlatform.system == "x86_64-linux" then
+         fetchurl {
+             url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_${version}_amd64.deb";
+-           sha256 = "1biv7w4dn6ymin8mwwzkkq01lzjmzf2qjip4k84ng14hmd1ss3lj"; 
++            sha256 = "1biv7w4dn6ymin8mwwzkkq01lzjmzf2qjip4k84ng14hmd1ss3lj";
+         }
+     else if stdenv.hostPlatform.system == "aarch64-linux" then
+         fetchurl {
+             url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_${version}_arm64.deb";
+-           sha256 = "1lb331kqrya5hsss505wv0iy2a0h24n3nji491w56k6c6ymwzim6"; 
++            sha256 = "1lb331kqrya5hsss505wv0iy2a0h24n3nji491w56k6c6ymwzim6";
+         }
+     else
+         throw "element-desktop-nightly is not supported on ${stdenv.hostPlatform.system}";
+@@ -89,14 +89,14 @@ in stdenv.mkDerivation {
+         glib
+         xdg-utils
+     ];
+-    
 +
-+################################################################################
-+# Based on element-desktop-nightly package from AUR:
-+# https://aur.archlinux.org/packages/element-desktop-nightly-bin
-+################################################################################
-+let
-+    version = "2024012701";
+     installPhase = ''
+         mkdir -p $out
+         dpkg -x $src $out
+ 
+         cp -av $out/usr/* $out
+         rm -rf $out/usr
+-        
 +
-+    rpath = lib.makeLibraryPath [
-+        alsaLib
-+        atk
-+        at-spi2-atk
-+        at-spi2-core
-+        cairo
-+        cups
-+        curl
-+        dbus
-+        expat
-+        fontconfig
-+        freetype
-+        glib
-+        glibc
-+        libdrm
-+        libsecret
-+        libuuid
-+        mesa
-+        sqlcipher
-+
-+        gnome2.GConf
-+        gdk-pixbuf
-+        gtk3
-+        libappindicator-gtk3
-+
-+        gnome3.gnome-keyring
-+
-+        libnotify
-+        libGL
-+        libpulseaudio
-+        nspr
-+        nss
-+        pango
-+        stdenv.cc.cc
-+        systemd
-+        libv4l
-+        xdg-utils
-+
-+        libxkbcommon
-+        xorg.libxkbfile
-+        xorg.libX11
-+        xorg.libXcomposite
-+        xorg.libXcursor
-+        xorg.libXdamage
-+        xorg.libXext
-+        xorg.libXfixes
-+        xorg.libXi
-+        xorg.libXrandr
-+        xorg.libXrender
-+        xorg.libXtst
-+        xorg.libXScrnSaver
-+        xorg.libxcb
-+    ] + ":${stdenv.cc.cc.lib}/lib64";
-+
-+    src = if stdenv.hostPlatform.system == "x86_64-linux" then
-+        fetchurl {
-+            url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_${version}_amd64.deb";
-+           sha256 = "1biv7w4dn6ymin8mwwzkkq01lzjmzf2qjip4k84ng14hmd1ss3lj"; 
-+        }
-+    else if stdenv.hostPlatform.system == "aarch64-linux" then
-+        fetchurl {
-+            url = "https://packages.element.io/debian/pool/main/e/element-nightly/element-nightly_${version}_arm64.deb";
-+           sha256 = "1lb331kqrya5hsss505wv0iy2a0h24n3nji491w56k6c6ymwzim6"; 
-+        }
-+    else
-+        throw "element-desktop-nightly is not supported on ${stdenv.hostPlatform.system}";
-+
-+in stdenv.mkDerivation {
-+    pname = "element-desktop-nightly";
-+    inherit version;
-+    inherit src;
-+    system = stdenv.hostPlatform.system;
-+
-+    buildInputs = [ dpkg ];
-+    dontUnpack = true;
-+
-+    nativeBuildInputs = [
-+        wrapGAppsHook
-+        glib
-+        xdg-utils
-+    ];
-+    
-+    installPhase = ''
-+        mkdir -p $out
-+        dpkg -x $src $out
-+
-+        cp -av $out/usr/* $out
-+        rm -rf $out/usr
-+        
-+        mkdir -p $out/bin
-+        ln -s $out/opt/Element-Nightly/element-desktop-nightly $out/bin/element-desktop-nightly
-+    '';
-+
-+    postFixup = ''
-+        for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* -or -name \*.node\* \) ); do
-+            patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-+            patchelf --set-rpath ${rpath}:$out/opt/Element-Nightly $file || true
-+        done
-+
-+        # Fix the desktop link
-+        substituteInPlace $out/share/applications/element-desktop-nightly.desktop \
-+            --replace /opt $out/opt
-+    '';
-+
-+    meta = with lib; {
-+        description = "A feature-rich client for Matrix.org (nightly unstable build)";
-+        homepage = "https://element.io";
-+        license = licenses.asl20;
-+        maintainers = teams.matrix.members;
-+        mainProgram = "element-desktop-nightly";
-+    };
-+}
+         mkdir -p $out/bin
+         ln -s $out/opt/Element-Nightly/element-desktop-nightly $out/bin/element-desktop-nightly
+     '';

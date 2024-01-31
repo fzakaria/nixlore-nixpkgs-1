@@ -1,49 +1,54 @@
-From: "Pyxels" <Pyxels@users.noreply.github.com>
+From: "Pyxels" <39232833+Pyxels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.gruvbox-baby: init at 2024-01-25
-Date: Wed, 31 Jan 2024 13:41:02 +0000
-Message-ID: <285278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.gruvbox-baby: init at 2024-01-25
+Date: Wed, 31 Jan 2024 13:41:03 +0000
+Message-ID: <285278.patch.06208fadd6ee@nixpkgs.nixlore.dev>
+In-Reply-To: <285278@nixpkgs.nixlore.dev>
+References: <285278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285278/commits/06208fadd6eef4d7f9a9a44f7be3978b9f77a3af
 X-GitHub-Login: Pyxels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [luisiacc/gruvbox-baby](https://github.com/luisiacc/gruvbox-baby): _Gruvbox theme for neovim with full 🎄TreeSitter support._
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285278
-base-commit: 59dece6022b8e3323a8cc47cfaec4ccb76e54767
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 426e2224254b..8f9503ba92f9 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -4247,6 +4247,18 @@ final: prev:
+     meta.homepage = "https://github.com/morhetz/gruvbox/";
+   };
+ 
++  gruvbox-baby = buildVimPlugin {
++    pname = "gruvbox-baby";
++    version = "2024-01-25";
++    src = fetchFromGitHub {
++      owner = "luisiacc";
++      repo = "gruvbox-baby";
++      rev = "bd52e62d8134647090108189e69c8b3cd18bdbbf";
++      sha256 = "17wnc3zpxki0fy8fbkinj0jvf6hnkz139x6yrg7hmj97aa8rh4sj";
++    };
++    meta.homepage = "https://github.com/luisiacc/gruvbox-baby/";
++  };
++
+   gruvbox-flat-nvim = buildVimPlugin {
+     pname = "gruvbox-flat.nvim";
+     version = "2023-05-27";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 986d67c5e819..90bd964df1af 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -354,6 +354,7 @@ https://github.com/liuchengxu/graphviz.vim/,,
+ https://github.com/blazkowolf/gruber-darker.nvim/,,
+ https://github.com/gruvbox-community/gruvbox/,,gruvbox-community
+ https://github.com/morhetz/gruvbox/,,
++https://github.com/luisiacc/gruvbox-baby/,HEAD,
+ https://github.com/eddyekofo94/gruvbox-flat.nvim/,,
+ https://github.com/sainnhe/gruvbox-material/,,
+ https://github.com/ellisonleao/gruvbox.nvim/,,

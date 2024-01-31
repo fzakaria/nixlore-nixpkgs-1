@@ -1,15 +1,27 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spglib: 2.2.0 -> 2.3.0
-Date: Wed, 31 Jan 2024 10:06:57 +0000
-Message-ID: <285154.merged.1706695617@nixpkgs.nixlore.dev>
-In-Reply-To: <285154@nixpkgs.nixlore.dev>
-References: <285154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update environment helpers in dockerTools docs, add fakeNss section
+Date: Wed, 31 Jan 2024 10:07:43 +0000
+Message-ID: <285223.rc1472591168@nixpkgs.nixlore.dev>
+In-Reply-To: <285223.rc1472589156@nixpkgs.nixlore.dev>
+References: <285223@nixpkgs.nixlore.dev> <285223.rc1472589156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285154
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285223#discussion_r1472591168
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40317287be0bd686857f999e8bfbecddaf3033ab.
+> diff --git a/doc/build-helpers/images/dockertools.section.md b/doc/build-helpers/images/dockertools.section.md
+> @@ -902,102 +902,192 @@ The `name` argument is the name of the derivation output, which defaults to `fro
+> [...]
+> +:::{.example #ex-dockerTools-shadowSetup-buildImage}
+> +# Using `dockerTools.shadowSetup` with `dockerTools.buildImage`
+>  
+> -It provides a `/etc/passwd` and `/etc/group`, containing `root` and `nobody`
+> -users and groups.
+> +This is an example that shows how to use `shadowSetup` with `dockerTools.buildImage`.
+> +Note that the extra script in `runAsRoot` uses `groupadd` and `useradd`, which are binaries provided by the `shadow` package.
+> +These binaries are added to the `PATH` because of the `shadowSetup` script.
+
+This should be added to the earlier text too!

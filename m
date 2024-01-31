@@ -1,63 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/51] rita: init at 4.8.0
-Date: Wed, 31 Jan 2024 16:31:06 +0000
-Message-ID: <285308.patch.5e6e8fa889cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/51] unison-ucm: 0.5.13 -> 0.5.14
+Date: Wed, 31 Jan 2024 16:31:07 +0000
+Message-ID: <285308.patch.0785e80ae600@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/5e6e8fa889ccb4b58c8221f7b2ae7b9d8f8a7569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/0785e80ae60017ed922a73ee42b03b41d3d0ff7b
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Framework for detecting command and control communication through network traffic analysis
-
-https://github.com/activecm/rita
-(cherry picked from commit 56b521174f07eda0f4a89dfbf83e77dc6c7fee5f)
+(cherry picked from commit 5c8c5664e814513a3af5610492ea0693854667c1)
 ---
- pkgs/by-name/ri/rita/package.nix | 34 ++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/by-name/ri/rita/package.nix
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
-new file mode 100644
-index 000000000000..d64002072a41
---- /dev/null
-+++ b/pkgs/by-name/ri/rita/package.nix
-@@ -0,0 +1,34 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "rita";
-+  version = "4.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "activecm";
-+    repo = "rita";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-w86fGRH9pIqONgvdYpsHDNkE0BAuhzArET+NLIpRg/w=";
-+  };
-+
-+  vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=github.com/activecm/rita/config.Version=${version}"
-+    "-X=github.com/activecm/rita/config.ExactVersion=${version}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Framework for detecting command and control communication through network traffic analysis";
-+    homepage = "https://github.com/activecm/rita";
-+    changelog = "https://github.com/activecm/rita/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "rita";
-+  };
-+}
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index ab1e8aeea6f2..402171764800 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -11,17 +11,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.13";
++  version = "0.5.14";
+ 
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-/iaL3jTwUeGhfPgZ08njopkOC5t4RY3zggn0n2zLTnw=";
++      hash = "sha256-LLyJy0qz5qm08Xj+mb09lBN5sw3v8AnaSYv832sYefg=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-ZxuHpcyt0zxXMiltue99Tzrlvsrrb1cL3LNcGIo5NsI=";
++      hash = "sha256-sIw3mc78cGPi+E+fXEpMvt+IEfPW03lex30bs0TVevo=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.

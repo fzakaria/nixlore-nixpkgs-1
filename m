@@ -1,17 +1,23 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Bujiraso" <Bujiraso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Implicit attribute defaults/overrides inside package definition
-Date: Wed, 31 Jan 2024 20:22:42 +0000
-Message-ID: <273534.c1919888722@nixpkgs.nixlore.dev>
-In-Reply-To: <273534@nixpkgs.nixlore.dev>
-References: <273534@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Desktop: Display bounds broken & mouse-click completely unusable, userland entirely broken on 23.11
+Date: Wed, 31 Jan 2024 21:22:05 +0000
+Message-ID: <273549.c1919991359@nixpkgs.nixlore.dev>
+In-Reply-To: <273549@nixpkgs.nixlore.dev>
+References: <273549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273534#issuecomment-1919888722
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273549#issuecomment-1919991359
+X-GitHub-Login: Bujiraso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For instance, evaluating `gcc.__versions.something` requires that we evaluate `gcc`, as well as `something`, which has a real performance cost when applied at a scale that isn't tiny.
+This is still occurring today.
+Using another getty (CTRL+ALT+F2) to kill the `session-c1.scope` via systemd _seems_ to let me log-in, but things are unstable.
+The screen keeps locking up entirely, the mouse cursor goes back to the X11 default black :x: and odd things are happening.
 
-With [lazy attribute sets](https://github.com/NixOS/nix/pull/4154) this could be improved. I'd like to pick up that PR again, cases where it seems useful frequently appear.
+I cannot @ any maintainers with my current role settings, so could someone please do so? Thanks
+I would appreciate debugging help on this.
+I have another laptop of the same model where 23.11 works and the diff is absurd between what's working and what's not. I can't spot the problem. This is the full delta:
+
+`[clipped -- I got to the point where the only delta was UUID's on the filesystems. Nothing else]`

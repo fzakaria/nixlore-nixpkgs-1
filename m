@@ -1,15 +1,15 @@
-From: "imrying" <imrying@users.noreply.github.com>
+From: "carschandler" <carschandler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] (dlang-dfmt): (init at version v0.15.0)
-Date: Sun, 28 Jan 2024 19:22:52 +0000
-Message-ID: <264148.closed.1706469772@nixpkgs.nixlore.dev>
-In-Reply-To: <264148@nixpkgs.nixlore.dev>
-References: <264148@nixpkgs.nixlore.dev>
+Subject: Re: Package request: codelldb (standalone binary)
+Date: Wed, 31 Jan 2024 20:49:37 +0000
+Message-ID: <264141.c1919932386@nixpkgs.nixlore.dev>
+In-Reply-To: <264141@nixpkgs.nixlore.dev>
+References: <264141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264148
-X-GitHub-Login: imrying
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264141#issuecomment-1919932386
+X-GitHub-Login: carschandler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@nigelgbanks it would also be nice to add an alias package for the VS Code extension called `codelldb` instead of `vscode-lldb` since that is the project's official name now. It took me a while to find it because I never knew it was formerly called `vscode-lldb`.

@@ -1,15 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_squeak_5.3-19459_=E2=86=92_6.0-22148?=
-Date: Wed, 31 Jan 2024 18:37:47 +0000
-Message-ID: <282414.c1919708870@nixpkgs.nixlore.dev>
-In-Reply-To: <282414@nixpkgs.nixlore.dev>
-References: <282414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
+Date: Wed, 31 Jan 2024 19:04:21 +0000
+Message-ID: <282148.rc1473330613@nixpkgs.nixlore.dev>
+In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
+References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282414#issuecomment-1919708870
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1473330613
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we should merge what Squeak packages we have into one. I am listed as maintainer but I'm not using Squeak enough to make an update and test it thoroughly.
+> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
+> @@ -1,89 +1,73 @@
+> [...]
+> -  configurePhase = ''
+> -    runHook preConfigure
+> +  inherit bazel;
+>  
+> -    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
+> -    cd src && python build_mozc.py gyp --gypdir=${python3Packages.gyp}/bin --server_dir=$out/lib/mozc
+> +  fetchAttrs = {
+> +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
+
+This problem should be fixed now. I replaced all the http urls with a file path from a github repo.
+Let's wait a few more days and check again if anything fails.

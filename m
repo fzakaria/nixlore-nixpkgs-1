@@ -1,43 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/51] yggdrasil: 0.5.4 -> 0.5.5
-Date: Wed, 31 Jan 2024 16:31:03 +0000
-Message-ID: <285308.patch.21df2e176924@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/51] db-rest: 6.0.3 -> 6.0.4
+Date: Wed, 31 Jan 2024 16:31:04 +0000
+Message-ID: <285308.patch.ca7dc5197c71@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/21df2e176924bf426214ce6151c4c504a0de93cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/ca7dc5197c71f97dc7d86a2de58c7575354deea2
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6ac322baa39e7ace8a7aff1d21b7fe22618f83e6)
+(cherry picked from commit e426c6dc6a2a1a0661d75b02ef005dbc6da24aa2)
 ---
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/db-rest/default.nix | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 9ba083e0fb34..70e352e73092 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/db-rest/default.nix b/pkgs/servers/db-rest/default.nix
+index 8eab440e523b..8594dccbbd00 100644
+--- a/pkgs/servers/db-rest/default.nix
++++ b/pkgs/servers/db-rest/default.nix
+@@ -7,7 +7,7 @@
+ }:
+ buildNpmPackage rec {
+   pname = "db-rest";
+-  version = "6.0.3";
++  version = "6.0.4";
  
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.4";
-+  version = "0.5.5";
+   nodejs = nodejs_18;
  
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    sha256 = "sha256-or+XTt8V/1BuLSJ53w1aKqJfx3Pka6VmC4TpvpP83+0=";
-+    sha256 = "sha256-ZInSgHjur2C+G6h/VcYtlCt0YLWwMIrz84UkDBbR73s=";
+@@ -15,19 +15,10 @@ buildNpmPackage rec {
+     owner = "derhuerst";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-kHT8/8ivqcP6YRBvkZ4jpJ/xBMM1PddLgV1Z/MFmSTM=";
++    hash = "sha256-guiAtPOvU/yqspq+G+mTSIFqBp6Kl0JZBPfjPC+ZM1g=";
    };
  
--  vendorHash = "sha256-K7VJ+1x7+DgdwTjEgZ7sJ7SaCssBg+ukQupJ/1FN4F0=";
-+  vendorHash = "sha256-Ar0mWVFgLP1eYeKalaazZLKaLMXoe2bOGYkruzaKW88=";
+-  patches = [
+-    # add files and bin property to package.json
+-    # keep until https://github.com/derhuerst/db-rest/pull/37 is merged and released
+-    (fetchpatch {
+-      url = "https://github.com/derhuerst/db-rest/commit/7d2c8bebdd5e8152b181748e3c36683ecf9e71c9.patch";
+-      hash = "sha256-KyNcvSJLQrX8BO/4814wefeeC+s0pvM2ng44q6diU24=";
+-    })
+-  ];
+-
+-  npmDepsHash = "sha256-d/Qs194TU4ooy6GsBsZhrf5H1iPCUnlieBgtuqfAtkQ=";
++  npmDepsHash = "sha256-lJT344HpHJFN3QO6kVAj1NhRFTwS+EVkR0ePbtIguFo=";
  
-   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
- 
+   preConfigure = ''
+     patchShebangs ./build/index.js

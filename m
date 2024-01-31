@@ -1,61 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python311Packages.georss-client: refactor
-Date: Wed, 31 Jan 2024 21:19:52 +0000
-Message-ID: <285371.patch.1af6ef59557a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python311Packages.georss-client: 0.15 -> 0.17
+Date: Wed, 31 Jan 2024 21:19:53 +0000
+Message-ID: <285371.patch.a927ecc6bdeb@nixpkgs.nixlore.dev>
 In-Reply-To: <285371@nixpkgs.nixlore.dev>
 References: <285371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285371/commits/1af6ef59557af0662e5e8252029e779b66fec4c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285371/commits/a927ecc6bdebe728473198a92fe920fbb0f28a13
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/exxamalte/python-georss-client/compare/refs/tags/v0.15...v0.17
+
+Changelog: https://github.com/exxamalte/python-georss-client/releases/tag/v0.17
 ---
- .../python-modules/georss-client/default.nix           | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/georss-client/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/georss-client/default.nix b/pkgs/development/python-modules/georss-client/default.nix
-index d6529cbf9fec..5a76c38c3cfd 100644
+index 5a76c38c3cfd..51d895456da3 100644
 --- a/pkgs/development/python-modules/georss-client/default.nix
 +++ b/pkgs/development/python-modules/georss-client/default.nix
-@@ -6,23 +6,28 @@
- , pytestCheckHook
- , pythonOlder
- , requests
-+, setuptools
- , xmltodict
- }:
+@@ -12,16 +12,16 @@
  
  buildPythonPackage rec {
    pname = "georss-client";
-   version = "0.15";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "0.15";
++  version = "0.17";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
      owner = "exxamalte";
      repo = "python-georss-client";
--    rev = "v${version}";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-D1ggfEDU+vlFmi1USwdHj1due0PrCQCpKF4zaarHCFs=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-D1ggfEDU+vlFmi1USwdHj1due0PrCQCpKF4zaarHCFs=";
++    hash = "sha256-DvQifO/jirpacWZccK4WPxnm/iYs1qT5nAYQUDoleO4=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     haversine
-     xmltodict
-@@ -41,6 +46,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for accessing GeoRSS feeds";
-     homepage = "https://github.com/exxamalte/python-georss-client";
-+    changelog = "https://github.com/exxamalte/python-georss-client/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+   nativeBuildInputs = [

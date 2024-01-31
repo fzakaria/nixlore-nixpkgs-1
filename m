@@ -1,12 +1,12 @@
 From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.vscode-json-languageserver: set meta.mainProgram
-Date: Wed, 31 Jan 2024 12:41:13 +0000
-Message-ID: <285106.r1853639717@nixpkgs.nixlore.dev>
-In-Reply-To: <285106@nixpkgs.nixlore.dev>
-References: <285106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xxHash: set meta.mainProgram
+Date: Wed, 31 Jan 2024 12:42:01 +0000
+Message-ID: <285099.r1853641160@nixpkgs.nixlore.dev>
+In-Reply-To: <285099@nixpkgs.nixlore.dev>
+References: <285099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285106#pullrequestreview-1853639717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285099#pullrequestreview-1853641160
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

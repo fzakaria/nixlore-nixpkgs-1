@@ -1,19 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.1 -> 1.14.1-unstable-2024-01-30
-Date: Wed, 31 Jan 2024 17:16:31 +0000
-Message-ID: <279565.c1919554638@nixpkgs.nixlore.dev>
-In-Reply-To: <279565@nixpkgs.nixlore.dev>
-References: <279565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systembus-notify: fix dbus connection failure
+Date: Wed, 31 Jan 2024 17:39:44 +0000
+Message-ID: <280054.rc1473210490@nixpkgs.nixlore.dev>
+In-Reply-To: <280054.rc1472651009@nixpkgs.nixlore.dev>
+References: <280054@nixpkgs.nixlore.dev> <280054.rc1472651009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279565#issuecomment-1919554638
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280054#discussion_r1473210490
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello,
+> diff --git a/pkgs/applications/misc/systembus-notify/default.nix b/pkgs/applications/misc/systembus-notify/default.nix
+> @@ -17,7 +17,9 @@ let
+>        Type = "exec";
+>        ExecStart = "@out@/bin/systembus-notify";
+>        PrivateTmp = true;
+> -      ProtectHome = true;
+> +      # NB. We cannot `ProtectHome`, or it would block session dbus access.
+> +      InaccessiblePaths = "/home";
 
-I would like to merge this PR, but, I see that there has been newer commit upstream since then.
-
-Do you think you could update your PR, so I can merge it?
+It's a user service under `$out/lib/systemd/user`. I don't think it can access `/root` anyway.

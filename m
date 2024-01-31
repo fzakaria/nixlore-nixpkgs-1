@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwi: 2.3.1 -> 2.4.0
-Date: Wed, 31 Jan 2024 11:57:31 +0000
-Message-ID: <285201.merged.1706702251@nixpkgs.nixlore.dev>
-In-Reply-To: <285201@nixpkgs.nixlore.dev>
-References: <285201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
+Date: Wed, 31 Jan 2024 11:57:37 +0000
+Message-ID: <285241.rc1472720667@nixpkgs.nixlore.dev>
+In-Reply-To: <285241.rc1472715141@nixpkgs.nixlore.dev>
+References: <285241@nixpkgs.nixlore.dev> <285241.rc1472715141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285201
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#discussion_r1472720667
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8af8932d42e1ba3cd7ac74d4585426e245ed403e.
+> diff --git a/pkgs/by-name/re/resonance/package.nix b/pkgs/by-name/re/resonance/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    dbus
+> +    glib
+> +    gtk4
+> +    libadwaita
+> +    openssl
+> +    python3
+
+What do you mean to be exact?

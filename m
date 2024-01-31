@@ -1,25 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
-Date: Wed, 31 Jan 2024 08:09:38 +0000
-Message-ID: <281183.c1918590603@nixpkgs.nixlore.dev>
-In-Reply-To: <281183@nixpkgs.nixlore.dev>
-References: <281183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 18.2.0 -> 18.2.1
+Date: Wed, 31 Jan 2024 11:36:03 +0000
+Message-ID: <281474.c1918931463@nixpkgs.nixlore.dev>
+In-Reply-To: <281474@nixpkgs.nixlore.dev>
+References: <281474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1918590603
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281474#issuecomment-1918931463
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll try and find time to review it, this week-end, if I cannot, I'll let you know as soon as possible
+> but the NixOS tests fail due to missing python modules on some services.
 
-Thanks! :)
-
-> So far, my understanding is that testing this PR shows :
-> - self-test of the CLI passes
-> - pytest are also green besides the ones that were added to be ignored.
-> 
-> Do you agree ?
-
-Yes, exactly.
+@fpletz Can you post the output?

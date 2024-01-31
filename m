@@ -1,28 +1,20 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
-Date: Wed, 31 Jan 2024 19:42:48 +0000
-Message-ID: <285295.rc1473378860@nixpkgs.nixlore.dev>
-In-Reply-To: <285295.rc1473363942@nixpkgs.nixlore.dev>
-References: <285295@nixpkgs.nixlore.dev> <285295.rc1473363942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.2 -> 3.2.3
+Date: Wed, 31 Jan 2024 19:44:17 +0000
+Message-ID: <285343.c1919813126@nixpkgs.nixlore.dev>
+In-Reply-To: <285343@nixpkgs.nixlore.dev>
+References: <285343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#discussion_r1473378860
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285343#issuecomment-1919813126
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -120,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
->        (lib.withFeature rtmpSupport "librtmp")
->        (lib.withFeature rustlsSupport "rustls")
->        (lib.withFeature zstdSupport "zstd")
-> +      (lib.withFeature pslSupport "libpsl")
+Result of `nixpkgs-review pr 285343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Curl currently requires explicitly specifying that PSL support should be disabled.
-Error without this line:
-```
-       > checking whether to use builtin CA store of SSL library... yes
-       > checking for library containing psl_builtin... no
-       > configure: error: libpsl was not found
-```
+  2 packages built:
+
+- checkov
+- checkov.dist

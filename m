@@ -1,15 +1,15 @@
-From: "Eisfunke" <Eisfunke@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/gitlab: Add CI database connection for >=15.9"
-Date: Wed, 31 Jan 2024 21:32:15 +0000
-Message-ID: <280395.c1920005222@nixpkgs.nixlore.dev>
-In-Reply-To: <280395@nixpkgs.nixlore.dev>
-References: <280395@nixpkgs.nixlore.dev>
+Subject: Re: networking.wireless.environmentFile doesn't accept complicated paths
+Date: Wed, 31 Jan 2024 22:28:59 +0000
+Message-ID: <280360.c1920091640@nixpkgs.nixlore.dev>
+In-Reply-To: <280360@nixpkgs.nixlore.dev>
+References: <280360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280395#issuecomment-1920005222
-X-GitHub-Login: Eisfunke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280360#issuecomment-1920091640
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you happen to have any details or links to why and how exactly the change broke git clones?
+No problem. I'll just close the issue for now.

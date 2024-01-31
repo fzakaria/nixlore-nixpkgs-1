@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager isn't started automatically
-Date: Wed, 31 Jan 2024 10:55:57 +0000
-Message-ID: <283717.c1918868968@nixpkgs.nixlore.dev>
-In-Reply-To: <283717@nixpkgs.nixlore.dev>
-References: <283717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] oil: rename to oil-python, oil: init at 0.20.0
+Date: Wed, 31 Jan 2024 11:52:32 +0000
+Message-ID: <284046.c1918956500@nixpkgs.nixlore.dev>
+In-Reply-To: <284046@nixpkgs.nixlore.dev>
+References: <284046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283717#issuecomment-1918868968
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284046#issuecomment-1918956500
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+It's a bit unclear to me what this is for in comparison to oil itself -- could the description maybe explain this better?
 
-https://discourse.nixos.org/t/raspberry-pi-zero-2-w-and-nixos-unstable-broken-wifi/39073/2
+Also, I think you should add yourself as a maintainer rather than copying the maintainers from oil :)

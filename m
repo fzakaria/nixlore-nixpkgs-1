@@ -1,19 +1,21 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "rettetdemdativ" <rettetdemdativ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
-Date: Wed, 31 Jan 2024 09:55:13 +0000
-Message-ID: <284804.c1918762754@nixpkgs.nixlore.dev>
-In-Reply-To: <284804@nixpkgs.nixlore.dev>
-References: <284804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidtui: 0.3.7 -> 0.3.8
+Date: Wed, 31 Jan 2024 09:56:25 +0000
+Message-ID: <284919.c1918764820@nixpkgs.nixlore.dev>
+In-Reply-To: <284919@nixpkgs.nixlore.dev>
+References: <284919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#issuecomment-1918762754
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284919#issuecomment-1918764820
+X-GitHub-Login: rettetdemdativ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > However the icon in the login page isn't showing properly...
-> 
-> Does this also happen for other gtk4 apps?
+Result of `nixpkgs-review pr 284919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not sure... I don't use macOS often and before this PR I didn't even knew GTK works on macOS...
+  1 package built:
+
+- invidtui
+
+also tested binary

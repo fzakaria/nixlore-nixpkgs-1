@@ -1,19 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdp-tools: 1.4.1 -> 1.4.2
-Date: Wed, 31 Jan 2024 07:27:08 +0000
-Message-ID: <285217.r1853046120@nixpkgs.nixlore.dev>
-In-Reply-To: <285217@nixpkgs.nixlore.dev>
-References: <285217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twm: 0.8.2 -> 0.9.0
+Date: Wed, 31 Jan 2024 07:37:00 +0000
+Message-ID: <285196.r1853060247@nixpkgs.nixlore.dev>
+In-Reply-To: <285196@nixpkgs.nixlore.dev>
+References: <285196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285217#pullrequestreview-1853046120
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285196#pullrequestreview-1853060247
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks pretty small and I see no issues.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

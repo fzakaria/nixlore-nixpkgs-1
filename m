@@ -1,17 +1,19 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed: 1.12.0 -> 1.13.0
-Date: Wed, 31 Jan 2024 12:34:40 +0000
-Message-ID: <284946.r1853627963@nixpkgs.nixlore.dev>
-In-Reply-To: <284946@nixpkgs.nixlore.dev>
-References: <284946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exportarr: 1.6.0 -> 1.6.1
+Date: Wed, 31 Jan 2024 13:00:09 +0000
+Message-ID: <284676.c1919059463@nixpkgs.nixlore.dev>
+In-Reply-To: <284676@nixpkgs.nixlore.dev>
+References: <284676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284946#pullrequestreview-1853627963
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284676#issuecomment-1919059463
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Maybe you ping me next time and I fix it. But just removing the code, without even trying to fix it, is not a great idea.
 
-Reviewed-by: knl <knl@users.noreply.github.com>
+I don't think so. Since even the port was wrong, the test waits for a very long time and this needlessly occupies build slots on hydra builders. This is just a waste and until you are able to come up with a working test it's better to remove it.
+
+And I was actually trying to actually fix your test, but the test doesn't even spawn a sonarr instance to configure exportarr to use it. It would have required more time than I was willing to spend. Why put the blame on me now for removing code that should have never made its way into nixpkgs in the first place?

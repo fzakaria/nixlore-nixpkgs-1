@@ -1,17 +1,24 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: warn if `-trimpath` or `-mod=` is used, remove explicit usage
-Date: Wed, 31 Jan 2024 18:01:24 +0000
-Message-ID: <278115.r1854479755@nixpkgs.nixlore.dev>
-In-Reply-To: <278115@nixpkgs.nixlore.dev>
-References: <278115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] hyprprop: init at 1.0-20230314
+Date: Wed, 31 Jan 2024 23:05:19 +0000
+Message-ID: <278114.rc1473591116@nixpkgs.nixlore.dev>
+In-Reply-To: <278114.patch.265c2d8fd89e@nixpkgs.nixlore.dev>
+References: <278114@nixpkgs.nixlore.dev> <278114.patch.265c2d8fd89e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115#pullrequestreview-1854479755
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278114#discussion_r1473591116
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hy/hyprevents/package.nix b/pkgs/by-name/hy/hyprevents/package.nix
+> @@ -0,0 +1,45 @@
+> +{ fetchFromGitHub
+> +, lib
+> +, makeWrapper
+> +, stdenv
 
-Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>
+```suggestion
+, stdenvNoCC
+```

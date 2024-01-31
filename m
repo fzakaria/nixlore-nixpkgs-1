@@ -1,107 +1,51 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/ttyd: add entrypoint option
-Date: Wed, 31 Jan 2024 17:08:26 +0000
-Message-ID: <285314.patch.a8880f1647e6@nixpkgs.nixlore.dev>
-In-Reply-To: <285314@nixpkgs.nixlore.dev>
-References: <285314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/sysupdate: allow lists in sysupdate config
+Date: Wed, 31 Jan 2024 17:18:37 +0000
+Message-ID: <285315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285314/commits/a8880f1647e6b8e83f1f9909bea17d4c0dbe8428
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285315
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/ttyd.nix | 32 ++++++++++++++++-----
- nixos/tests/web-servers/ttyd.nix            |  3 +-
- 2 files changed, 26 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
-index 1b7db0faff9f..14361df2bb66 100644
---- a/nixos/modules/services/web-servers/ttyd.nix
-+++ b/nixos/modules/services/web-servers/ttyd.nix
-@@ -62,7 +62,7 @@ in
-       username = mkOption {
-         type = types.nullOr types.str;
-         default = null;
--        description = "Username for basic authentication.";
-+        description = "Username for basic http authentication.";
-       };
- 
-       passwordFile = mkOption {
-@@ -70,7 +70,7 @@ in
-         default = null;
-         apply = value: if value == null then null else toString value;
-         description = ''
--          File containing the password to use for basic authentication.
-+          File containing the password to use for basic http authentication.
-           For insecurely putting the password in the globally readable store use
-           `pkgs.writeText "ttydpw" "MyPassword"`.
-         '';
-@@ -82,6 +82,26 @@ in
-         description = "Signal to send to the command on session close.";
-       };
- 
-+      entrypoint = mkOption {
-+        type = types.listOf types.str;
-+        default = [ "${pkgs.shadow}/bin/login" ];
-+        defaultText = lib.literalExpression ''
-+          [ "''${pkgs.shadow}/bin/login" ]
-+        '';
-+        example = lib.literalExpression ''
-+          [ (lib.getExe pkgs.htop) ]
-+        '';
-+        description = "Which command ttyd runs.";
-+        apply = lib.escapeShellArgs;
-+      };
-+
-+      user = mkOption {
-+        type = types.str;
-+        # `login` needs to be run as root
-+        default = "root";
-+        description = "Which unix user ttyd should run as.";
-+      };
-+
-       writeable = mkOption {
-         type = types.nullOr types.bool;
-         default = null; # null causes an eval error, forcing the user to consider attack surface
-@@ -193,9 +213,7 @@ in
-       wantedBy = [ "multi-user.target" ];
- 
-       serviceConfig = {
--        # Runs login which needs to be run as root
--        # login: Cannot possibly work without effective root
--        User = "root";
-+        User = cfg.user;
-         LoadCredential = lib.optionalString (cfg.passwordFile != null) "TTYD_PASSWORD_FILE:${cfg.passwordFile}";
-       };
- 
-@@ -203,11 +221,11 @@ in
-         PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/TTYD_PASSWORD_FILE")
-         ${pkgs.ttyd}/bin/ttyd ${lib.escapeShellArgs args} \
-           --credential ${lib.escapeShellArg cfg.username}:"$PASSWORD" \
--          ${pkgs.shadow}/bin/login
-+          ${cfg.entrypoint}
-       ''
-       else ''
-         ${pkgs.ttyd}/bin/ttyd ${lib.escapeShellArgs args} \
--          ${pkgs.shadow}/bin/login
-+          ${cfg.entrypoint}
-       '';
-     };
-   };
-diff --git a/nixos/tests/web-servers/ttyd.nix b/nixos/tests/web-servers/ttyd.nix
-index 739ebc3aac6e..b79a2032ec75 100644
---- a/nixos/tests/web-servers/ttyd.nix
-+++ b/nixos/tests/web-servers/ttyd.nix
-@@ -5,8 +5,7 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
-   nodes.readonly = { pkgs, ... }: {
-     services.ttyd = {
-       enable = true;
--      username = "foo";
--      passwordFile = pkgs.writeText "password" "bar";
-+      entrypoint = [ (lib.getExe pkgs.htop) ];
-       writeable = false;
-     };
-   };
+Lists are convenient to have in sysupdate configuration when using multiple `MatchPattern` under `Target` when the target can have multiple filenames. This use-case is helpful for BootLoaderSpec bootcounting where the target file on disk can have multiple filenames, and in order for sysupdate to properly ensure only N number of instances of this target exist at one time, we need to have multiple match patterns.
+
+Also in this PR is a fix for the broken systemd-sysupdate test
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285315
+base-commit: e3ff079965310fbe7bb19098c610709c83e07294

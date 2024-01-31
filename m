@@ -1,37 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.py3status: 3.55 -> 3.56
-Date: Wed, 31 Jan 2024 12:53:57 +0000
-Message-ID: <285267.patch.4a523a72bd79@nixpkgs.nixlore.dev>
-In-Reply-To: <285267@nixpkgs.nixlore.dev>
-References: <285267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden: 1.30.1 -> 1.30.3
+Date: Wed, 31 Jan 2024 13:05:44 +0000
+Message-ID: <285248.c1919068510@nixpkgs.nixlore.dev>
+In-Reply-To: <285248@nixpkgs.nixlore.dev>
+References: <285248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285267/commits/4a523a72bd79b053734811e8530e25a96061d5e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285248#issuecomment-1919068510
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/py3status/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Duplicate of #285225
 
-diff --git a/pkgs/development/python-modules/py3status/default.nix b/pkgs/development/python-modules/py3status/default.nix
-index 00552787cc50..004487bebbcd 100644
---- a/pkgs/development/python-modules/py3status/default.nix
-+++ b/pkgs/development/python-modules/py3status/default.nix
-@@ -24,12 +24,12 @@
- 
- buildPythonPackage rec {
-   pname = "py3status";
--  version = "3.55";
-+  version = "3.56";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HGOHJQWEvTTL+GXVb8ZS8DlL9dHWuS0PioP1bZ32PhI=";
-+    hash = "sha256-dHc5t8QO4wtwFlLkiaSu5Ern/MsxNHZMd5aeqWdKwNo=";
-   };
- 
-   nativeBuildInputs = [
+This PR added meta.changelog, too and webvault PR already exists at #284993. Marked the bot as draft.

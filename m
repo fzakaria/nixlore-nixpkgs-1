@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] dublin-traceroute: init at 2023.04.12
-Date: Wed, 31 Jan 2024 01:37:06 +0000
-Message-ID: <285137.merged.1706665026@nixpkgs.nixlore.dev>
-In-Reply-To: <285137@nixpkgs.nixlore.dev>
-References: <285137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.dbaeumer.vscode-eslint: 2.4.2 -> 2.4.4
+Date: Wed, 31 Jan 2024 01:37:31 +0000
+Message-ID: <285135.merged.1706665051@nixpkgs.nixlore.dev>
+In-Reply-To: <285135@nixpkgs.nixlore.dev>
+References: <285135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285135
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as fdf9cb57d51510878dd71d1c7ae4f4e734397966.
+Merged into release-23.11 as aa057f6e1229d7eb5c7279b3ae090daab214d49c.

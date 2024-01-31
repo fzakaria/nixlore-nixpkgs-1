@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustdesk-server: 1.1.9 -> 1.1.10-3
-Date: Wed, 31 Jan 2024 13:47:19 +0000
-Message-ID: <285239.merged.1706708839@nixpkgs.nixlore.dev>
-In-Reply-To: <285239@nixpkgs.nixlore.dev>
-References: <285239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rtfunicode: init at 1.4
+Date: Wed, 31 Jan 2024 13:48:06 +0000
+Message-ID: <285275.c1919137325@nixpkgs.nixlore.dev>
+In-Reply-To: <285275@nixpkgs.nixlore.dev>
+References: <285275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285239
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285275#issuecomment-1919137325
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe9057edb75c3755d64ee68bcb7a8ba6d3b42de6.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3369

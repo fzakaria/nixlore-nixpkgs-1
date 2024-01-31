@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
-Date: Wed, 31 Jan 2024 12:25:34 +0000
-Message-ID: <285241.c1919007297@nixpkgs.nixlore.dev>
-In-Reply-To: <285241@nixpkgs.nixlore.dev>
-References: <285241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capnproto-java: 0.1.15 -> 0.1.16
+Date: Wed, 31 Jan 2024 12:27:59 +0000
+Message-ID: <285172.merged.1706704079@nixpkgs.nixlore.dev>
+In-Reply-To: <285172@nixpkgs.nixlore.dev>
+References: <285172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#issuecomment-1919007297
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285172
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorted stuff alphabetically.
+Merged into master as 04159da1bb247b46707a5f71da244d52dbb65ffe.

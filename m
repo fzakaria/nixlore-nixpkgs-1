@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] navidrome: 0.50.2 -> 0.51.0
-Date: Wed, 31 Jan 2024 01:38:18 +0000
-Message-ID: <284817.merged.1706665098@nixpkgs.nixlore.dev>
-In-Reply-To: <284817@nixpkgs.nixlore.dev>
-References: <284817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppsspp: 1.16.1 -> 1.17
+Date: Wed, 31 Jan 2024 01:46:07 +0000
+Message-ID: <284559.merged.1706665567@nixpkgs.nixlore.dev>
+In-Reply-To: <284559@nixpkgs.nixlore.dev>
+References: <284559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284817
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284559
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as b5a5d1ce79f97e18790f2b42e48901e44be08e5b.
+Merged into master as 6cc3c7127fda73fe4b6b1358f0aa645e546e78ef.

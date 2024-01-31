@@ -1,114 +1,51 @@
-From: "Alex Kireeff" <alexkireeff@gmail.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] * added pettingzoo
-Date: Wed, 31 Jan 2024 23:44:14 +0000
-Message-ID: <285389.patch.1f76fe068926@nixpkgs.nixlore.dev>
-In-Reply-To: <285389@nixpkgs.nixlore.dev>
-References: <285389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.lttng: init at 2.13.11
+Date: Wed, 31 Jan 2024 23:57:31 +0000
+Message-ID: <285390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285389/commits/1f76fe0689267d8829eb8b064ca886e016a23779
-X-GitHub-Login: alexkireeff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285390
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pettingzoo/default.nix     | 75 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 77 insertions(+)
- create mode 100644 pkgs/development/python-modules/pettingzoo/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pettingzoo/default.nix b/pkgs/development/python-modules/pettingzoo/default.nix
-new file mode 100644
-index 000000000000..80f955199a94
---- /dev/null
-+++ b/pkgs/development/python-modules/pettingzoo/default.nix
-@@ -0,0 +1,75 @@
-+{ lib
-+, buildPythonPackage
-+, chess
-+, fetchFromGitHub
-+, gymnasium
-+, numpy
-+, pillow
-+, pybox2d
-+, pygame
-+, pymunk
-+, pytest-cov
-+, pytest-markdown-docs
-+, pytest-xdist
-+, pytestCheckHook
-+, rlcard
-+, scipy
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pettingzoo";
-+  version = "1.24.3";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Farama-Foundation";
-+    repo = "pettingzoo";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-TVM4MrA4W6AIWEdBIecI85ahJAAc21f27OzCxSpOoZU=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    gymnasium
-+    numpy
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pettingzoo"
-+  ];
-+
-+  nativeCheckInputs = [
-+    chess
-+    pillow
-+    pybox2d
-+    pygame
-+    pymunk
-+    pytest-cov
-+    pytest-markdown-docs
-+    pytest-xdist
-+    pytestCheckHook
-+    rlcard
-+    scipy
-+  ];
-+
-+  disabledTestPaths = [
-+    # These tests need to write on the filesystem.
-+    "test/pickle_test.py"
-+
-+    # These tests need all the environments to work.
-+    "test/all_parameter_combs_test.py"
-+    "test/unwrapped_test.py"
-+    "test/wrapper_test.py"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Gymnasium for multi-agent reinforcement learning.";
-+    homepage = "https://github.com/Farama-Foundation/PettingZoo";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ alexkireeff ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 936a349f974a..055bb71e0548 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9202,6 +9202,8 @@ self: super: with self; {
- 
-   pescea = callPackage ../development/python-modules/pescea { };
- 
-+  pettingzoo = callPackage ../development/python-modules/pettingzoo { };
-+
-   pex = callPackage ../development/python-modules/pex { };
- 
-   pexif = callPackage ../development/python-modules/pexif { };
+This package contains Python bindings to `liblttng-ctl` from [LTTng‑tools](https://github.com/lttng/lttng-tools).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@bjornfor
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285390
+base-commit: 3ba6aeab4939862f78f474275f4538fd6c8a525f

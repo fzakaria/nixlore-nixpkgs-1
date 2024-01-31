@@ -1,18 +1,19 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sdcc: 4.2.0 -> 4.4.0
-Date: Fri, 26 Jan 2024 21:52:27 +0000
-Message-ID: <265651.c1912743748@nixpkgs.nixlore.dev>
-In-Reply-To: <265651@nixpkgs.nixlore.dev>
-References: <265651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrefine: init at 3.7.7
+Date: Wed, 31 Jan 2024 13:11:18 +0000
+Message-ID: <265959.c1919077164@nixpkgs.nixlore.dev>
+In-Reply-To: <265959@nixpkgs.nixlore.dev>
+References: <265959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265651#issuecomment-1912743748
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265959#issuecomment-1919077164
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to @carlossless, libfx2 got a proper fix.
-I've bumped the version here and it'll build now.
+Result of `nixpkgs-review pr 265959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-However, we still need #259629 to be merged in order to make all dependants build.
+  1 package built:
+
+- openrefine

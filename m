@@ -1,107 +1,65 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] curl: 8.5.0 -> 8.6.0
-Date: Wed, 31 Jan 2024 15:18:27 +0000
-Message-ID: <285295.patch.d4f4956702bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] curl: disable fetchpatch passthru test on darwin
+Date: Wed, 31 Jan 2024 15:18:28 +0000
+Message-ID: <285295.patch.e6b37d5a61dd@nixpkgs.nixlore.dev>
 In-Reply-To: <285295@nixpkgs.nixlore.dev>
 References: <285295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295/commits/d4f4956702bb93948654a7fb9183900fb9a1ac40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295/commits/e6b37d5a61dd9e0e4780eaa36b42000257a38233
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/changes.html#8_6_0
-https://curl.se/docs/CVE-2024-0853.html
+`tests` seem to be something else on darwin, leading to an eval failure
+on the instantiation of this test.
 
-Fixes: CVE-2024-0853
+```
+ … while evaluating the attribute 'tests.fetchpatch'
+
+   at ./pkgs/tools/networking/curl/default.nix:182:7:
+
+    181|       withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+    182|       fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+       |       ^
+    183|       curlpp = useThisCurl curlpp;
+
+ … while calling a functor (an attribute set with a '__functor' attribute)
+
+   at ./pkgs/tools/networking/curl/default.nix:182:20:
+
+    181|       withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+    182|       fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+       |                    ^
+    183|       curlpp = useThisCurl curlpp;
+
+ (stack trace truncated; use '--show-trace' to show the full trace)
+
+ error: value is a function while a set was expected
+```
 ---
- .../curl/configure-ipv6-autodetect.diff       | 46 -------------------
- pkgs/tools/networking/curl/default.nix        | 12 ++---
- 2 files changed, 5 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/tools/networking/curl/configure-ipv6-autodetect.diff
+ pkgs/tools/networking/curl/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/curl/configure-ipv6-autodetect.diff b/pkgs/tools/networking/curl/configure-ipv6-autodetect.diff
-deleted file mode 100644
-index 9797d2c16d11..000000000000
---- a/pkgs/tools/networking/curl/configure-ipv6-autodetect.diff
-+++ /dev/null
-@@ -1,46 +0,0 @@
--diff --git a/configure b/configure
--index 04d1de1..5de1b41 100755
----- a/configure
--+++ b/configure
--@@ -24949,15 +24949,12 @@ else $as_nop
-- # include <netinet/in6.h>
-- #endif
-- #endif
---#include <stdlib.h> /* for exit() */
---main()
--+
--+int main(void)
-- {
--  struct sockaddr_in6 s;
--  (void)s;
--- if (socket(AF_INET6, SOCK_STREAM, 0) < 0)
---   exit(1);
--- else
---   exit(0);
--+ return socket(AF_INET6, SOCK_STREAM, 0) < 0;
-- }
-- 
-- 
--diff --git a/configure.ac b/configure.ac
--index 2d71c83..bd38dd9 100644
----- a/configure.ac
--+++ b/configure.ac
--@@ -1679,15 +1679,12 @@ AS_HELP_STRING([--disable-ipv6],[Disable IPv6 support]),
-- # include <netinet/in6.h>
-- #endif
-- #endif
---#include <stdlib.h> /* for exit() */
---main()
--+
--+int main(void)
-- {
--  struct sockaddr_in6 s;
--  (void)s;
--- if (socket(AF_INET6, SOCK_STREAM, 0) < 0)
---   exit(1);
--- else
---   exit(0);
--+ return socket(AF_INET6, SOCK_STREAM, 0) < 0;
-- }
-- ]])
-- ],
 diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index db386df9b068..0351debfb3c1 100644
+index 0351debfb3c1..9cbf6dc1b0fb 100644
 --- a/pkgs/tools/networking/curl/default.nix
 +++ b/pkgs/tools/networking/curl/default.nix
-@@ -48,21 +48,19 @@ assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsS
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.5.0";
-+  version = "8.6.0";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
-       "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-QquNueINgpCjtjPn+7POwV2zTfZf0QFe+KweRyN1Dus=";
-+    hash = "sha256-PM1V2Rr5UWU534BiX4GMc03G8uz5utozx2dl6ZEh2xU=";
+@@ -179,7 +179,6 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit opensslSupport openssl;
+     tests = {
+       withCheck = finalAttrs.finalPackage.overrideAttrs (_: { doCheck = true; });
+-      fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+       curlpp = useThisCurl curlpp;
+       coeurl = useThisCurl coeurl;
+       haskell-curl = useThisCurl haskellPackages.curl;
+@@ -191,6 +190,8 @@ stdenv.mkDerivation (finalAttrs: {
+       # nginx-http3 = useThisCurl nixosTests.nginx-http3;
+       nginx-http3 = nixosTests.nginx-http3;
+       pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    } // lib.optionalAttrs (!stdenv.isDarwin) {
++      fetchpatch = tests.fetchpatch.simple.override { fetchpatch = (fetchpatch.override { fetchurl = useThisCurl fetchurl; }) // { version = 1; }; };
+     };
    };
  
--  patches = [
--    # fix ipv6 autodetect compile error in configure script
--    # remove once https://github.com/curl/curl/pull/12607 released (8.6.0)
--    ./configure-ipv6-autodetect.diff
--  ];
-+  postPatch = ''
-+    patchShebangs scripts
-+  '';
- 
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
-   separateDebugInfo = stdenv.isLinux;

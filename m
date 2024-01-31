@@ -1,44 +1,33 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] evdi: use `finalAttrs` pattern
-Date: Wed, 31 Jan 2024 17:07:28 +0000
-Message-ID: <285313.patch.25b075dffd70@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] evdi: add missing phase hooks
+Date: Wed, 31 Jan 2024 17:07:29 +0000
+Message-ID: <285313.patch.7ae4984c3091@nixpkgs.nixlore.dev>
 In-Reply-To: <285313@nixpkgs.nixlore.dev>
 References: <285313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313/commits/25b075dffd70dc7da9aff90c38267b807093da6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313/commits/7ae4984c3091b26f5fa956d459a120273217bd9d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/evdi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/evdi/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index f4ad16523afb..eaf3b74156aa 100644
+index eaf3b74156aa..697e1611f1e3 100644
 --- a/pkgs/os-specific/linux/evdi/default.nix
 +++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -5,13 +5,13 @@ let
-     pybind11
-   ]);
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "evdi";
-   version = "1.14.1-unstable-2024-01-30";
+@@ -34,8 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" "pic" "fortify" ];
  
-   src = fetchFromGitHub {
-     owner = "DisplayLink";
--    repo = pname;
-+    repo = "evdi";
-     rev = "d21a6ea3c69ba180457966a04b6545d321cf46ca";
-     hash = "sha256-Txa9yX9h3GfmHRRNvhrfrsUoQhqRWbBt4gJYAZTNe0w=";
-   };
-@@ -49,4 +49,4 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.displaylink.com/";
-     broken = kernel.kernelOlder "4.19";
-   };
--}
-+})
+   installPhase = ''
++    runHook preInstall
+     install -Dm755 module/evdi.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/gpu/drm/evdi/evdi.ko
+     install -Dm755 library/libevdi.so $out/lib/libevdi.so
++    runHook postInstall
+   '';
+ 
+   enableParallelBuilding = true;

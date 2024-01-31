@@ -1,38 +1,47 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] evdi: sort `meta` attributes
-Date: Wed, 31 Jan 2024 17:07:30 +0000
-Message-ID: <285313.patch.93d5d8dcde92@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] evdi: update code style
+Date: Wed, 31 Jan 2024 17:07:31 +0000
+Message-ID: <285313.patch.12490c715146@nixpkgs.nixlore.dev>
 In-Reply-To: <285313@nixpkgs.nixlore.dev>
 References: <285313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313/commits/93d5d8dcde92127adecf3b46f01e158ed3d9bc70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313/commits/12490c715146458a288cf48a8bb6035df22d4464
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/evdi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/evdi/default.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
-index 697e1611f1e3..1472a58610fc 100644
+index 1472a58610fc..059c7891a52b 100644
 --- a/pkgs/os-specific/linux/evdi/default.nix
 +++ b/pkgs/os-specific/linux/evdi/default.nix
-@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
+@@ -1,4 +1,10 @@
+-{ lib, stdenv, fetchFromGitHub, kernel, libdrm, python3 }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, kernel
++, libdrm
++, python3
++}:
  
-   meta = with lib; {
-+    broken = kernel.kernelOlder "4.19";
-     changelog = "https://github.com/DisplayLink/evdi/releases/tag/v${version}";
-     description = "Extensible Virtual Display Interface";
-+    homepage = "https://www.displaylink.com/";
-+    license = with licenses; [ lgpl21Only gpl2Only ];
-     maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
--    license = with licenses; [ lgpl21Only gpl2Only ];
--    homepage = "https://www.displaylink.com/";
--    broken = kernel.kernelOlder "4.19";
-   };
- })
+ let
+   python3WithLibs = python3.withPackages (ps: with ps; [
+@@ -24,7 +30,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
+ 
+-  buildInputs = [ kernel libdrm python3WithLibs ];
++  buildInputs = [
++    kernel
++    libdrm
++    python3WithLibs
++  ];
+ 
+   makeFlags = kernel.makeFlags ++ [
+     "KVER=${kernel.modDirVersion}"

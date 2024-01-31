@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshcentral: 1.1.20 -> 1.1.20
-Date: Wed, 31 Jan 2024 15:47:14 +0000
-Message-ID: <285086.closed.1706716034@nixpkgs.nixlore.dev>
-In-Reply-To: <285086@nixpkgs.nixlore.dev>
-References: <285086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.pygit2: 1.13.3 -> 1.14.0
+Date: Wed, 31 Jan 2024 16:41:16 +0000
+Message-ID: <285074.merged.1706719276@nixpkgs.nixlore.dev>
+In-Reply-To: <285074@nixpkgs.nixlore.dev>
+References: <285074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285086
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 760da9ea50eb0decac22198b597cea3d035d91d7.

@@ -1,15 +1,17 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "megheaiulian" <megheaiulian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir_1_16: 1.16.0 -> 1.16.1
-Date: Wed, 31 Jan 2024 15:07:43 +0000
-Message-ID: <285293.c1919294534@nixpkgs.nixlore.dev>
-In-Reply-To: <285293@nixpkgs.nixlore.dev>
-References: <285293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxc: fix aarch64 build failure
+Date: Wed, 31 Jan 2024 15:08:52 +0000
+Message-ID: <285280.r1853979361@nixpkgs.nixlore.dev>
+In-Reply-To: <285280@nixpkgs.nixlore.dev>
+References: <285280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285293#issuecomment-1919294534
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285280#pullrequestreview-1853979361
+X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @NixOS/beam
+Approved.
+
+Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>

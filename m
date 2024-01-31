@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] db-rest: 6.0.3 -> 6.0.4
-Date: Wed, 31 Jan 2024 01:38:00 +0000
-Message-ID: <285087.merged.1706665080@nixpkgs.nixlore.dev>
-In-Reply-To: <285087@nixpkgs.nixlore.dev>
-References: <285087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] wasmtime: 16.0.0 -> 17.0.0
+Date: Wed, 31 Jan 2024 02:06:04 +0000
+Message-ID: <285133.merged.1706666764@nixpkgs.nixlore.dev>
+In-Reply-To: <285133@nixpkgs.nixlore.dev>
+References: <285133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285087
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285133
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d770845f9da9694f50c57700275348f9157f39c6.
+Merged into release-23.11 as 7731670498f0a22c361c9d68f73d382bce05d7dc.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uamqp: 1.6.5 -> 1.6.8
-Date: Wed, 31 Jan 2024 13:30:59 +0000
-Message-ID: <285109.merged.1706707859@nixpkgs.nixlore.dev>
-In-Reply-To: <285109@nixpkgs.nixlore.dev>
-References: <285109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.20 -> 1.1.20
+Date: Wed, 31 Jan 2024 15:47:14 +0000
+Message-ID: <285086.c1919379211@nixpkgs.nixlore.dev>
+In-Reply-To: <285086@nixpkgs.nixlore.dev>
+References: <285086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285109
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285086#issuecomment-1919379211
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1634f7bea6346d742de3e7aa7f98f92cc1bca7cf.
+Won't do another testing for non-critical dependency updates -> closing.

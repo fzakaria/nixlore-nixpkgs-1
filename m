@@ -1,46 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/51] atlas: 0.16.0 -> 0.17.0
-Date: Wed, 31 Jan 2024 16:31:32 +0000
-Message-ID: <285308.patch.79fa9101b85d@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/51] Merge pull request #285269 from NixOS/backport-278218-to-release-23.11
+Date: Wed, 31 Jan 2024 16:31:33 +0000
+Message-ID: <285308.patch.2ffc0866b202@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/79fa9101b85dcab10b553859428a89345f4fb45b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/2ffc0866b20211aff8a3e8358095ef6d1335960d
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b462bbfc5d20aca4716ff7fc7954df0ebb0f721f)
----
- pkgs/development/tools/database/atlas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/database/atlas/default.nix b/pkgs/development/tools/database/atlas/default.nix
-index 30824da948be..ec464d1921ef 100644
---- a/pkgs/development/tools/database/atlas/default.nix
-+++ b/pkgs/development/tools/database/atlas/default.nix
-@@ -2,19 +2,19 @@
- 
- buildGoModule rec {
-   pname = "atlas";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "ariga";
-     repo = "atlas";
-     rev = "v${version}";
--    hash = "sha256-v+LhyuUSKyZtCkNE/IBJs3dk3vkqKHvCNyaW+Wxp8oY=";
-+    hash = "sha256-PLwUaj/2WnVTBA+f+OT9RxnGPYL/fwn4Ga4aCWfFNIY=";
-   };
- 
-   modRoot = "cmd/atlas";
- 
-   proxyVendor = true;
--  vendorHash = "sha256-vkMZ7yscLg+y3tvU4AGR+L70xwqYsKVvE+Oe4+aUlv8=";
-+  vendorHash = "sha256-A7OPGi/FbixBh+o4hGaktmUODFTQo7BytpM0CN5jLWw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+[nixlore: commit 2ffc0866b20211aff8a3e8358095ef6d1335960d is a merge and has no patch of its own.]

@@ -1,13 +1,13 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
-Date: Wed, 31 Jan 2024 12:05:17 +0000
-Message-ID: <285241.rc1472729176@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 12:05:40 +0000
+Message-ID: <285241.rc1472729611@nixpkgs.nixlore.dev>
 In-Reply-To: <285241.rc1472715141@nixpkgs.nixlore.dev>
 References: <285241@nixpkgs.nixlore.dev> <285241.rc1472715141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#discussion_r1472729176
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#discussion_r1472729611
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    openssl
 > +    python3
 
-Python3 is in nativeBuildInputs. Why do you also add it in buildInputs?
+Nevermind, I figured it out.

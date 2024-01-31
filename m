@@ -1,25 +1,15 @@
 From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-modules: remove version checks for unsupported GHC
-Date: Wed, 31 Jan 2024 18:31:48 +0000
-Message-ID: <284477.r1854547053@nixpkgs.nixlore.dev>
-In-Reply-To: <284477@nixpkgs.nixlore.dev>
-References: <284477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: update `http-io-streams`
+Date: Wed, 31 Jan 2024 18:37:04 +0000
+Message-ID: <284439.c1919707900@nixpkgs.nixlore.dev>
+In-Reply-To: <284439@nixpkgs.nixlore.dev>
+References: <284439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284477#pullrequestreview-1854547053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284439#issuecomment-1919707900
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you. This is obviously long overdue and makes the file quite more readable.
-
-The mixing of versionAtLeast ghc.version _ and versionAtLeast _ ghc.version is terrible. So it feels like I probably overlooked something. But I think all changes are correct.
-
-Sadly this causes a set rebuild because of white space changes.
-
-I wonder if we can maybe in a first step do the PR without causing whitespace changes so that we can make sure that the semantic stays stable and then do a second commit/PR which cleans up the whitespace? But maybe that’s overcautious.
-
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+The problem with this PR is, that it is manually editing our stackage pin file. I guess the best solution for this is, that we do another stackage bump on haskell-updates, assuming there is an LTS release containing that minor version bump.

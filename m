@@ -1,38 +1,33 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch: 2.7.0 -> 2.7.1
-Date: Wed, 31 Jan 2024 01:53:08 +0000
-Message-ID: <285147.patch.29f5ac51babb@nixpkgs.nixlore.dev>
-In-Reply-To: <285147@nixpkgs.nixlore.dev>
-References: <285147@nixpkgs.nixlore.dev>
+Subject: nvidia device nodes not recreated after unloading and reloading kernel module
+Date: Wed, 31 Jan 2024 01:58:28 +0000
+Message-ID: <285148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285147/commits/29f5ac51babb86818216f356dc5dee1bdf54bd99
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285148
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fastfetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+udev rules for nvidia does not remove the device nodes as kernel modules are being unloaded. when the modules are loaded again, `mknod` will fail with `File exists`. if the device major changed during unload/reload, those device nodes will become unusable.
 
-diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-index eb24bcd2f9a3..2e5b5714827d 100644
---- a/pkgs/tools/misc/fastfetch/default.nix
-+++ b/pkgs/tools/misc/fastfetch/default.nix
-@@ -32,13 +32,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch";
--  version = "2.7.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     rev = finalAttrs.version;
--    hash = "sha256-+p85f2cH+syRpnSozc++jPT4Hbn/kGkVsUv3L5Na8+s=";
-+    hash = "sha256-s0N3Rt3lLOCyaeXeNYu6hlGtNtGR+YC7Aj4/3SeVMpQ=";
-   };
- 
-   nativeBuildInputs = [
+btw i am curious why don't we just use `nvidia-modprobe`?
+
+### Expected behavior
+device nodes are recreated
+
+### Notify maintainers
+
+@Kiskae @nrdxp 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285148

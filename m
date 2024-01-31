@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "physics-enthusiast" <physics-enthusiast@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.gentools: 1.2.1 -> 1.2.2
-Date: Wed, 31 Jan 2024 12:29:50 +0000
-Message-ID: <285131.merged.1706704190@nixpkgs.nixlore.dev>
-In-Reply-To: <285131@nixpkgs.nixlore.dev>
-References: <285131@nixpkgs.nixlore.dev>
+Subject: Re: Package request: new Nvidia beta driver 550.40.07
+Date: Wed, 31 Jan 2024 12:31:01 +0000
+Message-ID: <285112.c1919015508@nixpkgs.nixlore.dev>
+In-Reply-To: <285112@nixpkgs.nixlore.dev>
+References: <285112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285131
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285112#issuecomment-1919015508
+X-GitHub-Login: physics-enthusiast
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18c389b7a9c334482cb7d604106ca77fcd648134.
+Glad to hear that. If you have no more concerns feel free to close the issue.

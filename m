@@ -1,46 +1,46 @@
 From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/51] wasm-tools: 1.0.55 -> 1.0.57
-Date: Wed, 31 Jan 2024 16:31:08 +0000
-Message-ID: <285308.patch.6678a0242bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/51] wasmtime: 16.0.0 -> 17.0.0
+Date: Wed, 31 Jan 2024 16:31:09 +0000
+Message-ID: <285308.patch.ad24a8ff05f0@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/6678a0242bcb962750d9834afc6c706fa66020af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/ad24a8ff05f0b598d029344161565f5d1a376ca7
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c9b0753c1f5ee6ed2454bdebaed1941864644fb1)
+(cherry picked from commit 6f19bb8de4130c0dac48a33f404a0afda96559b1)
 ---
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
+ pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index e192b4a229de..1906fb318efe 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 47790df5ec3f..3d97167d64dc 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,19 +2,19 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.0.55";
-+  version = "1.0.57";
+   pname = "wasmtime";
+-  version = "16.0.0";
++  version = "17.0.0";
  
    src = fetchFromGitHub {
      owner = "bytecodealliance";
      repo = pname;
-     rev = "${pname}-${version}";
--    hash = "sha256-9HcHM5ao0lSGctvjYQZNb5wlNsYPTD3NtPDZA/kHJdY=";
-+    hash = "sha256-3syV4zPoSJtMiogmRu90pYTwNw2T/dRKFWczYI2J1r0=";
+     rev = "v${version}";
+-    hash = "sha256-kySJme79RQMI8PP2Jhx1mjqJpUIf5jPn2TvbPEzw5hY=";
++    hash = "sha256-HGs82LMDJJZl1bPaFsVetpMR7ytBgGmOkH1tt7xmUMA=";
      fetchSubmodules = true;
    };
  
    # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
    auditable = false;
--  cargoHash = "sha256-fU9tpN+tVlwbTNWinylcRACSLhDD/uPPGW6GNWm/tvo=";
-+  cargoHash = "sha256-w1BVh7/L4+CXTgjkQKzbzgqw3XE49hYrkWtaNmcfDi4=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
+-  cargoHash = "sha256-2XlnR4OBvdQyMUUOL6VvqDxf8jGYlhz2PDuPd24Ocxw=";
++  cargoHash = "sha256-bNGpBgAhLN4s90saQqIgFb6hXtfC9NIjOfy+hvkRJ6E=";
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
  
+   outputs = [ "out" "dev" ];

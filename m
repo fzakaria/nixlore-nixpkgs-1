@@ -1,44 +1,27 @@
-From: "ca5ua1" <ca5ua1@users.noreply.github.com>
+From: "sertel" <sertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_rocmPackages.hipblas_5.7.1_=E2=86=92_6.0.0?=
-Date: Wed, 31 Jan 2024 13:53:46 +0000
-Message-ID: <285279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] coqPackages.mathcomp-analysis: 0.6.6 -> 1.0.0
+Date: Wed, 31 Jan 2024 13:55:30 +0000
+Message-ID: <285276.rc1472858243@nixpkgs.nixlore.dev>
+In-Reply-To: <285276.rc1472854642@nixpkgs.nixlore.dev>
+References: <285276@nixpkgs.nixlore.dev> <285276.rc1472854642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285279
-X-GitHub-Login: ca5ua1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285276#discussion_r1472858243
+X-GitHub-Login: sertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: rocmPackages.hipblas
-- Latest released version: 6.0.0? [hipBLAS 2.0.0 for ROCm 6.0.0](https://github.com/ROCm/hipBLAS/releases/tag/rocm-6.0.0)
+> diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+> @@ -26,16 +29,19 @@ let
+> [...]
+> -      { cases = [ (isGe "8.14") (range "1.13" "1.15") ];         out = "0.5.2"; }
+> -      { cases = [ (range "8.13" "8.15") (range "1.13" "1.14") ]; out = "0.5.1"; }
+> -      { cases = [ (range "8.13" "8.15") (range "1.12" "1.14") ]; out = "0.3.13"; }
+> -      { cases = [ (range "8.11" "8.14") (range "1.12" "1.13") ]; out = "0.3.10"; }
+> -      { cases = [ (range "8.10" "8.12") "1.11.0" ];              out = "0.3.3"; }
+> -      { cases = [ (range "8.10" "8.11") "1.11.0" ];              out = "0.3.1"; }
+> -      { cases = [ (range "8.8"  "8.11") (range "1.8" "1.10") ];  out = "0.2.3"; }
+> +      { cases = [ (range "8.15" "8.19") (range "2.0.0" "2.2.0")   ]; out = "1.0.0" ; }
 
-- Current version on the unstable channel: 5.7.1
-- Current version on the stable/release channel: 5.7.1
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-Well, there is https://github.com/NixOS/nixpkgs/issues/197885 and there was acknowledgement of
-> ROCm 6.0.0 has been released.
-
-And I guess it's **pretty** relevant.
-
-Also worth to mention that I create this issue because [Ollama's update](https://github.com/NixOS/nixpkgs/issues/280030) needs `libhipblas.so.2` library.
-
-**Notify maintainers**
-@Madouura
-@Flakebi
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/285279
+Ah yes, that was a copy-paste error. Sorry about that.

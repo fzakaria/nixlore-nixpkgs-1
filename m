@@ -1,27 +1,17 @@
-From: "birkb" <birkb@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] drbd: 9.19.1 -> 9.27.0 (utils), 9.2.7 kernel driver added
-Date: Tue, 30 Jan 2024 22:14:15 +0000
-Message-ID: <278984.rc1472039895@nixpkgs.nixlore.dev>
-In-Reply-To: <278984.rc1470878534@nixpkgs.nixlore.dev>
-References: <278984@nixpkgs.nixlore.dev> <278984.rc1470878534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] errands: init at 45.1.9
+Date: Wed, 31 Jan 2024 01:16:31 +0000
+Message-ID: <278951.r1852725950@nixpkgs.nixlore.dev>
+In-Reply-To: <278951@nixpkgs.nixlore.dev>
+References: <278951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278984#discussion_r1472039895
-X-GitHub-Login: birkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278951#pullrequestreview-1852725950
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2469,6 +2469,12 @@
-> [...]
->      name = "Timo Triebensky";
->    };
-> +  birkb = {
-> +    email = "birk@batchworks.de";
-> +    github = "birkb";
-> +    githubId = 10164833;
-> +    name = "Birk Bohne";
-> +  };
+Approved.
 
-done
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

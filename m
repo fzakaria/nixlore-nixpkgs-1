@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pytest-examples: don't propagate ruff
-Date: Wed, 31 Jan 2024 21:25:13 +0000
-Message-ID: <285350.c1919995730@nixpkgs.nixlore.dev>
-In-Reply-To: <285350@nixpkgs.nixlore.dev>
-References: <285350@nixpkgs.nixlore.dev>
+Subject: Re: RFC 140 migration: misleading CI error for aliases
+Date: Wed, 31 Jan 2024 21:28:18 +0000
+Message-ID: <285368.c1919999726@nixpkgs.nixlore.dev>
+In-Reply-To: <285368@nixpkgs.nixlore.dev>
+References: <285368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285350#issuecomment-1919995730
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285368#issuecomment-1919999726
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't ruff propagated via `--replace "'ruff'" "'${ruff}/bin/ruff'"` anyway?
+Thanks for the report! I'm already aware of this problem and created a PR to fix it yesterday: https://github.com/NixOS/nixpkgs/pull/285089

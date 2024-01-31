@@ -1,43 +1,42 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "twillingham" <twillingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.rdkit: 2023.09.3 -> 2023.09.4
-Date: Wed, 31 Jan 2024 14:25:09 +0000
-Message-ID: <285284.patch.3724e58fce64@nixpkgs.nixlore.dev>
-In-Reply-To: <285284@nixpkgs.nixlore.dev>
-References: <285284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ticktick: 2.0.0 -> 2.0.10
+Date: Wed, 31 Jan 2024 14:25:35 +0000
+Message-ID: <285285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285284/commits/3724e58fce64d74c69555d04c3239dfe6de008f7
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285285
+X-GitHub-Login: twillingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rdkit/rdkit/compare/Release_2023_09_3...Release_2023_09_4
+## Description of changes
 
-Changelog: https://github.com/rdkit/rdkit/releases/tag/Release_2023_09_4
+- Updates ticktick package from 2.0.0 to 2.0.10
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/rdkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-index 7d0632ebc836..29bc78d98c95 100644
---- a/pkgs/development/python-modules/rdkit/default.nix
-+++ b/pkgs/development/python-modules/rdkit/default.nix
-@@ -42,7 +42,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "rdkit";
--  version = "2023.09.3";
-+  version = "2023.09.4";
-   pyproject = false;
- 
-   src =
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-       owner = pname;
-       repo = pname;
-       rev = "Release_${versionTag}";
--      hash = "sha256-bewOdmpnm6cArD5iaMKNqT8z4GUIpih+JzJ+wdo/lrI=";
-+      hash = "sha256-yPpt7F3w17tZEe+HECODZ7p27QidNt1sd5f/T2V87NE=";
-     };
- 
-   unpackPhase = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/285285
+base-commit: 19159ced3e3964dda71c8634793b8d0a16431bb6

@@ -1,41 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/51] renode-dts2repl: unstable-2024-01-09 -> unstable-2024-01-20
-Date: Wed, 31 Jan 2024 16:31:25 +0000
-Message-ID: <285308.patch.10c31db79469@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/51] keyd: 2.4.2 -> 2.4.3
+Date: Wed, 31 Jan 2024 16:31:26 +0000
+Message-ID: <285308.patch.da9bd4f6d6d1@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/10c31db7946995b3c2c5d1bb0d8381f458c53e48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/da9bd4f6d6d10d1e0d83d611c1ff426c8c016e95
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 08068f4945230e125fb65aaa6030a14839249d90)
+Signed-off-by: Daniel Schaefer <git@danielschaefer.me>
+(cherry picked from commit 1718e247eb5d1dcbe9dd9caf0399a4f3e0c03d1f)
 ---
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/inputmethods/keyd/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 33891c58f82c..d0dee53f5964 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
+index 810ade71bb32..95eb1a2339a9 100644
+--- a/pkgs/tools/inputmethods/keyd/default.nix
++++ b/pkgs/tools/inputmethods/keyd/default.nix
+@@ -8,13 +8,13 @@
+ }:
  
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-01-09";
-+  version = "unstable-2024-01-20";
-   pyproject = true;
+ let
+-  version = "2.4.2";
++  version = "2.4.3";
  
    src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "429ebc65e0bcbd967ccfe1f9a970abd5b5b6258f";
--    hash = "sha256-/62KAVIMCM6VNhW4rDqnKXOFrAO0cHpybGS3lconCqY=";
-+    rev = "bd09db556fa762cb1a4857d874545957d91b0010";
-+    hash = "sha256-bGDM23PuON4fx4pNCNVYw2bN0tIWjmwZqghhksAIVGA=";
+     owner = "rvaiya";
+     repo = "keyd";
+     rev = "v" + version;
+-    hash = "sha256-QWr+xog16MmybhQlEWbskYa/dypb9Ld54MOdobTbyMo=";
++    hash = "sha256-NhZnFIdK0yHgFR+rJm4cW+uEhuQkOpCSLwlXNQy6jas=";
    };
  
-   nativeBuildInputs = [
+   pypkgs = python3.pkgs;
+@@ -47,13 +47,14 @@ stdenv.mkDerivation {
+ 
+   postPatch = ''
+     substituteInPlace Makefile \
+-      --replace DESTDIR= DESTDIR=${placeholder "out"} \
+       --replace /usr ""
+ 
+     substituteInPlace keyd.service \
+       --replace /usr/bin $out/bin
+   '';
+ 
++  installFlags = [ "DESTDIR=${placeholder "out"}" ];
++
+   buildInputs = [ systemd ];
+ 
+   enableParallelBuilding = true;

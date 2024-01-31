@@ -1,17 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.derivationOf: init
-Date: Wed, 31 Jan 2024 21:39:02 +0000
-Message-ID: <281536.c1920015944@nixpkgs.nixlore.dev>
-In-Reply-To: <281536@nixpkgs.nixlore.dev>
-References: <281536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] kavita: 0.7.1.4 -> 0.7.13
+Date: Wed, 31 Jan 2024 22:12:00 +0000
+Message-ID: <281236.r1854950410@nixpkgs.nixlore.dev>
+In-Reply-To: <281236@nixpkgs.nixlore.dev>
+References: <281236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281536#issuecomment-1920015944
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281236#pullrequestreview-1854950410
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the planned `^..` CLI syntax
+Approved.
 
-Would be great to have a link to that for more context.
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

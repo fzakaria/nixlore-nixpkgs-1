@@ -1,17 +1,19 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: prevent runtime references via __FILE__ but in a reversible manner
-Date: Wed, 31 Jan 2024 12:25:40 +0000
-Message-ID: <279455.c1919007478@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 13:33:14 +0000
+Message-ID: <279455.c1919112291@nixpkgs.nixlore.dev>
 In-Reply-To: <279455@nixpkgs.nixlore.dev>
 References: <279455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279455#issuecomment-1919007478
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279455#issuecomment-1919112291
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nixpkgs`' `gcovr` would probably need to apply the same reversion mechanism to resolve back to filenames (or optionally it could be fixed to not crash on non-existent files by producing limited coverage details only for resolved sources).
+One thing that gets me confused is that originally `__FILE__` mangling was expected to be applied to only `-fmacro-prefix-map=`, but not `-fdebug-prefix-map=` (which this PR tries to rectify) and not `-fprofile-prefix-map=` (which I presume breaks `gcovr`).
 
-Ok but is that a correct approach? Shouldn't there be rather a patch that reverts it directly for the `gcno` files? To support this you would need not only change in gcovr but also in lcov and those are only tools I know about, but might not be everything.
+This probably comes from the fact that ` if (maps == macro_prefix_maps)` is incorrect when `macro_prefix_maps == NULL` and `debug_prefix_maps` with `profile_prefix_maps` are `NULL` which aliases them by accident.
+
+I'll try to come up with something that only affects `-fmacro-prefix-map=`. That should repair both debugging and profiling info.

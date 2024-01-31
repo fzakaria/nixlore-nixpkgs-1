@@ -1,19 +1,24 @@
-From: "nazarewk" <nazarewk@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
-Date: Wed, 31 Jan 2024 12:14:28 +0000
-Message-ID: <283768.rc1472739076@nixpkgs.nixlore.dev>
-In-Reply-To: <283768.rc1472720215@nixpkgs.nixlore.dev>
-References: <283768@nixpkgs.nixlore.dev> <283768.rc1472720215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn-webview-qt: init at 1.1.2
+Date: Wed, 31 Jan 2024 14:58:05 +0000
+Message-ID: <283560.rc1472951089@nixpkgs.nixlore.dev>
+In-Reply-To: <283560.patch.14dfe7b5335a@nixpkgs.nixlore.dev>
+References: <283560@nixpkgs.nixlore.dev> <283560.patch.14dfe7b5335a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1472739076
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283560#discussion_r1472951089
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netmaker-pro/package.nix b/pkgs/by-name/ne/netmaker-pro/package.nix
-> @@ -0,0 +1 @@
-> +{ netmaker }: netmaker.override { isPro = true; }
+> diff --git a/pkgs/by-name/op/openfortivpn-webview-qt/package.nix b/pkgs/by-name/op/openfortivpn-webview-qt/package.nix
+> @@ -0,0 +1,32 @@
+> +{ stdenv, lib, fetchFromGitHub, qt6, }:
+> +stdenv.mkDerivation rec {
+> +  pname = "openfortivpn-webview-qt";
+> +  version = "v1.1.2-electron";
 
-actually nevermind, I think I used it wrongly
+```suggestion
+  version = "1.1.2";
+```

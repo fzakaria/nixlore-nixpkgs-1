@@ -1,51 +1,52 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] isocodes: add pkgConfigModules metadata and corresponding test
-Date: Wed, 31 Jan 2024 00:07:13 +0000
-Message-ID: <285125.patch.396f04a722dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] pango: add tests for pkg-config modules
+Date: Wed, 31 Jan 2024 00:07:14 +0000
+Message-ID: <285125.patch.55f9ff0be3e9@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/396f04a722dce0c289c3f4ae1febac0166ddec56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/55f9ff0be3e94d6b805e621a2bf56b3467469dc9
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/iso-codes/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/pango/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/iso-codes/default.nix b/pkgs/development/libraries/iso-codes/default.nix
-index f5a4c46f5791..0e147e59bb00 100644
---- a/pkgs/development/libraries/iso-codes/default.nix
-+++ b/pkgs/development/libraries/iso-codes/default.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchurl, gettext, python3 }:
-+{ lib, stdenv, fetchurl, gettext, python3, testers }:
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index 0fae50cdbfed..b59e459d29cb 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -19,9 +19,10 @@
+ , x11Support? !stdenv.isDarwin, libXft
+ , withIntrospection ? lib.meta.availableOn stdenv.hostPlatform gobject-introspection && stdenv.hostPlatform.emulatorAvailable buildPackages
+ , buildPackages, gobject-introspection
++, testers
+ }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "iso-codes";
-   version = "4.15.0";
+   pname = "pango";
+   version = "1.51.0";
  
-@@ -13,10 +13,18 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru = {
+@@ -97,6 +98,11 @@ stdenv.mkDerivation rec {
+       # 1.90 is alpha for API 2.
+       freeze = "1.90.0";
+     };
 +    tests = {
 +      pkg-config = testers.hasPkgConfigModules {
 +        package = finalAttrs.finalPackage;
 +      };
 +    };
-+  };
+   };
+ 
    meta = with lib; {
-     homepage = "https://salsa.debian.org/iso-codes-team/iso-codes";
-     description = "Various ISO codes packaged as XML files";
-     license = licenses.lgpl21;
-     platforms = platforms.all;
-+    pkgConfigModules = ["iso-codes"];
+@@ -125,4 +131,4 @@ stdenv.mkDerivation rec {
+       "pangoxft"
+     ];
    };
 -}
 +})

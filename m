@@ -1,47 +1,102 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acl: 2.3.1 -> 2.3.2
-Date: Wed, 31 Jan 2024 22:57:20 +0000
-Message-ID: <285384@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acl: 2.3.1 -> 2.3.2
+Date: Wed, 31 Jan 2024 22:57:21 +0000
+Message-ID: <285384.patch.c840191df517@nixpkgs.nixlore.dev>
+In-Reply-To: <285384@nixpkgs.nixlore.dev>
+References: <285384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285384/commits/c840191df517291d24c2752de427e5c81798ebad
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/acl/LFS64.patch | 38 ----------------------
+ pkgs/development/libraries/acl/default.nix | 16 ++-------
+ 2 files changed, 2 insertions(+), 52 deletions(-)
+ delete mode 100644 pkgs/development/libraries/acl/LFS64.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285384
-base-commit: c3f31c37b10ea6ccd04b8f0764548d1f136699b7
+diff --git a/pkgs/development/libraries/acl/LFS64.patch b/pkgs/development/libraries/acl/LFS64.patch
+deleted file mode 100644
+index dee951f4121e..000000000000
+--- a/pkgs/development/libraries/acl/LFS64.patch
++++ /dev/null
+@@ -1,38 +0,0 @@
+-From 2b42f64737adf6a2ddd491213580d6e9cdd2f5af Mon Sep 17 00:00:00 2001
+-From: Khem Raj <raj.khem@gmail.com>
+-Date: Thu, 10 Nov 2022 18:04:15 -0800
+-Subject: chacl: Use portable version of dirent and readdir
+-
+-Using 64bit versions on 32bit architectures should be enabled with
+---enable-largefile, this makes it portable across musl and glibc
+-
+-Signed-off-by: Khem Raj <raj.khem@gmail.com>
+----
+- tools/chacl.c | 4 ++--
+- 1 file changed, 2 insertions(+), 2 deletions(-)
+-
+-diff --git a/tools/chacl.c b/tools/chacl.c
+-index 525a7ff..8fff875 100644
+---- a/tools/chacl.c
+-+++ b/tools/chacl.c
+-@@ -320,7 +320,7 @@ walk_dir(acl_t acl, acl_t dacl, const char *fname)
+- {
+- 	int failed = 0;
+- 	DIR *dir;
+--	struct dirent64 *d;
+-+	struct dirent *d;
+- 	char *name;
+- 
+- 	if ((dir = opendir(fname)) == NULL) {
+-@@ -332,7 +332,7 @@ walk_dir(acl_t acl, acl_t dacl, const char *fname)
+- 		return(0);	/* got a file, not an error */
+- 	}
+- 
+--	while ((d = readdir64(dir)) != NULL) {
+-+	while ((d = readdir(dir)) != NULL) {
+- 		/* skip "." and ".." entries */
+- 		if (strcmp(d->d_name, ".") == 0 || strcmp(d->d_name, "..") == 0)
+- 			continue;
+--- 
+-cgit v1.1
+-
+diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
+index eccfef568e9c..7d8a04a2f0a9 100644
+--- a/pkgs/development/libraries/acl/default.nix
++++ b/pkgs/development/libraries/acl/default.nix
+@@ -7,31 +7,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "acl";
+-  version = "2.3.1";
++  version = "2.3.2";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/acl/acl-${version}.tar.gz";
+-    sha256 = "sha256-dgxhxokBs3/dXu/ur0wMeia9/disdHoe3/HODiQ8Ea8=";
++    hash = "sha256-XyvbrWKXB6p9hcYj+ZSqih0t7FWnPeUgW6wL9gWKL3w=";
+   };
+ 
+-  patches = [
+-    ./LFS64.patch
+-  ];
+-
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
+ 
+   nativeBuildInputs = [ gettext ];
+   buildInputs = [ attr ];
+ 
+-  # causes failures in coreutils test suite
+-  hardeningDisable = [ "fortify3" ];
+-
+-  # Upstream use C++-style comments in C code. Remove them.
+-  # This comment breaks compilation if too strict gcc flags are used.
+   postPatch = ''
+-    echo "Removing C++-style comments from include/acl.h"
+-    sed -e '/^\/\//d' -i include/acl.h
+-
+     patchShebangs .
+   '';
+ 

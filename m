@@ -1,40 +1,15 @@
-From: "Bas van Dijk" <bas@dfinity.org>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certbot: 2.7.4 -> 2.8.0
-Date: Wed, 31 Jan 2024 11:42:45 +0000
-Message-ID: <285256.patch.76b188fcc49e@nixpkgs.nixlore.dev>
-In-Reply-To: <285256@nixpkgs.nixlore.dev>
-References: <285256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mympd: 13.0.6 -> 14.0.0
+Date: Wed, 31 Jan 2024 11:44:22 +0000
+Message-ID: <285205.merged.1706701462@nixpkgs.nixlore.dev>
+In-Reply-To: <285205@nixpkgs.nixlore.dev>
+References: <285205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285256/commits/76b188fcc49e891587226c3d7605d58ed4001a7d
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285205
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes #285252.
----
- pkgs/development/python-modules/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index 0689319840e6..8c1710d1790a 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage rec {
-   pname = "certbot";
--  version = "2.7.4";
-+  version = "2.8.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-BZ7JqAciwbmkpbzR/qZHAraLJWWXNRN3Er4XvfU5kYs=";
-+    hash = "sha256-b9YDK//DD66cyvfZzFVIJHxdwvK6/h8ef9mVSQ1diCY=";
-   };
- 
-   sourceRoot = "${src.name}/${pname}";
+Merged into master as ec07bbc255f8a171de94cb6b01c6164653182a7d.

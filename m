@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kjhoerr" <kjhoerr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dublin-traceroute: 0.4.2-unstable-2023-04-12 -> 0.4.2-unstable-2024-01-09
-Date: Wed, 31 Jan 2024 01:49:36 +0000
-Message-ID: <285145.patch.2451d6580aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <285145@nixpkgs.nixlore.dev>
-References: <285145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.bash-language-server: Add shellcheck to bin path
+Date: Wed, 31 Jan 2024 01:52:56 +0000
+Message-ID: <285146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285145/commits/2451d6580aa24a5f1f0df57f36d684c5134664eb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285146
+X-GitHub-Login: kjhoerr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 805064fd44f99b88a6d167c8e64248ed5dff3125)
----
- pkgs/by-name/du/dublin-traceroute/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/du/dublin-traceroute/package.nix b/pkgs/by-name/du/dublin-traceroute/package.nix
-index fedb585fc6a2..5f559c4d97c4 100644
---- a/pkgs/by-name/du/dublin-traceroute/package.nix
-+++ b/pkgs/by-name/du/dublin-traceroute/package.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "dublin-traceroute";
--  version = "0.4.2-unstable-2023-04-12";
-+  version = "0.4.2-unstable-2024-01-09";
- 
-   src = fetchFromGitHub {
-     owner = "insomniacslk";
-     repo = "dublin-traceroute";
--    rev = "2fb78ea05596dfdf8f7764b497eb8d3a812cb695";
--    hash = "sha256-E1HYMd0wDTfAZ0TamQFazh8CPhMa2lNIbF4aEBf5qhk=";
-+    rev = "b136db81cfbb30d5fd324dfccc97fca49a5ecee1";
-+    hash = "sha256-FsolpeQGaLDjDE5Yk58t2hFQJgM58zafIx6s5ejYKnY=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Adds shellcheck to the PATH of bash-language-server. It is not a build dependency but without it, bash-language-server does not do any linting or code analysis.
+
+https://github.com/bash-lsp/bash-language-server?tab=readme-ov-file#dependencies
+
+I have tested the LSP directly using Helix in my home-manager configuration and it works great.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285146
+base-commit: aac85b2746e04c1f676500b483e9a8c4a2629df4

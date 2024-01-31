@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "calops" <calops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_qtractor_0.9.25_=E2=86=92_0.9.38?=
-Date: Mon, 29 Jan 2024 20:41:04 +0000
-Message-ID: <264784.closed.1706560864@nixpkgs.nixlore.dev>
-In-Reply-To: <264784@nixpkgs.nixlore.dev>
-References: <264784@nixpkgs.nixlore.dev>
+Subject: Re: Logseq, search index error
+Date: Wed, 31 Jan 2024 10:55:56 +0000
+Message-ID: <264885.c1918868951@nixpkgs.nixlore.dev>
+In-Reply-To: <264885@nixpkgs.nixlore.dev>
+References: <264885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264784
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264885#issuecomment-1918868951
+X-GitHub-Login: calops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I can confirm that the error is still present on the latest version.

@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildGoModule: warn if `-trimpath` or `-mod=` is used, remove explicit usage
-Date: Wed, 31 Jan 2024 09:54:03 +0000
-Message-ID: <278115.c1918760709@nixpkgs.nixlore.dev>
-In-Reply-To: <278115@nixpkgs.nixlore.dev>
-References: <278115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
+Date: Wed, 31 Jan 2024 10:16:25 +0000
+Message-ID: <278454.c1918800754@nixpkgs.nixlore.dev>
+In-Reply-To: <278454@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278115#issuecomment-1918760709
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1918800754
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Weird, the CI is green. I'll try it locally.

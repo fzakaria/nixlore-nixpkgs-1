@@ -1,28 +1,28 @@
-From: "ibbem" <ibbem@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.fileset.gitTracked: Allow clones of shallow repositories
-Date: Wed, 31 Jan 2024 23:17:27 +0000
-Message-ID: <285301.rc1473600292@nixpkgs.nixlore.dev>
-In-Reply-To: <285301.rc1473292249@nixpkgs.nixlore.dev>
-References: <285301@nixpkgs.nixlore.dev> <285301.rc1473292249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
+Date: Wed, 31 Jan 2024 23:19:36 +0000
+Message-ID: <285253.rc1473602205@nixpkgs.nixlore.dev>
+In-Reply-To: <285253.rc1472692741@nixpkgs.nixlore.dev>
+References: <285253@nixpkgs.nixlore.dev> <285253.rc1472692741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285301#discussion_r1473600292
-X-GitHub-Login: ibbem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#discussion_r1473602205
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fileset/tests.sh b/lib/fileset/tests.sh
-> @@ -1439,6 +1439,16 @@ if [[ -n "$fetchGitSupportsSubmodules" ]]; then
->  fi
->  rm -rf -- *
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -58,6 +58,9 @@
+>           nix-build lib/tests/maintainers.nix
 >  
-> +# shallow = true is not supported on all Nix versions
-> +if [[ "$(nix-instantiate --eval --expr "$prefixExpression (versionAtLeast builtins.nixVersion _fetchGitShallowMinver)")" == true ]]; then
-> +    createGitRepo full
-> +    git clone --depth 1 "file://${PWD}/full" shallow
-> +    cd shallow || die "Couldn't create a shallow clone of a Git repository."
+>      See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
+> +
+> +    When creating a commit:
+> +      * When you add a maintainer: Use `maintainers: handle` as commit message.
 
-- Actually not. I tested it and it fails even if there is only one commit. However, it still makes sense to create a second commit just to be sure and explicit.
-- Yeah, makes sense. I didn't notice any additional output.
-- Oh. Yeah, I read `set -e` and still forgot about it. I made some bad experiences with a failing `cd` and `rm` afterwards in the past. :)
+In principle it can be any maintainer, not only "myself":
+
+```suggestion
+      * When adding a new maintainer, be aware of the current commit conventions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+```

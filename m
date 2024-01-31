@@ -1,47 +1,70 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Adam Joseph" <adam@westernsemico.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kmax: init at 4.5.2
-Date: Wed, 31 Jan 2024 19:18:14 +0000
-Message-ID: <285338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kmax: init at 4.5.2
+Date: Wed, 31 Jan 2024 19:18:15 +0000
+Message-ID: <285338.patch.d64ec03f43fb@nixpkgs.nixlore.dev>
+In-Reply-To: <285338@nixpkgs.nixlore.dev>
+References: <285338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285338/commits/d64ec03f43fb30c3619487927029850167ac5eef
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/km/kmax/package.nix | 45 ++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/km/kmax/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285338
-base-commit: d93bf8a5ca473b2fed6b38618dde84b80f69b593
+diff --git a/pkgs/by-name/km/kmax/package.nix b/pkgs/by-name/km/kmax/package.nix
+new file mode 100644
+index 000000000000..7967dcaf7514
+--- /dev/null
++++ b/pkgs/by-name/km/kmax/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3Packages
++}:
++
++let
++  finalAttrs = {
++    pname = "kmax";
++    version = "4.5.2";
++
++    src = fetchFromGitHub {
++      owner = "paulgazz";
++      repo = "kmax";
++      rev = "v${finalAttrs.version}";
++      hash = "sha256-9LAR+1MdT2YjsPAvmSIdiBTqUh5WYdJuREzLYHRMIMw=";
++    };
++
++    nativeBuildInputs = with python3Packages; [
++      setuptools
++    ];
++
++    propagatedBuildInputs = with python3Packages; [
++      packaging
++      regex
++      requests
++      whatthepatch
++      z3-solver
++    ];
++
++    nativeCheckInputs = with python3Packages; [
++      pytestCheckHook
++    ];
++
++    meta = {
++      homepage = "https://github.com/paulgazz/kmax";
++      description = "Linux Kconfig constraint SAT/SMT solver";
++      changelog = "https://github.com/paulgazz/kmax/releases/tag/${finalAttrs.src.rev}";
++      license = with lib.licenses; [ gpl2Plus ];
++      mainProgram = "kmax";
++      maintainers = with lib.maintainers; [ AndersonTorres ];
++    };
++  };
++in
++python3Packages.buildPythonPackage finalAttrs

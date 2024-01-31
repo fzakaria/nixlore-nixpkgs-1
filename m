@@ -1,19 +1,29 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: fix aarch64 build failure
-Date: Wed, 31 Jan 2024 14:46:01 +0000
-Message-ID: <285280.r1853921438@nixpkgs.nixlore.dev>
-In-Reply-To: <285280@nixpkgs.nixlore.dev>
-References: <285280@nixpkgs.nixlore.dev>
+Subject: Package request: noto-fonts (swap out unhinted for hinted version)
+Date: Wed, 31 Jan 2024 14:47:38 +0000
+Message-ID: <285289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285280#pullrequestreview-1853921438
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285289
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Noto Fonts hinted
 
-LGTM, thanks!
+**Metadata**
 
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+* homepage URL: https://github.com/notofonts/noto-fonts/blob/main/FAQ.md
+* source URL: https://github.com/notofonts/notofonts.github.io
+* license: ofl
+* platforms: all
+
+---
+As mentioned in  https://github.com/NixOS/nixpkgs/issues/247018, currently the unhinted Noto fonts are packaged.
+Google themselves recommend hinted fonts for Windows/Linux and unhinted on Android.
+The overwhelming majority of Nix(OS) users seems to be on Linux.
+Packaging the hinted fonts as noto-fonts/cjk, and repackaging the old unhinted fonts as noto-fonts-unhinted and noto-cjk-unhinted seems like it might be beneficial to most Nix(OS) users.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285289

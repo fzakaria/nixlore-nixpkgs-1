@@ -1,28 +1,25 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ibus-engines.mozc: 2.26.4660.102 -> 2.29.5268.102
-Date: Wed, 31 Jan 2024 19:04:21 +0000
-Message-ID: <282148.rc1473330613@nixpkgs.nixlore.dev>
-In-Reply-To: <282148.rc1469247545@nixpkgs.nixlore.dev>
-References: <282148@nixpkgs.nixlore.dev> <282148.rc1469247545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
+Date: Wed, 31 Jan 2024 20:10:56 +0000
+Message-ID: <282358.rc1473407721@nixpkgs.nixlore.dev>
+In-Reply-To: <282358.patch.da5ef4eb6a1b@nixpkgs.nixlore.dev>
+References: <282358@nixpkgs.nixlore.dev> <282358.patch.da5ef4eb6a1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282148#discussion_r1473330613
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#discussion_r1473407721
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-mozc/default.nix
-> @@ -1,89 +1,73 @@
-> [...]
-> -  configurePhase = ''
-> -    runHook preConfigure
-> +  inherit bazel;
+> diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
+> @@ -50,11 +50,20 @@ buildPythonPackage rec {
+>      export HOME=$TMPDIR
+>    '';
 >  
-> -    export GYP_DEFINES="document_dir=$out/share/doc/mozc use_libzinnia=1 use_libprotobuf=1 ibus_mozc_path=$out/lib/ibus-mozc/ibus-engine-mozc zinnia_model_file=${tegaki-zinnia-japanese}/share/tegaki/models/zinnia/handwriting-ja.model"
-> -    cd src && python build_mozc.py gyp --gypdir=${python3Packages.gyp}/bin --server_dir=$out/lib/mozc
-> +  fetchAttrs = {
-> +    sha256 = "sha256-17QHh1MJUu8OK/T+WSpLXEx83DmRORLN7yLzILqP7vw=";
+> +  # ruff is a transiant dependency of pytest-examples which is required to run the tests.
 
-This problem should be fixed now. I replaced all the http urls with a file path from a github repo.
-Let's wait a few more days and check again if anything fails.
+```suggestion
+  # ruff is a dependency of pytest-examples which is required to run the tests.
+```
+Pytest-examples uses ruff at runtime. Or what do you mean by transient?

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
-Date: Wed, 31 Jan 2024 22:09:20 +0000
-Message-ID: <277811.c1920060728@nixpkgs.nixlore.dev>
-In-Reply-To: <277811@nixpkgs.nixlore.dev>
-References: <277811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Wed, 31 Jan 2024 22:29:02 +0000
+Message-ID: <278050.c1920091695@nixpkgs.nixlore.dev>
+In-Reply-To: <278050@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#issuecomment-1920060728
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1920091695
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I've been using this patch for some time now, and I don't think we should wait to merge this. Generally the move from mono to dotnet provides many benefits, one of them (and the reason I've started to use this patch), is because of IPv6 support.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1423
+Adding it to the release notes should suffice, but, I'm not sure if we can get any higher power to look into this.

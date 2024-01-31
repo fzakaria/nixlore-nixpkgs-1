@@ -1,12 +1,12 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cronutils: init at 1.10
-Date: Wed, 31 Jan 2024 21:25:57 +0000
-Message-ID: <279001.rc1473483850@nixpkgs.nixlore.dev>
-In-Reply-To: <279001.rc1472866225@nixpkgs.nixlore.dev>
-References: <279001@nixpkgs.nixlore.dev> <279001.rc1472866225@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 21:26:33 +0000
+Message-ID: <279001.rc1473484381@nixpkgs.nixlore.dev>
+In-Reply-To: <279001.rc1473183964@nixpkgs.nixlore.dev>
+References: <279001@nixpkgs.nixlore.dev> <279001.rc1473183964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279001#discussion_r1473483850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279001#discussion_r1473484381
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cr/cronutils/package.nix b/pkgs/by-name/cr/cronutils/package.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "cronutils";
-> +    rev = "version/${version}";
-> +    hash = "sha256-XJksfX4jqE32l4HipvO26iv9W4c0Iss6DenlEatdL1k=";
-> +  };
+> +  CFLAGS = lib.optional stdenv.isDarwin "-D_DARWIN_C_SOURCE";
 > +
-> +  makeFlags = [ "DESTDIR=$(out)" "prefix=" ];
+> +  meta = with lib; {
+> +    changelog = "https://github.com/google/cronutils/releases/tag/version%2F${version}";
+> +    description = "Utilities to assist running periodic batch processing jobs";
+> +    homepage = "https://github.com/google/cronutils";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ katexochen ];
 
-I've removed `DESTDIR` and set `prefix=$(out)`, I hope I got that right from the thread.
+no, these are three binaries without a main program.

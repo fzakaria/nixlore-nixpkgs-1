@@ -1,17 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking Issue] systemd v255
-Date: Tue, 30 Jan 2024 23:21:25 +0000
-Message-ID: <268521.c1918079618@nixpkgs.nixlore.dev>
-In-Reply-To: <268521@nixpkgs.nixlore.dev>
-References: <268521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] boehmgc: 8.2.2 -> 8.2.4
+Date: Wed, 31 Jan 2024 12:41:04 +0000
+Message-ID: <268486.c1919030790@nixpkgs.nixlore.dev>
+In-Reply-To: <268486@nixpkgs.nixlore.dev>
+References: <268486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268521#issuecomment-1918079618
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268486#issuecomment-1919030790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> well, a soft-reboot is significantly more severe than a stc. It actually stops everything, doesn't it?
-
-[at least it tries to](https://www.freedesktop.org/software/systemd/man/latest/systemd-soft-reboot.service.html). and you can (and we will probably have to) do exceptions.
+@ofborg build nix

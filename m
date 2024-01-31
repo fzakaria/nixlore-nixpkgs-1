@@ -1,17 +1,15 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] apx: 2.3.0 -> 2.4.0
-Date: Wed, 31 Jan 2024 19:03:23 +0000
-Message-ID: <285318.r1854610565@nixpkgs.nixlore.dev>
-In-Reply-To: <285318@nixpkgs.nixlore.dev>
-References: <285318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pretalx: add 24.05 "new service" release note
+Date: Wed, 31 Jan 2024 19:04:24 +0000
+Message-ID: <285326.merged.1706727864@nixpkgs.nixlore.dev>
+In-Reply-To: <285326@nixpkgs.nixlore.dev>
+References: <285326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285318#pullrequestreview-1854610565
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285326
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>
+Merged into master as 509d6bc2ca067b0dde14c29b2122c0825ae1f29c.

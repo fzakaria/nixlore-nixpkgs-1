@@ -1,52 +1,55 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/23] tracker: add pkgConfigModules metadata and corresponding test
-Date: Wed, 31 Jan 2024 00:07:20 +0000
-Message-ID: <285125.patch.d511fa854a36@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/23] vulkan-loader: add pkgConfigModules metadata and corresponding test
+Date: Wed, 31 Jan 2024 00:07:21 +0000
+Message-ID: <285125.patch.bc95f31cd897@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/d511fa854a36d04368d55b5db530c161891d8f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/bc95f31cd89777144aff0d534483454a34c8b3c6
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/tracker/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../libraries/vulkan-loader/default.nix           | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index c349379648db..e4a8e120f751 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -28,9 +28,10 @@
- , systemd
- , dbus
- , writeText
-+, testers
- }:
+diff --git a/pkgs/development/libraries/vulkan-loader/default.nix b/pkgs/development/libraries/vulkan-loader/default.nix
+index 068c1d3d2c2a..f1a433af8bad 100644
+--- a/pkgs/development/libraries/vulkan-loader/default.nix
++++ b/pkgs/development/libraries/vulkan-loader/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config, libX11, libxcb
+-, libXrandr, wayland, moltenvk, vulkan-headers, addOpenGLRunpath }:
++, libXrandr, wayland, moltenvk, vulkan-headers, addOpenGLRunpath
++, testers}:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "tracker";
-   version = "3.6.0";
+   pname = "vulkan-loader";
+   version = "1.3.268.0";
  
-@@ -164,6 +165,9 @@ stdenv.mkDerivation rec {
-     updateScript = gnome.updateScript {
-       packageName = pname;
-     };
+@@ -34,6 +35,11 @@ stdenv.mkDerivation rec {
+     }
+   '';
+ 
++  passthru = {
 +    tests.pkg-config = testers.hasPkgConfigModules {
 +      package = finalAttrs.finalPackage;
 +    };
-   };
- 
++  };
    meta = with lib; {
-@@ -172,5 +176,6 @@ stdenv.mkDerivation rec {
-     maintainers = teams.gnome.members;
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
-+    pkgConfigModules = ["tracker-sparql-3.0" "tracker-testutils-3.0"];
+     description = "LunarG Vulkan loader";
+     homepage    = "https://www.lunarg.com";
+@@ -41,5 +47,8 @@ stdenv.mkDerivation rec {
+     license     = licenses.asl20;
+     maintainers = [ maintainers.ralith ];
+     broken = (version != vulkan-headers.version);
++    pkgConfigModules = [
++      "vulkan"
++    ];
    };
 -}
 +})

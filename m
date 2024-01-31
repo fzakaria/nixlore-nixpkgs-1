@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "vgskye" <vgskye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxc: fix aarch64 build failure
-Date: Wed, 31 Jan 2024 15:32:28 +0000
-Message-ID: <285280.c1919348083@nixpkgs.nixlore.dev>
-In-Reply-To: <285280@nixpkgs.nixlore.dev>
-References: <285280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] keyd: 2.4.2 -> 2.4.3
+Date: Wed, 31 Jan 2024 15:32:44 +0000
+Message-ID: <285246.c1919348641@nixpkgs.nixlore.dev>
+In-Reply-To: <285246@nixpkgs.nixlore.dev>
+References: <285246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285280#issuecomment-1919348083
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285246#issuecomment-1919348641
+X-GitHub-Login: vgskye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah this test has been failing the last few PRs. I'm wondering if the generator isn't running quickly enough in the ofborg tests. I was trying to reproduce/fix, but got sidetracked by this problem.
+> @vgskye reason for backport?
+
+personally needed a fix in the new version, and was using 23.11. seemed like it fit the backport guidelines, so I did it

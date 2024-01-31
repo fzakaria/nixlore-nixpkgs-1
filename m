@@ -1,27 +1,26 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
-Date: Wed, 31 Jan 2024 11:27:26 +0000
-Message-ID: <285241.rc1472688900@nixpkgs.nixlore.dev>
-In-Reply-To: <285241.rc1472683559@nixpkgs.nixlore.dev>
-References: <285241@nixpkgs.nixlore.dev> <285241.rc1472683559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
+Date: Wed, 31 Jan 2024 11:31:09 +0000
+Message-ID: <285253.rc1472692741@nixpkgs.nixlore.dev>
+In-Reply-To: <285253.patch.1273d4830e36@nixpkgs.nixlore.dev>
+References: <285253@nixpkgs.nixlore.dev> <285253.patch.1273d4830e36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#discussion_r1472688900
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253#discussion_r1472692741
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resonance/package.nix b/pkgs/by-name/re/resonance/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -58,6 +58,9 @@
+>           nix-build lib/tests/maintainers.nix
+>  
+>      See `./scripts/check-maintainer-github-handles.sh` for an example on how to work with this data.
 > +
-> +  meta = with lib; {
-> +    description = "Intuitive GTK4/LibAdwaita music player";
-> +    homepage = "https://github.com/nate-xyz/resonance";
-> +    license = licenses.gpl3;
-> +    platforms = platforms.linux;
-> +    mainProgram = "resonance";
-> +    maintainers = with maintainers; [Guanran928];
+> +    When creating a commit:
+> +      * When you add a maintainer: Use `maintainers: handle` as commit message.
 
-Yeah... my bad.. didn't check my rebase.
+```suggestion
+      * When you add yourself as a maintainer, please be aware of the commit message conventions: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+```

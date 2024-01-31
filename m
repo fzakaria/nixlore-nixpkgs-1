@@ -1,49 +1,48 @@
-From: "hexclover" <hexclover@users.noreply.github.com>
+From: "hexclover" <47456195+hexclover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zotero_7: beta 51 -> beta 65
-Date: Wed, 31 Jan 2024 16:12:47 +0000
-Message-ID: <285303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zotero_7: beta 51 -> beta 65
+Date: Wed, 31 Jan 2024 16:12:48 +0000
+Message-ID: <285303.patch.9a0b1e129449@nixpkgs.nixlore.dev>
+In-Reply-To: <285303@nixpkgs.nixlore.dev>
+References: <285303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285303/commits/9a0b1e129449a83ee0488f9ffca1ce452d16ebe3
 X-GitHub-Login: hexclover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update zotero_7 from beta 51 to beta 65.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/office/zotero/zotero_7.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285303
-base-commit: acdc68ae37415027dd38747b9bee5d10cbf57c0f
+diff --git a/pkgs/applications/office/zotero/zotero_7.nix b/pkgs/applications/office/zotero/zotero_7.nix
+index 941581d22df0..0de12fb2fd14 100644
+--- a/pkgs/applications/office/zotero/zotero_7.nix
++++ b/pkgs/applications/office/zotero/zotero_7.nix
+@@ -47,8 +47,8 @@ stdenv.mkDerivation rec {
+   version = "7.0.0-beta";
+ 
+   src = fetchurl {
+-    url = "https://download.zotero.org/client/beta/${version}.51%2B7c5600913/Zotero-${version}.51%2B7c5600913_linux-x86_64.tar.bz2";
+-    hash = "sha256-zJ+jG7zlvWq+WEYOPyMIhqHPfsUe9tn0cbRyibQ7bFw=";
++    url = "https://download.zotero.org/client/beta/${version}.65%2Bb047f3d90/Zotero-${version}.65%2Bb047f3d90_linux-x86_64.tar.bz2";
++    hash = "sha256-e7T/hvb8bFb4hkouihBkgqUu4ugYoUMHNVKxh0r/WUM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -125,10 +125,12 @@ stdenv.mkDerivation rec {
+     # install desktop file and icons.
+     mkdir -p $out/share/applications
+     cp ${desktopItem}/share/applications/* $out/share/applications/
+-    for size in 16 32 48 256; do
+-      install -Dm444 chrome/icons/default/default$size.png \
++    for size in 32 64 128; do
++      install -Dm444 icons/icon$size.png \
+         $out/share/icons/hicolor/''${size}x''${size}/apps/zotero.png
+     done
++    install -Dm444 icons/symbolic.svg \
++        $out/share/icons/hicolor/symbolic/apps/zotero-symbolic.svg
+ 
+     runHook postInstall
+   '';

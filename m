@@ -1,13 +1,13 @@
-From: "oliviacrain" <oliviacrain@users.noreply.github.com>
+From: "andreivolt" <andreivolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] spotify-cli: init at 0.3.12
-Date: Wed, 31 Jan 2024 19:23:14 +0000
-Message-ID: <284327.rc1473358288@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 19:26:08 +0000
+Message-ID: <284327.rc1473361010@nixpkgs.nixlore.dev>
 In-Reply-To: <284327.rc1468919267@nixpkgs.nixlore.dev>
 References: <284327@nixpkgs.nixlore.dev> <284327.rc1468919267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327#discussion_r1473358288
-X-GitHub-Login: oliviacrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284327#discussion_r1473361010
+X-GitHub-Login: andreivolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +buildPythonApplication rec {
 
-If you've made this change (I think so, since you marked this as resolved?), you haven't pushed it. No worries if you haven't yet, just wanted to make sure any changes don't get left behind!
+Yep! just did now

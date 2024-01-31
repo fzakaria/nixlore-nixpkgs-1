@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qownnotes: 24.1.4 -> 24.1.5
-Date: Wed, 31 Jan 2024 04:55:16 +0000
-Message-ID: <285189.patch.2877637450f4@nixpkgs.nixlore.dev>
-In-Reply-To: <285189@nixpkgs.nixlore.dev>
-References: <285189@nixpkgs.nixlore.dev>
+Subject: initrd-network: $ifaces array not populated when shortform ip=dhcp used
+Date: Wed, 31 Jan 2024 04:55:50 +0000
+Message-ID: <285190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285189/commits/2877637450f46d5c9757dd491af1932b19b78279
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285190
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/qownnotes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The [shell code](https://github.com/NixOS/nixpkgs/blob/c002c6aa977ad22c60398daaa9be52f2203d0006/nixos/modules/system/boot/initrd-network.nix#L123) used to populate the  `$ifaces` array relies on the interface name being present in the `ip=` param, it is common for this param to be given as `ip=dhcp` as a shorthand. As a result the list is empty and options that operate on it, e.g. `flushBeforeStage2` will fail silently.
 
-diff --git a/pkgs/applications/office/qownnotes/default.nix b/pkgs/applications/office/qownnotes/default.nix
-index a61e58a86e4b..0476d6735dc6 100644
---- a/pkgs/applications/office/qownnotes/default.nix
-+++ b/pkgs/applications/office/qownnotes/default.nix
-@@ -19,14 +19,14 @@
- let
-   pname = "qownnotes";
-   appname = "QOwnNotes";
--  version = "24.1.4";
-+  version = "24.1.5";
- in
- stdenv.mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/pbek/QOwnNotes/releases/download/v${version}/qownnotes-${version}.tar.xz";
--    hash = "sha256-RWAg89rbmoOSzOu9YjAkDluyPiYjT6f8gmri5AAHyww=";
-+    hash = "sha256-iw3MdsS1i7B8RXZk2GXwiOReSUC1IX5z0MTEk9B4nMM=";
-   };
- 
-   nativeBuildInputs = [
+If the long form is specified it works correctly, `ip=:::::eth0:dhcp`.
+```shell
+ifaces=""
+for o in $(cat /proc/cmdline); do
+  case $o in
+    ip=*)
+      ipconfig $o && ifaces="$ifaces $(echo $o | cut -d: -f6)"
+      ;;
+  esac
+```
+Perhaps there is a better way to get the interface names?
+
+### Notify maintainers
+
+@fpletz @rgrunbla
+
+### Metadata
+```
+nix-shell -p nix-info --run "nix-info -m" 
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+ ```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285190

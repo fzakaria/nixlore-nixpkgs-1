@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
-Date: Wed, 31 Jan 2024 07:08:16 +0000
-Message-ID: <282358.rc1472387595@nixpkgs.nixlore.dev>
-In-Reply-To: <282358.rc1472127081@nixpkgs.nixlore.dev>
-References: <282358@nixpkgs.nixlore.dev> <282358.rc1472127081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_squeak_5.3-19459_=E2=86=92_6.0-22148?=
+Date: Wed, 31 Jan 2024 09:41:42 +0000
+Message-ID: <282414.c1918738068@nixpkgs.nixlore.dev>
+In-Reply-To: <282414@nixpkgs.nixlore.dev>
+References: <282414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#discussion_r1472387595
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282414#issuecomment-1918738068
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
-> @@ -50,11 +50,21 @@ buildPythonPackage rec {
->      export HOME=$TMPDIR
->    '';
->  
-> +  # We separate the tests from the package so that it does not depend on ruff.
-> +  # We do not want all of the downstream packages that depend on pydantic-settings to also depend on ruff.
-> +  doCheck = false;
-> +  passthru.tests = {
-> +    check = self.overridePythonAttrs {
-
-Done
+Don't ping me, just update it yourself.

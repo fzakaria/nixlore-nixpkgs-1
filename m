@@ -1,41 +1,42 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] fribidi: add pkgConfigModules metadata and corresponding test
-Date: Wed, 31 Jan 2024 00:07:15 +0000
-Message-ID: <285125.patch.80558129d634@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] libepoxy: added test for pkg-config modules
+Date: Wed, 31 Jan 2024 00:07:16 +0000
+Message-ID: <285125.patch.349b9f01520a@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/80558129d634410b24c53f47acc9b11f75bcdafb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/349b9f01520a2dc21d01ad126dd7c7f371eb5bc4
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fribidi/default.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libepoxy/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
-index 613725a2672e..47df805c9ce0 100644
---- a/pkgs/development/libraries/fribidi/default.nix
-+++ b/pkgs/development/libraries/fribidi/default.nix
-@@ -6,9 +6,10 @@
- , pkg-config
- , fixDarwinDylibNames
- , python3
+diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
+index cd98e2229fe2..01060117da96 100644
+--- a/pkgs/development/libraries/libepoxy/default.nix
++++ b/pkgs/development/libraries/libepoxy/default.nix
+@@ -11,9 +11,10 @@
+ , Carbon
+ , OpenGL
+ , x11Support ? !stdenv.isDarwin
 +, testers
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "fribidi";
-   version = "1.0.13";
+   pname = "libepoxy";
+   version = "1.5.10";
  
-@@ -32,10 +33,18 @@ stdenv.mkDerivation rec {
+@@ -65,7 +66,13 @@ stdenv.mkDerivation rec {
+   env.NIX_CFLAGS_COMPILE = lib.optionalString (x11Support && !stdenv.isDarwin) ''-DLIBGL_PATH="${lib.getLib libGL}/lib"'';
+ 
    doCheck = true;
-   nativeCheckInputs = [ python3 ];
- 
+-
 +  passthru = {
 +    tests = {
 +      pkg-config = testers.hasPkgConfigModules {
@@ -44,11 +45,11 @@ index 613725a2672e..47df805c9ce0 100644
 +    };
 +  };
    meta = with lib; {
-     homepage = "https://github.com/fribidi/fribidi";
-     description = "GNU implementation of the Unicode Bidirectional Algorithm (bidi)";
-     license = licenses.lgpl21;
+     description = "A library for handling OpenGL function pointer management";
+     homepage = "https://github.com/anholt/libepoxy";
+@@ -74,4 +81,4 @@ stdenv.mkDerivation rec {
      platforms = platforms.unix;
-+    pkgConfigModules = ["fribidi"];
+     pkgConfigModules = [ "epoxy" ];
    };
 -}
 +})

@@ -1,57 +1,79 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lxc: fix aarch64 build failure
-Date: Wed, 31 Jan 2024 14:03:11 +0000
-Message-ID: <285280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lxc: fix aarch64 build failure
+Date: Wed, 31 Jan 2024 14:03:12 +0000
+Message-ID: <285280.patch.184637940b32@nixpkgs.nixlore.dev>
+In-Reply-To: <285280@nixpkgs.nixlore.dev>
+References: <285280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285280/commits/184637940b32ed628bcdbe45a8a0b17bec57dedd
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Starting with commit 1cf2d7357c61b9c9ca5c92cb0e810571edee948a lxc is failing on aarch64 only. For whatever reason, the version check done on docbook2man here is no longer registering as >=0.8.8
+Starting with commit 1cf2d7357c61b9c9ca5c92cb0e810571edee948a lxc is
+failing on aarch64 only. For whatever reason, the version check done
+on docbook2man here is no longer registering as >=0.8.8
 
 https://github.com/lxc/lxc/blob/3efa1c3037bff09d12e36727cd6fea2f97fc0a7c/meson.build#L323
 
-This falls through to this line, which changes the behavior of the configured sgml header.
+This falls through to this line, which changes the behavior of the
+configured sgml header.
 
 https://github.com/lxc/lxc/blob/3efa1c3037bff09d12e36727cd6fea2f97fc0a7c/meson.build#L327
 
-Instead of figuring out /why/ this is the case, I'm just going to skip the check for lxc since we won't ever ship docbook2x < 0.8.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Instead of figuring out /why/ this is the case, I'm just going to skip
+the check for lxc since we won't ever ship docbook2x < 0.8.
 ---
+ pkgs/os-specific/linux/lxc/default.nix        |  8 ++++++-
+ pkgs/os-specific/linux/lxc/docbook-hack.patch | 21 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/linux/lxc/docbook-hack.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285280
-base-commit: fe9057edb75c3755d64ee68bcb7a8ba6d3b42de6
+diff --git a/pkgs/os-specific/linux/lxc/default.nix b/pkgs/os-specific/linux/lxc/default.nix
+index 4caf5b9aa943..518d79b622a6 100644
+--- a/pkgs/os-specific/linux/lxc/default.nix
++++ b/pkgs/os-specific/linux/lxc/default.nix
+@@ -45,7 +45,13 @@ stdenv.mkDerivation rec {
+     systemd
+   ];
+ 
+-  patches = [ ./add-meson-options.patch ];
++  patches = [
++     # make build more nix compatible
++    ./add-meson-options.patch
++
++    # fix docbook2man version detection
++    ./docbook-hack.patch
++  ];
+ 
+   mesonFlags = [
+     "-Dinstall-init-files=false"
+diff --git a/pkgs/os-specific/linux/lxc/docbook-hack.patch b/pkgs/os-specific/linux/lxc/docbook-hack.patch
+new file mode 100644
+index 000000000000..f758014efbaa
+--- /dev/null
++++ b/pkgs/os-specific/linux/lxc/docbook-hack.patch
+@@ -0,0 +1,21 @@
++diff --git a/meson.build b/meson.build
++index d1527679e..360824994 100644
++--- a/meson.build
+++++ b/meson.build
++@@ -320,15 +320,7 @@ docconf.set('LXC_USERNIC_CONF', lxc_user_network_conf)
++ docconf.set('LXC_USERNIC_DB', lxc_user_network_db)
++ docconf.set('PACKAGE_VERSION', version_data.get('LXC_VERSION'))
++ docconf.set('docdtd', '"-//OASIS//DTD DocBook XML" "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd"')
++-sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false, version: '>=0.8')
++-if not sgml2man.found()
++-    sgml2man = find_program('docbook2man', required: false, version: '<0.8')
++-    if sgml2man.found()
++-        docconf.set('docdtd', '"-//Davenport//DTD DocBook V3.0//EN"')
++-    elif want_mans
++-        error('missing required docbook2x or docbook-utils dependency')
++-    endif
++-endif
+++sgml2man = find_program('docbook2X2man', 'docbook2x-man', 'db2x_docbook2man', 'docbook2man', 'docbook-to-man', required: false)
++ 
++ ## Threads.
++ threads = dependency('threads')

@@ -1,33 +1,22 @@
-From: "Pablo Andres Dealbera" <dealberapablo07@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/photoprism: use nsenter to call photoprism bin with correct UID and PID
-Date: Wed, 31 Jan 2024 19:52:44 +0000
-Message-ID: <285346.patch.1841a32db850@nixpkgs.nixlore.dev>
-In-Reply-To: <285346@nixpkgs.nixlore.dev>
-References: <285346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
+Date: Wed, 31 Jan 2024 19:53:34 +0000
+Message-ID: <285295.rc1473390854@nixpkgs.nixlore.dev>
+In-Reply-To: <285295.rc1473363942@nixpkgs.nixlore.dev>
+References: <285295@nixpkgs.nixlore.dev> <285295.rc1473363942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285346/commits/1841a32db8508a3325a021eebed4b2c6838082e6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#discussion_r1473390854
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb40443e7790d568058be9b8cd4a8e667b520f34)
----
- nixos/modules/services/web-apps/photoprism.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+> @@ -120,6 +118,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        (lib.withFeature rtmpSupport "librtmp")
+>        (lib.withFeature rustlsSupport "rustls")
+>        (lib.withFeature zstdSupport "zstd")
+> +      (lib.withFeature pslSupport "libpsl")
 
-diff --git a/nixos/modules/services/web-apps/photoprism.nix b/nixos/modules/services/web-apps/photoprism.nix
-index 423ad5375baa..1a0ce6c078da 100644
---- a/nixos/modules/services/web-apps/photoprism.nix
-+++ b/nixos/modules/services/web-apps/photoprism.nix
-@@ -18,6 +18,9 @@ let
-     in
-     pkgs.writeShellScript "manage" ''
-       ${setupEnv}
-+      eval "$(${config.systemd.package}/bin/systemctl show -pUID,MainPID photoprism.service | ${pkgs.gnused}/bin/sed "s/UID/ServiceUID/")"
-+      exec ${pkgs.util-linux}/bin/nsenter \
-+        -t $MainPID -m -S $ServiceUID -G $ServiceUID --wdns=${cfg.storagePath} \
-       exec ${cfg.package}/bin/photoprism "$@"
-     '';
- in
+ah -- i was building 8.5.0 with an override to set pslSupport = true.

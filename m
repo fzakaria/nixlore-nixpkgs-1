@@ -1,15 +1,39 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/51] Merge pull request #285122 from NixOS/backport-272649-to-release-23.11
-Date: Wed, 31 Jan 2024 16:31:10 +0000
-Message-ID: <285308.patch.3c25bb2b55f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/51] rita: 4.8.0 -> 4.8.1
+Date: Wed, 31 Jan 2024 16:31:11 +0000
+Message-ID: <285308.patch.e1f51150b893@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/3c25bb2b55f7db6599b01aab5b96e968847d6ca0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/e1f51150b893f6e1ef3f93e2973ea22ff71eb022
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 3c25bb2b55f7db6599b01aab5b96e968847d6ca0 is a merge and has no patch of its own.]
+(cherry picked from commit 5ca9a64f2ea7305e54451600e4bd6d595da9cae9)
+---
+ pkgs/by-name/ri/rita/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
+index d64002072a41..4ebe27f8fbe4 100644
+--- a/pkgs/by-name/ri/rita/package.nix
++++ b/pkgs/by-name/ri/rita/package.nix
+@@ -5,13 +5,13 @@
+ 
+ buildGoModule rec {
+   pname = "rita";
+-  version = "4.8.0";
++  version = "4.8.1";
+ 
+   src = fetchFromGitHub {
+     owner = "activecm";
+     repo = "rita";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-w86fGRH9pIqONgvdYpsHDNkE0BAuhzArET+NLIpRg/w=";
++    hash = "sha256-By0JvQ4LTm+NEnRMadE1x2PiiYqnJQCsF3Fy+gHulXs=";
+   };
+ 
+   vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";

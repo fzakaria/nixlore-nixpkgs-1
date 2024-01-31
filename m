@@ -1,68 +1,149 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lzip: 1.23 -> 1.24
-Date: Wed, 31 Jan 2024 19:30:21 +0000
-Message-ID: <285341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lzip: move to pkgs/by-name
+Date: Wed, 31 Jan 2024 19:30:22 +0000
+Message-ID: <285341.patch.1e1a0c066f88@nixpkgs.nixlore.dev>
+In-Reply-To: <285341@nixpkgs.nixlore.dev>
+References: <285341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285341/commits/1e1a0c066f88f12e9ab15b9d52220c4b31300d6e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes in version 1.24:
-
-   * The option '--empty-error', which forces exit status 2 if any empty 
-member is found, has been added.
-
-   * The option '--marking-error', which forces exit status 2 if the first 
-LZMA byte is non-zero in any member, has been added.
-
-   * File diagnostics have been reformatted as 'PROGRAM: FILE: MESSAGE'.
-
-   * Diagnostics caused by invalid arguments to command-line options now 
-show the argument and the name of the option.
-
-   * The option '-o, --output' now preserves dates, permissions, and 
-ownership of the file when (de)compressing exactly one file.
-
-   * The option '-o, --output' now creates missing intermediate directories 
-when writing to a file.
-
-   * The variable MAKEINFO has been added to configure and Makefile.in.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lz/lzip/lzip-setup-hook.sh       |  5 +++
+ pkgs/by-name/lz/lzip/package.nix              | 38 +++++++++++++++++++
+ pkgs/tools/compression/lzip/default.nix       | 38 -------------------
+ .../tools/compression/lzip/lzip-setup-hook.sh |  5 ---
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 43 insertions(+), 45 deletions(-)
+ create mode 100644 pkgs/by-name/lz/lzip/lzip-setup-hook.sh
+ create mode 100644 pkgs/by-name/lz/lzip/package.nix
+ delete mode 100644 pkgs/tools/compression/lzip/default.nix
+ delete mode 100644 pkgs/tools/compression/lzip/lzip-setup-hook.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285341
-base-commit: 509d6bc2ca067b0dde14c29b2122c0825ae1f29c
+diff --git a/pkgs/by-name/lz/lzip/lzip-setup-hook.sh b/pkgs/by-name/lz/lzip/lzip-setup-hook.sh
+new file mode 100644
+index 000000000000..092ad7737dd1
+--- /dev/null
++++ b/pkgs/by-name/lz/lzip/lzip-setup-hook.sh
+@@ -0,0 +1,5 @@
++lzipUnpackCmdHook() {
++    [[ "$1" = *.tar.lz ]] && tar --lzip -xf "$1"
++}
++
++unpackCmdHooks+=(lzipUnpackCmdHook)
+diff --git a/pkgs/by-name/lz/lzip/package.nix b/pkgs/by-name/lz/lzip/package.nix
+new file mode 100644
+index 000000000000..526e3f8c12fc
+--- /dev/null
++++ b/pkgs/by-name/lz/lzip/package.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchurl }:
++
++# Note: this package is used for bootstrapping fetchurl, and thus
++# cannot use fetchpatch! All mutable patches (generated by GitHub or
++# cgit) that are needed here should be included directly in Nixpkgs as
++# files.
++
++stdenv.mkDerivation rec {
++  pname = "lzip";
++  version = "1.23";
++  outputs = [ "out" "man" "info" ];
++
++  src = fetchurl {
++    url = "mirror://savannah/lzip/${pname}-${version}.tar.gz";
++    sha256 = "sha256-R5LAR93xXvKdVbqOaKGiHgy3aS2H7N9yBEGYZFgvKA0=";
++  };
++
++  configureFlags = [
++    "CPPFLAGS=-DNDEBUG"
++    "CFLAGS=-O3"
++    "CXXFLAGS=-O3"
++    "CXX=${stdenv.cc.targetPrefix}c++"
++  ];
++
++  setupHook = ./lzip-setup-hook.sh;
++
++  doCheck = true;
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    homepage = "https://www.nongnu.org/lzip/lzip.html";
++    description = "A lossless data compressor based on the LZMA algorithm";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with maintainers; [ vlaci ];
++    platforms = lib.platforms.all;
++    mainProgram = "lzip";
++  };
++}
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+deleted file mode 100644
+index 526e3f8c12fc..000000000000
+--- a/pkgs/tools/compression/lzip/default.nix
++++ /dev/null
+@@ -1,38 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-# Note: this package is used for bootstrapping fetchurl, and thus
+-# cannot use fetchpatch! All mutable patches (generated by GitHub or
+-# cgit) that are needed here should be included directly in Nixpkgs as
+-# files.
+-
+-stdenv.mkDerivation rec {
+-  pname = "lzip";
+-  version = "1.23";
+-  outputs = [ "out" "man" "info" ];
+-
+-  src = fetchurl {
+-    url = "mirror://savannah/lzip/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-R5LAR93xXvKdVbqOaKGiHgy3aS2H7N9yBEGYZFgvKA0=";
+-  };
+-
+-  configureFlags = [
+-    "CPPFLAGS=-DNDEBUG"
+-    "CFLAGS=-O3"
+-    "CXXFLAGS=-O3"
+-    "CXX=${stdenv.cc.targetPrefix}c++"
+-  ];
+-
+-  setupHook = ./lzip-setup-hook.sh;
+-
+-  doCheck = true;
+-  enableParallelBuilding = true;
+-
+-  meta = with lib; {
+-    homepage = "https://www.nongnu.org/lzip/lzip.html";
+-    description = "A lossless data compressor based on the LZMA algorithm";
+-    license = lib.licenses.gpl2Plus;
+-    maintainers = with maintainers; [ vlaci ];
+-    platforms = lib.platforms.all;
+-    mainProgram = "lzip";
+-  };
+-}
+diff --git a/pkgs/tools/compression/lzip/lzip-setup-hook.sh b/pkgs/tools/compression/lzip/lzip-setup-hook.sh
+deleted file mode 100644
+index 092ad7737dd1..000000000000
+--- a/pkgs/tools/compression/lzip/lzip-setup-hook.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-lzipUnpackCmdHook() {
+-    [[ "$1" = *.tar.lz ]] && tar --lzip -xf "$1"
+-}
+-
+-unpackCmdHooks+=(lzipUnpackCmdHook)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c25c85f04cdf..4a16fc2a093c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10707,8 +10707,6 @@ with pkgs;
+ 
+   lzham = callPackage ../tools/compression/lzham { };
+ 
+-  lzip = callPackage ../tools/compression/lzip { };
+-
+   plzip = callPackage ../tools/compression/plzip { };
+ 
+   lziprecover = callPackage ../tools/compression/lziprecover { };

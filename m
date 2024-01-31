@@ -1,51 +1,43 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "DS" <commits@sidhion.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add clarification on logical unit for each commit
-Date: Wed, 31 Jan 2024 05:11:13 +0000
-Message-ID: <285193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add clarification on logical unit for each commit
+Date: Wed, 31 Jan 2024 05:11:14 +0000
+Message-ID: <285193.patch.ca0b5ceb629c@nixpkgs.nixlore.dev>
+In-Reply-To: <285193@nixpkgs.nixlore.dev>
+References: <285193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285193/commits/ca0b5ceb629c2d2eb8a8020931e043a0b9b4b3ea
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The contributing guide doesn't really clarify what a "logical unit" is when it comes to how to separate commits. This is an attempt at doing so, although I could definitely use help being more specific.
-
-The PR also adds a sentence to clarify that PR titles should follow the same titling conventions from commits.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ CONTRIBUTING.md | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285193
-base-commit: 632751bf0ceeefc74af7a9d2335ea923ad9c831a
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 55232e9c3a54..7bca23a86600 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -89,6 +89,7 @@ This section describes in some detail how changes can be made and proposed with
+ 6. [Create a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request#creating-the-pull-request) from the new branch in your Nixpkgs fork to the upstream Nixpkgs repository.
+    Use the branch from step 2 as the pull requests base branch.
+    Go through the [pull request template](#pull-request-template) in the pre-filled default description.
++   Make sure the title of the PR follows the applicable conventions from the [commit conventions](#commit-conventions).
+ 
+ 7. Respond to review comments, potential CI failures and potential merge conflicts by updating the pull request.
+    Always keep the pull request in a mergeable state.
+@@ -509,7 +510,11 @@ To get a sense for what changes are considered mass rebuilds, see [previously me
+ ## Commit conventions
+ [commit-conventions]: #commit-conventions
+ 
+-- Create a commit for each logical unit.
++- Create a commit for each logical unit at the Nixpkgs level.
++  This means that you should rarely break multiple changes in the same file into different logical units, because that's too fine-grained at the Nixpkgs level.
++  Some cases where you'd do so are when each change is linked to a different change in Nixpkgs as a whole.
++  For example, if you're refactoring multiple files due to the same change, this is considered a logical unit, and should be in the same commit.
++  However, fixing different packages due to unrelated issues should ideally be in different commits, even if they're included in the same PR.
+ 
+ - Check for unnecessary whitespace with `git diff --check` before committing.
+ 

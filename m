@@ -1,17 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Wed, 31 Jan 2024 08:08:44 +0000
-Message-ID: <284736.c1918589430@nixpkgs.nixlore.dev>
-In-Reply-To: <284736@nixpkgs.nixlore.dev>
-References: <284736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
+Date: Wed, 31 Jan 2024 08:44:49 +0000
+Message-ID: <284804.c1918642635@nixpkgs.nixlore.dev>
+In-Reply-To: <284804@nixpkgs.nixlore.dev>
+References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1918589430
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#issuecomment-1918642635
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is because `libdbus-1.so` is used as a target for searching through library paths instead of overwriting RPATH of binary files. This should not be the case if Qt is linked against DBus libraries, which is an option for building Qt.
-
-I will install a patch later. For now, please use it in this inconvenient way.
+Now there shouldn't be two gtk4, but I'm not sure if that's really the case.

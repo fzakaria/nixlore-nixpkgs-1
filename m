@@ -1,23 +1,20 @@
-From: "azazak123" <azazak123@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprland-per-window-layout: 2.6 -> 2.7
-Date: Wed, 31 Jan 2024 11:31:25 +0000
-Message-ID: <285186.r1853518041@nixpkgs.nixlore.dev>
-In-Reply-To: <285186@nixpkgs.nixlore.dev>
-References: <285186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] buildMozillaMach: use fixed build date
+Date: Wed, 31 Jan 2024 11:36:34 +0000
+Message-ID: <285255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285186#pullrequestreview-1853518041
-X-GitHub-Login: azazak123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285255
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #285159.
 
-Result of `nixpkgs-review pr 285186` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-  1 package built:
-
-- hyprland-per-window-layout
-
-Reviewed-by: azazak123 <azazak123@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285255
+base-commit: 7731670498f0a22c361c9d68f73d382bce05d7dc

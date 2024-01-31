@@ -1,17 +1,28 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] oil: rename to oil-python, oil: init at 0.20.0
-Date: Wed, 31 Jan 2024 11:52:32 +0000
-Message-ID: <284046.c1918956500@nixpkgs.nixlore.dev>
-In-Reply-To: <284046@nixpkgs.nixlore.dev>
-References: <284046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/netmaker: init alongside it's dependencies
+Date: Wed, 31 Jan 2024 11:54:27 +0000
+Message-ID: <283768.rc1472717131@nixpkgs.nixlore.dev>
+In-Reply-To: <283768.patch.319b0605a056@nixpkgs.nixlore.dev>
+References: <283768@nixpkgs.nixlore.dev> <283768.patch.319b0605a056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284046#issuecomment-1918956500
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283768#discussion_r1472717131
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a bit unclear to me what this is for in comparison to oil itself -- could the description maybe explain this better?
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -711,6 +711,10 @@ mapAliases ({
+>    ''; # Added 2023-10-13
+>    nextcloud25Packages = throw "Nextcloud25 is EOL!"; # Added 2023-10-13
+>    nagiosPluginsOfficial = monitoring-plugins;
+> +  netmaker-full = throw ''
+> +    Netmaker is not built from a monorepo for a while already, so *-full is not justified anymore.
+> +    Use those instead: netmaker, nmctl, netclient, netmaker-ui.
+> +  '';
 
-Also, I think you should add yourself as a maintainer rather than copying the maintainers from oil :)
+```suggestion
+  netmaker-full = throw ''netmaker-full was removed. Use the individual packages netmaker, nmctl, netclient, netmaker-ui instead.
+  '';
+```

@@ -1,27 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
-Date: Wed, 31 Jan 2024 12:05:40 +0000
-Message-ID: <285241.rc1472729611@nixpkgs.nixlore.dev>
-In-Reply-To: <285241.rc1472715141@nixpkgs.nixlore.dev>
-References: <285241@nixpkgs.nixlore.dev> <285241.rc1472715141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add gruvbox-material-gtk
+Date: Wed, 31 Jan 2024 12:06:52 +0000
+Message-ID: <285244.c1918978871@nixpkgs.nixlore.dev>
+In-Reply-To: <285244@nixpkgs.nixlore.dev>
+References: <285244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#discussion_r1472729611
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285244#issuecomment-1918978871
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/resonance/package.nix b/pkgs/by-name/re/resonance/package.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    dbus
-> +    glib
-> +    gtk4
-> +    libadwaita
-> +    openssl
-> +    python3
-
-Nevermind, I figured it out.
+Read the contributing guidelines.

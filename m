@@ -1,15 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Wed, 31 Jan 2024 11:21:52 +0000
-Message-ID: <278454.c1918910132@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jan 2024 11:31:27 +0000
+Message-ID: <278454.c1918924584@nixpkgs.nixlore.dev>
 In-Reply-To: <278454@nixpkgs.nixlore.dev>
 References: <278454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1918910132
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1918924584
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@litchipi we can bump the version of the package, as [it is now up to v1.1.0](https://github.com/mealie-recipes/mealie/releases/tag/v1.1.0).
+@ambroisie Yep I'm on it, I hope I'll be able to reproduce any error locally !

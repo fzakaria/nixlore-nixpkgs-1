@@ -1,15 +1,25 @@
-From: "Krutonium" <Krutonium@users.noreply.github.com>
+From: "calops" <calops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot4-mono: init at 4.1.1
-Date: Wed, 31 Jan 2024 04:50:10 +0000
-Message-ID: <264287.c1918378790@nixpkgs.nixlore.dev>
-In-Reply-To: <264287@nixpkgs.nixlore.dev>
-References: <264287@nixpkgs.nixlore.dev>
+Subject: Re: Logseq window turns blank after launch
+Date: Wed, 31 Jan 2024 10:53:26 +0000
+Message-ID: <264531.c1918864787@nixpkgs.nixlore.dev>
+In-Reply-To: <264531@nixpkgs.nixlore.dev>
+References: <264531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264287#issuecomment-1918378790
-X-GitHub-Login: Krutonium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264531#issuecomment-1918864787
+X-GitHub-Login: calops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a hair out of date, but seems to work fine for me. (It was up to date when the PR was made)
+Inspired from [there](https://nixos.wiki/wiki/Logseq), this manages to launch logseq (and removes the weird electron flickering and input latency), although there's still the search index error:
+
+```nix
+logseq = prev.logseq.overrideAttrs (oldAttrs: {
+  postFixup = ''
+    makeWrapper ${prev.electron}/bin/electron $out/bin/${oldAttrs.pname} \
+      --add-flags $out/share/${oldAttrs.pname}/resources/app \
+      --add-flags "--ozone-platform-hint=auto"
+  '';
+});
+```

@@ -1,15 +1,21 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acpid: Disable network access
-Date: Wed, 31 Jan 2024 00:40:45 +0000
-Message-ID: <281529.c1918156698@nixpkgs.nixlore.dev>
-In-Reply-To: <281529@nixpkgs.nixlore.dev>
-References: <281529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-cli: 2.55.0 -> 2.56.0
+Date: Wed, 31 Jan 2024 08:04:53 +0000
+Message-ID: <281183.c1918583348@nixpkgs.nixlore.dev>
+In-Reply-To: <281183@nixpkgs.nixlore.dev>
+References: <281183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281529#issuecomment-1918156698
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281183#issuecomment-1918583348
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's a bit too far to say "breaks acpid completely" -- it "merely" broke the scriptability part.
+@katexochen I'll try and find time to review it, this week-end, if I cannot, I'll let you know as soon as possible
+
+So far, my understanding is that testing this PR shows :
+- self-test of the CLI passes
+- pytest are also green besides the ones that were added to be ignored.
+
+Do you agree ?

@@ -1,54 +1,94 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/ttyd: add `entrypoint` and `writable` option
-Date: Wed, 31 Jan 2024 17:08:23 +0000
-Message-ID: <285314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/ttyd: add writable option
+Date: Wed, 31 Jan 2024 17:08:24 +0000
+Message-ID: <285314.patch.4c707039315a@nixpkgs.nixlore.dev>
+In-Reply-To: <285314@nixpkgs.nixlore.dev>
+References: <285314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285314/commits/4c707039315ab2a276339f1ceb33dc1477f2d37f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-superseeds and closes #268504
-
-* Adds the option to set `--writable` via `services.ttyd.writeable = true` (closes #268501)
-* Adds the option to use a different entrypoint than `login`, making `writeable = false` an actual usecase (https://github.com/NixOS/nixpkgs/pull/268504#issuecomment-1829985843)
-* will eval error if `services.ttyd.writeable` is unset
-* Removes `with lib;`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Carsten Rodin <19612711+carstoid@users.noreply.github.com>
 ---
+ nixos/modules/services/web-servers/ttyd.nix | 10 ++++++++++
+ nixos/tests/web-servers/ttyd.nix            | 21 ++++++++++++++++-----
+ 2 files changed, 26 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285314
-base-commit: 045bc15dcb4e7d266a315e6cac126a57516b5555
+diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
+index e545869ca432..9315890d5c8d 100644
+--- a/nixos/modules/services/web-servers/ttyd.nix
++++ b/nixos/modules/services/web-servers/ttyd.nix
+@@ -14,6 +14,7 @@ let
+          ++ (concatLists (mapAttrsToList (_k: _v: [ "--client-option" "${_k}=${_v}" ]) cfg.clientOptions))
+          ++ [ "--terminal-type" cfg.terminalType ]
+          ++ optionals cfg.checkOrigin [ "--check-origin" ]
++         ++ optionals cfg.writeable [ "--writable" ] # the typo is correct
+          ++ [ "--max-clients" (toString cfg.maxClients) ]
+          ++ optionals (cfg.indexFile != null) [ "--index" cfg.indexFile ]
+          ++ optionals cfg.enableIPv6 [ "--ipv6" ]
+@@ -75,6 +76,13 @@ in
+         description = lib.mdDoc "Signal to send to the command on session close.";
+       };
+ 
++      writeable = mkOption {
++        type = types.nullOr types.bool;
++        default = null; # null causes an eval error, forcing the user to consider attack surface
++        example = true;
++        description = lib.mdDoc "Allow clients to write to the TTY.";
++      };
++
+       clientOptions = mkOption {
+         type = types.attrsOf types.str;
+         default = {};
+@@ -165,6 +173,8 @@ in
+       [ { assertion = cfg.enableSSL
+             -> cfg.certFile != null && cfg.keyFile != null && cfg.caFile != null;
+           message = "SSL is enabled for ttyd, but no certFile, keyFile or caFile has been specified."; }
++        { assertion = cfg.writeable != null;
++          message = "services.ttyd.writeable must be set"; }
+         { assertion = ! (cfg.interface != null && cfg.socket != null);
+           message = "Cannot set both interface and socket for ttyd."; }
+         { assertion = (cfg.username != null) == (cfg.passwordFile != null);
+diff --git a/nixos/tests/web-servers/ttyd.nix b/nixos/tests/web-servers/ttyd.nix
+index d161673684b3..739ebc3aac6e 100644
+--- a/nixos/tests/web-servers/ttyd.nix
++++ b/nixos/tests/web-servers/ttyd.nix
+@@ -2,18 +2,29 @@ import ../make-test-python.nix ({ lib, pkgs, ... }: {
+   name = "ttyd";
+   meta.maintainers = with lib.maintainers; [ stunkymonkey ];
+ 
+-  nodes.machine = { pkgs, ... }: {
++  nodes.readonly = { pkgs, ... }: {
+     services.ttyd = {
+       enable = true;
+       username = "foo";
+       passwordFile = pkgs.writeText "password" "bar";
++      writeable = false;
++    };
++  };
++
++  nodes.writeable = { pkgs, ... }: {
++    services.ttyd = {
++      enable = true;
++      username = "foo";
++      passwordFile = pkgs.writeText "password" "bar";
++      writeable = true;
+     };
+   };
+ 
+   testScript = ''
+-    machine.wait_for_unit("ttyd.service")
+-    machine.wait_for_open_port(7681)
+-    response = machine.succeed("curl -vvv -u foo:bar -s -H 'Host: ttyd' http://127.0.0.1:7681/")
+-    assert '<title>ttyd - Terminal</title>' in response, "Page didn't load successfully"
++    for machine in [readonly, writeable]:
++      machine.wait_for_unit("ttyd.service")
++      machine.wait_for_open_port(7681)
++      response = machine.succeed("curl -vvv -u foo:bar -s -H 'Host: ttyd' http://127.0.0.1:7681/")
++      assert '<title>ttyd - Terminal</title>' in response, "Page didn't load successfully"
+   '';
+ })

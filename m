@@ -1,17 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 18.2.0 -> 18.2.1
-Date: Wed, 31 Jan 2024 11:36:03 +0000
-Message-ID: <281474.c1918931463@nixpkgs.nixlore.dev>
-In-Reply-To: <281474@nixpkgs.nixlore.dev>
-References: <281474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: 11.7.1 -> 11.9.0
+Date: Wed, 31 Jan 2024 11:38:06 +0000
+Message-ID: <281538.c1918934690@nixpkgs.nixlore.dev>
+In-Reply-To: <281538@nixpkgs.nixlore.dev>
+References: <281538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281474#issuecomment-1918931463
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281538#issuecomment-1918934690
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but the NixOS tests fail due to missing python modules on some services.
-
-@fpletz Can you post the output?
+Please update to 11.8.2 and report back.

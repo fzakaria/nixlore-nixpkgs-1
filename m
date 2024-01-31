@@ -1,17 +1,16 @@
-From: "cwp" <cwp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
-Date: Tue, 30 Jan 2024 22:35:51 +0000
-Message-ID: <275701.c1918026610@nixpkgs.nixlore.dev>
-In-Reply-To: <275701@nixpkgs.nixlore.dev>
-References: <275701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas: 0.15.0 -> 0.16.0
+Date: Wed, 31 Jan 2024 12:46:44 +0000
+Message-ID: <275566.c1919039261@nixpkgs.nixlore.dev>
+In-Reply-To: <275566@nixpkgs.nixlore.dev>
+References: <275566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1918026610
-X-GitHub-Login: cwp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275566#issuecomment-1919039261
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this go to staging?
-
-Almost. I'm going to run some tests on nixos.
+Successfully created backport PR for `release-23.11`:
+- #285265

@@ -1,39 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/51] rita: 4.8.0 -> 4.8.1
-Date: Wed, 31 Jan 2024 16:31:11 +0000
-Message-ID: <285308.patch.e1f51150b893@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/51] vscode-extensions.dbaeumer.vscode-eslint: 2.4.2 -> 2.4.4
+Date: Wed, 31 Jan 2024 16:31:12 +0000
+Message-ID: <285308.patch.256e063e7619@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/e1f51150b893f6e1ef3f93e2973ea22ff71eb022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/256e063e76194d72661e42298b696271e0af757f
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ca9a64f2ea7305e54451600e4bd6d595da9cae9)
+https://github.com/Microsoft/vscode-eslint#version-244
+(cherry picked from commit 28969a9b81f8c22a3377799fd106e82399edeeff)
 ---
- pkgs/by-name/ri/rita/package.nix | 4 ++--
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
-index d64002072a41..4ebe27f8fbe4 100644
---- a/pkgs/by-name/ri/rita/package.nix
-+++ b/pkgs/by-name/ri/rita/package.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "rita";
--  version = "4.8.0";
-+  version = "4.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "activecm";
-     repo = "rita";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-w86fGRH9pIqONgvdYpsHDNkE0BAuhzArET+NLIpRg/w=";
-+    hash = "sha256-By0JvQ4LTm+NEnRMadE1x2PiiYqnJQCsF3Fy+gHulXs=";
-   };
- 
-   vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 07884fcad5c4..00498de98d05 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -951,8 +951,8 @@ let
+         mktplcRef = {
+           name = "vscode-eslint";
+           publisher = "dbaeumer";
+-          version = "2.4.2";
+-          sha256 = "sha256-eIjaiVQ7PNJUtOiZlM+lw6VmW07FbMWPtY7UoedWtbw=";
++          version = "2.4.4";
++          sha256 = "sha256-NJGsMme/+4bvED/93SGojYTH03EZbtKe5LyvocywILA=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";

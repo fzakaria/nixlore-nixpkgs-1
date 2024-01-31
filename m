@@ -1,41 +1,41 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] libepoxy: added test for pkg-config modules
-Date: Wed, 31 Jan 2024 00:07:16 +0000
-Message-ID: <285125.patch.349b9f01520a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] libxkbcommon: add tests for pkg-config modules
+Date: Wed, 31 Jan 2024 00:07:17 +0000
+Message-ID: <285125.patch.a23d9f73e466@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/349b9f01520a2dc21d01ad126dd7c7f371eb5bc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/a23d9f73e4663ee3277ba2d7a6abac6f423cf059
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libepoxy/default.nix | 13 ++++++++++---
+ pkgs/development/libraries/libxkbcommon/default.nix | 13 ++++++++++---
  1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libepoxy/default.nix b/pkgs/development/libraries/libepoxy/default.nix
-index cd98e2229fe2..01060117da96 100644
---- a/pkgs/development/libraries/libepoxy/default.nix
-+++ b/pkgs/development/libraries/libepoxy/default.nix
-@@ -11,9 +11,10 @@
- , Carbon
- , OpenGL
- , x11Support ? !stdenv.isDarwin
+diff --git a/pkgs/development/libraries/libxkbcommon/default.nix b/pkgs/development/libraries/libxkbcommon/default.nix
+index b4683f673fba..a1d68ebf1fd2 100644
+--- a/pkgs/development/libraries/libxkbcommon/default.nix
++++ b/pkgs/development/libraries/libxkbcommon/default.nix
+@@ -17,9 +17,10 @@
+ , wayland
+ , wayland-protocols
+ , wayland-scanner
 +, testers
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: rec {
-   pname = "libepoxy";
-   version = "1.5.10";
+   pname = "libxkbcommon";
+   version = "1.5.0";
  
-@@ -65,7 +66,13 @@ stdenv.mkDerivation rec {
-   env.NIX_CFLAGS_COMPILE = lib.optionalString (x11Support && !stdenv.isDarwin) ''-DLIBGL_PATH="${lib.getLib libGL}/lib"'';
- 
-   doCheck = true;
+@@ -48,7 +49,13 @@ stdenv.mkDerivation rec {
+   preCheck = ''
+     patchShebangs ../test/
+   '';
 -
 +  passthru = {
 +    tests = {
@@ -45,11 +45,11 @@ index cd98e2229fe2..01060117da96 100644
 +    };
 +  };
    meta = with lib; {
-     description = "A library for handling OpenGL function pointer management";
-     homepage = "https://github.com/anholt/libepoxy";
-@@ -74,4 +81,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.unix;
-     pkgConfigModules = [ "epoxy" ];
+     description = "A library to handle keyboard descriptions";
+     longDescription = ''
+@@ -69,4 +76,4 @@ stdenv.mkDerivation rec {
+       "xkbregistry"
+     ];
    };
 -}
 +})

@@ -1,62 +1,52 @@
 From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] libxml2: add pkgConfigModules metadata and corresponding test
-Date: Wed, 31 Jan 2024 00:07:19 +0000
-Message-ID: <285125.patch.eb8931ac78fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] tracker: add pkgConfigModules metadata and corresponding test
+Date: Wed, 31 Jan 2024 00:07:20 +0000
+Message-ID: <285125.patch.d511fa854a36@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/eb8931ac78fe7087eece99bbc04fd4b6a3febc37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/d511fa854a36d04368d55b5db530c161891d8f6d
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libxml2/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/tracker/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index d06c45e81990..cddcb43cee41 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -21,6 +21,7 @@
- , enableShared ? !stdenv.hostPlatform.isMinGW && !stdenv.hostPlatform.isStatic
- , enableStatic ? !enableShared
- , gnome
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index c349379648db..e4a8e120f751 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -28,9 +28,10 @@
+ , systemd
+ , dbus
+ , writeText
 +, testers
  }:
  
- let
-@@ -33,7 +34,7 @@ in
-   assert oldVer -> stdenv.isDarwin; # reduce likelihood of using old libxml2 unintentionally
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: rec {
+   pname = "tracker";
+   version = "3.6.0";
  
- let
--libxml = stdenv.mkDerivation rec {
-+libxml = stdenv.mkDerivation (finalAttrs: rec {
-   pname = "libxml2";
-   version = "2.12.3-unstable-2023-12-14";
- 
-@@ -127,6 +128,11 @@ libxml = stdenv.mkDerivation rec {
+@@ -164,6 +165,9 @@ stdenv.mkDerivation rec {
+     updateScript = gnome.updateScript {
        packageName = pname;
-       versionPolicy = "none";
      };
-+    tests = {
-+      pkg-config = testers.hasPkgConfigModules {
-+        package = finalAttrs.finalPackage;
-+      };
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
 +    };
    };
  
    meta = with lib; {
-@@ -135,8 +141,9 @@ libxml = stdenv.mkDerivation rec {
-     license = licenses.mit;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ eelco jtojnar ];
-+    pkgConfigModules = ["libxml-2.0"];
+@@ -172,5 +176,6 @@ stdenv.mkDerivation rec {
+     maintainers = teams.gnome.members;
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
++    pkgConfigModules = ["tracker-sparql-3.0" "tracker-testutils-3.0"];
    };
--};
-+});
- in
- if oldVer then
-   libxml.overrideAttrs (attrs: rec {
+-}
++})

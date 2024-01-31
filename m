@@ -1,48 +1,136 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.jq: remove unused patch
-Date: Wed, 31 Jan 2024 17:49:44 +0000
-Message-ID: <285323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.jq: remove unused patch
+Date: Wed, 31 Jan 2024 17:49:45 +0000
+Message-ID: <285323.patch.b817538514c9@nixpkgs.nixlore.dev>
+In-Reply-To: <285323@nixpkgs.nixlore.dev>
+References: <285323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285323/commits/b817538514c914ce5c8cfa63751a4b5b331ac942
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-forgotten in https://github.com/NixOS/nixpkgs/pull/279427
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/jq/jq-py-setup.patch       | 111 ------------------
+ 1 file changed, 111 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/jq/jq-py-setup.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285323
-base-commit: 3ab52f06cf7b413fcdc3db1c78b386a34e139d92
+diff --git a/pkgs/development/python-modules/jq/jq-py-setup.patch b/pkgs/development/python-modules/jq/jq-py-setup.patch
+deleted file mode 100644
+index 0894b776fef6..000000000000
+--- a/pkgs/development/python-modules/jq/jq-py-setup.patch
++++ /dev/null
+@@ -1,111 +0,0 @@
+-diff --git a/setup.py b/setup.py
+-index 01cc813..15e9048 100644
+---- a/setup.py
+-+++ b/setup.py
+-@@ -1,97 +1,18 @@
+- #!/usr/bin/env python
+- 
+- import os
+--import subprocess
+--import tarfile
+--import shutil
+--import sysconfig
+- 
+- from setuptools import setup
+--from setuptools.command.build_ext import build_ext
+- from setuptools.extension import Extension
+- 
+--
+--def _path_in_dir(relative_path):
+--    return os.path.abspath(os.path.join(os.path.dirname(__file__), relative_path))
+--
+--def _dep_source_path(relative_path):
+--    return os.path.join(_path_in_dir("deps"), relative_path)
+--
+--def _dep_build_path(relative_path):
+--    return os.path.join(_path_in_dir("_deps/build"), relative_path)
+--
+- def _read(fname):
+-     return open(os.path.join(os.path.dirname(__file__), fname)).read()
+- 
+- 
+--jq_lib_tarball_path = _dep_source_path("jq-1.6.tar.gz")
+--jq_lib_dir = _dep_build_path("jq-1.6")
+--
+--oniguruma_version = "6.9.4"
+--oniguruma_lib_tarball_path = _dep_source_path("onig-{}.tar.gz".format(oniguruma_version))
+--oniguruma_lib_build_dir = _dep_build_path("onig-{}".format(oniguruma_version))
+--oniguruma_lib_install_dir = _dep_build_path("onig-install-{}".format(oniguruma_version))
+--
+--class jq_build_ext(build_ext):
+--    def run(self):
+--        if not os.path.exists(_dep_build_path(".")):
+--            os.makedirs(_dep_build_path("."))
+--        self._build_oniguruma()
+--        self._build_libjq()
+--        build_ext.run(self)
+--
+--    def _build_oniguruma(self):
+--        self._build_lib(
+--            tarball_path=oniguruma_lib_tarball_path,
+--            lib_dir=oniguruma_lib_build_dir,
+--            commands=[
+--                ["./configure", "CFLAGS=-fPIC", "--prefix=" + oniguruma_lib_install_dir],
+--                ["make"],
+--                ["make", "install"],
+--            ])
+--
+--
+--    def _build_libjq(self):
+--        self._build_lib(
+--            tarball_path=jq_lib_tarball_path,
+--            lib_dir=jq_lib_dir,
+--            commands=[
+--                ["./configure", "CFLAGS=-fPIC -pthread", "--disable-maintainer-mode", "--with-oniguruma=" + oniguruma_lib_install_dir],
+--                ["make"],
+--            ])
+--
+--    def _build_lib(self, tarball_path, lib_dir, commands):
+--        self._extract_tarball(
+--            tarball_path=tarball_path,
+--            lib_dir=lib_dir,
+--        )
+--
+--        macosx_deployment_target = sysconfig.get_config_var("MACOSX_DEPLOYMENT_TARGET")
+--        if macosx_deployment_target:
+--            os.environ['MACOSX_DEPLOYMENT_TARGET'] = str(macosx_deployment_target)
+--
+--        def run_command(args):
+--            print("Executing: %s" % ' '.join(args))
+--            subprocess.check_call(args, cwd=lib_dir)
+--
+--        for command in commands:
+--            run_command(command)
+--
+--    def _extract_tarball(self, tarball_path, lib_dir):
+--        if os.path.exists(lib_dir):
+--            shutil.rmtree(lib_dir)
+--        tarfile.open(tarball_path, "r:gz").extractall(_dep_build_path("."))
+--
+--
+- jq_extension = Extension(
+-     "jq",
+-     sources=["jq.c"],
+--    include_dirs=[os.path.join(jq_lib_dir, "src")],
+--    extra_link_args=["-lm"],
+--    extra_objects=[
+--        os.path.join(jq_lib_dir, ".libs/libjq.a"),
+--        os.path.join(oniguruma_lib_install_dir, "lib/libonig.a"),
+--    ],
+-+    libraries=["jq"]
+- )
+- 
+- setup(
+-@@ -104,7 +25,6 @@ def _extract_tarball(self, tarball_path, lib_dir):
+-     python_requires='>=3.5',
+-     license='BSD 2-Clause',
+-     ext_modules = [jq_extension],
+--    cmdclass={"build_ext": jq_build_ext},
+-     classifiers=[
+-         'Development Status :: 5 - Production/Stable',
+-         'Intended Audience :: Developers',

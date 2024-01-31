@@ -1,29 +1,15 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/keepalived: support reload
-Date: Wed, 31 Jan 2024 12:03:32 +0000
-Message-ID: <285017.rc1472727048@nixpkgs.nixlore.dev>
-In-Reply-To: <285017.rc1471443954@nixpkgs.nixlore.dev>
-References: <285017@nixpkgs.nixlore.dev> <285017.rc1471443954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype: 0.37.3 -> 0.38.0
+Date: Wed, 31 Jan 2024 12:19:05 +0000
+Message-ID: <284895.merged.1706703545@nixpkgs.nixlore.dev>
+In-Reply-To: <284895@nixpkgs.nixlore.dev>
+References: <284895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285017#discussion_r1472727048
-X-GitHub-Login: Sohalt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/keepalived/default.nix b/nixos/modules/services/networking/keepalived/default.nix
-> @@ -318,27 +318,32 @@ in
-> [...]
-> +        ${pkgs.envsubst}/bin/envsubst -i "${keepalivedConf}" > ${finalConfigFile}
-> +      '';
->      in {
->        description = "Keepalive Daemon (LVS and VRRP)";
->        after = [ "network.target" "network-online.target" "syslog.target" ];
->        wants = [ "network-online.target" ];
-> +      reloadIfChanged = true;
-> +      restartTriggers = [ pkgs.keepalived cfg.snmp.enable ];
-
-I'm a bit confused by the behavior of `reloadIfChanged` together with `restartTriggers`. My understanding was, that `reloadIfChanged` would reload the service instead of restarting it (the default), when any part of the service changes. `restartTriggers` then provide a way to override this behavior and force a restart nonetheless, if the contents of restartTriggers changes.
-
-This doesn't seem to be the case however, since the restart test that I added also does a reload and thus fails.
+Merged into master as c3d65c7a634327e5f6f2fcb155482a24a1ba35bb.

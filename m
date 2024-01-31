@@ -1,80 +1,74 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] wayland: Add meta.pkgConfigModules and corresponding test
-Date: Wed, 31 Jan 2024 00:07:29 +0000
-Message-ID: <285125.patch.e17962d44cb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] gtk4: Add full set of meta.pkgConfigModules
+Date: Wed, 31 Jan 2024 00:07:30 +0000
+Message-ID: <285125.patch.35dd57bfac61@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/e17962d44cb0d0176f3471ae365925e88b3f1f7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/35dd57bfac61ec246975fc84ac20262f3cd74f3b
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/wayland/default.nix | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gtk/4.x.nix | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 52a1d9db3d28..b4e203f5ed26 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -20,6 +20,7 @@
- , docbook_xsl
- , docbook_xml_dtd_45
- , docbook_xml_dtd_42
-+, testers
- }:
+diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
+index 4c149db46da5..f56a6eaad013 100644
+--- a/pkgs/development/libraries/gtk/4.x.nix
++++ b/pkgs/development/libraries/gtk/4.x.nix
+@@ -67,7 +67,7 @@ let
  
- # Documentation is only built when building libraries.
-@@ -31,12 +32,12 @@ assert withTests -> withLibraries;
- let
-   isCross = stdenv.buildPlatform != stdenv.hostPlatform;
  in
--stdenv.mkDerivation rec {
+ 
+-stdenv.mkDerivation (finalAttrs: rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "wayland";
-   version = "1.22.0";
+   pname = "gtk4";
+   version = "4.12.4";
+ 
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+   ];
  
    src = fetchurl {
--    url = "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
-+    url = with finalAttrs; "https://gitlab.freedesktop.org/wayland/wayland/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
-     hash = "sha256-FUCvHqaYpHHC2OnSiDMsfg/TYMjx0Sk267fny8JCWEI=";
+-    url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
++    url = with finalAttrs; "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
+     sha256 = "umfGSY5Vmfko7a+54IoyCt+qUKsvDab8arIlL8LVdSA=";
    };
  
-@@ -102,11 +103,16 @@ stdenv.mkDerivation rec {
+@@ -110,7 +110,7 @@ stdenv.mkDerivation (finalAttrs: rec {
+     wayland-scanner
+   ] ++ lib.optionals vulkanSupport [
+     shaderc # for glslc
+-  ] ++ setupHooks;
++  ] ++ finalAttrs.setupHooks;
  
-     Name: Wayland Scanner
-     Description: Wayland scanner
--    Version: ${version}
-+    Version: ${finalAttrs.version}
-     EOF
-   '';
+   buildInputs = [
+     libxkbcommon
+@@ -246,7 +246,7 @@ stdenv.mkDerivation (finalAttrs: rec {
  
--  passthru = { inherit withLibraries; };
-+  passthru = {
-+    inherit withLibraries;
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+    };
-+  };
- 
-   meta = with lib; {
-     description = "Core Wayland window system code and protocol";
-@@ -122,5 +128,14 @@ stdenv.mkDerivation rec {
-     license = licenses.mit; # Expat version
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ primeos codyopel qyliss ];
+     for program in ''${demos[@]}; do
+       wrapProgram $dev/bin/$program \
+-        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${pname}-${version}"
++        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:$out/share/gsettings-schemas/${finalAttrs.pname}-${finalAttrs.version}"
+     done
+   '' + lib.optionalString x11Support ''
+     # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
+@@ -282,7 +282,13 @@ stdenv.mkDerivation (finalAttrs: rec {
+     license = licenses.lgpl2Plus;
+     maintainers = teams.gnome.members ++ (with maintainers; [ raskin ]);
+     platforms = platforms.all;
+-    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${version}/NEWS";
+-    pkgConfigModules = ["gtk4"];
++    changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${finalAttrs.version}/NEWS";
 +    pkgConfigModules = [
-+      "wayland-scanner"
-+    ] ++ lib.optionals withLibraries [
-+      "wayland-client"
-+      "wayland-cursor"
-+      "wayland-egl"
-+      "wayland-egl-backend"
-+      "wayland-server"
++      "gtk4"
++      "gtk4-broadway"
++      "gtk4-unix-print"
++      "gtk4-wayland"
++      "gtk4-x11"
 +    ];
    };
--}
-+})
+ })

@@ -1,40 +1,63 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/51] root: 6.28.10 -> 6.28.12
-Date: Wed, 31 Jan 2024 16:31:05 +0000
-Message-ID: <285308.patch.c7ff09e1283e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/51] rita: init at 4.8.0
+Date: Wed, 31 Jan 2024 16:31:06 +0000
+Message-ID: <285308.patch.5e6e8fa889cc@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/c7ff09e1283ea7a2cfeeaee8d30de85655a10f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/5e6e8fa889ccb4b58c8221f7b2ae7b9d8f8a7569
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/root/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Framework for detecting command and control communication through network traffic analysis
 
-diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-index 24844eb621ec..c047fb7a630e 100644
---- a/pkgs/applications/science/misc/root/default.nix
-+++ b/pkgs/applications/science/misc/root/default.nix
-@@ -58,7 +58,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "root";
--  version = "6.28.10";
-+  version = "6.28.12";
- 
-   passthru = {
-     tests = import ./tests { inherit callPackage; };
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
--    hash = "sha256-adb962B+ayC9AsdX+mIXAkwLYTLB6bHf9Nhdmiu35R4=";
-+    hash = "sha256-/NMlJn0jjpxgCPVqOn58h/2GSx5jOw/88fgrfnrT0kk=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper cmake pkg-config git ];
+https://github.com/activecm/rita
+(cherry picked from commit 56b521174f07eda0f4a89dfbf83e77dc6c7fee5f)
+---
+ pkgs/by-name/ri/rita/package.nix | 34 ++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rita/package.nix
+
+diff --git a/pkgs/by-name/ri/rita/package.nix b/pkgs/by-name/ri/rita/package.nix
+new file mode 100644
+index 000000000000..d64002072a41
+--- /dev/null
++++ b/pkgs/by-name/ri/rita/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "rita";
++  version = "4.8.0";
++
++  src = fetchFromGitHub {
++    owner = "activecm";
++    repo = "rita";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-w86fGRH9pIqONgvdYpsHDNkE0BAuhzArET+NLIpRg/w=";
++  };
++
++  vendorHash = "sha256-KyC7VPgWlgKD6KWWRo3hFQHl2HjTub+VSMtJCpYE6Zk=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=github.com/activecm/rita/config.Version=${version}"
++    "-X=github.com/activecm/rita/config.ExactVersion=${version}"
++  ];
++
++  meta = with lib; {
++    description = "Framework for detecting command and control communication through network traffic analysis";
++    homepage = "https://github.com/activecm/rita";
++    changelog = "https://github.com/activecm/rita/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "rita";
++  };
++}

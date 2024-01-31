@@ -1,38 +1,50 @@
-From: "Sebastian Ertel" <sebastian.ertel@gmail.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] infotheo updates: bounding mathcomp-analysis to version 0.7.0 and supporting the new version 0.6.1 that resolved the hierarchy-builder dependency.
-Date: Wed, 31 Jan 2024 13:38:06 +0000
-Message-ID: <285276.patch.f75a057da3c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] coqPackages.mathcomp-analysis: 0.6.6 -> 1.0.0
+Date: Wed, 31 Jan 2024 13:38:07 +0000
+Message-ID: <285276.patch.8cdd56a27529@nixpkgs.nixlore.dev>
 In-Reply-To: <285276@nixpkgs.nixlore.dev>
 References: <285276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285276/commits/f75a057da3c83a314b2715ce6e51075880c0ed5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285276/commits/8cdd56a27529454ac54b7b6b985055ecac919782
 X-GitHub-Login: sertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/mathcomp-infotheo/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ .../coq-modules/mathcomp-analysis/default.nix      | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/coq-modules/mathcomp-infotheo/default.nix b/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-index 55424af0560a..03e9688681b3 100644
---- a/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-infotheo/default.nix
-@@ -5,10 +5,14 @@ mkCoqDerivation {
-   pname = "infotheo";
-   owner = "affeldt-aist";
-   inherit version;
-+
-   defaultVersion = with lib.versions; lib.switch [ coq.version mathcomp-analysis.version] [
--    { cases = [ (isGe "8.17")         (isGe "0.6.0")          ]; out = "0.5.2"; }
-+    { cases = [ (isGe "8.17")         (range "0.6.6" "0.7.0") ]; out = "0.6.1"; }
-+    { cases = [ (isGe "8.17")         (range "0.6.0" "0.7.0") ]; out = "0.5.2"; }
-     { cases = [ (range "8.15" "8.16") (range "0.5.4" "0.6.5") ]; out = "0.5.1"; }
-   ] null;
-+
-+  release."0.6.1".sha256 = "sha256-tFB5lrwRPIlHkP+ebgcJwu03Cc9yVaOINOAo8Bf2LT4=";
-   release."0.5.1".sha256 = "sha256-yBBl5l+V+dggsg5KM59Yo9CULKog/xxE8vrW+ZRnX7Y=";
-   release."0.5.2".sha256 = "sha256-8WAnAV53c0pMTdwj8XcUDUkLZbpUgIQbEOgOb63uHQA=";
+diff --git a/pkgs/development/coq-modules/mathcomp-analysis/default.nix b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+index 5cbfbdf0c6f4..3703eee0e588 100644
+--- a/pkgs/development/coq-modules/mathcomp-analysis/default.nix
++++ b/pkgs/development/coq-modules/mathcomp-analysis/default.nix
+@@ -9,6 +9,9 @@ let
+   repo  = "analysis";
+   owner = "math-comp";
  
++  release."1.0.0".sha256 = "sha256-KiXyaWB4zQ3NuXadq4BSWfoN1cIo1xiLVSN6nW03tC4=";
++  release."0.7.0".sha256 = "sha256-JwkyetXrFsFHqz8KY3QBpHsrkhmEFnrCGuKztcoen60=";
++  release."0.6.7".sha256 = "sha256-3i2PBMEwihwgwUmnS0cmrZ8s+aLPFVq/vo0aXMUaUyA=";
+   release."0.6.6".sha256 = "sha256-tWtv6yeB5/vzwpKZINK9OQ0yQsvD8qu9zVSNHvLMX5Y=";
+   release."0.6.5".sha256 = "sha256-oJk9/Jl1SWra2aFAXRAVfX7ZUaDfajqdDksYaW8dv8E=";
+   release."0.6.1".sha256 = "sha256-1VyNXu11/pDMuH4DmFYSUF/qZ4Bo+/Zl3Y0JkyrH/r0=";
+@@ -26,10 +29,13 @@ let
+   release."0.2.3".sha256 = "0p9mr8g1qma6h10qf7014dv98ln90dfkwn76ynagpww7qap8s966";
+ 
+   defaultVersion = with versions; lib.switch [ coq.version mathcomp.version ]  [
+-      { cases = [ (isGe "8.17") (range "1.15.0" "1.18.0") ];     out = "0.6.6"; }
+-      { cases = [ (isGe "8.14") (range "1.15.0" "1.17.0") ];     out = "0.6.5"; }
+-      { cases = [ (isGe "8.14") (range "1.13.0" "1.16.0") ];     out = "0.6.1"; }
+-      { cases = [ (isGe "8.14") (range "1.13" "1.15") ];         out = "0.5.2"; }
++      { cases = [ (range "8.17" "8.19") (range "2.0.0" "2.2.0") ]; out = "1.0.0"; }
++      { cases = [ (range "8.17" "8.19") (range "1.17.0" "1.19.0") ]; out = "0.7.0"; }
++      { cases = [ (range "8.17" "8.18") (range "1.15.0" "1.18.0") ]; out = "0.6.7"; }
++      { cases = [ (range "8.17" "8.18") (range "1.15.0" "1.18.0") ]; out = "0.6.6"; }
++      { cases = [ (range "8.14" "8.18") (range "1.15.0" "1.17.0") ]; out = "0.6.5"; }
++      { cases = [ (range "8.14" "8.18") (range "1.13.0" "1.16.0") ]; out = "0.6.1"; }
++      { cases = [ (range "8.14" "8.18") (range "1.13" "1.15") ]; out = "0.5.2"; }
+       { cases = [ (range "8.13" "8.15") (range "1.13" "1.14") ]; out = "0.5.1"; }
+       { cases = [ (range "8.13" "8.15") (range "1.12" "1.14") ]; out = "0.3.13"; }
+       { cases = [ (range "8.11" "8.14") (range "1.12" "1.13") ]; out = "0.3.10"; }

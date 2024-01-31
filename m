@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] vscode-extensions.dbaeumer.vscode-eslint: 2.4.2 -> 2.4.4
-Date: Wed, 31 Jan 2024 01:37:31 +0000
-Message-ID: <285135.merged.1706665051@nixpkgs.nixlore.dev>
-In-Reply-To: <285135@nixpkgs.nixlore.dev>
-References: <285135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] home-assistant: 2024.1.5 -> 2024.1.6
+Date: Wed, 31 Jan 2024 01:37:40 +0000
+Message-ID: <285124.rc1472202616@nixpkgs.nixlore.dev>
+In-Reply-To: <285124.patch.d202100e9350@nixpkgs.nixlore.dev>
+References: <285124@nixpkgs.nixlore.dev> <285124.patch.d202100e9350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285135
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285124#discussion_r1472202616
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as aa057f6e1229d7eb5c7279b3ae090daab214d49c.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -466,12 +484,13 @@ in python.pkgs.buildPythonApplication rec {
+> [...]
+> +    hash = "sha256-zCpdOl16ZkO9mr0nYZg1mlnGNaPaX0RALFEDRHGfKvM=";
+>    };
+>  
+>    # Secondary source is pypi sdist for translations
+>    sdist = fetchPypi {
+> -    inherit pname version;
+> +    inherit pname;
+> +    version = "2024.1.5"; # FIXME 2024.1.6 was not released on PyPI yet
+
+https://github.com/home-assistant/core/actions/runs/7715908262

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "maddiemort" <maddiemort@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dublin-traceroute: init at 2023.04.12
-Date: Wed, 31 Jan 2024 00:40:20 +0000
-Message-ID: <261704.c1918156336@nixpkgs.nixlore.dev>
-In-Reply-To: <261704@nixpkgs.nixlore.dev>
-References: <261704@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: `iosevka` (with custom build plan)
+Date: Wed, 31 Jan 2024 15:47:14 +0000
+Message-ID: <261820.c1919379204@nixpkgs.nixlore.dev>
+In-Reply-To: <261820@nixpkgs.nixlore.dev>
+References: <261820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261704#issuecomment-1918156336
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261820#issuecomment-1919379204
+X-GitHub-Login: maddiemort
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285137
+Do you know if there's been any progress on this anywhere?

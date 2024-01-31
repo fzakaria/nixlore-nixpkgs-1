@@ -1,76 +1,31 @@
-From: "Oliver Koss" <oliver.koss06@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ardopc: init at unstable-2021-08-28
-Date: Wed, 31 Jan 2024 21:43:19 +0000
-Message-ID: <285376.patch.e656d2286aac@nixpkgs.nixlore.dev>
-In-Reply-To: <285376@nixpkgs.nixlore.dev>
-References: <285376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.tensordict: 0.2.1 -> 0.3.0, python311Packages.torchrl: 0.2.1 -> 0.3.0
+Date: Wed, 31 Jan 2024 21:44:59 +0000
+Message-ID: <285297.c1920025200@nixpkgs.nixlore.dev>
+In-Reply-To: <285297@nixpkgs.nixlore.dev>
+References: <285297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285376/commits/e656d2286aaccf5a3e58cd99f50e6ac768f32bb7
-X-GitHub-Login: oliver-koss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285297#issuecomment-1920025200
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/ardopc/package.nix | 51 ++++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/ar/ardopc/package.nix
+I can build `tensordict` just fine from the checked out branch.
+However, the tests of `torchrl` seem to be frozen:
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.7, pytest-7.4.3, pluggy-1.3.0
+rootdir: /build/source
+configfile: pytest.ini
+testpaths: test
+plugins: rerunfailures-13.0
+collected 15422 items / 432 deselected / 14990 selected                        
+ 
+test/smoke_test.py .                                                     [  0%]
+test/test_actors.py .................................................... [  0%]
+ .........................s                                                            [  0%]
+ ```
 
-diff --git a/pkgs/by-name/ar/ardopc/package.nix b/pkgs/by-name/ar/ardopc/package.nix
-new file mode 100644
-index 000000000000..fe8491dbc4b3
---- /dev/null
-+++ b/pkgs/by-name/ar/ardopc/package.nix
-@@ -0,0 +1,51 @@
-+{ fetchFromGitHub
-+, lib
-+, makeWrapper
-+, pkg-config
-+, stdenv
-+, alsa-lib
-+, flrig
-+, hamlib
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ardopc";
-+  version = "unstable-2021-08-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "hamarituc";
-+    repo = "ardop";
-+    rev = "20210828";
-+    hash = "sha256-OUw9spFTsQLnsXksbfl3wD2NyY40JTyvlvONEIeZyWo=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/ARDOPC";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    flrig
-+    hamlib
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D ardopc $out/bin/ardopc
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "ARDOP (Amateur Radio Digital Open Protocol) TNC implementation by John Wiseman (GM8BPQ)";
-+    homepage = "https://github.com/hamarituc/ardop/ARDOPC";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ oliver-koss ];
-+    mainProgram = "ardopc";
-+    platforms = platforms.all;
-+  };
-+})
+Any idea why this happens @vmoens ?

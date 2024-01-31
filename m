@@ -1,49 +1,34 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Chapped1888" <Chapped1888@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mautrix-signal: unstable-2023-12-30 -> unstable-2024-01-31
-Date: Wed, 31 Jan 2024 21:35:00 +0000
-Message-ID: <285374.patch.49383c81a3ef@nixpkgs.nixlore.dev>
-In-Reply-To: <285374@nixpkgs.nixlore.dev>
-References: <285374@nixpkgs.nixlore.dev>
+Subject: Package request: hiddify-next
+Date: Wed, 31 Jan 2024 21:35:26 +0000
+Message-ID: <285375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285374/commits/49383c81a3ef67e84a5c7d07048a3f31511a20e3
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285375
+X-GitHub-Login: Chapped1888
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/signal/compare/6abe80e6c79b31b5dc37a484b65d346a1ffd4f05...103666990f30a692c63dd84a499b0dd390cef8a4
----
- pkgs/servers/mautrix-signal/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+**Project description**
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 3b913a2bd462..ce07debc24a8 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -6,13 +6,13 @@ buildGoModule {
-   # which is broken for new devices, see https://github.com/mautrix/signal/issues/388.
-   # The new Go version fixes this by using the official libsignal as a library and
-   # can be upgraded to directly from the Python version.
--  version = "unstable-2023-12-30";
-+  version = "unstable-2024-01-31";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
--    rev = "6abe80e6c79b31b5dc37a484b65d346a1ffd4f05";
--    hash = "sha256-EDSP+kU0EmIaYbAB/hxAUTEay+H5aqn9ovBQFZg6wJk=";
-+    rev = "103666990f30a692c63dd84a499b0dd390cef8a4";
-+    hash = "sha256-UttLMI+jX5PNG02vs7Dty8pxdko2aM0sVB/90eWwmYw=";
-   };
- 
-   buildInputs = [
-@@ -22,7 +22,7 @@ buildGoModule {
-     libsignal-ffi
-   ];
- 
--  vendorHash = "sha256-f3sWX+mBouuxVKu+fZIYTWLXT64fllUWpcUYAxjzQpI=";
-+  vendorHash = "sha256-LKs/9yCJ7alKQh1VYQsPEg7y+ugZwUnnJh2l4IEjbaQ=";
- 
-   doCheck = false;
- 
+A multi-platform proxy client based on Sing-box universal proxy tool-chain. Hiddify Next offers a wide range of capabilities, like automatic node selection, TUN mode, remote profiles etc. Hiddify Next is ad-free and open-source. With support for a wide range of protocols, it provides a secure and private way for accessing free internet.
+
+Note, From the [Archwiki](https://wiki.archlinux.org/title/V2Ray): V2ray has become mostly "unmaintainable" and has to be replaced by Sing-Box/shadowsocks-go...
+
+**Metadata**
+
+* homepage URL: https://hiddify.com/
+* source URL:  https://github.com/hiddify/hiddify-next
+* license: Attribution-NonCommercial-ShareAlike 4.0 InternationalJ
+* platforms: Windows, Mac, Linux, Android
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285375

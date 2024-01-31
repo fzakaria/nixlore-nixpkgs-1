@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pysqlrecon: init at 0.1.3
-Date: Wed, 31 Jan 2024 16:41:28 +0000
-Message-ID: <284592.merged.1706719288@nixpkgs.nixlore.dev>
-In-Reply-To: <284592@nixpkgs.nixlore.dev>
-References: <284592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minizincide: 2.5.5 -> 2.8.2
+Date: Wed, 31 Jan 2024 16:44:25 +0000
+Message-ID: <284990.r1854292556@nixpkgs.nixlore.dev>
+In-Reply-To: <284990@nixpkgs.nixlore.dev>
+References: <284990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284592
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284990#pullrequestreview-1854292556
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce94dfe51cb0285ce44ee69c57cccf2fcd87d52e.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

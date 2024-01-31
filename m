@@ -1,17 +1,20 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legba: 0.7.1 -> 0.8.0
-Date: Wed, 31 Jan 2024 19:45:59 +0000
-Message-ID: <285174.r1854694005@nixpkgs.nixlore.dev>
-In-Reply-To: <285174@nixpkgs.nixlore.dev>
-References: <285174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/photoprism: use nsenter to call photoprism bin with correct UID and PID
+Date: Wed, 31 Jan 2024 19:52:43 +0000
+Message-ID: <285346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285174#pullrequestreview-1854694005
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285346
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #284799.
 
-Reviewed-by: MikaelFangel <MikaelFangel@users.noreply.github.com>
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285346
+base-commit: c9c08df33312756fb3acc118163438ddaf95eed1

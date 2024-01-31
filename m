@@ -1,87 +1,68 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] mvfst: init at 2024.01.22.00
-Date: Wed, 31 Jan 2024 19:41:59 +0000
-Message-ID: <285345.patch.15e45bb78c76@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] fbthrift: 2023.03.20.00 -> 2024.01.22.00
+Date: Wed, 31 Jan 2024 19:42:00 +0000
+Message-ID: <285345.patch.b03ce9285675@nixpkgs.nixlore.dev>
 In-Reply-To: <285345@nixpkgs.nixlore.dev>
 References: <285345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285345/commits/15e45bb78c76bdbdcd6f76099d87a718644b788f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285345/commits/b03ce9285675d7bd05c9683f03d5d779182a4d68
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mvfst/default.nix | 48 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/libraries/mvfst/default.nix
+ pkgs/development/libraries/fbthrift/default.nix | 6 ++++--
+ pkgs/top-level/all-packages.nix                 | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/mvfst/default.nix b/pkgs/development/libraries/mvfst/default.nix
-new file mode 100644
-index 000000000000..6b6e2d9c9e57
---- /dev/null
-+++ b/pkgs/development/libraries/mvfst/default.nix
-@@ -0,0 +1,48 @@
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, fizz
-+, folly
-+, gflags
-+, glog
-+, libsodium
-+, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mvfst";
+diff --git a/pkgs/development/libraries/fbthrift/default.nix b/pkgs/development/libraries/fbthrift/default.nix
+index 6b660a491f23..a483fb1644a2 100644
+--- a/pkgs/development/libraries/fbthrift/default.nix
++++ b/pkgs/development/libraries/fbthrift/default.nix
+@@ -13,6 +13,7 @@
+ , glog
+ , gflags
+ , libiberty
++, mvfst
+ , openssl
+ , lib
+ , wangle
+@@ -22,13 +23,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fbthrift";
+-  version = "2023.03.20.00";
 +  version = "2024.01.22.00";
-+
-+  src = fetchFromGitHub {
-+    owner = "facebook";
-+    repo = "mvfst";
-+    rev = "v${version}";
-+    sha256 = "sha256-vhLwxA91v+vt5PQejhPOaj9YSkulg86hTD9GkpQKB24=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = lib.optionals stdenv.isDarwin [
-+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=10.14" # For aligned allocation
-+  ];
-+
-+  buildInputs = [
-+    fizz
-+    folly
-+    folly.boost
-+    folly.fmt
-+    gflags
-+    glog
-+    libsodium
-+    zlib
-+  ];
-+
-+  meta = with lib; {
-+    description = "An implementation of the QUIC transport protocol";
-+    homepage = "https://github.com/facebook/mvfst";
-+    license = licenses.mit;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ ris ];
-+  };
-+}
+ 
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "fbthrift";
+     rev = "v${version}";
+-    sha256 = "sha256-jCgdo7jE5QlRK5f2S6XEVM4+TPWI//4DKG/fDMFzgzg=";
++    sha256 = "sha256-vIYXX4NOs2JdhrAJKmIhf4+hQEXHue2Ok7e4cw6yups=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -51,6 +52,7 @@ stdenv.mkDerivation rec {
+     gflags
+     libevent
+     libiberty
++    mvfst
+     openssl
+     wangle
+     zlib
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc285787e264..5ba592b42b72 100644
+index 5ba592b42b72..49bf34e27917 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24062,6 +24062,8 @@ with pkgs;
+@@ -21145,7 +21145,7 @@ with pkgs;
  
-   mvapich = callPackage ../development/libraries/mvapich { };
+   fastcdr = callPackage ../development/libraries/fastcdr { };
  
-+  mvfst = darwin.apple_sdk_11_0.callPackage ../development/libraries/mvfst { };
-+
-   mygpoclient = with python3.pkgs; toPythonApplication mygpoclient;
+-  fbthrift = callPackage ../development/libraries/fbthrift { };
++  fbthrift = darwin.apple_sdk_11_0.callPackage ../development/libraries/fbthrift { };
  
-   mygui = callPackage ../development/libraries/mygui {
+   fb303 = callPackage ../development/libraries/fb303 { };
+ 

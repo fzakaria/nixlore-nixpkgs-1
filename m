@@ -1,15 +1,41 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/51] Merge pull request #285133 from NixOS/backport-283853-to-release-23.11
-Date: Wed, 31 Jan 2024 16:31:24 +0000
-Message-ID: <285308.patch.7731670498f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/51] renode-dts2repl: unstable-2024-01-09 -> unstable-2024-01-20
+Date: Wed, 31 Jan 2024 16:31:25 +0000
+Message-ID: <285308.patch.10c31db79469@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/7731670498f0a22c361c9d68f73d382bce05d7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/10c31db7946995b3c2c5d1bb0d8381f458c53e48
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7731670498f0a22c361c9d68f73d382bce05d7dc is a merge and has no patch of its own.]
+(cherry picked from commit 08068f4945230e125fb65aaa6030a14839249d90)
+---
+ pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
+index 33891c58f82c..d0dee53f5964 100644
+--- a/pkgs/by-name/re/renode-dts2repl/package.nix
++++ b/pkgs/by-name/re/renode-dts2repl/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication {
+   pname = "renode-dts2repl";
+-  version = "unstable-2024-01-09";
++  version = "unstable-2024-01-20";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "antmicro";
+     repo = "dts2repl";
+-    rev = "429ebc65e0bcbd967ccfe1f9a970abd5b5b6258f";
+-    hash = "sha256-/62KAVIMCM6VNhW4rDqnKXOFrAO0cHpybGS3lconCqY=";
++    rev = "bd09db556fa762cb1a4857d874545957d91b0010";
++    hash = "sha256-bGDM23PuON4fx4pNCNVYw2bN0tIWjmwZqghhksAIVGA=";
+   };
+ 
+   nativeBuildInputs = [

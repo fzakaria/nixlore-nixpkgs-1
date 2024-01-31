@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2024-01-26 -> unstable-2024-01-30
-Date: Wed, 31 Jan 2024 21:01:25 +0000
-Message-ID: <285367.patch.d331e99c41c3@nixpkgs.nixlore.dev>
-In-Reply-To: <285367@nixpkgs.nixlore.dev>
-References: <285367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotestwaf: 0.4.10 -> 0.4.11
+Date: Wed, 31 Jan 2024 21:03:20 +0000
+Message-ID: <285365.c1919954143@nixpkgs.nixlore.dev>
+In-Reply-To: <285365@nixpkgs.nixlore.dev>
+References: <285365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285367/commits/d331e99c41c3da6516f2fce6b92dd9a744d33334
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285365#issuecomment-1919954143
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 285365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index db967e7c0435..1fda91523a5e 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2024-01-26";
-+  version = "unstable-2024-01-30";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "a1705796a8e1eddd63cc847f4c4c71634c5c7eb8";
--    sha256 = "bF24E+30u/8//vAwjXrnUqybieIUlEDYyvI5sHnLkco=";
-+    rev = "f11a3418cb6e403898be215f3efcc2fcb7bc0f19";
-+    sha256 = "FOeRfNPX1ER1ZMUWy+4b67XfrATPPZntfhywjaGgDpo=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- gotestwaf

@@ -1,47 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] displaylink, evdi: refactor
-Date: Wed, 31 Jan 2024 17:07:23 +0000
-Message-ID: <285313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] displaylink: use `finalAttrs` pattern
+Date: Wed, 31 Jan 2024 17:07:24 +0000
+Message-ID: <285313.patch.859ee774e1c3@nixpkgs.nixlore.dev>
+In-Reply-To: <285313@nixpkgs.nixlore.dev>
+References: <285313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313/commits/859ee774e1c302583321a9403798fde76dd8bf8d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/displaylink/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285313
-base-commit: 0a42318e55f2c3f09ee81e76d849bd429f8f9e5c
+diff --git a/pkgs/os-specific/linux/displaylink/default.nix b/pkgs/os-specific/linux/displaylink/default.nix
+index 408dfa408e1d..6872fa55059e 100644
+--- a/pkgs/os-specific/linux/displaylink/default.nix
++++ b/pkgs/os-specific/linux/displaylink/default.nix
+@@ -4,10 +4,8 @@
+ , util-linux
+ , libusb1
+ , evdi
+-, systemd
+ , makeWrapper
+ , requireFile
+-, substituteAll
+ }:
+ 
+ let
+@@ -17,9 +15,8 @@ let
+     else if stdenv.hostPlatform.system == "aarch64-linux" then "aarch64-linux-gnu"
+     else throw "Unsupported architecture";
+   libPath = lib.makeLibraryPath [ stdenv.cc.cc util-linux libusb1 evdi ];
+-
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "displaylink";
+   version = "5.8.0-63.33";
+ 
+@@ -45,8 +42,8 @@ stdenv.mkDerivation rec {
+ 
+   unpackPhase = ''
+     unzip $src
+-    chmod +x displaylink-driver-${version}.run
+-    ./displaylink-driver-${version}.run --target . --noexec --nodiskspace
++    chmod +x displaylink-driver-${finalAttrs.version}.run
++    ./displaylink-driver-${finalAttrs.version}.run --target . --noexec --nodiskspace
+   '';
+ 
+   installPhase = ''
+@@ -77,4 +74,4 @@ stdenv.mkDerivation rec {
+     hydraPlatforms = [];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+   };
+-}
++})

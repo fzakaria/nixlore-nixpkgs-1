@@ -1,43 +1,53 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/51] clipcat: 0.16.3 -> 0.16.4
-Date: Wed, 31 Jan 2024 16:31:01 +0000
-Message-ID: <285308.patch.c5022184ee91@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/51] navidrome: 0.50.2 -> 0.51.0
+Date: Wed, 31 Jan 2024 16:31:02 +0000
+Message-ID: <285308.patch.d77ddbc80d73@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/c5022184ee9144881a853580ce0934e17498310b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/d77ddbc80d73c81c6b0dd1e67b9efd00eabfcb6e
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1deb29f9f4bd96abee0fcf82b7d2472ff1973227)
----
- pkgs/by-name/cl/clipcat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Release notes: https://github.com/navidrome/navidrome/releases/tag/v0.51.0
 
-diff --git a/pkgs/by-name/cl/clipcat/package.nix b/pkgs/by-name/cl/clipcat/package.nix
-index dcfac9214963..1345482f0a38 100644
---- a/pkgs/by-name/cl/clipcat/package.nix
-+++ b/pkgs/by-name/cl/clipcat/package.nix
-@@ -7,16 +7,16 @@
+(cherry picked from commit e2e6e4ea479e80b60e3dde7c0805aceaf61790cd)
+---
+ pkgs/servers/misc/navidrome/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/misc/navidrome/default.nix b/pkgs/servers/misc/navidrome/default.nix
+index 8c18b6769a13..09358c12e49c 100644
+--- a/pkgs/servers/misc/navidrome/default.nix
++++ b/pkgs/servers/misc/navidrome/default.nix
+@@ -18,23 +18,23 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "clipcat";
--  version = "0.16.3";
-+  version = "0.16.4";
+ buildGoModule rec {
+   pname = "navidrome";
+-  version = "0.50.2";
++  version = "0.51.0";
  
    src = fetchFromGitHub {
-     owner = "xrelkd";
-     repo = pname;
+     owner = "navidrome";
+     repo = "navidrome";
      rev = "v${version}";
--    hash = "sha256-571qS6pgXyt8GNVFMGFU3bKgOFDG/k4K53LK+UJgPKc=";
-+    hash = "sha256-gYg1czSwUm1zJUkw5SMk6C4yDfHcwjWnnHJftDLNvfs=";
+-    hash = "sha256-SZ9wVOHtmkrWfYGA0hNCXag2Yp17glOQpBsEQRK6Npg=";
++    hash = "sha256-AsDVU1J/lPjTY6R7khzorbBCWuL9FX6aZnMD2snBSys=";
    };
  
--  cargoHash = "sha256-Ey7GOKtHLlljzyiEtoCH7zrKo4s4kJivHDPB7x0C3k0=";
-+  cargoHash = "sha256-e32DGV7/ueT25Lx318aGZEHRnUGxCn0J5/K3dgT02Ug=";
+-  vendorHash = "sha256-PKj2zJhGR1yETLZ4as35cuwil3vfyFKfkKF/32YdAt8=";
++  vendorHash = "sha256-Q95OchWkxd/EmG7Vu0e/dge9nOIrGmcTgjGL5dBvEKA=";
+ 
+   npmRoot = "ui";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit src;
+     sourceRoot = "${src.name}/ui";
+-    hash = "sha256-7wMMBJE3zSm+eCIaLBjt+Q0OWh3u0XpS0XHnaH17Xsc=";
++    hash = "sha256-LrLswdt6RA55FQE/YWHNwtjxljjlCNSTLWJNqy1ohKo=";
+   };
  
    nativeBuildInputs = [
-     protobuf

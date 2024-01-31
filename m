@@ -1,35 +1,69 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/51] vscode-extensions.dbaeumer.vscode-eslint: 2.4.2 -> 2.4.4
-Date: Wed, 31 Jan 2024 16:31:12 +0000
-Message-ID: <285308.patch.256e063e7619@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/51] dublin-traceroute: init at 0.4.2-unstable-2023-04-12
+Date: Wed, 31 Jan 2024 16:31:13 +0000
+Message-ID: <285308.patch.85f2862c1779@nixpkgs.nixlore.dev>
 In-Reply-To: <285308@nixpkgs.nixlore.dev>
 References: <285308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/256e063e76194d72661e42298b696271e0af757f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285308/commits/85f2862c17790fd746f2c7e4e2bce310e5f96f7d
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Microsoft/vscode-eslint#version-244
-(cherry picked from commit 28969a9b81f8c22a3377799fd106e82399edeeff)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+dublin-traceroute is a tool to help debug ECMP networks
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 07884fcad5c4..00498de98d05 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -951,8 +951,8 @@ let
-         mktplcRef = {
-           name = "vscode-eslint";
-           publisher = "dbaeumer";
--          version = "2.4.2";
--          sha256 = "sha256-eIjaiVQ7PNJUtOiZlM+lw6VmW07FbMWPtY7UoedWtbw=";
-+          version = "2.4.4";
-+          sha256 = "sha256-NJGsMme/+4bvED/93SGojYTH03EZbtKe5LyvocywILA=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/dbaeumer.vscode-eslint/changelog";
+(cherry picked from commit 48db4edfe212c7f6a324dba0d011f8b1e7c3680f)
+---
+ pkgs/by-name/du/dublin-traceroute/package.nix | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/du/dublin-traceroute/package.nix
+
+diff --git a/pkgs/by-name/du/dublin-traceroute/package.nix b/pkgs/by-name/du/dublin-traceroute/package.nix
+new file mode 100644
+index 000000000000..fedb585fc6a2
+--- /dev/null
++++ b/pkgs/by-name/du/dublin-traceroute/package.nix
+@@ -0,0 +1,41 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, jsoncpp, libtins, libpcap, openssl, unstableGitUpdater, nixosTests }:
++
++stdenv.mkDerivation {
++  pname = "dublin-traceroute";
++  version = "0.4.2-unstable-2023-04-12";
++
++  src = fetchFromGitHub {
++    owner = "insomniacslk";
++    repo = "dublin-traceroute";
++    rev = "2fb78ea05596dfdf8f7764b497eb8d3a812cb695";
++    hash = "sha256-E1HYMd0wDTfAZ0TamQFazh8CPhMa2lNIbF4aEBf5qhk=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++
++  buildInputs = [ jsoncpp libtins libpcap openssl ];
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
++
++  passthru = {
++    # 0.4.2 was tagged in 2017
++    updateScript = unstableGitUpdater { };
++
++    tests = {
++      inherit (nixosTests) dublin-traceroute;
++    };
++  };
++
++  meta = with lib; {
++    description = "NAT-aware multipath traceroute tool";
++    homepage = "https://dublin-traceroute.net/";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ baloo ];
++    platforms = platforms.unix;
++    mainProgram = "dublin-traceroute";
++  };
++}

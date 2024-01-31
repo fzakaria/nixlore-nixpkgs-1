@@ -1,17 +1,19 @@
-From: "EdSwordsmith" <EdSwordsmith@users.noreply.github.com>
+From: "koppor" <koppor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _0xproto: 1.500 -> 1.601
-Date: Wed, 31 Jan 2024 11:11:58 +0000
-Message-ID: <285195.r1853484701@nixpkgs.nixlore.dev>
-In-Reply-To: <285195@nixpkgs.nixlore.dev>
-References: <285195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: Refine howto for adding a new maintainer
+Date: Wed, 31 Jan 2024 11:14:04 +0000
+Message-ID: <285253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285195#pullrequestreview-1853484701
-X-GitHub-Login: EdSwordsmith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285253
+X-GitHub-Login: koppor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When adding a new maintainer, there is a good howto. That howto, however, is not complete. It misses to point out the correct git commit messate (as stated at https://github.com/NixOS/nixpkgs/pull/285242#issuecomment-1918797304).
 
-Reviewed-by: EdSwordsmith <EdSwordsmith@users.noreply.github.com>
+This PR fixes that by adding another howto step.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285253
+base-commit: 92323443a56f4e9fc4e4b712e3119f66d0969297

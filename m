@@ -1,17 +1,18 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.178.0 -> 0.181.0
-Date: Wed, 31 Jan 2024 05:33:40 +0000
-Message-ID: <285153.r1852921590@nixpkgs.nixlore.dev>
-In-Reply-To: <285153@nixpkgs.nixlore.dev>
-References: <285153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.1.7 -> 3.1.8
+Date: Wed, 31 Jan 2024 05:34:50 +0000
+Message-ID: <285191.c1918418200@nixpkgs.nixlore.dev>
+In-Reply-To: <285191@nixpkgs.nixlore.dev>
+References: <285191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285153#pullrequestreview-1852921590
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285191#issuecomment-1918418200
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 285191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+1 package built:
+* nuclei

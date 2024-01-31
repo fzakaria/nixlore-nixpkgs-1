@@ -1,42 +1,36 @@
-From: "twillingham" <twillingham@users.noreply.github.com>
+From: "Tyler Willingham" <tyler@willowsys.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ticktick: 2.0.0 -> 2.0.10
-Date: Wed, 31 Jan 2024 14:25:35 +0000
-Message-ID: <285285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] TickTick: 2.0.0 -> 2.0.10
+Date: Wed, 31 Jan 2024 14:25:36 +0000
+Message-ID: <285285.patch.509b6f255332@nixpkgs.nixlore.dev>
+In-Reply-To: <285285@nixpkgs.nixlore.dev>
+References: <285285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285285/commits/509b6f255332c4f244f43e611d07a21cf7865ca4
 X-GitHub-Login: twillingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Updates ticktick package from 2.0.0 to 2.0.10
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285285
-base-commit: 19159ced3e3964dda71c8634793b8d0a16431bb6
+ pkgs/applications/office/ticktick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/office/ticktick/default.nix b/pkgs/applications/office/ticktick/default.nix
+index a3b333d1698c..3a768c702acd 100644
+--- a/pkgs/applications/office/ticktick/default.nix
++++ b/pkgs/applications/office/ticktick/default.nix
+@@ -15,11 +15,11 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ticktick";
+-  version = "2.0.0";
++  version = "2.0.10";
+ 
+   src = fetchurl {
+     url = "https://d2atcrkye2ik4e.cloudfront.net/download/linux/linux_deb_x64/${finalAttrs.pname}-${finalAttrs.version}-amd64.deb";
+-    hash = "sha256-LOllYdte+Y+pbjXI2zOQrwptmUo4Ck6OyYoEX6suY08=";
++    hash = "sha256-wign7U1p4HX6/RwnMm2iVSNaYRhn8Ia6QQd5X6m3B0E=";
+   };
+ 
+   nativeBuildInputs = [

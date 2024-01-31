@@ -1,56 +1,56 @@
 From: "Daniel Schaefer" <git@danielschaefer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keyd: 2.4.2 -> 2.4.3
-Date: Wed, 31 Jan 2024 10:18:09 +0000
-Message-ID: <285246.patch.da9bd4f6d6d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/keyd: Allow service to call nice syscall
+Date: Wed, 31 Jan 2024 10:18:10 +0000
+Message-ID: <285246.patch.f61a065b3d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <285246@nixpkgs.nixlore.dev>
 References: <285246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285246/commits/da9bd4f6d6d10d1e0d83d611c1ff426c8c016e95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285246/commits/f61a065b3d7dd0b88b2656d448deefd62b7cc5d7
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Daniel Schaefer <git@danielschaefer.me>
-(cherry picked from commit 1718e247eb5d1dcbe9dd9caf0399a4f3e0c03d1f)
----
- pkgs/tools/inputmethods/keyd/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+Otherwise it'll be killed by systemd with
+Main process exited, code=killed, status=31/SYS
 
-diff --git a/pkgs/tools/inputmethods/keyd/default.nix b/pkgs/tools/inputmethods/keyd/default.nix
-index 810ade71bb32..95eb1a2339a9 100644
---- a/pkgs/tools/inputmethods/keyd/default.nix
-+++ b/pkgs/tools/inputmethods/keyd/default.nix
-@@ -8,13 +8,13 @@
- }:
+Signed-off-by: Daniel Schaefer <git@danielschaefer.me>
+(cherry picked from commit 6591d332f93422e388ef6337f6b362b4ff8d0724)
+---
+ nixos/modules/services/hardware/keyd.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/keyd.nix b/nixos/modules/services/hardware/keyd.nix
+index 724e9b956847..77297401a51c 100644
+--- a/nixos/modules/services/hardware/keyd.nix
++++ b/nixos/modules/services/hardware/keyd.nix
+@@ -143,7 +143,7 @@ in
+         RuntimeDirectory = "keyd";
  
- let
--  version = "2.4.2";
-+  version = "2.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "rvaiya";
-     repo = "keyd";
-     rev = "v" + version;
--    hash = "sha256-QWr+xog16MmybhQlEWbskYa/dypb9Ld54MOdobTbyMo=";
-+    hash = "sha256-NhZnFIdK0yHgFR+rJm4cW+uEhuQkOpCSLwlXNQy6jas=";
-   };
- 
-   pypkgs = python3.pkgs;
-@@ -47,13 +47,14 @@ stdenv.mkDerivation {
- 
-   postPatch = ''
-     substituteInPlace Makefile \
--      --replace DESTDIR= DESTDIR=${placeholder "out"} \
-       --replace /usr ""
- 
-     substituteInPlace keyd.service \
-       --replace /usr/bin $out/bin
-   '';
- 
-+  installFlags = [ "DESTDIR=${placeholder "out"}" ];
-+
-   buildInputs = [ systemd ];
- 
-   enableParallelBuilding = true;
+         # Hardening
+-        CapabilityBoundingSet = "";
++        CapabilityBoundingSet = [ "CAP_SYS_NICE" ];
+         DeviceAllow = [
+           "char-input rw"
+           "/dev/uinput rw"
+@@ -152,7 +152,7 @@ in
+         PrivateNetwork = true;
+         ProtectHome = true;
+         ProtectHostname = true;
+-        PrivateUsers = true;
++        PrivateUsers = false;
+         PrivateMounts = true;
+         PrivateTmp = true;
+         RestrictNamespaces = true;
+@@ -165,9 +165,9 @@ in
+         LockPersonality = true;
+         ProtectProc = "invisible";
+         SystemCallFilter = [
++          "nice"
+           "@system-service"
+           "~@privileged"
+-          "~@resources"
+         ];
+         RestrictAddressFamilies = [ "AF_UNIX" ];
+         RestrictSUIDSGID = true;

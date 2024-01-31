@@ -1,30 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anytype: 0.37.3 -> 0.38.0
-Date: Wed, 31 Jan 2024 10:32:48 +0000
-Message-ID: <284895.rc1472623729@nixpkgs.nixlore.dev>
-In-Reply-To: <284895.patch.77401ae01e93@nixpkgs.nixlore.dev>
-References: <284895@nixpkgs.nixlore.dev> <284895.patch.77401ae01e93@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-optimise: only create timer unit if needed
+Date: Wed, 31 Jan 2024 10:34:06 +0000
+Message-ID: <285041.r1853408015@nixpkgs.nixlore.dev>
+In-Reply-To: <285041@nixpkgs.nixlore.dev>
+References: <285041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284895#discussion_r1472623729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285041#pullrequestreview-1853408015
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-> @@ -2,21 +2,19 @@
-> [...]
-> -appimageTools.wrapType2 {
-> +in appimageTools.wrapType2 {
->    inherit name src;
->  
-> -  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
-> -    ++ [ pkgs.libsecret ];
-> +  extraPkgs = pkgs:
-> +    (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libsecret ];
+Approved.
 
-```suggestion
-  extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs)
-    ++ [ pkgs.libsecret ];
-```
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

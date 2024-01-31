@@ -1,23 +1,27 @@
-From: "davidkna" <davidkna@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Wed, 31 Jan 2024 07:51:12 +0000
-Message-ID: <270691.c1918565970@nixpkgs.nixlore.dev>
-In-Reply-To: <270691@nixpkgs.nixlore.dev>
-References: <270691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Wed, 31 Jan 2024 11:05:21 +0000
+Message-ID: <270727.rc1472664989@nixpkgs.nixlore.dev>
+In-Reply-To: <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev> <270727.patch.60f529fc8277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1918565970
-X-GitHub-Login: davidkna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#discussion_r1472664989
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode
+> diff --git a/nixos/modules/system/etc/build-composefs-dump.py b/nixos/modules/system/etc/build-composefs-dump.py
+> @@ -0,0 +1,209 @@
+> [...]
+> +                    )
+> +                else:
+> +                    composefs_path = ComposefsPath(
+> +                        attrs,
+> +                        size=os.stat(source).st_size,
+> +                        filetype=FileType.file,
+> +                        mode=mode,
+> +                        payload=target,
 
->  I don’t know what `--skip-deps` is. It’s not listed in the man page. `-s` is short for `--sign`.
-
-`--skip-deps` is a flag for `osxbundle.py` that the build-script uses, which prevents `osxbundle.py` from copying dynamic library dependencies into the bundle. Given the other description above, signing those files in addition to the main binary might suffice for replacing `--deep`.
-
-> I also enabled Vulkan support after rebasing on master, though I don’t know how to tell if it’s working. 
-
-I successfully tested vulkan support on macOS with `--gpu-api=vulkan --vo=gpu-next`.
+This should be `payload=source` I think. The `sudoers` file (from the `security.sudo` module) is of this type and breaks on my system, because of this line.

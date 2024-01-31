@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.nilearn: 0.10.2 -> 0.10.3
-Date: Wed, 31 Jan 2024 02:58:28 +0000
-Message-ID: <285156.patch.5ca4b3b443ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.nilearn: drop support for python 3.7
+Date: Wed, 31 Jan 2024 02:58:29 +0000
+Message-ID: <285156.patch.0b8ba08f4a7f@nixpkgs.nixlore.dev>
 In-Reply-To: <285156@nixpkgs.nixlore.dev>
 References: <285156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285156/commits/5ca4b3b443ca8eccbc8bac004a25e1e89cdf79d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285156/commits/0b8ba08f4a7f65db27a1b93e21f4dd6daba43b7a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nilearn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/nilearn/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-index 3c21b0b62e51..5a71ee7ce119 100644
+index 5a71ee7ce119..ce7cdee635b3 100644
 --- a/pkgs/development/python-modules/nilearn/default.nix
 +++ b/pkgs/development/python-modules/nilearn/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "nilearn";
--  version = "0.10.2";
-+  version = "0.10.3";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "0.10.3";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-A+9Npy0a6HsuPyi3cdx+BUZKoXliblfDAFlWJahlQnM=";
-+    hash = "sha256-d4GTMTFMTKXBXAdjT2n4Vfr9+a3QUbGILjpgCtUnV9g=";
-   };
- 
-   nativeBuildInputs = [ hatch-vcs ];

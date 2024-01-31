@@ -1,53 +1,72 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cpython: cleanup, refactoring, unpin openssl-legacy, use our own libmpdecimal
-Date: Wed, 31 Jan 2024 03:18:36 +0000
-Message-ID: <285158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cpython: unpin legacy openssl
+Date: Wed, 31 Jan 2024 03:18:37 +0000
+Message-ID: <285158.patch.b22414ea35c2@nixpkgs.nixlore.dev>
+In-Reply-To: <285158@nixpkgs.nixlore.dev>
+References: <285158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285158/commits/b22414ea35c2dfcd5e07c1b8c0de2709fdc12291
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Somewhat overdue maintenance work on CPython.
-
-There should be no substantial changes to the overall API.
-
-See the individual commits for a summary of what was done.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux up to `python311Packages.cryptography` and `python311Packages.spnego`
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Various packages failed to build due to the removal of hashes like MD5,
+but they now work or have been dropped.
 ---
+ .../interpreters/python/cpython/default.nix         | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285158
-base-commit: 9c03f9fa4532e43706cad4e4646bdb68601cd621
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 8e13ed51bc74..a1fc48850e23 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -7,7 +7,6 @@
+ , mailcap, mimetypesSupport ? true
+ , ncurses
+ , openssl
+-, openssl_legacy
+ , readline
+ , sqlite
+ , tcl ? null, tk ? null, tix ? null, libX11 ? null, xorgproto ? null, x11Support ? false
+@@ -87,10 +86,6 @@ assert lib.assertMsg (reproducibleBuild -> (!rebuildBytecode))
+ with lib;
+ 
+ let
+-  # some python packages need legacy ciphers, so we're using openssl 3, but with that config
+-  # null check for Minimal
+-  openssl' = if openssl != null then openssl_legacy else null;
+-
+   buildPackages = pkgsBuildHost;
+   inherit (passthru) pythonOnBuildForHost;
+ 
+@@ -137,7 +132,7 @@ let
+     ++ optional withGdbm gdbm
+     ++ [ sqlite ]
+     ++ optional withReadline readline
+-    ++ [ ncurses openssl' ]
++    ++ [ ncurses openssl ]
+     ++ optionals x11Support [ tcl tk libX11 xorgproto ]
+     ++ optionals (bluezSupport && stdenv.isLinux) [ bluez ]
+     ++ optionals stdenv.isDarwin [ configd ])
+@@ -360,8 +355,8 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+     "--with-threads"
+   ] ++ optionals (sqlite != null && isPy3k) [
+     "--enable-loadable-sqlite-extensions"
+-  ] ++ optionals (openssl' != null) [
+-    "--with-openssl=${openssl'.dev}"
++  ] ++ optionals (openssl != null) [
++    "--with-openssl=${openssl.dev}"
+   ] ++ optionals (libxcrypt != null) [
+     "CFLAGS=-I${libxcrypt}/include"
+     "LIBS=-L${libxcrypt}/lib"
+@@ -557,7 +552,7 @@ in with passthru; stdenv.mkDerivation (finalAttrs: {
+   # Enforce that we don't have references to the OpenSSL -dev package, which we
+   # explicitly specify in our configure flags above.
+   disallowedReferences =
+-    lib.optionals (openssl' != null && !static && !enableFramework) [ openssl'.dev ]
++    lib.optionals (openssl != null && !static && !enableFramework) [ openssl.dev ]
+     ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     # Ensure we don't have references to build-time packages.
+     # These typically end up in shebangs.

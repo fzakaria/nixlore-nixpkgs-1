@@ -1,29 +1,29 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] xz: Add meta.pkgConfigModules
-Date: Wed, 31 Jan 2024 00:07:25 +0000
-Message-ID: <285125.patch.02b769af0dda@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] libffi: Add meta.pkgConfigModules
+Date: Wed, 31 Jan 2024 00:07:26 +0000
+Message-ID: <285125.patch.466a27eef6bb@nixpkgs.nixlore.dev>
 In-Reply-To: <285125@nixpkgs.nixlore.dev>
 References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/02b769af0dda3c557afdb5171229a61a75a510ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125/commits/466a27eef6bb671aabbb2dfd6564b04dc2d58b18
 X-GitHub-Login: eldritch-cookie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/xz/default.nix | 1 +
+ pkgs/development/libraries/libffi/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
-index e8e0ae2439f2..c30c7b803e45 100644
---- a/pkgs/tools/compression/xz/default.nix
-+++ b/pkgs/tools/compression/xz/default.nix
-@@ -72,5 +72,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ gpl2Plus lgpl21Plus ];
-     maintainers = with maintainers; [ sander ];
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index 6394a35d782d..6d8584945264 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -75,5 +75,6 @@ stdenv.mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ matthewbauer ];
      platforms = platforms.all;
-+    pkgConfigModules = [ "liblzma" ];
++    pkgConfigModules = [ "libffi" ];
    };
  }

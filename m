@@ -1,15 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-dts2repl: unstable-2024-01-09 -> unstable-2024-01-20
-Date: Wed, 31 Jan 2024 13:42:37 +0000
-Message-ID: <285229.merged.1706708557@nixpkgs.nixlore.dev>
-In-Reply-To: <285229@nixpkgs.nixlore.dev>
-References: <285229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.rtfunicode: init at 1.4
+Date: Wed, 31 Jan 2024 13:42:39 +0000
+Message-ID: <285275.c1919128017@nixpkgs.nixlore.dev>
+In-Reply-To: <285275@nixpkgs.nixlore.dev>
+References: <285275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285229
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285275#issuecomment-1919128017
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 23f4e3c3e4278bfd16c2a7a6e64e8cec814b441d.
+Result of `nixpkgs-review pr 285275` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.rtfunicode
+- python311Packages.rtfunicode.dist
+- python312Packages.rtfunicode
+- python312Packages.rtfunicode.dist

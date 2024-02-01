@@ -1,19 +1,27 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-jsonschema: 0.27.3 -> 0.27.4
-Date: Thu, 01 Feb 2024 02:26:54 +0000
-Message-ID: <285381.r1855258536@nixpkgs.nixlore.dev>
-In-Reply-To: <285381@nixpkgs.nixlore.dev>
-References: <285381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lzip: 1.23 -> 1.24
+Date: Thu, 01 Feb 2024 02:56:09 +0000
+Message-ID: <285341.rc1473736647@nixpkgs.nixlore.dev>
+In-Reply-To: <285341.rc1473446042@nixpkgs.nixlore.dev>
+References: <285341@nixpkgs.nixlore.dev> <285341.rc1473446042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285381#pullrequestreview-1855258536
-X-GitHub-Login: sudosubin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285341#discussion_r1473736647
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/lz/lzip/package.nix b/pkgs/by-name/lz/lzip/package.nix
+> @@ -7,12 +7,13 @@
+> [...]
+> +  version = "1.24";
+>    outputs = [ "out" "man" "info" ];
+>  
+>    src = fetchurl {
+>      url = "mirror://savannah/lzip/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-R5LAR93xXvKdVbqOaKGiHgy3aS2H7N9yBEGYZFgvKA0=";
+> +    sha256 = "d42659229b10e066eeb6e81eb673cdd893b672e512d26719c2d95975556ca56c";
+> +    # hash from release announcement
 
-Thanks for the contribution :)
-
-Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
+Hey hey nice one !

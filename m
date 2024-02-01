@@ -1,49 +1,40 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cudaPackages.cudatoolkit: add libglvnd to inputs
-Date: Thu, 01 Feb 2024 11:16:13 +0000
-Message-ID: <285527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cudaPackages.cudatoolkit: add libglvnd to inputs
+Date: Thu, 01 Feb 2024 11:16:14 +0000
+Message-ID: <285527.patch.83085e6381e0@nixpkgs.nixlore.dev>
+In-Reply-To: <285527@nixpkgs.nixlore.dev>
+References: <285527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285527/commits/83085e6381e023e225ca9168c46b099262d11883
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-At least some of the older versions (we noticed the problem with 11.4) need libEGL.so. libglvnd seems like the obvious place to get it.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+At least some of the older versions (we noticed the problem with 11.4)
+need libEGL.so. libglvnd seems like the obvious place to get it.
 ---
+ pkgs/development/cuda-modules/cudatoolkit/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285527
-base-commit: 905a9c8ebf93b07e0db43840dc4ce31f8c4ae45d
+diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
+index 57d1a0461e13..aca0c7ad0b78 100644
+--- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
++++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
+@@ -44,6 +44,7 @@
+   rdma-core,
+   ucx,
+   rsync,
++  libglvnd,
+ }:
+ 
+ let
+@@ -123,6 +124,7 @@ backendStdenv.mkDerivation rec {
+       unixODBC
+       alsa-lib
+       wayland
++      libglvnd
+     ]
+     ++ lib.optionals (lib.versionAtLeast version "11.8") [
+       (lib.getLib libtiff)

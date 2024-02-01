@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgis-ltr: disable PDAL support
-Date: Thu, 01 Feb 2024 13:26:27 +0000
-Message-ID: <283718.r1856487075@nixpkgs.nixlore.dev>
-In-Reply-To: <283718@nixpkgs.nixlore.dev>
-References: <283718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] incus-unwrapped: 0.4.0 -> 0.5.1
+Date: Thu, 01 Feb 2024 14:00:22 +0000
+Message-ID: <284009.merged.1706796022@nixpkgs.nixlore.dev>
+In-Reply-To: <284009@nixpkgs.nixlore.dev>
+References: <284009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283718#pullrequestreview-1856487075
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284009
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 496fd5cfba150afe19b0288108b1fd9b3ee57dd9.

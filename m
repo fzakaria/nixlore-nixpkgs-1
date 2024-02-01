@@ -1,74 +1,49 @@
-From: "saaperezru" <saaperezru@users.noreply.github.com>
+From: "afresquet" <afresquet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python310Packages.debugpy
-Date: Thu, 01 Feb 2024 00:36:40 +0000
-Message-ID: <285393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] font-awesome: 6.4.2 -> 6.5.2
+Date: Thu, 01 Feb 2024 00:40:31 +0000
+Message-ID: <285394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285393
-X-GitHub-Login: saaperezru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285394
+X-GitHub-Login: afresquet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Run `nix-shell -p python310Packages.debugpy`
+[Changelog](https://fontawesome.com/docs/changelog/)
 
-### Build log
+## Things done
 
-```
-Running phase: installPhase
-Executing pypaInstallPhase
-*** Error compiling '/nix/store/g1ia17mcp79fzqq8iamm07x5z1aqlrzy-python3.10-debugpy-1.8.0/lib/python3.10/site-packages/debugpy/_vendored/pydevd/tests_python/resources/_debugger_case_scoped_stepping_target_async.py'...
-  File "/nix/store/g1ia17mcp79fzqq8iamm07x5z1aqlrzy-python3.10-debugpy-1.8.0/lib/python3.10/site-packages/debugpy/_vendored/pydevd/tests_python/resources/_debugger_case_scoped_stepping_target_async.py", line 5
-    await asyncio.sleep(.01)
-    ^^^^^^^^^^^^^^^^^^^^^^^^
-SyntaxError: 'await' outside function
-
-rootdir: /build/source
-configfile: pytest.ini
-testpaths: tests
-plugins: timeout-2.2.0, xdist-3.5.0
-8 workers [1216 items] m
-........................................................................ [  5%]
-........................................................................ [ 11%]
-........................................................................ [ 17%]
-
-```
-Then it gets stuck.
-
-### Additional context
-
-This started happening a week ago, and seems like it could be related to this:
-
-https://github.com/microsoft/debugpy/issues/1490
-
-### Notify maintainers
-
-@kira-bruneau
-@SuperSandro2000
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.9-arch1-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.19.1
- ````
-
-Also reported in 
-https://github.com/nix-community/home-manager/issues/4977
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285393
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285394
+base-commit: 6b86bb8f55f37ec8f902791c305c03264daf503c

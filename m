@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81: fix builds on darwin archs
-Date: Thu, 01 Feb 2024 17:10:36 +0000
-Message-ID: <285542.closed.1706807436@nixpkgs.nixlore.dev>
-In-Reply-To: <285542@nixpkgs.nixlore.dev>
-References: <285542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.reconplogger: 4.14.0 -> 4.15.0
+Date: Thu, 01 Feb 2024 17:17:41 +0000
+Message-ID: <285530.merged.1706807861@nixpkgs.nixlore.dev>
+In-Reply-To: <285530@nixpkgs.nixlore.dev>
+References: <285530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285542
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285530
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 8e877427a72682e67b96154c28ec4a1cf32457cc.

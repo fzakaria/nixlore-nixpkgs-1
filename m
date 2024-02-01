@@ -1,78 +1,33 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tzdata: misc changes and reformats
-Date: Thu, 01 Feb 2024 20:13:17 +0000
-Message-ID: <285623.patch.17a860e8dc94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tzdata: enable (most) checks
+Date: Thu, 01 Feb 2024 20:13:18 +0000
+Message-ID: <285623.patch.6c8f89faa9d1@nixpkgs.nixlore.dev>
 In-Reply-To: <285623@nixpkgs.nixlore.dev>
 References: <285623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285623/commits/17a860e8dc94d0a455d7d819f3f912c17d681c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285623/commits/6c8f89faa9d1dbcae853a218c783fbe06d447507
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/misc/tzdata/default.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/data/misc/tzdata/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 85bd63d60723..6dd818939d22 100644
+index 6dd818939d22..3d40384132cb 100644
 --- a/pkgs/data/misc/tzdata/default.nix
 +++ b/pkgs/data/misc/tzdata/default.nix
-@@ -1,16 +1,16 @@
- { lib, stdenv, fetchurl, buildPackages }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
-   version = "2024a";
- 
-   srcs = [
-     (fetchurl {
--      url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
-+      url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
-       hash = "sha256-DQQ0RZrL0gWaeo2h8zBKhKhlkfbtacYkj/+lArbt/+M=";
-     })
-     (fetchurl {
--      url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
-+      url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
-       hash = "sha256-gAcolK3/WkWPHRQ+FuTKHYsqEiycU5naSCy2jLpqH/g=";
-     })
+@@ -45,7 +45,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "CFLAGS+=-DRESERVE_STD_EXT_IDS"
    ];
-@@ -25,14 +25,14 @@ stdenv.mkDerivation rec {
-   propagatedBuildOutputs = [ ];
  
-   makeFlags = [
--    "TOPDIR=$(out)"
--    "TZDIR=$(out)/share/zoneinfo"
--    "BINDIR=$(bin)/bin"
--    "ZICDIR=$(bin)/bin"
-+    "TOPDIR=${placeholder "out"}"
-+    "TZDIR=${placeholder "out"}/share/zoneinfo"
-+    "BINDIR=${placeholder "bin"}/bin"
-+    "ZICDIR=${placeholder "bin"}/bin"
-     "ETCDIR=$(TMPDIR)/etc"
-     "TZDEFAULT=tzdefault-to-remove"
--    "LIBDIR=$(dev)/lib"
--    "MANDIR=$(man)/share/man"
-+    "LIBDIR=${placeholder "dev"}/lib"
-+    "MANDIR=${placeholder "man"}/share/man"
-     "AWK=awk"
-     "CFLAGS=-DHAVE_LINK=0"
-     "CFLAGS+=-DZIC_BLOAT_DEFAULT=\\\"fat\\\""
-@@ -70,7 +70,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "http://www.iana.org/time-zones";
-     description = "Database of current and historical time zones";
--    changelog = "https://github.com/eggert/tz/blob/${version}/NEWS";
-+    changelog = "https://github.com/eggert/tz/blob/${finalAttrs.version}/NEWS";
-     license = with licenses; [
-       bsd3 # tzcode
-       publicDomain # tzdata
-@@ -78,4 +78,4 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ ajs124 fpletz ];
-   };
--}
-+})
+-  doCheck = false; # needs more tools
++  doCheck = true;
++  # everything except for check_web, because that needs curl and wants to talk to https://validator.w3.org
++  checkTarget = "check_back check_character_set check_white_space check_links check_name_lengths check_now check_slashed_abbrs check_sorted check_tables check_ziguard check_zishrink check_tzs";
+ 
+   installFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+     "zic=${buildPackages.tzdata.bin}/bin/zic"

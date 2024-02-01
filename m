@@ -1,15 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2024-01-18T07-03-39Z -> 2024-01-28T16-23-14Z
-Date: Thu, 01 Feb 2024 07:23:09 +0000
-Message-ID: <285334.merged.1706772189@nixpkgs.nixlore.dev>
-In-Reply-To: <285334@nixpkgs.nixlore.dev>
-References: <285334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosign: 2.2.2 -> 2.2.3
+Date: Thu, 01 Feb 2024 07:25:14 +0000
+Message-ID: <285405.r1855715348@nixpkgs.nixlore.dev>
+In-Reply-To: <285405@nixpkgs.nixlore.dev>
+References: <285405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285334
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285405#pullrequestreview-1855715348
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed03ca33885ce670ec98587a18e70461ee247c5e.
+Approved.
+
+Played a bit with `cosign` it seems fine.
+
+Result of `nixpkgs-review pr 285405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosign
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

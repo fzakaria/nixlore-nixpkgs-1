@@ -2,14 +2,14 @@ From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php81: fix builds on darwin archs
 Date: Thu, 01 Feb 2024 17:10:36 +0000
-Message-ID: <285542.c1921812146@nixpkgs.nixlore.dev>
+Message-ID: <285542.closed.1706807436@nixpkgs.nixlore.dev>
 In-Reply-To: <285542@nixpkgs.nixlore.dev>
 References: <285542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285542#issuecomment-1921812146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285542
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After internal discussion, we decided to drop this PR and continue with https://github.com/NixOS/nixpkgs/pull/283175.
+Closed without merging.

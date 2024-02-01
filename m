@@ -1,13 +1,13 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/paperless: use nltk_data package as NLTK data source
-Date: Thu, 01 Feb 2024 14:29:25 +0000
-Message-ID: <279677.rc1474572559@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 14:46:35 +0000
+Message-ID: <279677.rc1474600650@nixpkgs.nixlore.dev>
 In-Reply-To: <279677.rc1474533966@nixpkgs.nixlore.dev>
 References: <279677@nixpkgs.nixlore.dev> <279677.rc1474533966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677#discussion_r1474572559
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279677#discussion_r1474600650
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "paperless_ngx_nltk_data";
 > +      paths = with pkgs.nltk-data; [ punkt snowball_data stopwords ];
 
-You mean by that just the `with pkgs.nltk-data; [ punkt snowball_data stopwords ]` part, right?
+Yup, just the list.

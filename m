@@ -1,49 +1,47 @@
-From: "luxzeitlos" <luxzeitlos@users.noreply.github.com>
+From: "Lux" <lux@lux.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] otto-matic: 4.0.1 -> unstable-2023-11-13
-Date: Thu, 01 Feb 2024 22:20:28 +0000
-Message-ID: <285649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] otto-matic: 4.0.1 -> unstable-2023-11-13
+Date: Thu, 01 Feb 2024 22:20:29 +0000
+Message-ID: <285649.patch.4dd2148ca611@nixpkgs.nixlore.dev>
+In-Reply-To: <285649@nixpkgs.nixlore.dev>
+References: <285649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285649/commits/4dd2148ca611aac4627e433f5fcdbdfd7596044d
 X-GitHub-Login: luxzeitlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Version 4.0.1 does no longer build, and there is no newer version
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/otto-matic/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285649
-base-commit: a819aea202336a32c658db4ce46300cdfb4399fb
+diff --git a/pkgs/games/otto-matic/default.nix b/pkgs/games/otto-matic/default.nix
+index c56db251a1b0..6d0633febbd2 100644
+--- a/pkgs/games/otto-matic/default.nix
++++ b/pkgs/games/otto-matic/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "OttoMatic";
+-  version = "4.0.1";
++  version = "unstable-2023-11-13";
+ 
+   src = fetchFromGitHub {
+     owner = "jorio";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-0mqOAdAmJGxKa6yXktrbmdXkoQIliimq37iy9bCBZYg=";
++    rev = "8a5411779762684066d3748fbf4d33747ca871a4";
++    hash = "sha256-cZ2gHNXmjMocfTgbA+0T2nwKs55ZMDoB+JTf0Qdqe8U=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -40,5 +40,6 @@ stdenv.mkDerivation rec {
+     license = licenses.cc-by-sa-40;
+     maintainers = with maintainers; [ lux ];
+     platforms = platforms.linux;
++    mainProgram = "OttoMatic";
+   };
+ }

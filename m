@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: 0.109.0 -> 0.110.0
-Date: Thu, 01 Feb 2024 13:50:26 +0000
-Message-ID: <285300.merged.1706795426@nixpkgs.nixlore.dev>
-In-Reply-To: <285300@nixpkgs.nixlore.dev>
-References: <285300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add GPG key fingerprint for user `kevincox`
+Date: Thu, 01 Feb 2024 13:50:32 +0000
+Message-ID: <285396.c1921374093@nixpkgs.nixlore.dev>
+In-Reply-To: <285396@nixpkgs.nixlore.dev>
+References: <285396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285300
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285396#issuecomment-1921374093
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 664be9069c964b6852a50abff90ce2022d3d0af9.
+While consistency is key, I'm concerned we might be leaning into **conformity bias**, which could hinder us from considering improvements. Alphabetically sorting attributes can enhance readability and maintainability, potentially offering a more efficient way to navigate `nixpkgs` codebase.
+
+Let's not let it limit our options for optimization.

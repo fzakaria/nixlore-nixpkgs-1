@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.21.4 -> 1.21.5
-Date: Thu, 01 Feb 2024 14:32:58 +0000
-Message-ID: <285538.c1921473211@nixpkgs.nixlore.dev>
-In-Reply-To: <285538@nixpkgs.nixlore.dev>
-References: <285538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcint: 6.1.1 -> 6.1.2
+Date: Thu, 01 Feb 2024 14:34:21 +0000
+Message-ID: <285499.merged.1706798061@nixpkgs.nixlore.dev>
+In-Reply-To: <285499@nixpkgs.nixlore.dev>
+References: <285499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285538#issuecomment-1921473211
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285499
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patches for the security stuff could be backported to stable release of nixpkgs
+Merged into master as b7c3b180b50efe56fd5e9e159ae71cb27523f344.

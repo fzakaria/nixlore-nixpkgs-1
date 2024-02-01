@@ -1,19 +1,17 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "johnpyp" <johnpyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.2_=E2=86=92_2.2.3-unstable-202?= =?utf-8?q?4-01-22?=
-Date: Thu, 01 Feb 2024 17:57:37 +0000
-Message-ID: <283730.r1857170839@nixpkgs.nixlore.dev>
-In-Reply-To: <283730@nixpkgs.nixlore.dev>
-References: <283730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riffdiff: 2.27.1 -> 2.29.1
+Date: Thu, 01 Feb 2024 18:00:49 +0000
+Message-ID: <283677.r1857177438@nixpkgs.nixlore.dev>
+In-Reply-To: <283677@nixpkgs.nixlore.dev>
+References: <283677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283730#pullrequestreview-1857170839
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283677#pullrequestreview-1857177438
+X-GitHub-Login: johnpyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Not sure why review was re-requested, but re-approving.
-
-Reviewed-by: amarshall <amarshall@users.noreply.github.com>
+Reviewed-by: johnpyp <johnpyp@users.noreply.github.com>

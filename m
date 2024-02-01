@@ -1,49 +1,77 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.neoteroi-mkdocs: init at 1.0.4
-Date: Thu, 01 Feb 2024 15:13:45 +0000
-Message-ID: <285561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.essentials: init at 0.1.5
+Date: Thu, 01 Feb 2024 15:13:46 +0000
+Message-ID: <285561.patch.352a41f7ce01@nixpkgs.nixlore.dev>
+In-Reply-To: <285561@nixpkgs.nixlore.dev>
+References: <285561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561/commits/352a41f7ce0146a3aeac8bc71dba96a32e35ff62
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-And a few dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/essentials/default.nix     | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/essentials/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285561
-base-commit: 24f92ac6d1faacb3d61c04ebfc956e6a2bcdddfb
+diff --git a/pkgs/development/python-modules/essentials/default.nix b/pkgs/development/python-modules/essentials/default.nix
+new file mode 100644
+index 000000000000..69a494a0eb5d
+--- /dev/null
++++ b/pkgs/development/python-modules/essentials/default.nix
+@@ -0,0 +1,38 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++  pythonImportsCheckHook,
++  lib,
++}:
++buildPythonPackage rec {
++  pname = "essentials";
++  version = "1.1.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Neoteroi";
++    repo = "essentials";
++    rev = "v${version}";
++    hash = "sha256-WMHjBVkeSoQ4Naj1U7Bg9j2hcoErH1dx00BPKiom9T4=";
++  };
++
++  nativeBuildInputs = [ setuptools ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "essentials"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Neoteroi/essentials";
++    description = "General purpose classes and functions";
++    changelog = "https://github.com/Neoteroi/essentials/releases/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [aldoborrero zimbatm];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9c483e790da8..763de818712c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3745,6 +3745,8 @@ self: super: with self; {
+ 
+   escapism = callPackage ../development/python-modules/escapism { };
+ 
++  essentials = callPackage ../development/python-modules/essentials { };
++
+   etcd = callPackage ../development/python-modules/etcd { };
+ 
+   etcd3 = callPackage ../development/python-modules/etcd3 {

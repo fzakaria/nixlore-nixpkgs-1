@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GiulioCocconi" <GiulioCocconi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.githubkit: 0.11.0 -> 0.11.1
-Date: Thu, 01 Feb 2024 21:24:46 +0000
-Message-ID: <285641.patch.caac2e980fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <285641@nixpkgs.nixlore.dev>
-References: <285641@nixpkgs.nixlore.dev>
+Subject: `ldconfig` doesn't work
+Date: Thu, 01 Feb 2024 21:26:45 +0000
+Message-ID: <285642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285641/commits/caac2e980fe99a7cc480823780a9e9044f7b5953
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285642
+X-GitHub-Login: GiulioCocconi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/githubkit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`ldconfig` tries to write in a nix store directory, (`glibc/etc/ld.so.cache`), which is read-only, in order to build a cache.
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index 8d8fd8cd6e32..3b7340e43596 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "githubkit";
--  version = "0.11.0";
-+  version = "0.11.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "yanyongyu";
-     repo = "githubkit";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-o7u/C9Ylw903Hat4xZdb0YYVtXKSu2WljD9uiLQeFIU=";
-+    hash = "sha256-nPXs6thXAshDojgHSNyEeBN/jNJkfFECSuY5f51Zozo=";
-   };
- 
-   postPatch = ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1.  Try to run `ldconfig`
+
+### Additional context
+Reading the manual I figured out that you can use `-C path` in order to specify a path that is actually writable.
+
+### Notify maintainers
+
+@edolstra (?)
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.2-zen1, NixOS, 24.05 (Uakari), 24.05.20240129.97b17f3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.19.3`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/cspbzpnll2sxb1g4qb331ycbyzbjcahb-5gc4ncnkzcgma8fl1qabm8v9kj7w68gl-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285642

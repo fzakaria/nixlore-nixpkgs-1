@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lttng: init at 2.13.11
-Date: Thu, 01 Feb 2024 07:34:23 +0000
-Message-ID: <285390.c1920677273@nixpkgs.nixlore.dev>
-In-Reply-To: <285390@nixpkgs.nixlore.dev>
-References: <285390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tigerbeetle: 0.14.176 -> 0.14.177
+Date: Thu, 01 Feb 2024 07:34:33 +0000
+Message-ID: <285304.r1855730236@nixpkgs.nixlore.dev>
+In-Reply-To: <285304@nixpkgs.nixlore.dev>
+References: <285304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285390#issuecomment-1920677273
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285304#pullrequestreview-1855730236
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe you can amend the commit and say in the commit body why this is a separate attribute which rebuilds lttng-tools, instead of adding python support directly to lttng-tools? (I'm guessing it's about closure size?)
+Approved.
+
+Reviewed-by: DanielSidhion <DanielSidhion@users.noreply.github.com>

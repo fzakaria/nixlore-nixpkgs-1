@@ -1,51 +1,45 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongoose: 3.3.1 -> 3.3.2
-Date: Thu, 01 Feb 2024 18:08:51 +0000
-Message-ID: <285591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongoose: 3.3.1 -> 3.3.2
+Date: Thu, 01 Feb 2024 18:08:52 +0000
+Message-ID: <285591.patch.a0b3ece1fde4@nixpkgs.nixlore.dev>
+In-Reply-To: <285591@nixpkgs.nixlore.dev>
+References: <285591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285591/commits/a0b3ece1fde4f9dbddc8c735fd6ecb989ebc93ee
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/DrTimothyAldenDavis/SuiteSparse/releases/tag/v7.6.0
-
-*SuiteSparse 7 [when](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=suitesparse)??*
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/science/math/mongoose/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285591
-base-commit: 9312d7840b1ad1cd3e0bb49f7ae38be69b505659
+diff --git a/pkgs/development/libraries/science/math/mongoose/default.nix b/pkgs/development/libraries/science/math/mongoose/default.nix
+index df645809a445..29b901277f61 100644
+--- a/pkgs/development/libraries/science/math/mongoose/default.nix
++++ b/pkgs/development/libraries/science/math/mongoose/default.nix
+@@ -7,11 +7,11 @@
+ }:
+ 
+ let
+-  suitesparseVersion = "7.5.1";
++  suitesparseVersion = "7.6.0";
+ in
+ stdenv.mkDerivation {
+   pname = "mongoose";
+-  version = "3.3.1";
++  version = "3.3.2";
+ 
+   outputs = [ "bin" "out" "dev" ];
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+     owner = "DrTimothyAldenDavis";
+     repo = "SuiteSparse";
+     rev = "v${suitesparseVersion}";
+-    hash = "sha256-6eC26rag9kZ1E4qJ5KY/dLXGld+EHP2OUpyikjXQhQk=";
++    hash = "sha256-zZXbUNXxVi4mpI4j4GjyVYraoPFWcuep9q5jl1XdqEo=";
+   };
+ 
+   nativeBuildInputs = [

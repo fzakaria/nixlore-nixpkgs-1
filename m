@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ttyd: add `entrypoint` and `writable` option
-Date: Thu, 01 Feb 2024 12:29:14 +0000
-Message-ID: <285314.rc1474384235@nixpkgs.nixlore.dev>
-In-Reply-To: <285314.patch.a8880f1647e6@nixpkgs.nixlore.dev>
-References: <285314@nixpkgs.nixlore.dev> <285314.patch.a8880f1647e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.03 -> 0.0.23.post1, add cuda support
+Date: Thu, 01 Feb 2024 12:29:25 +0000
+Message-ID: <285495.c1921218152@nixpkgs.nixlore.dev>
+In-Reply-To: <285495@nixpkgs.nixlore.dev>
+References: <285495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285314#discussion_r1474384235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285495#issuecomment-1921218152
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/ttyd.nix b/nixos/modules/services/web-servers/ttyd.nix
-> @@ -72,19 +79,46 @@ in
-> [...]
-> +      entrypoint = mkOption {
-> +        type = types.listOf types.str;
-> +        default = [ "${pkgs.shadow}/bin/login" ];
-> +        defaultText = lib.literalExpression ''
-> +          [ "''${pkgs.shadow}/bin/login" ]
-> +        '';
-> +        example = lib.literalExpression ''
-> +          [ "''${pkgs.htop}/bin/htop" ]
-
-```suggestion
-          [ (lib.getExe pkgs.htop) ]
-```
-mentioning the possibility of this is probably cool
+Could you update this to [v0.0.24](https://github.com/facebookresearch/xformers/releases/tag/v0.0.24)?

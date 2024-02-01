@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.pylgnetcast: 0.3.8 -> 0.3.9
-Date: Thu, 01 Feb 2024 10:50:54 +0000
-Message-ID: <285523.patch.703fe9af7e85@nixpkgs.nixlore.dev>
-In-Reply-To: <285523@nixpkgs.nixlore.dev>
-References: <285523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.dvc: 3.42.0 -> 3.43.0, python311Packages.dvc-objects: 3.0.3 -> 3.0.6
+Date: Thu, 01 Feb 2024 10:55:20 +0000
+Message-ID: <285515.c1921050989@nixpkgs.nixlore.dev>
+In-Reply-To: <285515@nixpkgs.nixlore.dev>
+References: <285515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285523/commits/703fe9af7e853612687b8f588fdf3ecbb794bc45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285515#issuecomment-1921050989
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylgnetcast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 285515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pylgnetcast/default.nix b/pkgs/development/python-modules/pylgnetcast/default.nix
-index 1e18c9f93aea..f4811bf02dfc 100644
---- a/pkgs/development/python-modules/pylgnetcast/default.nix
-+++ b/pkgs/development/python-modules/pylgnetcast/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "pylgnetcast";
--  version = "0.3.8";
-+  version = "0.3.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     owner = "Drafteed";
-     repo = "python-lgnetcast";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UxZ4XM7n0Ryd4D967fXPTA4sqTrZwS8Tj/Q8kNGdk8Q=";
-+    hash = "sha256-5lzLknuGLQryLCc4YQJn8AGuWTiSM90+8UTQ/WYfASM=";
-   };
- 
-   propagatedBuildInputs = [
+  28 packages built:
+
+- dvc (python311Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python311Packages.dvc.dist)
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-data
+- python311Packages.dvc-data.dist
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-http
+- python311Packages.dvc-http.dist
+- python311Packages.dvc-objects
+- python311Packages.dvc-objects.dist
+- python311Packages.dvc-s3
+- python311Packages.dvc-s3.dist
+- python311Packages.dvc-ssh
+- python311Packages.dvc-ssh.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.gto
+- python311Packages.gto.dist
+- python311Packages.scmrepo
+- python311Packages.scmrepo.dist

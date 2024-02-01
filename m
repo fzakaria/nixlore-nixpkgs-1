@@ -1,39 +1,20 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apfs-fuse: unstable-2023-01-04 -> unstable-2023-03-12
-Date: Thu, 01 Feb 2024 17:13:36 +0000
-Message-ID: <285580.patch.4e4b7e466c55@nixpkgs.nixlore.dev>
-In-Reply-To: <285580@nixpkgs.nixlore.dev>
-References: <285580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pytedee-async: 0.2.12 -> 0.2.13
+Date: Thu, 01 Feb 2024 17:13:46 +0000
+Message-ID: <285564.c1921818219@nixpkgs.nixlore.dev>
+In-Reply-To: <285564@nixpkgs.nixlore.dev>
+References: <285564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285580/commits/4e4b7e466c558255dcd66fb076f3278b6db3571a
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285564#issuecomment-1921818219
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/apfs-fuse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 285564` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/apfs-fuse/default.nix b/pkgs/tools/filesystems/apfs-fuse/default.nix
-index 0fdb8603db44..5881d361c549 100644
---- a/pkgs/tools/filesystems/apfs-fuse/default.nix
-+++ b/pkgs/tools/filesystems/apfs-fuse/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation {
-   pname = "apfs-fuse";
--  version = "unstable-2023-01-04";
-+  version = "unstable-2023-03-12";
- 
-   src = fetchFromGitHub {
-     owner  = "sgan81";
-     repo   = "apfs-fuse";
--    rev    = "1f041d7af5df5423832e54e9f358fd9234773fcc";
--    hash = "sha256-EmhCvIwyVJvib/ZHzCsULh8bOjhzKRu47LojX+L40qQ=";
-+    rev    = "66b86bd525e8cb90f9012543be89b1f092b75cf3";
-+    hash = "sha256-uYAlqnQp0K880XEWuH1548DUA3ii53+hfsuh/T3Vwzg=";
-     fetchSubmodules = true;
-   };
- 
+  2 packages built:
+
+- python311Packages.pytedee-async
+- python311Packages.pytedee-async.dist

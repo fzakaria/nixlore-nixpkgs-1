@@ -1,63 +1,68 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] phosh-mobile-settings: 0.23.1 -> 0.31.0, use release tarball for src
-Date: Thu, 01 Feb 2024 07:47:26 +0000
-Message-ID: <285487.patch.665eb0548088@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] phosh-mobile-settings: 0.31.0 -> 0.35.1
+Date: Thu, 01 Feb 2024 07:47:27 +0000
+Message-ID: <285487.patch.6a1e45dbd798@nixpkgs.nixlore.dev>
 In-Reply-To: <285487@nixpkgs.nixlore.dev>
 References: <285487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285487/commits/665eb0548088a62967c33dfc60088eb74fad4498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285487/commits/6a1e45dbd798729a16fa0110602c0362c352c897
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../phosh/phosh-mobile-settings.nix           | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../phosh/phosh-mobile-settings.nix              | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-index c09df0065ef4..b78784ef0a7c 100644
+index b78784ef0a7c..ed67a9635695 100644
 --- a/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
 +++ b/pkgs/applications/window-managers/phosh/phosh-mobile-settings.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
--, fetchFromGitLab
--, gitUpdater
-+, fetchurl
-+, directoryListingUpdater
- , meson
- , ninja
- , pkg-config
-@@ -18,14 +18,12 @@
+@@ -14,16 +14,18 @@
+ , phoc
+ , phosh
+ , wayland-protocols
++, json-glib
++, gsound
+ }:
  
  stdenv.mkDerivation rec {
    pname = "phosh-mobile-settings";
--  version = "0.23.1";
-+  version = "0.31.0";
+-  version = "0.31.0";
++  version = "0.35.1";
  
--  src = fetchFromGitLab {
--    domain = "gitlab.gnome.org";
--    owner = "guidog";
--    repo = "phosh-mobile-settings";
--    rev = "v${version}";
--    sha256 = "sha256-D605efn25Dl3Bj92DZiagcx+MMcRz0GRaWxplBRcZhA=";
-+  src = fetchurl {
-+    # This tarball includes the meson wrapped subproject 'gmobile'.
-+    url = "https://sources.phosh.mobi/releases/${pname}/${pname}-${version}.tar.xz";
-+    hash = "sha256-5Qa6LSOLvZL0sFh2co9AqyS5ZTQQ+JRnPiHuMl1UgDI=";
+   src = fetchurl {
+     # This tarball includes the meson wrapped subproject 'gmobile'.
+     url = "https://sources.phosh.mobi/releases/${pname}/${pname}-${version}.tar.xz";
+-    hash = "sha256-5Qa6LSOLvZL0sFh2co9AqyS5ZTQQ+JRnPiHuMl1UgDI=";
++    hash = "sha256-Kg3efPs0knbJ9b0buIkgqIL1XplcZpGIi0hxJptG6UI=";
    };
  
    nativeBuildInputs = [
-@@ -57,9 +55,7 @@ stdenv.mkDerivation rec {
+@@ -42,15 +44,23 @@ stdenv.mkDerivation rec {
+     lm_sensors
+     phoc
+     wayland-protocols
++    json-glib
++    gsound
+   ];
+ 
++  postPatch = ''
++    # There are no schemas to compile.
++    substituteInPlace meson.build \
++      --replace 'glib_compile_schemas: true' 'glib_compile_schemas: false'
++  '';
++
+   postInstall = ''
+     # this is optional, but without it phosh-mobile-settings won't know about lock screen plugins
+     ln -s '${phosh}/lib/phosh' "$out/lib/phosh"
+ 
+     # .desktop files marked `OnlyShowIn=Phosh;` aren't displayed even in our phosh, so remove that.
+     # also make the Exec path absolute.
+-    substituteInPlace "$out/share/applications/org.sigxcpu.MobileSettings.desktop" \
++    substituteInPlace "$out/share/applications/mobi.phosh.MobileSettings.desktop" \
+       --replace 'OnlyShowIn=Phosh;' "" \
        --replace 'Exec=phosh-mobile-settings' "Exec=$out/bin/phosh-mobile-settings"
    '';
- 
--  passthru.updateScript = gitUpdater {
--    rev-prefix = "v";
--  };
-+  passthru.updateScript = directoryListingUpdater { };
- 
-   meta = with lib; {
-     description = "A settings app for mobile specific things";

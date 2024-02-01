@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] wordpressPackages: update and add license information
-Date: Thu, 01 Feb 2024 13:29:14 +0000
-Message-ID: <285238.c1921326886@nixpkgs.nixlore.dev>
-In-Reply-To: <285238@nixpkgs.nixlore.dev>
-References: <285238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-galera: 26.4.16 -> 26.4.17
+Date: Thu, 01 Feb 2024 13:30:56 +0000
+Message-ID: <285162.merged.1706794256@nixpkgs.nixlore.dev>
+In-Reply-To: <285162@nixpkgs.nixlore.dev>
+References: <285162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285238#issuecomment-1921326886
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285162
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I had assumed these were auto-generated because they're inside a JSON. If the values require human input anyways, is there any reason to keep this a JSON rather than a Nix expression? As demonstrated, it can be confusing to an outsider ;)
+Merged into master as 9a473f8ff9d73692f325e83099eea9357fe273f1.

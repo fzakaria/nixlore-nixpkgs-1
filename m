@@ -1,32 +1,43 @@
-From: "Nikita" <50599445+nasrally@users.noreply.github.com>
+From: "yakrobat" <yakrobat@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] Update pkgs/by-name/xp/xppen/package.nix
-Date: Thu, 01 Feb 2024 22:52:07 +0000
-Message-ID: <285660.patch.c3c09a31e6fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] Remove with lib; statement
+Date: Thu, 01 Feb 2024 22:52:08 +0000
+Message-ID: <285660.patch.d4a8dd84ba6d@nixpkgs.nixlore.dev>
 In-Reply-To: <285660@nixpkgs.nixlore.dev>
 References: <285660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660/commits/c3c09a31e6fbca322761c20d4945b4fe8a48aa8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660/commits/d4a8dd84ba6d3272b8df097437cb87419a1d00e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
- pkgs/by-name/xp/xppen/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/programs/xppen.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/xp/xppen/package.nix b/pkgs/by-name/xp/xppen/package.nix
-index 0f3269501ef8..36270b663869 100644
---- a/pkgs/by-name/xp/xppen/package.nix
-+++ b/pkgs/by-name/xp/xppen/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
+index ba41242d0a01..8028e67b25f8 100644
+--- a/nixos/modules/programs/xppen.nix
++++ b/nixos/modules/programs/xppen.nix
+@@ -1,16 +1,16 @@
+ { config, lib, pkgs, ... }:
  
-     substituteInPlace $out/share/applications/xppentablet.desktop \
-       --replace-fail "/usr/lib/pentablet/PenTablet.sh" "PenTablet" \
--      --replace "/usr/share/icons/hicolor/256x256/apps/xppentablet.png" "xppentablet"
-+      --replace-fail "/usr/share/icons/hicolor/256x256/apps/xppentablet.png" "xppentablet"
-   '';
+-with lib; let
++let
+   cfg = config.programs.xppen;
+ in
  
-   meta = with lib; {
+ {
+   options.programs.xppen = {
+-    enable = mkEnableOption "XPPen PenTablet application";
+-    package = mkPackageOption pkgs "xppen" { };
++    enable = lib.mkEnableOption "XPPen PenTablet application";
++    package = lib.mkPackageOption pkgs "xppen" { };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     hardware.uinput.enable = true;
+ 
+     environment.systemPackages = [ cfg.package ];

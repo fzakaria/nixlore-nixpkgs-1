@@ -1,19 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.15.12 -> 2.15.15
-Date: Thu, 01 Feb 2024 20:37:28 +0000
-Message-ID: <284023.r1857582488@nixpkgs.nixlore.dev>
-In-Reply-To: <284023@nixpkgs.nixlore.dev>
-References: <284023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/76] staging-next-23.11 iteration 3 - 2024-01-26
+Date: Thu, 01 Feb 2024 22:21:21 +0000
+Message-ID: <284049.merged.1706826081@nixpkgs.nixlore.dev>
+In-Reply-To: <284049@nixpkgs.nixlore.dev>
+References: <284049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284023#pullrequestreview-1857582488
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284049
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/aws/aws-cli/compare/2.15.12...2.15.15
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into release-23.11 as 25e3d4c0d3591c99929b1ec07883177f6ea70c9d.

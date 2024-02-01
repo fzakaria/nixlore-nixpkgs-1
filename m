@@ -1,93 +1,47 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-network-displays:_0.90.5_=E2=86=92_0.92.1?=
-Date: Thu, 01 Feb 2024 08:03:05 +0000
-Message-ID: <285395.c1920721615@nixpkgs.nixlore.dev>
-In-Reply-To: <285395@nixpkgs.nixlore.dev>
-References: <285395@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xformers: 0.03 -> 0.0.23.post1, add cuda support
+Date: Thu, 01 Feb 2024 08:07:17 +0000
+Message-ID: <285495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285395#issuecomment-1920721615
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285495
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey and thanks for the patch, I wanted to suggest some edits, and then I noticed you don't allow edits from maintainers? In any case, here's my version of this update that I wanted to push:
-```patch
-commit ed8e369fc3d7235a3c388fd55dbc7ea0a44da098
-Author: Kevin Cox <kevincox@kevincox.ca>
-Date:   Wed Jan 31 19:45:30 2024 -0500
+## Description of changes
 
-    gnome-network-displays: 0.90.5 → 0.92.1
+## Things done
 
-diff --git a/pkgs/applications/networking/gnome-network-displays/default.nix b/pkgs/applications/networking/gnome-network-displays/default.nix
-index 392f98c4fb6c..1351c4d3f683 100644
---- a/pkgs/applications/networking/gnome-network-displays/default.nix
-+++ b/pkgs/applications/networking/gnome-network-displays/default.nix
-@@ -13,20 +13,26 @@
- # Not native
- , gst_all_1
- , gsettings-desktop-schemas
--, gtk3
-+, gtk4
- , glib
- , networkmanager
- , libpulseaudio
- , pipewire
-+, avahi
-+, libsoup_3
-+, protobufc
-+, json-glib
-+, libadwaita
-+, libportal-gtk4
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-network-displays";
--  version = "0.90.5";
-+  version = "0.92.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${finalAttrs.pname}/${lib.versions.majorMinor finalAttrs.version}/${finalAttrs.pname}-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-2SBVQK4fJeK8Y2UrrL0g5vQIerDdGE1nhFc6ke4oIpI=";
-+    sha256 = "sha256-aoH9SpD7AfM6c6moMCCuQ1igkcrKgqAf1iLlpuXtaic=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    gtk3
-+    gtk4
-     glib
-     gsettings-desktop-schemas
-     gst_all_1.gstreamer
-@@ -54,8 +60,25 @@ stdenv.mkDerivation (finalAttrs: {
-     pipewire
-     networkmanager
-     libpulseaudio
-+    avahi
-+    libsoup_3
-+    protobufc
-+    json-glib
-+    libadwaita
-+    libportal-gtk4
-   ];
- 
-+  /* Without this flag, we get this include error:
-+
-+/nix/store/...-gst-rtsp-server-1.22.8-dev/include/gstreamer-1.0/gst/rtsp-server/rtsp-media-factory.h:21:10: fatal error: gst/rtsp/gstrtspurl.h: No such file or directory
-+   21 | #include <gst/rtsp/gstrtspurl.h>
-+
-+  Hence, this is not necessarily an upstream issue, but could be something
-+  wrong with how our gst_all_1 depend on each other.
-+
-+  */
-+  CFLAGS = "-I${gst_all_1.gst-plugins-base.dev}/include/gstreamer-1.0";
-+
-   preConfigure = ''
-     patchShebangs ./build-aux/meson/postinstall.py
-   '';
-```
-It is a bit cleaner - less lines changed, and the comment is important IMO.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285495
+base-commit: b7b83160f94316e9b28583b8f8bda443fe3f2e12

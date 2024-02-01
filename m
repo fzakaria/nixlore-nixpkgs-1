@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: enable `cet` only on `x86_64` (skip `x86_32`)
-Date: Thu, 01 Feb 2024 23:19:41 +0000
-Message-ID: <285514.merged.1706829581@nixpkgs.nixlore.dev>
-In-Reply-To: <285514@nixpkgs.nixlore.dev>
-References: <285514@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-network-displays:_0.90.5_=E2=86=92_0.92.1?=
+Date: Thu, 01 Feb 2024 23:46:39 +0000
+Message-ID: <285395.c1922500572@nixpkgs.nixlore.dev>
+In-Reply-To: <285395@nixpkgs.nixlore.dev>
+References: <285395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285514
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285395#issuecomment-1922500572
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d4b73625ba28c3f58be305eb89734c1181c3931e.
+> Unless you feel strongly I would like to sort the imports/variables.
+
+What is the reasonning behind how you sorted them? I really like small diffs TBH.

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcint: 6.1.1 -> 6.1.2
-Date: Thu, 01 Feb 2024 08:32:01 +0000
-Message-ID: <285499.patch.7b9f43a5c9a7@nixpkgs.nixlore.dev>
-In-Reply-To: <285499@nixpkgs.nixlore.dev>
-References: <285499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 7.2.0 -> 7.3.1
+Date: Thu, 01 Feb 2024 08:38:39 +0000
+Message-ID: <285485.merged.1706776719@nixpkgs.nixlore.dev>
+In-Reply-To: <285485@nixpkgs.nixlore.dev>
+References: <285485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285499/commits/7b9f43a5c9a7420f575fba7173792a4e1587b417
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285485
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libcint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libcint/default.nix b/pkgs/development/libraries/libcint/default.nix
-index 439cd74bca63..caa7e51336a4 100644
---- a/pkgs/development/libraries/libcint/default.nix
-+++ b/pkgs/development/libraries/libcint/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libcint";
--  version = "6.1.1";
-+  version = "6.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "sunqm";
-     repo = "libcint";
-     rev = "v${version}";
--    hash = "sha256-wV3y+NobV6J+J6I2z3dJdCvTwvfgMspMtAGNpbwfsYk=";
-+    hash = "sha256-URJcC0ib87ejrTCglCjhC2tQHNc5TRvo4CQ52N58n+4=";
-   };
- 
-   postPatch = ''
+Merged into master as 3cab4257a3165f6fe7a075bd86f6175ac69269f6.

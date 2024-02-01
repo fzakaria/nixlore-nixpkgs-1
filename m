@@ -1,15 +1,27 @@
-From: "cwp" <cwp@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
-Date: Thu, 01 Feb 2024 16:38:48 +0000
-Message-ID: <275701.c1921739891@nixpkgs.nixlore.dev>
-In-Reply-To: <275701@nixpkgs.nixlore.dev>
-References: <275701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 14.0.0 -> 15.0.0
+Date: Thu, 01 Feb 2024 16:41:29 +0000
+Message-ID: <275871.rc1474769709@nixpkgs.nixlore.dev>
+In-Reply-To: <275871.rc1474405751@nixpkgs.nixlore.dev>
+References: <275871@nixpkgs.nixlore.dev> <275871.rc1474405751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1921739891
-X-GitHub-Login: cwp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871#discussion_r1474769709
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Yes, you're right. All the tests pass, but somehow we're missing this case.
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -1,93 +1,81 @@
+> [...]
+> -      --replace "require('glob').sync" "require('glob').globSync"
+> +  methods_black = builtins.filter (m: builtins.elem m fontFormats) methods.black;
+> +  methods_color = builtins.filter (m: builtins.elem m fontFormats) methods.color;
+> +  saturations = lib.optional (methods_black != [ ]) "black" ++ lib.optional (methods_color != [ ]) "color";
+> +  maximumColorVersions = lib.optionals (buildMaximumColorFonts != false) (
+> +    lib.optional (builtins.elem "glyf_colr_0" fontFormats) "0"
+> +    ++ lib.optional (builtins.elem "glyf_colr_1" fontFormats) "1"
+> +  );
+
+Done

@@ -1,17 +1,20 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ffmpeg: enable vulkan in small variant
-Date: Thu, 01 Feb 2024 00:49:02 +0000
-Message-ID: <281753.r1855157761@nixpkgs.nixlore.dev>
-In-Reply-To: <281753@nixpkgs.nixlore.dev>
-References: <281753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg: general option improvements
+Date: Thu, 01 Feb 2024 08:15:07 +0000
+Message-ID: <281605.rc1473974255@nixpkgs.nixlore.dev>
+In-Reply-To: <281605.rc1460476686@nixpkgs.nixlore.dev>
+References: <281605@nixpkgs.nixlore.dev> <281605.rc1460476686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281753#pullrequestreview-1855157761
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281605#discussion_r1473974255
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> @@ -703,8 +708,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      license = with licenses; [ lgpl21Plus ]
 
-Reviewed-by: arthsmn <arthsmn@users.noreply.github.com>
+Forgot to add a back link: https://github.com/NixOS/nixpkgs/issues/283706

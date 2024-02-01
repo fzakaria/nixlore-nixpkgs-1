@@ -1,26 +1,15 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pcscd: Add extraArgs option
-Date: Thu, 01 Feb 2024 08:25:41 +0000
-Message-ID: <274662.c1920757432@nixpkgs.nixlore.dev>
-In-Reply-To: <274662@nixpkgs.nixlore.dev>
-References: <274662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phosh: 0.35.0 -> 0.36.0
+Date: Thu, 01 Feb 2024 11:39:14 +0000
+Message-ID: <275037.c1921129978@nixpkgs.nixlore.dev>
+In-Reply-To: <275037@nixpkgs.nixlore.dev>
+References: <275037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274662#issuecomment-1920757432
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275037#issuecomment-1921129978
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that #272529 and #281421 are merged and built, I rebased this PR and included the various suggestions. It works great on my system, e.g. with
-
-```
-services.pcscd = {
-    enable = true;
-    extraArgs = [
-      "-d"
-    ];
-}
-```
-
-@SuperSandro2000 feel free to review / merge.
+@tomfitzhenry - it looks like Phosh changed their release tarballs URL, which would break auto-update of phoc. I have made the change for that in #285487.

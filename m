@@ -1,15 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cobang
-Date: Thu, 01 Feb 2024 12:22:05 +0000
-Message-ID: <285482.c1921204482@nixpkgs.nixlore.dev>
-In-Reply-To: <285482@nixpkgs.nixlore.dev>
-References: <285482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmilter: 8.17.2 -> 8.18.1
+Date: Thu, 01 Feb 2024 12:23:42 +0000
+Message-ID: <285428.r1856360730@nixpkgs.nixlore.dev>
+In-Reply-To: <285428@nixpkgs.nixlore.dev>
+References: <285428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285482#issuecomment-1921204482
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285428#pullrequestreview-1856360730
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that `cobang` builds and launches successfully after the fix to `kiss-headers` is applied.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

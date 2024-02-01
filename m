@@ -1,23 +1,26 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.38-27 -> 2.38-44 and patch for glibc possible memory corruption in qsort()
-Date: Wed, 31 Jan 2024 23:44:17 +0000
-Message-ID: <285050.c1920188124@nixpkgs.nixlore.dev>
-In-Reply-To: <285050@nixpkgs.nixlore.dev>
-References: <285050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jaxlib-bin: use correct cuda releases
+Date: Thu, 01 Feb 2024 00:09:52 +0000
+Message-ID: <285037.rc1473639533@nixpkgs.nixlore.dev>
+In-Reply-To: <285037.rc1471756169@nixpkgs.nixlore.dev>
+References: <285037@nixpkgs.nixlore.dev> <285037.rc1471756169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285050#issuecomment-1920188124
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285037#discussion_r1473639533
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not surprised given that glibc doesn't seem to consider this a security issue given what I read in https://www.qualys.com/2024/01/30/qsort.txt: [...]
+> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+> @@ -146,15 +162,18 @@ buildPythonPackage {
+>    inherit version;
+>    format = "wheel";
+>  
+> -  disabled = !(pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11" || pythonVersion == "3.12");
+> +  # Note that the prebuilt jaxlib binary requires specific version of CUDA to
+> +  # work. The cuda12 jaxlib binaries only works with CUDA 12.2, and cuda11
+> +  # jaxlib binaries only works with CUDA 11.8.
+> +  disabled = !((cudaVersion == "11.8" && (pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11")) || (cudaVersion == "12.2" && (pythonVersion == "3.9" || pythonVersion == "3.10" || pythonVersion == "3.11" || pythonVersion == "3.12")));
 
-Yeah but at the same time the timeline in the Qualys advisory mention "We backported commit b9390ba to all current and past stable versions of the glibc" so I'm a bit confused.
-
-The patch seems low risk enough to be included but if someone has a concern about it I can drop it from this PR and we can discuss about it in another PR.
-
-> That said @LeSuisse would you mind rebasing against staging-next? This is a vulnerability that is OK to fast-track I think.
-
-Done, thanks.
+I am currently using the `broken` approach, should I change it back?

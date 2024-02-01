@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.55 -> 1.11.57
-Date: Thu, 01 Feb 2024 16:11:34 +0000
-Message-ID: <285548.c1921683393@nixpkgs.nixlore.dev>
-In-Reply-To: <285548@nixpkgs.nixlore.dev>
-References: <285548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
+Date: Thu, 01 Feb 2024 16:18:19 +0000
+Message-ID: <285295.c1921696667@nixpkgs.nixlore.dev>
+In-Reply-To: <285295@nixpkgs.nixlore.dev>
+References: <285295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285548#issuecomment-1921683393
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#issuecomment-1921696667
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285569
+Check the top post, I built it on all relevant platforms already.

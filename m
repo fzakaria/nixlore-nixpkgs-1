@@ -1,15 +1,36 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.tensordict: 0.2.1 -> 0.3.0, python311Packages.torchrl: 0.2.1 -> 0.3.0
-Date: Thu, 01 Feb 2024 15:28:26 +0000
-Message-ID: <285297.merged.1706801306@nixpkgs.nixlore.dev>
-In-Reply-To: <285297@nixpkgs.nixlore.dev>
-References: <285297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] folly: 2023.02.27.00 -> 2024.01.22.00, bump rest of ecosystem to 2024.01.22.00
+Date: Thu, 01 Feb 2024 15:30:50 +0000
+Message-ID: <285345.c1921597585@nixpkgs.nixlore.dev>
+In-Reply-To: <285345@nixpkgs.nixlore.dev>
+References: <285345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285297
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285345#issuecomment-1921597585
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e84c28d971d507a5d68d7ae96d7451c07ba0ea2.
+Result of `nixpkgs-review` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages failed to build:
+
+- buck
+- python311Packages.pywatchman
+- python311Packages.pywatchman.dist
+- python312Packages.pywatchman
+- python312Packages.pywatchman.dist
+- rs-git-fsmonitor
+- watchman
+
+  8 packages built:
+
+- edencommon
+- fb303
+- fbthrift
+- fizz
+- folly
+- folly.dev
+- mvfst
+- wangle

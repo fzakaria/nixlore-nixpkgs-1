@@ -1,15 +1,17 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add GPG key fingerprint for user `kevincox`
-Date: Thu, 01 Feb 2024 13:35:30 +0000
-Message-ID: <285396.c1921340640@nixpkgs.nixlore.dev>
-In-Reply-To: <285396@nixpkgs.nixlore.dev>
-References: <285396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zram-generator: 1.1.2 -> 1.1.2
+Date: Thu, 01 Feb 2024 13:35:59 +0000
+Message-ID: <285546.r1856508895@nixpkgs.nixlore.dev>
+In-Reply-To: <285546@nixpkgs.nixlore.dev>
+References: <285546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285396#issuecomment-1921340640
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285546#pullrequestreview-1856508895
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every other `keys =` in the file is the last attribute. I think it is best to match the convention.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

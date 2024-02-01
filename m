@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] salt: 3006.5 -> 3006.6
-Date: Thu, 01 Feb 2024 03:17:40 +0000
-Message-ID: <285403.patch.a8770b6ef13b@nixpkgs.nixlore.dev>
-In-Reply-To: <285403@nixpkgs.nixlore.dev>
-References: <285403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/systemd-boot: Add support for an XBOOTLDR partition
+Date: Thu, 01 Feb 2024 03:35:27 +0000
+Message-ID: <285401.c1920442621@nixpkgs.nixlore.dev>
+In-Reply-To: <285401@nixpkgs.nixlore.dev>
+References: <285401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285403/commits/a8770b6ef13ba13ed36710d26925dea1e788529f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285401#issuecomment-1920442621
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/salt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/salt/default.nix b/pkgs/tools/admin/salt/default.nix
-index 2c2d9f840180..a08e4c5a812a 100644
---- a/pkgs/tools/admin/salt/default.nix
-+++ b/pkgs/tools/admin/salt/default.nix
-@@ -11,12 +11,12 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "salt";
--  version = "3006.5";
-+  version = "3006.6";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-b5aH8lQt3ICEsXy0fwpMr9SJQBI7o+1XMfaqgf5/lz4=";
-+    hash = "sha256-X6tojYa3Dh6ExRtMqlZfNnGVBQaBPDcp1EQIzC9a+8M=";
-   };
- 
-   patches = [
+@nikstur @RaitoBezarius ideally qemu-vm should provide an option to override the `systemImage`. However, I avoided making any changes and indirectly used `useBootLoader=false` option as a workaround.

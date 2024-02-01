@@ -1,76 +1,103 @@
 From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.essentials: init at 0.1.5
-Date: Thu, 01 Feb 2024 15:13:46 +0000
-Message-ID: <285561.patch.352a41f7ce01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.essentials-openapi: init at 1.0.9
+Date: Thu, 01 Feb 2024 15:13:47 +0000
+Message-ID: <285561.patch.7782d26fb9aa@nixpkgs.nixlore.dev>
 In-Reply-To: <285561@nixpkgs.nixlore.dev>
 References: <285561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561/commits/352a41f7ce0146a3aeac8bc71dba96a32e35ff62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561/commits/7782d26fb9aad17c5413146316b0a8503a865f5a
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/essentials/default.nix     | 38 +++++++++++++++++++
+ .../essentials-openapi/default.nix            | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/essentials/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/essentials-openapi/default.nix
 
-diff --git a/pkgs/development/python-modules/essentials/default.nix b/pkgs/development/python-modules/essentials/default.nix
+diff --git a/pkgs/development/python-modules/essentials-openapi/default.nix b/pkgs/development/python-modules/essentials-openapi/default.nix
 new file mode 100644
-index 000000000000..69a494a0eb5d
+index 000000000000..52824049c6c1
 --- /dev/null
-+++ b/pkgs/development/python-modules/essentials/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/essentials-openapi/default.nix
+@@ -0,0 +1,65 @@
 +{
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  lib,
++  click,
++  essentials,
++  flask,
++  hatchling,
++  httpx,
++  jinja2,
++  markupsafe,
++  pydantic,
 +  pytestCheckHook,
 +  pythonImportsCheckHook,
-+  lib,
++  pyyaml,
++  rich,
++  setuptools
 +}:
 +buildPythonPackage rec {
-+  pname = "essentials";
-+  version = "1.1.5";
++  pname = "essentials-openapi";
++  version = "1.0.7";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "Neoteroi";
-+    repo = "essentials";
++    repo = "essentials-openapi";
 +    rev = "v${version}";
-+    hash = "sha256-WMHjBVkeSoQ4Naj1U7Bg9j2hcoErH1dx00BPKiom9T4=";
++    hash = "sha256-j0vEMNXZ9TrcFx8iIyTFQIwF49LEincLmnAt+qodYmA=";
 +  };
 +
-+  nativeBuildInputs = [ setuptools ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  nativeBuildInputs = [
++    hatchling
 +  ];
 +
++  nativeCheckInputs = [
++    flask
++    httpx
++    pydantic
++    pytestCheckHook
++    rich
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    pyyaml
++    essentials
++    markupsafe
++  ];
++
++  passthru.optional-dependencies = {
++    full = [ click jinja2 rich httpx ];
++  };
++
 +  pythonImportsCheck = [
-+    "essentials"
++    "openapidocs"
 +  ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/Neoteroi/essentials";
-+    description = "General purpose classes and functions";
-+    changelog = "https://github.com/Neoteroi/essentials/releases/v${version}";
++    homepage = "https://github.com/Neoteroi/essentials-openapi";
++    description = "Functions to handle OpenAPI Documentation";
++    changelog = "https://github.com/Neoteroi/essentials-openapi/releases/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [aldoborrero zimbatm];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c483e790da8..763de818712c 100644
+index 763de818712c..474b7f2b1de6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3745,6 +3745,8 @@ self: super: with self; {
+@@ -3747,6 +3747,8 @@ self: super: with self; {
  
-   escapism = callPackage ../development/python-modules/escapism { };
+   essentials = callPackage ../development/python-modules/essentials { };
  
-+  essentials = callPackage ../development/python-modules/essentials { };
++  essentials-openapi = callPackage ../development/python-modules/essentials-openapi { };
 +
    etcd = callPackage ../development/python-modules/etcd { };
  

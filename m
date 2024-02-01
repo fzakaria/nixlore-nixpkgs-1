@@ -1,31 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages: use getDev for mpi
-Date: Thu, 01 Feb 2024 10:42:41 +0000
-Message-ID: <285522.patch.4a12877882e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python3Packages.gpaw: use getDev for mpi
+Date: Thu, 01 Feb 2024 10:42:42 +0000
+Message-ID: <285522.patch.3600fc8d4715@nixpkgs.nixlore.dev>
 In-Reply-To: <285522@nixpkgs.nixlore.dev>
 References: <285522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285522/commits/4a12877882e4e6de227ca5af617502ef4ae01cfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285522/commits/3600fc8d47151ff6a66438529ffedbd2c4cfddab
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h5py/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/gpaw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h5py/default.nix b/pkgs/development/python-modules/h5py/default.nix
-index fc30a7536a33..a11578f832ba 100644
---- a/pkgs/development/python-modules/h5py/default.nix
-+++ b/pkgs/development/python-modules/h5py/default.nix
-@@ -47,7 +47,7 @@ in buildPythonPackage rec {
-     ${lib.optionalString mpiSupport "export OMPI_MCA_rmaps_base_oversubscribe=yes"}
-   '';
+diff --git a/pkgs/development/python-modules/gpaw/default.nix b/pkgs/development/python-modules/gpaw/default.nix
+index be43eb55857d..37b12c6f5ed4 100644
+--- a/pkgs/development/python-modules/gpaw/default.nix
++++ b/pkgs/development/python-modules/gpaw/default.nix
+@@ -29,8 +29,8 @@ let
+     text = ''
+       # Compiler
+       compiler = 'gcc'
+-      mpicompiler = '${mpi}/bin/mpicc'
+-      mpilinker = '${mpi}/bin/mpicc'
++      mpicompiler = '${lib.getDev mpi}/bin/mpicc'
++      mpilinker = '${lib.getDev mpi}/bin/mpicc'
  
--  preBuild = lib.optionalString mpiSupport "export CC=${mpi}/bin/mpicc";
-+  preBuild = lib.optionalString mpiSupport "export CC=${lib.getDev mpi}/bin/mpicc";
- 
-   nativeBuildInputs = [
-     cython
+       # BLAS
+       libraries += ['blas']

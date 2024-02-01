@@ -1,19 +1,27 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "hugosenari" <hugosenari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tuxedo-rs: 0.2.3 -> 0.3.0
-Date: Wed, 31 Jan 2024 00:10:09 +0000
-Message-ID: <268559.c1918126295@nixpkgs.nixlore.dev>
-In-Reply-To: <268559@nixpkgs.nixlore.dev>
-References: <268559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Build Nim packages with lockfiles, remove nimPackages
+Date: Thu, 01 Feb 2024 21:11:22 +0000
+Message-ID: <268685.rc1475154247@nixpkgs.nixlore.dev>
+In-Reply-To: <268685.patch.6a94e3c59961@nixpkgs.nixlore.dev>
+References: <268685@nixpkgs.nixlore.dev> <268685.patch.6a94e3c59961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268559#issuecomment-1918126295
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268685#discussion_r1475154247
+X-GitHub-Login: hugosenari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'd prefer to stick to whatever formatting tool is recommended here
-> 
-> As of now there is NO officially recommended formatter. The closest thing is the (not yet passed) [RFC 166](https://github.com/NixOS/rfcs/pull/166). Please, note, however, that even if they do use nixmft, they use a special branch with a format that deviates (significantly) from the current nixfmt default.
+> diff --git a/doc/languages-frameworks/nim.section.md b/doc/languages-frameworks/nim.section.md
+> @@ -1,74 +1,38 @@
+> [...]
+>  The following example shows a Nim program that depends only on Nim libraries:
+> -
+>  ```nix
+> -{ lib, nimPackages, fetchFromGitHub }:
+> +{ lib, buildNimPackage, fetchFromGitHub }:
+>  
+> -nimPackages.buildNimPackage (finalAttrs: {
+> +buildNimPackage { } (finalAttrs: {
 
-Alright. I've reverted the formatting for now.
+Is too late to say that this may not be correct?

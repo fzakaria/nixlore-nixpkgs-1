@@ -1,43 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.dvc: 3.43.0 -> 3.43.1
-Date: Thu, 01 Feb 2024 09:58:27 +0000
-Message-ID: <285515.patch.a9ed996c2702@nixpkgs.nixlore.dev>
-In-Reply-To: <285515@nixpkgs.nixlore.dev>
-References: <285515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict-ng: 23.09.10 -> 24.01.22
+Date: Thu, 01 Feb 2024 09:59:09 +0000
+Message-ID: <285500.merged.1706781549@nixpkgs.nixlore.dev>
+In-Reply-To: <285500@nixpkgs.nixlore.dev>
+References: <285500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285515/commits/a9ed996c2702a80d0923c748790994ad4a8f4fbb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285500
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/iterative/dvc/compare/refs/tags/3.43.0...3.43.1
-
-Changelog: https://github.com/iterative/dvc/releases/tag/3.43.1
----
- pkgs/development/python-modules/dvc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/dvc/default.nix b/pkgs/development/python-modules/dvc/default.nix
-index ae5f1386d80f..b4cad5f2b206 100644
---- a/pkgs/development/python-modules/dvc/default.nix
-+++ b/pkgs/development/python-modules/dvc/default.nix
-@@ -58,7 +58,7 @@
- 
- buildPythonPackage rec {
-   pname = "dvc";
--  version = "3.43.0";
-+  version = "3.43.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -67,7 +67,7 @@ buildPythonPackage rec {
-     owner = "iterative";
-     repo = "dvc";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Be68we8JP+XCv+aUrm/JIbeA5wXL+QSu7IpFxWWHsbA=";
-+    hash = "sha256-i9hIsn5rybDaWSzAFKazwB5wgpL0DAyUrqnxqCGLiR0=";
-   };
- 
-   pythonRelaxDeps = [
+Merged into master as 30d646c24b383144f29c87b704e2600edd85d847.

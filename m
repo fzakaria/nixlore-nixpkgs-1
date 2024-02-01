@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] windows.mingw_w64: 10.0.0 -> 11.0.1
-Date: Mon, 29 Jan 2024 13:15:02 +0000
-Message-ID: <279039.merged.1706534102@nixpkgs.nixlore.dev>
-In-Reply-To: <279039@nixpkgs.nixlore.dev>
-References: <279039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.PortMidi: more generic fix for ALSA plugin load path issue
+Date: Thu, 01 Feb 2024 00:08:10 +0000
+Message-ID: <279041.c1920224650@nixpkgs.nixlore.dev>
+In-Reply-To: <279041@nixpkgs.nixlore.dev>
+References: <279041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279039
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279041#issuecomment-1920224650
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5a8242f936ba406eb2900cff4732987b1c12b18.
+I merged #277180, now I am confused why the diff for this PR does not get updated. Is this just GitHub being slow? Did your commits differ subtly?

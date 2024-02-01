@@ -1,17 +1,19 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-23.11] Seafile 10
-Date: Thu, 01 Feb 2024 20:45:35 +0000
-Message-ID: <285305.c1922214288@nixpkgs.nixlore.dev>
-In-Reply-To: <285305@nixpkgs.nixlore.dev>
-References: <285305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerc: 0.16.0 -> 0.17.0
+Date: Thu, 01 Feb 2024 20:50:40 +0000
+Message-ID: <285432.c1922221233@nixpkgs.nixlore.dev>
+In-Reply-To: <285432@nixpkgs.nixlore.dev>
+References: <285432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285305#issuecomment-1922214288
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285432#issuecomment-1922221233
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> backport tag was added before 23.11 was finalized, and and major bumps are generally not backported. Reply if you think this should still be backported
+Result of `nixpkgs-review pr 285432` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Since seafile-server is currently broken on 23.11 without this, I think this warrants a backport. Specifically, this would fix #272025.
+  1 package built:
+
+- aerc

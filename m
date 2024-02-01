@@ -1,27 +1,33 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell-modules: remove version checks for unsupported GHC
-Date: Thu, 01 Feb 2024 21:27:12 +0000
-Message-ID: <284477.rc1475173126@nixpkgs.nixlore.dev>
-In-Reply-To: <284477.rc1474763346@nixpkgs.nixlore.dev>
-References: <284477@nixpkgs.nixlore.dev> <284477.rc1474763346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib.types.unique: Check inner type deeply
+Date: Thu, 01 Feb 2024 22:41:27 +0000
+Message-ID: <284512.rc1475255437@nixpkgs.nixlore.dev>
+In-Reply-To: <284512.patch.bd285d2c11a4@nixpkgs.nixlore.dev>
+References: <284512@nixpkgs.nixlore.dev> <284512.patch.bd285d2c11a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284477#discussion_r1475173126
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284512#discussion_r1475255437
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -433,24 +427,21 @@ stdenv.mkDerivation ({
-> [...]
-> +    configureFlags+=" --extra-include-dirs=$p/include"
-> +  fi
-> +  if [ -d "$p/lib" ]; then
-> +    configureFlags+=" --extra-lib-dirs=$p/lib"
-> +  fi
-> +if [[ -d "$p/Library/Frameworks" ]]; then
-> +  configureFlags+=" --extra-framework-dirs=$p/Library/Frameworks"
-> +fi
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -629,7 +629,7 @@ rec {
+>      unique = { message }: type: mkOptionType rec {
+>        name = "unique";
+>        inherit (type) description descriptionClass check;
+> -      merge = mergeUniqueOption { inherit message; };
+> +      merge = mergeUniqueOption { inherit message; inherit (type) merge; };
 
-I assume that happened because of the common whitespace prefix elimination and you likely indented the last part which you added to this string too little. If you indent this complete string uniformly this should work.
+This feels like a small layer violation to me, `lib/options.nix` should only _provide` merge functions, not make use of them.
+
+Instead we could do this:
+```suggestion
+      merge =
+        if length defs == 1 then
+          # Makes sure that nested values are also type-checked
+          type.merge loc defs
+        else
+          throw "The option `${showOption loc}' is defined multiple times while it's expected to be unique.\n${message}\nDefinition values:${showDefs defs}\n${prioritySuggestion}";
+```

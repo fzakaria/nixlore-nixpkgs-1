@@ -1,57 +1,51 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/strongswan-swanctl: add includes option for secrets
-Date: Thu, 01 Feb 2024 18:05:38 +0000
-Message-ID: <285590.patch.e67966c39d1e@nixpkgs.nixlore.dev>
-In-Reply-To: <285590@nixpkgs.nixlore.dev>
-References: <285590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongoose: 3.3.1 -> 3.3.2
+Date: Thu, 01 Feb 2024 18:08:51 +0000
+Message-ID: <285591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285590/commits/e67966c39d1ef3023a256ad965ed733f29434b88
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285591
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3f06727985162348e09baab2b076f5c1f759d12)
----
- .../networking/strongswan-swanctl/module.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-index bfea89969728..f64fb2fceb40 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/module.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-@@ -5,6 +5,9 @@ with (import ./param-lib.nix lib);
- 
- let
-   cfg = config.services.strongswan-swanctl;
-+  configFile = pkgs.writeText "swanctl.conf"
-+      ( (paramsToConf cfg.swanctl swanctlParams)
-+      + (concatMapStrings (i: "\ninclude ${i}") cfg.includes));
-   swanctlParams = import ./swanctl-params.nix lib;
- in  {
-   options.services.strongswan-swanctl = {
-@@ -28,6 +31,13 @@ in  {
-     };
- 
-     swanctl = paramsToOptions swanctlParams;
-+    includes = mkOption {
-+      type = types.listOf types.path;
-+      default = [];
-+      description = ''
-+        Extra configuration files to include in the swanctl configuration. This can be used to provide secret values from outside the nix store.
-+      '';
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -38,8 +48,7 @@ in  {
-       }
-     ];
- 
--    environment.etc."swanctl/swanctl.conf".text =
--      paramsToConf cfg.swanctl swanctlParams;
-+    environment.etc."swanctl/swanctl.conf".source = configFile;
- 
-     # The swanctl command complains when the following directories don't exist:
-     # See: https://wiki.strongswan.org/projects/strongswan/wiki/Swanctldirectory
+https://github.com/DrTimothyAldenDavis/SuiteSparse/releases/tag/v7.6.0
+
+*SuiteSparse 7 [when](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=suitesparse)??*
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285591
+base-commit: 9312d7840b1ad1cd3e0bb49f7ae38be69b505659

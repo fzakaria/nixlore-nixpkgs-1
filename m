@@ -1,15 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.7.2-zen1 -> 6.7.3-zen1 ; linuxKernel.kernels.linux_lqx: 6.7.2-lqx1 -> 6.7.2-lqx2
-Date: Thu, 01 Feb 2024 15:54:06 +0000
-Message-ID: <285540.merged.1706802846@nixpkgs.nixlore.dev>
-In-Reply-To: <285540@nixpkgs.nixlore.dev>
-References: <285540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity: 4.1.0 -> 4.1.1
+Date: Thu, 01 Feb 2024 15:57:30 +0000
+Message-ID: <285539.c1921650558@nixpkgs.nixlore.dev>
+In-Reply-To: <285539@nixpkgs.nixlore.dev>
+References: <285539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285540
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285539#issuecomment-1921650558
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d229be154b5cc4da3febba23e67ecdc6d6e1ada.
+Result of `nixpkgs-review pr 285539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- singularity
+- singularity-overriden-nixos
+- udocker
+- udocker.dist

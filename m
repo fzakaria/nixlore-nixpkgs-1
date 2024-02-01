@@ -1,20 +1,26 @@
-From: "0xDubdub" <0xDubdub@users.noreply.github.com>
+From: "thegreenpaper" <thegreenpaper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The UI of Spotify doesn't work (it shows a black screen)
-Date: Thu, 01 Feb 2024 21:44:01 +0000
-Message-ID: <285629.c1922299932@nixpkgs.nixlore.dev>
-In-Reply-To: <285629@nixpkgs.nixlore.dev>
-References: <285629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update version variable in bin.nix
+Date: Thu, 01 Feb 2024 22:00:46 +0000
+Message-ID: <285646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285629#issuecomment-1922299932
-X-GitHub-Login: 0xDubdub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285646
+X-GitHub-Login: thegreenpaper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a similar problem. Setting `NIXOS_OZONE_WL=1` restored the display, but ended up visually ruining the title bar in addition to being a blurry mess. 
+Update to the latest version of Osu!Laser
 
-Disabling fractional scaling fixed the blurriness, but it still felt like a bad workaround. 
-`spotify --enable-features=UseOzonePlatform --ozone-platform=wayland --disable-features=WaylandFractionalScaleV1`
+## Description of changes
 
-Ultimately just installing `xwayland` fixed the issue completely for me.
+[Changelog](https://osu.ppy.sh/home/changelog/lazer/2024.131.0)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285646
+base-commit: 97b17f32362e475016f942bbdfda4a4a72a8a652

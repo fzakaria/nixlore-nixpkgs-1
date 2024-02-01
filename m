@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
-Date: Thu, 01 Feb 2024 17:49:32 +0000
-Message-ID: <284804.rc1474872523@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 17:49:40 +0000
+Message-ID: <284804.rc1474872750@nixpkgs.nixlore.dev>
 In-Reply-To: <284804@nixpkgs.nixlore.dev>
 References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#discussion_r1474872523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#discussion_r1474872750
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/pa/paper-plane/rlottie.nix b/pkgs/by-name/pa/paper-plane/rlottie.nix
 > @@ -0,0 +1,33 @@
-> +{ lib
-> +, stdenv
+> [...]
 > +, fetchFromGitHub
 > +, fetchpatch
+> +, meson
+> +, ninja
+> +, pkg-config
+> +}:
+> +
+> +stdenv.mkDerivation rec {
 
 ```suggestion
+stdenv.mkDerivation {
 ```

@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.0 -> 4.1.1
-Date: Thu, 01 Feb 2024 15:57:30 +0000
-Message-ID: <285539.c1921650558@nixpkgs.nixlore.dev>
-In-Reply-To: <285539@nixpkgs.nixlore.dev>
-References: <285539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.21.4 -> 1.21.5
+Date: Thu, 01 Feb 2024 15:58:58 +0000
+Message-ID: <285538.c1921653431@nixpkgs.nixlore.dev>
+In-Reply-To: <285538@nixpkgs.nixlore.dev>
+References: <285538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285539#issuecomment-1921650558
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285538#issuecomment-1921653431
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- singularity
-- singularity-overriden-nixos
-- udocker
-- udocker.dist
+The patches seem worth to be backported. I'll take care of this one first though.

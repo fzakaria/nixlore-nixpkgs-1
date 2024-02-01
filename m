@@ -1,17 +1,22 @@
-From: "ralismark" <ralismark@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] deepfilternet: init at 0.5.6
-Date: Thu, 01 Feb 2024 04:47:09 +0000
-Message-ID: <276460.c1920505823@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 19:15:11 +0000
+Message-ID: <276460.c1922047710@nixpkgs.nixlore.dev>
 In-Reply-To: <276460@nixpkgs.nixlore.dev>
 References: <276460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276460#issuecomment-1920505823
-X-GitHub-Login: ralismark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276460#issuecomment-1922047710
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @felschr! Have rebased and it now shows up.
+Result of `nixpkgs-review pr 276460` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I've also renamed this to just `deepfilternet` so if/when the rest of the project gets packaged up there doesn't need to be a rename.
+  4 packages built:
+
+- deepfilternet
+- easyeffects
+- easyeffects.debug
+- gnomeExtensions.easyeffects-preset-selector

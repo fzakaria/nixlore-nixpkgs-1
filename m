@@ -1,34 +1,31 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.30 -> 1.34.32
-Date: Thu, 01 Feb 2024 11:27:09 +0000
-Message-ID: <285526.c1921105137@nixpkgs.nixlore.dev>
-In-Reply-To: <285526@nixpkgs.nixlore.dev>
-References: <285526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.publicsuffixlist: 0.10.0.20240127 -> 0.10.0.20240201
+Date: Thu, 01 Feb 2024 11:27:15 +0000
+Message-ID: <285525.c1921105306@nixpkgs.nixlore.dev>
+In-Reply-To: <285525@nixpkgs.nixlore.dev>
+References: <285525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285526#issuecomment-1921105137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285525#issuecomment-1921105306
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285526` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 285525` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built:
+  13 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+- parsedmarc (python311Packages.parsedmarc)
+- parsedmarc.dist (python311Packages.parsedmarc.dist)
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.checkdmarc
+- python311Packages.checkdmarc.dist
+- python311Packages.publicsuffixlist
+- python311Packages.publicsuffixlist.dist
+- python312Packages.publicsuffixlist
+- python312Packages.publicsuffixlist.dist
+- trustymail
+- trustymail.dist

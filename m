@@ -1,10 +1,12 @@
-From: "michojel" <michojel@users.noreply.github.com>
+From: =?utf-8?q?Michal_Min=C3=A1=C5=99?= <mm@michojel.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goldendict-ng: 23.09.10 -> 24.01.22
-Date: Thu, 01 Feb 2024 08:46:15 +0000
-Message-ID: <285500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goldendict-ng: 23.09.10 -> 24.01.22
+Date: Thu, 01 Feb 2024 08:46:16 +0000
+Message-ID: <285500.patch.b6eae0a8e08c@nixpkgs.nixlore.dev>
+In-Reply-To: <285500@nixpkgs.nixlore.dev>
+References: <285500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285500/commits/b6eae0a8e08cbd09dd93204cd2490b5e8feb87d6
 X-GitHub-Login: michojel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,48 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 and enabled running on wayland
 
-Without `qtwayland` in `buildInputs`, it fails on wayland like this:
-```sh
-$ GOLDENDICT_FORCE_WAYLAND=1 goldendict
-qt.qpa.plugin: Could not find the Qt platform plugin "wayland" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
-
-Available platform plugins are: vkkhrdisplay, vnc, offscreen, xcb, minimalegl, eglfs, linuxfb, minimal.
-
-Aborted (core dumped)
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Michal Minář <mm@michojel.cz>
 ---
+ pkgs/applications/misc/goldendict-ng/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285500
-base-commit: 3cab4257a3165f6fe7a075bd86f6175ac69269f6
+diff --git a/pkgs/applications/misc/goldendict-ng/default.nix b/pkgs/applications/misc/goldendict-ng/default.nix
+index fcae98b53078..5d86aece035d 100644
+--- a/pkgs/applications/misc/goldendict-ng/default.nix
++++ b/pkgs/applications/misc/goldendict-ng/default.nix
+@@ -31,13 +31,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "goldendict-ng";
+-  version = "23.09.10";
++  version = "24.01.22";
+ 
+   src = fetchFromGitHub {
+     owner = "xiaoyifang";
+     repo = "goldendict-ng";
+-    rev = "v${finalAttrs.version}-WhiteDew.54c8bd56";
+-    hash = "sha256-X9xqodCqHjppz1zIHLnb87NiDE4FWlXiQufhDu/rJq4=";
++    rev = "v${finalAttrs.version}-LoongYear.3dddb3be";
++    hash = "sha256-+OiZEkhNV06fZXPXv9zDzgJS5M3isHlcOXee3p/ejpw=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config cmake wrapQtAppsHook wrapGAppsHook ];
+@@ -49,6 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     qt5compat
+     qtmultimedia
+     qtspeech
++    qtwayland
+     libvorbis
+     tomlplusplus
+     fmt
+@@ -86,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "An advanced multi-dictionary lookup program";
+     platforms = platforms.linux;
+     mainProgram = "goldendict";
+-    maintainers = with maintainers; [ slbtty ];
++    maintainers = with maintainers; [ slbtty michojel ];
+     license = licenses.gpl3Plus;
+   };
+ })

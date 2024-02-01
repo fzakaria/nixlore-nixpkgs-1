@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules/security/wrappers: limit argv0 to 512 bytes
-Date: Thu, 01 Feb 2024 19:14:15 +0000
-Message-ID: <285587.c1922046201@nixpkgs.nixlore.dev>
-In-Reply-To: <285587@nixpkgs.nixlore.dev>
-References: <285587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: remove outdated override for ruby gems
+Date: Thu, 01 Feb 2024 19:15:20 +0000
+Message-ID: <285571.merged.1706814920@nixpkgs.nixlore.dev>
+In-Reply-To: <285571@nixpkgs.nixlore.dev>
+References: <285571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285587#issuecomment-1922046201
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the mitigation ♥️ and yes I agree it is less likely to break something than overriding argv[0].
+Merged into master as c64ff921bf698afe984f6c4772b68196e2ebd6dd.

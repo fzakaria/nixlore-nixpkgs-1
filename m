@@ -1,51 +1,65 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] suitesparse-graphblas: 7.4.4 -> 9.0.1
-Date: Thu, 01 Feb 2024 18:40:24 +0000
-Message-ID: <285599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] suitesparse-graphblas: 7.4.4 -> 9.0.1
+Date: Thu, 01 Feb 2024 18:40:25 +0000
+Message-ID: <285599.patch.10ca34822bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <285599@nixpkgs.nixlore.dev>
+References: <285599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285599/commits/10ca34822bf272a4ad64aadd147e6ea9597f6390
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/DrTimothyAldenDavis/GraphBLAS/releases/tag/v9.0.1
-
-I've also added myself as a maintainer, as the package is unmaintained.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../math/suitesparse-graphblas/default.nix        | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285599
-base-commit: fdb822877812d339a44b802c22fa63f8d4a8d596
+diff --git a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
+index 8a00d9ae521e..648e05376529 100644
+--- a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
++++ b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , cmake
+ , gnum4
+@@ -6,7 +7,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "suitesparse-graphblas";
+-  version = "7.4.4";
++  version = "9.0.1";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -14,7 +15,7 @@ stdenv.mkDerivation rec {
+     owner = "DrTimothyAldenDavis";
+     repo = "GraphBLAS";
+     rev = "v${version}";
+-    sha256 = "sha256-4NLYNapIiEXntXHrsyq63jIbuBJxR77X3VbLFbvtT9A=";
++    hash = "sha256-eNd6jlpW3KiRvOCKvNP5ttpgjPPXt2M2vLhk1Zn4gTE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,11 +23,15 @@ stdenv.mkDerivation rec {
+     gnum4
+   ];
+ 
++  preConfigure = ''
++    export HOME=$(mktemp -d)
++  '';
++
+   meta = with lib; {
+     description = "Graph algorithms in the language of linear algebra";
+-    homepage = "http://faculty.cse.tamu.edu/davis/GraphBLAS.html";
++    homepage = "https://people.engr.tamu.edu/davis/GraphBLAS.html";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [];
++    maintainers = with maintainers; [ wegank ];
+     platforms = with platforms; unix;
+   };
+ }

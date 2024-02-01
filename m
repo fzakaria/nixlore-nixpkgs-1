@@ -1,49 +1,70 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomo" <68489118+Tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.jackmacwindows.craftos-pc: init at 1.2.2
-Date: Thu, 01 Feb 2024 22:38:42 +0000
-Message-ID: <285654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.jackmacwindows.craftos-pc: init at 1.2.2
+Date: Thu, 01 Feb 2024 22:38:43 +0000
+Message-ID: <285654.patch.ee181285b1ed@nixpkgs.nixlore.dev>
+In-Reply-To: <285654@nixpkgs.nixlore.dev>
+References: <285654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285654/commits/ee181285b1ed88c52d08fbecd36b913987526fd8
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [VSCode extension for CraftOS-PC](https://www.craftos-pc.cc/docs/extension).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] (Not applicable) Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     | 34 +++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285654
-base-commit: 7b8f84994c4a2892688efa87a493b00b4ca48b56
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 11db90fa4050..5ff4a7338a1c 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -18,6 +18,7 @@
+ , clojure-lsp
+ , alejandra
+ , millet
++, craftos-pc
+ , shfmt
+ , typst-lsp
+ , typst-preview
+@@ -1991,6 +1992,39 @@ let
+         };
+       };
+ 
++      jackmacwindows.craftos-pc = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "craftos-pc";
++          publisher = "jackmacwindows";
++          version = "1.2.2";
++          sha256 = "sha256-A+MNroXv0t9Mw/gr0Fyov3cXyF/GGzwRLKrIxQ2tKCE=";
++        };
++        nativeBuildInputs = [ jq moreutils ];
++        postInstall = ''
++          cd "$out/$installPrefix"
++
++          jq -e '
++            .contributes.configuration.properties."craftos-pc.executablePath.linux".default =
++              "${lib.meta.getExe craftos-pc}" |
++            .contributes.configuration.properties."craftos-pc.executablePath.mac".default =
++              "${lib.meta.getExe craftos-pc}" |
++            .contributes.configuration.properties."craftos-pc.executablePath.windows".default =
++              "${lib.meta.getExe craftos-pc}"
++          ' \
++          < package.json \
++          | sponge package.json
++        '';
++        meta = {
++          changelog = "https://marketplace.visualstudio.com/items/jackmacwindows.craftos-pc/changelog";
++          description = "A Visual Studio Code extension for opening a CraftOS-PC window";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=jackmacwindows.craftos-pc";
++          homepage = "https://www.craftos-pc.cc/docs/extension";
++          license = lib.licenses.mit;
++          maintainers = with lib.maintainers; [ tomodachi94 ];
++          platforms = craftos-pc.meta.platforms;
++        };
++      };
++
+       james-yu.latex-workshop = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "latex-workshop";

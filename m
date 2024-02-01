@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.oelint-parser: 2.13.11 -> 3.0.2, bitbake-language-server: 0.0.7 -> 0.0.8
-Date: Thu, 01 Feb 2024 11:31:25 +0000
-Message-ID: <285043.merged.1706787085@nixpkgs.nixlore.dev>
-In-Reply-To: <285043@nixpkgs.nixlore.dev>
-References: <285043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: remove default systemd dependencies
+Date: Thu, 01 Feb 2024 11:32:35 +0000
+Message-ID: <284627.c1921117613@nixpkgs.nixlore.dev>
+In-Reply-To: <284627@nixpkgs.nixlore.dev>
+References: <284627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285043
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284627#issuecomment-1921117613
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f4574bd198c5b7b899d9e9a36f4ef3444266d0e.
+I also think that adapting `firewall.service` accordingly makes sense but could we make that a dedicated PR? Merging this PR now would allow us to resolve the dependency issue and to test the additional ordering dependency with `nftables.service` first.
+
+@ofborg test firewall-nftables nat.nftables.firewall nat.nftables.standalone

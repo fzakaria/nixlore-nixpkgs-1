@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] pkgs.formats: Add HOCON format generator
-Date: Thu, 01 Feb 2024 20:42:59 +0000
-Message-ID: <280322.rc1475125127@nixpkgs.nixlore.dev>
+Date: Thu, 01 Feb 2024 20:52:13 +0000
+Message-ID: <280322.rc1475132926@nixpkgs.nixlore.dev>
 In-Reply-To: <280322.rc1473466944@nixpkgs.nixlore.dev>
 References: <280322@nixpkgs.nixlore.dev> <280322.rc1473466944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280322#discussion_r1475125127
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280322#discussion_r1475132926
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +            HOCONValue::Int(n) => n.to_string(),
 > +            HOCONValue::Float(n) => format!("{:?}", n),
 
-The debug implementations for structs in `std` are unfortunately marked as unstable. The reason I'm using the debug for float specifically, is because the normal `Display` implementation for some reason drops `.0` for floats that are whole numbers. When parsed by HOCON, this would then change its type.
+According to https://github.com/lightbend/config/blob/main/HOCON.md, it seems to use the same numbers as JSON, including the fact that there's no distinction between floats and ints:
 
-I was playing with the idea of copying the implementation to pin it, but it seems to depend on a tree of abstractions that is not exposed, so it feels like it costs more than the reward. Even though it's marked as unstable, I think they are unlikely to change any time soon.
+> - values have possible types: string, number, object, array, boolean, null
+> - allowed number formats matches JSON; as in JSON, some possible floating-point values are not represented, such as NaN
+
+So it seems like it should be fine to ditch `HOCONValue::{Int,Float}` in favor of `HOCONValue::Number` and use `serde_json` to serialise its value.

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raspberrypiWirelessFirmware: fix typo
-Date: Thu, 01 Feb 2024 09:50:58 +0000
-Message-ID: <285224.merged.1706781058@nixpkgs.nixlore.dev>
-In-Reply-To: <285224@nixpkgs.nixlore.dev>
-References: <285224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] glibc: 2.38-27 -> 2.38-44
+Date: Thu, 01 Feb 2024 09:51:02 +0000
+Message-ID: <285329.merged.1706781062@nixpkgs.nixlore.dev>
+In-Reply-To: <285329@nixpkgs.nixlore.dev>
+References: <285329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285224
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285329
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aacf58468932d2bddc6e28585d6708c04f8563a5.
+Merged into staging-23.11 as 058b2580edb199262e2f289ac13961309c64048a.

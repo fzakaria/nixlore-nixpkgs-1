@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode-extensions.pkief.material-{icon-theme,product-icons}: bump versions
-Date: Wed, 31 Jan 2024 15:16:21 +0000
-Message-ID: <274852.c1919311673@nixpkgs.nixlore.dev>
-In-Reply-To: <274852@nixpkgs.nixlore.dev>
-References: <274852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Support spaces in substitute wrapper replacements
+Date: Thu, 01 Feb 2024 00:32:41 +0000
+Message-ID: <274719.c1920252010@nixpkgs.nixlore.dev>
+In-Reply-To: <274719@nixpkgs.nixlore.dev>
+References: <274719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274852#issuecomment-1919311673
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274719#issuecomment-1920252010
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Any chance of looking at this? There are some breaking changes in vscode that are addressed by these version updates.
+> changing that file caused llvm to rebuild
+
+AFAIK, a mass rebuild is not an issue, since it happens several times a week.

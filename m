@@ -1,15 +1,192 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos/strongswan-swanctl: add includes option for secrets
-Date: Thu, 01 Feb 2024 18:16:16 +0000
-Message-ID: <285590.merged.1706811376@nixpkgs.nixlore.dev>
-In-Reply-To: <285590@nixpkgs.nixlore.dev>
-References: <285590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yajl: unstable-2022-04-20 -> 2.1.0-unstable-2024-02-01
+Date: Thu, 01 Feb 2024 18:17:22 +0000
+Message-ID: <285585.c1921938013@nixpkgs.nixlore.dev>
+In-Reply-To: <285585@nixpkgs.nixlore.dev>
+References: <285585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285590
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285585#issuecomment-1921938013
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 9d2e45caa5919ac28081c9614c7cb4a5d2eccd04.
+Result of `nixpkgs-review pr 285585` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python312Packages.pysnow
+- python312Packages.pysnow.dist
+
+  4 packages failed to build:
+
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.pvr-iptvsimple
+- nixops_unstable
+- nixops_unstable.dist
+
+  162 packages built:
+
+- appvm
+- autotiling
+- autotiling.dist
+- buildah
+- buildah.man
+- collectd
+- cri-o
+- cri-o.man
+- crun
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- docker-machine-kvm2
+- flashfocus
+- flashfocus.dist
+- gnome.gnome-boxes
+- grive2
+- guestfs-tools
+- i3
+- i3-balance-workspace
+- i3-balance-workspace.dist
+- i3-layout-manager
+- i3-resurrect
+- i3-resurrect.dist
+- i3-rounded
+- i3-rounded.debug
+- i3-swallow
+- i3-swallow.dist
+- i3-wk-switch
+- i3.debug
+- i3a
+- i3a.dist
+- i3altlayout
+- i3altlayout.dist
+- i3status
+- io
+- jftui
+- kcat
+- kitti3
+- kitti3.dist
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-vdr-vnsi
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-rar
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-fishbmc
+- kodiPackages.visualization-goom
+- kodiPackages.visualization-matrix
+- kodiPackages.visualization-pictureit
+- kodiPackages.visualization-projectm
+- kodiPackages.visualization-shadertoy
+- kodiPackages.visualization-spectrum
+- kodiPackages.visualization-starburst
+- kodiPackages.visualization-waveform
+- krunvm
+- libguestfs
+- libguestfs-with-appliance
+- libmodsecurity
+- libmodsecurity.dev
+- librenms
+- libvirt
+- libvirt-glib
+- libvirt-glib.dev
+- libvirt-glib.devdoc
+- lua51Packages.lua-yajl
+- lua52Packages.lua-yajl
+- lua53Packages.lua-yajl
+- lua54Packages.lua-yajl
+- luajitPackages.lua-yajl
+- luastatus
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- mgmt
+- minikube
+- mpd
+- mpd-small
+- mpd-small.doc
+- mpd.doc
+- mpd.man
+- mudlet
+- multipass
+- newsraft
+- nwg-displays
+- nwg-displays.dist
+- nwg-panel
+- nwg-panel.dist
+- nwg-wrapper
+- nwg-wrapper.dist
+- ocamlPackages.ocaml_libvirt
+- out-of-tree
+- perl536Packages.SysVirt
+- perl536Packages.SysVirt.devdoc
+- perl538Packages.SysVirt
+- perl538Packages.SysVirt.devdoc
+- podman
+- podman.man
+- polybarFull
+- powerline (python311Packages.powerline)
+- powerline.dist (python311Packages.powerline.dist)
+- python311Packages.guestfs
+- python311Packages.guestfs.dist
+- python311Packages.i3ipc
+- python311Packages.i3ipc.dist
+- python311Packages.ijson
+- python311Packages.ijson.dist
+- python311Packages.libvirt
+- python311Packages.libvirt.dist
+- python311Packages.py3status
+- python311Packages.py3status.dist
+- python311Packages.pysnow
+- python311Packages.pysnow.dist
+- python312Packages.guestfs
+- python312Packages.guestfs.dist
+- python312Packages.ijson
+- python312Packages.ijson.dist
+- raiseorlaunch
+- raiseorlaunch.dist
+- rubyPackages.ruby-libvirt
+- rubyPackages_3_2.ruby-libvirt
+- rubyPackages_3_3.ruby-libvirt
+- samrewritten
+- sway-assign-cgroups
+- sway-contrib.inactive-windows-transparency
+- tengine
+- vagrant
+- virt-manager
+- virt-manager-qt
+- virt-manager.dist
+- virt-top
+- virt-viewer
+- xkb-switch-i3
+- yajl

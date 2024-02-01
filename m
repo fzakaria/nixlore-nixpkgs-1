@@ -1,63 +1,95 @@
 From: "Trent Small" <sixstring982@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.res: init at 5.0.1
-Date: Thu, 01 Feb 2024 22:36:12 +0000
-Message-ID: <285652.patch.706ecf9f4020@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.capnp: init at 3.6.0
+Date: Thu, 01 Feb 2024 22:36:13 +0000
+Message-ID: <285652.patch.16d31d346c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <285652@nixpkgs.nixlore.dev>
 References: <285652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652/commits/706ecf9f402050f77a04f484771d58c554f01c21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652/commits/16d31d346c8d54d1a7877bc39ae85ef3450f5763
 X-GitHub-Login: Sixstring982
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/res/default.nix | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/res/default.nix
+ .../ocaml-modules/capnp/default.nix           | 56 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/capnp/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/res/default.nix b/pkgs/development/ocaml-modules/res/default.nix
+diff --git a/pkgs/development/ocaml-modules/capnp/default.nix b/pkgs/development/ocaml-modules/capnp/default.nix
 new file mode 100644
-index 000000000000..779a3c3d8a5f
+index 000000000000..2d405dceaab1
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/res/default.nix
-@@ -0,0 +1,24 @@
-+{ lib , fetchurl , buildDunePackage }:
++++ b/pkgs/development/ocaml-modules/capnp/default.nix
+@@ -0,0 +1,56 @@
++{ lib
++, buildDunePackage
++, fetchFromGitHub
++, base_quickcheck ? null
++, capnproto
++, ocplib-endian
++, ounit2
++, res
++, result
++, stdint
++, stdio
++}:
 +
 +buildDunePackage rec {
-+  pname = "res";
-+  version = "5.0.1";
++  pname = "capnp";
++  version = "3.6.0";
 +
 +  minimalOCamlVersion = "4.08";
 +
-+  src = fetchurl {
-+    url = "https://github.com/mmottl/res/releases/download/${version}/res-${version}.tbz";
-+    hash = "sha256-rSrDMQBfnbWAr2LuajP3fveOtOwLyRbKPkaTKsnocQ4=";
++  src = fetchFromGitHub {
++    owner = "capnproto";
++    repo = "capnp-ocaml";
++    rev = "v${version}";
++    hash = "sha256-G4B1llsHnGcuGIarDB248QMaRBvS47IEQB5B93wY7nA=";
 +  };
++
++  nativeBuildInputs = [
++    capnproto
++  ];
++
++  buildInputs = [
++    stdio
++  ];
++
++  propagatedBuildInputs = [
++    ocplib-endian
++    res
++    result
++    stdint
++  ];
++
++  checkInputs = [
++    base_quickcheck
++    ounit2
++  ];
 +
 +  doCheck = true;
 +
 +  meta = {
-+    description = "Library for resizable, contiguous datastructures";
-+    homepage = "https://github.com/mmottl/res";
-+    changelog = "https://github.com/mmottl/res/blob/${version}/CHANGES.md";
-+    license = lib.licenses.lgpl2Plus;
++    description = "OCaml code generation plugin for the Cap'n Proto serialization framework";
++    homepage = "https://github.com/capnproto/capnp-ocaml";
++    changelog = "https://github.com/capnproto/capnp-ocaml/blob/${version}/CHANGES.md";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ sixstring982 ];
 +  };
 +}
-+
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 8f5004d66c96..0dfdbdfc8c0a 100644
+index 0dfdbdfc8c0a..5e59435d789b 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1608,6 +1608,8 @@ let
+@@ -156,6 +156,8 @@ let
+       then callPackage ../development/ocaml-modules/camomile { }
+       else callPackage ../development/ocaml-modules/camomile/0.8.5.nix { };
  
-     repr = callPackage ../development/ocaml-modules/repr { };
- 
-+    res = callPackage ../development/ocaml-modules/res { };
++    capnp = callPackage ../development/ocaml-modules/capnp { };
 +
-     resource-pooling = callPackage ../development/ocaml-modules/resource-pooling { };
+     caqti = callPackage ../development/ocaml-modules/caqti { };
  
-     resto = callPackage ../development/ocaml-modules/resto { };
+     caqti-async = callPackage ../development/ocaml-modules/caqti/async.nix { };

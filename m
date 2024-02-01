@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.types-docutils: 0.20.0.20240126 -> 0.20.0.20240201
-Date: Thu, 01 Feb 2024 14:26:48 +0000
-Message-ID: <285469.merged.1706797608@nixpkgs.nixlore.dev>
-In-Reply-To: <285469@nixpkgs.nixlore.dev>
-References: <285469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.celery: disable failing test
+Date: Thu, 01 Feb 2024 14:26:54 +0000
+Message-ID: <285554.closed.1706797614@nixpkgs.nixlore.dev>
+In-Reply-To: <285554@nixpkgs.nixlore.dev>
+References: <285554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285469
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285554
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 910b4859eb15246405cf543fbc906817388bd113.
+Closed without merging.

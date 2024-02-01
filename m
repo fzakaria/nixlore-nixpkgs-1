@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.1.13 -> 0.1.15
-Date: Thu, 01 Feb 2024 14:12:48 +0000
-Message-ID: <282358.r1856609542@nixpkgs.nixlore.dev>
-In-Reply-To: <282358@nixpkgs.nixlore.dev>
-References: <282358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mainPrograms for misc. PureScript tooling
+Date: Thu, 01 Feb 2024 14:15:17 +0000
+Message-ID: <282080.merged.1706796917@nixpkgs.nixlore.dev>
+In-Reply-To: <282080@nixpkgs.nixlore.dev>
+References: <282080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282358#pullrequestreview-1856609542
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282080
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as f0c4b00dbe702c6e31fa96e27c5f7733f47a02cd.

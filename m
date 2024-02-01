@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: 16.0.6 -> 17.0.6 on Linux
-Date: Thu, 01 Feb 2024 20:43:29 +0000
-Message-ID: <285333.c1922211606@nixpkgs.nixlore.dev>
-In-Reply-To: <285333@nixpkgs.nixlore.dev>
-References: <285333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] Seafile 10
+Date: Thu, 01 Feb 2024 20:45:35 +0000
+Message-ID: <285305.c1922214288@nixpkgs.nixlore.dev>
+In-Reply-To: <285305@nixpkgs.nixlore.dev>
+References: <285305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285333#issuecomment-1922211606
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285305#issuecomment-1922214288
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we have another Hydra eval?  I asked for the first one to be cancelled because I realised the PR wasn't based on a commit that had had an eval, so comparisons would be hard, but I've fixed that now.
+> backport tag was added before 23.11 was finalized, and and major bumps are generally not backported. Reply if you think this should still be backported
+
+Since seafile-server is currently broken on 23.11 without this, I think this warrants a backport. Specifically, this would fix #272025.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/armagetronad: Add module with NixOS tests
-Date: Sun, 28 Jan 2024 22:08:56 +0000
-Message-ID: <263765.c1913737550@nixpkgs.nixlore.dev>
-In-Reply-To: <263765@nixpkgs.nixlore.dev>
-References: <263765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayqt: init at 0.2.0
+Date: Thu, 01 Feb 2024 10:49:19 +0000
+Message-ID: <263965.c1921040568@nixpkgs.nixlore.dev>
+In-Reply-To: <263965@nixpkgs.nixlore.dev>
+References: <263965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263765#issuecomment-1913737550
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263965#issuecomment-1921040568
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3351
+LGTM, please resolve the conflicts

@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: consistently use nixpkgs-unstable and "nixpkgs repository"
-Date: Thu, 01 Feb 2024 15:52:32 +0000
-Message-ID: <284097.merged.1706802752@nixpkgs.nixlore.dev>
-In-Reply-To: <284097@nixpkgs.nixlore.dev>
-References: <284097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerospike: 4.2.0.4 -> 7.0.0.3
+Date: Thu, 01 Feb 2024 16:20:01 +0000
+Message-ID: <284340.r1856921058@nixpkgs.nixlore.dev>
+In-Reply-To: <284340@nixpkgs.nixlore.dev>
+References: <284340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284097
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284340#pullrequestreview-1856921058
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 625f2cefb633a42d104dc4bdd268d80369015ac9.
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

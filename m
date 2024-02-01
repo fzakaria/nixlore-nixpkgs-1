@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fzf-tab: unstable-2023-06-11 -> unstable-2024-02-01
-Date: Thu, 01 Feb 2024 13:59:35 +0000
-Message-ID: <285473.merged.1706795975@nixpkgs.nixlore.dev>
-In-Reply-To: <285473@nixpkgs.nixlore.dev>
-References: <285473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] matrix-synapse-unwrapped: 1.99.0 -> 1.100.0
+Date: Thu, 01 Feb 2024 13:59:54 +0000
+Message-ID: <285359.merged.1706795994@nixpkgs.nixlore.dev>
+In-Reply-To: <285359@nixpkgs.nixlore.dev>
+References: <285359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285473
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285359
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8689b4897aec5948cff24e16454871bc1de0467b.
+Merged into release-23.11 as eba94771200f7e45c2c79c20b5cf6ea3aff9f5e9.

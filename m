@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "me00001" <me00001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simplotask: 1.12.0 -> 1.12.1
-Date: Thu, 01 Feb 2024 07:47:58 +0000
-Message-ID: <285488.patch.f6f97795542b@nixpkgs.nixlore.dev>
-In-Reply-To: <285488@nixpkgs.nixlore.dev>
-References: <285488@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.librosa
+Date: Thu, 01 Feb 2024 07:50:27 +0000
+Message-ID: <285489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285488/commits/f6f97795542be43b257d8ec730554ef3f347d890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285489
+X-GitHub-Login: me00001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/simplotask/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/admin/simplotask/default.nix b/pkgs/tools/admin/simplotask/default.nix
-index f8a4e4462c16..dfceed6a3849 100644
---- a/pkgs/tools/admin/simplotask/default.nix
-+++ b/pkgs/tools/admin/simplotask/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "simplotask";
--  version = "1.12.0";
-+  version = "1.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "umputun";
-     repo = "spot";
-     rev = "v${version}";
--    hash = "sha256-bbn6RLkAAlQeHsaMmb34FFrhaYvouf8rSOJpGdYE7Y4=";
-+    hash = "sha256-jyAUovPIWIB4x5IEHyRY9iVmgtjR++0dew6B2dnGI8U=";
-   };
- 
-   vendorHash = null;
+Steps to reproduce the behavior:
+1. Be in nixos-unstable chanale
+2. Run `nix-shell -p pitivi`
+
+### Build log
+https://paste.dismail.de/?6f803707601bb2cc#Bydp9oVTiLHojVxPnxhDXT8buTg5RYMiMZdwvLWSyk3y
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@AkechiShiro @GuillaumeDesforges
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.73, NixOS, 24.05 (Uakari), 24.05pre572380.842d9d80cfd4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(suliman): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285489

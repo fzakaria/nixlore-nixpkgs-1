@@ -1,34 +1,32 @@
 From: "Nikita" <50599445+nasrally@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] Update nixos/modules/programs/xppen.nix
-Date: Thu, 01 Feb 2024 22:52:05 +0000
-Message-ID: <285660.patch.2610a703e618@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] Update pkgs/by-name/xp/xppen/package.nix
+Date: Thu, 01 Feb 2024 22:52:06 +0000
+Message-ID: <285660.patch.a292022ed106@nixpkgs.nixlore.dev>
 In-Reply-To: <285660@nixpkgs.nixlore.dev>
 References: <285660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660/commits/2610a703e6186d3b827e6b18eafd6edbc4ea9e3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660/commits/a292022ed106b6b385c894a553f515d501c5fdbd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: nuko <host@nuko.city>
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
- nixos/modules/programs/xppen.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/xp/xppen/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
-index 7f82e48db7d0..ba41242d0a01 100644
---- a/nixos/modules/programs/xppen.nix
-+++ b/nixos/modules/programs/xppen.nix
-@@ -13,9 +13,7 @@ in
-   config = mkIf cfg.enable {
-     hardware.uinput.enable = true;
+diff --git a/pkgs/by-name/xp/xppen/package.nix b/pkgs/by-name/xp/xppen/package.nix
+index 8fe61ccb44c3..0f3269501ef8 100644
+--- a/pkgs/by-name/xp/xppen/package.nix
++++ b/pkgs/by-name/xp/xppen/package.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation {
+     sed -i 's#/usr/lib/pentablet#/var/lib/pentablet#g' $out/bin/PenTablet
  
--    environment.systemPackages = [
--      cfg.package
--    ];
-+    environment.systemPackages = [ cfg.package ];
- 
-     services.udev.packages = [ cfg.package ];
+     substituteInPlace $out/share/applications/xppentablet.desktop \
+-      --replace "/usr/lib/pentablet/PenTablet.sh" "PenTablet" \
++      --replace-fail "/usr/lib/pentablet/PenTablet.sh" "PenTablet" \
+       --replace "/usr/share/icons/hicolor/256x256/apps/xppentablet.png" "xppentablet"
+   '';
  

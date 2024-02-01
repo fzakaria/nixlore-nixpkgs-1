@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.censys: 2.2.10 -> 2.2.11
-Date: Thu, 01 Feb 2024 18:26:22 +0000
-Message-ID: <285596.patch.f671926bfedc@nixpkgs.nixlore.dev>
-In-Reply-To: <285596@nixpkgs.nixlore.dev>
-References: <285596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] armcord: 3.2.5 -> 3.2.6
+Date: Thu, 01 Feb 2024 18:35:51 +0000
+Message-ID: <285597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285596/commits/f671926bfedc8ff25f2fab2fd1868ffd5c1290ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285597
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/censys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-23.11`, triggered by a label in #284669.
 
-diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
-index f4b1f97f8cfa..901f70dddd2e 100644
---- a/pkgs/development/python-modules/censys/default.nix
-+++ b/pkgs/development/python-modules/censys/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "censys";
--  version = "2.2.10";
-+  version = "2.2.11";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "censys";
-     repo = "censys-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rjLTEaHSBB6igffNGt4qJZeSyIn1Cc1ZGEGfEoMj7OQ=";
-+    hash = "sha256-/aB8rsyymNTXJLsf/IkA6o7M/mzyao10cl7kbxHEzGc=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285597
+base-commit: 9d2e45caa5919ac28081c9614c7cb4a5d2eccd04

@@ -1,15 +1,20 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wrapper: pass trusted argv[0] to the privileged executable
-Date: Thu, 01 Feb 2024 18:00:52 +0000
-Message-ID: <285588.c1921905694@nixpkgs.nixlore.dev>
-In-Reply-To: <285588@nixpkgs.nixlore.dev>
-References: <285588@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] nixos/strongswan-swanctl: add includes option for secrets
+Date: Thu, 01 Feb 2024 18:05:37 +0000
+Message-ID: <285590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285588#issuecomment-1921905694
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285590
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing done: rebuilt my system configuration, login (VT, SDDM and SSH) still works, doas, pkexec and su still work. `nixosTests.sudo` still passes.
+Bot-based backport to `release-23.11`, triggered by a label in #284742.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285590
+base-commit: edd178ba61d88cf2dc6c4ab253173d0ee201251a

@@ -1,54 +1,43 @@
-From: "mpickering" <mpickering@users.noreply.github.com>
+From: "Matthew Pickering" <matthewtpickering@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gdal: Wrap executables in environment containing numpy
-Date: Thu, 01 Feb 2024 00:01:30 +0000
-Message-ID: <285391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdal: wrap executables in environment containing numpy
+Date: Thu, 01 Feb 2024 00:01:31 +0000
+Message-ID: <285391.patch.76fd69c674dc@nixpkgs.nixlore.dev>
+In-Reply-To: <285391@nixpkgs.nixlore.dev>
+References: <285391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285391/commits/76fd69c674dcb3fe75e8ff97d8219f2392d7d5a0
 X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since gdal 3.8.1 there is a numpy dependency on the python library it seems. This resulted in broken python scrips such as gdal2tiles.py
+Since gdal 3.8.1 there is a numpy dependency on the python library it
+seems. This resulted in broken python scrips such as gdal2tiles.py
+
 ```
 [nix-shell:~/map-scraper/shake-rg]$ gdal2tiles.py --help
 ModuleNotFoundError: No module named 'numpy'
 ```
-Therefore it's important to wrap the executables in an environment which contains numpy.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Therefore it's important to wrap the executables in an environment which
+contains numpy.
 ---
+ pkgs/development/libraries/gdal/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285391
-base-commit: c5e9528855e4e6feda2b16dec28de880ce774b93
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+index fd1aaf9c2e92..11228c572e34 100644
+--- a/pkgs/development/libraries/gdal/default.nix
++++ b/pkgs/development/libraries/gdal/default.nix
+@@ -198,8 +198,9 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ darwinDeps
+     ++ nonDarwinDeps;
+ 
++  pythonPath = [ python3.pkgs.numpy ];
+   postInstall = ''
+-    wrapPythonPrograms
++    wrapPythonProgramsIn "$out/bin" "$out $pythonPath"
+   '' + lib.optionalString useJava ''
+     cd $out/lib
+     ln -s ./jni/libgdalalljni${stdenv.hostPlatform.extensions.sharedLibrary}

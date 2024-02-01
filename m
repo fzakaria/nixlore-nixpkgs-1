@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
-Date: Thu, 01 Feb 2024 10:13:09 +0000
-Message-ID: <285249.c1920971547@nixpkgs.nixlore.dev>
-In-Reply-To: <285249@nixpkgs.nixlore.dev>
-References: <285249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] organicmaps: 2023.12.20-4 -> 2024.01.09-5
+Date: Thu, 01 Feb 2024 10:18:07 +0000
+Message-ID: <285520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#issuecomment-1920971547
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285520
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thx! As you may have noticed, torchvision, torchvision-bin, and torchaudio-bin also need to be updated.
+Bot-based backport to `release-23.11`, triggered by a label in #283062.
 
-Absolutely ! But for this, I first need to fix `torch` and `torch-bin`  which both fails for weird reasons...
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285520
+base-commit: d22793056756be3df3d3383b62cb5bfb513c4521

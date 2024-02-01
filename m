@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] containerd: 1.7.12 -> 1.7.13
-Date: Thu, 01 Feb 2024 09:32:45 +0000
-Message-ID: <285510.patch.5ea5457163bf@nixpkgs.nixlore.dev>
-In-Reply-To: <285510@nixpkgs.nixlore.dev>
-References: <285510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: update environment helpers in dockerTools docs, add fakeNss section
+Date: Thu, 01 Feb 2024 09:33:59 +0000
+Message-ID: <285223.rc1474112816@nixpkgs.nixlore.dev>
+In-Reply-To: <285223.rc1472604878@nixpkgs.nixlore.dev>
+References: <285223@nixpkgs.nixlore.dev> <285223.rc1472604878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285510/commits/5ea5457163bfb8bd078138df11969294badcd728
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285223#discussion_r1474112816
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d714be41ca1a0b321d447a582bef9d1d71104109)
----
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/build-helpers/special/fakenss.section.md b/doc/build-helpers/special/fakenss.section.md
+> @@ -0,0 +1,77 @@
+> +# fakeNss {#sec-fakeNss}
+> +
+> +Provides `/etc/passwd` and `/etc/group` files that contain `root` and `nobody`, allowing user/group lookups to work in binaries that insist on doing those.
+> +This might be a better choice than a custom script running `useradd` and related utilities if you only need those files to exist with some entries.
+> +
+> +`fakeNss` also provides `/etc/nsswitch.conf`, configuring NSS host resolution to first check `/etc/hosts` before checking DNS, since the default in the absence of a config file (`dns [!UNAVAIL=return] files`) is quite unexpected.
+> +
+> +It also creates an empty directory at `/var/empty` because it uses that as the home directory for the `root` and `nobody` users.
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index 09e50b4fb9eb..9c194c45b991 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.7.12";
-+  version = "1.7.13";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    hash = "sha256-o3ZqSE7ahUAihY/tqXdNgKzs64h0DBxrZaxjSF9smcs=";
-+    hash = "sha256-y3CYDZbA2QjIn1vyq/p1F1pAVxQHi/0a6hGWZCRWzyk=";
-   };
- 
-   vendorHash = null;
+This seems like a change to make in the code rather than the docs. For now I could add a note to be careful of this detail, what do you think?

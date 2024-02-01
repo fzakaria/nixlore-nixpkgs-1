@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2023.12.20-4 -> 2024.01.09-5
-Date: Thu, 01 Feb 2024 10:18:08 +0000
-Message-ID: <285520.patch.589ee6e2d3ad@nixpkgs.nixlore.dev>
-In-Reply-To: <285520@nixpkgs.nixlore.dev>
-References: <285520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: Wrap executables in environment containing numpy
+Date: Thu, 01 Feb 2024 10:22:03 +0000
+Message-ID: <285391.rc1474192365@nixpkgs.nixlore.dev>
+In-Reply-To: <285391.rc1473936560@nixpkgs.nixlore.dev>
+References: <285391@nixpkgs.nixlore.dev> <285391.rc1473936560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285520/commits/589ee6e2d3adc53f895ead8b483fca9a92857ea5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285391#discussion_r1474192365
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b8986df6debc555f8b943032b191d5b1ce79f65)
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -190,8 +190,10 @@ stdenv.mkDerivation (finalAttrs: {
+>        ++ darwinDeps
+>        ++ nonDarwinDeps;
+>  
+> +  pythonPath = [ python3 python3.pkgs.numpy ];
+> +
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index 3d18c951c671..ec6fbca5d1d0 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -29,13 +29,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "organicmaps";
--  version = "2023.12.20-4";
-+  version = "2024.01.09-5";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    hash = "sha256-9yQMBP5Jta6P/FmYL6Ek3MzU1DKtVEwlwYAkNxC5pn4=";
-+    hash = "sha256-VIznPMr+XKIobR4eFUVx880MND+EGAHKCYAkdDfgLDA=";
-     fetchSubmodules = true;
-   };
- 
+Sorry for nitpicking here. We use blank lines to separate sections of code and inside of section there is no blank like. If you look more closely to the code related to testing there is no blank like between for example `doInstallCheck` and `preCheck`.

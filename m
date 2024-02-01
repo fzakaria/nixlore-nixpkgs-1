@@ -1,17 +1,15 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uplosi: 0.1.2 -> 0.1.3, add shell completion
-Date: Thu, 01 Feb 2024 14:54:15 +0000
-Message-ID: <281139.r1856713447@nixpkgs.nixlore.dev>
-In-Reply-To: <281139@nixpkgs.nixlore.dev>
-References: <281139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencpn: 5.6.2 -> 5.8.4
+Date: Thu, 01 Feb 2024 18:31:12 +0000
+Message-ID: <281450.c1921962606@nixpkgs.nixlore.dev>
+In-Reply-To: <281450@nixpkgs.nixlore.dev>
+References: <281450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281139#pullrequestreview-1856713447
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281450#issuecomment-1921962606
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+Ping on this: I don't think I have more work to do, and [the build is currently broken](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.opencpn.x86_64-linux).

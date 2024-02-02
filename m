@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayqt: init at 0.2.0
-Date: Fri, 02 Feb 2024 08:04:33 +0000
-Message-ID: <263965.c1923281903@nixpkgs.nixlore.dev>
-In-Reply-To: <263965@nixpkgs.nixlore.dev>
-References: <263965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kavita: 0.7.1.4 -> 0.7.11.2
+Date: Fri, 02 Feb 2024 23:04:37 +0000
+Message-ID: <263649.c1924881281@nixpkgs.nixlore.dev>
+In-Reply-To: <263649@nixpkgs.nixlore.dev>
+References: <263649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263965#issuecomment-1923281903
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263649#issuecomment-1924881281
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash.
+superseded by #281236

@@ -1,52 +1,54 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "Sean Link" <sean.link@lightdeckdx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzip: add mingw support
-Date: Fri, 02 Feb 2024 18:57:36 +0000
-Message-ID: <285875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzip: add mingw support Part of a greater effort to get qtbase and qtmultimedia cross compiling for windows.
+Date: Fri, 02 Feb 2024 18:57:37 +0000
+Message-ID: <285875.patch.6269f3116b5a@nixpkgs.nixlore.dev>
+In-Reply-To: <285875@nixpkgs.nixlore.dev>
+References: <285875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875/commits/6269f3116b5ad289bd09ac06b2769bb22d34b982
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of a greater effort to get qtbase and qtmultimedia cross compiling for windows.
-- NixOS#274274
-- NixOS#272538
-
-## Description of changes
-Added mingw support for lzip
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lzip/default.nix             |  4 ++++
+ .../compression/lzip/mingw-install-exe-file.patch   | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/tools/compression/lzip/mingw-install-exe-file.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285875
-base-commit: 5657c5d8134b5953caabb6b66b8401daa16c7497
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+index 526e3f8c12fc..4c2d678eefde 100644
+--- a/pkgs/tools/compression/lzip/default.nix
++++ b/pkgs/tools/compression/lzip/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-R5LAR93xXvKdVbqOaKGiHgy3aS2H7N9yBEGYZFgvKA0=";
+   };
+ 
++  patches = lib.optionals stdenv.hostPlatform.isMinGW [
++    ./mingw-install-exe-file.patch
++  ];
++
+   configureFlags = [
+     "CPPFLAGS=-DNDEBUG"
+     "CFLAGS=-O3"
+diff --git a/pkgs/tools/compression/lzip/mingw-install-exe-file.patch b/pkgs/tools/compression/lzip/mingw-install-exe-file.patch
+new file mode 100644
+index 000000000000..b2b4b2be067e
+--- /dev/null
++++ b/pkgs/tools/compression/lzip/mingw-install-exe-file.patch
+@@ -0,0 +1,13 @@
++diff --git a/Makefile.in b/Makefile.in
++index d07ad5a..1c15203 100644
++--- a/Makefile.in
+++++ b/Makefile.in
++@@ -64,7 +64,7 @@ install-strip-compress : install-bin-strip install-info-compress install-man-com
++ 
++ install-bin : all
++ 	if [ ! -d "$(DESTDIR)$(bindir)" ] ; then $(INSTALL_DIR) "$(DESTDIR)$(bindir)" ; fi
++-	$(INSTALL_PROGRAM) ./$(progname) "$(DESTDIR)$(bindir)/$(progname)"
+++	$(INSTALL_PROGRAM) ./$(progname).exe "$(DESTDIR)$(bindir)/$(progname).exe"
++ 
++ install-bin-strip : all
++ 	$(MAKE) INSTALL_PROGRAM='$(INSTALL_PROGRAM) -s' install-bin

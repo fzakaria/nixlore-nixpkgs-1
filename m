@@ -1,22 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Fri, 02 Feb 2024 00:49:10 +0000
-Message-ID: <285660.rc1475384373@nixpkgs.nixlore.dev>
-In-Reply-To: <285660.rc1475369022@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev> <285660.rc1475369022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] armcord: 3.2.5 -> 3.2.6
+Date: Fri, 02 Feb 2024 00:50:40 +0000
+Message-ID: <285597.merged.1706835040@nixpkgs.nixlore.dev>
+In-Reply-To: <285597@nixpkgs.nixlore.dev>
+References: <285597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475384373
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285597
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14780,6 +14780,8 @@ with pkgs;
->  
->    xfstests = callPackage ../tools/misc/xfstests { };
->  
-> +  xppen = callPackage ../tools/misc/xppen { };
-
-I read about it but couldn't quite comprehend why it is good outside of not having to add entries into the `top-level` thingy. Is it a new 24.05 thing? Have not been following the development that closely unfortunately. Can I ask what are the benefits and why is that so important?
+Merged into release-23.11 as 8051555d494bf37cebc687e2be6a4d326c024948.

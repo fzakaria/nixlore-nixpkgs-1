@@ -1,41 +1,28 @@
-From: "Edwin Mackenzie-Owen" <edwin.mowen@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k9s: fix broken completion scripts on aarch64-darwin
-Date: Fri, 02 Feb 2024 16:38:58 +0000
-Message-ID: <285835.patch.b0e8cc5276d3@nixpkgs.nixlore.dev>
-In-Reply-To: <285835@nixpkgs.nixlore.dev>
-References: <285835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hifiscan: init at 1.5.2
+Date: Fri, 02 Feb 2024 16:39:26 +0000
+Message-ID: <285560.rc1476292180@nixpkgs.nixlore.dev>
+In-Reply-To: <285560.rc1475028489@nixpkgs.nixlore.dev>
+References: <285560@nixpkgs.nixlore.dev> <285560.rc1475028489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285835/commits/b0e8cc5276d3a4dce4676e5144b7750db02cd4d5
-X-GitHub-Login: sysedwinistrator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285560#discussion_r1476292180
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k9s apparently requires a writeable log location. Before this commit;
-the generated bash, fish, and zsh completion files in the
-aarch64-darwin* build had as their first line the error message:
-Fail to init k9s logs location could not create any of the following paths: /homeless-shelter/Library/Application Support
+> diff --git a/pkgs/by-name/hi/hifiscan/package.nix b/pkgs/by-name/hi/hifiscan/package.nix
+> @@ -0,0 +1,45 @@
+> +{ lib
+> +, python3Packages
+> +, fetchPypi
+> +}:
+> +let
+> +  inherit (python3Packages) numpy sounddevice pyqt6 pyqt6-sip pyqtgraph;
+> +
+> +  eventkit = let
 
-* Yes, really only on  aarch64-darwin. x86_64-darwin, x86_64-linux, and
-  aarch64-linux are fine. Don't ask me why.
----
- pkgs/applications/networking/cluster/k9s/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Kind of isn't, however it probably won't be used by anything apart from that utility. 
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 6463aa7a7ddb..d40541129974 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -42,6 +42,11 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = ''
-+    # k9s requires a writeable log directory
-+    # Otherwise an error message is printed
-+    # into the completion scripts
-+    export K9S_LOGS_DIR=$(mktemp -d)
-+
-     installShellCompletion --cmd k9s \
-       --bash <($out/bin/k9s completion bash) \
-       --fish <($out/bin/k9s completion fish) \
+I am not even sure that the package itself should be in by-path, since it's clearly something which should be `callPackage`d by pythonPackages — and that's something which by-path doesn't support. Guess I wanted to try by-path :)

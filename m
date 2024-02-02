@@ -1,17 +1,25 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MongoDB: Non Gsettings schemas are installed
-Date: Fri, 02 Feb 2024 22:01:21 +0000
-Message-ID: <285819.c1924767813@nixpkgs.nixlore.dev>
-In-Reply-To: <285819@nixpkgs.nixlore.dev>
-References: <285819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nvmetcfg: init
+Date: Fri, 02 Feb 2024 22:03:08 +0000
+Message-ID: <285602.rc1476789264@nixpkgs.nixlore.dev>
+In-Reply-To: <285602.patch.ed3e7a5208ec@nixpkgs.nixlore.dev>
+References: <285602@nixpkgs.nixlore.dev> <285602.patch.ed3e7a5208ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285819#issuecomment-1924767813
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285602#discussion_r1476789264
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Doesn't build as is, needs some GCC 13 fixes and so on~~
+> diff --git a/nixos/tests/nvmetcfg.nix b/nixos/tests/nvmetcfg.nix
+> @@ -0,0 +1,43 @@
+> +import ./make-test-python.nix ({ lib, ... }: {
+> +  name = "nvmetcfg";
+> +
+> +  meta = {
+> +    maintainers = with lib.maintainers;[ nickcao ];
 
-Misread, I thought this was about mongodb not mongob-compass.
+```suggestion
+    maintainers = with lib.maintainers; [ nickcao ];
+```

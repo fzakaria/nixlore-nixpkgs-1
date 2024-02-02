@@ -1,15 +1,22 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roadrunner: 2023.3.9 -> 2023.3.10
-Date: Fri, 02 Feb 2024 10:15:53 +0000
-Message-ID: <285724.merged.1706868953@nixpkgs.nixlore.dev>
-In-Reply-To: <285724@nixpkgs.nixlore.dev>
-References: <285724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.adafruit-platformdetect: 3.59.0 -> 3.60.0
+Date: Fri, 02 Feb 2024 10:20:44 +0000
+Message-ID: <285771.c1923502433@nixpkgs.nixlore.dev>
+In-Reply-To: <285771@nixpkgs.nixlore.dev>
+References: <285771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285724
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285771#issuecomment-1923502433
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd844c36215573b30c0b57b47febd062fc5167f9.
+Result of `nixpkgs-review pr 285771` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.adafruit-platformdetect
+- python311Packages.adafruit-platformdetect.dist
+- python312Packages.adafruit-platformdetect
+- python312Packages.adafruit-platformdetect.dist

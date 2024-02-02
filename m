@@ -1,17 +1,27 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: nightly-2023-04-10 -> nightly-2024-02-09
-Date: Fri, 02 Feb 2024 20:37:27 +0000
-Message-ID: <282460.c1924662660@nixpkgs.nixlore.dev>
-In-Reply-To: <282460@nixpkgs.nixlore.dev>
-References: <282460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: unpin go
+Date: Fri, 02 Feb 2024 23:26:04 +0000
+Message-ID: <282237.rc1476869724@nixpkgs.nixlore.dev>
+In-Reply-To: <282237.rc1467155694@nixpkgs.nixlore.dev>
+References: <282237@nixpkgs.nixlore.dev> <282237.rc1467155694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282460#issuecomment-1924662660
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282237#discussion_r1476869724
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahhh, I can explain: All of my machines are Wayland-based, so I simply didn't notice. If I run `WAYLAND_DISPLAY= nix run .#ruffle` I can immediately reproduce when running under XWayland. Sorry, I'll have to remember that next time I update Ruffle.
+> diff --git a/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch b/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +--- a/reverseproxy/reverseproxy.go
+> ++++ b/reverseproxy/reverseproxy.go
+> +@@ -32,7 +32,7 @@ func newDirector(target *url.URL, extraDirector func(*http.Request)) func(*http.
+> + 		} else {
+> + 			req.URL.RawQuery = targetQuery + "&" + req.URL.RawQuery
+> + 		}
+> +-		if _, ok := req.Header["User-Agent"]; !ok {
 
-I'll take a look at this on the weekend.
+Yes.  Thanks a lot for pushing it to upstream.

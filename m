@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types.unique: Check inner type deeply
-Date: Thu, 01 Feb 2024 22:44:10 +0000
-Message-ID: <284512.r1857823874@nixpkgs.nixlore.dev>
-In-Reply-To: <284512@nixpkgs.nixlore.dev>
-References: <284512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imath: 3.1.9 -> 3.1.10
+Date: Fri, 02 Feb 2024 00:46:13 +0000
+Message-ID: <284245.c1922583828@nixpkgs.nixlore.dev>
+In-Reply-To: <284245@nixpkgs.nixlore.dev>
+References: <284245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284512#pullrequestreview-1857823874
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284245#issuecomment-1922583828
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@ofborg eval

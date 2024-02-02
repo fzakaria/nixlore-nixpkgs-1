@@ -1,55 +1,51 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "fin444" <fin444@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ruffle_desktop doesn't properly get current time due to "deterministic" build feature
-Date: Fri, 02 Feb 2024 20:02:07 +0000
-Message-ID: <285887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] onlyoffice-bin_latest: 7.5.1 -> 8.0.0
+Date: Fri, 02 Feb 2024 20:03:29 +0000
+Message-ID: <285888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285887
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285888
+X-GitHub-Login: fin444
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Ruffle desktop currently provides a dummy time (2001-02-03 04:05:06) when a Flash application requests the time.  
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Download any flash application that uses the current time (e.g., a simple clock app: `wget http://www.matsclock.com/matsclock.swf`)
-2. Run the flash application: `ruffle_desktop matsclock.swf`
-3. Note that it shows a constant 4:05:06, rather than the current time.
+[Changelog](https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#800)
 
-### Expected behavior
-The application should show the current time.
+**ONLYOFFICE is still broken on wlroots.** Thus, only the `_latest` package is being updated to preserve compatibility.
 
-### Additional context
-The Ruffle Discord gave me some help here: the problem is that the "deterministic" feature is being set.  This is used by Ruffle for testing and other features where they want deterministic output.  (So this very reasonably stubs in a fake time rather than using the current time).
+## Things done
 
-Unfortunately, the way Cargo works, features are combined across all packages being built and applied to all of them; in particular, since the exporter uses the deterministic flag and is also being built, that flag gets pushed through the whole build, including ruffle_desktop.
-
-I fixed this by simply changing the cargoBuildFlags to `--package=ruffle_desktop` rather than `--workspace`; this builds only the desktop player.  However, this would be a regression since we currently build all the packages in the workspace.  AFAICT, if we wanted to build the multiple packages, we'd have to do multiple builds.  I'm not sure how easy that is; I haven't worked much with Rust in Nix.
-
-An alternative would be to patch out the deterministic flag in the various Cargo.toml's; however, I don't know what the impact would be on the other packages of not using that flag.
-
-So I know a couple possible fixes here, but am not sure about the best way.  If someone else has some insight, I'd be happy to put together a PR, but wanted to get some feedback first.
-
-### Notify maintainers
-
-@jchv
-@GovanifY 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.71, NixOS, 24.05 (Uakari), 24.05pre567746.317484b1ead8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285887
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285888
+base-commit: c3b53b6103a7c0a04b72aeb88fd9e70547007ef8

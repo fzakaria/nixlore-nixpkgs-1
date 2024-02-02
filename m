@@ -1,17 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: Add mingw support
-Date: Fri, 02 Feb 2024 16:52:38 +0000
-Message-ID: <285604.c1924263797@nixpkgs.nixlore.dev>
-In-Reply-To: <285604@nixpkgs.nixlore.dev>
-References: <285604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] chromium: fix rust toolchain and remove M121 workaround, {ungoogled-,}chromium: 121.0.6167.85 -> 121.0.6167.139
+Date: Fri, 02 Feb 2024 16:54:44 +0000
+Message-ID: <285839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285604#issuecomment-1924263797
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285839
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That PR went to staging because it has too many rebuilds to land on master, so we certainly can't cherry-pick it for the same reason. The patches aren't the same for `libjpeg_turbo` 3.0.2 and 2.1.5.1, either.
+Bot-based backport to `release-23.11`, triggered by a label in #285327.
 
-Instead, if #285661, of which you are a co-author, passes the reviews and lands on staging, I think we can just close this PR and wait two or three weeks (or probably one, if you create PRs against staging-next).
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285839
+base-commit: 8291ae11693887805b163e19da8bdf48c46ebd0b

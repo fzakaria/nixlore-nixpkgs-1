@@ -1,17 +1,17 @@
-From: "0nyr" <0nyr@users.noreply.github.com>
+From: "breakds" <breakds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfannots2json: init at 1.0.16
-Date: Fri, 02 Feb 2024 16:53:23 +0000
-Message-ID: <284847.c1924265189@nixpkgs.nixlore.dev>
-In-Reply-To: <284847@nixpkgs.nixlore.dev>
-References: <284847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jaxlib-bin: use correct cuda releases
+Date: Fri, 02 Feb 2024 17:36:10 +0000
+Message-ID: <285037.c1924379080@nixpkgs.nixlore.dev>
+In-Reply-To: <285037@nixpkgs.nixlore.dev>
+References: <285037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284847#issuecomment-1924265189
-X-GitHub-Login: 0nyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285037#issuecomment-1924379080
+X-GitHub-Login: breakds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Congratulations on your first package!
+> Btw @breakds I forgot to mention earlier: we'll need to update commit messages to follow [nixpkgs commit conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions).
 
-Thanks :smile: ! I'm happy to be part of the NixOs community. I already have other packages I would like to see included in `nixpkgs` repo !
+Ah I see, sorry about that. Seems that @SomeoneSerge has already updated the title. Thanks!

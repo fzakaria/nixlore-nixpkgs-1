@@ -1,53 +1,89 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/incus: check system is running for verifying up
-Date: Fri, 02 Feb 2024 04:43:05 +0000
-Message-ID: <285698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/incus: check system is running for verifying up
+Date: Fri, 02 Feb 2024 04:43:06 +0000
+Message-ID: <285698.patch.cdcb919ff7ff@nixpkgs.nixlore.dev>
+In-Reply-To: <285698@nixpkgs.nixlore.dev>
+References: <285698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285698/commits/cdcb919ff7ffb337f21a60375a8738e0558bc91d
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 It can can take a few seconds for the generator to initialize in slow
 environments. Switch to using systemctl is-system-running which should
 reflect the system is fully booted.
-
-This fixes flaky, or more recently only failing, tests in ofborg.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/incus/container.nix       | 10 ++--------
+ nixos/tests/incus/lxd-to-incus.nix    |  4 ++--
+ nixos/tests/incus/virtual-machine.nix |  2 +-
+ 3 files changed, 5 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285698
-base-commit: 5c3bfb2ba8947de305906cdc086920a1680f735a
+diff --git a/nixos/tests/incus/container.nix b/nixos/tests/incus/container.nix
+index 2fa1709c7484..0e65cc1e1529 100644
+--- a/nixos/tests/incus/container.nix
++++ b/nixos/tests/incus/container.nix
+@@ -31,7 +31,7 @@ in
+ 
+   testScript = ''
+     def instance_is_up(_) -> bool:
+-        status, _ = machine.execute("incus exec container --disable-stdin --force-interactive /run/current-system/sw/bin/true")
++        status, _ = machine.execute("incus exec container --disable-stdin --force-interactive /run/current-system/sw/bin/systemctl -- is-system-running")
+         return status == 0
+ 
+     def set_container(config):
+@@ -81,11 +81,7 @@ in
+         assert meminfo_bytes == "125000 kB", f"Wrong amount of memory reported from /proc/meminfo, want: '125000 kB', got: '{meminfo_bytes}'"
+ 
+     with subtest("lxc-container generator configures plain container"):
+-        machine.execute("incus delete --force container")
+-        machine.succeed("incus launch nixos container")
+-        with machine.nested("Waiting for instance to start and be usable"):
+-          retry(instance_is_up)
+-
++        # reuse the existing container to save some time
+         machine.succeed("incus exec container test -- -e /run/systemd/system/service.d/zzz-lxc-service.conf")
+ 
+     with subtest("lxc-container generator configures nested container"):
+@@ -103,8 +99,6 @@ in
+         machine.succeed("incus launch nixos container --config security.privileged=true")
+         with machine.nested("Waiting for instance to start and be usable"):
+           retry(instance_is_up)
+-        # give generator an extra second to run
+-        machine.sleep(1)
+ 
+         machine.succeed("incus exec container test -- -e /run/systemd/system/service.d/zzz-lxc-service.conf")
+   '';
+diff --git a/nixos/tests/incus/lxd-to-incus.nix b/nixos/tests/incus/lxd-to-incus.nix
+index 67245b54e752..42a47a6a07af 100644
+--- a/nixos/tests/incus/lxd-to-incus.nix
++++ b/nixos/tests/incus/lxd-to-incus.nix
+@@ -77,11 +77,11 @@ import ../make-test-python.nix (
+         return ("inactive" in output)
+ 
+       def lxd_instance_is_up(_) -> bool:
+-          status, _ = machine.execute("lxc exec container --disable-stdin --force-interactive /run/current-system/sw/bin/true")
++          status, _ = machine.execute("lxc exec container --disable-stdin --force-interactive /run/current-system/sw/bin/systemctl -- is-system-running")
+           return status == 0
+ 
+       def incus_instance_is_up(_) -> bool:
+-          status, _ = machine.execute("incus exec container --disable-stdin --force-interactive /run/current-system/sw/bin/true")
++          status, _ = machine.execute("incus exec container --disable-stdin --force-interactive /run/current-system/sw/bin/systemctl -- is-system-running")
+           return status == 0
+ 
+       with machine.nested("initialize lxd and resources"):
+diff --git a/nixos/tests/incus/virtual-machine.nix b/nixos/tests/incus/virtual-machine.nix
+index 343a25ca7297..c76e4f448f2f 100644
+--- a/nixos/tests/incus/virtual-machine.nix
++++ b/nixos/tests/incus/virtual-machine.nix
+@@ -36,7 +36,7 @@ in
+ 
+   testScript = ''
+     def instance_is_up(_) -> bool:
+-      status, _ = machine.execute("incus exec ${instance-name} --disable-stdin --force-interactive /run/current-system/sw/bin/true")
++      status, _ = machine.execute("incus exec ${instance-name} --disable-stdin --force-interactive /run/current-system/sw/bin/systemctl -- is-system-running")
+       return status == 0
+ 
+     machine.wait_for_unit("incus.service")

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-asset: 3.23.0 -> 3.24.0
-Date: Fri, 02 Feb 2024 07:30:44 +0000
-Message-ID: <285647.merged.1706859044@nixpkgs.nixlore.dev>
-In-Reply-To: <285647@nixpkgs.nixlore.dev>
-References: <285647@nixpkgs.nixlore.dev>
+Subject: Re: fixup-yarn-lock / prefetch-yarn-deps can't parse some lockfiles
+Date: Fri, 02 Feb 2024 07:31:30 +0000
+Message-ID: <285703.c1923207124@nixpkgs.nixlore.dev>
+In-Reply-To: <285703@nixpkgs.nixlore.dev>
+References: <285703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285647
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285703#issuecomment-1923207124
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d74375d11ee1921b40496abdd9852bf1be91fbd.
+Did https://github.com/NixOS/nixpkgs/pull/285558 not actually address the issue for mastodon?

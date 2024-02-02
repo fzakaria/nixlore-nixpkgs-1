@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.qdrant-client: 1.7.1 -> 1.7.2
-Date: Fri, 02 Feb 2024 16:13:27 +0000
-Message-ID: <285831.patch.29a1b5b1a154@nixpkgs.nixlore.dev>
-In-Reply-To: <285831@nixpkgs.nixlore.dev>
-References: <285831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tlmi-auth: improve the derivation
+Date: Fri, 02 Feb 2024 16:16:23 +0000
+Message-ID: <285827.c1924192654@nixpkgs.nixlore.dev>
+In-Reply-To: <285827@nixpkgs.nixlore.dev>
+References: <285827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285831/commits/29a1b5b1a1541fd7d16da32425cb67542279dd3a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285827#issuecomment-1924192654
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qdrant-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
-index 4281248fe273..8913cc5d64db 100644
---- a/pkgs/development/python-modules/qdrant-client/default.nix
-+++ b/pkgs/development/python-modules/qdrant-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "qdrant-client";
--  version = "1.7.1";
-+  version = "1.7.2";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "qdrant";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-HQJgiy0tBOdXveNzrJcWcnGZAp9eHu3qRjgONj4aTQg=";
-+    hash = "sha256-nGZV8ORThVxH+Q1xfpqUwPGw6LUoTZXj4KgfTLCvUEc=";
-   };
- 
-   nativeBuildInputs = [
+@ofborg build pkgsCross.aarch64-multiplatform.tlmi-auth

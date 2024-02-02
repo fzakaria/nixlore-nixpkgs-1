@@ -1,32 +1,19 @@
-From: "Hugh O'Brien" <github@hughobrien.ie>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-cloud-sdk: Include oft-required auth plugin by default
-Date: Fri, 02 Feb 2024 18:24:08 +0000
-Message-ID: <285863.patch.07d1df4ed11d@nixpkgs.nixlore.dev>
-In-Reply-To: <285863@nixpkgs.nixlore.dev>
-References: <285863@nixpkgs.nixlore.dev>
+Subject: Re: tailscale: Fails to detect nftables firewall mode
+Date: Fri, 02 Feb 2024 18:26:24 +0000
+Message-ID: <285676.c1924453751@nixpkgs.nixlore.dev>
+In-Reply-To: <285676@nixpkgs.nixlore.dev>
+References: <285676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285863/commits/07d1df4ed11d0b3530f5728c4302c7e078eb9227
-X-GitHub-Login: hughobrien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285676#issuecomment-1924453751
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/google-cloud-sdk/withExtraComponents.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+For now, I think we want to keep using the iptables fallback, until upstream decides that the new netlink mode is ready for prime time. Hopefully soon!
 
-diff --git a/pkgs/tools/admin/google-cloud-sdk/withExtraComponents.nix b/pkgs/tools/admin/google-cloud-sdk/withExtraComponents.nix
-index b65b5700c607..3863c517922f 100644
---- a/pkgs/tools/admin/google-cloud-sdk/withExtraComponents.nix
-+++ b/pkgs/tools/admin/google-cloud-sdk/withExtraComponents.nix
-@@ -16,7 +16,8 @@ let
-     (drvs: lib.unique (drvs ++ (builtins.concatMap (drv: drv.dependencies) drvs)));
- 
-   # Components to install by default
--  defaultComponents = with components; [ alpha beta ];
-+  # auth plugin often required as per https://cloud.google.com/blog/products/containers-kubernetes/kubectl-auth-changes-in-gke
-+  defaultComponents = with components; [ alpha beta gke-gcloud-auth-plugin ];
- 
-   comps = [ google-cloud-sdk ] ++ filterPreInstalled (findDepsRecursive (defaultComponents ++ comps_));
- in
+It is normal that when you use iptables-nft, you end up with rulesets named similar to the legacy iptables rulesets. It should be harmless though, although I agree it will be nice when we can get rid of the legacy things :)
+
+For your ipv6 issues, if you need help the best bet is to email support@tailscale.com and see if it's a known issue or if they recognize what you're seeing.

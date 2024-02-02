@@ -1,56 +1,59 @@
-From: "jerrita" <je5r1ta@icloud.com>
+From: "James Conroy-Finn" <git@invetica.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/miniupnpd: add options for upnp_table_name and upnp_nat_table_name
+Subject: [PATCH 1/9] clojure-lsp: Remove references to GraalVM derivation
 Date: Fri, 02 Feb 2024 15:07:52 +0000
-Message-ID: <285816.patch.d46902fcb2c4@nixpkgs.nixlore.dev>
-In-Reply-To: <285816@nixpkgs.nixlore.dev>
-References: <285816@nixpkgs.nixlore.dev>
+Message-ID: <285817.patch.76868decc8e5@nixpkgs.nixlore.dev>
+In-Reply-To: <285817@nixpkgs.nixlore.dev>
+References: <285817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285816/commits/d46902fcb2c47b4fcedfc29faf9d4af3a957f8cd
-X-GitHub-Login: jerrita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285817/commits/76868decc8e59e925499b46ae077b586c2b268c9
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 24b9f263ec3b63ff7d86bea4e4e58149593ed1a2)
 ---
- .../modules/services/networking/miniupnpd.nix | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ .../tools/misc/clojure-lsp/default.nix        | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/miniupnpd.nix b/nixos/modules/services/networking/miniupnpd.nix
-index 116298dc6b1d..2af52d5e2094 100644
---- a/nixos/modules/services/networking/miniupnpd.nix
-+++ b/nixos/modules/services/networking/miniupnpd.nix
-@@ -14,8 +14,8 @@ let
-     '') cfg.internalIPs}
+diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+index 5102c8deed00..024bc6a2b8ae 100644
+--- a/pkgs/development/tools/misc/clojure-lsp/default.nix
++++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, buildGraalvmNativeImage, babashka, fetchurl, fetchFromGitHub, clojure, writeScript }:
++{ lib
++, stdenv
++, buildGraalvmNativeImage
++, graalvmCEPackages
++, removeReferencesTo
++, babashka
++, fetchurl
++, fetchFromGitHub
++, clojure
++, writeScript
++}:
  
-     ${lib.optionalString (firewall == "nftables") ''
--      upnp_table_name=miniupnpd
--      upnp_nat_table_name=miniupnpd
-+      upnp_table_name=${cfg.upnpTableName}
-+      upnp_nat_table_name=${cfg.upnpNatTableName}
-     ''}
+ buildGraalvmNativeImage rec {
+   pname = "clojure-lsp";
+@@ -16,11 +26,19 @@ buildGraalvmNativeImage rec {
+     sha256 = "c301821ac6914999a44f5c1cd371d46b248fe9a2e31d43a666d0bc2656cfdd78";
+   };
  
-     ${cfg.appendConfig}
-@@ -55,6 +55,22 @@ in
-         '';
-       };
- 
-+      upnpTableName = mkOption {
-+        default = "miniupnpd";
-+        type = types.str;
-+        description = lib.mdDoc ''
-+          upnp_table_name for nftables.
-+        '';
-+      };
++  graalvmDrv = graalvmCEPackages.graalvm-ce;
 +
-+      upnpNatTableName = mkOption {
-+        default = "miniupnpd";
-+        type = types.str;
-+        description = lib.mdDoc ''
-+          upnp_nat_table_name for nftables.
-+        '';
-+      };
++  nativeBuildInputs = [ removeReferencesTo ];
 +
-       appendConfig = mkOption {
-         type = types.lines;
-         default = "";
+   extraNativeImageBuildArgs = [
+     "--no-fallback"
+     "--native-image-info"
+   ];
+ 
++  postInstall = ''
++    remove-references-to -t ${graalvmDrv} $out/bin/${pname}
++  '';
++
+   doCheck = true;
+   checkPhase = ''
+     runHook preCheck

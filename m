@@ -1,34 +1,52 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] linux_6_1: 6.1.74 -> 6.1.75
-Date: Fri, 02 Feb 2024 10:57:08 +0000
-Message-ID: <285776.patch.2edd0d7164ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] f3d: unbreak with autoPatchelfHook
+Date: Fri, 02 Feb 2024 10:57:09 +0000
+Message-ID: <285776.patch.9ce3c8c33d86@nixpkgs.nixlore.dev>
 In-Reply-To: <285776@nixpkgs.nixlore.dev>
 References: <285776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/2edd0d7164ed93b58b25a5fb47f0d8e79aa66c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/9ce3c8c33d86dcd325a459a702787c05a4ef3d47
 X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e264cdc38b2fc9e110054d5598fbc11bc6d65da3)
+(cherry picked from commit eaf845cf05cbbda06bc94866feb3db4e053638fd)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/f3d/default.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b479b75eb8c0..86f9007f4653 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -8,8 +8,8 @@
-         "hash": "sha256:1dfbbydmayfj9npx3z0g38p574pmcx3qgs49dv0npigl48wd9yvq"
-     },
-     "6.1": {
--        "version": "6.1.74",
--        "hash": "sha256:08i0pgmmdnrmlha6ncl6if39rqg44c9dqyggf0swxlmfkzbx3yxp"
-+        "version": "6.1.75",
-+        "hash": "sha256:0mis14ll6xmhw71vfpw1aahi5z207qysha7x316fq4qc6c899lbc"
-     },
-     "5.15": {
-         "version": "5.15.148",
+diff --git a/pkgs/applications/graphics/f3d/default.nix b/pkgs/applications/graphics/f3d/default.nix
+index 0207d3fa13e0..7cfd8030189e 100644
+--- a/pkgs/applications/graphics/f3d/default.nix
++++ b/pkgs/applications/graphics/f3d/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, vtk_9, libX11, libGL, Cocoa, OpenGL }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, vtk_9
++, autoPatchelfHook
++, libX11
++, libGL
++, Cocoa
++, OpenGL
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "f3d";
+@@ -11,7 +21,11 @@ stdenv.mkDerivation rec {
+     hash = "sha256-3Pg8uvrUGPKPmsn24q5HPMg9dgvukAXBgSVTW0NiCME=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    # https://github.com/f3d-app/f3d/pull/1217
++    autoPatchelfHook
++  ];
+ 
+   buildInputs = [ vtk_9 ] ++ lib.optionals stdenv.isDarwin [ Cocoa OpenGL ];
+ 

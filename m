@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-iot: 8.58.0 -> 8.59.0
-Date: Fri, 02 Feb 2024 18:56:11 +0000
-Message-ID: <285852.merged.1706900171@nixpkgs.nixlore.dev>
-In-Reply-To: <285852@nixpkgs.nixlore.dev>
-References: <285852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.jsonargparse: 4.27.3 -> 4.27.4
+Date: Fri, 02 Feb 2024 18:56:13 +0000
+Message-ID: <285873.c1924496576@nixpkgs.nixlore.dev>
+In-Reply-To: <285873@nixpkgs.nixlore.dev>
+References: <285873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285873#issuecomment-1924496576
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01c290a829af84f7014cdbb1064f51cd87e26762.
+Result of `nixpkgs-review pr 285873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.jsonargparse
+- python311Packages.jsonargparse.dist
+- python312Packages.jsonargparse
+- python312Packages.jsonargparse.dist

@@ -1,13 +1,13 @@
-From: "tilpner" <tilpner@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/opsdroid: init
-Date: Fri, 02 Feb 2024 11:02:05 +0000
-Message-ID: <274848.rc1475902403@nixpkgs.nixlore.dev>
-In-Reply-To: <274848.patch.82714e45ed65@nixpkgs.nixlore.dev>
-References: <274848@nixpkgs.nixlore.dev> <274848.patch.82714e45ed65@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 11:11:29 +0000
+Message-ID: <274848.rc1475913203@nixpkgs.nixlore.dev>
+In-Reply-To: <274848.rc1475902403@nixpkgs.nixlore.dev>
+References: <274848@nixpkgs.nixlore.dev> <274848.rc1475902403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848#discussion_r1475902403
-X-GitHub-Login: tilpner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848#discussion_r1475913203
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-SllZV+gBMjqfX9BUD1OrmZpy617c2FO110As9hw5mS0=;";
 > +    })
 
-Given how new these PRs are, I think it makes sense to give upstream a few days to review and merge instead of patching? (Then, if they don't plan to cut a new release soon, keep the patch)
+Yes, this PR can stay open for few days and then if something changes, I can remove it, if nothing change, I can do nothing. :)

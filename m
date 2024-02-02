@@ -1,50 +1,98 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: 0.0.3471 -> 0.0.3515
-Date: Fri, 02 Feb 2024 02:59:40 +0000
-Message-ID: <285692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: 0.0.3471 -> 0.0.3515
+Date: Fri, 02 Feb 2024 02:59:41 +0000
+Message-ID: <285692.patch.68d9bf818ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <285692@nixpkgs.nixlore.dev>
+References: <285692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285692/commits/68d9bf818ec5d6c50eb853f2af6edf16142b1b7a
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update Verible to latest. A few fixes in particular in the language server.
-For the nix package: we don't need the patch anymore as this is fixed upstream.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../language-servers/verible/default.nix      | 16 +++++---------
+ .../verible/remove-unused-deps.patch          | 22 -------------------
+ 2 files changed, 5 insertions(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/tools/language-servers/verible/remove-unused-deps.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285692
-base-commit: 6a2365312cecd44a6844e216a3c4d261fb450907
+diff --git a/pkgs/development/tools/language-servers/verible/default.nix b/pkgs/development/tools/language-servers/verible/default.nix
+index e607713f49f8..4809b85e2e5b 100644
+--- a/pkgs/development/tools/language-servers/verible/default.nix
++++ b/pkgs/development/tools/language-servers/verible/default.nix
+@@ -18,8 +18,8 @@ buildBazelPackage rec {
+   # These environment variables are read in bazel/build-version.py to create
+   # a build string shown in the tools --version output.
+   # If env variables not set, it would attempt to extract it from .git/.
+-  GIT_DATE = "2023-12-23";
+-  GIT_VERSION = "v0.0-3471-g9cb45092";
++  GIT_DATE = "2024-02-01";
++  GIT_VERSION = "v0.0-3515-g2d841599";
+ 
+   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
+   version = builtins.concatStringsSep "." (lib.take 3 (lib.drop 1 (builtins.splitVersion GIT_VERSION)));
+@@ -28,16 +28,9 @@ buildBazelPackage rec {
+     owner = "chipsalliance";
+     repo  = "verible";
+     rev   = "${GIT_VERSION}";
+-    hash  = "sha256-nFt5TeFv63Igx8Zer2s/ZLj5DsHeZj5V/+3burnEm9g=";
++    hash  = "sha256-D/blcex/St1nLKvjzuKnmAJE8HVlGy8ampmXIxKK11M=";
+   };
+ 
+-  patches = [
+-    # Patch WORKSPACE file to not include windows-related dependencies,
+-    # as they are removed by bazel, breaking the fixed output derivation
+-    # TODO: fix upstream
+-    ./remove-unused-deps.patch
+-  ];
+-
+   bazel = bazel_5;
+   bazelFlags = [
+     "--//bazel:use_local_flex_bison"
+@@ -46,7 +39,7 @@ buildBazelPackage rec {
+   ];
+ 
+   fetchAttrs = {
+-    sha256 = "sha256-gZzrgZsHQ9zMoIDooVo9nRQbkJ41igme8wcNFj5EzWc=";
++    sha256 = "sha256-2YruKvU7OZQ7mKNrqYITat+cmf/DEytDElYw7CvkxJk=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -98,6 +91,7 @@ buildBazelPackage rec {
+     homepage = "https://github.com/chipsalliance/verible";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ hzeller newam ];
++    # Platforms linux only currently; some LIBTOOL issue on Darwin w/ bazel
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/tools/language-servers/verible/remove-unused-deps.patch b/pkgs/development/tools/language-servers/verible/remove-unused-deps.patch
+deleted file mode 100644
+index 57b152d9db31..000000000000
+--- a/pkgs/development/tools/language-servers/verible/remove-unused-deps.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-diff --git a/WORKSPACE b/WORKSPACE
+-index ad16b3a1..52b66703 100644
+---- a/WORKSPACE
+-+++ b/WORKSPACE
+-@@ -81,17 +81,6 @@ load("@com_github_google_rules_install//:setup.bzl", "install_rules_setup")
+- 
+- install_rules_setup()
+- 
+--# Need to load before rules_flex/rules_bison to make sure
+--# win_flex_bison is the chosen toolchain on Windows
+--load("//bazel:win_flex_bison.bzl", "win_flex_configure")
+--
+--win_flex_configure(
+--    name = "win_flex_bison",
+--    sha256 = "8d324b62be33604b2c45ad1dd34ab93d722534448f55a16ca7292de32b6ac135",
+--    # bison 3.8.2, flex 2.6.4
+--    url = "https://github.com/lexxmark/winflexbison/releases/download/v2.5.25/win_flex_bison-2.5.25.zip",
+--)
+--
+- http_archive(
+-     name = "rules_m4",
+-     sha256 = "b0309baacfd1b736ed82dc2bb27b0ec38455a31a3d5d20f8d05e831ebeef1a8e",

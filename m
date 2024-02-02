@@ -1,39 +1,27 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] openh264: 2.4.0 -> 2.4.1
-Date: Fri, 02 Feb 2024 13:11:42 +0000
-Message-ID: <285797.patch.18d7b02911e7@nixpkgs.nixlore.dev>
-In-Reply-To: <285797@nixpkgs.nixlore.dev>
-References: <285797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: clarify usage of nuget-to-nix in dotnet.section.md
+Date: Fri, 02 Feb 2024 13:12:44 +0000
+Message-ID: <285655.rc1476044203@nixpkgs.nixlore.dev>
+In-Reply-To: <285655.patch.38048e0fbebe@nixpkgs.nixlore.dev>
+References: <285655@nixpkgs.nixlore.dev> <285655.patch.38048e0fbebe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285797/commits/18d7b02911e72ad84bbabcf1534c66889920a2ff
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285655#discussion_r1476044203
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sergei Trofimovich <slyich@gmail.com>
----
- pkgs/by-name/op/openh264/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+> @@ -93,7 +93,11 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
+> [...]
+>  
+>  * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
+> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. This file can also be generated manually using `nuget-to-nix` tool, which is available in nixpkgs. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
+> +* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
+> +    * You can also generate the `deps.nix` with `nuget-to-nix`, which is available in `nixpkgs`, to do so you must
+> +    * First, enter the directory of the repository that you are packaging
+> +    * Then, execute `dotnet restore --packages OUTPUT_DIR` to restore packages to `OUTPUT_DIR` for `nuget-to-nix` to see
+> +    * Finally, run `nuget-to-nix OUTPUT_DIR > deps.nix` to generate the list of nuget packages to `deps.nix`, which can then be used by `nugetDeps`
 
-diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
-index 3c4fcb86ac9a..0ece02c3a2b3 100644
---- a/pkgs/by-name/op/openh264/package.nix
-+++ b/pkgs/by-name/op/openh264/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openh264";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "cisco";
-     repo = "openh264";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-vPVHXATsSWmqKOAj09WRR5jCi2NU2lq0j4K15KBzARY=";
-+    hash = "sha256-ai7lcGcQQqpsLGSwHkSs7YAoEfGCIbxdClO6JpGA+MI=";
-   };
- 
-   outputs = [ "out" "dev" ];
+Rather than a sublist, this content would probably be better structured as a note (using the `.note` admonition, see [admonitions](https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#admonitions)). Transforming it into an example (with `.example` admonition) showing some sample output would be even better, but turning it into a note is already a great step!

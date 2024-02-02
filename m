@@ -1,66 +1,60 @@
-From: "jerrita" <jerrita@users.noreply.github.com>
+From: "jerrita" <je5r1ta@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nftables: add option for flattening rulesetFile
-Date: Fri, 02 Feb 2024 14:56:30 +0000
-Message-ID: <285813@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nftables: add option for flattening rulesetFile
+Date: Fri, 02 Feb 2024 14:56:31 +0000
+Message-ID: <285813.patch.e686847d2064@nixpkgs.nixlore.dev>
+In-Reply-To: <285813@nixpkgs.nixlore.dev>
+References: <285813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285813/commits/e686847d206428b68b53a9da3b79ffbf6b2c8d7f
 X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When we use `rulesetFile` for networking.nftables, `preCheckRuleset` will not work because `ruleset.conf` is just including it. So flatten the file might be helpful.
-
-Use case:
-```nix
-networking = {
-    nftables = {
-        enable = true;
-        rulesetFile = ./firewall.nft;
-        flattenRulesetFile = true;
-        preCheckRuleset = ''
-            sed -i 's/skuid clash/skgid nogroup/g' ruleset.conf
-        '';
-    };
-    ...
-};
-```
-Related: #230745
-Closes: https://github.com/NixOS/nixpkgs/pull/230745
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Lin Jian <me@linj.tech>
 ---
+ .../modules/services/networking/nftables.nix  | 23 ++++++++++++++++---
+ 1 file changed, 20 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285813
-base-commit: 0a254180b4cad6be45aa46dce896bdb8db5d2930
+diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+index 424d005dc0b5..36d006808347 100644
+--- a/nixos/modules/services/networking/nftables.nix
++++ b/nixos/modules/services/networking/nftables.nix
+@@ -185,6 +185,19 @@ in
+           can be loaded using "nft -f".  The ruleset is updated atomically.
+         '';
+     };
++
++    networking.nftables.flattenRulesetFile = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Use `builtins.readFile` rather than `include` to handle {option}`networking.nftables.rulesetFile`. It is useful when you want to apply {option}`networking.nftables.preCheckRuleset` to {option}`networking.nftables.rulesetFile`.
++
++        ::: {.note}
++        It is expected that {option}`networking.nftables.rulesetFile` can be accessed from the build sandbox.
++        :::
++      '';
++    };
++
+     networking.nftables.tables = mkOption {
+       type = types.attrsOf (types.submodule tableSubmodule);
+ 
+@@ -293,9 +306,13 @@ in
+               }
+             '') enabledTables)}
+             ${cfg.ruleset}
+-            ${lib.optionalString (cfg.rulesetFile != null) ''
+-              include "${cfg.rulesetFile}"
+-            ''}
++            ${if cfg.rulesetFile != null then
++              if cfg.flattenRulesetFile then
++                builtins.readFile cfg.rulesetFile
++                else ''
++                  include "${cfg.rulesetFile}"
++                ''
++              else ""}
+           '';
+           checkPhase = lib.optionalString cfg.checkRuleset ''
+             cp $out ruleset.conf

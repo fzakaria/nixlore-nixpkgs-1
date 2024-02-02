@@ -1,94 +1,50 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: klee - stucking building at 99%
-Date: Fri, 02 Feb 2024 21:17:51 +0000
-Message-ID: <285896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] igraph: 0.10.8 -> 0.10.9
+Date: Fri, 02 Feb 2024 21:21:46 +0000
+Message-ID: <285897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285896
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285897
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-klee building stucks at 99%
+## Description of changes
+Diff: https://github.com/igraph/igraph/compare/0.10.8...0.10.9
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p klee
+Changelog: https://github.com/igraph/igraph/blob/0.10.9/CHANGELOG.md
 
-### Expected behavior
-Building should continue after 99% without hanging.
+## Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Additional context
-The output stucks at:
-```
- 89% [====================================================-------(B](B ETA: 00:00:01
- 90% [=====================================================------(B](B ETA: 00:00:01
- 90% [=====================================================------(B](B ETA: 00:00:01
- 90% [=====================================================------(B](B ETA: 00:00:01
- 90% [=====================================================------(B](B ETA: 00:00:01
- 90% [=====================================================------(B](B ETA: 00:00:01
- 91% [=====================================================------(B](B ETA: 00:00:01
- 91% [=====================================================------(B](B ETA: 00:00:01
- 91% [======================================================-----(B](B ETA: 00:00:01
- 91% [======================================================-----(B](B ETA: 00:00:01
- 92% [======================================================-----(B](B ETA: 00:00:01
- 92% [======================================================-----(B](B ETA: 00:00:01
- 92% [======================================================-----(B](B ETA: 00:00:01
- 92% [======================================================-----(B](B ETA: 00:00:01
- 93% [======================================================-----(B](B ETA: 00:00:01
- 93% [=======================================================----(B](B ETA: 00:00:01
- 93% [=======================================================----(B](B ETA: 00:00:01
- 93% [=======================================================----(B](B ETA: 00:00:01
- 94% [=======================================================----(B](B ETA: 00:00:01
- 94% [=======================================================----(B](B ETA: 00:00:01
- 94% [=======================================================----(B](B ETA: 00:00:00
- 94% [=======================================================----(B](B ETA: 00:00:00
- 95% [========================================================---(B](B ETA: 00:00:00
- 95% [========================================================---(B](B ETA: 00:00:00
- 95% [========================================================---(B](B ETA: 00:00:00
- 95% [========================================================---(B](B ETA: 00:00:00
- 96% [========================================================---(B](B ETA: 00:00:00
- 96% [========================================================---(B](B ETA: 00:00:00
- 96% [========================================================---(B](B ETA: 00:00:00
- 96% [=========================================================--(B](B ETA: 00:00:00
- 97% [=========================================================--(B](B ETA: 00:00:00
- 97% [=========================================================--(B](B ETA: 00:00:00
- 97% [=========================================================--(B](B ETA: 00:00:00
- 97% [=========================================================--(B](B ETA: 00:00:00
- 98% [=========================================================--(B](B ETA: 00:00:00
- 98% [=========================================================--(B](B ETA: 00:00:00
- 98% [==========================================================-(B](B ETA: 00:00:00
- 98% [==========================================================-(B](B ETA: 00:00:00
- 99% [==========================================================-(B](B ETA: 00:00:00
- 99% [==========================================================-(B](B ETA: 00:00:00
- 99% [==========================================================-(B](B ETA: 00:00:00
-```
-### Notify maintainers
-@numinit
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, Athena OS, 23.11 (Tapir), 23.11.3640.56911ef3403a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285896
+GitHub: https://github.com/NixOS/nixpkgs/pull/285897
+base-commit: 5657c5d8134b5953caabb6b66b8401daa16c7497

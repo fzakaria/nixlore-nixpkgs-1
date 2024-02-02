@@ -1,15 +1,15 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: Add mingw support
-Date: Fri, 02 Feb 2024 17:01:24 +0000
-Message-ID: <285604.c1924281451@nixpkgs.nixlore.dev>
-In-Reply-To: <285604@nixpkgs.nixlore.dev>
-References: <285604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.20 -> 1.1.20
+Date: Fri, 02 Feb 2024 17:06:22 +0000
+Message-ID: <285824.c1924293190@nixpkgs.nixlore.dev>
+In-Reply-To: <285824@nixpkgs.nixlore.dev>
+References: <285824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285604#issuecomment-1924281451
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285824#issuecomment-1924293190
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome. I will keep an eye on that PR. Appreciate your help in getting this across the finish line.
+Still no.

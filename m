@@ -1,49 +1,113 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openh264: 2.4.0 -> 2.4.1
-Date: Fri, 02 Feb 2024 13:11:38 +0000
-Message-ID: <285797@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] openh264: migrate to by-name
+Date: Fri, 02 Feb 2024 13:11:39 +0000
+Message-ID: <285797.patch.da415550f042@nixpkgs.nixlore.dev>
+In-Reply-To: <285797@nixpkgs.nixlore.dev>
+References: <285797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285797/commits/da415550f0424e94972bac762f38ec2445f8fdf2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/pull/285774 (by refining it)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openh264/package.nix          | 33 +++++++++++++++++++
+ .../libraries/openh264/default.nix            | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 33 insertions(+), 35 deletions(-)
+ create mode 100644 pkgs/by-name/op/openh264/package.nix
+ delete mode 100644 pkgs/development/libraries/openh264/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285797
-base-commit: cc0084d4e1edc8d06ec4a562ab4f7e5894a02bfb
+diff --git a/pkgs/by-name/op/openh264/package.nix b/pkgs/by-name/op/openh264/package.nix
+new file mode 100644
+index 000000000000..c250b31ecd71
+--- /dev/null
++++ b/pkgs/by-name/op/openh264/package.nix
+@@ -0,0 +1,33 @@
++{ lib, stdenv, fetchFromGitHub, nasm, windows }:
++
++stdenv.mkDerivation rec {
++  pname = "openh264";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "cisco";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-vPVHXATsSWmqKOAj09WRR5jCi2NU2lq0j4K15KBzARY=";
++  };
++
++  nativeBuildInputs = [ nasm ];
++
++  buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "ARCH=${stdenv.hostPlatform.linuxArch}"
++  ] ++ lib.optional stdenv.hostPlatform.isWindows "OS=mingw_nt";
++
++  enableParallelBuilding = true;
++
++  hardeningDisable = lib.optional stdenv.hostPlatform.isWindows "stackprotector";
++
++  meta = with lib; {
++    description = "A codec library which supports H.264 encoding and decoding";
++    homepage = "https://www.openh264.org";
++    license = licenses.bsd2;
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/development/libraries/openh264/default.nix b/pkgs/development/libraries/openh264/default.nix
+deleted file mode 100644
+index c250b31ecd71..000000000000
+--- a/pkgs/development/libraries/openh264/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, nasm, windows }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "openh264";
+-  version = "2.4.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "cisco";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-vPVHXATsSWmqKOAj09WRR5jCi2NU2lq0j4K15KBzARY=";
+-  };
+-
+-  nativeBuildInputs = [ nasm ];
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isWindows windows.pthreads;
+-
+-  makeFlags = [
+-    "PREFIX=${placeholder "out"}"
+-    "ARCH=${stdenv.hostPlatform.linuxArch}"
+-  ] ++ lib.optional stdenv.hostPlatform.isWindows "OS=mingw_nt";
+-
+-  enableParallelBuilding = true;
+-
+-  hardeningDisable = lib.optional stdenv.hostPlatform.isWindows "stackprotector";
+-
+-  meta = with lib; {
+-    description = "A codec library which supports H.264 encoding and decoding";
+-    homepage = "https://www.openh264.org";
+-    license = licenses.bsd2;
+-    platforms = platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cb3d4b12022c..4fbe89a1e7d0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24265,8 +24265,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Cocoa IOKit Kernel;
+   };
+ 
+-  openh264 = callPackage ../development/libraries/openh264 { };
+-
+   openjpeg = callPackage ../development/libraries/openjpeg { };
+ 
+   openpa = callPackage ../development/libraries/openpa { };

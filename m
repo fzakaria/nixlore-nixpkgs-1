@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Fri, 02 Feb 2024 03:20:02 +0000
-Message-ID: <285660.rc1475474651@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 03:22:46 +0000
+Message-ID: <285660.rc1475475715@nixpkgs.nixlore.dev>
 In-Reply-To: <285660.rc1475463736@nixpkgs.nixlore.dev>
 References: <285660@nixpkgs.nixlore.dev> <285660.rc1475463736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475474651
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475475715
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    downloadPage = "https://www.xp-pen.com/download/";
 > +    license = licenses.unfreeRedistributable;
 
-> Does that just mean that there will be no source copies available in the cache?
-
-Both this, and the fact that you have to explicitly set an envvar or config flag to allow for installing unfree packages.
+Well not a big deal I guess

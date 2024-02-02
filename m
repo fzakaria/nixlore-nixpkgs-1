@@ -1,76 +1,21 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mongodb: Fix cross compilation
-Date: Fri, 02 Feb 2024 12:40:05 +0000
-Message-ID: <285792.patch.9bfa405ab449@nixpkgs.nixlore.dev>
-In-Reply-To: <285792@nixpkgs.nixlore.dev>
-References: <285792@nixpkgs.nixlore.dev>
+Subject: Re: Instructions for running a Synapse server are wrong
+Date: Fri, 02 Feb 2024 12:41:40 +0000
+Message-ID: <285688.c1923728477@nixpkgs.nixlore.dev>
+In-Reply-To: <285688@nixpkgs.nixlore.dev>
+References: <285688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285792/commits/9bfa405ab4494e6e23e8645ff98156132d3f6629
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285688#issuecomment-1923728477
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/mongodb/mongodb.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+As a reminder, the synapse module used to have a way to automatically provision a postgres database: I had to patch it out in https://github.com/NixOS/nixpkgs/pull/80447 though because upstream mandated some configuration changes to the postgres database that were non-trivial to converge to. Because of that I have reservations about anything that does a setup automatically inside the module in an ad-hoc manner.
 
-diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 666e04ccd2be..928e50a0ae8c 100644
---- a/pkgs/servers/nosql/mongodb/mongodb.nix
-+++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchurl
--, scons
-+, buildPackages
- , boost
- , gperftools
- , pcre-cpp
-@@ -32,6 +32,7 @@ with lib;
- }:
- 
- let
-+  scons = buildPackages.scons;
-   python = scons.python.withPackages (ps: with ps; [
-     pyyaml
-     cheetah3
-@@ -67,8 +68,10 @@ in stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  nativeBuildInputs = [ scons ]
--                      ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
-+  nativeBuildInputs = [
-+    scons
-+    python
-+  ] ++ lib.optional stdenv.isLinux net-snmp;
- 
-   buildInputs = [
-     boost
-@@ -79,13 +82,12 @@ in stdenv.mkDerivation rec {
-     openssl
-     openldap
-     pcre-cpp
--    python
-     sasl
-     snappy
-     zlib
-   ] ++ lib.optionals stdenv.isDarwin [ Security CoreFoundation cctools ]
--  ++ lib.optionals stdenv.isLinux [ net-snmp ];
--
-+  ++ lib.optional stdenv.isLinux net-snmp
-+  ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
- 
-   # MongoDB keeps track of its build parameters, which tricks nix into
-   # keeping dependencies to build inputs in the final output.
-@@ -142,6 +144,7 @@ in stdenv.mkDerivation rec {
-   preBuild = ''
-     sconsFlags+=" CC=$CC"
-     sconsFlags+=" CXX=$CXX"
-+    sconsFlags+=" AR=$AR"
-   '' + optionalString stdenv.isAarch64 ''
-     sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
-   '';
+> Also it would very likely not work for remote postgreses and building more logic around remote/local postgres is also not great.
+
+What I'd suggest (and @RaitoBezarius probably has in mind as well) is adding some kind of `$PSQL -c 'create database foo;'` to a systemd unit (or prestart hook) _in the docs_. Perhaps with a note on how `$PSQL` should look like when connecting to a remote database.
+
+It should also be noted that synapse - as every other module in NixOS as well - has very rudimentary support for provisioning databases and thus it's the administrator's responsibility to ensure that the SQL code remains valid. An alternative that should be noted - and is probably sufficient for ~95% of all setups - is to just execute the SQL manually and deploy synapse after that until there's a better solution.

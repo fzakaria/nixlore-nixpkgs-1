@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ciflire" <Ciflire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runelite: 2.6.12 -> 2.6.13
-Date: Fri, 02 Feb 2024 15:15:41 +0000
-Message-ID: <285818.patch.8fb55db962b6@nixpkgs.nixlore.dev>
-In-Reply-To: <285818@nixpkgs.nixlore.dev>
-References: <285818@nixpkgs.nixlore.dev>
+Subject: MongoDB: Non Gsettings schemas are installed
+Date: Fri, 02 Feb 2024 15:17:31 +0000
+Message-ID: <285819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285818/commits/8fb55db962b66048c95fee0bf2dd1a79877574a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285819
+X-GitHub-Login: Ciflire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/runelite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+The application is crashing when trying to open a file
 
-diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
-index 02c41307101f..f6d205d473bc 100644
---- a/pkgs/games/runelite/default.nix
-+++ b/pkgs/games/runelite/default.nix
-@@ -11,13 +11,13 @@
- 
- maven.buildMavenPackage rec {
-   pname = "runelite";
--  version = "2.6.12";
-+  version = "2.6.13";
- 
-   src = fetchFromGitHub {
-     owner = "runelite";
-     repo = "launcher";
-     rev = version;
--    hash = "sha256-lovDkEvzclZCBu/Ha8h0j595NZ4ejefEOX7lNmzb8I8=";
-+    hash = "sha256-KE0UMtm1rypyV5FIxxiJeoP/IeSEzpzqfUyQ9UnxA0o=";
-   };
-   mvnHash = "sha256-bsJlsIXIIVzZyVgEF/SN+GgpZt6v0u800arO1c5QYHk=";
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Try to create a connection
+2. In TLS/SSL Open a file
+3. The application crashes
+
+### Expected behavior
+Supposed to open a file exploer
+
+### Screenshots
+```
+(mongodb-compass:12752): GLib-GIO-ERROR **: 16:11:39.456: No GSettings schemas are installed on the system
+[1]    12752 trace trap (core dumped)  mongodb-compass
+```
+### Additional context
+Using KDE Plasma 5 under wayland
+
+### Notify maintainers
+
+@bryanasdev000
+@r-ryantm
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.2, NixOS, 24.05 (Uakari), 24.05pre577948.97b17f32362e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos, nixpkgs"`
+ - channels(ciflire): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285819

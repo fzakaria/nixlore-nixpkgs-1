@@ -1,16 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse-matrix: have a valid `meta` attribute
+Subject: [PATCH 1/1] synapse-matrix: have a valid `meta` attribute
 Date: Fri, 02 Feb 2024 12:21:58 +0000
-Message-ID: <285687.c1923699442@nixpkgs.nixlore.dev>
-In-Reply-To: <285687@nixpkgs.nixlore.dev>
-References: <285687@nixpkgs.nixlore.dev>
+Message-ID: <285790.patch.dfce2405993a@nixpkgs.nixlore.dev>
+In-Reply-To: <285790@nixpkgs.nixlore.dev>
+References: <285790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285687#issuecomment-1923699442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285790/commits/dfce2405993ad2672cd5f9b2a1774f416756a27a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285790
+Previously, only the unwrapped derivation had it. This is problematic to report
+issues on Synapse because you cannot read the maintainers from the REPL. :)
+
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+(cherry picked from commit 295952fd5102dec076c1bbf3400c3e1009b2f5ac)
+---
+ pkgs/servers/matrix-synapse/wrapper.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+index 5b7ce47b367c..55d280e0ec65 100644
+--- a/pkgs/servers/matrix-synapse/wrapper.nix
++++ b/pkgs/servers/matrix-synapse/wrapper.nix
+@@ -41,4 +41,7 @@ stdenv.mkDerivation {
+     # for backward compatibility
+     inherit (matrix-synapse-unwrapped) plugins tools;
+   };
++
++  # Carry the maintainer, licenses, and various useful information.
++  inherit (matrix-synapse-unwrapped) meta;
+ }

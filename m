@@ -1,23 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
-Date: Thu, 01 Feb 2024 23:36:59 +0000
-Message-ID: <280874.rc1475313171@nixpkgs.nixlore.dev>
-In-Reply-To: <280874.patch.211d22eccc39@nixpkgs.nixlore.dev>
-References: <280874@nixpkgs.nixlore.dev> <280874.patch.211d22eccc39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] writeShellApplication: Document and extend arguments
+Date: Fri, 02 Feb 2024 00:11:53 +0000
+Message-ID: <280592.r1857974812@nixpkgs.nixlore.dev>
+In-Reply-To: <280592@nixpkgs.nixlore.dev>
+References: <280592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874#discussion_r1475313171
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280592#pullrequestreview-1857974812
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/kuyen-icon-theme/default.nix b/pkgs/data/icons/kuyen-icon-theme/default.nix
-> @@ -0,0 +1,28 @@
-> +{ lib, stdenvNoCC, fetchFromGitLab }:
-> +
-> +stdenvNoCC.mkDerivation rec {
+Approved.
 
-```suggestion
-stdenvNoCC.mkDerivation {
-```
+I see you pushed my suggested changes, so this definitely looks good to me! Let's merge when CI is greenish and improve anything as necessary going forward.
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

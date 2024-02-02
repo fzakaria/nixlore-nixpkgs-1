@@ -1,15 +1,23 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python311Packages.{boto3,botocore}: 1.33.6 -> 1.34.21
-Date: Thu, 01 Feb 2024 20:30:53 +0000
-Message-ID: <281799.c1922188551@nixpkgs.nixlore.dev>
-In-Reply-To: <281799@nixpkgs.nixlore.dev>
-References: <281799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Support systemd-gpt-auto-root
+Date: Fri, 02 Feb 2024 01:30:47 +0000
+Message-ID: <282022.c1922624037@nixpkgs.nixlore.dev>
+In-Reply-To: <282022@nixpkgs.nixlore.dev>
+References: <282022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281799#issuecomment-1922188551
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#issuecomment-1922624037
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased against staging
+The only thing that gives me pause is the handling of `root=`, and how it relates to https://github.com/NixOS/nixpkgs/issues/285254. I think we might instead want something like
+
+```
+options.boot.initrd.rootFS = mkOption {
+  type = types.enum [ "fstab" "gpt-auto" ];
+};
+```
+
+so that it can be extended with the other options that systemd supports in the future, rather than having this `boot.initrd.gptAutoRoot.enable` option.

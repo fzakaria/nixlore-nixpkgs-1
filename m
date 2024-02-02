@@ -1,49 +1,49 @@
-From: "szucsitg" <szucsitg@users.noreply.github.com>
+From: "Adam Szucs-Matyas" <32290917+szucsitg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailcatcher: fix libxml2.12 breaking change
-Date: Fri, 02 Feb 2024 15:28:24 +0000
-Message-ID: <285822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailcatcher: fix libxml2.12 breaking change
+Date: Fri, 02 Feb 2024 15:28:25 +0000
+Message-ID: <285822.patch.f37cd58bf67c@nixpkgs.nixlore.dev>
+In-Reply-To: <285822@nixpkgs.nixlore.dev>
+References: <285822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285822/commits/f37cd58bf67cae933e1ed798e71ea4759779e9b1
 X-GitHub-Login: szucsitg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changes nokogiri package's version from 1.15.3 to 1.16.0, which fixed the libxml2.12 breaking changes. without the package upgrade mail catcher is currently broken.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/web/mailcatcher/Gemfile.lock | 2 +-
+ pkgs/development/web/mailcatcher/gemset.nix   | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285822
-base-commit: 8466139ab0d5ae7dce06f01498d89986fd5a268f
+diff --git a/pkgs/development/web/mailcatcher/Gemfile.lock b/pkgs/development/web/mailcatcher/Gemfile.lock
+index b2268cfba6da..9f931928053d 100644
+--- a/pkgs/development/web/mailcatcher/Gemfile.lock
++++ b/pkgs/development/web/mailcatcher/Gemfile.lock
+@@ -71,7 +71,7 @@ GEM
+       timeout
+     net-smtp (0.3.3)
+       net-protocol
+-    nokogiri (1.15.3)
++    nokogiri (1.16.0)
+       mini_portile2 (~> 2.8.2)
+       racc (~> 1.4)
+     psych (5.1.0)
+diff --git a/pkgs/development/web/mailcatcher/gemset.nix b/pkgs/development/web/mailcatcher/gemset.nix
+index 65595451c5cb..7dd515a37437 100644
+--- a/pkgs/development/web/mailcatcher/gemset.nix
++++ b/pkgs/development/web/mailcatcher/gemset.nix
+@@ -300,10 +300,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "1jw8a20a9k05fpz3q24im19b97idss3179z76yn5scc5b8lk2rl7";
++      sha256 = "1l8b0i24h4irivyhwy9xmkjbggw86cxkzkiqdqg0jpcp9qc8h4rl";
+       type = "gem";
+     };
+-    version = "1.15.3";
++    version = "1.16.0";
+   };
+   psych = {
+     dependencies = ["stringio"];

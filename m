@@ -1,16 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: enable darwin support
-Date: Fri, 02 Feb 2024 10:12:32 +0000
-Message-ID: <283346.c1923488765@nixpkgs.nixlore.dev>
-In-Reply-To: <283346@nixpkgs.nixlore.dev>
-References: <283346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] autobrr: add package/module/test for autobrr
+Date: Fri, 02 Feb 2024 16:04:12 +0000
+Message-ID: <283389.rc1476249150@nixpkgs.nixlore.dev>
+In-Reply-To: <283389.r1859601841@nixpkgs.nixlore.dev>
+References: <283389@nixpkgs.nixlore.dev> <283389.r1859601841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283346#issuecomment-1923488765
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283389#discussion_r1476249150
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #285770
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -356,7 +356,7 @@ in
+>        rstudio-server = 324;
+>        localtimed = 325;
+>        automatic-timezoned = 326;
+> -
+> +      autobrr = 327;
+
+Please don't introduce any new `uid`.

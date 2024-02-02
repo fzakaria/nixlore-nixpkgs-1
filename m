@@ -1,15 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd: drop upstreamed stage-1 unit dependencies
-Date: Fri, 02 Feb 2024 01:35:18 +0000
-Message-ID: <285411.merged.1706837718@nixpkgs.nixlore.dev>
-In-Reply-To: <285411@nixpkgs.nixlore.dev>
-References: <285411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libusb1: 1.0.26 -> 1.0.27
+Date: Fri, 02 Feb 2024 02:09:11 +0000
+Message-ID: <285465.c1922661682@nixpkgs.nixlore.dev>
+In-Reply-To: <285465@nixpkgs.nixlore.dev>
+References: <285465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285411
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285465#issuecomment-1922661682
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c1a6046a2327be58a964d967d3e505b3406fd7f.
+> I see that one of the new features is a build target for webassembly using webusb. Not sure if this is worth supporting?
+
+I am not sure if this is relevant for nixpkgs.

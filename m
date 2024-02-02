@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubergrunt: 0.14.1 -> 0.14.2
-Date: Fri, 02 Feb 2024 03:38:40 +0000
-Message-ID: <285695.patch.33f5eba75243@nixpkgs.nixlore.dev>
-In-Reply-To: <285695@nixpkgs.nixlore.dev>
-References: <285695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Fri, 02 Feb 2024 03:39:27 +0000
+Message-ID: <285660.rc1475484602@nixpkgs.nixlore.dev>
+In-Reply-To: <285660.patch.c3c09a31e6fb@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev> <285660.patch.c3c09a31e6fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285695/commits/33f5eba75243d181061f52eeb282eb057f536ac1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475484602
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubergrunt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xp/xppen/package.nix b/pkgs/by-name/xp/xppen/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +        runHook postInstall
+> +  '';
+> +
+> +  postInstall = ''
+> +        substituteInPlace $out/share/applications/xppentablet.desktop \
+> +          --replace "/usr/lib/pentablet/PenTablet.sh" "PenTablet" \
+> +          --replace "/usr/share/icons/hicolor/256x256/apps/xppentablet.png" "xppentablet"
+> +  '';
 
-diff --git a/pkgs/applications/networking/cluster/kubergrunt/default.nix b/pkgs/applications/networking/cluster/kubergrunt/default.nix
-index f872fa74f5df..e5a5e1ba9f4b 100644
---- a/pkgs/applications/networking/cluster/kubergrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/kubergrunt/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "kubergrunt";
--  version = "0.14.1";
-+  version = "0.14.2";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = "kubergrunt";
-     rev = "v${version}";
--    sha256 = "sha256-bPZZzvbHynW0FtfmE78agBDADmCyBS2a4E/K+tJHkQY=";
-+    sha256 = "sha256-r2lx+R/TQxD/miCJK3V//N3gKiCrg/mneT9BS+ZqRiU=";
-   };
- 
-   vendorHash = "sha256-K24y41qpuyBHqljUAtNQu3H8BNqznxYOsvEVo+57OtY=";
+We don't really have that many style guidelines yet (waiting for [RFC 166](https://github.com/NixOS/rfcs/pull/166)), but 2 space indents is part of the ones we have: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#syntax
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/bin $out/share
+    cp -r App/usr/lib/pentablet/. $out/bin
+    rm $out/bin/PenTablet.sh
+    cp -r App/usr/share/. $out/share
+    rm -r $out/bin/lib
+    cp -r App/lib $out/lib
+    runHook postInstall
+  '';
+
+  postInstall = ''
+    substituteInPlace $out/share/applications/xppentablet.desktop \
+      --replace "/usr/lib/pentablet/PenTablet.sh" "PenTablet" \
+      --replace "/usr/share/icons/hicolor/256x256/apps/xppentablet.png" "xppentablet"
+  '';
+```

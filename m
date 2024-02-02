@@ -1,33 +1,20 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Fri, 02 Feb 2024 00:55:53 +0000
-Message-ID: <285660.rc1475388008@nixpkgs.nixlore.dev>
-In-Reply-To: <285660.rc1475364096@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev> <285660.rc1475364096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] strace: 6.6 -> 6.7
+Date: Fri, 02 Feb 2024 00:58:01 +0000
+Message-ID: <285677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475388008
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285677
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/xppen.nix b/nixos/modules/programs/xppen.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      cfg.package
-> +    ];
-> +
-> +    services.udev.extraRules = ''
-> +      # XPPen PenTablet rules
-> +      KERNEL=="uinput",MODE:="0666",OPTIONS+="static_node=uinput"
-> +      SUBSYSTEMS=="usb",ATTRS{idVendor}=="28bd",MODE:="0666"
-> +    '';
+Bot-based backport to `release-23.11`, triggered by a label in #285038.
 
-It doesn't automatically activate them unfortunately, you'll still need the module for that. But other people using nixpkgs for non-nixos systems will benefit from having these sorts of files available. Exactly how they use nixpkgs, and how they install these files is up to them.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-If you install it in something like `$out/lib/udev.d/rules/50-xppen.rules`, this can be rewritten as:
-
-```suggestion
-    services.udev.packages = [ cfg.package ];
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285677
+base-commit: 8051555d494bf37cebc687e2be6a4d326c024948

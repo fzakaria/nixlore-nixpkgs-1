@@ -1,43 +1,38 @@
-From: "cwyc" <cwyc@users.noreply.github.com>
+From: "cwyc" <hello@cwyc.page>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webp-pixbuf-thumbnailer: 0.2.2 -> 0.2.6
-Date: Fri, 02 Feb 2024 02:00:27 +0000
-Message-ID: <285685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] webp-pixbuf-thumbnailer: 0.2.2 -> 0.2.6
+Date: Fri, 02 Feb 2024 02:00:28 +0000
+Message-ID: <285685.patch.17005cee029b@nixpkgs.nixlore.dev>
+In-Reply-To: <285685@nixpkgs.nixlore.dev>
+References: <285685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285685/commits/17005cee029b21ac6615bcc1365278000489ad94
 X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrading to [release 0.2.6](https://github.com/aruiz/webp-pixbuf-loader/releases/tag/0.2.6).
-Tested thumbnailer binary.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285685
-base-commit: 8c1a6046a2327be58a964d967d3e505b3406fd7f
+ pkgs/development/libraries/webp-pixbuf-loader/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/webp-pixbuf-loader/default.nix b/pkgs/development/libraries/webp-pixbuf-loader/default.nix
+index 1f36ffc1c666..b3f4e4d48390 100644
+--- a/pkgs/development/libraries/webp-pixbuf-loader/default.nix
++++ b/pkgs/development/libraries/webp-pixbuf-loader/default.nix
+@@ -15,13 +15,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "webp-pixbuf-loader";
+-  version = "0.2.2";
++  version = "0.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "aruiz";
+     repo = "webp-pixbuf-loader";
+     rev = version;
+-    sha256 = "sha256-TdZK2OTwetLVmmhN7RZlq2NV6EukH1Wk5Iwer2W/aHc=";
++    sha256 = "sha256-2GDH5+YCwb2mPdMfEscmWDOzdGnWRcppE+4rcDCZog4=";
+   };
+ 
+   nativeBuildInputs = [

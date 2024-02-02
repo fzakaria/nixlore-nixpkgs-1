@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2023.13 -> 1.2024.0
-Date: Fri, 02 Feb 2024 16:28:04 +0000
-Message-ID: <285711.merged.1706891284@nixpkgs.nixlore.dev>
-In-Reply-To: <285711@nixpkgs.nixlore.dev>
-References: <285711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aliza: init at 1.9.7
+Date: Fri, 02 Feb 2024 16:28:16 +0000
+Message-ID: <285657.c1924214679@nixpkgs.nixlore.dev>
+In-Reply-To: <285657@nixpkgs.nixlore.dev>
+References: <285657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285711
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285657#issuecomment-1924214679
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79a23af83e26474cb29f1b41a4bbcc4253c7bc37.
+Maybe it would make more sense to import `libsForQt5` as an argument in the package, and access the qt packages through `libsForQt5.<name>`?

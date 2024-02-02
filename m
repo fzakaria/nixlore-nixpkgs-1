@@ -1,17 +1,31 @@
-From: "lasers" <lasers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryujinx: 1.1.1102 -> 1.1.1154
-Date: Thu, 01 Feb 2024 23:24:52 +0000
-Message-ID: <278605.c1922466810@nixpkgs.nixlore.dev>
-In-Reply-To: <278605@nixpkgs.nixlore.dev>
-References: <278605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyemvue: init at 0.18.0
+Date: Fri, 02 Feb 2024 00:23:49 +0000
+Message-ID: <278804.rc1475362953@nixpkgs.nixlore.dev>
+In-Reply-To: <278804.patch.0740d47320a7@nixpkgs.nixlore.dev>
+References: <278804@nixpkgs.nixlore.dev> <278804.patch.0740d47320a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278605#issuecomment-1922466810
-X-GitHub-Login: lasers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278804#discussion_r1475362953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is problematic because of wrappers... Do we pick `Ryujinx`, `Ryujinx.Ava`, or `Ryujinx.Headless.SDL2`?  I put in  `Ryujinx.Wrapper` for now... I tested it with `dex` and it launched the game fine. 
+> diff --git a/pkgs/development/python-modules/pyemvue/default.nix b/pkgs/development/python-modules/pyemvue/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, pycognito
+> +, typing-extensions
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyemvue";
+> +  version = "0.18.0";
+> +  format = "pyproject";
 
-I'm guessing this should be decoupled into separate packages so `Ryujinx.sh` would work fine without individual wrappers. Not something I can do as I barely know nix. Also, an issue with `gamemode`. Can you look into this for next Ryujinx PR?
+```suggestion
+  pyproject = true;
+```
+
+we changed that slightly recently but behind the backs it functions the same

@@ -1,27 +1,23 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] autobrr: add package/module/test for autobrr
-Date: Fri, 02 Feb 2024 16:10:36 +0000
-Message-ID: <283389.rc1476256516@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 16:11:02 +0000
+Message-ID: <283389.rc1476257090@nixpkgs.nixlore.dev>
 In-Reply-To: <283389.r1859601841@nixpkgs.nixlore.dev>
 References: <283389@nixpkgs.nixlore.dev> <283389.r1859601841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283389#discussion_r1476256516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283389#discussion_r1476257090
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/autobrr.nix b/nixos/modules/services/misc/autobrr.nix
-> @@ -0,0 +1,106 @@
-> [...]
+> diff --git a/nixos/tests/autobrr.nix b/nixos/tests/autobrr.nix
+> @@ -0,0 +1,16 @@
+> +import ./make-test-python.nix ({ lib, ... }:
 > +
-> +      dataDir = mkOption {
-> +        type = types.path;
-> +        default = "/var/lib/autobrr";
-> +        description = lib.mdDoc ''
-> +            The directory where Autobrr will create files.
-> +          '';
-> +      };
+> +{
+> +  name = "autobrr";
+> +  meta.maintainers = with lib.maintainers; [ etu ];
 
-This is not used outside of the `autobrr` user home, and being created by tmpfiles.
+Wrong maintainer.

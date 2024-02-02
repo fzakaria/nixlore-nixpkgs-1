@@ -1,15 +1,26 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_arcan_0.6.2.1_=E2=86=92_0.6.3?=
-Date: Fri, 02 Feb 2024 18:50:38 +0000
-Message-ID: <285842.c1924487763@nixpkgs.nixlore.dev>
-In-Reply-To: <285842@nixpkgs.nixlore.dev>
-References: <285842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.32 -> 1.34.33
+Date: Fri, 02 Feb 2024 18:50:44 +0000
+Message-ID: <285851.c1924488144@nixpkgs.nixlore.dev>
+In-Reply-To: <285851@nixpkgs.nixlore.dev>
+References: <285851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285842#issuecomment-1924487763
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285851#issuecomment-1924488144
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Question: what about the other projects? There are many experimental DEs they keep...
+Result of `nixpkgs-review pr 285851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist

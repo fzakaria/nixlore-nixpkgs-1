@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moar: 1.23.0 -> 1.23.4
-Date: Fri, 02 Feb 2024 00:03:20 +0000
-Message-ID: <285670.patch.8800e9dc4ecc@nixpkgs.nixlore.dev>
-In-Reply-To: <285670@nixpkgs.nixlore.dev>
-References: <285670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-dist: 0.8.2 -> 0.11.1
+Date: Fri, 02 Feb 2024 00:06:31 +0000
+Message-ID: <285666.c1922523849@nixpkgs.nixlore.dev>
+In-Reply-To: <285666@nixpkgs.nixlore.dev>
+References: <285666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285670/commits/8800e9dc4ecc49ec3dbc3f463f17f4bbbbd1411c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285666#issuecomment-1922523849
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/moar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It seems that nixpkgs-update does have logic for prereleases, but it doesn't recognize `prerelease`: https://github.com/ryantm/nixpkgs-update/blob/06c801641238b1b57320987337b048c98fa0793d/src/Version.hs#L121
 
-diff --git a/pkgs/tools/misc/moar/default.nix b/pkgs/tools/misc/moar/default.nix
-index e5d949a2e4a6..9d34700d13f6 100644
---- a/pkgs/tools/misc/moar/default.nix
-+++ b/pkgs/tools/misc/moar/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "moar";
--  version = "1.23.0";
-+  version = "1.23.4";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-tnFJKHrK1QlACYsiLlc5EX3du4H+nekEaeV+7wUsx48=";
-+    hash = "sha256-gttx2AQMSaU7JE/UwZsUwsgTbUmkQKvCzlt+TuTGP0A=";
-   };
- 
-   vendorHash = "sha256-1u/2OlMX2FuZaxWnpU4n5r/4xKe+rK++GoCJiSq/BdE=";
+I'm not sure if nixpkgs-update skips prereleases or is this only used for version comparisons, so I'm not sure if adding `prerelease` to the list would prevent this from happening, @ryantm do you have a better idea on what could be done here?

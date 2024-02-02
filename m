@@ -1,17 +1,19 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] sbcl: remove patches, enable checks, allow overriding
-Date: Fri, 02 Feb 2024 03:39:04 +0000
-Message-ID: <262107.c1922749235@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 10:49:27 +0000
+Message-ID: <262107.c1923552524@nixpkgs.nixlore.dev>
 In-Reply-To: <262107@nixpkgs.nixlore.dev>
 References: <262107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107#issuecomment-1922749235
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262107#issuecomment-1923552524
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, `env` is clearly in the `PATH`: "https://logs.ofborg.org/?key=nixos/nixpkgs.262107&attempt_id=4ba24723-0121-4e76-b1dc-e087c3a8d1f9". And why wouldn't it be...
+While fully reproducing ofborg checks is complicated, here it is just `nix-build './nixpkgs-pr-checkout' -A sbcl` that fails. Can reproduce locally on x86_64-linux, would expect the same to happen with a stock NixOS VM. (I am using Nixpkgs kernel and Nixpkgs Nix with not that exotic of a configuration, so sandboxing should work the same).
 
-I'll keep debugging some more but it's a very frustrating process because I have a hard time reproducing an ofborg runner. It'd be nice if there were an .iso or a nixos config or something like that which I could just load locally to play around with :/
+A build does take a long time, indeed…
+
+(I wonder if ECL would be faster or slower)

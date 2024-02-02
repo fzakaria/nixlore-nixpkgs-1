@@ -1,20 +1,56 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kpcyrd" <git@rxv.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] sniffglue: enable darwin support
-Date: Fri, 02 Feb 2024 10:12:31 +0000
-Message-ID: <285770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sniffglue: enable darwin support
+Date: Fri, 02 Feb 2024 10:12:32 +0000
+Message-ID: <285770.patch.bde94a58c7b7@nixpkgs.nixlore.dev>
+In-Reply-To: <285770@nixpkgs.nixlore.dev>
+References: <285770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285770/commits/bde94a58c7b7bd3a16e97ab63d75e83c2429a25d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283346.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 80823874927a60e0712c247aae0cb861dd81c53f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285770
-base-commit: c3e9c0b5f8242f8d2a52136f58ec663c4d5d4b26
+ pkgs/tools/networking/sniffglue/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
+index be6a95f4e928..a17ecad26066 100644
+--- a/pkgs/tools/networking/sniffglue/default.nix
++++ b/pkgs/tools/networking/sniffglue/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, fetchFromGitHub, rustPlatform, libpcap, libseccomp, pkg-config }:
++{ lib
++, fetchFromGitHub
++, libpcap
++, libseccomp
++, pkg-config
++, rustPlatform
++, stdenv
++}:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sniffglue";
+@@ -15,13 +22,17 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ libpcap libseccomp ];
++  buildInputs = [
++    libpcap
++  ] ++ lib.optionals stdenv.isLinux [
++    libseccomp
++  ];
+ 
+   meta = with lib; {
+     description = "Secure multithreaded packet sniffer";
+     homepage = "https://github.com/kpcyrd/sniffglue";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ xrelkd ];
+-    platforms = platforms.linux;
++    platforms = platforms.linux ++ platforms.darwin;
+   };
+ }

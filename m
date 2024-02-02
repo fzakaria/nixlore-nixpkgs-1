@@ -1,27 +1,28 @@
-From: "octodi" <octodi@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nist-feed: init at 0-unstable-2024-01-20
-Date: Fri, 02 Feb 2024 19:43:07 +0000
-Message-ID: <284812.rc1476608990@nixpkgs.nixlore.dev>
-In-Reply-To: <284812.rc1470110879@nixpkgs.nixlore.dev>
-References: <284812@nixpkgs.nixlore.dev> <284812.rc1470110879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/timezone: stop using mode direct-symlink for linking localtime
+Date: Fri, 02 Feb 2024 20:01:14 +0000
+Message-ID: <284641.c1924594362@nixpkgs.nixlore.dev>
+In-Reply-To: <284641@nixpkgs.nixlore.dev>
+References: <284641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284812#discussion_r1476608990
-X-GitHub-Login: octodi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284641#issuecomment-1924594362
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/nist-feed.nix b/nixos/modules/programs/nist-feed.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    programs.nist-feed = {
-> +      enable = mkEnableOption (mdDoc "NIST Feed notifies you about the newest published CVEs.");
-> +      package = mkPackageOption pkgs "nist-feed" { };
-> +      arguments = mkOption {
-> +        type = types.str;
-> +        default = "-l -s CRITICAL";
-> +        description = mdDoc ''lib.
-> +          Arguments to provide to NIST-Feed.
+Wouldn't the following code work:
+```
+lib.optionalAttrs (config.time.timeZone != null) {
+  localtime.source = "/etc/zoneinfo/${config.time.timeZone}";
+  localtime.mode = "symlink";
+};
+```
 
-Done
+This keeps the indirection because the systemd requirements, but fixes perlless activation since creating a symlink to a non-existent absolute path is allowed.
+
+It looks like `direct-symlink` is a hack to get a symlink but `gid` or `uid` was set for some reason:
+https://github.com/NixOS/nixpkgs/blob/5fd6c33068e0c63011559ec4711e26107e4d8b6b/nixos/modules/system/etc/setup-etc.pl#L113-L134
+
+Neither are the case here, so it is likely safe to remove this entirely.

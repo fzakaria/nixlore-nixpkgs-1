@@ -1,39 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gromacs: fix build on Darwin, add OpenMP for Darwin
-Date: Fri, 02 Feb 2024 14:19:09 +0000
-Message-ID: <285772.c1923980794@nixpkgs.nixlore.dev>
-In-Reply-To: <285772@nixpkgs.nixlore.dev>
-References: <285772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] gitea: prevent unauthorized access to containers from public repos if REQUIRE_SIGNIN_VIEW is set
+Date: Fri, 02 Feb 2024 14:19:25 +0000
+Message-ID: <285577.merged.1706883565@nixpkgs.nixlore.dev>
+In-Reply-To: <285577@nixpkgs.nixlore.dev>
+References: <285577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285772#issuecomment-1923980794
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285577
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285772` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- gromacsCudaMpi
-- gromacsCudaMpi.dev
-- gromacsCudaMpi.man
-
-  15 packages built:
-
-- gromacs
-- gromacs.dev
-- gromacs.man
-- gromacsDouble
-- gromacsDouble.dev
-- gromacsDouble.man
-- gromacsDoubleMpi
-- gromacsDoubleMpi.dev
-- gromacsDoubleMpi.man
-- gromacsMpi
-- gromacsMpi.dev
-- gromacsMpi.man
-- gromacsPlumed
-- gromacsPlumed.dev
-- gromacsPlumed.man
+Merged into release-23.11 as 39d8adc12a930db5abd121a7169ddc85b49f17a0.

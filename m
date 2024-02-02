@@ -1,56 +1,167 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] build-support/php: set `COMPOSER_ROOT_VERSION` environment variable
-Date: Fri, 02 Feb 2024 15:57:21 +0000
-Message-ID: <285828@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] build-support/php: set `COMPOSER_ROOT_VERSION` by default
+Date: Fri, 02 Feb 2024 15:57:22 +0000
+Message-ID: <285828.patch.f43fb4c11083@nixpkgs.nixlore.dev>
+In-Reply-To: <285828@nixpkgs.nixlore.dev>
+References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/f43fb4c110836bcbbbb5e6265f0d05293b819d7d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR:
-
-- [x] Create a bash file containing useful functions used in both hooks
-- [x] Switch some derivations to using `buildComposerProject` wrapper
-- [x] Fix and bump PHP-Parallel-Lint (_cannot use 1.3.2 any more_ because `nette/tester` doesn't exist any more, see https://github.com/php-parallel-lint/PHP-Parallel-Lint/commit/11d8c5185eb153ec12325e51c78a2c3a4909bacc#diff-d2ab9925cad7eac58e0ff4cc0d251a937ecf49e4b6bf57f8b95aab76648a9d34 and there is no new tag ever since, see https://github.com/php-parallel-lint/PHP-Parallel-Lint/issues/153)
-- [x] Bump PSalm to 5.22.1 (This PR yields https://github.com/vimeo/psalm/pull/10645 which has yield https://github.com/vimeo/psalm/pull/10647)
-- [x] add `php-codesniffer` built from sources now, deprecate `phpcs` and `phpcbf` which depends on `php-codesniffer` now
-- [x] Bump a couple of other derivations
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../php/hooks/composer-install-hook.sh              | 12 ++++++++----
+ .../php/hooks/composer-repository-hook.sh           |  7 ++++++-
+ pkgs/build-support/php/hooks/default.nix            | 13 ++++++++++++-
+ pkgs/build-support/php/hooks/php-script-utils.bash  | 12 ++++++++++++
+ 4 files changed, 38 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/build-support/php/hooks/php-script-utils.bash
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285828
-base-commit: 5b235cc5706ec7e65ec9c07bd74d117739e7e1e7
+diff --git a/pkgs/build-support/php/hooks/composer-install-hook.sh b/pkgs/build-support/php/hooks/composer-install-hook.sh
+index 6e7fb5d7503b..a84a9e3aa862 100644
+--- a/pkgs/build-support/php/hooks/composer-install-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-install-hook.sh
+@@ -9,6 +9,8 @@ preBuildHooks+=(composerInstallBuildHook)
+ preCheckHooks+=(composerInstallCheckHook)
+ preInstallHooks+=(composerInstallInstallHook)
+ 
++source @phpScriptUtils@
++
+ composerInstallConfigureHook() {
+     echo "Executing composerInstallConfigureHook"
+ 
+@@ -22,6 +24,8 @@ composerInstallConfigureHook() {
+     fi
+ 
+     if [[ ! -f "composer.lock" ]]; then
++        setComposeRootVersion
++
+         composer \
+             --no-ansi \
+             --no-install \
+@@ -75,6 +79,8 @@ composerInstallConfigureHook() {
+ composerInstallBuildHook() {
+     echo "Executing composerInstallBuildHook"
+ 
++    setComposeRootVersion
++
+     # Since this file cannot be generated in the composer-repository-hook.sh
+     # because the file contains hardcoded nix store paths, we generate it here.
+     composer-local-repo-plugin --no-ansi build-local-repo -m "${composerRepository}" .
+@@ -90,7 +96,6 @@ composerInstallBuildHook() {
+ 
+     # Since the composer.json file has been modified in the previous step, the
+     # composer.lock file needs to be updated.
+-    COMPOSER_ROOT_VERSION="${version}" \
+     composer \
+       --lock \
+       --no-ansi \
+@@ -134,11 +139,10 @@ composerInstallCheckHook() {
+ composerInstallInstallHook() {
+     echo "Executing composerInstallInstallHook"
+ 
++    setComposeRootVersion
++
+     # Finally, run `composer install` to install the dependencies and generate
+     # the autoloader.
+-    # The COMPOSER_ROOT_VERSION environment variable is needed only for
+-    # vimeo/psalm.
+-    COMPOSER_ROOT_VERSION="${version}" \
+     composer \
+       --no-ansi \
+       --no-interaction \
+diff --git a/pkgs/build-support/php/hooks/composer-repository-hook.sh b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+index 03783d9d639c..bb3017bd98c9 100644
+--- a/pkgs/build-support/php/hooks/composer-repository-hook.sh
++++ b/pkgs/build-support/php/hooks/composer-repository-hook.sh
+@@ -10,6 +10,8 @@ preBuildHooks+=(composerRepositoryBuildHook)
+ preCheckHooks+=(composerRepositoryCheckHook)
+ preInstallHooks+=(composerRepositoryInstallHook)
+ 
++source @phpScriptUtils@
++
+ composerRepositoryConfigureHook() {
+     echo "Executing composerRepositoryConfigureHook"
+ 
+@@ -18,7 +20,8 @@ composerRepositoryConfigureHook() {
+     fi
+ 
+     if [[ ! -f "composer.lock" ]]; then
+-        COMPOSER_ROOT_VERSION="${version}" \
++        setComposeRootVersion
++
+         composer \
+             --no-ansi \
+             --no-install \
+@@ -55,6 +58,8 @@ composerRepositoryBuildHook() {
+ 
+     mkdir -p repository
+ 
++    setComposeRootVersion
++
+     # Build the local composer repository
+     # The command 'build-local-repo' is provided by the Composer plugin
+     # nix-community/composer-local-repo-plugin.
+diff --git a/pkgs/build-support/php/hooks/default.nix b/pkgs/build-support/php/hooks/default.nix
+index 240ec640723a..98e81c88f9e9 100644
+--- a/pkgs/build-support/php/hooks/default.nix
++++ b/pkgs/build-support/php/hooks/default.nix
+@@ -2,18 +2,28 @@
+ , makeSetupHook
+ , diffutils
+ , jq
++, writeShellApplication
+ , moreutils
+ , makeBinaryWrapper
+ , cacert
+ , buildPackages
+ }:
+ 
++let
++  php-script-utils = writeShellApplication {
++    name = "php-script-utils";
++    runtimeInputs = [ jq ];
++    text = builtins.readFile ./php-script-utils.bash;
++  };
++in
+ {
+   composerRepositoryHook = makeSetupHook
+     {
+       name = "composer-repository-hook.sh";
+       propagatedBuildInputs = [ jq moreutils cacert ];
+-      substitutions = { };
++      substitutions = {
++        phpScriptUtils = lib.getExe php-script-utils;
++      };
+     } ./composer-repository-hook.sh;
+ 
+   composerInstallHook = makeSetupHook
+@@ -24,6 +34,7 @@
+         # Specify the stdenv's `diff` by abspath to ensure that the user's build
+         # inputs do not cause us to find the wrong `diff`.
+         cmp = "${lib.getBin buildPackages.diffutils}/bin/cmp";
++        phpScriptUtils = lib.getExe php-script-utils;
+       };
+     } ./composer-install-hook.sh;
+ }
+diff --git a/pkgs/build-support/php/hooks/php-script-utils.bash b/pkgs/build-support/php/hooks/php-script-utils.bash
+new file mode 100644
+index 000000000000..163d9306f5f4
+--- /dev/null
++++ b/pkgs/build-support/php/hooks/php-script-utils.bash
+@@ -0,0 +1,12 @@
++declare version
++
++setComposeRootVersion() {
++    set +e # Disable exit on error
++
++    if [[ -v version ]]; then
++        echo -e "\e[32mSetting COMPOSER_ROOT_VERSION to $version\e[0m"
++        export COMPOSER_ROOT_VERSION=$version
++    fi
++
++    set -e
++}

@@ -1,29 +1,22 @@
-From: "gesker" <gesker@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pg_graphql - PostgreSQL Extension
-Date: Fri, 02 Feb 2024 18:52:38 +0000
-Message-ID: <285874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.aliyun-python-sdk-iot: 8.58.0 -> 8.59.0
+Date: Fri, 02 Feb 2024 18:53:47 +0000
+Message-ID: <285852.c1924493487@nixpkgs.nixlore.dev>
+In-Reply-To: <285852@nixpkgs.nixlore.dev>
+References: <285852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285874
-X-GitHub-Login: gesker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285852#issuecomment-1924493487
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 285852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-GraphQL extension for PostgreSql
+  4 packages built:
 
-Does not appear to be on the current list of extensions found [here](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/databases/postgresql.md#opt-services.postgresql.enable).
-
-There appears to be a repository [nix-postgres](https://github.com/supabase/nix-postgres/tree/main/ext) that has a nix file related  to this extension but the repository with the nix file is labeled experimental. Experimental looks be referring to some other tooling in that repo rather than the extension itself as the [actual repository for the extension](https://github.com/supabase/pg_graphql) is **not** marked experimental.
-
-**Metadata**
-
-* homepage URL: https://supabase.com/docs/guides/database/extensions/pg_graphql
-* source URL: https://github.com/supabase/pg_graphql
-* license: bsd
-* platforms: darwin, linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/285874
+- python311Packages.aliyun-python-sdk-iot
+- python311Packages.aliyun-python-sdk-iot.dist
+- python312Packages.aliyun-python-sdk-iot
+- python312Packages.aliyun-python-sdk-iot.dist

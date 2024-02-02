@@ -1,50 +1,41 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gromacs: fix build on Darwin, add OpenMP for Darwin
-Date: Fri, 02 Feb 2024 10:21:33 +0000
-Message-ID: <285772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gromacs: fix build on Darwin, add OpenMP for Darwin
+Date: Fri, 02 Feb 2024 10:21:34 +0000
+Message-ID: <285772.patch.13eb3a2abeea@nixpkgs.nixlore.dev>
+In-Reply-To: <285772@nixpkgs.nixlore.dev>
+References: <285772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285772/commits/13eb3a2abeea3a30339bcd75575d08a6644987f1
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Gromacs enables OpenMP by default and fails its configure if it can not build with OpenMP.
-
-Broke with the update: https://github.com/NixOS/nixpkgs/pull/285516
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Gromacs enables OpenMP by default and fails its configure
+if it can not build with OpenMP.
 ---
+ .../science/molecular-dynamics/gromacs/default.nix             | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285772
-base-commit: 44e0ecf96c92ef1254d028e90b62ea236dedfd1e
+diff --git a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+index 80eee27eb2d9..b3a95034ca54 100644
+--- a/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
++++ b/pkgs/applications/science/molecular-dynamics/gromacs/default.nix
+@@ -7,6 +7,7 @@
+ , perl
+ , blas
+ , lapack
++, llvmPackages
+ , mpi
+ , cudaPackages
+ , plumed
+@@ -77,7 +78,7 @@ in stdenv.mkDerivation rec {
+     cudaPackages.cuda_cudart
+     cudaPackages.libcufft
+     cudaPackages.cuda_profiler_api
+-  ];
++  ] ++ lib.optional stdenv.isDarwin llvmPackages.openmp;
+ 
+   propagatedBuildInputs = lib.optional enableMpi mpi;
+   propagatedUserEnvPkgs = lib.optional enableMpi mpi;

@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsctl: unpin go
-Date: Fri, 02 Feb 2024 23:24:55 +0000
-Message-ID: <282039.merged.1706916295@nixpkgs.nixlore.dev>
-In-Reply-To: <282039@nixpkgs.nixlore.dev>
-References: <282039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Fri, 02 Feb 2024 23:37:48 +0000
+Message-ID: <281805.c1924907031@nixpkgs.nixlore.dev>
+In-Reply-To: <281805@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282039
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#issuecomment-1924907031
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1df0870bb92e82732529cf98441bb058bb2803e9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3377

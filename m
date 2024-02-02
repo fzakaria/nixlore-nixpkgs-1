@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-documentserver: 7.5.1 -> 8.1.1
-Date: Fri, 02 Feb 2024 16:51:47 +0000
-Message-ID: <285838.patch.41b3cc4addc4@nixpkgs.nixlore.dev>
-In-Reply-To: <285838@nixpkgs.nixlore.dev>
-References: <285838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjpeg_turbo: Add mingw support
+Date: Fri, 02 Feb 2024 16:52:38 +0000
+Message-ID: <285604.c1924263797@nixpkgs.nixlore.dev>
+In-Reply-To: <285604@nixpkgs.nixlore.dev>
+References: <285604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285838/commits/41b3cc4addc489a5633cc99c042ea4749057d8b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285604#issuecomment-1924263797
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+That PR went to staging because it has too many rebuilds to land on master, so we certainly can't cherry-pick it for the same reason. The patches aren't the same for `libjpeg_turbo` 3.0.2 and 2.1.5.1, either.
 
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index 7369e0b25bb0..278259459a54 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -15,11 +15,11 @@ let
-   # var/www/onlyoffice/documentserver/server/DocService/docservice
-   onlyoffice-documentserver = stdenv.mkDerivation rec {
-     pname = "onlyoffice-documentserver";
--    version = "7.5.1";
-+    version = "8.1.1";
- 
-     src = fetchurl {
-       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-191PYpxs/TbVXoBPHvuyTp81ZMtw1YaFznY1hUSbh+0=";
-+      sha256 = "sha256-YzGImBG/CkJqKrZwQQ/mgptasxqYgmmE2ivzbYzbz9M=";
-     };
- 
-     preferLocalBuild = true;
+Instead, if #285661, of which you are a co-author, passes the reviews and lands on staging, I think we can just close this PR and wait two or three weeks (or probably one, if you create PRs against staging-next).

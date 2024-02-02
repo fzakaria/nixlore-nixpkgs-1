@@ -1,53 +1,50 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.babeltrace: init at 1.5.11
-Date: Fri, 02 Feb 2024 01:30:53 +0000
-Message-ID: <285681.patch.51d77e851e49@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.babeltrace, python3Packages.babeltrace2: group under babeltracePackages
+Date: Fri, 02 Feb 2024 01:30:54 +0000
+Message-ID: <285681.patch.c90fddf26102@nixpkgs.nixlore.dev>
 In-Reply-To: <285681@nixpkgs.nixlore.dev>
 References: <285681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681/commits/51d77e851e49d63a8273e8f73bb78fa5423da52b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681/commits/c90fddf261022ad287a11b6d22e25b21757351c7
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/babeltrace/default.nix          | 14 ++++++++++++++
- pkgs/top-level/python-packages.nix                 |  2 ++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/development/python-modules/babeltrace/default.nix
+ pkgs/development/tools/misc/babeltrace/default.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix                    | 6 ++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/tools/misc/babeltrace/default.nix
 
-diff --git a/pkgs/development/python-modules/babeltrace/default.nix b/pkgs/development/python-modules/babeltrace/default.nix
+diff --git a/pkgs/development/tools/misc/babeltrace/default.nix b/pkgs/development/tools/misc/babeltrace/default.nix
 new file mode 100644
-index 000000000000..3cfe1911fd54
+index 000000000000..0919d1705abe
 --- /dev/null
-+++ b/pkgs/development/python-modules/babeltrace/default.nix
-@@ -0,0 +1,14 @@
-+{ toPythonModule
-+, python
-+, babeltrace
-+, swig2
-+}:
++++ b/pkgs/development/tools/misc/babeltrace/default.nix
+@@ -0,0 +1,6 @@
++{ callPackage }:
 +
-+toPythonModule (babeltrace.overrideAttrs ({ nativeBuildInputs ? [ ], configureFlags ? [ ], ... }: {
-+  nativeBuildInputs = nativeBuildInputs ++ [ swig2 ];
-+
-+  configureFlags = configureFlags ++ [ "--enable-python-bindings" ];
-+
-+  PYTHON = "${python.pythonOnBuildForHost}/bin/python";
-+  PYTHON_CONFIG = "${python.pythonOnBuildForHost}/bin/python-config";
-+}))
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd177bfe609a..97115108d998 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1284,6 +1284,8 @@ self: super: with self; {
++{
++  v1 = callPackage ./v1.nix { };
++  v2 = callPackage ./v2.nix { };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 333d97168092..859076fbb619 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18447,9 +18447,11 @@ with pkgs;
  
-   babelgladeextractor = callPackage ../development/python-modules/babelgladeextractor { };
+   b4 = callPackage ../development/tools/b4 { };
  
-+  babeltrace = callPackage ../development/python-modules/babeltrace { inherit (pkgs) babeltrace; };
+-  babeltrace = callPackage ../development/tools/misc/babeltrace/v1.nix { };
++  babeltracePackages = callPackage ../development/tools/misc/babeltrace { };
+ 
+-  babeltrace2 = callPackage ../development/tools/misc/babeltrace/v2.nix { };
++  babeltrace = babeltracePackages.v1;
 +
-   babeltrace2 = callPackage ../development/python-modules/babeltrace2 { inherit (pkgs) babeltrace2; };
++  babeltrace2 = babeltracePackages.v2;
  
-   bambi = callPackage ../development/python-modules/bambi { };
+   bam = callPackage ../development/tools/build-managers/bam { };
+ 

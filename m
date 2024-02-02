@@ -1,44 +1,45 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] mountpoint-s3: 1.3.2 -> 1.4.0
-Date: Fri, 02 Feb 2024 10:57:29 +0000
-Message-ID: <285776.patch.80b6a4e41978@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.uamqp: add patch for CVE-2024-21646
+Date: Fri, 02 Feb 2024 10:57:30 +0000
+Message-ID: <285776.patch.db442b8a98fa@nixpkgs.nixlore.dev>
 In-Reply-To: <285776@nixpkgs.nixlore.dev>
 References: <285776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/80b6a4e419785a3d9ee3ef7dacb7f8e4fee67156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/db442b8a98fa8629074288a4b79cf7c7bf5b4a3c
 X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36ca5eda5912391e80cd2b71620e36010a75b485)
+(cherry picked from commit 812b29310bfdaa3d45e38a76a9fdb286431d2696)
 ---
- pkgs/by-name/mo/mountpoint-s3/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/uamqp/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/mo/mountpoint-s3/package.nix b/pkgs/by-name/mo/mountpoint-s3/package.nix
-index 7f00cfd16a8b..0caa5a4b4e50 100644
---- a/pkgs/by-name/mo/mountpoint-s3/package.nix
-+++ b/pkgs/by-name/mo/mountpoint-s3/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mountpoint-s3";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "mountpoint-s3";
-     rev = "v${version}";
--    hash = "sha256-RMLlHopd+PZLvDtI5uqWlvtS2rahp0HnC/PZ3HVdzIo=";
-+    hash = "sha256-7anWK7vg6u7Sz4eV+X3QqeLj6y11iEmsi3iIlnEI79w=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-kvl89btgxa3tFbiiPlCyvXodruHRr7KC0lR2GG5UIKw=";
-+  cargoHash = "sha256-qqPzf56KqVsmey353GpeJ6xdVLnGfjh/KlErWKkB6JU=";
- 
-   # thread 'main' panicked at cargo-auditable/src/collect_audit_data.rs:77:9:
-   # cargo metadata failure: error: none of the selected packages contains these features: libfuse3
+diff --git a/pkgs/development/python-modules/uamqp/default.nix b/pkgs/development/python-modules/uamqp/default.nix
+index c306068f7fdb..d357b8943b16 100644
+--- a/pkgs/development/python-modules/uamqp/default.nix
++++ b/pkgs/development/python-modules/uamqp/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , cython
+ , certifi
+ , CFNetwork
+@@ -28,6 +29,13 @@ buildPythonPackage rec {
+   patches = lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
+     ./darwin-azure-c-shared-utility-corefoundation.patch
+   ] ++ [
++    (fetchpatch {
++      name = "CVE-2024-21646.patch";
++      url = "https://github.com/Azure/azure-uamqp-c/commit/12ddb3a31a5a97f55b06fa5d74c59a1d84ad78fe.patch";
++      stripLen = 1;
++      extraPrefix = "src/vendor/azure-uamqp-c/";
++      hash = "sha256-9o3TNKFeJvZRZeS6qo2Zl+JVFrrqAGYWDQbusz4Ou+g=";
++    })
+     # Fix incompatible function pointer conversion error with clang 16.
+     ./clang-fix-incompatible-function-pointer-conversion.patch
+   ];

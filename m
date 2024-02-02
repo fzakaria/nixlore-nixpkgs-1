@@ -1,25 +1,48 @@
-From: "opl-" <opl-@users.noreply.github.com>
+From: "bddvlpr" <bddvlpr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add localNetworkGameTransfers.openFirewall option
-Date: Fri, 02 Feb 2024 17:19:09 +0000
-Message-ID: <285627.c1924326810@nixpkgs.nixlore.dev>
-In-Reply-To: <285627@nixpkgs.nixlore.dev>
-References: <285627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vrc-get: 1.5.2 -> 1.5.3
+Date: Fri, 02 Feb 2024 17:19:41 +0000
+Message-ID: <285844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285627#issuecomment-1924326810
-X-GitHub-Login: opl-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285844
+X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked Valve's martino, and they said that the feature uses TCP port 27040, and UDP ports 27031-27036; it also seems they updated the Steam help article accordingly.
+## Description of changes
+https://github.com/anatawa12/vrc-get/compare/v1.5.2...v1.5.3
 
-In practice, using WireShark, I've only seen Steam use ports TCP 27040 (for game data transfers) and UDP 27036 (for client discovery). UDP ports 27031-27035 never saw any traffic.
+## Things done
 
-I asked martino about whether ports 27031-27035 are actually used, given that we're setting up firewall rules here and wanna be as strict as possible, but they did not get back to me on that yet.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-@MinerSebas, I did not need TCP port 27036 to be open - just UDP. Are you sure that's not the case for you?
+---
 
-The [Required ports for Steam](https://help.steampowered.com/en/faqs/view/2EA8-4D75-DA21-31EB) help article mentions that UDP port 27036 is used for Steam Remote Play, and Wireshark seems to think data on port 27036 is used for "Steam In House Steaming Discovery". With that in mind, enforcing `remotePlay.openFirewall` is technically not necessary, since both options can open their respective ports, but opening UDP port 27036 might allow Remote Play clients to be discovered without opening the ports used for actually streaming the game, which might result in confusion - "why does Steam think I can stream, but then when I try to stream gets stuck?"
+Add a :+1: [reaction] to [pull requests you find important].
 
-On the other hand, this being firewall rules, I think I'd be in favor of giving users a choice and documenting this behavior accordingly in both options.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285844
+base-commit: 37471261557cb6e1aad5ad2bb92e10c9de609849

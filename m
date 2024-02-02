@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.openllm-core: 0.4.41 -> 0.4.43
-Date: Fri, 02 Feb 2024 15:49:48 +0000
-Message-ID: <285826.patch.e1dbe63bee7f@nixpkgs.nixlore.dev>
-In-Reply-To: <285826@nixpkgs.nixlore.dev>
-References: <285826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libucl: 0.8.2 -> 0.9.0
+Date: Fri, 02 Feb 2024 15:51:22 +0000
+Message-ID: <285718.merged.1706889082@nixpkgs.nixlore.dev>
+In-Reply-To: <285718@nixpkgs.nixlore.dev>
+References: <285718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285826/commits/e1dbe63bee7f794cbafac8005323447b635dd4dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285718
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/openllm-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/openllm-core/default.nix b/pkgs/development/python-modules/openllm-core/default.nix
-index c807f668b271..94d2e2e5307d 100644
---- a/pkgs/development/python-modules/openllm-core/default.nix
-+++ b/pkgs/development/python-modules/openllm-core/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage rec {
-   pname = "openllm-core";
--  version = "0.4.41";
-+  version = "0.4.43";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     owner = "bentoml";
-     repo = "OpenLLM";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9mr6sw4/h5cYSmo1CDT2SKq4NVz1ZcoyqnYOwhlfaiQ=";
-+    hash = "sha256-LHC3QA/1WBa8Usip+VFt+fLHEKmZJhILaVkB7RioOmM=";
-   };
- 
-   sourceRoot = "source/openllm-core";
+Merged into master as 6a2365312cecd44a6844e216a3c4d261fb450907.

@@ -1,17 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjpeg_turbo: fix cross to compatible platforms
-Date: Fri, 02 Feb 2024 11:21:42 +0000
-Message-ID: <285624.r1858999655@nixpkgs.nixlore.dev>
-In-Reply-To: <285624@nixpkgs.nixlore.dev>
-References: <285624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: add missing `meta.mainProgram` value
+Date: Fri, 02 Feb 2024 11:23:18 +0000
+Message-ID: <285766.c1923607679@nixpkgs.nixlore.dev>
+In-Reply-To: <285766@nixpkgs.nixlore.dev>
+References: <285766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285624#pullrequestreview-1858999655
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285766#issuecomment-1923607679
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
+@AndersonTorres Updated, thanks for the review.

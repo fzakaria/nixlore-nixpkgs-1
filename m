@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python38: remove
-Date: Fri, 02 Feb 2024 17:44:10 +0000
-Message-ID: <285779.rc1476472745@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 17:46:07 +0000
+Message-ID: <285779.rc1476474477@nixpkgs.nixlore.dev>
 In-Reply-To: <285779.rc1476461984@nixpkgs.nixlore.dev>
 References: <285779@nixpkgs.nixlore.dev> <285779.rc1476461984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285779#discussion_r1476472745
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285779#discussion_r1476474477
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    export PYTHONPATH=${python39}/lib/python3.9
 > +    export PYTHONHOME=${python39}/bin/python3.9
 
-> because it is a binary and not built from source
+> I don't understand this part. We only provide source-built Python in nixpkgs.
 
-I don't understand this part. <del>We only provide source-built Python in nixpkgs.</del>
+gcc-arm-embedded is not built from source
 
-You mean the binary calls `python38` explicitly under that path at runtime?
+but nevermind - let's get this PR in and I will address the issue in another PR

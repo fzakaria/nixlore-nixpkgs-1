@@ -1,80 +1,39 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/15] phpPackages.phan: use `buildComposerProject` builder
+Subject: [PATCH 1/1] python311Packages.google-cloud-secret-manager: 2.17.0 -> 2.18.0
 Date: Fri, 02 Feb 2024 15:57:27 +0000
-Message-ID: <285828.patch.d653d7800fef@nixpkgs.nixlore.dev>
-In-Reply-To: <285828@nixpkgs.nixlore.dev>
-References: <285828@nixpkgs.nixlore.dev>
+Message-ID: <285829.patch.b6cb467a1171@nixpkgs.nixlore.dev>
+In-Reply-To: <285829@nixpkgs.nixlore.dev>
+References: <285829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/d653d7800fef3b6b43aa695bdb7382eebb9990d2
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285829/commits/b6cb467a1171f90efb823365e3c63486b1c5ebea
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/php-packages/phan/default.nix | 42 +++++++------------
- 1 file changed, 15 insertions(+), 27 deletions(-)
+ .../python-modules/google-cloud-secret-manager/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index 82beda4ad00b..e390389eef22 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -1,42 +1,30 @@
- { lib
-+, fetchFromGitHub
- , php
--, mkDerivation
--, fetchurl
--, makeWrapper
- }:
--let
--  php' = php.withExtensions ({ enabled, all }: enabled ++ [ all.ast ]);
--in
--mkDerivation rec {
-+
-+(php.withExtensions({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject (finalAttrs: {
-   pname = "phan";
-   version = "5.4.3";
+diff --git a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+index 06dc4c7272e3..6901c9dc3107 100644
+--- a/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
++++ b/pkgs/development/python-modules/google-cloud-secret-manager/default.nix
+@@ -12,14 +12,14 @@
  
--  src = fetchurl {
--    url = "https://github.com/phan/phan/releases/download/${version}/phan.phar";
--    hash = "sha256-wZU6YIlH0q18iD044y6Z5gSscBn7cI0AwRwZgT/YhOo=";
-+  src = fetchFromGitHub {
-+    owner = "phan";
-+    repo = "phan";
-+    rev = finalAttrs.version;
-+    hash = "sha256-O0dtnDsz6X99B99VbRQf3Wr/xJfsJqd+2l5Z5iWxHyU=";
+ buildPythonPackage rec {
+   pname = "google-cloud-secret-manager";
+-  version = "2.17.0";
++  version = "2.18.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-glTilgwGqNyRrqw8iUr7oIk6Z0WC8ODs/CL4lOYXPC8=";
++    hash = "sha256-Tkmb0z/3rv8nG9Z0h+IdVAQpeobcSHPuhh1jewGzC04=";
    };
  
--  dontUnpack = true;
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/bin
--    install -D $src $out/libexec/phan/phan.phar
--    makeWrapper ${php'}/bin/php $out/bin/phan \
--      --add-flags "$out/libexec/phan/phan.phar"
--    runHook postInstall
--  '';
-+  vendorHash = "sha256-yE85MBseJa0VGV5EbjT0te4QT3697YvtumGkMMfZtxI=";
- 
--  meta = with lib; {
-+  meta = {
-     description = "Static analyzer for PHP";
-+    homepage = "https://github.com/phan/phan";
-+    license = lib.licenses.mit;
-     longDescription = ''
-       Phan is a static analyzer for PHP. Phan prefers to avoid false-positives
-       and attempts to prove incorrectness rather than correctness.
-     '';
--    license = licenses.mit;
--    homepage = "https://github.com/phan/phan";
--    maintainers = [ maintainers.apeschar ];
-+    mainProgram = "phan";
-+    maintainers = with lib.maintainers; [ apeschar ] ++ lib.teams.php.members;
-   };
--}
-+})
+   propagatedBuildInputs = [

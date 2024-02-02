@@ -1,27 +1,17 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
-Date: Fri, 02 Feb 2024 09:57:40 +0000
-Message-ID: <284010.rc1475827921@nixpkgs.nixlore.dev>
-In-Reply-To: <284010.rc1468820597@nixpkgs.nixlore.dev>
-References: <284010@nixpkgs.nixlore.dev> <284010.rc1468820597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nestopia-ue: 1.47 -> 1.52.0
+Date: Fri, 02 Feb 2024 13:29:00 +0000
+Message-ID: <283596.c1923811419@nixpkgs.nixlore.dev>
+In-Reply-To: <283596@nixpkgs.nixlore.dev>
+References: <283596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#discussion_r1475827921
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283596#issuecomment-1923811419
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    curl
-> +    pkg-config
-> +    protobuf
-> +    rustPlatform.bindgenHook
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    xcbuild.xcrun
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Looks like the commit will be included in the next version, i.e. 0.121.0: https://github.com/zed-industries/zed/commits/v0.121.0-pre
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1424

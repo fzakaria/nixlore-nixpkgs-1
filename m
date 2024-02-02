@@ -1,83 +1,31 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] drush: removed, standalone installation are no more supported
-Date: Fri, 02 Feb 2024 15:57:34 +0000
-Message-ID: <285828.patch.7e3f284f13d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] phpExtensions.blackfire: remove obsolete `inherit`
+Date: Fri, 02 Feb 2024 15:57:35 +0000
+Message-ID: <285828.patch.6addd0822026@nixpkgs.nixlore.dev>
 In-Reply-To: <285828@nixpkgs.nixlore.dev>
 References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/7e3f284f13d90495963017c4b9d333b7440256c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/6addd0822026c2d1f406d8c9b5d0398c6ec382d9
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/drush/default.nix | 31 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 1 insertion(+), 33 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/drush/default.nix
+ pkgs/top-level/php-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
-deleted file mode 100644
-index bd1c71109963..000000000000
---- a/pkgs/development/tools/misc/drush/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{ lib, stdenv, fetchurl, fetchFromGitHub, php, which, makeWrapper, bash, coreutils, ncurses }:
--
--stdenv.mkDerivation rec {
--  pname = "drush";
--  version = "8.4.12";
--
--  src = fetchurl {
--    url = "https://github.com/drush-ops/drush/releases/download/${version}/drush.phar";
--    sha256 = "sha256-YtD9lD621LJJAM/ieL4KWvY4o4Uqo3+FWgjGYGdQQaw=";
--  };
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [ makeWrapper ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    install -D $src $out/libexec/drush/drush.phar
--    makeWrapper ${php}/bin/php $out/bin/drush \
--      --add-flags "$out/libexec/drush/drush.phar" \
--      --prefix PATH : "${lib.makeBinPath [ which php bash coreutils ncurses ]}"
--  '';
--
--  meta = with lib; {
--    description = "Command-line shell and Unix scripting interface for Drupal";
--    homepage = "https://github.com/drush-ops/drush";
--    license = licenses.gpl2;
--    maintainers = with maintainers; [ lovek323 ];
--    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5a44235de0c3..2b519dfddc17 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -234,6 +234,7 @@ mapAliases ({
-   dotnet-sdk_3 = dotnetCorePackages.sdk_3_1; # Added 2020-01-19
-   dotnet-sdk_5 = dotnetCorePackages.sdk_5_0; # Added 2020-09-11
-   drgeo = throw "'drgeo' has been removed as it is outdated and unmaintained"; # Added 2023-10-15
-+  drush = throw "drush as a standalone package has been removed because it's no longer supported as a standalone tool";
-   dtv-scan-tables_linuxtv = dtv-scan-tables; # Added 2023-03-03
-   dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03
-   du-dust = dust; # Added 2024-01-19
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index afd7b9b2eb4b..570cceb53c65 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18946,8 +18946,6 @@ with pkgs;
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index ae6b086f0e90..a6c901ccfb17 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -234,7 +234,7 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   drm_info = callPackage ../development/tools/drm_info { };
+     ast = callPackage ../development/php-packages/ast { };
  
--  drush = callPackage ../development/tools/misc/drush { };
--
-   dura = callPackage ../development/tools/misc/dura {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+-    blackfire = callPackage ../development/tools/misc/blackfire/php-probe.nix { inherit php; };
++    blackfire = callPackage ../development/tools/misc/blackfire/php-probe.nix { };
+ 
+     couchbase = callPackage ../development/php-packages/couchbase { };
+ 

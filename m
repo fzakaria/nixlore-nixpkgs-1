@@ -1,21 +1,20 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzip: add mingw support
-Date: Fri, 02 Feb 2024 21:47:28 +0000
-Message-ID: <285875.r1860441082@nixpkgs.nixlore.dev>
-In-Reply-To: <285875@nixpkgs.nixlore.dev>
-References: <285875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] floorp: 11.7.1 -> 11.9.0
+Date: Fri, 02 Feb 2024 21:47:33 +0000
+Message-ID: <285901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875#pullrequestreview-1860441082
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285901
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-23.11`, triggered by a label in #281538.
 
-LGTM. There is currently [a patch on the mailing list](https://lists.nongnu.org/archive/html/lzip-bug/2023-08/msg00005.html), which is stale and is not trivial anyway, because the patch there has to be unconditional, i.e. extension must be detected automatically.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Still, a possible improvement could be to apply `substituteAll` on the patch with `stdenv.hostPlatform.extensions.executable`. I'll leave it to the other reviewers to decide if they wish.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285901
+base-commit: ac0524b807cb04a3e792c0bcc9e853e9a1547aa1

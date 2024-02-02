@@ -1,30 +1,18 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: MEGA software
-Date: Fri, 02 Feb 2024 12:07:00 +0000
-Message-ID: <285788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all-chat: init at 2.6.2
+Date: Fri, 02 Feb 2024 12:11:33 +0000
+Message-ID: <285719.r1859103860@nixpkgs.nixlore.dev>
+In-Reply-To: <285719@nixpkgs.nixlore.dev>
+References: <285719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285788
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285719#pullrequestreview-1859103860
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+I noticed two other things looking at the output:
 
-**Metadata**
-
-* homepage URL: https://www.megasoftware.net
-* source URL:
-* license:
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/285788
+* There's a few static archives in the `lib` folder ending in `.a` which I think can be removed. This should reduce the closure size by more than 50%.
+* There seem to be shared libraries ending in `default` and `avxonly`. Maybe they now build both by default and load the right one at runtime. Hence, we can consider removing the `withAvx2` option. But I have no machine old enough right now to test this for sure.

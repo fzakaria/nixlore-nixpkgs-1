@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "willruggiano" <willruggiano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yj: add meta.mainProgram, move to by-name
-Date: Fri, 02 Feb 2024 20:44:51 +0000
-Message-ID: <283561.merged.1706906691@nixpkgs.nixlore.dev>
-In-Reply-To: <283561@nixpkgs.nixlore.dev>
-References: <283561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.20.8 -> 0.20.9
+Date: Fri, 02 Feb 2024 22:19:31 +0000
+Message-ID: <284045.c1924784555@nixpkgs.nixlore.dev>
+In-Reply-To: <284045@nixpkgs.nixlore.dev>
+References: <284045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283561
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284045#issuecomment-1924784555
+X-GitHub-Login: willruggiano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a6de1f2466c78d77a94ae296b7267682c11604.
+Is there a reason for not doing `cargoLock.lockFile = "${src}/Cargo.lock";`, rather than copying the entire Cargo.lock file into nixpkgs? Just curious because I typically do that in my personal flakes.

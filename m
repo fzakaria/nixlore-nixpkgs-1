@@ -1,17 +1,19 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-unstable: 1.14.0+20240106git1b3952c2c -> 1.14.0+20240119git1a0826937
-Date: Fri, 02 Feb 2024 14:05:35 +0000
-Message-ID: <285675.r1859336715@nixpkgs.nixlore.dev>
-In-Reply-To: <285675@nixpkgs.nixlore.dev>
-References: <285675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all-chat: init at 2.6.2
+Date: Fri, 02 Feb 2024 14:10:19 +0000
+Message-ID: <285719.c1923940329@nixpkgs.nixlore.dev>
+In-Reply-To: <285719@nixpkgs.nixlore.dev>
+References: <285719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285675#pullrequestreview-1859336715
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285719#issuecomment-1923940329
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > In the device selection in cannot choose the gpu in any way, even though vulkan is included in the package. The only option avaliable is the cpu.
+> 
+> Do you have any idea on how to fix that?
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Not really

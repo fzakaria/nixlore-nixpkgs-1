@@ -1,15 +1,31 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Fri, 02 Feb 2024 07:22:39 +0000
-Message-ID: <278454.c1923183809@nixpkgs.nixlore.dev>
-In-Reply-To: <278454@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 10:12:27 +0000
+Message-ID: <278454.rc1475845354@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.patch.aeb79caaf67e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#issuecomment-1923183809
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1475845354
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Thanks for the review, made the necessary changes ! :slightly_smiling_face:
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -0,0 +1,123 @@
+> [...]
+> +    description = "A self hosted recipe manager and meal planner";
+> +    longDescription = ''
+> +      Mealie is a self hosted recipe manager and meal planner with a RestAPI backend and a reactive frontend
+> +      application built in NuxtJS for a pleasant user experience for the whole family. Easily add recipes into your
+> +      database by providing the URL and Mealie will automatically import the relevant data or add a family recipe with
+> +      the UI editor.
+> +    '';
+> +    homepage = "https://nightly.mealie.io";
+
+Why not simply
+
+```suggestion
+    homepage = "https://mealie.io";
+```

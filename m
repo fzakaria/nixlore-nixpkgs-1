@@ -1,15 +1,22 @@
 From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lzip: add mingw support
-Date: Fri, 02 Feb 2024 20:56:35 +0000
-Message-ID: <285875.c1924685731@nixpkgs.nixlore.dev>
-In-Reply-To: <285875@nixpkgs.nixlore.dev>
-References: <285875@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 20:57:08 +0000
+Message-ID: <285875.rc1476720659@nixpkgs.nixlore.dev>
+In-Reply-To: <285875.rc1476614325@nixpkgs.nixlore.dev>
+References: <285875@nixpkgs.nixlore.dev> <285875.rc1476614325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875#issuecomment-1924685731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875#discussion_r1476720659
 X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgs.pkgsCross.mingwW64.lzip
+> diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+> @@ -27,6 +30,11 @@ stdenv.mkDerivation rec {
+>    doCheck = true;
+>    enableParallelBuilding = true;
+>  
+> +  installPhase = lib.optionalString stdenv.hostPlatform.isMinGW ''
+
+Fixed.

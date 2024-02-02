@@ -1,26 +1,23 @@
-From: "jerrita" <jerrita@users.noreply.github.com>
+From: "siddarthkay" <siddarthkay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miniupnpd-nftables: add options for table name
+Subject: [PATCH 0/9] [23.11] backport GraalVM reference fix
 Date: Fri, 02 Feb 2024 15:07:51 +0000
-Message-ID: <285816@nixpkgs.nixlore.dev>
+Message-ID: <285817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285816
-X-GitHub-Login: jerrita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285817
+X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
 
-While #239028 fixes nftables under miniupnpd, it lacks of flexibility under some circumstances such as a home router. So these two options are needed:
-
-- upnpTableName
-- upnpNatTableName
+PR to backport https://github.com/NixOS/nixpkgs/pull/269479 to 23.11 release.
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -48,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285816
-base-commit: e718d5841ae8cae2ef9b6917477b6459318f6a97
+GitHub: https://github.com/NixOS/nixpkgs/pull/285817
+base-commit: f414db6046ba74d0419dd6aaabf22f4d16119574

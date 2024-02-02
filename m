@@ -1,49 +1,118 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.lantern: init at 0.0.12
-Date: Fri, 02 Feb 2024 02:53:22 +0000
-Message-ID: <285690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.lantern: init at 0.0.12
+Date: Fri, 02 Feb 2024 02:53:23 +0000
+Message-ID: <285690.patch.41200e8a87c7@nixpkgs.nixlore.dev>
+In-Reply-To: <285690@nixpkgs.nixlore.dev>
+References: <285690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285690/commits/41200e8a87c7c07c16f86c587e85a55b38363a72
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add https://github.com/lanterndata/lantern
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/lantern.nix | 79 +++++++++++++++++++++
+ pkgs/servers/sql/postgresql/packages.nix    |  2 +
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/servers/sql/postgresql/ext/lantern.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285690
-base-commit: 3c29f552609f5c4ce741d5006292ce1102dc6f3f
+diff --git a/pkgs/servers/sql/postgresql/ext/lantern.nix b/pkgs/servers/sql/postgresql/ext/lantern.nix
+new file mode 100644
+index 000000000000..b1b21174c8a8
+--- /dev/null
++++ b/pkgs/servers/sql/postgresql/ext/lantern.nix
+@@ -0,0 +1,79 @@
++{ lib
++, stdenv
++, cmake
++, fetchFromGitHub
++, postgresql
++, postgresqlTestHook
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lantern";
++  version = "0.0.12";
++
++  src = fetchFromGitHub {
++    owner = "lanterndata";
++    repo = "lantern";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-PJLpRX5IuHBz7xywgD/lXfr6c6Kn1XmQ6MCGSuKPmlE=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    postgresql
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D -t $out/lib lantern${postgresql.dlSuffix}
++    install -D -t $out/share/postgresql/extension lantern-*.sql
++    install -D -t $out/share/postgresql/extension lantern.control
++
++    runHook postInstall
++  '';
++
++  cmakeFlags = [
++    "-DBUILD_FOR_DISTRIBUTING=ON"
++  ];
++
++  passthru.tests.extension = stdenv.mkDerivation {
++    name = "lantern-pg-test";
++    dontUnpack = true;
++    doCheck = true;
++    buildInputs = [ postgresqlTestHook ];
++    nativeCheckInputs = [ (postgresql.withPackages (_: [ finalAttrs.finalPackage ])) ];
++    postgresqlTestUserOptions = "LOGIN SUPERUSER";
++    passAsFile = [ "sql" ];
++    sql = ''
++      CREATE EXTENSION lantern;
++
++      CREATE TABLE small_world (id integer, vector real[3]);
++      INSERT INTO small_world (id, vector) VALUES (0, '{0,0,0}'), (1, '{0,0,1}');
++
++      CREATE INDEX ON small_world USING hnsw (vector dist_l2sq_ops)
++      WITH (M=2, ef_construction=10, ef=4, dim=3);
++    '';
++    failureHook = "postgresqlStop";
++    checkPhase = ''
++      runHook preCheck
++      psql -a -v ON_ERROR_STOP=1 -f $sqlPath
++      runHook postCheck
++    '';
++    installPhase = "touch $out";
++  };
++
++  meta = with lib; {
++    description = "PostgreSQL vector database extension for building AI applications";
++    homepage = "https://lantern.dev/";
++    changelog = "https://github.com/lanterndata/lantern/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = licenses.bsl11;
++    maintainers = [ maintainers.marsam ];
++    platforms = postgresql.meta.platforms;
++    # error: use of undeclared identifier 'aligned_alloc'
++    broken = stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinMinVersion "10.13";
++  };
++})
+diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
+index 55be61dacf30..0e1677a09af4 100644
+--- a/pkgs/servers/sql/postgresql/packages.nix
++++ b/pkgs/servers/sql/postgresql/packages.nix
+@@ -12,6 +12,8 @@ self: super: {
+ 
+     jsonb_deep_sum = super.callPackage ./ext/jsonb_deep_sum.nix { };
+ 
++    lantern = super.callPackage ./ext/lantern.nix { };
++
+     periods = super.callPackage ./ext/periods.nix { };
+ 
+     postgis = super.callPackage ./ext/postgis.nix { };

@@ -1,78 +1,83 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/15] n98-magerun2: use `buildComposerProject` builder
-Date: Fri, 02 Feb 2024 15:57:33 +0000
-Message-ID: <285828.patch.b453c845f6fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/15] drush: removed, standalone installation are no more supported
+Date: Fri, 02 Feb 2024 15:57:34 +0000
+Message-ID: <285828.patch.7e3f284f13d9@nixpkgs.nixlore.dev>
 In-Reply-To: <285828@nixpkgs.nixlore.dev>
 References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/b453c845f6fbf9053a046d44406d987bc1613c7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/7e3f284f13d90495963017c4b9d333b7440256c1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/n98-magerun2/default.nix       | 38 +++++--------------
- 1 file changed, 10 insertions(+), 28 deletions(-)
+ pkgs/development/tools/misc/drush/default.nix | 31 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/drush/default.nix
 
-diff --git a/pkgs/development/tools/misc/n98-magerun2/default.nix b/pkgs/development/tools/misc/n98-magerun2/default.nix
-index c04b3840a437..9cd87a29ec56 100644
---- a/pkgs/development/tools/misc/n98-magerun2/default.nix
-+++ b/pkgs/development/tools/misc/n98-magerun2/default.nix
-@@ -1,45 +1,27 @@
--{
--  stdenv
--, fetchurl
--, makeBinaryWrapper
-+{ lib
-+, fetchFromGitHub
- , php
--, lib
--, unzip
- }:
- 
--stdenv.mkDerivation (finalAttrs: {
-+php.buildComposerProject (finalAttrs: {
-   pname = "n98-magerun2";
-   version = "7.3.1";
- 
+diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
+deleted file mode 100644
+index bd1c71109963..000000000000
+--- a/pkgs/development/tools/misc/drush/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ lib, stdenv, fetchurl, fetchFromGitHub, php, which, makeWrapper, bash, coreutils, ncurses }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "drush";
+-  version = "8.4.12";
+-
 -  src = fetchurl {
--    url = "https://github.com/netz98/n98-magerun2/releases/download/${finalAttrs.version}/n98-magerun2.phar";
--    hash = "sha256-5G3sfyw8C3BwRqnK2o3upJTI/pENyaFCiMC4XGOkJT4=";
-+  src = fetchFromGitHub {
-+    owner = "netz98";
-+    repo = "n98-magerun2";
-+    rev = finalAttrs.version;
-+    hash = "sha256-a1T4SmeOEKRW/xS2VBPLZt6r9JdtaJn8YVvfRnzGdb4=";
-   };
- 
+-    url = "https://github.com/drush-ops/drush/releases/download/${version}/drush.phar";
+-    sha256 = "sha256-YtD9lD621LJJAM/ieL4KWvY4o4Uqo3+FWgjGYGdQQaw=";
+-  };
+-
 -  dontUnpack = true;
 -
--  nativeBuildInputs = [
--    makeBinaryWrapper
--  ];
+-  nativeBuildInputs = [ makeWrapper ];
 -
 -  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin $out/libexec/n98-magerun2
--
--    install -D $src $out/libexec/n98-magerun2/n98-magerun2.phar
--    makeWrapper ${php}/bin/php $out/bin/n98-magerun2 \
--      --add-flags "$out/libexec/n98-magerun2/n98-magerun2.phar" \
--      --prefix PATH : ${lib.makeBinPath [ unzip ]}
--
--    runHook postInstall
+-    mkdir -p $out/bin
+-    install -D $src $out/libexec/drush/drush.phar
+-    makeWrapper ${php}/bin/php $out/bin/drush \
+-      --add-flags "$out/libexec/drush/drush.phar" \
+-      --prefix PATH : "${lib.makeBinPath [ which php bash coreutils ncurses ]}"
 -  '';
-+  vendorHash = "sha256-1j0/spum4C9j/HNVlHwUehAFYJOz7YvMVlC6dtbNYK0=";
+-
+-  meta = with lib; {
+-    description = "Command-line shell and Unix scripting interface for Drupal";
+-    homepage = "https://github.com/drush-ops/drush";
+-    license = licenses.gpl2;
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 5a44235de0c3..2b519dfddc17 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -234,6 +234,7 @@ mapAliases ({
+   dotnet-sdk_3 = dotnetCorePackages.sdk_3_1; # Added 2020-01-19
+   dotnet-sdk_5 = dotnetCorePackages.sdk_5_0; # Added 2020-09-11
+   drgeo = throw "'drgeo' has been removed as it is outdated and unmaintained"; # Added 2023-10-15
++  drush = throw "drush as a standalone package has been removed because it's no longer supported as a standalone tool";
+   dtv-scan-tables_linuxtv = dtv-scan-tables; # Added 2023-03-03
+   dtv-scan-tables_tvheadend = dtv-scan-tables; # Added 2023-03-03
+   du-dust = dust; # Added 2024-01-19
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index afd7b9b2eb4b..570cceb53c65 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18946,8 +18946,6 @@ with pkgs;
  
-   meta = {
-     changelog = "https://magerun.net/category/magerun/";
-     description = "The swiss army knife for Magento2 developers";
-     homepage = "https://magerun.net/";
-     license = lib.licenses.mit;
-+    mainProgram = "n98-magerun2";
-     maintainers = lib.teams.php.members;
+   drm_info = callPackage ../development/tools/drm_info { };
+ 
+-  drush = callPackage ../development/tools/misc/drush { };
+-
+   dura = callPackage ../development/tools/misc/dura {
+     inherit (darwin.apple_sdk.frameworks) Security;
    };
- })

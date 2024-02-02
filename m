@@ -1,20 +1,17 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: 0.0.3471 -> 0.0.3515
-Date: Fri, 02 Feb 2024 16:31:55 +0000
-Message-ID: <285692.c1924220023@nixpkgs.nixlore.dev>
-In-Reply-To: <285692@nixpkgs.nixlore.dev>
-References: <285692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 23.0.5 -> 23.0.6
+Date: Fri, 02 Feb 2024 16:32:35 +0000
+Message-ID: <285825.r1859663346@nixpkgs.nixlore.dev>
+In-Reply-To: <285825@nixpkgs.nixlore.dev>
+References: <285825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285692#issuecomment-1924220023
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285825#pullrequestreview-1859663346
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've attempted to see if Darwin would work, but it gets some ominous LIBTOOL issue. Possibly something to do with the default toolchain that bazel is using there.
+Approved.
 
-  * https://logs.ofborg.org/?key=nixos/nixpkgs.285692&attempt_id=8d03840e-f5ed-4bc5-8a37-5c69ce12da77
-  * https://logs.ofborg.org/?key=nixos/nixpkgs.285692&attempt_id=6104eda3-10a9-4fe5-924e-564c7366cada
- 
-I suppose bazel/nix folks work on that separately, so for now, let's keep Darwin-Build disabled (  @aherrmann, you are working on bazel related things, right ? Is this expected, or could there be an easy workaround ? )
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

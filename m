@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gesker" <gesker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jsonargparse: 4.27.3 -> 4.27.4
-Date: Fri, 02 Feb 2024 18:52:14 +0000
-Message-ID: <285873.patch.52547d0c7d57@nixpkgs.nixlore.dev>
-In-Reply-To: <285873@nixpkgs.nixlore.dev>
-References: <285873@nixpkgs.nixlore.dev>
+Subject: Package request: pg_graphql - PostgreSQL Extension
+Date: Fri, 02 Feb 2024 18:52:38 +0000
+Message-ID: <285874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285873/commits/52547d0c7d57472212ba0858ca95b343206e2ccd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285874
+X-GitHub-Login: gesker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/omni-us/jsonargparse/compare/refs/tags/v4.27.3...v4.27.4
+**Project description**
 
-Changelog: https://github.com/omni-us/jsonargparse/blob/4.27.4/CHANGELOG.rst
+GraphQL extension for PostgreSql
+
+Does not appear to be on the current list of extensions found [here](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/databases/postgresql.md#opt-services.postgresql.enable).
+
+There appears to be a repository [nix-postgres](https://github.com/supabase/nix-postgres/tree/main/ext) that has a nix file related  to this extension but the repository with the nix file is labeled experimental. Experimental looks be referring to some other tooling in that repo rather than the extension itself as the [actual repository for the extension](https://github.com/supabase/pg_graphql) is **not** marked experimental.
+
+**Metadata**
+
+* homepage URL: https://supabase.com/docs/guides/database/extensions/pg_graphql
+* source URL: https://github.com/supabase/pg_graphql
+* license: bsd
+* platforms: darwin, linux
+
 ---
- pkgs/development/python-modules/jsonargparse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/jsonargparse/default.nix b/pkgs/development/python-modules/jsonargparse/default.nix
-index 999811b7eee7..f52b6412a617 100644
---- a/pkgs/development/python-modules/jsonargparse/default.nix
-+++ b/pkgs/development/python-modules/jsonargparse/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "jsonargparse";
--  version = "4.27.3";
-+  version = "4.27.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     owner = "omni-us";
-     repo = "jsonargparse";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ZhNop6Zo1uWJhX5XEkjTq3XcRw1WzFd6jrk5CpBGCwo=";
-+    hash = "sha256-MzcFsH1PyDAnPBEELHLRKfD3TR01INDFIvHc1y3dbng=";
-   };
- 
-   nativeBuildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/issues/285874

@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Danilo Bargen" <mail@dbrgn.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-23.11] galerio: init at 1.2.0
-Date: Fri, 02 Feb 2024 00:14:05 +0000
-Message-ID: <285672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add dbrgn
+Date: Fri, 02 Feb 2024 00:14:06 +0000
+Message-ID: <285672.patch.1c31da534b23@nixpkgs.nixlore.dev>
+In-Reply-To: <285672@nixpkgs.nixlore.dev>
+References: <285672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285672/commits/1c31da534b2350a01da60d8e7ec1e94dcece0506
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #283030.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a9b5c3ce90132e00fde003955f6aa9b2e6911556)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285672
-base-commit: 6a97edd1e85b319b5a2dae5a78612fae25ff16a2
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 4c979e5140cf..ce2ab6d00b13 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4206,6 +4206,15 @@
+     githubId = 3179832;
+     name = "D. Bohdan";
+   };
++  dbrgn = {
++    email = "nix@dbrgn.ch";
++    github = "dbrgn";
++    githubId = 105168;
++    name = "Danilo B.";
++    keys = [{
++      fingerprint = "20EE 002D 778A E197 EF7D  0D2C B993 FF98 A90C 9AB1";
++    }];
++  };
+   dbrock = {
+     email = "daniel@brockman.se";
+     github = "dbrock";

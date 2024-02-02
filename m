@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "b-eyselein" <b-eyselein@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ondsel: init at 2024.1.0
-Date: Fri, 02 Feb 2024 10:26:49 +0000
-Message-ID: <284996.rc1475862311@nixpkgs.nixlore.dev>
-In-Reply-To: <284996.patch.23d9bb208d8e@nixpkgs.nixlore.dev>
-References: <284996@nixpkgs.nixlore.dev> <284996.patch.23d9bb208d8e@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 11:16:13 +0000
+Message-ID: <284996.rc1475917549@nixpkgs.nixlore.dev>
+In-Reply-To: <284996.rc1475855795@nixpkgs.nixlore.dev>
+References: <284996@nixpkgs.nixlore.dev> <284996.rc1475855795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#discussion_r1475862311
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284996#discussion_r1475917549
+X-GitHub-Login: b-eyselein
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,17 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/on/ondsel/package.nix b/pkgs/by-name/on/ondsel/package.nix
 > @@ -0,0 +1,36 @@
 > [...]
-> +  inherit pname version src;
+> +    '';
 > +
-> +  extraInstallCommands =
-> +    let contents = appimageTools.extractType2 { inherit pname version src; };
-> +    in ''
-> +      mv $out/bin/${pname}-${version} $out/bin/${pname}
 > +
-> +      install -m 444 -D ${contents}/com.ondsel.ES.desktop $out/share/applications/${pname}.desktop
+> +  meta = with lib; {
+> +    description = "An engineering suite with an open-source heart (Solo version)";
+> +    homepage = "https://www.ondsel.com";
+> +    license = licenses.lgpl2Plus;
+> +    platforms = [ "x86_64-linux" ];
 
-nit:
-
-```suggestion
-      install -Dm444 ${contents}/com.ondsel.ES.desktop $out/share/applications/${pname}.desktop
-```
+I'm not yet in the maintainers list, but I will make a pull request to include myself.

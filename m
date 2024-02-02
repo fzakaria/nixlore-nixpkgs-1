@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nestopia-ue: 1.47 -> 1.52.0
-Date: Fri, 02 Feb 2024 13:29:00 +0000
-Message-ID: <283596.c1923811419@nixpkgs.nixlore.dev>
-In-Reply-To: <283596@nixpkgs.nixlore.dev>
-References: <283596@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot-builder.py can take minutes to run when /nix/store contains many elements
+Date: Fri, 02 Feb 2024 13:48:47 +0000
+Message-ID: <283795.c1923843009@nixpkgs.nixlore.dev>
+In-Reply-To: <283795@nixpkgs.nixlore.dev>
+References: <283795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283596#issuecomment-1923811419
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283795#issuecomment-1923843009
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1424
+Will close this because this specific issue is solved, but feel free to open other issues for the other python scripts that suffer from this problem.

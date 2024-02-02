@@ -1,20 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gesker" <gesker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.deebot-client: 5.0.0 -> 5.1.0
-Date: Fri, 02 Feb 2024 18:50:52 +0000
-Message-ID: <285849.c1924488556@nixpkgs.nixlore.dev>
-In-Reply-To: <285849@nixpkgs.nixlore.dev>
-References: <285849@nixpkgs.nixlore.dev>
+Subject: Package request: pgsodium - PostgreSQL Extension
+Date: Fri, 02 Feb 2024 18:51:01 +0000
+Message-ID: <285871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285849#issuecomment-1924488556
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285871
+X-GitHub-Login: gesker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+Encryption plugin/extension for PostgreSql
 
-- python311Packages.deebot-client
-- python311Packages.deebot-client.dist
+Does not appear to be on the current list of extensions found [here](https://github.com/NixOS/nixpkgs/blob/nixos-23.11/nixos/modules/services/databases/postgresql.md#opt-services.postgresql.enable).
+
+
+**Metadata**
+
+* homepage URL: https://github.com/michelp/pgsodium
+* source URL: https://github.com/michelp/pgsodium
+* license:  bsd
+* platforms: darwin, linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285871

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: 0.2.2 -> 0.2.2
-Date: Fri, 02 Feb 2024 15:32:22 +0000
-Message-ID: <285778.merged.1706887942@nixpkgs.nixlore.dev>
-In-Reply-To: <285778@nixpkgs.nixlore.dev>
-References: <285778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youki: 0.3.1 -> 0.3.2
+Date: Fri, 02 Feb 2024 15:33:37 +0000
+Message-ID: <285601.merged.1706888017@nixpkgs.nixlore.dev>
+In-Reply-To: <285601@nixpkgs.nixlore.dev>
+References: <285601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285778
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285601
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5230e4aa9aecb198fa5ca17cc279550305b023ac.
+Merged into master as 0f8447279340375aa067cd6dcc98ed38700393f3.

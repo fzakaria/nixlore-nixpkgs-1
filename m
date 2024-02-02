@@ -1,40 +1,43 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python311Packages.jupyterlab: 4.0.10 -> 4.0.11
-Date: Fri, 02 Feb 2024 12:59:40 +0000
-Message-ID: <285795.patch.677cde9aa2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python311Packages.jupyter-core: 5.5.0 -> 5.5.1
+Date: Fri, 02 Feb 2024 12:59:41 +0000
+Message-ID: <285795.patch.766036ce0e85@nixpkgs.nixlore.dev>
 In-Reply-To: <285795@nixpkgs.nixlore.dev>
 References: <285795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285795/commits/677cde9aa2d93e0bf5d62ebbb2cc694c5b105a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285795/commits/766036ce0e85852faa9080693974d98de7d1d65c
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jupyterlab/jupyterlab/blob/v4.0.11/CHANGELOG.md
+Diff: https://github.com/jupyter/jupyter_core/compare/refs/tags/v5.5.0...v5.5.1
+
+Changelog: https://github.com/jupyter/jupyter_core/blob/refs/tags/v5.5.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyter-core/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-index c00e171772e1..ef6669110ce1 100644
---- a/pkgs/development/python-modules/jupyterlab/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-core/default.nix b/pkgs/development/python-modules/jupyter-core/default.nix
+index 120585896600..1ab9f5770909 100644
+--- a/pkgs/development/python-modules/jupyter-core/default.nix
++++ b/pkgs/development/python-modules/jupyter-core/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "jupyterlab";
--  version = "4.0.10";
-+  version = "4.0.11";
+   pname = "jupyter-core";
+-  version = "5.5.0";
++  version = "5.5.1";
+   disabled = pythonOlder "3.7";
+ 
    pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Rhd+uO3nDcc76SKsmfjvlDvcLfvGoxs1PEvehIo13uE=";
-+    hash = "sha256-0a7CRxJWa8JaNiKXiCQneOSYykCIAo4vmqFWuLf9yPw=";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "jupyter";
+     repo = "jupyter_core";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-GufCQUkR4283xMsyrbv5tDfJ8SeL35WBW5Aw2z6Ardc=";
++    hash = "sha256-X8yBh63JYIuIatLtJU0pOD8Oz/QpJShU0R2VGAgPAa4=";
    };
  
-   nativeBuildInputs = [
+   patches = [

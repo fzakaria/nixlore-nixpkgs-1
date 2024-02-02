@@ -1,15 +1,15 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: 3.12.1 -> 3.13.1
-Date: Thu, 01 Feb 2024 22:54:36 +0000
-Message-ID: <282194.merged.1706828076@nixpkgs.nixlore.dev>
-In-Reply-To: <282194@nixpkgs.nixlore.dev>
-References: <282194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-unstable: 1.14.0+20240106git1b3952c2c -> 1.14.0+20240119git1a0826937
+Date: Fri, 02 Feb 2024 00:42:18 +0000
+Message-ID: <282425.c1922579176@nixpkgs.nixlore.dev>
+In-Reply-To: <282425@nixpkgs.nixlore.dev>
+References: <282425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282425#issuecomment-1922579176
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d033e83f76fde19f6c36217f33373b44745edcd.
+@otavio homepage for this package seems to need a small refresher, as renode.org is dead.

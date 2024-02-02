@@ -1,15 +1,15 @@
-From: "presto8" <presto8@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add presto8
-Date: Fri, 02 Feb 2024 03:59:50 +0000
-Message-ID: <285686.closed.1706846390@nixpkgs.nixlore.dev>
-In-Reply-To: <285686@nixpkgs.nixlore.dev>
-References: <285686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] lib.fileset.gitTracked: Allow clones of shallow repositories
+Date: Fri, 02 Feb 2024 04:11:59 +0000
+Message-ID: <285689.merged.1706847119@nixpkgs.nixlore.dev>
+In-Reply-To: <285689@nixpkgs.nixlore.dev>
+References: <285689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285686
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285689
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-23.11 as c3e9c0b5f8242f8d2a52136f58ec663c4d5d4b26.

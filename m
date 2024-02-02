@@ -1,15 +1,21 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meteo: 0.9.9.2 -> 0.9.9.3
-Date: Fri, 02 Feb 2024 14:56:51 +0000
-Message-ID: <285789.merged.1706885811@nixpkgs.nixlore.dev>
-In-Reply-To: <285789@nixpkgs.nixlore.dev>
-References: <285789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20231221 -> 20240201
+Date: Fri, 02 Feb 2024 14:56:57 +0000
+Message-ID: <285578.r1859451681@nixpkgs.nixlore.dev>
+In-Reply-To: <285578@nixpkgs.nixlore.dev>
+References: <285578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285789
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285578#pullrequestreview-1859451681
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49978472c0338c6cb8bc502d53bd6cf598a179cd.
+Approved.
+
+Thanks for the update, @Ma27.
+
+If you feel like it maybe you'd like to seize the opportunity to improve the default.nix by using `hash` instead of `sha256` in `fetchFromGitHub` (see suggestion and comment below).
+
+Reviewed-by: afh <afh@users.noreply.github.com>

@@ -1,45 +1,15 @@
-From: "Schweber" <64630479+Schweber@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grsync: Add wrapGAppsHook
-Date: Fri, 02 Feb 2024 22:06:50 +0000
-Message-ID: <285903.patch.995980ca2548@nixpkgs.nixlore.dev>
-In-Reply-To: <285903@nixpkgs.nixlore.dev>
-References: <285903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.iminuit: 2.24.0 -> 2.25.0
+Date: Fri, 02 Feb 2024 22:09:51 +0000
+Message-ID: <285857.merged.1706911791@nixpkgs.nixlore.dev>
+In-Reply-To: <285857@nixpkgs.nixlore.dev>
+References: <285857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285903/commits/995980ca254892d6869d306985b3f93bb5595a28
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285857
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e5d75aff4ac4dd4195d31e98aea4e2b22407d97)
----
- pkgs/applications/misc/grsync/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/grsync/default.nix b/pkgs/applications/misc/grsync/default.nix
-index 856eeea21f37..da41a71d95ea 100644
---- a/pkgs/applications/misc/grsync/default.nix
-+++ b/pkgs/applications/misc/grsync/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, dee, gtk3, intltool, libdbusmenu-gtk3, libunity, pkg-config, rsync }:
-+{ lib, stdenv, fetchurl, dee, gtk3, intltool, libdbusmenu-gtk3, libunity, pkg-config, rsync, wrapGAppsHook }:
- 
- stdenv.mkDerivation rec {
-   version = "1.3.1";
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     intltool
-     pkg-config
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
-@@ -27,6 +28,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.opbyte.it/grsync/";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
-+    mainProgram = "grsync";
-     maintainers = [ maintainers.kuznero ];
-   };
- }
+Merged into master as edb53211cc68405d02999852d892968f1d46c5c9.

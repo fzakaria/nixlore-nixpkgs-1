@@ -1,72 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.mmengine: 0.10.1 -> 0.10.3 + fix build
-Date: Fri, 02 Feb 2024 14:25:30 +0000
-Message-ID: <285804.patch.ad1279b2a80b@nixpkgs.nixlore.dev>
-In-Reply-To: <285804@nixpkgs.nixlore.dev>
-References: <285804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.dvc: fix hash
+Date: Fri, 02 Feb 2024 14:28:33 +0000
+Message-ID: <285805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285804/commits/ad1279b2a80b89b46d47a0878178b500452cac3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285805
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/open-mmlab/mmengine/releases/tag/v0.10.3
----
- .../python-modules/mmengine/default.nix       | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mmengine/default.nix b/pkgs/development/python-modules/mmengine/default.nix
-index a73d1fff7d35..dd4e9095325f 100644
---- a/pkgs/development/python-modules/mmengine/default.nix
-+++ b/pkgs/development/python-modules/mmengine/default.nix
-@@ -20,16 +20,16 @@
- 
- buildPythonPackage rec {
-   pname = "mmengine";
--  version = "0.10.1";
--  format = "setuptools";
-+  version = "0.10.3";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "open-mmlab";
--    repo = pname;
-+    repo = "mmengine";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PG6KSoM5VUyU84z66eZknQfMhS4YWAmyWCIIpRwUOpU=";
-+    hash = "sha256-fKtPDdeKB3vX2mD+Tsicq8KOkPDSACzKK1XLyugdPQ4=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -54,6 +54,12 @@ buildPythonPackage rec {
- 
-   preCheck = ''
-     export HOME=$TMPDIR
-+  ''
-+  # Otherwise, the backprop hangs forever. More precisely, this exact line:
-+  # https://github.com/open-mmlab/mmengine/blob/02f80e8bdd38f6713e04a872304861b02157905a/tests/test_runner/test_activation_checkpointing.py#L46
-+  # Solution suggested in https://github.com/pytorch/pytorch/issues/91547#issuecomment-1370011188
-+  + ''
-+    export MKL_NUM_THREADS=1
-   '';
- 
-   pythonImportsCheck = [
-@@ -77,6 +83,14 @@ buildPythonPackage rec {
-     "test_lazy_import"
-     # AssertionError
-     "test_lazy_module"
-+
-+    # Require unpackaged aim
-+    "test_experiment"
-+    "test_add_config"
-+    "test_add_image"
-+    "test_add_scalar"
-+    "test_add_scalars"
-+    "test_close"
-   ];
- 
-   meta = with lib; {
+cc @CMCDragonkai @fabaff
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285805
+base-commit: 11ef076aabc57b14586ad6b99d8f762d843ffce8

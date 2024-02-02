@@ -1,59 +1,39 @@
-From: "shard" <sh7user@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] powersploit: init at 3.0.0-unstable-2020-08-22
-Date: Fri, 02 Feb 2024 10:56:51 +0000
-Message-ID: <285776.patch.78ae50420406@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] bpftrace: 0.19.1 -> 0.20.0
+Date: Fri, 02 Feb 2024 10:56:52 +0000
+Message-ID: <285776.patch.8f23ae407db5@nixpkgs.nixlore.dev>
 In-Reply-To: <285776@nixpkgs.nixlore.dev>
 References: <285776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/78ae5042040611c16ab97b4b755163857ae6e767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285776/commits/8f23ae407db589bfeaffef77ee516d28f5f08ef6
 X-GitHub-Login: augustebaum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d37cc3f3e6c9b19326b900ec2d6b0175f9bdb040)
+(cherry picked from commit 5bd22263e3a62c086502e1ca775b775f89dab3ae)
 ---
- pkgs/by-name/po/powersploit/package.nix | 33 +++++++++++++++++++++++++
- 1 file changed, 33 insertions(+)
- create mode 100644 pkgs/by-name/po/powersploit/package.nix
+ pkgs/os-specific/linux/bpftrace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/po/powersploit/package.nix b/pkgs/by-name/po/powersploit/package.nix
-new file mode 100644
-index 000000000000..8e33c26ae738
---- /dev/null
-+++ b/pkgs/by-name/po/powersploit/package.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, fetchFromGitHub
-+, stdenvNoCC
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "powersploit";
-+  version = "3.0.0-unstable-2020-08-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "PowerShellMafia";
-+    repo = "PowerSploit";
-+    rev = "d943001a7defb5e0d1657085a77a0e78609be58f";
-+    hash = "sha256-xVMCB8siyYc8JI7vjlUdO93jI3Qh054F/4CCZyGe75c=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/share/powersploit
-+    cp -a * $out/share/powersploit
-+    find $out/share -type f -exec chmod -x {} \;
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/PowerShellMafia/PowerSploit/releases/";
-+    description = "A PowerShell Post-Exploitation Framework";
-+    license = with lib.licenses; [ bsd3 ];
-+    maintainers = with lib.maintainers; [ shard7 ];
-+    platforms = lib.platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+}
+diff --git a/pkgs/os-specific/linux/bpftrace/default.nix b/pkgs/os-specific/linux/bpftrace/default.nix
+index ecb34c373b74..d1cd6ff0cdfb 100644
+--- a/pkgs/os-specific/linux/bpftrace/default.nix
++++ b/pkgs/os-specific/linux/bpftrace/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bpftrace";
+-  version = "0.19.1";
++  version = "0.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "iovisor";
+     repo  = "bpftrace";
+     rev   = "v${version}";
+-    hash  = "sha256-JyMogqyntSm2IDXzsOIjcUkf2YwG2oXKpqPpdx/eMNI=";
++    hash  = "sha256-IfceH4OSlL0J9O7ZF3vYzvoRM/NFlevC6LChH5+p9CY=";
+   };
+ 
+ 

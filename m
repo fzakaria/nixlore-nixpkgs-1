@@ -1,16 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] storeBackup: 3.5 -> 3.5.2, apply patch for CVE-2020-7040
-Date: Fri, 02 Feb 2024 21:26:00 +0000
-Message-ID: <285898@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] storeBackup: 3.5 -> 3.5.2, apply patch for CVE-2020-7040
+Date: Fri, 02 Feb 2024 21:26:01 +0000
+Message-ID: <285898.patch.d10d3fe5d6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <285898@nixpkgs.nixlore.dev>
+References: <285898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285898/commits/d10d3fe5d6dcaae5099e190f4de1a49355889f19
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Changelog:
 ```
@@ -57,42 +57,77 @@ version 3.5.2
 	- added log file entry about number of WARNINGs and
 	  ERRORs happend (like at storeBackup.pl)
 ```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- storeBackup
-
 ---
+ .../backup/store-backup/CVE-2020-7040.patch   | 23 +++++++++++++++++++
+ pkgs/tools/backup/store-backup/default.nix    | 12 +++++++---
+ 2 files changed, 32 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/tools/backup/store-backup/CVE-2020-7040.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285898
-base-commit: 5270867849a8842277e472a96fac5d5e22312170
+diff --git a/pkgs/tools/backup/store-backup/CVE-2020-7040.patch b/pkgs/tools/backup/store-backup/CVE-2020-7040.patch
+new file mode 100644
+index 000000000000..9b78f9bab95f
+--- /dev/null
++++ b/pkgs/tools/backup/store-backup/CVE-2020-7040.patch
+@@ -0,0 +1,23 @@
++Index: storeBackup/lib/fileDir.pl
++===================================================================
++--- storeBackup.orig/lib/fileDir.pl
+++++ storeBackup/lib/fileDir.pl
++@@ -21,7 +21,7 @@
++ 
++ 
++ use Digest::MD5 qw(md5_hex);
++-use Fcntl qw(O_RDWR O_CREAT);
+++use Fcntl qw(O_RDWR O_CREAT O_WRONLY O_EXCL);
++ use Fcntl ':mode';
++ use POSIX;
++ use Cwd 'abs_path';
++@@ -482,7 +482,7 @@ sub checkLockFile
++ 		  '-str' => ["creating lock file <$lockFile>"]);
++ 
++     &::checkDelSymLink($lockFile, $prLog, 0x01);
++-    open(FILE, '>', $lockFile) or
+++    sysopen(FILE, $lockFile, O_WRONLY | O_CREAT | O_EXCL) or
++ 	$prLog->print('-kind' => 'E',
++ 		      '-str' => ["cannot create lock file <$lockFile>"],
++ 		      '-exit' => 1);
++
+diff --git a/pkgs/tools/backup/store-backup/default.nix b/pkgs/tools/backup/store-backup/default.nix
+index afa667ec0725..506ea600cbcb 100644
+--- a/pkgs/tools/backup/store-backup/default.nix
++++ b/pkgs/tools/backup/store-backup/default.nix
+@@ -14,7 +14,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+ 
+-  version = "3.5";
++  version = "3.5.2";
+ 
+   pname = "store-backup";
+ 
+@@ -25,9 +25,14 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://download.savannah.gnu.org/releases/storebackup/storeBackup-${version}.tar.bz2";
+-    sha256 = "0y4gzssc93x6y93mjsxm5b5cdh68d7ffa43jf6np7s7c99xxxz78";
++    hash = "sha256-Ki1DT2zypFFiiMVd9Y8eSX7T+yr8moWMoALmAexjqWU=";
+   };
+ 
++  patches = [
++    # https://www.openwall.com/lists/oss-security/2020/01/20/3
++    ./CVE-2020-7040.patch
++  ];
++
+   installPhase = ''
+     mkdir -p $out/scripts
+     mv * $out
+@@ -48,7 +53,8 @@ stdenv.mkDerivation rec {
+ 
+     PATH=$PATH:${dummyMount}/bin
+ 
+-
++    export USER=test
++    export HOME=$(mktemp -d)
+     { # simple sanity test, test backup/restore of simple store paths
+ 
+       mkdir backup

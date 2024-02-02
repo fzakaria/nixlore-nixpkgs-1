@@ -1,12 +1,12 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] phpExtensions.blackfire: remove obsolete `inherit`
-Date: Fri, 02 Feb 2024 15:57:35 +0000
-Message-ID: <285828.patch.6addd0822026@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] phpExtensions.relay: remove obsolete `inherit`
+Date: Fri, 02 Feb 2024 15:57:36 +0000
+Message-ID: <285828.patch.ddb92f079f20@nixpkgs.nixlore.dev>
 In-Reply-To: <285828@nixpkgs.nixlore.dev>
 References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/6addd0822026c2d1f406d8c9b5d0398c6ec382d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/ddb92f079f20a7d67c018ae3dd0a38fd1318753f
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index ae6b086f0e90..a6c901ccfb17 100644
+index a6c901ccfb17..25a1c821ac52 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -234,7 +234,7 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -317,7 +317,7 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-     ast = callPackage ../development/php-packages/ast { };
+     redis = callPackage ../development/php-packages/redis { };
  
--    blackfire = callPackage ../development/tools/misc/blackfire/php-probe.nix { inherit php; };
-+    blackfire = callPackage ../development/tools/misc/blackfire/php-probe.nix { };
+-    relay = callPackage ../development/php-packages/relay { inherit php; };
++    relay = callPackage ../development/php-packages/relay { };
  
-     couchbase = callPackage ../development/php-packages/couchbase { };
+     rrd = callPackage ../development/php-packages/rrd { };
  

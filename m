@@ -1,19 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "herrwiese" <herrwiese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.8 -> 0.20.9
-Date: Fri, 02 Feb 2024 22:37:51 +0000
-Message-ID: <284045.c1924815658@nixpkgs.nixlore.dev>
-In-Reply-To: <284045@nixpkgs.nixlore.dev>
-References: <284045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/apparmor: fix error on nixos-rebuild if no profiles are present
+Date: Fri, 02 Feb 2024 23:27:51 +0000
+Message-ID: <283900.c1924900876@nixpkgs.nixlore.dev>
+In-Reply-To: <283900@nixpkgs.nixlore.dev>
+References: <283900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284045#issuecomment-1924815658
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283900#issuecomment-1924900876
+X-GitHub-Login: herrwiese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there a reason for not doing `cargoLock.lockFile = "${src}/Cargo.lock";`, rather than copying the entire Cargo.lock file into nixpkgs? Just curious because I typically do that in my personal flakes.
-
-`${src}/Cargo.lock` will require `src` derivation to be built, which is not allowed in hydra to speed up evaluation
-
-you can read more https://nixos.org/manual/nix/stable/language/import-from-derivation
+Many thanks for your suggested fix!  This bugs me for some time now.  I had a closer look and just uploaded #285915 which tries to fix the problem at its root (broken check in `aa-remove-unknown`).  Maybe you want to have a look. :)

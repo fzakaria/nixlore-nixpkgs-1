@@ -1,15 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] abcde: Include IOSocketSSL which is required for included MusicBrainz package
-Date: Thu, 01 Feb 2024 00:25:49 +0000
-Message-ID: <273028.merged.1706747149@nixpkgs.nixlore.dev>
-In-Reply-To: <273028@nixpkgs.nixlore.dev>
-References: <273028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/31] Update tmuxPlugins, en masse.
+Date: Fri, 02 Feb 2024 09:17:31 +0000
+Message-ID: <272954.c1923390236@nixpkgs.nixlore.dev>
+In-Reply-To: <272954@nixpkgs.nixlore.dev>
+References: <272954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273028
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272954#issuecomment-1923390236
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 6eeeacfaf67dd0f915b438bb3a93cfc89db06b09.
+@judemille Do you mind if I push some changes to the branch?

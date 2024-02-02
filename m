@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.xattr: 1.0.0 -> 1.1.0
-Date: Fri, 02 Feb 2024 23:25:39 +0000
-Message-ID: <285864.c1924899507@nixpkgs.nixlore.dev>
-In-Reply-To: <285864@nixpkgs.nixlore.dev>
-References: <285864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-pdf: 0.1.7 -> 0.1.8
+Date: Fri, 02 Feb 2024 23:27:50 +0000
+Message-ID: <285785.merged.1706916470@nixpkgs.nixlore.dev>
+In-Reply-To: <285785@nixpkgs.nixlore.dev>
+References: <285785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285864#issuecomment-1924899507
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285785
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried enabling tests but they fail with `OSError: [Errno 95] Operation not supported` on ext4 and something else on ZFS (which is probably related to normalization).
+Merged into master as e9bcd692fe7a6d7cd3e9803d31d7d7db95fff383.

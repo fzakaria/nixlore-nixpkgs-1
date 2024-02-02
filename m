@@ -1,13 +1,13 @@
-From: "seanybaggins" <seanybaggins@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lzip: add mingw support
-Date: Fri, 02 Feb 2024 20:28:02 +0000
-Message-ID: <285875.rc1476696194@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 20:31:58 +0000
+Message-ID: <285875.rc1476699202@nixpkgs.nixlore.dev>
 In-Reply-To: <285875.rc1476614325@nixpkgs.nixlore.dev>
 References: <285875@nixpkgs.nixlore.dev> <285875.rc1476614325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875#discussion_r1476696194
-X-GitHub-Login: seanybaggins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285875#discussion_r1476699202
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  installPhase = lib.optionalString stdenv.hostPlatform.isMinGW ''
 
-Oooof. It looks that way. What I wanted was in its not a mingw build, use the default installPhase of builder. Otherwise use the installPhase that I have specified.
-
-I thought if installPhase was empty it would use the default, looking at the rebuild count, that assumption clearly was not true.
+It would indeed be empty if `installPhase` evaluates to `null` instead of `""`.

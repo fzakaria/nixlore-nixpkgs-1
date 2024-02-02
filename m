@@ -1,10 +1,10 @@
 From: "Ciflire" <Ciflire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MongoDB: Non Gsettings schemas are installed
-Date: Fri, 02 Feb 2024 15:17:31 +0000
-Message-ID: <285819@nixpkgs.nixlore.dev>
+Subject: GitKraken: No GSettings schemas are installed on the system
+Date: Fri, 02 Feb 2024 15:20:36 +0000
+Message-ID: <285820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285820
 X-GitHub-Login: Ciflire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,8 +15,7 @@ The application is crashing when trying to open a file
 
 ### Steps To Reproduce
 Steps to reproduce the behavior:
-1. Try to create a connection
-2. In TLS/SSL Open a file
+1. Try to open a repository
 3. The application crashes
 
 ### Expected behavior
@@ -24,16 +23,15 @@ Supposed to open a file exploer
 
 ### Screenshots
 ```
-(mongodb-compass:12752): GLib-GIO-ERROR **: 16:11:39.456: No GSettings schemas are installed on the system
-[1]    12752 trace trap (core dumped)  mongodb-compass
+(gitkraken:19878): GLib-GIO-ERROR **: 16:18:39.045: No GSettings schemas are installed on the system
+[1]    19878 trace trap (core dumped)  gitkraken
 ```
 ### Additional context
 Using KDE Plasma 5 under wayland
 
 ### Notify maintainers
 
-@bryanasdev000
-@r-ryantm
+@nicolas-goudry
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
@@ -49,4 +47,4 @@ Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285819
+GitHub: https://github.com/NixOS/nixpkgs/issues/285820

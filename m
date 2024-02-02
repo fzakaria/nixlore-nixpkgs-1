@@ -1,19 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 16.7.4 -> 16.8.1
-Date: Fri, 02 Feb 2024 00:56:37 +0000
-Message-ID: <280837.c1922592945@nixpkgs.nixlore.dev>
-In-Reply-To: <280837@nixpkgs.nixlore.dev>
-References: <280837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] init kuyen-icon-theme, and antu-icon-theme
+Date: Fri, 02 Feb 2024 01:11:46 +0000
+Message-ID: <280874.c1922606448@nixpkgs.nixlore.dev>
+In-Reply-To: <280874@nixpkgs.nixlore.dev>
+References: <280874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280837#issuecomment-1922592945
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280874#issuecomment-1922606448
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems like you lost the code that drops the rustc runtime dependency somewhere.
+Could you squash the changes into 3 commits like this?
 
-it's basically a copypaste of https://github.com/NixOS/nixpkgs/pull/283982 to `gitlab-glfm-markdown`.
+```
+maintainers: add iamanaws
+kuyen-icon-theme: init at 0-unstable-2024-01-27
+antu-icon-theme: init at 0-unstable-2024-01-23
+```
 
-should I open a new PR for that or do you want to?
+If you're unfamiliar with interactive rebasing, feel free to ask. It might be a good idea to mark the PR as draft before force pushing. If you accidentally include a bunch of other commits in the rebase, it will ping a ton of people unless it's marked as draft.

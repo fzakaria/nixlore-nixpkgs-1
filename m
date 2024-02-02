@@ -1,15 +1,15 @@
-From: "camelpunch" <camelpunch@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elektroid: 3.0 -> 3.0.1
-Date: Fri, 02 Feb 2024 17:56:07 +0000
-Message-ID: <285021.c1924411471@nixpkgs.nixlore.dev>
-In-Reply-To: <285021@nixpkgs.nixlore.dev>
-References: <285021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
+Date: Fri, 02 Feb 2024 19:13:04 +0000
+Message-ID: <284874.c1924520190@nixpkgs.nixlore.dev>
+In-Reply-To: <284874@nixpkgs.nixlore.dev>
+References: <284874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285021#issuecomment-1924411471
-X-GitHub-Login: camelpunch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1924520190
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM :+1:
+@adamcstephens Any concerns?

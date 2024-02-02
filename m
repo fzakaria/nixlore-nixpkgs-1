@@ -1,17 +1,40 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabiandrinksmilk" <fabiandrinksmilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.8.2 -> 0.11.1
-Date: Fri, 02 Feb 2024 00:06:31 +0000
-Message-ID: <285666.c1922523849@nixpkgs.nixlore.dev>
-In-Reply-To: <285666@nixpkgs.nixlore.dev>
-References: <285666@nixpkgs.nixlore.dev>
+Subject: Switch base16-schemes to new schemes repo
+Date: Fri, 02 Feb 2024 00:12:14 +0000
+Message-ID: <285671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285666#issuecomment-1922523849
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285671
+X-GitHub-Login: fabiandrinksmilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that nixpkgs-update does have logic for prereleases, but it doesn't recognize `prerelease`: https://github.com/ryantm/nixpkgs-update/blob/06c801641238b1b57320987337b048c98fa0793d/src/Version.hs#L121
+### Describe the bug
+The `base16-schemes` package uses the [tinted-theming/base16-schemes](https://github.com/tinted-theming/base16-schemes) repository, which has now been archived by the owner in favor of [tinted-theming/schemes](https://github.com/tinted-theming/schemes)
 
-I'm not sure if nixpkgs-update skips prereleases or is this only used for version comparisons, so I'm not sure if adding `prerelease` to the list would prevent this from happening, @ryantm do you have a better idea on what could be done here?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Search for the base16-schemes package on search.nixos.org
+2. Either click on the homepage link or find the repo from the source
+3. Find out that it's archived
+
+### Expected behavior
+The package should use the new repo to include more schemes that aren't available in the old repo.
+
+### Screenshots
+The README of the old repo:
+![image](https://github.com/NixOS/nixpkgs/assets/52062042/f430276a-8aa8-4893-b0d4-0b1bbd9bc899)
+
+### Notify maintainers
+@DamienCassou
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285671

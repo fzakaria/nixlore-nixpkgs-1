@@ -1,273 +1,131 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] incus: reformat with nixfmt-rfc-style
-Date: Fri, 02 Feb 2024 18:01:00 +0000
-Message-ID: <285858.patch.42742010df39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] incus: add support for multiple releases
+Date: Fri, 02 Feb 2024 18:01:01 +0000
+Message-ID: <285858.patch.cf372500be7a@nixpkgs.nixlore.dev>
 In-Reply-To: <285858@nixpkgs.nixlore.dev>
 References: <285858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858/commits/42742010df39e2bcfe413f2bd83be5770e41fb62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858/commits/cf372500be7a9068c431b7f68da2c31a6c3f60ea
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Incus LTS will be added in a few months, and this prepares for
+maintaining two releases
 ---
- pkgs/by-name/in/incus/package.nix   | 136 +++++++++++++++++-----------
- pkgs/by-name/in/incus/unwrapped.nix |  60 ++++++------
- 2 files changed, 117 insertions(+), 79 deletions(-)
+ pkgs/by-name/in/incus/latest.nix    |  5 +++++
+ pkgs/by-name/in/incus/package.nix   | 15 +++++++++------
+ pkgs/by-name/in/incus/unwrapped.nix | 18 +++++++++++++-----
+ 3 files changed, 27 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/in/incus/latest.nix
 
+diff --git a/pkgs/by-name/in/incus/latest.nix b/pkgs/by-name/in/incus/latest.nix
+new file mode 100644
+index 000000000000..bc4ae13403be
+--- /dev/null
++++ b/pkgs/by-name/in/incus/latest.nix
+@@ -0,0 +1,5 @@
++{
++  version = "0.5.1";
++  hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
++  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
++}
 diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index 4f69ffe8201f..4f1253975efa 100644
+index 4f1253975efa..a9ada155b74b 100644
 --- a/pkgs/by-name/in/incus/package.nix
 +++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,43 +1,44 @@
--{ lib
--, callPackage
--, linkFarm
--, makeWrapper
--, stdenv
--, symlinkJoin
--, writeShellScriptBin
--, acl
--, apparmor-parser
--, apparmor-profiles
--, attr
--, bash
--, btrfs-progs
--, cdrkit
--, criu
--, dnsmasq
--, e2fsprogs
--, getent
--, gnutar
--, gptfdisk
--, gzip
--, iproute2
--, iptables
--, kmod
--, lvm2
--, minio
--, nftables
--, OVMF
--, qemu_kvm
--, qemu-utils
--, rsync
--, spice-gtk
--, squashfsTools
--, thin-provisioning-tools
--, util-linux
--, virtiofsd
--, xz
-+{
-+  lib,
-+  callPackage,
-+  linkFarm,
-+  makeWrapper,
-+  stdenv,
-+  symlinkJoin,
-+  writeShellScriptBin,
-+  acl,
-+  apparmor-parser,
-+  apparmor-profiles,
-+  attr,
-+  bash,
-+  btrfs-progs,
-+  cdrkit,
-+  criu,
-+  dnsmasq,
-+  e2fsprogs,
-+  getent,
-+  gnutar,
-+  gptfdisk,
-+  gzip,
-+  iproute2,
-+  iptables,
-+  kmod,
-+  lvm2,
-+  minio,
-+  nftables,
-+  OVMF,
-+  qemu_kvm,
-+  qemu-utils,
-+  rsync,
-+  spice-gtk,
-+  squashfsTools,
-+  thin-provisioning-tools,
-+  util-linux,
-+  virtiofsd,
-+  xz,
+@@ -1,4 +1,6 @@
+ {
++  lts ? false,
++
+   lib,
+   callPackage,
+   linkFarm,
+@@ -38,7 +40,7 @@
+   xz,
  }:
  let
--  incus-unwrapped = callPackage ./unwrapped.nix {};
-+  incus-unwrapped = callPackage ./unwrapped.nix { };
+-  incus-unwrapped = callPackage ./unwrapped.nix { };
++  unwrapped = callPackage ./unwrapped.nix { inherit lts; };
  
    binPath = lib.makeBinPath [
      acl
-@@ -72,9 +73,7 @@ let
-     '')
-   ];
- 
--  clientBinPath = [
--    spice-gtk
--  ];
-+  clientBinPath = [ spice-gtk ];
- 
-   ovmf-2mb = OVMF.override {
-     secureBoot = true;
-@@ -100,18 +99,51 @@ let
-   # mimic ovmf from https://github.com/canonical/incus-pkg-snap/blob/3abebe1dfeb20f9b7729556960c7e9fe6ad5e17c/snapcraft.yaml#L378
-   # also found in /snap/incus/current/share/qemu/ on a snap install
-   ovmf = linkFarm "incus-ovmf" [
--    { name = "OVMF_CODE.2MB.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
--    { name = "OVMF_CODE.4MB.CSM.fd"; path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_CODE.fd"; }
--    { name = "OVMF_CODE.4MB.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
--    { name = "OVMF_CODE.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
-+    {
-+      name = "OVMF_CODE.2MB.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd";
-+    }
-+    {
-+      name = "OVMF_CODE.4MB.CSM.fd";
-+      path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_CODE.fd";
-+    }
-+    {
-+      name = "OVMF_CODE.4MB.fd";
-+      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_CODE.fd";
-+    }
-+    {
-+      name = "OVMF_CODE.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd";
-+    }
- 
--    { name = "OVMF_VARS.2MB.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.2MB.ms.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.4MB.CSM.fd"; path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.4MB.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.4MB.ms.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
--    { name = "OVMF_VARS.ms.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
-+    {
-+      name = "OVMF_VARS.2MB.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.2MB.ms.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.4MB.CSM.fd";
-+      path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.4MB.fd";
-+      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.4MB.ms.fd";
-+      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
-+    {
-+      name = "OVMF_VARS.ms.fd";
-+      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
-+    }
+@@ -147,9 +149,9 @@ let
    ];
  in
  symlinkJoin {
-diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
-index d415e873f574..a8e67fb872b3 100644
---- a/pkgs/by-name/in/incus/unwrapped.nix
-+++ b/pkgs/by-name/in/incus/unwrapped.nix
-@@ -1,17 +1,18 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, acl
--, cowsql
--, hwdata
--, libcap
--, lxc
--, pkg-config
--, sqlite
--, udev
--, installShellFiles
--, nix-update-script
--, nixosTests
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  acl,
-+  cowsql,
-+  hwdata,
-+  libcap,
-+  lxc,
-+  pkg-config,
-+  sqlite,
-+  udev,
-+  installShellFiles,
-+  nix-update-script,
-+  nixosTests,
- }:
+-  name = "incus-${incus-unwrapped.version}";
++  name = "incus-${unwrapped.version}";
  
- buildGoModule rec {
-@@ -53,7 +54,10 @@ buildGoModule rec {
-     udev.dev
-   ];
+-  paths = [ incus-unwrapped ];
++  paths = [ unwrapped ];
  
--  ldflags = [ "-s" "-w" ];
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-   tags = [ "libsqlite3" ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   # required for go-cowsql.
-@@ -64,13 +68,15 @@ buildGoModule rec {
+@@ -160,9 +162,10 @@ symlinkJoin {
    '';
  
-   preCheck =
--    let skippedTests = [
--      "TestValidateConfig"
--      "TestConvertNetworkConfig"
--      "TestConvertStorageConfig"
--      "TestSnapshotCommon"
--      "TestContainerTestSuite"
--    ]; in
-+    let
-+      skippedTests = [
-+        "TestValidateConfig"
-+        "TestConvertNetworkConfig"
-+        "TestConvertStorageConfig"
-+        "TestSnapshotCommon"
-+        "TestContainerTestSuite"
-+      ];
-+    in
-     ''
-       # Disable tests requiring local operations
-       buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
-@@ -85,15 +91,15 @@ buildGoModule rec {
-       --zsh <($out/bin/incus completion zsh)
-   '';
- 
--
    passthru = {
-     tests.incus = nixosTests.incus;
- 
-     updateScript = nix-update-script {
--       extraArgs = [
--        "-vr" "v\(.*\)"
--       ];
--     };
-+      extraArgs = [
-+        "-vr"
-+        "v(.*)"
-+      ];
-+    };
+-    inherit (incus-unwrapped) tests;
+-    unwrapped = incus-unwrapped;
++    inherit (unwrapped) tests;
++
++    unwrapped = unwrapped;
    };
  
-   meta = {
+-  inherit (incus-unwrapped) meta pname version;
++  inherit (unwrapped) meta pname version;
+ }
+diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
+index a8e67fb872b3..96bf1a6f6525 100644
+--- a/pkgs/by-name/in/incus/unwrapped.nix
++++ b/pkgs/by-name/in/incus/unwrapped.nix
+@@ -1,4 +1,6 @@
+ {
++  lts ? false,
++
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -15,28 +17,34 @@
+   nixosTests,
+ }:
+ 
++let
++  releaseFile = if lts then ./lts.nix else ./latest.nix;
++  inherit (import releaseFile) version hash vendorHash;
++in
++
+ buildGoModule rec {
+   pname = "incus-unwrapped";
+-  version = "0.5.1";
++
++  inherit vendorHash version;
+ 
+   src = fetchFromGitHub {
+     owner = "lxc";
+     repo = "incus";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
++    inherit hash;
+   };
+ 
+-  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
+-
+   postPatch = ''
+     substituteInPlace internal/usbid/load.go \
+       --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+   '';
+ 
+   excludedPackages = [
++    # statically compile these
+     "cmd/incus-agent"
+     "cmd/incus-migrate"
+-    "cmd/lxd-to-incus"
++
++    # oidc test requires network
+     "test/mini-oidc"
+   ];
+ 

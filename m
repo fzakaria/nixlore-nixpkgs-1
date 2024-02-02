@@ -1,31 +1,188 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] incus: move unwrapped to incus dir
-Date: Fri, 02 Feb 2024 18:00:59 +0000
-Message-ID: <285858.patch.014e1f6ecc23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] incus: reformat with nixfmt-rfc-style
+Date: Fri, 02 Feb 2024 18:01:00 +0000
+Message-ID: <285858.patch.42742010df39@nixpkgs.nixlore.dev>
 In-Reply-To: <285858@nixpkgs.nixlore.dev>
 References: <285858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858/commits/014e1f6ecc23950e35ae4b9097e27286ecacbc10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858/commits/42742010df39e2bcfe413f2bd83be5770e41fb62
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/incus-unwrapped/package.nix | 107 --------------------
- pkgs/by-name/in/incus/package.nix           |   5 +-
- pkgs/by-name/in/incus/unwrapped.nix         | 107 ++++++++++++++++++++
- 3 files changed, 111 insertions(+), 108 deletions(-)
- delete mode 100644 pkgs/by-name/in/incus-unwrapped/package.nix
- create mode 100644 pkgs/by-name/in/incus/unwrapped.nix
+ pkgs/by-name/in/incus/package.nix   | 136 +++++++++++++++++-----------
+ pkgs/by-name/in/incus/unwrapped.nix |  60 ++++++------
+ 2 files changed, 117 insertions(+), 79 deletions(-)
 
-diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
-deleted file mode 100644
-index d415e873f574..000000000000
---- a/pkgs/by-name/in/incus-unwrapped/package.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index 4f69ffe8201f..4f1253975efa 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,43 +1,44 @@
+-{ lib
+-, callPackage
+-, linkFarm
+-, makeWrapper
+-, stdenv
+-, symlinkJoin
+-, writeShellScriptBin
+-, acl
+-, apparmor-parser
+-, apparmor-profiles
+-, attr
+-, bash
+-, btrfs-progs
+-, cdrkit
+-, criu
+-, dnsmasq
+-, e2fsprogs
+-, getent
+-, gnutar
+-, gptfdisk
+-, gzip
+-, iproute2
+-, iptables
+-, kmod
+-, lvm2
+-, minio
+-, nftables
+-, OVMF
+-, qemu_kvm
+-, qemu-utils
+-, rsync
+-, spice-gtk
+-, squashfsTools
+-, thin-provisioning-tools
+-, util-linux
+-, virtiofsd
+-, xz
++{
++  lib,
++  callPackage,
++  linkFarm,
++  makeWrapper,
++  stdenv,
++  symlinkJoin,
++  writeShellScriptBin,
++  acl,
++  apparmor-parser,
++  apparmor-profiles,
++  attr,
++  bash,
++  btrfs-progs,
++  cdrkit,
++  criu,
++  dnsmasq,
++  e2fsprogs,
++  getent,
++  gnutar,
++  gptfdisk,
++  gzip,
++  iproute2,
++  iptables,
++  kmod,
++  lvm2,
++  minio,
++  nftables,
++  OVMF,
++  qemu_kvm,
++  qemu-utils,
++  rsync,
++  spice-gtk,
++  squashfsTools,
++  thin-provisioning-tools,
++  util-linux,
++  virtiofsd,
++  xz,
+ }:
+ let
+-  incus-unwrapped = callPackage ./unwrapped.nix {};
++  incus-unwrapped = callPackage ./unwrapped.nix { };
+ 
+   binPath = lib.makeBinPath [
+     acl
+@@ -72,9 +73,7 @@ let
+     '')
+   ];
+ 
+-  clientBinPath = [
+-    spice-gtk
+-  ];
++  clientBinPath = [ spice-gtk ];
+ 
+   ovmf-2mb = OVMF.override {
+     secureBoot = true;
+@@ -100,18 +99,51 @@ let
+   # mimic ovmf from https://github.com/canonical/incus-pkg-snap/blob/3abebe1dfeb20f9b7729556960c7e9fe6ad5e17c/snapcraft.yaml#L378
+   # also found in /snap/incus/current/share/qemu/ on a snap install
+   ovmf = linkFarm "incus-ovmf" [
+-    { name = "OVMF_CODE.2MB.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
+-    { name = "OVMF_CODE.4MB.CSM.fd"; path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_CODE.fd"; }
+-    { name = "OVMF_CODE.4MB.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
+-    { name = "OVMF_CODE.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd"; }
++    {
++      name = "OVMF_CODE.2MB.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd";
++    }
++    {
++      name = "OVMF_CODE.4MB.CSM.fd";
++      path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_CODE.fd";
++    }
++    {
++      name = "OVMF_CODE.4MB.fd";
++      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_CODE.fd";
++    }
++    {
++      name = "OVMF_CODE.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_CODE.fd";
++    }
+ 
+-    { name = "OVMF_VARS.2MB.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.2MB.ms.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.4MB.CSM.fd"; path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.4MB.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.4MB.ms.fd"; path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
+-    { name = "OVMF_VARS.ms.fd"; path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd"; }
++    {
++      name = "OVMF_VARS.2MB.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.2MB.ms.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.4MB.CSM.fd";
++      path = "${ovmf-4mb-csm.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.4MB.fd";
++      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.4MB.ms.fd";
++      path = "${ovmf-4mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
++    {
++      name = "OVMF_VARS.ms.fd";
++      path = "${ovmf-2mb.fd}/FV/${ovmf-prefix}_VARS.fd";
++    }
+   ];
+ in
+ symlinkJoin {
+diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
+index d415e873f574..a8e67fb872b3 100644
+--- a/pkgs/by-name/in/incus/unwrapped.nix
++++ b/pkgs/by-name/in/incus/unwrapped.nix
+@@ -1,17 +1,18 @@
 -{ lib
 -, buildGoModule
 -, fetchFromGitHub
@@ -40,58 +197,40 @@ index d415e873f574..000000000000
 -, installShellFiles
 -, nix-update-script
 -, nixosTests
--}:
--
--buildGoModule rec {
--  pname = "incus-unwrapped";
--  version = "0.5.1";
--
--  src = fetchFromGitHub {
--    owner = "lxc";
--    repo = "incus";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
--  };
--
--  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
--
--  postPatch = ''
--    substituteInPlace internal/usbid/load.go \
--      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
--  '';
--
--  excludedPackages = [
--    "cmd/incus-agent"
--    "cmd/incus-migrate"
--    "cmd/lxd-to-incus"
--    "test/mini-oidc"
--  ];
--
--  nativeBuildInputs = [
--    installShellFiles
--    pkg-config
--  ];
--
--  buildInputs = [
--    lxc
--    acl
--    libcap
--    cowsql.dev
--    sqlite
--    udev.dev
--  ];
--
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  acl,
++  cowsql,
++  hwdata,
++  libcap,
++  lxc,
++  pkg-config,
++  sqlite,
++  udev,
++  installShellFiles,
++  nix-update-script,
++  nixosTests,
+ }:
+ 
+ buildGoModule rec {
+@@ -53,7 +54,10 @@ buildGoModule rec {
+     udev.dev
+   ];
+ 
 -  ldflags = [ "-s" "-w" ];
--  tags = [ "libsqlite3" ];
--
--  # required for go-cowsql.
--  CGO_LDFLAGS_ALLOW = "(-Wl,-wrap,pthread_create)|(-Wl,-z,now)";
--
--  postBuild = ''
--    make incus-agent incus-migrate
--  '';
--
--  preCheck =
++  ldflags = [
++    "-s"
++    "-w"
++  ];
+   tags = [ "libsqlite3" ];
+ 
+   # required for go-cowsql.
+@@ -64,13 +68,15 @@ buildGoModule rec {
+   '';
+ 
+   preCheck =
 -    let skippedTests = [
 -      "TestValidateConfig"
 -      "TestConvertNetworkConfig"
@@ -99,178 +238,36 @@ index d415e873f574..000000000000
 -      "TestSnapshotCommon"
 -      "TestContainerTestSuite"
 -    ]; in
--    ''
--      # Disable tests requiring local operations
--      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
--    '';
++    let
++      skippedTests = [
++        "TestValidateConfig"
++        "TestConvertNetworkConfig"
++        "TestConvertStorageConfig"
++        "TestSnapshotCommon"
++        "TestContainerTestSuite"
++      ];
++    in
+     ''
+       # Disable tests requiring local operations
+       buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+@@ -85,15 +91,15 @@ buildGoModule rec {
+       --zsh <($out/bin/incus completion zsh)
+   '';
+ 
 -
--  postInstall = ''
--    # use custom bash completion as it has extra logic for e.g. instance names
--    installShellCompletion --bash --name incus ./scripts/bash/incus
--
--    installShellCompletion --cmd incus \
--      --fish <($out/bin/incus completion fish) \
--      --zsh <($out/bin/incus completion zsh)
--  '';
--
--
--  passthru = {
--    tests.incus = nixosTests.incus;
--
--    updateScript = nix-update-script {
+   passthru = {
+     tests.incus = nixosTests.incus;
+ 
+     updateScript = nix-update-script {
 -       extraArgs = [
 -        "-vr" "v\(.*\)"
 -       ];
 -     };
--  };
--
--  meta = {
--    description = "Powerful system container and virtual machine manager";
--    homepage = "https://linuxcontainers.org/incus";
--    changelog = "https://github.com/lxc/incus/releases/tag/v${version}";
--    license = lib.licenses.asl20;
--    maintainers = lib.teams.lxc.members;
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
-index d4a9ef55c611..4f69ffe8201f 100644
---- a/pkgs/by-name/in/incus/package.nix
-+++ b/pkgs/by-name/in/incus/package.nix
-@@ -1,5 +1,5 @@
- { lib
--, incus-unwrapped
-+, callPackage
- , linkFarm
- , makeWrapper
- , stdenv
-@@ -37,6 +37,8 @@
- , xz
- }:
- let
-+  incus-unwrapped = callPackage ./unwrapped.nix {};
-+
-   binPath = lib.makeBinPath [
-     acl
-     attr
-@@ -127,6 +129,7 @@ symlinkJoin {
- 
-   passthru = {
-     inherit (incus-unwrapped) tests;
-+    unwrapped = incus-unwrapped;
++      extraArgs = [
++        "-vr"
++        "v(.*)"
++      ];
++    };
    };
  
-   inherit (incus-unwrapped) meta pname version;
-diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
-new file mode 100644
-index 000000000000..d415e873f574
---- /dev/null
-+++ b/pkgs/by-name/in/incus/unwrapped.nix
-@@ -0,0 +1,107 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, acl
-+, cowsql
-+, hwdata
-+, libcap
-+, lxc
-+, pkg-config
-+, sqlite
-+, udev
-+, installShellFiles
-+, nix-update-script
-+, nixosTests
-+}:
-+
-+buildGoModule rec {
-+  pname = "incus-unwrapped";
-+  version = "0.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "lxc";
-+    repo = "incus";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
-+  };
-+
-+  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
-+
-+  postPatch = ''
-+    substituteInPlace internal/usbid/load.go \
-+      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
-+  '';
-+
-+  excludedPackages = [
-+    "cmd/incus-agent"
-+    "cmd/incus-migrate"
-+    "cmd/lxd-to-incus"
-+    "test/mini-oidc"
-+  ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    lxc
-+    acl
-+    libcap
-+    cowsql.dev
-+    sqlite
-+    udev.dev
-+  ];
-+
-+  ldflags = [ "-s" "-w" ];
-+  tags = [ "libsqlite3" ];
-+
-+  # required for go-cowsql.
-+  CGO_LDFLAGS_ALLOW = "(-Wl,-wrap,pthread_create)|(-Wl,-z,now)";
-+
-+  postBuild = ''
-+    make incus-agent incus-migrate
-+  '';
-+
-+  preCheck =
-+    let skippedTests = [
-+      "TestValidateConfig"
-+      "TestConvertNetworkConfig"
-+      "TestConvertStorageConfig"
-+      "TestSnapshotCommon"
-+      "TestContainerTestSuite"
-+    ]; in
-+    ''
-+      # Disable tests requiring local operations
-+      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
-+    '';
-+
-+  postInstall = ''
-+    # use custom bash completion as it has extra logic for e.g. instance names
-+    installShellCompletion --bash --name incus ./scripts/bash/incus
-+
-+    installShellCompletion --cmd incus \
-+      --fish <($out/bin/incus completion fish) \
-+      --zsh <($out/bin/incus completion zsh)
-+  '';
-+
-+
-+  passthru = {
-+    tests.incus = nixosTests.incus;
-+
-+    updateScript = nix-update-script {
-+       extraArgs = [
-+        "-vr" "v\(.*\)"
-+       ];
-+     };
-+  };
-+
-+  meta = {
-+    description = "Powerful system container and virtual machine manager";
-+    homepage = "https://linuxcontainers.org/incus";
-+    changelog = "https://github.com/lxc/incus/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = lib.teams.lxc.members;
-+    platforms = lib.platforms.linux;
-+  };
-+}
+   meta = {

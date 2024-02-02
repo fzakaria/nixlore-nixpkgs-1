@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: `enableDeserialize` can be removed
-Date: Fri, 02 Feb 2024 09:12:17 +0000
-Message-ID: <284351.merged.1706865137@nixpkgs.nixlore.dev>
-In-Reply-To: <284351@nixpkgs.nixlore.dev>
-References: <284351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monitorcontrol: 4.1.0 -> 4.2.0
+Date: Fri, 02 Feb 2024 09:29:19 +0000
+Message-ID: <284221.merged.1706866159@nixpkgs.nixlore.dev>
+In-Reply-To: <284221@nixpkgs.nixlore.dev>
+References: <284221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284351
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284221
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a0b78c15899fb75de74b383a1d7ef2aebe5c6a.
+Merged into master as d323f74a98772e0732be8f59d68748b0f2466fe7.

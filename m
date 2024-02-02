@@ -1,19 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gitsigns: add git as a dependency
-Date: Fri, 02 Feb 2024 10:46:33 +0000
-Message-ID: <285747.c1923547942@nixpkgs.nixlore.dev>
-In-Reply-To: <285747@nixpkgs.nixlore.dev>
-References: <285747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformio-core: add missing dependency on aarch64-darwin
+Date: Fri, 02 Feb 2024 10:49:38 +0000
+Message-ID: <285644.c1923552906@nixpkgs.nixlore.dev>
+In-Reply-To: <285644@nixpkgs.nixlore.dev>
+References: <285644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285747#issuecomment-1923547942
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285644#issuecomment-1923552906
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285747` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 285644` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  5 packages built:
 
-- vimPlugins.gitsigns-nvim
+- esphome
+- esphome.dist
+- platformio-core
+- platformio-core.dist
+- platformio-core.udev

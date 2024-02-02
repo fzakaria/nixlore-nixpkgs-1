@@ -1,46 +1,31 @@
-From: "MrHamel" <MrHamel@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Doas with nixos-rebuild --use-remote-sudo
-Date: Fri, 02 Feb 2024 03:55:52 +0000
-Message-ID: <275018.c1922765710@nixpkgs.nixlore.dev>
-In-Reply-To: <275018@nixpkgs.nixlore.dev>
-References: <275018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/opsdroid: init
+Date: Fri, 02 Feb 2024 08:13:37 +0000
+Message-ID: <274848.rc1475708185@nixpkgs.nixlore.dev>
+In-Reply-To: <274848.patch.1be521226e3c@nixpkgs.nixlore.dev>
+References: <274848@nixpkgs.nixlore.dev> <274848.patch.1be521226e3c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275018#issuecomment-1922765710
-X-GitHub-Login: MrHamel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848#discussion_r1475708185
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also does not help when this config is used.
-```
-{
-  environment.systemPackages = [
-    pkgs.doas
-    pkgs.doas-sudo-shim
-  ];
+> diff --git a/nixos/modules/services/networking/opsdroid.nix b/nixos/modules/services/networking/opsdroid.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      '';
+> +    };
+> +
+> +    settings = mkOption {
+> +      type = yaml.type;
+> +      default = {};
+> +      description = lib.mdDoc ''
+> +        Configuration for the Opsdroid bot framework.
 
-  security.doas.enable = true;
-  security.sudo.enable = false;
-}
-```
-```
--> # nixos-rebuild switch --upgrade-all --impure --flake /etc/nixos#(flake) --target-host (user)@(ip) --use-remote-sudo
-building the system configuration...
-(user@ip) Password: 
-copying 0 paths...
-sudo: unrecognized option '--preserve-env=NIXOS_INSTALL_BOOTLOADER'
-Usage:
-  sudo (-i | -s) [-n] [-u <user>] [<command> [--] [<args>...]]
-  sudo [-ins] [-u <user>] <command> [--] [<args>...]
-  sudo [-h]
-
-Execute a command as another user using doas(1).
-
-This is not the original sudo, but the doas shim for sudo. It supports only
-a subset of the sudo options (both short and long) that have an equivalent in
-doas, plus option -i (--login). Refer to sudo(1) for more information.
-
-Please report bugs at <https://github.com/jirutka/doas-sudo-shim/issues>.
-Shared connection to (ip) closed.
+```suggestion
+        Configuration for the Opsdroid bot framework.
+        
+        See <https://docs.opsdroid.dev/en/stable/configuration.html> for more information.
 ```

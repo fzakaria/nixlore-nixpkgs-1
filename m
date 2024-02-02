@@ -1,19 +1,17 @@
-From: "cameronfyfe" <cameronfyfe@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] iroh: 0.11 -> 0.12
-Date: Fri, 02 Feb 2024 06:31:41 +0000
-Message-ID: <276099.r1858432973@nixpkgs.nixlore.dev>
-In-Reply-To: <276099@nixpkgs.nixlore.dev>
-References: <276099@nixpkgs.nixlore.dev>
+Subject: Re: loupe: not reproducible
+Date: Fri, 02 Feb 2024 21:52:59 +0000
+Message-ID: <276442.c1924755484@nixpkgs.nixlore.dev>
+In-Reply-To: <276442@nixpkgs.nixlore.dev>
+References: <276442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276099#pullrequestreview-1858432973
-X-GitHub-Login: cameronfyfe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/276442#issuecomment-1924755484
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm, I'm not sure: there indeed are some resource-related strings nearby (`help-overlay.ui` and `style-hc.css`), but the offending characters are between other strings that do not directly seem to be related to resources (`Loupe/`, `gnome/`, `actions/`) AFAICS?
 
-Works on my machine (x86-linux)
-
-Reviewed-by: cameronfyfe <cameronfyfe@users.noreply.github.com>
+It's interesting to note that this seems to be an ordering issue: both variations contain the same data, just in a different order.

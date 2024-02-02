@@ -1,40 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tesla-fleet-api: 0.2.3 -> 0.2.5
-Date: Fri, 02 Feb 2024 23:33:49 +0000
-Message-ID: <285918.patch.fc134ca92f28@nixpkgs.nixlore.dev>
-In-Reply-To: <285918@nixpkgs.nixlore.dev>
-References: <285918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: clarify usage of nuget-to-nix in dotnet.section.md
+Date: Fri, 02 Feb 2024 23:36:40 +0000
+Message-ID: <285655.rc1476873779@nixpkgs.nixlore.dev>
+In-Reply-To: <285655.rc1476044203@nixpkgs.nixlore.dev>
+References: <285655@nixpkgs.nixlore.dev> <285655.rc1476044203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285918/commits/fc134ca92f2868c56a1143112cc4e961e44789f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285655#discussion_r1476873779
+X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/dotnet.section.md b/doc/languages-frameworks/dotnet.section.md
+> @@ -93,7 +93,11 @@ The `dotnetCorePackages.sdk` contains both a runtime and the full sdk of a given
+> [...]
+>  
+>  * `projectFile` is used for specifying the dotnet project file, relative to the source root. These have `.sln` (entire solution) or `.csproj` (single project) file extensions. This can be a list of multiple projects as well. When omitted, will attempt to find and build the solution (`.sln`). If running into problems, make sure to set it to a file (or a list of files) with the `.csproj` extension - building applications as entire solutions is not fully supported by the .NET CLI.
+> -* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. This file can also be generated manually using `nuget-to-nix` tool, which is available in nixpkgs. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
+> +* `nugetDeps` takes either a path to a `deps.nix` file, or a derivation. The `deps.nix` file can be generated using the script attached to `passthru.fetch-deps`. If the argument is a derivation, it will be used directly and assume it has the same output as `mkNugetDeps`.
+> +    * You can also generate the `deps.nix` with `nuget-to-nix`, which is available in `nixpkgs`, to do so you must
+> +    * First, enter the directory of the repository that you are packaging
+> +    * Then, execute `dotnet restore --packages OUTPUT_DIR` to restore packages to `OUTPUT_DIR` for `nuget-to-nix` to see
+> +    * Finally, run `nuget-to-nix OUTPUT_DIR > deps.nix` to generate the list of nuget packages to `deps.nix`, which can then be used by `nugetDeps`
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index 508e4f665975..e74f5b0c0edb 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "tesla-fleet-api";
--  version = "0.2.3";
-+  version = "0.2.5";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-sijFbwHRgTQXurg0bl5vH8NIGb2pR9XIQod7PJ6/rvY=";
-+    hash = "sha256-zQPaOmSGqOeJ5E+m60g4ftXWI9woTxblJjRIocphR5E=";
-   };
- 
-   nativeBuildInputs = [
+If adding a note, you could have it inline with 4 spaces of indentation, which would make the note look like part of the list item itself and IMO doesn't interrupt the flow of reading.
+
+If you're adding an example, you can add it after the list, and reference the example using `[](#anchor-to-the-example)`.

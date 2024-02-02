@@ -1,19 +1,16 @@
-From: "puzzlewolf" <puzzlewolf@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsc: init at 1.3
-Date: Thu, 01 Feb 2024 23:29:41 +0000
-Message-ID: <283431.r1857858082@nixpkgs.nixlore.dev>
-In-Reply-To: <283431@nixpkgs.nixlore.dev>
-References: <283431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: enable darwin support
+Date: Fri, 02 Feb 2024 10:12:32 +0000
+Message-ID: <283346.c1923488765@nixpkgs.nixlore.dev>
+In-Reply-To: <283346@nixpkgs.nixlore.dev>
+References: <283346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283431#pullrequestreview-1857858082
-X-GitHub-Login: puzzlewolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283346#issuecomment-1923488765
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi, thanks for your contribution!
-
-Given the age of this package, its unmaintained unfree status and other inconsistencies (see my other comments), I have some doubts about adding this to nixpkgs. Can you please elaborate a bit on why you think this should be included?
+Successfully created backport PR for `release-23.11`:
+- #285770

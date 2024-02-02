@@ -1,17 +1,17 @@
-From: "reversebeginner" <reversebeginner@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pritunl-client: 1.3.3584.5 -> 1.3.3785.81
-Date: Fri, 02 Feb 2024 07:52:39 +0000
-Message-ID: <283218.r1858593385@nixpkgs.nixlore.dev>
-In-Reply-To: <283218@nixpkgs.nixlore.dev>
-References: <283218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Move Ada packages into own namespace
+Date: Fri, 02 Feb 2024 10:44:52 +0000
+Message-ID: <283123.c1923545469@nixpkgs.nixlore.dev>
+In-Reply-To: <283123@nixpkgs.nixlore.dev>
+References: <283123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283218#pullrequestreview-1858593385
-X-GitHub-Login: reversebeginner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283123#issuecomment-1923545469
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@heijligen I'll try to do so soon! After an initial look I'd prefer if `lib.makeScopeWithSplicing` would be used. `newScope` isn't a huge issue because we can't really build a functioning Ada cross-compiler, however it would be good if `gprbuild` which can also be used for other languages would splice correctly when used in a cross situation. Or was there a specific problem that made you choose `newScope`?
 
-Reviewed-by: reversebeginner <reversebeginner@users.noreply.github.com>
+The advantage is also that we don't have to break any interfaces if we manage to get cross to work.

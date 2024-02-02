@@ -1,73 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphite-cli: 1.1.2 -> 1.1.5
-Date: Fri, 02 Feb 2024 23:47:23 +0000
-Message-ID: <285920.patch.876a9cd66693@nixpkgs.nixlore.dev>
-In-Reply-To: <285920@nixpkgs.nixlore.dev>
-References: <285920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] chromium: fix rust toolchain and remove M121 workaround, {ungoogled-,}chromium: 121.0.6167.85 -> 121.0.6167.139
+Date: Fri, 02 Feb 2024 23:51:25 +0000
+Message-ID: <285839.r1860637642@nixpkgs.nixlore.dev>
+In-Reply-To: <285839@nixpkgs.nixlore.dev>
+References: <285839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285920/commits/876a9cd666932cc6b763145a94c610c2965a2f6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285839#pullrequestreview-1860637642
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphite-cli/package-lock.json | 10 +++++-----
- pkgs/by-name/gr/graphite-cli/package.nix       |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gr/graphite-cli/package-lock.json b/pkgs/by-name/gr/graphite-cli/package-lock.json
-index 8f6a8fb32c5f..7ca424bbf432 100644
---- a/pkgs/by-name/gr/graphite-cli/package-lock.json
-+++ b/pkgs/by-name/gr/graphite-cli/package-lock.json
-@@ -1,12 +1,12 @@
- {
-   "name": "@withgraphite/graphite-cli",
--  "version": "1.1.2",
-+  "version": "1.1.5",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@withgraphite/graphite-cli",
--      "version": "1.1.2",
-+      "version": "1.1.5",
-       "license": "None",
-       "dependencies": {
-         "chalk": "^4.1.2",
-@@ -90,9 +90,9 @@
-       "integrity": "sha512-MSjYzcWNOA0ewAHpz0MxpYFvwg6yjy1NG3xteoqz644VCo/RPgnr1/GGt+ic3iJTzQ8Eu3TdM14SawnVUmGE6A=="
-     },
-     "node_modules/escalade": {
--      "version": "3.1.1",
--      "resolved": "https://registry.npmjs.org/escalade/-/escalade-3.1.1.tgz",
--      "integrity": "sha512-k0er2gUkLf8O0zKJiAhmkTnJlTvINGv7ygDNPbeIsX/TJjGJZHuh9B2UxbsaEkmlEo9MfhrSzmhIlhRlI2GXnw==",
-+      "version": "3.1.2",
-+      "resolved": "https://registry.npmjs.org/escalade/-/escalade-3.1.2.tgz",
-+      "integrity": "sha512-ErCHMCae19vR8vQGe50xIsVomy19rg6gFu3+r3jkEO46suLMWBksvVyoGgQV+jOfl84ZSOSlmv6Gxa89PmTGmA==",
-       "engines": {
-         "node": ">=6"
-       }
-diff --git a/pkgs/by-name/gr/graphite-cli/package.nix b/pkgs/by-name/gr/graphite-cli/package.nix
-index 6c490d665028..8ebe2d01c02f 100644
---- a/pkgs/by-name/gr/graphite-cli/package.nix
-+++ b/pkgs/by-name/gr/graphite-cli/package.nix
-@@ -7,14 +7,14 @@
- 
- buildNpmPackage rec {
-   pname = "graphite-cli";
--  version = "1.1.2";
-+  version = "1.1.5";
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@withgraphite/graphite-cli/-/graphite-cli-${version}.tgz";
--    hash = "sha256-NNBI1S33jD6ZKbztZXSRtYwt3w0T4A5Bg2zxMWw74cY=";
-+    hash = "sha256-/JnhUjrZq1iiXwqCSXZH250gu3yh6gJt6JjZRJ2OQd8=";
-   };
- 
--  npmDepsHash = "sha256-Nk0Aoyv4eEXZD4B9B/B6mJd/UDy8Kc/sHtQWXrLukSk=";
-+  npmDepsHash = "sha256-oQLombXIZRyjnKA04xuDZoZf2NO/0/xFfuXXmp46OaI=";
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
+Result of `nixpkgs-review pr 285839` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  21 packages built:
+
+- aws-azure-login
+- chromium
+- chromium.sandbox
+- fast-cli
+- google-chrome
+- mermaid-cli
+- mermaid-filter
+- netflix
+- percollate
+- playwright-test
+- puppeteer-cli
+- python310Packages.pytest-playwright
+- python310Packages.pytest-playwright.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- sharedown
+- sitespeed-io
+- ungoogled-chromium
+- ungoogled-chromium.sandbox
+- vhs
+- wayback
+
+---
+
+~~~bash
+# git describe --abbrev=40
+23.11-2993-g8291ae11693887805b163e19da8bdf48c46ebd0b
+# nix-build nixos/tests/chromium.nix -A ungoogled -A stable
+/nix/store/kr6axnpnypk6vsngx7lhnpnsxjm2h9kx-vm-test-run-chromium-ungoogled
+/nix/store/zrkav2202rikiyhcw1bvrb0grd2wrgwb-vm-test-run-chromium-stable
+~~~
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

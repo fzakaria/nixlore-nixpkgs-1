@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lolbinarycat" <lolbinarycat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-datacatalog: 3.17.2 -> 3.18.0
-Date: Fri, 02 Feb 2024 20:15:23 +0000
-Message-ID: <285889.patch.140ded8823bb@nixpkgs.nixlore.dev>
-In-Reply-To: <285889@nixpkgs.nixlore.dev>
-References: <285889@nixpkgs.nixlore.dev>
+Subject: Package request: gforth-unstable
+Date: Fri, 02 Feb 2024 20:20:01 +0000
+Message-ID: <285890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285889/commits/140ded8823bbe0e8bb6b06919b75189c6f52a126
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285890
+X-GitHub-Login: lolbinarycat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-datacatalog/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+the bleeding-edge version of gforth has a ton of features not found in the latest release.  most package managers with gforth have a seperate package for the unstable/dev version.
 
-diff --git a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-index 24eb50c01e60..f5bdde090be1 100644
---- a/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-datacatalog/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-datacatalog";
--  version = "3.17.2";
-+  version = "3.18.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-kKRuakMZfmt2HrU7g4Ap1ZxFmYYSiRNKvRB/xHkyp1U=";
-+    hash = "sha256-rqWuOJlyB2EN3+qydRMJHLwK7RAFxUT7eEUZiAfOseE=";
-   };
- 
-   nativeBuildInputs = [
+**Metadata**
+
+* homepage URL: gforth.org
+* source URL: https://www.complang.tuwien.ac.at/forth/gforth/Snapshots/current/
+* license: gpl
+* platforms: unix, linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285890

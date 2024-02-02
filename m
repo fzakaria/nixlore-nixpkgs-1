@@ -1,15 +1,31 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Fri, 02 Feb 2024 13:45:45 +0000
-Message-ID: <270691.c1923836524@nixpkgs.nixlore.dev>
-In-Reply-To: <270691@nixpkgs.nixlore.dev>
-References: <270691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Perlless Activation
+Date: Fri, 02 Feb 2024 18:01:56 +0000
+Message-ID: <270727.c1924419117@nixpkgs.nixlore.dev>
+In-Reply-To: <270727@nixpkgs.nixlore.dev>
+References: <270727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1923836524
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1924419117
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s failing because libplacebo is conditioned on Vulkan support in the derivation, but the build requires it regardless. It needs to be added unconditionally to mpv’s build inputs. (Whether to enable Vulkan by default on Darwin is a separate question. It appears to work, but I don’t know what upstream expects or requires from it on Darwin.)
+> > @nyabinary @oluceps you're errors both stem from some third party dependency hooking into the `activationScripts`, expecting the `users` script to exist. This then of course fails. The third party tools need to interoperate with the new perlless mechanisms to work.
+> 
+> What about this one? This happens when I enable `system.etc.overlay.enable` (also on that topic what does making the etc overlay immutable offer, what benefits and drawbacks?
+> 
+> ```
+> warning: Git tree '/etc/nixos' is dirty
+> building the system configuration...
+> warning: Git tree '/etc/nixos' is dirty
+> error: builder for '/nix/store/y6z4q64j3pmrbrgdd2v6h5mm59knrd8d-etc-lowerdir.drv' failed with exit code 1;
+>        last 1 log lines:
+>        > cp: cannot stat '/etc/zoneinfo/America/New_York': No such file or directory
+>        For full logs, run 'nix log /nix/store/y6z4q64j3pmrbrgdd2v6h5mm59knrd8d-etc-lowerdir.drv'.
+> warning: killing stray builder process 368527 (bash -e /nix/store/v6x3cs394jgqfbi0a42pam708flxaphh-default-builder.sh)...
+> error: 1 dependencies of derivation '/nix/store/g1fdfsym5m5db66bc4wn5li5yllwfdlv-nixos-system-nyan-24.05.20240125.ae5c332.drv' failed to build
+> ```
+
+Failing to find the New York time zone in the sandbox for some reason. Any solutions?

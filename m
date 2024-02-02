@@ -1,28 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Fri, 02 Feb 2024 13:16:58 +0000
-Message-ID: <278454.rc1476049398@nixpkgs.nixlore.dev>
-In-Reply-To: <278454.rc1476039072@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev> <278454.rc1476039072@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 13:38:08 +0000
+Message-ID: <278454.rc1476071645@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.rc1476032376@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.rc1476032376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1476049398
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1476071645
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
-> @@ -0,0 +1,123 @@
+> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
+> @@ -0,0 +1,89 @@
 > [...]
+> +      default = 9000;
+> +      description = "Port on which to serve the Mealie service.";
+> +    };
 > +
-> +  doCheck = true;
-> +
-> +  postInstall = let
-> +    start_script = writeShellScript "start-mealie" ''
-> +      export STATIC_FILES="${frontend}"
-> +      ${lib.getExe python.pkgs.gunicorn} "$@" -k uvicorn.workers.UvicornWorker mealie.app:app;
-> +    '';
+> +    settings = lib.mkOption {
+> +      type = lib.types.submodule {
+> +        freeformType = with lib.types; attrsOf str;
+> +      };
 
-I called it `start-mealie` because it's not the mealie "binary", but just a script whose job is to start mealie.
-That being said, I can rename it if you want, not a problem for me
+The benefit of using the freeformType is, that you can add defaults (e.g. the `port` option in that example) on top of `settings`. if you don't plan on doing that, there is little point in going for this complexity.

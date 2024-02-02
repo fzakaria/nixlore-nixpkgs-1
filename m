@@ -1,48 +1,47 @@
-From: "bddvlpr" <bddvlpr@users.noreply.github.com>
+From: "Luna Simons" <luna@bddvlpr.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vrc-get: 1.5.2 -> 1.5.3
-Date: Fri, 02 Feb 2024 17:19:41 +0000
-Message-ID: <285844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vrc-get: 1.5.2 -> 1.5.3
+Date: Fri, 02 Feb 2024 17:19:42 +0000
+Message-ID: <285844.patch.dd59b8a46402@nixpkgs.nixlore.dev>
+In-Reply-To: <285844@nixpkgs.nixlore.dev>
+References: <285844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285844/commits/dd59b8a46402b928d0047727d7f5e22f94067d19
 X-GitHub-Login: bddvlpr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/anatawa12/vrc-get/compare/v1.5.2...v1.5.3
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/vrc-get/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285844
-base-commit: 37471261557cb6e1aad5ad2bb92e10c9de609849
+diff --git a/pkgs/tools/misc/vrc-get/default.nix b/pkgs/tools/misc/vrc-get/default.nix
+index e89d4d475834..c2d10d0ec0c2 100644
+--- a/pkgs/tools/misc/vrc-get/default.nix
++++ b/pkgs/tools/misc/vrc-get/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "vrc-get";
+-  version = "1.5.2";
++  version = "1.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "anatawa12";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-DTiYyTZKYNprQSsAjHmpGdnS6dkXa3hSRGmIiLT/xr8=";
++    hash = "sha256-bN9gI+tvMN/9Wbra4GKGc0s91JSOaNDzE5ZoOB9cgNU=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -18,7 +18,7 @@ rustPlatform.buildRustPackage rec {
+   # Make openssl-sys use pkg-config.
+   OPENSSL_NO_VENDOR = 1;
+ 
+-  cargoHash = "sha256-4bhle98/zfw1uGNx+m1/4H9n63DnIezg/ZdV+zj0JNA=";
++  cargoHash = "sha256-Pvjkuuh1nBAxVcFS6lWkkgQkSCgwFm2HYdaAh7I+Qrs=";
+ 
+   meta = with lib; {
+     description = "Command line client of VRChat Package Manager, the main feature of VRChat Creator Companion (VCC)";

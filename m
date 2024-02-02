@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-unstable: 1.14.0+20240106git1b3952c2c -> 1.14.0+20240119git1a0826937
-Date: Fri, 02 Feb 2024 00:45:39 +0000
-Message-ID: <285675.patch.4433c6f72666@nixpkgs.nixlore.dev>
-In-Reply-To: <285675@nixpkgs.nixlore.dev>
-References: <285675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Fri, 02 Feb 2024 00:46:16 +0000
+Message-ID: <285660.rc1475382818@nixpkgs.nixlore.dev>
+In-Reply-To: <285660.rc1475366778@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev> <285660.rc1475366778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285675/commits/4433c6f72666bf071dfad9eda2471cfe1126fdae
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475382818
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7487b88f646cde3a27f8779b3fe1e7873def02da)
----
- pkgs/by-name/re/renode-unstable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/xppen/default.nix b/pkgs/tools/misc/xppen/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  dontBuild = true;
+> +  dontCheck = true;
+> +
+> +  unpackPhase = ''
+> +        runHook preUnpack
+> +        tar xzvf ${src} --strip-components=1
+> +        runHook postUnpack
+> +  '';
 
-diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
-index b733a10bd7ba..4b63b039cd85 100644
---- a/pkgs/by-name/re/renode-unstable/package.nix
-+++ b/pkgs/by-name/re/renode-unstable/package.nix
-@@ -7,10 +7,10 @@
-   inherit buildUnstable;
- }).overrideAttrs (finalAttrs: _: {
-   pname = "renode-unstable";
--  version = "1.14.0+20240106git1b3952c2c";
-+  version = "1.14.0+20240119git1a0826937";
- 
-   src = fetchurl {
-     url = "https://builds.renode.io/renode-${finalAttrs.version}.linux-portable.tar.gz";
--    hash = "sha256-tDo/01jYoq1Qg8h0BS4BQSPh3rsINpe72eMk9UBWgR0=";
-+    hash = "sha256-bv5+6DVzBFt5XeKcLJFpUHB5T1RKCNi/CuXXpIn6e9k=";
-   };
- })
+Yes it is because of the extension. I tried many things but couldn't do anything about it, the resulting file in the nix store gets a crazy long name that ends in `file.html?id=1936&pid=990&ext=gz`. I sure will try to use fetchzip, I didn't know you can tell it what extension to look for, I guess the name is a bit misleading :⁠-⁠)

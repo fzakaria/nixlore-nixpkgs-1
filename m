@@ -1,15 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
-Date: Fri, 02 Feb 2024 00:41:37 +0000
-Message-ID: <285241.c1922578627@nixpkgs.nixlore.dev>
-In-Reply-To: <285241@nixpkgs.nixlore.dev>
-References: <285241@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-network-displays:_0.90.5_=E2=86=92_0.92.1?=
+Date: Fri, 02 Feb 2024 00:42:23 +0000
+Message-ID: <285395.c1922579227@nixpkgs.nixlore.dev>
+In-Reply-To: <285395@nixpkgs.nixlore.dev>
+References: <285395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#issuecomment-1922578627
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285395#issuecomment-1922579227
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Done.
+Just lexicographically.

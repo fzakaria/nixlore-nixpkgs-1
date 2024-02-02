@@ -1,58 +1,276 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] incus: fix lxd-to-incus, add static client, support multi-version
-Date: Fri, 02 Feb 2024 18:00:58 +0000
-Message-ID: <285858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] incus: move unwrapped to incus dir
+Date: Fri, 02 Feb 2024 18:00:59 +0000
+Message-ID: <285858.patch.014e1f6ecc23@nixpkgs.nixlore.dev>
+In-Reply-To: <285858@nixpkgs.nixlore.dev>
+References: <285858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285858/commits/014e1f6ecc23950e35ae4b9097e27286ecacbc10
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Given the number of changes I was making, I formatted these files to make my life easier. Hopefully that doesn't distract from the improvements here.
-
-- incus: move unwrapped to incus dir
-- incus: reformat with nixfmt-rfc-style
-- incus: add support for multiple releases
-- incus: add statically compiled client
-- incus: lxd-to-incus is now part of main package
-
-TODO:
-- [x] Multi-release update script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/incus-unwrapped/package.nix | 107 --------------------
+ pkgs/by-name/in/incus/package.nix           |   5 +-
+ pkgs/by-name/in/incus/unwrapped.nix         | 107 ++++++++++++++++++++
+ 3 files changed, 111 insertions(+), 108 deletions(-)
+ delete mode 100644 pkgs/by-name/in/incus-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/in/incus/unwrapped.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285858
-base-commit: 237e77803ea0f34707b154dafcd2f8a47e54798f
+diff --git a/pkgs/by-name/in/incus-unwrapped/package.nix b/pkgs/by-name/in/incus-unwrapped/package.nix
+deleted file mode 100644
+index d415e873f574..000000000000
+--- a/pkgs/by-name/in/incus-unwrapped/package.nix
++++ /dev/null
+@@ -1,107 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-, acl
+-, cowsql
+-, hwdata
+-, libcap
+-, lxc
+-, pkg-config
+-, sqlite
+-, udev
+-, installShellFiles
+-, nix-update-script
+-, nixosTests
+-}:
+-
+-buildGoModule rec {
+-  pname = "incus-unwrapped";
+-  version = "0.5.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "lxc";
+-    repo = "incus";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
+-  };
+-
+-  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
+-
+-  postPatch = ''
+-    substituteInPlace internal/usbid/load.go \
+-      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
+-  '';
+-
+-  excludedPackages = [
+-    "cmd/incus-agent"
+-    "cmd/incus-migrate"
+-    "cmd/lxd-to-incus"
+-    "test/mini-oidc"
+-  ];
+-
+-  nativeBuildInputs = [
+-    installShellFiles
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    lxc
+-    acl
+-    libcap
+-    cowsql.dev
+-    sqlite
+-    udev.dev
+-  ];
+-
+-  ldflags = [ "-s" "-w" ];
+-  tags = [ "libsqlite3" ];
+-
+-  # required for go-cowsql.
+-  CGO_LDFLAGS_ALLOW = "(-Wl,-wrap,pthread_create)|(-Wl,-z,now)";
+-
+-  postBuild = ''
+-    make incus-agent incus-migrate
+-  '';
+-
+-  preCheck =
+-    let skippedTests = [
+-      "TestValidateConfig"
+-      "TestConvertNetworkConfig"
+-      "TestConvertStorageConfig"
+-      "TestSnapshotCommon"
+-      "TestContainerTestSuite"
+-    ]; in
+-    ''
+-      # Disable tests requiring local operations
+-      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
+-    '';
+-
+-  postInstall = ''
+-    # use custom bash completion as it has extra logic for e.g. instance names
+-    installShellCompletion --bash --name incus ./scripts/bash/incus
+-
+-    installShellCompletion --cmd incus \
+-      --fish <($out/bin/incus completion fish) \
+-      --zsh <($out/bin/incus completion zsh)
+-  '';
+-
+-
+-  passthru = {
+-    tests.incus = nixosTests.incus;
+-
+-    updateScript = nix-update-script {
+-       extraArgs = [
+-        "-vr" "v\(.*\)"
+-       ];
+-     };
+-  };
+-
+-  meta = {
+-    description = "Powerful system container and virtual machine manager";
+-    homepage = "https://linuxcontainers.org/incus";
+-    changelog = "https://github.com/lxc/incus/releases/tag/v${version}";
+-    license = lib.licenses.asl20;
+-    maintainers = lib.teams.lxc.members;
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/in/incus/package.nix b/pkgs/by-name/in/incus/package.nix
+index d4a9ef55c611..4f69ffe8201f 100644
+--- a/pkgs/by-name/in/incus/package.nix
++++ b/pkgs/by-name/in/incus/package.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, incus-unwrapped
++, callPackage
+ , linkFarm
+ , makeWrapper
+ , stdenv
+@@ -37,6 +37,8 @@
+ , xz
+ }:
+ let
++  incus-unwrapped = callPackage ./unwrapped.nix {};
++
+   binPath = lib.makeBinPath [
+     acl
+     attr
+@@ -127,6 +129,7 @@ symlinkJoin {
+ 
+   passthru = {
+     inherit (incus-unwrapped) tests;
++    unwrapped = incus-unwrapped;
+   };
+ 
+   inherit (incus-unwrapped) meta pname version;
+diff --git a/pkgs/by-name/in/incus/unwrapped.nix b/pkgs/by-name/in/incus/unwrapped.nix
+new file mode 100644
+index 000000000000..d415e873f574
+--- /dev/null
++++ b/pkgs/by-name/in/incus/unwrapped.nix
+@@ -0,0 +1,107 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, acl
++, cowsql
++, hwdata
++, libcap
++, lxc
++, pkg-config
++, sqlite
++, udev
++, installShellFiles
++, nix-update-script
++, nixosTests
++}:
++
++buildGoModule rec {
++  pname = "incus-unwrapped";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "lxc";
++    repo = "incus";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-3eWkQT2P69ZfN62H9B4WLnmlUOGkpzRR0rctgchP+6A=";
++  };
++
++  vendorHash = "sha256-2ZJU7WshN4UIbJv55bFeo9qiAQ/wxu182mnz7pE60xA=";
++
++  postPatch = ''
++    substituteInPlace internal/usbid/load.go \
++      --replace "/usr/share/misc/usb.ids" "${hwdata}/share/hwdata/usb.ids"
++  '';
++
++  excludedPackages = [
++    "cmd/incus-agent"
++    "cmd/incus-migrate"
++    "cmd/lxd-to-incus"
++    "test/mini-oidc"
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++    pkg-config
++  ];
++
++  buildInputs = [
++    lxc
++    acl
++    libcap
++    cowsql.dev
++    sqlite
++    udev.dev
++  ];
++
++  ldflags = [ "-s" "-w" ];
++  tags = [ "libsqlite3" ];
++
++  # required for go-cowsql.
++  CGO_LDFLAGS_ALLOW = "(-Wl,-wrap,pthread_create)|(-Wl,-z,now)";
++
++  postBuild = ''
++    make incus-agent incus-migrate
++  '';
++
++  preCheck =
++    let skippedTests = [
++      "TestValidateConfig"
++      "TestConvertNetworkConfig"
++      "TestConvertStorageConfig"
++      "TestSnapshotCommon"
++      "TestContainerTestSuite"
++    ]; in
++    ''
++      # Disable tests requiring local operations
++      buildFlagsArray+=("-run" "[^(${builtins.concatStringsSep "|" skippedTests})]")
++    '';
++
++  postInstall = ''
++    # use custom bash completion as it has extra logic for e.g. instance names
++    installShellCompletion --bash --name incus ./scripts/bash/incus
++
++    installShellCompletion --cmd incus \
++      --fish <($out/bin/incus completion fish) \
++      --zsh <($out/bin/incus completion zsh)
++  '';
++
++
++  passthru = {
++    tests.incus = nixosTests.incus;
++
++    updateScript = nix-update-script {
++       extraArgs = [
++        "-vr" "v\(.*\)"
++       ];
++     };
++  };
++
++  meta = {
++    description = "Powerful system container and virtual machine manager";
++    homepage = "https://linuxcontainers.org/incus";
++    changelog = "https://github.com/lxc/incus/releases/tag/v${version}";
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.lxc.members;
++    platforms = lib.platforms.linux;
++  };
++}

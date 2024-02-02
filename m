@@ -1,16 +1,19 @@
-From: "Liassica" <Liassica@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pio: init at 0.4.0
-Date: Fri, 02 Feb 2024 00:53:57 +0000
-Message-ID: <280590.c1922590135@nixpkgs.nixlore.dev>
-In-Reply-To: <280590@nixpkgs.nixlore.dev>
-References: <280590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 16.7.4 -> 16.8.1
+Date: Fri, 02 Feb 2024 00:56:37 +0000
+Message-ID: <280837.c1922592945@nixpkgs.nixlore.dev>
+In-Reply-To: <280837@nixpkgs.nixlore.dev>
+References: <280837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280590#issuecomment-1922590135
-X-GitHub-Login: Liassica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280837#issuecomment-1922592945
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commits are signed and the key is added to my GitHub account, it's just GitHub won't let me add my committing email to my account so it shows as "unverified". My key fingerprint is on my profile (and in the maintainers list from that commit), so feel free to manually verify. As per the documentation you linked:
-> Note: GitHub's "Verified" label does not display the user's full key fingerprint, and should not be used for validating the key matches.
+seems like you lost the code that drops the rustc runtime dependency somewhere.
+
+it's basically a copypaste of https://github.com/NixOS/nixpkgs/pull/283982 to `gitlab-glfm-markdown`.
+
+should I open a new PR for that or do you want to?

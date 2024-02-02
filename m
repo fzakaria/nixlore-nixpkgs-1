@@ -1,97 +1,17 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpt4all: init at 2.6.2
-Date: Fri, 02 Feb 2024 07:49:28 +0000
-Message-ID: <285719.patch.1923704fa8b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpt4all-chat: init at 2.6.2
+Date: Fri, 02 Feb 2024 07:51:57 +0000
+Message-ID: <285719.c1923264073@nixpkgs.nixlore.dev>
 In-Reply-To: <285719@nixpkgs.nixlore.dev>
 References: <285719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285719/commits/1923704fa8b13330d3bc417c3d11254799c77001
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285719#issuecomment-1923264073
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpt4all-chat/package.nix | 72 ++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpt4all-chat/package.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/gp/gpt4all-chat/package.nix b/pkgs/by-name/gp/gpt4all-chat/package.nix
-new file mode 100644
-index 000000000000..84a4de626204
---- /dev/null
-+++ b/pkgs/by-name/gp/gpt4all-chat/package.nix
-@@ -0,0 +1,72 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, qt6
-+, fmt
-+, shaderc
-+, vulkan-headers
-+, wayland
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpt4all-chat";
-+  version = "2.6.2";
-+
-+  src = fetchFromGitHub {
-+    fetchSubmodules = true;
-+    hash = "sha256-BQE4UQEOOUAh0uGwQf7Q9D30s+aoGFyyMH6EI/WVIkc=";
-+    owner = "nomic-ai";
-+    repo = "gpt4all";
-+    rev = "v${finalAttrs.version}";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/gpt4all-chat";
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'set(CMAKE_INSTALL_PREFIX ''${CMAKE_BINARY_DIR}/install)' ""
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    fmt
-+    qt6.qtwayland
-+    qt6.qtquicktimeline
-+    qt6.qtsvg
-+    qt6.qthttpserver
-+    qt6.qtwebengine
-+    qt6.qt5compat
-+    shaderc
-+    vulkan-headers
-+    wayland
-+  ];
-+
-+  cmakeFlags = [
-+    "-DKOMPUTE_OPT_USE_BUILT_IN_VULKAN_HEADER=OFF"
-+    "-DKOMPUTE_OPT_DISABLE_VULKAN_VERSION_CHECK=ON"
-+    "-DKOMPUTE_OPT_USE_BUILT_IN_FMT=OFF"
-+  ];
-+
-+  postInstall = ''
-+    rm -rf $out/include
-+    rm -rf $out/lib/*.a
-+    mv $out/bin/chat $out/bin/${finalAttrs.meta.mainProgram}
-+    install -m 444 -D $src/gpt4all-chat/flatpak-manifest/io.gpt4all.gpt4all.desktop $out/share/applications/io.gpt4all.gpt4all.desktop
-+    install -m 444 -D $src/gpt4all-chat/icons/logo.svg $out/share/icons/hicolor/scalable/apps/io.gpt4all.gpt4all.svg
-+    substituteInPlace $out/share/applications/io.gpt4all.gpt4all.desktop \
-+      --replace 'Exec=chat' 'Exec=${finalAttrs.meta.mainProgram}'
-+  '';
-+
-+  meta = {
-+    description = "A free-to-use, locally running, privacy-aware chatbot. No GPU or internet required";
-+    homepage = "https://github.com/nomic-ai/gpt4all-chat";
-+    license = lib.licenses.mit;
-+    mainProgram = "gpt4all-chat";
-+    maintainers = with lib.maintainers; [ drupol polygon ];
-+  };
-+})
+https://discourse.nixos.org/t/gpt4all-nix-derivation/27744/22

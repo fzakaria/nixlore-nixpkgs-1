@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wchresta" <wchresta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: geist-font
-Date: Fri, 02 Feb 2024 08:03:41 +0000
-Message-ID: <264249.closed.1706861021@nixpkgs.nixlore.dev>
-In-Reply-To: <264249@nixpkgs.nixlore.dev>
-References: <264249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot4-mono: init at 4.1.1
+Date: Fri, 02 Feb 2024 20:48:54 +0000
+Message-ID: <264287.rc1476714528@nixpkgs.nixlore.dev>
+In-Reply-To: <264287@nixpkgs.nixlore.dev>
+References: <264287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/264249
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264287#discussion_r1476714528
+X-GitHub-Login: wchresta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/godot/4/mono/deps.nix b/pkgs/development/tools/godot/4/mono/deps.nix
+
+How is this file generated and how do I update it? I assume it's similar to the godot3/mono process but I cant' quite figure it out. Maybe this should be better documented?

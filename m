@@ -1,31 +1,34 @@
 From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/opensearch: Fix network.host option description
-Date: Fri, 02 Feb 2024 16:58:54 +0000
-Message-ID: <285840.patch.0affcca605cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/parsedmarc: Fix apply for smtp.to
+Date: Fri, 02 Feb 2024 16:58:55 +0000
+Message-ID: <285840.patch.cac2a81e4a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <285840@nixpkgs.nixlore.dev>
 References: <285840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285840/commits/0affcca605cc8858c688671aeaa68e1de15a9bf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285840/commits/cac2a81e4a1ca5b041b64a1845172a7cc9af9068
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+An incomplete implementation which left out null values was added in
+https://github.com/NixOS/nixpkgs/pull/246992. Complete it by adding
+the missing check.
 ---
- nixos/modules/services/search/opensearch.nix | 2 +-
+ nixos/modules/services/monitoring/parsedmarc.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
-index 3c054b6d7caa..56115e791454 100644
---- a/nixos/modules/services/search/opensearch.nix
-+++ b/nixos/modules/services/search/opensearch.nix
-@@ -37,7 +37,7 @@ in
-           type = lib.types.str;
-           default = "127.0.0.1";
-           description = lib.mdDoc ''
--            Which port this service should listen on.
-+            Which address this service should listen on.
-           '';
-         };
+diff --git a/nixos/modules/services/monitoring/parsedmarc.nix b/nixos/modules/services/monitoring/parsedmarc.nix
+index cddda7e639bd..f9457f04243f 100644
+--- a/nixos/modules/services/monitoring/parsedmarc.nix
++++ b/nixos/modules/services/monitoring/parsedmarc.nix
+@@ -305,7 +305,7 @@ in
+               description = lib.mdDoc ''
+                 The addresses to send outgoing mail to.
+               '';
+-              apply = x: if x == [] then null else lib.concatStringsSep "," x;
++              apply = x: if elem x [ [] null ] then null else lib.concatStringsSep "," x;
+             };
+           };
  

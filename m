@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nextcloudPackages: update
-Date: Fri, 02 Feb 2024 13:36:51 +0000
-Message-ID: <284685.rc1476070328@nixpkgs.nixlore.dev>
-In-Reply-To: <284685.patch.bcc7e4cd4ccb@nixpkgs.nixlore.dev>
-References: <284685@nixpkgs.nixlore.dev> <284685.patch.bcc7e4cd4ccb@nixpkgs.nixlore.dev>
+Date: Fri, 02 Feb 2024 14:11:36 +0000
+Message-ID: <284685.rc1476108654@nixpkgs.nixlore.dev>
+In-Reply-To: <284685.rc1476070328@nixpkgs.nixlore.dev>
+References: <284685@nixpkgs.nixlore.dev> <284685.rc1476070328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284685#discussion_r1476070328
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284685#discussion_r1476108654
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  , "impersonate": "agpl3Plus"
 > -, "keeweb": "agpl3Plus"
 
-keeweb seems to get updates again https://github.com/jhass/nextcloud-keeweb/releases
-there are also pushed to apps.nextcloud.com
+The nextcloud app did get some updates, but the project itself did not: https://github.com/keeweb/keeweb/issues/2022

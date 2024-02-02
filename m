@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] do-agent: 3.16.7 -> 3.16.8
-Date: Fri, 02 Feb 2024 08:10:15 +0000
-Message-ID: <285732.patch.18b2cd3cba2a@nixpkgs.nixlore.dev>
-In-Reply-To: <285732@nixpkgs.nixlore.dev>
-References: <285732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.66.1 -> 3.66.3
+Date: Fri, 02 Feb 2024 08:12:35 +0000
+Message-ID: <285726.c1923293302@nixpkgs.nixlore.dev>
+In-Reply-To: <285726@nixpkgs.nixlore.dev>
+References: <285726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285732/commits/18b2cd3cba2a3a84590be1f22efa836ad643291a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285726#issuecomment-1923293302
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/do-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 285726` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/monitoring/do-agent/default.nix b/pkgs/servers/monitoring/do-agent/default.nix
-index 51502d9e1ba6..d13c48544898 100644
---- a/pkgs/servers/monitoring/do-agent/default.nix
-+++ b/pkgs/servers/monitoring/do-agent/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "do-agent";
--  version = "3.16.7";
-+  version = "3.16.8";
- 
-   src = fetchFromGitHub {
-     owner = "digitalocean";
-     repo = "do-agent";
-     rev = version;
--    sha256 = "sha256-m1OHCaSY13L+184ju6rzJ/SO0OCIlOtMNAvdkGTXTFw=";
-+    sha256 = "sha256-uMPR1vFu3NMvRyL7PCfjQTGEfUtRiyItOqt4HJ2L+Wo=";
-   };
- 
-   ldflags = [
+  1 package built:
+
+- trufflehog

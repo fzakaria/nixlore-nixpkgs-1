@@ -1,36 +1,39 @@
-From: "Guillaume Desforges" <guillaume.desforges.pro@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.librosa: fix
-Date: Fri, 02 Feb 2024 14:18:47 +0000
-Message-ID: <285803.patch.2b32ca08bada@nixpkgs.nixlore.dev>
-In-Reply-To: <285803@nixpkgs.nixlore.dev>
-References: <285803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gromacs: fix build on Darwin, add OpenMP for Darwin
+Date: Fri, 02 Feb 2024 14:19:09 +0000
+Message-ID: <285772.c1923980794@nixpkgs.nixlore.dev>
+In-Reply-To: <285772@nixpkgs.nixlore.dev>
+References: <285772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285803/commits/2b32ca08badaa6a88cb46757a7a2227d106d1a7b
-X-GitHub-Login: GuillaumeDesforges
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285772#issuecomment-1923980794
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/285489
-Ignore test `test_nnls_vector` as it prevents building the package with
-Nix.
-This test fails because of a call to `scipy.optimize.nnls` that reaches
-the maximum number of iterations.
----
- pkgs/development/python-modules/librosa/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 285772` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/librosa/default.nix b/pkgs/development/python-modules/librosa/default.nix
-index a93b6b0d99cb..48eae549523f 100644
---- a/pkgs/development/python-modules/librosa/default.nix
-+++ b/pkgs/development/python-modules/librosa/default.nix
-@@ -106,6 +106,8 @@ buildPythonPackage rec {
-     "test_example"
-     "test_example_info"
-     "test_load_resample"
-+    # does not converge
-+    "test_nnls_vector"
-   ];
- 
-   meta = with lib; {
+  3 packages marked as broken and skipped:
+
+- gromacsCudaMpi
+- gromacsCudaMpi.dev
+- gromacsCudaMpi.man
+
+  15 packages built:
+
+- gromacs
+- gromacs.dev
+- gromacs.man
+- gromacsDouble
+- gromacsDouble.dev
+- gromacsDouble.man
+- gromacsDoubleMpi
+- gromacsDoubleMpi.dev
+- gromacsDoubleMpi.man
+- gromacsMpi
+- gromacsMpi.dev
+- gromacsMpi.man
+- gromacsPlumed
+- gromacsPlumed.dev
+- gromacsPlumed.man

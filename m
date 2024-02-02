@@ -1,58 +1,87 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mongodb: Use scons 4
-Date: Fri, 02 Feb 2024 12:40:03 +0000
-Message-ID: <285792.patch.f29d66a77f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mongodb: Eliminate 'variants' redundancy.
+Date: Fri, 02 Feb 2024 12:40:04 +0000
+Message-ID: <285792.patch.f6086df42f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <285792@nixpkgs.nixlore.dev>
 References: <285792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285792/commits/f29d66a77f6f5de17158037eef7e52b4f555ce77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285792/commits/f6086df42f4d50444871e5683e446ed98a740280
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/mongodb/mongodb.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/servers/nosql/mongodb/mongodb.nix | 44 ++++++++------------------
+ 1 file changed, 14 insertions(+), 30 deletions(-)
 
 diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index c37f06d5e8bd..2b0c1b1aca14 100644
+index 2b0c1b1aca14..666e04ccd2be 100644
 --- a/pkgs/servers/nosql/mongodb/mongodb.nix
 +++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchurl
--, scons_3_1_2
-+, scons
- , boost
- , gperftools
- , pcre-cpp
-@@ -44,8 +44,6 @@ let
-         pymongo
-       ]);
+@@ -32,34 +32,18 @@ with lib;
+ }:
  
--      scons = scons_3_1_2;
+ let
+-  variants =
+-    if versionAtLeast version "6.0"
+-    then rec {
+-      python = scons.python.withPackages (ps: with ps; [
+-        pyyaml
+-        cheetah3
+-        psutil
+-        setuptools
+-        packaging
+-        pymongo
+-      ]);
 -
-       mozjsVersion = "60";
-       mozjsReplace = "defined(HAVE___SINCOS)";
- 
-@@ -58,8 +56,6 @@ let
-         setuptools
-       ]);
- 
--      scons = scons_3_1_2;
+-      mozjsVersion = "60";
+-      mozjsReplace = "defined(HAVE___SINCOS)";
 -
-       mozjsVersion = "60";
-       mozjsReplace = "defined(HAVE___SINCOS)";
+-    }
+-    else rec {
+-      python = scons.python.withPackages (ps: with ps; [
+-        pyyaml
+-        cheetah3
+-        psutil
+-        setuptools
+-      ]);
+-
+-      mozjsVersion = "60";
+-      mozjsReplace = "defined(HAVE___SINCOS)";
+-
+-    };
++  python = scons.python.withPackages (ps: with ps; [
++    pyyaml
++    cheetah3
++    psutil
++    setuptools
++  ] ++ lib.optionals (versionAtLeast version "6.0") [
++    packaging
++    pymongo
++  ]);
++
++  mozjsVersion = "60";
++  mozjsReplace = "defined(HAVE___SINCOS)";
  
-@@ -87,7 +83,7 @@ in stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  nativeBuildInputs = [ variants.scons ]
-+  nativeBuildInputs = [ scons ]
-                       ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
- 
-   buildInputs = [
+   system-libraries = [
+     "boost"
+@@ -95,7 +79,7 @@ in stdenv.mkDerivation rec {
+     openssl
+     openldap
+     pcre-cpp
+-    variants.python
++    python
+     sasl
+     snappy
+     zlib
+@@ -123,7 +107,7 @@ in stdenv.mkDerivation rec {
+     # remove -march overriding, we know better.
+     sed -i 's/env.Append.*-march=.*$/pass/' SConstruct
+   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "6.0") ''
+-    substituteInPlace src/third_party/mozjs-${variants.mozjsVersion}/extract/js/src/jsmath.cpp --replace '${variants.mozjsReplace}' 0
++    substituteInPlace src/third_party/mozjs-${mozjsVersion}/extract/js/src/jsmath.cpp --replace '${mozjsReplace}' 0
+   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "3.6") ''
+     substituteInPlace src/third_party/s2/s1angle.cc --replace drem remainder
+     substituteInPlace src/third_party/s2/s1interval.cc --replace drem remainder

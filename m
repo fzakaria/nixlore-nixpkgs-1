@@ -1,72 +1,51 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: When trying to run winetricks from lutris: libgtk-4.so.1: undefined symbol: pango_layout_line_get_length
-Date: Fri, 02 Feb 2024 08:58:54 +0000
-Message-ID: <285748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] commix: 3.8 -> 3.9
+Date: Fri, 02 Feb 2024 09:00:01 +0000
+Message-ID: <285749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285748
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285749
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The following error is raised when trying to run winetricks from Lutris:
-```
-------------------------------------------------------
-warning: You are running winetricks-20230212-next, latest upstream is winetricks-20240105!
-------------------------------------------------------
-------------------------------------------------------
-warning: You should update using your distribution's package manager, --self-update, or manually.
-------------------------------------------------------
-------------------------------------------------------
-warning: You are using a 64-bit WINEPREFIX. Note that many verbs only install 32-bit versions of packages. If you encounter problems, please retest in a clean 32-bit WINEPREFIX before reporting a bug.
-------------------------------------------------------
-Using winetricks 20230212-next - sha256sum: 2d7770aa1f49f42ad9dafb092110dbf49fa6581738f6b80488cf0d7f59b2de72 with wine-7.2-1-g1f8837bdccd (Staging) and WINEARCH=win64
-zenity: symbol lookup error: /nix/store/569ym070slyrl6bzszafwlkdcivrn743-gtk4-4.12.4/lib/libgtk-4.so.1: undefined symbol: pango_layout_line_get_length
-winetricks GUI enabled, using zenity 
-zenity: symbol lookup error: /nix/store/569ym070slyrl6bzszafwlkdcivrn743-gtk4-4.12.4/lib/libgtk-4.so.1: undefined symbol: pango_layout_line_get_length
-Monitored process exited.
-Initial process has exited (return code: 0)
-Exit with return code 0
-```
-The runner version used is `lutris-7.2-2-x86_64`.
+Diff: https://github.com/commixproject/commix/compare/refs/tags/v3.8...v3.9
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Install `lutris` package from unstable channel.
-2. Run `lutris` command. In the GUI, click the three dots on top right corner, Preferences, Runners, the last button in the Wine row (manage wine versions), install lutris-7.2-2.
-3. In the main GUI of Lutris, click plus sign at the upper left corner, add locally installed game.
-4. Fill in an arbitrary name. In "Game info", select Wine as the runner. In "Game options", fill in an arbitrary runnable exe and an arbitrary working directory, set the wine prefix to be an empty dir. In "Runner options", select lutris-7.2-2-x86_64 as the Wine version.
-5. In the main GUI of Lutris, select the game just added. Next to the "Play" button there is another button with the logo of Wine. Expand the drop down menu of that button, the first item is "Winetricks". Click it. If the bug is reproduced, nothing happens about the GUI, and errors about `libgtk-4.so.1: undefined symbol: pango_layout_line_get_length` appear in the command line output of the `lutris` command.
+Changelog: https://github.com/commixproject/commix/releases/tag/v3.9
 
-### Expected behavior
-The GUI window of winetricks pops up.
+## Description of changes
 
-### Additional context
-Related issue in the upstream: lutris/lutris#4231
+## Things done
 
-Turning on "Disable Lutris Runtime" in the system options in the configuration of the game seems to fix this issue.
-
-### Notify maintainers
-
-@jtojnar @bobby285271 @Madouura 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.3684.f4a8d6d5324c`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11, nixos-hardware, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/285748
+GitHub: https://github.com/NixOS/nixpkgs/pull/285749
+base-commit: 0e08f348b78e71b86f3b1729bb8aa72c34f8ba54

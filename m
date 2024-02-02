@@ -1,31 +1,35 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-Date: Fri, 02 Feb 2024 21:57:47 +0000
-Message-ID: <285902.patch.7810f988174b@nixpkgs.nixlore.dev>
-In-Reply-To: <285902@nixpkgs.nixlore.dev>
-References: <285902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nvmetcfg: init
+Date: Fri, 02 Feb 2024 22:01:08 +0000
+Message-ID: <285602.rc1476787983@nixpkgs.nixlore.dev>
+In-Reply-To: <285602.patch.ed3e7a5208ec@nixpkgs.nixlore.dev>
+References: <285602@nixpkgs.nixlore.dev> <285602.patch.ed3e7a5208ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285902/commits/7810f988174b11260d9f464114408c871c744797
-X-GitHub-Login: starsep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285602#discussion_r1476787983
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/kotlin-interactive-shell/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/nvmetcfg.nix b/nixos/tests/nvmetcfg.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    maintainers = with lib.maintainers;[ nickcao ];
+> +  };
+> +
+> +  nodes = {
+> +    server = { pkgs, ... }: {
+> +      boot.kernelModules = [ "nvmet" ];
+> +      environment.systemPackages = [ pkgs.nvmetcfg ];
+> +      networking.firewall.allowedTCPPorts = [ 8009 ];
 
-diff --git a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-index 650632153431..23848a48969e 100644
---- a/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-+++ b/pkgs/by-name/ko/kotlin-interactive-shell/package.nix
-@@ -11,7 +11,7 @@ maven.buildMavenPackage rec {
-     hash = "sha256-3DTyo7rPswpEVzFkcprT6FD+ITGJ+qCXFKXEGoCK+oE=";
-   };
- 
--  mvnHash = "sha256-MPMGj6lWl38oczBHpOny3eLuBVG0h0VqN4DNdaJY2ps";
-+  mvnHash = "sha256-m1o0m0foqJhEzWjC9behBeld5HT08WClcZN2xc3fZrI=";
-   mvnParameters = "-DskipTests compile";
- 
-   nativeBuildInputs = [ makeWrapper ];
+I see you've chosen a different port, the one for the discovery.
+
+After reading the specs, I think this is slightly less "correct".
+If you look at the [NVM Express TCP Transport Specification](https://nvmexpress.org/wp-content/uploads/NVM-Express-TCP-Transport-Specification-1.0d-2023.12.27-Ratified.pdf), there is one important line in block 3.1.2:
+> NVMe/TCP I/O controllers should not use TCP port 8009
+
+The other port standardized is 4420 (which I use in my examples) - it is just declared as "NVM Express over Fabrics storage access" on the [IANA assignment site](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml?search=nvme).
+
+Since - at least to my knowledge - it is impossible to create a discovery-only controller in the linux nvmet subsystem and they must share a port, 4420 seems the most appropriate.

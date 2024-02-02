@@ -1,26 +1,72 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] phpPackages.phing: 2.17.4 -> 3.0.0-rc6
-Date: Fri, 02 Feb 2024 15:57:28 +0000
-Message-ID: <285828.patch.b7f3d0df8fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] phpPackages.phive: use `buildComposerProject` builder
+Date: Fri, 02 Feb 2024 15:57:29 +0000
+Message-ID: <285828.patch.dae4e32f4b04@nixpkgs.nixlore.dev>
 In-Reply-To: <285828@nixpkgs.nixlore.dev>
 References: <285828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/b7f3d0df8fb5cc7994aa04ca7552dff6dcd98cf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285828/commits/dae4e32f4b046943e3913f9dde7bebbcc2b1821b
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/phing/composer.lock          | 7486 +++++++++++++++++
- .../php-packages/phing/default.nix            |   45 +-
- 2 files changed, 7506 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/php-packages/phing/composer.lock
+ .../php-packages/phive/default.nix            | 39 ++++++++-----------
+ 1 file changed, 17 insertions(+), 22 deletions(-)
 
-[nixlore: this patch is 299204 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/php-packages/phing/composer.lock b/pkgs/development/php-packages/phing/composer.lock
-diff --git a/pkgs/development/php-packages/phing/default.nix b/pkgs/development/php-packages/phing/default.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/b7f3d0df8fb5cc7994aa04ca7552dff6dcd98cf1.patch
+diff --git a/pkgs/development/php-packages/phive/default.nix b/pkgs/development/php-packages/phive/default.nix
+index f5670cdfcf23..f8efa3621ede 100644
+--- a/pkgs/development/php-packages/phive/default.nix
++++ b/pkgs/development/php-packages/phive/default.nix
+@@ -1,32 +1,27 @@
+-{ mkDerivation, fetchurl, makeWrapper, lib, php }:
++{ lib
++, fetchFromGitHub
++, php
++}:
+ 
+-mkDerivation rec {
++php.buildComposerProject (finalAttrs: {
+   pname = "phive";
+   version = "0.15.2";
+ 
+-  src = fetchurl {
+-    url = "https://github.com/phar-io/phive/releases/download/${version}/phive-${version}.phar";
+-    sha256 = "K7B2dT7F1nL14vlql6D+fo6ewkpDnu0A/SnvlCx5Bfk=";
++  src = fetchFromGitHub {
++    owner = "phar-io";
++    repo = "phive";
++    rev = finalAttrs.version;
++    hash = "sha256-K/YZOGANcefjfdFY1XYEQknm0bPRorlRnNGC7dEegZ0=";
+   };
+ 
+-  dontUnpack = true;
++  vendorHash = "sha256-0fJ+SyicvVONJ4FkOFTkBTekDAOjBfaLo0dZ2DYlGJU=";
+ 
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    install -D $src $out/libexec/phive/phive.phar
+-    makeWrapper ${php}/bin/php $out/bin/phive \
+-      --add-flags "$out/libexec/phive/phive.phar"
+-    runHook postInstall
+-  '';
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/phar-io/phive/releases/tag/${version}";
++  meta = {
++    changelog = "https://github.com/phar-io/phive/releases/tag/${finalAttrs.version}";
+     description = "The Phar Installation and Verification Environment (PHIVE)";
+     homepage = "https://github.com/phar-io/phive";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; teams.php.members;
++    license = lib.licenses.bsd3;
++    mainProgram = "phive";
++    maintainers = lib.teams.php.members;
+   };
+-}
++})

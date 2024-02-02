@@ -1,16 +1,15 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vaultwarden: 1.30.1 -> 1.30.3
-Date: Fri, 02 Feb 2024 02:50:59 +0000
-Message-ID: <285248.c1922696626@nixpkgs.nixlore.dev>
-In-Reply-To: <285248@nixpkgs.nixlore.dev>
-References: <285248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] resonance: init at 0-unstable-2023-06-06
+Date: Fri, 02 Feb 2024 03:06:53 +0000
+Message-ID: <285241.c1922726051@nixpkgs.nixlore.dev>
+In-Reply-To: <285241@nixpkgs.nixlore.dev>
+References: <285241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285248#issuecomment-1922696626
-X-GitHub-Login: jlbribeiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285241#issuecomment-1922726051
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 `dani-garcia/vaultwarden` [1.30.3](https://github.com/dani-garcia/vaultwarden/releases/tag/1.30.3) was released some hours ago, probably worth checking.
-(and thanks for the version bump!)
+@h7x4 Done. Sorry for the delay.

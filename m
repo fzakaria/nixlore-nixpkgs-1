@@ -1,24 +1,22 @@
-From: "Seth-Buchanan" <Seth-Buchanan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ccipher
-Date: Fri, 02 Feb 2024 01:08:09 +0000
-Message-ID: <285678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Fri, 02 Feb 2024 01:13:57 +0000
+Message-ID: <285660.rc1475397735@nixpkgs.nixlore.dev>
+In-Reply-To: <285660.rc1475369022@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev> <285660.rc1475369022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285678
-X-GitHub-Login: Seth-Buchanan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#discussion_r1475397735
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-ccipher is a coreutil style Cesar shift cipher command line utility.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14780,6 +14780,8 @@ with pkgs;
+>  
+>    xfstests = callPackage ../tools/misc/xfstests { };
+>  
+> +  xppen = callPackage ../tools/misc/xppen { };
 
-**Metadata**
-
-* homepage URL: https://github.com/Seth-Buchanan/ccipher/tree/main
-* source URL: https://github.com/Seth-Buchanan/ccipher.git
-* license: GPL-3.0
-* platforms: Linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/285678
+Ohhh, okay. Good, I'll move it then. At least I'll try ;)

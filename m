@@ -1,30 +1,27 @@
-From: "stackcoder" <stackcoder@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tailscale: Fails to detect nftables firewall mode
-Date: Fri, 02 Feb 2024 17:33:23 +0000
-Message-ID: <285676.c1924372073@nixpkgs.nixlore.dev>
-In-Reply-To: <285676@nixpkgs.nixlore.dev>
-References: <285676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38: remove
+Date: Fri, 02 Feb 2024 17:34:15 +0000
+Message-ID: <285779.rc1476461984@nixpkgs.nixlore.dev>
+In-Reply-To: <285779.patch.14a12caecffd@nixpkgs.nixlore.dev>
+References: <285779@nixpkgs.nixlore.dev> <285779.patch.14a12caecffd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285676#issuecomment-1924372073
-X-GitHub-Login: stackcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285779#discussion_r1476461984
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I totally agree with not enabling experimental code by default! I have understood it like just use nftabels when available. However the used package description "This package is in very early stages(...)" does not does not assure much security.
+> diff --git a/pkgs/development/compilers/gcc-arm-embedded/11/default.nix b/pkgs/development/compilers/gcc-arm-embedded/11/default.nix
+> @@ -40,16 +40,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    postFixup = ''
+>      mv $out/bin/arm-none-eabi-gdb $out/bin/arm-none-eabi-gdb-unwrapped
+>      cat <<EOF > $out/bin/arm-none-eabi-gdb
+>      #!${runtimeShell}
+> -    export PYTHONPATH=${python38}/lib/python3.8
+> -    export PYTHONHOME=${python38}/bin/python3.8
+> +    export PYTHONPATH=${python39}/lib/python3.9
+> +    export PYTHONHOME=${python39}/bin/python3.9
 
-I'm aware of these iptables to nftables fallback and can confirm the provided iptables derivation is working properly. On my system I've got these rule sets:
-
-```console
-[user@system:~]$ nft list tables 
-table inet nixos-fw
-table ip filter
-table ip nat
-table ip6 filter
-table ip6 nat
-```
-
-So the obvious difference might be just insignificant chain names. ~~Beside broken IPv6 exit node support. Maybe this is more an issue within Tailscale itself than setup or configuration.~~
-
-Update: Just noticed another IPv6 issue. If it is desired that the fallback is used, we can close the issue.
+We have python.interpreter for this

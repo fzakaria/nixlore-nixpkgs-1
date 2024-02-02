@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php81Packages.php-cs-fixer: 3.48.0 -> 3.49.0
-Date: Fri, 02 Feb 2024 19:11:30 +0000
-Message-ID: <285880.patch.409eb0cbdffe@nixpkgs.nixlore.dev>
-In-Reply-To: <285880@nixpkgs.nixlore.dev>
-References: <285880@nixpkgs.nixlore.dev>
+Subject: `amazon-ec2-amis.nix` is out of date and 23.11 AMIs have not been built yet
+Date: Fri, 02 Feb 2024 19:11:46 +0000
+Message-ID: <285881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285880/commits/409eb0cbdffec6983c3fce7076a15ec26767cfcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285881
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/php-cs-fixer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+This issue is two-fold:
+1. 23.11 AMIs have not been generated yet, despite [23.11 having been released](https://nixos.org/blog/announcements) a few months ago.
+2. The list of AMIs we maintain [in code](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/virtualisation/amazon-ec2-amis.nix) does not contain all AMIs that do exist on AWS.
 
-diff --git a/pkgs/development/php-packages/php-cs-fixer/default.nix b/pkgs/development/php-packages/php-cs-fixer/default.nix
-index dadc4dfafa19..611e5f263091 100644
---- a/pkgs/development/php-packages/php-cs-fixer/default.nix
-+++ b/pkgs/development/php-packages/php-cs-fixer/default.nix
-@@ -2,14 +2,14 @@
- 
- let
-   pname = "php-cs-fixer";
--  version = "3.48.0";
-+  version = "3.49.0";
- in
- mkDerivation {
-   inherit pname version;
- 
-   src = fetchurl {
-     url = "https://github.com/FriendsOfPHP/PHP-CS-Fixer/releases/download/v${version}/php-cs-fixer.phar";
--    sha256 = "sha256-JPFZ297l83PqJv+yyzTN6DIKsk82MJuo9IEdMPPAPGM=";
-+    sha256 = "sha256-cnH6SEEaEh7X9zlHgHD8eOpaSUDnqhL2SMnNGSj1nJQ=";
-   };
- 
-   dontUnpack = true;
+If [this blog post](http://jackkelly.name/blog/archives/2020/08/30/building_and_importing_nixos_amis_on_ec2/) is to be believed, NixOS publishes official AMIs under the owner `owner-id=080433136561`. (Side issue: it would be helpful if the NixOS foundation could formally testify to this somewhere publicly, so that users don't have to rely on blog post hearsay.)
+
+Pilfering some jq-fu from that blog post, we can find AMIs that have no corresponding entry in `amazon-ec2-amis.nix`:
+```
+❯ aws ec2 describe-images \
+    --region us-west-2 \
+    --filters Name=owner-id,Values=080433136561 \
+  | jq '.Images | map(select(.Architecture == "arm64")) | sort_by(.CreationDate) | reverse | map({ ImageId, Description }) | .[0]'
+{
+  "ImageId": "ami-07dfadedb6493942b",
+  "Description": "NixOS 23.05.555.52869451b83 aarch64-linux"
+}
+```
+
+I propose that we tackle these issues with automation:
+* We write a script to auto-generate `amazon-ec2-amis.nix`,
+* Then instructions for the AMI generation are added to NixOS release playbook (I assume such a thing exists?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/285881

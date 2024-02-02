@@ -1,51 +1,41 @@
-From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
+From: "Edwin Mackenzie-Owen" <edwin.mowen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k9s: fix broken completion scripts on aarch64-darwin
-Date: Fri, 02 Feb 2024 16:38:57 +0000
-Message-ID: <285835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k9s: fix broken completion scripts on aarch64-darwin
+Date: Fri, 02 Feb 2024 16:38:58 +0000
+Message-ID: <285835.patch.b0e8cc5276d3@nixpkgs.nixlore.dev>
+In-Reply-To: <285835@nixpkgs.nixlore.dev>
+References: <285835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285835/commits/b0e8cc5276d3a4dce4676e5144b7750db02cd4d5
 X-GitHub-Login: sysedwinistrator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-k9s apparently requires a writeable log location. Before this commit; the generated bash, fish, and zsh completion files in the aarch64-darwin* build had as their first line the error message: Fail to init k9s logs location could not create any of the following paths: /homeless-shelter/Library/Application Support
+k9s apparently requires a writeable log location. Before this commit;
+the generated bash, fish, and zsh completion files in the
+aarch64-darwin* build had as their first line the error message:
+Fail to init k9s logs location could not create any of the following paths: /homeless-shelter/Library/Application Support
 
-* Yes, really only on  aarch64-darwin. x86_64-darwin, x86_64-linux, and aarch64-linux are fine. Don't ask me why.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Yes, really only on  aarch64-darwin. x86_64-darwin, x86_64-linux, and
+  aarch64-linux are fine. Don't ask me why.
 ---
+ pkgs/applications/networking/cluster/k9s/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285835
-base-commit: 0efa801784b9ef44eddd458c123f9371ece23baa
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index 6463aa7a7ddb..d40541129974 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -42,6 +42,11 @@ buildGoModule rec {
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   postInstall = ''
++    # k9s requires a writeable log directory
++    # Otherwise an error message is printed
++    # into the completion scripts
++    export K9S_LOGS_DIR=$(mktemp -d)
++
+     installShellCompletion --cmd k9s \
+       --bash <($out/bin/k9s completion bash) \
+       --fish <($out/bin/k9s completion fish) \

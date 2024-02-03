@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages: add common patch for new kernel releases
-Date: Sat, 03 Feb 2024 17:20:34 +0000
-Message-ID: <286058.c1925400237@nixpkgs.nixlore.dev>
-In-Reply-To: <286058@nixpkgs.nixlore.dev>
-References: <286058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] linuxPackages.nvidiaPackages: add common patch for new kernel releases
+Date: Sat, 03 Feb 2024 17:20:35 +0000
+Message-ID: <286084.c1925400244@nixpkgs.nixlore.dev>
+In-Reply-To: <286084@nixpkgs.nixlore.dev>
+References: <286084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286058#issuecomment-1925400237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286084#issuecomment-1925400244
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

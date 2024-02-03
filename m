@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sbellem" <sbellem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.13.1 -> 1.14.0
-Date: Sat, 03 Feb 2024 07:03:09 +0000
-Message-ID: <283362.merged.1706943789@nixpkgs.nixlore.dev>
-In-Reply-To: <283362@nixpkgs.nixlore.dev>
-References: <283362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sgx-sdk: 2.21 -> 2.23
+Date: Sat, 03 Feb 2024 07:56:54 +0000
+Message-ID: <283405.r1860926050@nixpkgs.nixlore.dev>
+In-Reply-To: <283405@nixpkgs.nixlore.dev>
+References: <283405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283362
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283405#pullrequestreview-1860926050
+X-GitHub-Login: sbellem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ca36765ecce932012c1b6f1ecb5b69f17d6f515e.
+Looks good!
+
+Ran `nixpkgs-review` on my machine, and all packages were built.
+```shell
+$ nix run 'nixpkgs#nixpkgs-review' pr 283405
+...
+4 packages built:
+sgx-azure-dcap-client sgx-psw sgx-sdk sgx-ssl
+...
+```

@@ -1,25 +1,27 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "MrKoberman" <MrKoberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Support systemd-gpt-auto-root
-Date: Sat, 03 Feb 2024 19:06:36 +0000
-Message-ID: <282022.c1925431210@nixpkgs.nixlore.dev>
-In-Reply-To: <282022@nixpkgs.nixlore.dev>
-References: <282022@nixpkgs.nixlore.dev>
+Subject: Re: Thunderbird fails to launch in unstable branch
+Date: Sat, 03 Feb 2024 19:31:12 +0000
+Message-ID: <281827.c1925436496@nixpkgs.nixlore.dev>
+In-Reply-To: <281827@nixpkgs.nixlore.dev>
+References: <281827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282022#issuecomment-1925431210
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281827#issuecomment-1925436496
+X-GitHub-Login: MrKoberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The only thing that gives me pause is the handling of `root=`, and how it relates to #285254. I think we might instead want something like
-> 
-> ```
-> options.boot.initrd.rootFS = mkOption {
->   type = types.enum [ "fstab" "gpt-auto" ];
-> };
-> ```
-> 
-> so that it can be extended with the other options that systemd supports in the future, rather than having this `boot.initrd.gptAutoRoot.enable` option.
+I tried both unstable and 23.11 channel, the bug happens using both channels.
+It works with `thunderbird-unwrapped` but the issue there is the pkg is not found as an app, which for my sanity I need.
+The same issue is also happening for me on `betterbird` and `thunderbird-bin`.
 
-That makes sense. It would default to fstab, you think? Or to something else?
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.2, NixOS, 23.11 (Tapir), 23.11.3684.f4a8d6d5324c`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```

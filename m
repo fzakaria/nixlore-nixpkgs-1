@@ -1,38 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "T13nou" <T13nou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 1.13.1 -> 1.13.2
-Date: Sat, 03 Feb 2024 09:12:00 +0000
-Message-ID: <286008.patch.94eff9d073ec@nixpkgs.nixlore.dev>
-In-Reply-To: <286008@nixpkgs.nixlore.dev>
-References: <286008@nixpkgs.nixlore.dev>
+Subject: Bug on Floorp browser (no translation available, KDE theme break)
+Date: Sat, 03 Feb 2024 09:18:56 +0000
+Message-ID: <286009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286008/commits/94eff9d073ecd34f4e5f29e6cce0208f2fd48dd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286009
+X-GitHub-Login: T13nou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cloudfox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Hi,
 
-diff --git a/pkgs/tools/security/cloudfox/default.nix b/pkgs/tools/security/cloudfox/default.nix
-index ab5f395f27c8..07b6a546dc2f 100644
---- a/pkgs/tools/security/cloudfox/default.nix
-+++ b/pkgs/tools/security/cloudfox/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "cloudfox";
--  version = "1.13.1";
-+  version = "1.13.2";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zP6jrueL3CXl6+fCmx4u0FzFy8mj6WkmECPHRZyqX8A=";
-+    hash = "sha256-kklFn8HDMwsOjS0KDrWznGazE7RZtk0crxYEE3RuH8s=";
-   };
- 
-   vendorHash = "sha256-qPIMmyKTmZEmxlLLftRMnBXvo22WFROYlCAAsAb7jDg=";
+I'm currently running NixOS on stable channel 23.11 and have issues with Floorp browser.
+1) The translation module doesn't work and only english is available
+2) Transparency on taskbar disappears as soon as I launch Floorp
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install Floorp
+2. Launch Floorp
+3. Transparency on taskbar disappears
+4. Go to Settings > General > Language and change to "French" (Français)
+5. No translation happens
+
+### Expected behavior
+All the UI should be translated in French and taskbar should stay transparent
+
+### Screenshots
+![image](https://github.com/NixOS/nixpkgs/assets/64090484/df3ac864-d894-4570-937c-221386ffc57d)
+
+### Additional context
+N/A
+
+### Notify maintainers
+
+@christoph-heiss
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.2, NixOS, 23.11 (Tapir), 23.11.3640.56911ef3403a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286009

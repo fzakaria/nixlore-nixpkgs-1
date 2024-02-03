@@ -1,12 +1,12 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/19] ffmpeg: add withJxl option
-Date: Sat, 03 Feb 2024 22:57:28 +0000
-Message-ID: <286171.patch.fca8105d0e0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/19] ffmpeg: add withLcms2 option
+Date: Sat, 03 Feb 2024 22:57:29 +0000
+Message-ID: <286171.patch.4a739a3e559f@nixpkgs.nixlore.dev>
 In-Reply-To: <286171@nixpkgs.nixlore.dev>
 References: <286171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/fca8105d0e0d7ec26e960aeab4cd86c7126054e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/4a739a3e559fbf947b622d4aa6c11641307bebd5
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,40 +17,40 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index f7358a8f01b1..cf15bab5078c 100644
+index cf15bab5078c..85e314b5da1b 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -55,6 +55,7 @@
- , withIconv ? withHeadlessDeps
- , withIec61883 ? withFullDeps # Iec61883
+@@ -57,6 +57,7 @@
  , withJack ? withFullDeps && !stdenv.isDarwin # Jack audio
-+, withJxl ? withFullDeps && lib.versionAtLeast version "6.1" # JPEG XL de/encoding
+ , withJxl ? withFullDeps && lib.versionAtLeast version "6.1" # JPEG XL de/encoding
  , withLadspa ? withFullDeps # LADSPA audio filtering
++, withLcms2 ? withFullDeps && lib.versionAtLeast version "5.0" # ICC profile support
  , withLzma ? withHeadlessDeps # xz-utils
  , withMfx ? withFullDeps && (with stdenv.hostPlatform; isLinux && !isAarch) # Hardware acceleration via intel-media-sdk/libmfx
-@@ -227,6 +228,7 @@
- , libiconv
- , libiec61883
- , libjack2
-+, libjxl
- , libmodplug
- , libmysofa
- , libogg
-@@ -503,6 +505,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withIconv "iconv")
-     (enableFeature withIec61883 "libiec61883")
-     (enableFeature withJack "libjack")
-+  ] ++ optionals (versionAtLeast finalAttrs.version "5.0") [
-+    (enableFeature (withJxl && versionAtLeast finalAttrs.version "6.1") "libjxl")
-+  ] ++ [
+ , withModplug ? withFullDeps && !stdenv.isDarwin # ModPlug support
+@@ -212,6 +213,7 @@
+ , intel-media-sdk
+ , ladspaH
+ , lame
++, lcms
+ , libaom
+ , libaribcaption
+ , libass
+@@ -509,6 +511,9 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature (withJxl && versionAtLeast finalAttrs.version "6.1") "libjxl")
+   ] ++ [
      (enableFeature withLadspa "ladspa")
++  ] ++ optionals (versionAtLeast finalAttrs.version "5.0") [
++    (enableFeature withLcms2 "lcms2")
++  ] ++ [
      (enableFeature withLzma "lzma")
      (enableFeature withMfx "libmfx")
-@@ -624,6 +629,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
-   ++ optionals withIec61883 [ libiec61883 libavc1394 ]
+     (enableFeature withModplug "libmodplug")
+@@ -631,6 +636,7 @@ stdenv.mkDerivation (finalAttrs: {
    ++ optionals withJack [ libjack2 ]
-+  ++ optionals withJxl [ libjxl ]
+   ++ optionals withJxl [ libjxl ]
    ++ optionals withLadspa [ ladspaH ]
++  ++ optionals withLcms2 [ lcms ]
    ++ optionals withLzma [ xz ]
    ++ optionals withMfx [ intel-media-sdk ]
+   ++ optionals withModplug [ libmodplug ]

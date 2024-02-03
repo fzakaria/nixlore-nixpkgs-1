@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
-Date: Sat, 03 Feb 2024 18:29:36 +0000
-Message-ID: <285233.rc1477110155@nixpkgs.nixlore.dev>
-In-Reply-To: <285233.rc1476921015@nixpkgs.nixlore.dev>
-References: <285233@nixpkgs.nixlore.dev> <285233.rc1476921015@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gnome-network-displays:_0.90.5_=E2=86=92_0.92.1?=
+Date: Sat, 03 Feb 2024 18:37:50 +0000
+Message-ID: <285395.c1925424760@nixpkgs.nixlore.dev>
+In-Reply-To: <285395@nixpkgs.nixlore.dev>
+References: <285395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477110155
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285395#issuecomment-1925424760
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-> @@ -15,73 +16,226 @@ let
-> [...]
-> +        "pcmanfm"
-> +        "qtxdg-mat"
-> +        "run-mailcap"
-> +        "rundll32.exe"
-> +        "wslpath"
-> +
-> +        # actually part of a doc string, resholve bug?
-> +        "troublesome"
-
-Cool. I'll cherry-pick that instead of the workaround in a bit.
+I don't see any value in lexicographic ordering TBH, I think that ordering inputs according to their essentially is best. However, I won't insist, and since I'm not even using this package anymore, you may as well become a maintainer of it instead of me. Since I still care for this package a bit, I'd still be more prone to approve this reordering in a separate commit, as it's not part of the update IMO.

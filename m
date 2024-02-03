@@ -1,15 +1,25 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "LRFLEW" <LRFLEW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: fix remote development server
-Date: Sat, 03 Feb 2024 06:59:18 +0000
-Message-ID: <284857.c1925177441@nixpkgs.nixlore.dev>
-In-Reply-To: <284857@nixpkgs.nixlore.dev>
-References: <284857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/archisteamfarm: allow bots.*.passwordFile to be null
+Date: Sat, 03 Feb 2024 07:46:46 +0000
+Message-ID: <284978.rc1477009962@nixpkgs.nixlore.dev>
+In-Reply-To: <284978.rc1475831003@nixpkgs.nixlore.dev>
+References: <284978@nixpkgs.nixlore.dev> <284978.rc1475831003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284857#issuecomment-1925177441
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284978#discussion_r1477009962
+X-GitHub-Login: LRFLEW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edwtjo Please review this if possible, thanks in advance!
+> diff --git a/nixos/modules/services/games/archisteamfarm.nix b/nixos/modules/services/games/archisteamfarm.nix
+> @@ -127,7 +128,8 @@ in
+>              default = "";
+>            };
+>            passwordFile = lib.mkOption {
+> -            type = lib.types.path;
+> +            type = with lib.types; nullOr path;
+> +            default = null;
+>              description = lib.mdDoc "Path to a file containing the password. The file must be readable by the `archisteamfarm` user/group.";
+
+I updated the description. I'm not sure about the wording, so please do let me know if you want me to rephrase it.

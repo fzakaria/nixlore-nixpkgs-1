@@ -1,48 +1,70 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zigbee2mqtt: 1.35.1 -> 1.35.2
-Date: Sat, 03 Feb 2024 01:23:42 +0000
-Message-ID: <285931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zigbee2mqtt: 1.35.1 -> 1.35.2
+Date: Sat, 03 Feb 2024 01:23:43 +0000
+Message-ID: <285931.patch.165326d2ca6e@nixpkgs.nixlore.dev>
+In-Reply-To: <285931@nixpkgs.nixlore.dev>
+References: <285931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285931/commits/165326d2ca6e8bda65c06fd3166eeacebc703e05
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/Koenkk/zigbee2mqtt/releases/tag/1.35.2
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/home-automation/zigbee2mqtt.nix  |  1 +
+ pkgs/servers/zigbee2mqtt/default.nix                  | 11 ++++++++---
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/285931
-base-commit: 4ff6cdece8412f691739027db7e261500936e3d4
+diff --git a/nixos/modules/services/home-automation/zigbee2mqtt.nix b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+index a653e49a09f6..570ce41aa6d4 100644
+--- a/nixos/modules/services/home-automation/zigbee2mqtt.nix
++++ b/nixos/modules/services/home-automation/zigbee2mqtt.nix
+@@ -71,6 +71,7 @@ in
+       after = [ "network.target" ];
+       environment.ZIGBEE2MQTT_DATA = cfg.dataDir;
+       serviceConfig = {
++        Type = "notify";
+         ExecStart = "${cfg.package}/bin/zigbee2mqtt";
+         User = "zigbee2mqtt";
+         Group = "zigbee2mqtt";
+diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
+index 43ef277ffba3..725b8a34ed9d 100644
+--- a/pkgs/servers/zigbee2mqtt/default.nix
++++ b/pkgs/servers/zigbee2mqtt/default.nix
+@@ -2,25 +2,30 @@
+ , buildNpmPackage
+ , fetchFromGitHub
+ , nodejs_18
++, systemdMinimal
+ , nixosTests
+ , nix-update-script
+ }:
+ 
+ buildNpmPackage rec {
+   pname = "zigbee2mqtt";
+-  version = "1.35.1";
++  version = "1.35.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Koenkk";
+     repo = "zigbee2mqtt";
+     rev = version;
+-    hash = "sha256-ZOIV7PLBnPbisIStC+MNMZgf+Hw/+n4lONpgomRkZEE=";
++    hash = "sha256-AesGq2pWb8e2CJxTmP7RmtNYoAsXLAWp65eUjfjBK/A=";
+   };
+ 
+-  npmDepsHash = "sha256-2WSuc9bmt5kK477c3AMOLFguvXZ2Nl+Qb67j5k7eL3o=";
++  npmDepsHash = "sha256-9mNUOidUmwOA+bFC8+pCerZ7JEYfQhYUM8D/WBW8IaE=";
+ 
+   nodejs = nodejs_18;
+ 
++  buildInputs = [
++    systemdMinimal
++  ];
++
+   passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
+   passthru.updateScript = nix-update-script { };
+ 

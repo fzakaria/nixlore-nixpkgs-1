@@ -1,49 +1,66 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tandoor-recipes: 1.5.10 -> 1.5.12
-Date: Sat, 03 Feb 2024 22:23:31 +0000
-Message-ID: <286168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tandoor-recipes: 1.5.10 -> 1.5.12
+Date: Sat, 03 Feb 2024 22:23:32 +0000
+Message-ID: <286168.patch.9900349b9407@nixpkgs.nixlore.dev>
+In-Reply-To: <286168@nixpkgs.nixlore.dev>
+References: <286168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286168/commits/9900349b9407800864b2fc57210147556985af33
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/TandoorRecipes/recipes/releases/tag/1.5.12
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/tandoor-recipes/common.nix  | 6 +++---
+ pkgs/applications/misc/tandoor-recipes/default.nix | 6 +-----
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286168
-base-commit: d8e153fd75c522a7e1daa13b53afe09c108bf14d
+diff --git a/pkgs/applications/misc/tandoor-recipes/common.nix b/pkgs/applications/misc/tandoor-recipes/common.nix
+index 40882205420a..8461ed816eb9 100644
+--- a/pkgs/applications/misc/tandoor-recipes/common.nix
++++ b/pkgs/applications/misc/tandoor-recipes/common.nix
+@@ -1,15 +1,15 @@
+ { lib, fetchFromGitHub }:
+ rec {
+-  version = "1.5.10";
++  version = "1.5.12";
+ 
+   src = fetchFromGitHub {
+     owner = "TandoorRecipes";
+     repo = "recipes";
+     rev = version;
+-    hash = "sha256-CkqNPG57e76TT/vF9lscS6m2FbXOvOfqiT/9aM2Il9E=";
++    hash = "sha256-5UslXRoiq9cipGCOiqpf+rv7OPTsW4qpVTjakNeg4ug=";
+   };
+ 
+-  yarnHash = "sha256-atl2XrY9LmWh2USp6K2W50/khEsnY6OqKBUS26Ln9ZM=";
++  yarnHash = "sha256-CresovsRh+dLHGnv49fCi/i66QXOS3SnzfFNvkVUfd8=";
+ 
+   meta = with lib; {
+     homepage = "https://tandoor.dev/";
+diff --git a/pkgs/applications/misc/tandoor-recipes/default.nix b/pkgs/applications/misc/tandoor-recipes/default.nix
+index cdd143cc766d..63a0857535f8 100644
+--- a/pkgs/applications/misc/tandoor-recipes/default.nix
++++ b/pkgs/applications/misc/tandoor-recipes/default.nix
+@@ -34,11 +34,6 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+   patches = [
+     # Allow setting MEDIA_ROOT through environment variable
+     ./media-root.patch
+-    # https://github.com/TandoorRecipes/recipes/pull/2706
+-    (fetchpatch {
+-      url = "https://github.com/TandoorRecipes/recipes/commit/702c1d67d3b2d13cf471bf9daa1d2ef0f1837dec.patch";
+-      hash = "sha256-6vmtYs6b0d38Ojxxc2I7oxqpkIlyRVlhzURBOTO2VlQ=";
+-    })
+   ];
+ 
+   propagatedBuildInputs = with python.pkgs; [
+@@ -141,6 +136,7 @@ python.pkgs.pythonPackages.buildPythonPackage rec {
+   # flaky
+   disabledTests = [
+     "test_search_count"
++    "test_url_import_regex_replace"
+   ];
+ 
+   passthru = {

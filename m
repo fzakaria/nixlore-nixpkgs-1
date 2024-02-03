@@ -1,17 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "gerpiet" <gerpiet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tzdata: 2023d -> 2024a
-Date: Sat, 03 Feb 2024 20:46:35 +0000
-Message-ID: <285623.c1925451438@nixpkgs.nixlore.dev>
-In-Reply-To: <285623@nixpkgs.nixlore.dev>
-References: <285623@nixpkgs.nixlore.dev>
+Subject: Re: The UI of Spotify doesn't work (it shows a black screen)
+Date: Sat, 03 Feb 2024 20:47:43 +0000
+Message-ID: <285629.c1925451662@nixpkgs.nixlore.dev>
+In-Reply-To: <285629@nixpkgs.nixlore.dev>
+References: <285629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285623#issuecomment-1925451438
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285629#issuecomment-1925451662
+X-GitHub-Login: gerpiet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport in https://github.com/NixOS/nixpkgs/pull/286145
+Yes! That fixed it! Thanks a lot!
 
-apparently 2023d wasn't backported
+I don't know the policy for keeping this issue open or not. I'd say that I keep it open for a little while so other people can find this more easily.
+
+If you know more about it @szaun @Nanotwerp please let me know!

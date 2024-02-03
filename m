@@ -1,19 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] igraph: 0.10.8 -> 0.10.9
-Date: Sat, 03 Feb 2024 22:02:29 +0000
-Message-ID: <285897.r1861128321@nixpkgs.nixlore.dev>
-In-Reply-To: <285897@nixpkgs.nixlore.dev>
-References: <285897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{flufl-lock,flufl-i18n}: rename from flufl_lock,flufl_i18n
+Date: Sat, 03 Feb 2024 22:55:52 +0000
+Message-ID: <285868.rc1477136855@nixpkgs.nixlore.dev>
+In-Reply-To: <285868.patch.000963e7e401@nixpkgs.nixlore.dev>
+References: <285868@nixpkgs.nixlore.dev> <285868.patch.000963e7e401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285897#pullrequestreview-1861128321
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285868#discussion_r1477136855
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/flufl/bounce.nix b/pkgs/development/python-modules/flufl/bounce.nix
+> @@ -1,14 +1,49 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "flufl.bounce"
+> +  ];
+> +
+> +  pythonNamespaces = [
+> +    "flufl"
+> +  ];
 
-`nixpkgs-review` reveals no new failures other than the `leidenalg` stuff, on macos 12 x86_64 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+Renames seem fine to me, but I think all these extra lines are a net negative to readability.  It wasn't very information dense before, but now the whole very short package definition doesn't even fit in a screenful for me.

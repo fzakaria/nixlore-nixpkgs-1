@@ -1,43 +1,52 @@
-From: "Markus Theil" <theil.markus@gmail.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] openssl_3_2: 3.2.0 -> 3.2.1
-Date: Sat, 03 Feb 2024 07:39:27 +0000
-Message-ID: <285983.patch.2d9a5944ef48@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] libgit2: Enable tests
+Date: Sat, 03 Feb 2024 07:39:28 +0000
+Message-ID: <285983.patch.fffe54bddcc2@nixpkgs.nixlore.dev>
 In-Reply-To: <285983@nixpkgs.nixlore.dev>
 References: <285983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/2d9a5944ef48afefcac19a3297c62b5393431343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/fffe54bddcc2bb0cf1ec78ca93da21d151ef1a9e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Full release notes:
-  https://github.com/openssl/openssl/blob/openssl-3.2.1/CHANGES.md#changes-between-320-and-321-30-jan-2024
-
-Fixes:
-  - CVE-2024-0727 (PKCS12 Handling Crash)
-  - CVE-2023-6237 (long time taken for RSA key check)
-  - CVE-2023-6129 (corrupt registers on PowerPC for Poly1305)
-  - CVE-2023-5678 (excessive time in DH param check)
-
-Signed-off-by: Markus Theil <theil.markus@gmail.com>
+The tests hanging comment dates from 2018.
+I did encounter a slow test when running them in a nix-shell -
+the nonetwork::bad_urls one.
+The name suggests that it might work fine, but it's still annoying
+when building in nix-shell, and it seems unlikely that this
+particular test will catch anything for us.
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libgit2/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index f6385d515c11..7af5085410f7 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -287,8 +287,8 @@ in {
-   };
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+index d21dbcb7ac0a..a47b53a9411a 100644
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ b/pkgs/development/libraries/libgit2/default.nix
+@@ -46,7 +46,22 @@ stdenv.mkDerivation rec {
  
-   openssl_3_2 = common {
--    version = "3.2.0";
--    hash = "sha256-FMgm8Hx+QzcG+1xp+p4l2rlWhIRLTJYqLPG/GD60aQ4=";
-+    version = "3.2.1";
-+    hash = "sha256-g8cyn+UshQZ3115dCwyiRTCbl+jsvP3B39xKufrDWzk=";
+   propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;
  
-     patches = [
-       ./3.0/nix-ssl-cert-file.patch
+-  doCheck = false; # hangs. or very expensive?
++  doCheck = true;
++  checkPhase = ''
++    testArgs=(-v -xonline)
++
++    # slow
++    testArgs+=(-xclone::nonetwork::bad_urls)
++
++    # failed to set permissions on ...: Operation not permitted
++    testArgs+=(-xrepo::init::extended_1)
++    testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
++
++    (
++      set -x
++      ./libgit2_tests ''${testArgs[@]}
++    )
++  '';
+ 
+   passthru.tests = {
+     inherit libgit2-glib;

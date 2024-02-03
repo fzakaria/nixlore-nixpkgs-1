@@ -1,61 +1,45 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] abduco: add bug/feature patches, add mirror
-Date: Sat, 03 Feb 2024 18:49:29 +0000
-Message-ID: <286124@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] adbuco: patch to use XDG directory scheme by default
+Date: Sat, 03 Feb 2024 18:49:30 +0000
+Message-ID: <286124.patch.1cd94ec0663b@nixpkgs.nixlore.dev>
+In-Reply-To: <286124@nixpkgs.nixlore.dev>
+References: <286124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124/commits/1cd94ec0663bdbebc16b59ed3bf249c52c1a24ae
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This eliminates clutter in the user’s $HOME directory
-
-https://github.com/martanne/abduco/pull/22
-
-Exit codes not reported on dead sessions
-
-https://github.com/martanne/abduco/pull/45
-
-Send down pixels for window sizing so terminal emulators like kitty can use it display images
-
-https://github.com/martanne/abduco/pull/62
-
-Project owner explicitly states code is available on _both_ GitHub & SourceHut, so a mirror was added--this also adds resilience.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/abduco/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286124
-base-commit: c9a65544c2ed212880e78665a11406ba01a14420
+diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
+index 097cfd9170a9..5dc017d57fdc 100644
+--- a/pkgs/tools/misc/abduco/default.nix
++++ b/pkgs/tools/misc/abduco/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, writeText, conf ? null }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, writeText, conf ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "abduco";
+@@ -17,6 +17,15 @@ stdenv.mkDerivation rec {
+   installFlags = [ "install-completion" ];
+   CFLAGS = lib.optionalString stdenv.isDarwin "-D_DARWIN_C_SOURCE";
+ 
++  patches = [
++    # https://github.com/martanne/abduco/pull/22
++    (fetchpatch {
++      name = "use-XDG-directory-scheme-by-default";
++      url = "https://github.com/martanne/abduco/commit/0e9a00312ac9777edcb169122144762e3611287b.patch";
++      sha256 = "sha256-4NkIflbRkUpS5XTM/fxBaELpvlZ4S5lecRa8jk0XC9g=";
++    })
++  ];
++
+   meta = with lib; {
+     homepage = "http://brain-dump.org/projects/abduco";
+     license = licenses.isc;

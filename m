@@ -1,40 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.diffusers: 0.25.1 -> 0.26.2
-Date: Sat, 03 Feb 2024 07:09:48 +0000
-Message-ID: <285974.patch.39e2171c622a@nixpkgs.nixlore.dev>
-In-Reply-To: <285974@nixpkgs.nixlore.dev>
-References: <285974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] zip: fix buffer overflow on Unicode path names
+Date: Sat, 03 Feb 2024 07:14:45 +0000
+Message-ID: <285975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285974/commits/39e2171c622aea216f94831c0bdbf82e96cedafc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/diffusers/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-23.11`, triggered by a label in #260710.
 
-diff --git a/pkgs/development/python-modules/diffusers/default.nix b/pkgs/development/python-modules/diffusers/default.nix
-index 2150fdabe66e..8f80c3ed6e55 100644
---- a/pkgs/development/python-modules/diffusers/default.nix
-+++ b/pkgs/development/python-modules/diffusers/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "diffusers";
--  version = "0.25.1";
-+  version = "0.26.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "diffusers";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AvD/kiwKGojsLlJ0n/U6tTu7ON8Ujl0lZd1e/fDY+CM=";
-+    hash = "sha256-mIwB4Fk5m6GUbiOXaZqY18eLLXkocL/GqCfHQbLgrJk=";
-   };
- 
-   nativeBuildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/285975
+base-commit: 96c6004e18ca3ec269b1dce801a6ac32d6ccc729

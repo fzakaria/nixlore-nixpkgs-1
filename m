@@ -1,17 +1,37 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vals: 0.33.0 -> 0.33.1
-Date: Sat, 03 Feb 2024 12:57:14 +0000
-Message-ID: <286024.r1861020446@nixpkgs.nixlore.dev>
-In-Reply-To: <286024@nixpkgs.nixlore.dev>
-References: <286024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
+Date: Sat, 03 Feb 2024 13:01:19 +0000
+Message-ID: <285932.c1925314910@nixpkgs.nixlore.dev>
+In-Reply-To: <285932@nixpkgs.nixlore.dev>
+References: <285932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286024#pullrequestreview-1861020446
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#issuecomment-1925314910
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 285932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+  1 package marked as broken and skipped:
+
+- himitsu-firefox
+
+  15 packages built:
+
+- bonsai
+- hare
+- hare.man
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- harec
+- haredo
+- haredo.man
+- himitsu
+- treecat
+- treecat.man

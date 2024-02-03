@@ -1,45 +1,26 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "a-h" <a-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.33.1 -> 3.34.1
-Date: Sat, 03 Feb 2024 21:10:08 +0000
-Message-ID: <286151.patch.e36568edcd7c@nixpkgs.nixlore.dev>
-In-Reply-To: <286151@nixpkgs.nixlore.dev>
-References: <286151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: only override pkg if it has a `nodeRuntimes` arg
+Date: Sat, 03 Feb 2024 21:16:46 +0000
+Message-ID: <286063.c1925457373@nixpkgs.nixlore.dev>
+In-Reply-To: <286063@nixpkgs.nixlore.dev>
+References: <286063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286151/commits/e36568edcd7c3459ee4ffa9bb31f2236edfee169
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286063#issuecomment-1925457373
+X-GitHub-Login: a-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/go-task/task/compare/refs/tags/v3.33.1...v3.34.1
+Thanks a lot!
 
-Changelog: https://github.com/go-task/task/blob/v3.34.1/CHANGELOG.md
----
- pkgs/development/tools/go-task/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I can confirm it resolves the issue. I tested it by updating my example flake input to use your fork with the change in it, and was able to build (and run) the virtual machine.
 
-diff --git a/pkgs/development/tools/go-task/default.nix b/pkgs/development/tools/go-task/default.nix
-index 2be4e63f3453..3c5e13473fc6 100644
---- a/pkgs/development/tools/go-task/default.nix
-+++ b/pkgs/development/tools/go-task/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "go-task";
--  version = "3.33.1";
-+  version = "3.34.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "task";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GeAVI1jsYH66KIJsdC20j3HADl6y8gRezSWBUEF1Muw=";
-+    hash = "sha256-ngDAItX7aTWDpf2lOiJYUC7QXXzrexPV3nvZ/esLb7g=";
-   };
- 
--  vendorHash = "sha256-kKYE8O+07ha35koSO+KG/K98rVbmDLqAhvaZsVHwUjY=";
-+  vendorHash = "sha256-Czf7Bkld1NWJzU34NfDFL/Us9awnhlv8V9S4XxeoGxY=";
- 
-   doCheck = false;
- 
+After logging into the VM I created, I reviewed the systemd unit, and validated that the version I need was configured instead of the latest version in nixpkgs, which is far greater than v.2.299.1.
+
+```
+[adrian@runner-1:~]$ cat /etc/systemd/system/github-runner-runner-1.service 
+   ... Lots of output
+ExecStart=/nix/store/h8izw1nvvalzs0yk1g2hcahzvbmf0345-github-runner-2.299.1/bin/Runner.Listener run --startuptype service
+   ... Lots more output
+```

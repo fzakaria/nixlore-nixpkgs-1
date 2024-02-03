@@ -1,17 +1,17 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
-Date: Sat, 03 Feb 2024 20:24:04 +0000
-Message-ID: <285801.r1861120227@nixpkgs.nixlore.dev>
-In-Reply-To: <285801@nixpkgs.nixlore.dev>
-References: <285801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tzdata: 2023d -> 2024a
+Date: Sat, 03 Feb 2024 20:46:35 +0000
+Message-ID: <285623.c1925451438@nixpkgs.nixlore.dev>
+In-Reply-To: <285623@nixpkgs.nixlore.dev>
+References: <285623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#pullrequestreview-1861120227
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285623#issuecomment-1925451438
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+backport in https://github.com/NixOS/nixpkgs/pull/286145
 
-Reviewed-by: raspher <raspher@users.noreply.github.com>
+apparently 2023d wasn't backported

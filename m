@@ -1,15 +1,19 @@
-From: "Scriptkiddi" <Scriptkiddi@users.noreply.github.com>
+From: "star-szr" <star-szr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] precice: 2.5.0 -> 2.5.1
-Date: Sat, 03 Feb 2024 12:32:43 +0000
-Message-ID: <285206.closed.1706963563@nixpkgs.nixlore.dev>
-In-Reply-To: <285206@nixpkgs.nixlore.dev>
-References: <285206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace: 0.29.1 -> 0.30.1
+Date: Sat, 03 Feb 2024 12:33:15 +0000
+Message-ID: <285188.r1861017993@nixpkgs.nixlore.dev>
+In-Reply-To: <285188@nixpkgs.nixlore.dev>
+References: <285188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285206
-X-GitHub-Login: Scriptkiddi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285188#pullrequestreview-1861017993
+X-GitHub-Login: star-szr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Tested on x86_64-linux, thanks!
+
+Reviewed-by: star-szr <star-szr@users.noreply.github.com>

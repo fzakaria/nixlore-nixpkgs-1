@@ -1,23 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.linear-operator: fix build
-Date: Sat, 03 Feb 2024 07:48:59 +0000
-Message-ID: <285963.c1925202400@nixpkgs.nixlore.dev>
-In-Reply-To: <285963@nixpkgs.nixlore.dev>
-References: <285963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfmixtool: fix build
+Date: Sat, 03 Feb 2024 07:51:51 +0000
+Message-ID: <285893.c1925203108@nixpkgs.nixlore.dev>
+In-Reply-To: <285893@nixpkgs.nixlore.dev>
+References: <285893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285963#issuecomment-1925202400
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285893#issuecomment-1925203108
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285963` at 51ff06a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> If substantial changes are made to `imagemagick` which cause a failure to `pdfmixtool`'s test, this should be detected by `nixpkgs-review`, right?
 
-  5 packages built successfully:
-
-- python311Packages.ax
-- python311Packages.botorch
-- python311Packages.gpytorch
-- python311Packages.linear-operator
-- python311Packages.optuna
+Changes to imagemagick cause too many rebuilds to run nixpkgs-review.

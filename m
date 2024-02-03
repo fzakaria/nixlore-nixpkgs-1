@@ -1,27 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
-Date: Sat, 03 Feb 2024 11:44:04 +0000
-Message-ID: <285233.rc1477053132@nixpkgs.nixlore.dev>
-In-Reply-To: <285233.rc1476921015@nixpkgs.nixlore.dev>
-References: <285233@nixpkgs.nixlore.dev> <285233.rc1476921015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.03 -> 0.0.23.post1, add cuda support
+Date: Sat, 03 Feb 2024 11:51:32 +0000
+Message-ID: <285495.c1925298171@nixpkgs.nixlore.dev>
+In-Reply-To: <285495@nixpkgs.nixlore.dev>
+References: <285495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477053132
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285495#issuecomment-1925298171
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
-> @@ -15,73 +16,226 @@ let
-> [...]
-> +        "pcmanfm"
-> +        "qtxdg-mat"
-> +        "run-mailcap"
-> +        "rundll32.exe"
-> +        "wslpath"
-> +
-> +        # actually part of a doc string, resholve bug?
-> +        "troublesome"
+Result of `nixpkgs-review pr 285495` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, applied!
+  2 packages built:
+
+- python311Packages.xformers
+- python311Packages.xformers.dist

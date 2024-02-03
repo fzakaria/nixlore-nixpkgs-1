@@ -1,82 +1,72 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python311Packages.papermill: fix build
-Date: Sat, 03 Feb 2024 01:50:10 +0000
-Message-ID: <285934.patch.6aac7f88054f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python311Packages.papermill: enable tests
+Date: Sat, 03 Feb 2024 01:50:11 +0000
+Message-ID: <285934.patch.22b7b3d9c1e8@nixpkgs.nixlore.dev>
 In-Reply-To: <285934@nixpkgs.nixlore.dev>
 References: <285934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285934/commits/6aac7f88054f5e5ba743f509faae0fefafd01b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285934/commits/22b7b3d9c1e8d5bfce9e8b7f469c9f7bb660c0dd
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/papermill/default.nix      | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../python-modules/papermill/default.nix      | 21 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/papermill/default.nix b/pkgs/development/python-modules/papermill/default.nix
-index 65b5f7c0035d..aa2df0232d98 100644
+index aa2df0232d98..f78aa541140a 100644
 --- a/pkgs/development/python-modules/papermill/default.nix
 +++ b/pkgs/development/python-modules/papermill/default.nix
-@@ -1,12 +1,12 @@
+@@ -1,4 +1,5 @@
  { lib
--, ansiwrap
++, stdenv
  , azure-datalake-store
-+, azure-identity
+ , azure-identity
  , azure-storage-blob
- , boto3
- , buildPythonPackage
- , click
+@@ -8,6 +9,8 @@
  , entrypoints
--, fetchPypi
-+, fetchFromGitHub
+ , fetchFromGitHub
  , gcsfs
++, ipykernel
++, moto
  , nbclient
  , nbformat
-@@ -17,6 +17,7 @@
- , pythonOlder
- , pyyaml
- , requests
-+, setuptools
- , tenacity
- , tqdm
- }:
-@@ -24,17 +25,22 @@
- buildPythonPackage rec {
-   pname = "papermill";
-   version = "2.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-6ntwwFU/Vv6RsPqcxeFwEs1pkyCosBU3PnhwxeYIbHI=";
-+  src = fetchFromGitHub {
-+    owner = "nteract";
-+    repo = "papermill";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-x6f5hhTdOPDVFiBvRhfrXq1wd5keYiuUshXnT0IkjX0=";
+ , pyarrow
+@@ -72,21 +75,29 @@ buildPythonPackage rec {
    };
  
-+  nativeBuildInputs = [
-+    setuptools
+   nativeCheckInputs = [
+-    pytestCheckHook
++    ipykernel
++    moto
+     pytest-mock
+-  ];
++    pytestCheckHook
++  ] ++ passthru.optional-dependencies.azure
++    ++ passthru.optional-dependencies.s3
++    ++ passthru.optional-dependencies.gcs;
+ 
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  # The test suite depends on cloud resources azure/aws
+-  doCheck = false;
+-
+   pythonImportsCheck = [
+     "papermill"
+   ];
+ 
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # might fail due to the sandbox
++    "test_end2end_autosave_slow_notebook"
 +  ];
 +
-   propagatedBuildInputs = [
--    ansiwrap
-     click
-     pyyaml
-     nbformat
-@@ -48,6 +54,7 @@ buildPythonPackage rec {
-   passthru.optional-dependencies = {
-     azure = [
-       azure-datalake-store
-+      azure-identity
-       azure-storage-blob
-     ];
-     gcs = [
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Parametrize and run Jupyter and interact with notebooks";
+     homepage = "https://github.com/nteract/papermill";

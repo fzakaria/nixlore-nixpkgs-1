@@ -1,60 +1,23 @@
-From: "keirlawson" <keirlawson@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nvidia UVM not being loaded
-Date: Sat, 03 Feb 2024 10:06:49 +0000
-Message-ID: <286028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] parsedmarc: fix and switch to OpenSearch
+Date: Sat, 03 Feb 2024 10:07:07 +0000
+Message-ID: <285840.rc1477034949@nixpkgs.nixlore.dev>
+In-Reply-To: <285840.rc1476790910@nixpkgs.nixlore.dev>
+References: <285840@nixpkgs.nixlore.dev> <285840.rc1476790910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286028
-X-GitHub-Login: keirlawson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285840#discussion_r1477034949
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Even though it is specified as a softdep in `/etc/modprobe.d/nixos.conf` nvidia-uvm is not loaded
+> diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+> @@ -1,3 +1,24 @@
+> +{ pythonPackages }:
+> +let
+> +  packages = pythonPackages.overrideScope (final: prev: {
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. boot system with nvidia driver enabled
+> Why is that? It works just fine and seems to be done in a few packages already.
 
-### Expected behavior
-nvidia-uvm is loaded
-
-### Additional context
-```console
-❯ cat /etc/modprobe.d/nixos.conf
-blacklist usblp
-blacklist nouveau
-blacklist nvidiafb
-
-
-
-softdep nvidia post: nvidia-uvm
-
-```
-
-This is the same bug as https://github.com/NixOS/nixpkgs/issues/272413 which was closed
-
-### Metadata
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.74, NixOS, 23.11 (Tapir), 23.11.3496.a77ab169a83a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/286028
+You cannot have two versions of a Python module in the same environment. That could happen if parsedmarc is used together with another module that uses the elasticsearch module.

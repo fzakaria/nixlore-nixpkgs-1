@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot: introduce options to set a sort-key for systemd-boot entries
-Date: Sat, 03 Feb 2024 11:49:19 +0000
-Message-ID: <283547.c1925296419@nixpkgs.nixlore.dev>
-In-Reply-To: <283547@nixpkgs.nixlore.dev>
-References: <283547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.19.3 -> 2.21.0
+Date: Sat, 03 Feb 2024 13:18:17 +0000
+Message-ID: <283314.merged.1706966297@nixpkgs.nixlore.dev>
+In-Reply-To: <283314@nixpkgs.nixlore.dev>
+References: <283314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283547#issuecomment-1925296419
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283314
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @r-vdp I have to do a more in depth review, mainly on the consequences of transmitting the `sort-key` via bootspec, will review this very soon.
-
-Ok sure, thanks! I'm also at fosdem this weekend, so we can discuss this in person also if you'd like.
+Merged into master as d0a0c8fcc5f742a68a6a1eb130f108681b3bfb9b.

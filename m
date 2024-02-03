@@ -1,73 +1,51 @@
-From: "Theodor-Alexandru Irimia" <Theodor.Irimia@schuettflix.com>
+From: "Ligthiago" <Ligthiago@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-gate: fix missing and outdated requirements
-Date: Sat, 03 Feb 2024 23:45:18 +0000
-Message-ID: <286178.patch.52c2bbe128e1@nixpkgs.nixlore.dev>
-In-Reply-To: <286178@nixpkgs.nixlore.dev>
-References: <286178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tdl: init at 0.15.1
+Date: Sat, 03 Feb 2024 23:50:01 +0000
+Message-ID: <286179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286178/commits/52c2bbe128e15971fe84261a1aa1e5dc9e01e6bd
-X-GitHub-Login: tirimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286179
+X-GitHub-Login: Ligthiago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../aw/aws-gate/disable-bootstrap.patch       | 11 -----------
- pkgs/by-name/aw/aws-gate/package.nix          | 19 +++++++++++++++----
- 2 files changed, 15 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/aw/aws-gate/disable-bootstrap.patch b/pkgs/by-name/aw/aws-gate/disable-bootstrap.patch
-index 63b6ebce3b8a..6fbd7019081d 100644
---- a/pkgs/by-name/aw/aws-gate/disable-bootstrap.patch
-+++ b/pkgs/by-name/aw/aws-gate/disable-bootstrap.patch
-@@ -38,14 +38,3 @@ index ac37c2f..9743415 100644
-      elif args.subcommand == "exec":
-          exec(
-              config=config,
--diff --git a/requirements/requirements.txt b/requirements/requirements.txt
--index 50b203e..8c3496f 100644
----- a/requirements/requirements.txt
--+++ b/requirements/requirements.txt
--@@ -3,5 +3,4 @@ cryptography==39.0.2
-- marshmallow==3.19.0
-- packaging==23.0
-- PyYAML>=5.1,<6.1
---requests==2.28.2
-- unix-ar==0.2.1
-- wrapt==1.15.0
-\ No newline at end of file
-diff --git a/pkgs/by-name/aw/aws-gate/package.nix b/pkgs/by-name/aw/aws-gate/package.nix
-index 77e56026665d..cafe14c611bd 100644
---- a/pkgs/by-name/aw/aws-gate/package.nix
-+++ b/pkgs/by-name/aw/aws-gate/package.nix
-@@ -26,14 +26,25 @@ python3Packages.buildPythonApplication rec {
-   '';
- 
-   nativeBuildInputs = [
-+    installShellFiles
-+    python3Packages.pythonRelaxDepsHook
-     python3Packages.setuptools
-     python3Packages.wheel
--    installShellFiles
-   ];
- 
--  propagatedBuildInputs = [ ssm-session-manager-plugin ] ++ builtins.attrValues {
--    inherit (python3Packages) marshmallow boto3 pyyaml wrapt cryptography;
--  };
-+  pythonRelaxDeps = true;
-+
-+  propagatedBuildInputs = [
-+    python3Packages.boto3
-+    python3Packages.cryptography
-+    python3Packages.marshmallow
-+    python3Packages.packaging
-+    python3Packages.pyyaml
-+    python3Packages.requests
-+    python3Packages.unix-ar
-+    python3Packages.wrapt
-+    ssm-session-manager-plugin
-+  ];
- 
-   postInstall = ''
-     installShellCompletion --bash completions/bash/aws-gate
+A Telegram downloader/tools written in Golang.
+
+https://github.com/iyear/tdl
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286179
+base-commit: d1238f3546b55cda310d74eeacb239c8c7c8b78e

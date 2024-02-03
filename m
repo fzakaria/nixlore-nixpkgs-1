@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.123.9 -> 0.124.0
-Date: Sat, 03 Feb 2024 01:11:38 +0000
-Message-ID: <285392.merged.1706922698@nixpkgs.nixlore.dev>
-In-Reply-To: <285392@nixpkgs.nixlore.dev>
-References: <285392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
+Date: Sat, 03 Feb 2024 01:18:34 +0000
+Message-ID: <285295.c1924995323@nixpkgs.nixlore.dev>
+In-Reply-To: <285295@nixpkgs.nixlore.dev>
+References: <285295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285392
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#issuecomment-1924995323
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d199f8009022ad8f74d6f27c42b72add57024d5c.
+Built `curl.tests` (apart from haskell test, too big) and `curlFull.tests.withCheck` on macos 12 x86_64.

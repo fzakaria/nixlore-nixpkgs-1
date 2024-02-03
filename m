@@ -1,13 +1,13 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openrefine: init at 3.7.7
-Date: Sat, 03 Feb 2024 13:41:43 +0000
-Message-ID: <265959.rc1477066989@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 14:01:02 +0000
+Message-ID: <265959.rc1477069317@nixpkgs.nixlore.dev>
 In-Reply-To: <265959.rc1477064383@nixpkgs.nixlore.dev>
 References: <265959@nixpkgs.nixlore.dev> <265959.rc1477064383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265959#discussion_r1477066989
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/265959#discussion_r1477069317
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +
 > +MVNHASH_NEW="$(nix-build . -A "${UPDATE_NIX_ATTR_PATH}" 2>&1 | tail -n10 | grep 'got:' | cut -d: -f2- | xargs echo || true)"
 
-If there is, you'll have to show me it, and also show it to all the other authors of update scripts who use this technique ;)
+Huh, indeed:
+```
+$ git ls-files '**/update.sh' | wc -l
+208
 
-I didn't invent this - look throughout nixpkgs for people grepping for `got:`
+$ git grep 'got:' | wc -l
+54
+```
+So approximately one out of every four update scripts uses that. I guess the others (mostly findable by `git grep -L 'got:' '**/update.sh'`) only need hashes determinable by `nix-prefetch-url` or rely on `update-source-version` (which *also* [uses that grep-for-`got:` approach](https://github.com/NixOS/nixpkgs/blob/88e3ac79cb08011d02518df0bd29b0ad8ed5372c/pkgs/common-updater/scripts/update-source-version#L242), at least for some cases.)

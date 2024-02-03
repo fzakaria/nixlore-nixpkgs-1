@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2024.1.35 -> 2024.2.4
-Date: Sat, 03 Feb 2024 19:10:12 +0000
-Message-ID: <286132.patch.b28862fb56c3@nixpkgs.nixlore.dev>
-In-Reply-To: <286132@nixpkgs.nixlore.dev>
-References: <286132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
+Date: Sat, 03 Feb 2024 19:11:02 +0000
+Message-ID: <286125.rc1477114726@nixpkgs.nixlore.dev>
+In-Reply-To: <286125.patch.b556b8b378c6@nixpkgs.nixlore.dev>
+References: <286125@nixpkgs.nixlore.dev> <286125.patch.b556b8b378c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286132/commits/b28862fb56c3cfcdfdb643e88b3a38c4723d903b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1477114726
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mise/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    jaxlib
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/wjakob/nanobind";
+> +    changelog =
+> +      "https://github.com/wjakob/nanobind/blob/${src.rev}/docs/changelog.rst";
+> +    description = "tiny and efficient C++/Python bindings";
 
-diff --git a/pkgs/tools/misc/mise/default.nix b/pkgs/tools/misc/mise/default.nix
-index 9c0fec19d647..7202526e54cd 100644
---- a/pkgs/tools/misc/mise/default.nix
-+++ b/pkgs/tools/misc/mise/default.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2024.1.35";
-+  version = "2024.2.4";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-U5L66cZXgvKLQKTYIAKWcYVs5IV4OKegKxYvLr83g8k=";
-+    hash = "sha256-SBfnfEY2ostzVWUWPB1f381XnzcNpkqeV+L9xRcRYaw=";
-   };
- 
--  cargoHash = "sha256-Hn6uDDA/RJ9d5s3bLsR90Gd8mahYwnBmkkJ3ToGwpyM=";
-+  cargoHash = "sha256-Q63h6ln1uswyvAhWlKhMLJGCZRJCbY3Rovu+jJ1O+0c=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+```suggestion
+    description = "Tiny and efficient C++/Python bindings";
+```

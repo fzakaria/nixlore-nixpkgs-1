@@ -1,47 +1,55 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.cloak-nvim: init at 2024-02-02
-Date: Sat, 03 Feb 2024 18:09:53 +0000
-Message-ID: <286119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.cloak-nvim: init at 2024-02-02
+Date: Sat, 03 Feb 2024 18:09:54 +0000
+Message-ID: <286119.patch.cde50c989460@nixpkgs.nixlore.dev>
+In-Reply-To: <286119@nixpkgs.nixlore.dev>
+References: <286119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286119/commits/cde50c9894602e19f614f3dc10f71a1f85034ef7
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286119
-base-commit: 56284273e0d2d2199b4c29f57f8d9ed82439e041
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 757c36ba76bb..21b33ce25c47 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -1373,6 +1373,18 @@ final: prev:
+     meta.homepage = "https://github.com/ekickx/clipboard-image.nvim/";
+   };
+ 
++  cloak-nvim = buildVimPlugin {
++    pname = "cloak.nvim";
++    version = "2024-02-02";
++    src = fetchFromGitHub {
++      owner = "laytan";
++      repo = "cloak.nvim";
++      rev = "9abe4e986e924fc54a972c1b0ff52b65a0622624";
++      sha256 = "0jnhxxq2c7bprkicqxqi17fybfgpzv0z1jxrqm346hmnmm8amgvw";
++    };
++    meta.homepage = "https://github.com/laytan/cloak.nvim/";
++  };
++
+   close-buffers-vim = buildVimPlugin {
+     pname = "close-buffers.vim";
+     version = "2020-09-23";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 5dbf858595b6..516734783087 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -114,6 +114,7 @@ https://github.com/p00f/clangd_extensions.nvim/,HEAD,
+ https://github.com/rhysd/clever-f.vim/,,
+ https://github.com/bbchung/clighter8/,,
+ https://github.com/ekickx/clipboard-image.nvim/,,
++https://github.com/laytan/cloak.nvim/,HEAD,
+ https://github.com/asheq/close-buffers.vim/,HEAD,
+ https://github.com/winston0410/cmd-parser.nvim/,,
+ https://github.com/FelipeLema/cmp-async-path/,HEAD,

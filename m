@@ -1,49 +1,107 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: remove disk cache key override
-Date: Sat, 03 Feb 2024 10:44:03 +0000
-Message-ID: <286041@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: remove disk cache key override
+Date: Sat, 03 Feb 2024 10:44:04 +0000
+Message-ID: <286041.patch.88244b5f7526@nixpkgs.nixlore.dev>
+In-Reply-To: <286041@nixpkgs.nixlore.dev>
+References: <286041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286041/commits/88244b5f75261283681e7486e2b7883973291321
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Yes, I checked every driver. Anyone that wants to repeat the exercise can search Mesa sources for `disk_cache_create`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The cache key isn't derived from a timestamp anymore, but from the build-id,
+so we can just rely on that.
 ---
+ pkgs/development/libraries/mesa/default.nix   |  2 -
+ ...include-dri-driver-path-in-cache-key.patch | 59 -------------------
+ 2 files changed, 61 deletions(-)
+ delete mode 100644 pkgs/development/libraries/mesa/disk_cache-include-dri-driver-path-in-cache-key.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286041
-base-commit: 353fb64ecaa406a3498ca8b0c9c0faf65f715a38
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index f1a300ca957b..a86ea179547f 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -121,7 +121,6 @@ self = stdenv.mkDerivation {
+     ./musl.patch
+ 
+     ./opencl.patch
+-    ./disk_cache-include-dri-driver-path-in-cache-key.patch
+ 
+     # Backports to fix build
+     # FIXME: remove when applied upstream
+@@ -170,7 +169,6 @@ self = stdenv.mkDerivation {
+     # https://gitlab.freedesktop.org/mesa/mesa/blob/master/docs/meson.html#L327
+     "-Db_ndebug=true"
+ 
+-    "-Ddisk-cache-key=${placeholder "drivers"}"
+     "-Ddri-search-path=${libglvnd.driverLink}/lib/dri"
+ 
+     "-Dplatforms=${lib.concatStringsSep "," eglPlatforms}"
+diff --git a/pkgs/development/libraries/mesa/disk_cache-include-dri-driver-path-in-cache-key.patch b/pkgs/development/libraries/mesa/disk_cache-include-dri-driver-path-in-cache-key.patch
+deleted file mode 100644
+index 05f5ec7b6a03..000000000000
+--- a/pkgs/development/libraries/mesa/disk_cache-include-dri-driver-path-in-cache-key.patch
++++ /dev/null
+@@ -1,59 +0,0 @@
+-diff --git a/meson_options.txt b/meson_options.txt
+-index 591ed957c85..6cb550593e3 100644
+---- a/meson_options.txt
+-+++ b/meson_options.txt
+-@@ -519,6 +519,13 @@ option(
+-   description : 'Enable direct rendering in GLX and EGL for DRI',
+- )
+- 
+-+option(
+-+  'disk-cache-key',
+-+  type : 'string',
+-+  value : '',
+-+  description : 'Mesa cache key.'
+-+)
+-+
+- option('egl-lib-suffix',
+-   type : 'string',
+-   value : '',
+-diff --git a/src/util/disk_cache.c b/src/util/disk_cache.c
+-index 1d23b92af7e..fbb4b04f3cf 100644
+---- a/src/util/disk_cache.c
+-+++ b/src/util/disk_cache.c
+-@@ -218,8 +218,10 @@ disk_cache_type_create(const char *gpu_name,
+- 
+-    /* Create driver id keys */
+-    size_t id_size = strlen(driver_id) + 1;
+-+   size_t key_size = strlen(DISK_CACHE_KEY) + 1;
+-    size_t gpu_name_size = strlen(gpu_name) + 1;
+-    cache->driver_keys_blob_size += id_size;
+-+   cache->driver_keys_blob_size += key_size;
+-    cache->driver_keys_blob_size += gpu_name_size;
+- 
+-    /* We sometimes store entire structs that contains a pointers in the cache,
+-@@ -240,6 +242,7 @@ disk_cache_type_create(const char *gpu_name,
+-    uint8_t *drv_key_blob = cache->driver_keys_blob;
+-    DRV_KEY_CPY(drv_key_blob, &cache_version, cv_size)
+-    DRV_KEY_CPY(drv_key_blob, driver_id, id_size)
+-+   DRV_KEY_CPY(drv_key_blob, DISK_CACHE_KEY, key_size)
+-    DRV_KEY_CPY(drv_key_blob, gpu_name, gpu_name_size)
+-    DRV_KEY_CPY(drv_key_blob, &ptr_size, ptr_size_size)
+-    DRV_KEY_CPY(drv_key_blob, &driver_flags, driver_flags_size)
+-diff --git a/src/util/meson.build b/src/util/meson.build
+-index eb88f235c47..eae5c54cc10 100644
+---- a/src/util/meson.build
+-+++ b/src/util/meson.build
+-@@ -286,7 +286,12 @@ _libmesa_util = static_library(
+-   include_directories : [inc_util, include_directories('format')],
+-   dependencies : deps_for_libmesa_util,
+-   link_with: [libmesa_util_sse41],
+--  c_args : [c_msvc_compat_args],
+-+  c_args : [
+-+    c_msvc_compat_args,
+-+    '-DDISK_CACHE_KEY="@0@"'.format(
+-+      get_option('disk-cache-key')
+-+    ),
+-+  ],
+-   gnu_symbol_visibility : 'hidden',
+-   build_by_default : false
+- )

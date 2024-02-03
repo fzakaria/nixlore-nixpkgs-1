@@ -1,30 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastcap: init at 2.0
-Date: Sat, 03 Feb 2024 13:24:27 +0000
-Message-ID: <282133.rc1477064958@nixpkgs.nixlore.dev>
-In-Reply-To: <282133.rc1460542112@nixpkgs.nixlore.dev>
-References: <282133@nixpkgs.nixlore.dev> <282133.rc1460542112@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 13:35:20 +0000
+Message-ID: <282133.rc1477066204@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.patch.f948faf059f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1477064958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1477066204
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
-> @@ -0,0 +1,88 @@
+> @@ -0,0 +1,90 @@
 > [...]
-> +}:
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "fastcap";
-> +  version = "2.0-18Sep92";
+> +    mkdir -p $out/
+> +    mv bin $out/bin
+> +    rm $out/bin/README
 > +
-> +  src = fetchzip {
-> +    url = "http://www.rle.mit.edu/cpg/codes/fastcap-${version}.tgz";
+> +    mkdir -p $out/share/doc/fastcap
 
-1. `finalAttrs` design pattern is not ad-hoc. It is precisely an application of Y Combinator.
-2. The `finalAttrs` design pattern can be applied in any instance of `mkDerivation`, therefore it is very "uniform".
+Split the docs in a dedicated output, `$doc`.
 
-That being said, `finalAttrs` and `rec` are both allowed in Nixpkgs - besides personal opinions and technical merits of each approach.
+(Also, as far as I remember, doc is versioned: `share/doc/fastcap-${version}`)

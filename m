@@ -1,49 +1,30 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.neo: 0.12.0 -> 0.13.0
-Date: Sat, 03 Feb 2024 19:54:33 +0000
-Message-ID: <286138.patch.e0e3d3bfdc21@nixpkgs.nixlore.dev>
-In-Reply-To: <286138@nixpkgs.nixlore.dev>
-References: <286138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abella: update url, refactor to finalAttrs style
+Date: Sat, 03 Feb 2024 19:55:14 +0000
+Message-ID: <286135.rc1477119598@nixpkgs.nixlore.dev>
+In-Reply-To: <286135.patch.d6d8fd86dd7a@nixpkgs.nixlore.dev>
+References: <286135@nixpkgs.nixlore.dev> <286135.patch.d6d8fd86dd7a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286138/commits/e0e3d3bfdc212166e2b815733cb661a1d839230d
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286135#discussion_r1477119598
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/neo/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/science/logic/abella/default.nix b/pkgs/applications/science/logic/abella/default.nix
+> @@ -1,11 +1,11 @@
+> [...]
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
+>    pname = "abella";
+>    version = "2.0.8";
+>  
+>    src = fetchurl {
+> -    url = "http://abella-prover.org/distributions/${pname}-${version}.tar.gz";
+> +    url = "http://abella-prover.org/distributions/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
 
-diff --git a/pkgs/development/python-modules/neo/default.nix b/pkgs/development/python-modules/neo/default.nix
-index 3db12e647838..d23d2fdc57ed 100644
---- a/pkgs/development/python-modules/neo/default.nix
-+++ b/pkgs/development/python-modules/neo/default.nix
-@@ -6,20 +6,23 @@
- , packaging
- , quantities
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "neo";
--  version = "0.12.0";
--  format = "setuptools";
-+  version = "0.13.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-O2yk/AXf206VPiU+cJlL+7yP4ukJWPvaf6WGDK8/pjo=";
-+    hash = "sha256-VnXR+jgaU8LH7ri16SnsA5neILsLUkU+G5nsbWbckfM=";
-   };
- 
-+  nativeBuildInputs = [ setuptools ];
-+
-   propagatedBuildInputs = [
-     numpy
-     packaging
+pname should not be used like this
+```suggestion
+    url = "http://abella-prover.org/distributions/abella-${finalAttrs.version}.tar.gz";
+```

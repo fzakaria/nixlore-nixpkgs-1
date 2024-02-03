@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Kodi-inputstream-ffmpegdirect fails to build on unstable
-Date: Sat, 03 Feb 2024 15:11:44 +0000
-Message-ID: <283649.closed.1706973104@nixpkgs.nixlore.dev>
-In-Reply-To: <283649@nixpkgs.nixlore.dev>
-References: <283649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qgis-ltr: disable PDAL support
+Date: Sat, 03 Feb 2024 17:41:10 +0000
+Message-ID: <283718.merged.1706982070@nixpkgs.nixlore.dev>
+In-Reply-To: <283718@nixpkgs.nixlore.dev>
+References: <283718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283649
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283718
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 9cb23aade2554366e9ac8b4c3a1534420cfb10d2.

@@ -1,13 +1,13 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Sat, 03 Feb 2024 22:50:33 +0000
-Message-ID: <284507.rc1477136429@nixpkgs.nixlore.dev>
-In-Reply-To: <284507.rc1477135741@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev> <284507.rc1477135741@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 23:07:21 +0000
+Message-ID: <284507.rc1477137756@nixpkgs.nixlore.dev>
+In-Reply-To: <284507@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477136429
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477137756
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,15 +15,18 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit.nix b/nixos/modules/services/hardware/nvidia-container-toolkit.nix
 > @@ -0,0 +1,84 @@
 > [...]
-> +      description = "Container Device Interface (CDI) for Nvidia generator";
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = [ "systemd-udev-settle.service" ];
-> +      serviceConfig = {
-> +        ExecStart = let
-> +          script = pkgs.writeScriptBin "nvidia-cdi-generator" ''
-> +            #! ${pkgs.runtimeShell}
 > +            mkdir -p /var/run/cdi
+> +            ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk cdi generate \
+> +              --format json \
+> +              --ldconfig-path ${pkgs.glibc.bin}/bin/ldconfig \
+> +              --library-search-path ${config.hardware.nvidia.package}/lib \
+> +              --nvidia-ctk-path ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk | \
+> +            ${pkgs.jq}/bin/jq \
+> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "/run/current-system/sw/bin/nvidia-cuda-mps-control", "containerPath": "/usr/bin/nvidia-cuda-mps-control", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
 
-I was thinking in using `/run`, but the spec mentions `/var/run` specifically. Although it's a symlink I'd prefer if we can be 1:1 with the spec: https://github.com/cncf-tags/container-device-interface/blob/7b540ad63013eafbb6779fd06e3235653528d4ae/pkg/cdi/spec-dirs.go#L26-L31.
+RE: readability
 
-It's also configurable on some runtimes (https://github.com/cncf-tags/container-device-interface/tree/7b540ad63013eafbb6779fd06e3235653528d4ae#how-to-configure-cdi), but I think it would be good to keep us as close as possible to the spec.
+This makes me think of two things:
+1. I'd maybe like to be able to see this in a separate `.sh` file with the proper syntax highlighting, and such that it's easy to pass through `shellcheck`
+2. OTOH, the bash script wouldn't be readable anyway, and at the nix level you could get rid of the `\\n` pattern and instead put the rules in a list to `concatStringsSep` later
+3. There's a chance a python script with `import json` would still have been more comprehensible

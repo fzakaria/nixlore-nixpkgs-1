@@ -1,39 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "keirlawson" <keirlawson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.snakemake-interface-common: 1.15.2 -> 1.15.3
-Date: Sat, 03 Feb 2024 10:06:27 +0000
-Message-ID: <286027.patch.9f9e8e9eb98b@nixpkgs.nixlore.dev>
-In-Reply-To: <286027@nixpkgs.nixlore.dev>
-References: <286027@nixpkgs.nixlore.dev>
+Subject: Nvidia UVM not being loaded
+Date: Sat, 03 Feb 2024 10:06:49 +0000
+Message-ID: <286028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286027/commits/9f9e8e9eb98bf98f5201a48dda3571a7f041905f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286028
+X-GitHub-Login: keirlawson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/snakemake-interface-common/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Even though it is specified as a softdep in `/etc/modprobe.d/nixos.conf` nvidia-uvm is not loaded
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-common/default.nix b/pkgs/development/python-modules/snakemake-interface-common/default.nix
-index e6580140c512..7b3cfd791219 100644
---- a/pkgs/development/python-modules/snakemake-interface-common/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-common/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "snakemake-interface-common";
--  version = "1.15.2";
-+  version = "1.15.3";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "snakemake";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-f4C/g2h6W72q1XQMDm/RvnRcOSPWyEMuZXqkVEY7S70=";
-+    hash = "sha256-MiwdNr8+xX5oD1ilhDDhJcf4wWnfkayDMcnDyjYSWlo=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. boot system with nvidia driver enabled
+
+### Expected behavior
+nvidia-uvm is loaded
+
+### Additional context
+```console
+❯ cat /etc/modprobe.d/nixos.conf
+blacklist usblp
+blacklist nouveau
+blacklist nvidiafb
+
+
+
+softdep nvidia post: nvidia-uvm
+
+```
+
+This is the same bug as https://github.com/NixOS/nixpkgs/issues/272413 which was closed
+
+### Metadata
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.74, NixOS, 23.11 (Tapir), 23.11.3496.a77ab169a83a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286028

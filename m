@@ -1,30 +1,19 @@
-From: "linsui" <linsui555@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nautilus-open-any-terminal: add to module-list.nix
-Date: Sat, 03 Feb 2024 14:28:25 +0000
-Message-ID: <286069.patch.b88eaf5d62b6@nixpkgs.nixlore.dev>
-In-Reply-To: <286069@nixpkgs.nixlore.dev>
-References: <286069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python311Packages.markupsafe: 2.1.3 -> 2.1.5"
+Date: Sat, 03 Feb 2024 14:41:40 +0000
+Message-ID: <286070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286069/commits/b88eaf5d62b6098afeb4e8c49f8e8dfe43d8e245
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286070
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Reverts NixOS/nixpkgs#285928
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 37f822721f48..2edcc089591d 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -219,6 +219,7 @@
-   ./programs/msmtp.nix
-   ./programs/mtr.nix
-   ./programs/nano.nix
-+  ./programs/nautilus-open-any-terminal.nix
-   ./programs/nbd.nix
-   ./programs/neovim.nix
-   ./programs/nethoscope.nix
+Causes a darwin-stdenv rebuild, I missed that.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286070
+base-commit: b6f197d2860b2f560adcc9ab87eeb89bb8bc7913

@@ -1,19 +1,22 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
-Date: Sat, 03 Feb 2024 16:34:56 +0000
-Message-ID: <285801.c1925377975@nixpkgs.nixlore.dev>
-In-Reply-To: <285801@nixpkgs.nixlore.dev>
-References: <285801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrive: init at 0.10.0
+Date: Sat, 03 Feb 2024 16:40:23 +0000
+Message-ID: <285894.rc1477095370@nixpkgs.nixlore.dev>
+In-Reply-To: <285894.patch.695c4343dab7@nixpkgs.nixlore.dev>
+References: <285894@nixpkgs.nixlore.dev> <285894.patch.695c4343dab7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#issuecomment-1925377975
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285894#discussion_r1477095370
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285801` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/sk/skrive/package.nix b/pkgs/by-name/sk/skrive/package.nix
+> @@ -0,0 +1,28 @@
+> +{ lib
+> +, stdenv
 
-  1 package built:
-
-- gittuf
+```suggestion
+```
+is not used

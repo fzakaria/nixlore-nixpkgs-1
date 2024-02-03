@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.taffybar: jailbreak
-Date: Sat, 03 Feb 2024 10:48:53 +0000
-Message-ID: <285955.c1925273948@nixpkgs.nixlore.dev>
-In-Reply-To: <285955@nixpkgs.nixlore.dev>
-References: <285955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freefilesync: add patch that fixes gui freeze
+Date: Sat, 03 Feb 2024 10:55:32 +0000
+Message-ID: <285759.r1860994537@nixpkgs.nixlore.dev>
+In-Reply-To: <285759@nixpkgs.nixlore.dev>
+References: <285759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285955#issuecomment-1925273948
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285759#pullrequestreview-1860994537
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point it looks very likely that the revision will be released and that we will do another bump before the merge. So let’s keep this PR open for a few days.
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

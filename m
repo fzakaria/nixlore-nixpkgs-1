@@ -1,62 +1,56 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/19] ffmpeg: add withIec61883 option
-Date: Sat, 03 Feb 2024 22:57:27 +0000
-Message-ID: <286171.patch.c0c402fc7325@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/19] ffmpeg: add withJxl option
+Date: Sat, 03 Feb 2024 22:57:28 +0000
+Message-ID: <286171.patch.fca8105d0e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <286171@nixpkgs.nixlore.dev>
 References: <286171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/c0c402fc732575ff85578f4b66e1c1f5ec7515a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/fca8105d0e0d7ec26e960aeab4cd86c7126054e6
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/ffmpeg/generic.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 0391bd05945d..f7358a8f01b1 100644
+index f7358a8f01b1..cf15bab5078c 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -53,6 +53,7 @@
- , withGsm ? withFullDeps # GSM de/encoder
- , withHarfbuzz ? withHeadlessDeps && lib.versionAtLeast version "6.1" # Needed for drawtext filter
+@@ -55,6 +55,7 @@
  , withIconv ? withHeadlessDeps
-+, withIec61883 ? withFullDeps # Iec61883
+ , withIec61883 ? withFullDeps # Iec61883
  , withJack ? withFullDeps && !stdenv.isDarwin # Jack audio
++, withJxl ? withFullDeps && lib.versionAtLeast version "6.1" # JPEG XL de/encoding
  , withLadspa ? withFullDeps # LADSPA audio filtering
  , withLzma ? withHeadlessDeps # xz-utils
-@@ -213,6 +214,7 @@
- , libaom
- , libaribcaption
- , libass
-+, libavc1394
- , libbluray
- , libbs2b
- , libcaca
-@@ -223,6 +225,7 @@
- , libGL
- , libGLU
+ , withMfx ? withFullDeps && (with stdenv.hostPlatform; isLinux && !isAarch) # Hardware acceleration via intel-media-sdk/libmfx
+@@ -227,6 +228,7 @@
  , libiconv
-+, libiec61883
+ , libiec61883
  , libjack2
++, libjxl
  , libmodplug
  , libmysofa
-@@ -498,6 +501,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withHarfbuzz "libharfbuzz")
-   ] ++ [
+ , libogg
+@@ -503,6 +505,9 @@ stdenv.mkDerivation (finalAttrs: {
      (enableFeature withIconv "iconv")
-+    (enableFeature withIec61883 "libiec61883")
+     (enableFeature withIec61883 "libiec61883")
      (enableFeature withJack "libjack")
++  ] ++ optionals (versionAtLeast finalAttrs.version "5.0") [
++    (enableFeature (withJxl && versionAtLeast finalAttrs.version "6.1") "libjxl")
++  ] ++ [
      (enableFeature withLadspa "ladspa")
      (enableFeature withLzma "lzma")
-@@ -618,6 +622,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withGsm [ gsm ]
-   ++ optionals withHarfbuzz [ harfbuzz ]
+     (enableFeature withMfx "libmfx")
+@@ -624,6 +629,7 @@ stdenv.mkDerivation (finalAttrs: {
    ++ optionals withIconv [ libiconv ] # On Linux this should be in libc, do we really need it?
-+  ++ optionals withIec61883 [ libiec61883 libavc1394 ]
+   ++ optionals withIec61883 [ libiec61883 libavc1394 ]
    ++ optionals withJack [ libjack2 ]
++  ++ optionals withJxl [ libjxl ]
    ++ optionals withLadspa [ ladspaH ]
    ++ optionals withLzma [ xz ]
+   ++ optionals withMfx [ intel-media-sdk ]

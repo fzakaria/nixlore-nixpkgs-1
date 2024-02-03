@@ -1,25 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Sat, 03 Feb 2024 23:25:11 +0000
-Message-ID: <284507.rc1477139238@nixpkgs.nixlore.dev>
-In-Reply-To: <284507@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Houdoku
+Date: Sat, 03 Feb 2024 23:58:40 +0000
+Message-ID: <284248.c1925490925@nixpkgs.nixlore.dev>
+In-Reply-To: <284248@nixpkgs.nixlore.dev>
+References: <284248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477139238
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284248#issuecomment-1925490925
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -55,7 +53,6 @@ in
->  , cowsay
->  , hello
->    # Overridable configurations
-> -, enableNvidiaContainerCli ? true
->    # --nvccli currently requires extra privileges:
->    # https://github.com/apptainer/apptainer/issues/1893#issuecomment-1881240800
->  , forceNvcCli ? false
+I've tried to package it, but i was stuck at local dependency, [here is my gist](https://gist.github.com/raspher/84f073326b7afe2087b0390da9598756)
 
-THer'es a `nvidia-container-cli`-related option left, but we're deleting `libnvidia-container` which provides it? (I still suspect we shouldn't but I haven't looked into this in detail)
+```
+       > yarn install v1.22.19
+       > [1/4] Resolving packages...
+       > error Package "canvas" refers to a non-existing file '"/build/deps/houdoku/.erb/pkg/canvas"'.
+       > info Visit https://yarnpkg.com/en/docs/cli/install for documentation about this command.
+       > 
+       For full logs, run 'nix-store -l /nix/store/3y3l75pdi7dady9sqc4f5ahyhq0yi7k9-houdoku-modules-2.14.0.drv'.
+error: 1 dependencies of derivation '/nix/store/53drysanjbln3p0rczn9ylphli8dxykw-houdoku-2.14.0.drv' failed to build
+```
+
+Feel free to take it and use it, maybe you know how to fix this build

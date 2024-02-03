@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neon: 0.32.5 -> 0.34.2
-Date: Sat, 03 Feb 2024 11:18:31 +0000
-Message-ID: <284907.c1925284547@nixpkgs.nixlore.dev>
-In-Reply-To: <284907@nixpkgs.nixlore.dev>
-References: <284907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.13.5 -> 0.13.6
+Date: Sat, 03 Feb 2024 15:26:37 +0000
+Message-ID: <284836.r1861049625@nixpkgs.nixlore.dev>
+In-Reply-To: <284836@nixpkgs.nixlore.dev>
+References: <284836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284907#issuecomment-1925284547
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284836#pullrequestreview-1861049625
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

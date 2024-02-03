@@ -1,27 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brainflow: init at 5.11.0
-Date: Sat, 03 Feb 2024 14:48:07 +0000
-Message-ID: <278412.rc1477076389@nixpkgs.nixlore.dev>
-In-Reply-To: <278412.rc1447911442@nixpkgs.nixlore.dev>
-References: <278412@nixpkgs.nixlore.dev> <278412.rc1447911442@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 14:48:27 +0000
+Message-ID: <278412.r1861042309@nixpkgs.nixlore.dev>
+In-Reply-To: <278412@nixpkgs.nixlore.dev>
+References: <278412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#discussion_r1477076389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#pullrequestreview-1861042309
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +      "cpp_package/build.cmake" \
-> +      "src/ml/build.cmake" \
-> +      "src/board_controller/openbci/ganglion_bglib/build.cmake" \
-> +      "src/utils/bluetooth/build.cmake" \
-> +      "src/board_controller/build.cmake" \
-> +      "src/board_controller/neuromd/brainbit_bglib/build.cmake" \
-> +      "src/board_controller/muse/muse_bglib/build.cmake" \
-> +      "src/data_handler/build.cmake"; do
-
-I like the more explicit approach. Keep it.
+Changes requested.

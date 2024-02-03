@@ -1,31 +1,36 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "David Morgan" <djm_uk@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] abseil-cpp: 202301 -> 202401
-Date: Sat, 03 Feb 2024 07:39:02 +0000
-Message-ID: <285983.patch.e8678f4fb3ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] [staging] gnupg 2.4.3 -> 2.4.4
+Date: Sat, 03 Feb 2024 07:39:03 +0000
+Message-ID: <285983.patch.b42437fd010c@nixpkgs.nixlore.dev>
 In-Reply-To: <285983@nixpkgs.nixlore.dev>
 References: <285983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/e8678f4fb3ac6071b0d383b8997146ba2b0ee932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/b42437fd010c561ea90df63c88eb78d5a186947e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/gnupg/24.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27b3805f6344..10899fede9a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20448,7 +20448,7 @@ with pkgs;
-       then overrideSDK stdenv { darwinMinVersion = "10.13"; }
-       else stdenv;
+diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
+index 49beed63b53a..95a6d9c0fa5f 100644
+--- a/pkgs/tools/security/gnupg/24.nix
++++ b/pkgs/tools/security/gnupg/24.nix
+@@ -13,11 +13,11 @@ assert guiSupport -> enableMinimal == false;
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnupg";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
+-    hash = "sha256-onGubXMvb02AwlitnuiN2clMj9wzw+RTKMTXwSa9IZ0=";
++    hash = "sha256-Z+vgFsqQ+naIzmejh+vYLGJh6ViX23sj3yT/M1voW8Y=";
    };
--  abseil-cpp = abseil-cpp_202301;
-+  abseil-cpp = abseil-cpp_202401;
  
-   accountsservice = callPackage ../development/libraries/accountsservice { };
- 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];

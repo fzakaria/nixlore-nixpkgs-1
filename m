@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash: 5.2p21 -> 5.2p26
-Date: Sat, 03 Feb 2024 07:07:58 +0000
-Message-ID: <281514.merged.1706944078@nixpkgs.nixlore.dev>
-In-Reply-To: <281514@nixpkgs.nixlore.dev>
-References: <281514@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: qgis-ltr build is failing after libxml2 upgrade
+Date: Sat, 03 Feb 2024 17:41:11 +0000
+Message-ID: <281266.closed.1706982071@nixpkgs.nixlore.dev>
+In-Reply-To: <281266@nixpkgs.nixlore.dev>
+References: <281266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281514
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281266
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 59682b447315cd3ddf1f20f0e8d351fad19b691a.
+Closed.

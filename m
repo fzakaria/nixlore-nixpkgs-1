@@ -1,27 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/opsdroid: init
-Date: Fri, 02 Feb 2024 21:01:56 +0000
-Message-ID: <274848.rc1476726172@nixpkgs.nixlore.dev>
-In-Reply-To: <274848.rc1475902403@nixpkgs.nixlore.dev>
-References: <274848@nixpkgs.nixlore.dev> <274848.rc1475902403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
+Date: Sat, 03 Feb 2024 16:28:21 +0000
+Message-ID: <274853.c1925374993@nixpkgs.nixlore.dev>
+In-Reply-To: <274853@nixpkgs.nixlore.dev>
+References: <274853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274848#discussion_r1476726172
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#issuecomment-1925374993
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-> @@ -39,6 +40,21 @@ buildPythonPackage rec {
-> [...]
-> +      url = "https://github.com/matrix-nio/matrix-nio/commit/5c1a393fa16d5310e458539d64c25e0c2034a025.patch";
-> +      hash = "sha256-C39eufMI/HITnElEBpj0jBUIn3m0/XxXdxRdz1fhXhs=";
-> +    })
-> +    # https://github.com/matrix-nio/matrix-nio/pull/482
-> +    (fetchpatch {
-> +      url = "https://github.com/matrix-nio/matrix-nio/pull/482/commits/64c646edb918fe7ef57a6f9d76d95c24d3c41c07.patch";
-> +      hash = "sha256-SllZV+gBMjqfX9BUD1OrmZpy617c2FO110As9hw5mS0=;";
-> +    })
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-note that fetching commits in PRs can result in 404 if you force push the PR (for example after a review)
+https://discourse.nixos.org/t/rust-cross-compiling-no-std-with-custom-target/39236/3

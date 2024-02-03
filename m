@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.awkward-cpp: 28 -> 29
-Date: Sat, 03 Feb 2024 02:15:02 +0000
-Message-ID: <285937.patch.72712badf3ee@nixpkgs.nixlore.dev>
-In-Reply-To: <285937@nixpkgs.nixlore.dev>
-References: <285937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.papermill: fix build and enable tests
+Date: Sat, 03 Feb 2024 02:17:27 +0000
+Message-ID: <285934.c1925023202@nixpkgs.nixlore.dev>
+In-Reply-To: <285934@nixpkgs.nixlore.dev>
+References: <285934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285937/commits/72712badf3eedb7b959275ea23d915968b3e9244
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285934#issuecomment-1925023202
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awkward-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 285934` at 87a0a83b run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/awkward-cpp/default.nix b/pkgs/development/python-modules/awkward-cpp/default.nix
-index 3ccfc393a988..7c09cee365e9 100644
---- a/pkgs/development/python-modules/awkward-cpp/default.nix
-+++ b/pkgs/development/python-modules/awkward-cpp/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "awkward-cpp";
--  version = "28";
-+  version = "29";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ME67+QDFdzaP08SRpN3+aleQvex2orBr3MRygXYmRZI=";
-+    hash = "sha256-r0t4kbeLkDFxvONB6I0q3YQFn6Fn8I6KmTAFmZ0bnRs=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages built successfully:
+
+- python311Packages.papermill
+- python311Packages.vector
+
+--------
+
+Result of `nixpkgs-review pr 285934` at 87a0a83b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python311Packages.papermill
+- python311Packages.vector

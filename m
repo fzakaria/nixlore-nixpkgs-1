@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
-Date: Fri, 02 Feb 2024 23:37:48 +0000
-Message-ID: <281805.c1924907031@nixpkgs.nixlore.dev>
-In-Reply-To: <281805@nixpkgs.nixlore.dev>
-References: <281805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuv: work around test breaks on macOS < 10.15
+Date: Sat, 03 Feb 2024 07:04:16 +0000
+Message-ID: <281948.merged.1706943856@nixpkgs.nixlore.dev>
+In-Reply-To: <281948@nixpkgs.nixlore.dev>
+References: <281948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#issuecomment-1924907031
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3377
+Merged into staging as 2cac9fa3c27d3cbc65e2ce1a2ce583c40aeae776.

@@ -1,15 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poco: 1.12.5 -> 1.13.0
-Date: Sat, 03 Feb 2024 13:23:50 +0000
-Message-ID: <281999.c1925321083@nixpkgs.nixlore.dev>
-In-Reply-To: <281999@nixpkgs.nixlore.dev>
-References: <281999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopewars: init at 1.6.2
+Date: Sat, 03 Feb 2024 13:45:46 +0000
+Message-ID: <281805.rc1477067584@nixpkgs.nixlore.dev>
+In-Reply-To: <281805.patch.cd1d4f62bc53@nixpkgs.nixlore.dev>
+References: <281805@nixpkgs.nixlore.dev> <281805.patch.cd1d4f62bc53@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281999#issuecomment-1925321083
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281805#discussion_r1477067584
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomodachi94 if you close these PRs, the bot will just open new ones next time it runs (see #283809) - if you want to stop it doing this it's better to just mark the PR as draft.
+> diff --git a/pkgs/by-name/do/dopewars/package.nix b/pkgs/by-name/do/dopewars/package.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, stdenv, fetchFromGitHub, makeWrapper,
+> +  autoconf, automake, curl, ncurses, gtk3, pkg-config,
+> +  scoreDirectory ? "$HOME/.local/share" }:
+
+```suggestion
+{ lib
+, stdenv
+, fetchFromGitHub
+, makeWrapper
+, autoconf
+, automake
+, curl
+, ncurses
+, gtk3
+, pkg-config
+, scoreDirectory ? "$HOME/.local/share" 
+}:
+```

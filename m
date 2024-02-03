@@ -1,21 +1,27 @@
-From: "willruggiano" <willruggiano@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.20.8 -> 0.20.9
-Date: Sat, 03 Feb 2024 00:59:59 +0000
-Message-ID: <284045.c1924974111@nixpkgs.nixlore.dev>
-In-Reply-To: <284045@nixpkgs.nixlore.dev>
-References: <284045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] magma: general fixups
+Date: Sat, 03 Feb 2024 03:30:11 +0000
+Message-ID: <283777.rc1476930167@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.rc1472306347@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.rc1472306347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284045#issuecomment-1924974111
-X-GitHub-Login: willruggiano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1476930167
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Is there a reason for not doing `cargoLock.lockFile = "${src}/Cargo.lock";`, rather than copying the entire Cargo.lock file into nixpkgs? Just curious because I typically do that in my personal flakes.
-> 
-> `${src}/Cargo.lock` will require `src` derivation to be built, which is not allowed in hydra to speed up evaluation
-> 
-> you can read more https://nixos.org/manual/nix/stable/language/import-from-derivation
+> diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
+> @@ -129,30 +145,53 @@ stdenv.mkDerivation {
+> [...]
+> +    # must remove. We do this by shrinking the RPATH to only include the Nix store. The autoPatchelfHook will take care
+> +    # of supplying the correct RPATH for needed libraries (like `libtester.so`).
+> +    + ''
+> +      find "$test" -type f -exec \
+> +        patchelf \
+> +          --shrink-rpath \
+> +          --allowed-rpath-prefixes "$NIX_STORE" \
+> +          {} \;
 
-Thanks for the pointer!
+Oh, I see

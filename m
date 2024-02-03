@@ -1,67 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] ruff: 0.1.13 -> 0.1.15
-Date: Sat, 03 Feb 2024 07:39:36 +0000
-Message-ID: <285983.patch.da01901c0c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] ffado: 2.4.7 -> 2.4.8
+Date: Sat, 03 Feb 2024 07:39:37 +0000
+Message-ID: <285983.patch.f9272aa06046@nixpkgs.nixlore.dev>
 In-Reply-To: <285983@nixpkgs.nixlore.dev>
 References: <285983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/da01901c0c8bacea04938f059261f9317ab14de3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/f9272aa06046b2bddc5f1ad0fd401dcccdb605d4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/ruff/releases/tag/v0.1.15
 ---
- pkgs/development/tools/ruff/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/ffado/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index dadfba7cc67b..a75c7759902a 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -5,22 +5,29 @@
- , stdenv
- , darwin
- , rust-jemalloc-sys
--  # tests
- , ruff-lsp
- }:
+diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+index 3d44ad813a69..d1e78a312e05 100644
+--- a/pkgs/os-specific/linux/ffado/default.nix
++++ b/pkgs/os-specific/linux/ffado/default.nix
+@@ -24,13 +24,15 @@ let
+ in
+ mkDerivation rec {
+   pname = "ffado";
+-  version = "2.4.7";
++  version = "2.4.8";
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.1.13";
-+  version = "0.1.15";
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "ruff";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cH/Vw04QQ3U7E1ZCwozjhPcn0KVljP976/p3okrBpEU=";
-+    hash = "sha256-DzdzMO9PEwf4HmpG8SxRJTmdrmkXuQ8RsIchvsKstH8=";
+   src = fetchurl {
+     url = "http://www.ffado.org/files/libffado-${version}.tgz";
+-    sha256 = "0vsn3y52g6f77lqh9qfkd7dslmb7bbgy46cv5idynx4frqscc23s";
++    hash = "sha256-f0x561ehKw6uMSri0RZip+v1JHZuhixtywl0PVU/N44=";
    };
  
--  cargoHash = "sha256-tmoFnghHQEsyv0vO9fnWyTsxiIhmovhi/zHXOCi5u10=";
-+  # The following specific substitution is not working as the current directory is `/build/source` and thus has no mention of `ruff` in it.
-+  # https://github.com/astral-sh/ruff/blob/866bea60a5de3c59d2537b0f3a634ae0ac9afd94/crates/ruff/tests/show_settings.rs#L12
-+  # -> Just patch it so that it expects the actual current directory and not `"[BASEPATH]"`.
-+  postPatch = ''
-+    substituteInPlace crates/ruff/tests/snapshots/show_settings__display_default_settings.snap \
-+      --replace '"[BASEPATH]"' '"'$PWD'"'
-+  '';
++  sourceRoot = "libffado-${version}/libffado";
 +
-+  cargoHash = "sha256-MpiWdNUs66OGYfOJo1kJQTCqjrk/DAYecaLf6GUUKew=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -32,9 +39,6 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.CoreServices
-   ];
- 
--  cargoBuildFlags = [ "--package=ruff_cli" ];
--  cargoTestFlags = cargoBuildFlags;
--
-   # tests expect no colors
-   preCheck = ''
-     export NO_COLOR=1
+   prePatch = ''
+     substituteInPlace ./support/tools/ffado-diag.in \
+       --replace /lib/modules/ "/run/booted-system/kernel-modules/lib/modules/"

@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "MaxCan-Code" <MaxCan-Code@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
-Date: Sat, 03 Feb 2024 21:19:46 +0000
-Message-ID: <284804.r1861124758@nixpkgs.nixlore.dev>
-In-Reply-To: <284804@nixpkgs.nixlore.dev>
-References: <284804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-webkitgtk: init at unstable-2023-11-10
+Date: Sat, 03 Feb 2024 21:58:15 +0000
+Message-ID: <284887.c1925465692@nixpkgs.nixlore.dev>
+In-Reply-To: <284887@nixpkgs.nixlore.dev>
+References: <284887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#pullrequestreview-1861124758
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887#issuecomment-1925465692
+X-GitHub-Login: MaxCan-Code
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 284887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  1 package built:
+
+- obs-studio-plugins.obs-webkitgtk

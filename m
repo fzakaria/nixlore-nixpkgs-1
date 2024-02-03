@@ -1,75 +1,23 @@
-From: "Preston Hunt" <me@prestonhunt.com>
+From: "jerrita" <jerrita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.emporia_vue: init at 0.8.3
-Date: Sat, 03 Feb 2024 00:58:39 +0000
-Message-ID: <285927.patch.57b638490339@nixpkgs.nixlore.dev>
-In-Reply-To: <285927@nixpkgs.nixlore.dev>
-References: <285927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nftables: add option for flattening rulesetFile
+Date: Sat, 03 Feb 2024 01:01:31 +0000
+Message-ID: <285813.rc1476906946@nixpkgs.nixlore.dev>
+In-Reply-To: <285813.rc1476895245@nixpkgs.nixlore.dev>
+References: <285813@nixpkgs.nixlore.dev> <285813.rc1476895245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285927/commits/57b638490339bdf3795aa76a9f39240499489f0c
-X-GitHub-Login: presto8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285813#discussion_r1476906946
+X-GitHub-Login: jerrita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/default.nix             |  2 ++
- .../custom-components/emporia_vue/default.nix | 36 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/emporia_vue/default.nix
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -294,7 +294,7 @@ in
+>              '') enabledTables)}
+>              ${cfg.ruleset}
+>              ${lib.optionalString (cfg.rulesetFile != null) ''
+> -              include "${cfg.rulesetFile}"
+> +              ${builtins.readFile cfg.rulesetFile}
 
-diff --git a/pkgs/servers/home-assistant/custom-components/default.nix b/pkgs/servers/home-assistant/custom-components/default.nix
-index c5c6ae60362e..a2c54352d2d8 100644
---- a/pkgs/servers/home-assistant/custom-components/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/default.nix
-@@ -4,6 +4,8 @@
- {
-   adaptive_lighting = callPackage ./adaptive_lighting {};
- 
-+  emporia_vue = callPackage ./emporia_vue {};
-+
-   govee-lan = callPackage ./govee-lan {};
- 
-   gpio = callPackage ./gpio {};
-diff --git a/pkgs/servers/home-assistant/custom-components/emporia_vue/default.nix b/pkgs/servers/home-assistant/custom-components/emporia_vue/default.nix
-new file mode 100644
-index 000000000000..64b55e214a6d
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/emporia_vue/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, fetchFromGitHub
-+, buildHomeAssistantComponent
-+, pyemvue
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "presto8";
-+  domain = "emporia_vue";
-+  version = "0.8.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "magico13";
-+    repo = "ha-emporia-vue";
-+    rev = "v${version}";
-+    hash = "sha256-6NrRuBjpulT66pVUfW9ujULL5HSzfgyic1pKEBRupNA=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    pyemvue
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace custom_components/emporia_vue/manifest.json --replace-fail 'pyemvue==0.17.1' 'pyemvue>=0.17.1'
-+  '';
-+
-+  dontBuild = true;
-+
-+  meta = with lib; {
-+    description = "Reads data from the Emporia Vue energy monitor into Home Assistant";
-+    homepage = "https://github.com/magico13/ha-emporia-vue";
-+    changelog = "https://github.com/magico13/ha-emporia-vue/releases/tag/v${version}";
-+    maintainers = with maintainers; [ presto8 ];
-+    license = licenses.mit;
-+  };
-+}
+I tried using a shell script to extract all files included by rulesetFile and apply the rules for each, but it seems not have the permission also.

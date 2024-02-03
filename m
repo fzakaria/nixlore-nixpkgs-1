@@ -1,53 +1,15 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "naggie" <naggie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jami: fix wrapper for non-gnome environments
-Date: Sat, 03 Feb 2024 15:55:34 +0000
-Message-ID: <286090.patch.3dc8df9ab33d@nixpkgs.nixlore.dev>
-In-Reply-To: <286090@nixpkgs.nixlore.dev>
-References: <286090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages: add common patch for new kernel releases
+Date: Sat, 03 Feb 2024 15:56:48 +0000
+Message-ID: <286058.c1925366249@nixpkgs.nixlore.dev>
+In-Reply-To: <286058@nixpkgs.nixlore.dev>
+References: <286058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286090/commits/3dc8df9ab33d64831c20cd74d4a2888a96802899
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286058#issuecomment-1925366249
+X-GitHub-Login: naggie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 37578b19ad8d3ee2440863dda8e8856191c870dc)
----
- .../networking/instant-messengers/jami/default.nix        | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index 87f65e6d05aa..34d4eab9ef27 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -51,6 +51,7 @@
- , qtsvg
- , qtwebengine
- , qtwebchannel
-+, wrapGAppsHook
- , withWebengine ? true
- 
-   # for pjsip
-@@ -163,7 +164,10 @@ stdenv.mkDerivation rec {
-     echo 'const char VERSION_STRING[] = "${version}";' > src/app/version.h
-   '';
- 
-+  dontWrapGApps = true;
-+
-   nativeBuildInputs = [
-+    wrapGAppsHook
-     wrapQtAppsHook
-     pkg-config
-     cmake
-@@ -206,6 +210,10 @@ stdenv.mkDerivation rec {
-     ln -s ${daemon}/share/dbus-1 $out/share
-   '';
- 
-+  preFixup = ''
-+    qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   passthru.updateScript = gitUpdater {
-     rev-prefix = "stable/";
-   };
+Thanks @Kiskae @bhipple @NickCao !

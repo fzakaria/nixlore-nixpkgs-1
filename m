@@ -1,60 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] np: init at 0.11.0
-Date: Sat, 03 Feb 2024 22:21:35 +0000
-Message-ID: <286167.patch.85da7aca82af@nixpkgs.nixlore.dev>
-In-Reply-To: <286167@nixpkgs.nixlore.dev>
-References: <286167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tandoor-recipes: 1.5.10 -> 1.5.12
+Date: Sat, 03 Feb 2024 22:23:31 +0000
+Message-ID: <286168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286167/commits/85da7aca82afba4156c6edfa9f6a6cc36b28aacf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286168
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A tool to parse, deduplicate, and query multiple port scans
+## Description of changes
 
-https://github.com/leesoh/np
+https://github.com/TandoorRecipes/recipes/releases/tag/1.5.12
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/np/np/package.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/np/np/package.nix
 
-diff --git a/pkgs/by-name/np/np/package.nix b/pkgs/by-name/np/np/package.nix
-new file mode 100644
-index 000000000000..f8d964b99835
---- /dev/null
-+++ b/pkgs/by-name/np/np/package.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "np";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "leesoh";
-+    repo = "np";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-4krjQi/zEC4a+CjacgbnQIMKKFVr6H2FSwRVB6pkHf0=";
-+  };
-+
-+  vendorHash = "sha256-rSg4YFLZdtyC/tm/EULyt7r0O9PXI72W8y6/ltDSbj4=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A tool to parse, deduplicate, and query multiple port scans";
-+    homepage = "https://github.com/leesoh/np";
-+    changelog = "https://github.com/leesoh/np/releases/tag/v${version}";
-+    license = licenses.agpl3Only;
-+    maintainers = with maintainers; [ fab ];
-+    mainProgram = "np";
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286168
+base-commit: d8e153fd75c522a7e1daa13b53afe09c108bf14d

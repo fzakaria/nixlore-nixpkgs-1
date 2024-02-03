@@ -1,15 +1,15 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "Janik-Haag" <Janik-Haag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Sat, 03 Feb 2024 06:58:35 +0000
-Message-ID: <280830.c1925176480@nixpkgs.nixlore.dev>
-In-Reply-To: <280830@nixpkgs.nixlore.dev>
-References: <280830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pio: init at 0.4.0
+Date: Sat, 03 Feb 2024 09:55:43 +0000
+Message-ID: <280590.merged.1706954143@nixpkgs.nixlore.dev>
+In-Reply-To: <280590@nixpkgs.nixlore.dev>
+References: <280590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280830#issuecomment-1925176480
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280590
+X-GitHub-Login: Janik-Haag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if this PR is relevant but gtk4-ding is currently broken. There's no icon shown on the desktop even if the plugin has been enabled.
+Merged into master as e91397a7ee9aae885a682f88ed5cce61ac8d87c5.

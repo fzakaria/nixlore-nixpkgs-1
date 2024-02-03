@@ -1,15 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The default java version in nixpkgs is EOL and insecure.
-Date: Sat, 03 Feb 2024 17:47:40 +0000
-Message-ID: <280901.c1925412168@nixpkgs.nixlore.dev>
-In-Reply-To: <280901@nixpkgs.nixlore.dev>
-References: <280901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Elisp updates
+Date: Sat, 03 Feb 2024 18:35:35 +0000
+Message-ID: <280829.c1925424269@nixpkgs.nixlore.dev>
+In-Reply-To: <280829@nixpkgs.nixlore.dev>
+References: <280829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/280901#issuecomment-1925412168
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280829#issuecomment-1925424269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt  @lheckemann @risicle @LeSuisse
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3383

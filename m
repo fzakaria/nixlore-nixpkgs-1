@@ -1,86 +1,86 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.xarray-dataclasses: init at 1.7.0
-Date: Sat, 03 Feb 2024 18:54:56 +0000
-Message-ID: <286128.patch.45027f5dd851@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.spatial-image: init at 1.0.0
+Date: Sat, 03 Feb 2024 18:54:57 +0000
+Message-ID: <286128.patch.c04efae3921b@nixpkgs.nixlore.dev>
 In-Reply-To: <286128@nixpkgs.nixlore.dev>
 References: <286128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286128/commits/45027f5dd8510ee1f81bd50c6955b418107f3dbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286128/commits/c04efae3921bca777d0dad0b67530fbfd8914d5c
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xarray-dataclasses/default.nix            | 47 +++++++++++++++++++
+ .../python-modules/spatial-image/default.nix  | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/xarray-dataclasses/default.nix
+ create mode 100644 pkgs/development/python-modules/spatial-image/default.nix
 
-diff --git a/pkgs/development/python-modules/xarray-dataclasses/default.nix b/pkgs/development/python-modules/xarray-dataclasses/default.nix
+diff --git a/pkgs/development/python-modules/spatial-image/default.nix b/pkgs/development/python-modules/spatial-image/default.nix
 new file mode 100644
-index 000000000000..aae2cdd7f1d7
+index 000000000000..e578ac7e5420
 --- /dev/null
-+++ b/pkgs/development/python-modules/xarray-dataclasses/default.nix
++++ b/pkgs/development/python-modules/spatial-image/default.nix
 @@ -0,0 +1,47 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
 +, pythonOlder
-+, poetry-core
++, fetchFromGitHub
++, flit-core
 +, pytestCheckHook
 +, numpy
-+, typing-extensions
 +, xarray
++, xarray-dataclasses
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "xarray-dataclasses";
-+  version = "1.7.0";
++  pname = "spatial-image";
++  version = "1.0.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "astropenguin";
-+    repo = "xarray-dataclasses";
++    owner = "spatial-image";
++    repo = "spatial-image";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-fyRUH6t2+9tsxRQFfJR2EHinYtwCmWeCB77kpmBgdBA=";
++    hash = "sha256-nCsxPhIgGmZZntYbhQ3KnzptcKdN288eNixbQDgECSQ=";
 +  };
 +
 +  nativeBuildInputs = [
-+    poetry-core
++    flit-core
 +  ];
 +
 +  propagatedBuildInputs = [
 +    numpy
-+    typing-extensions
 +    xarray
++    xarray-dataclasses
 +  ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "xarray_dataclasses" ];
++  pythonImportsCheck = [ "spatial_image" ];
 +
 +  meta = with lib; {
-+    description = "xarray data creation made easy by dataclass";
-+    homepage = "https://github.com/astropenguin/xarray-dataclasses";
-+    changelog = "https://github.com/astropenguin/xarray-dataclasses/releases/tag/v${version}";
++    description = "A multi-dimensional spatial image data structure for scientific Python";
++    homepage = "https://github.com/spatial-image/spatial-image";
++    changelog = "https://github.com/spatial-image/spatial-image/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f06c38f06d89..57a8f47dd70b 100644
+index 57a8f47dd70b..acbb9846b6cb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16296,6 +16296,8 @@ self: super: with self; {
+@@ -13576,6 +13576,8 @@ self: super: with self; {
  
-   xarray = callPackage ../development/python-modules/xarray { };
+   sparse = callPackage ../development/python-modules/sparse { };
  
-+  xarray-dataclasses = callPackage ../development/python-modules/xarray-dataclasses { };
++  spatial-image = callPackage ../development/python-modules/spatial-image { };
 +
-   xarray-einstats = callPackage ../development/python-modules/xarray-einstats { };
+   spdx-tools = callPackage ../development/python-modules/spdx-tools { };
  
-   xattr = callPackage ../development/python-modules/xattr { };
+   speaklater = callPackage ../development/python-modules/speaklater { };

@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Yuzu updates for 2024-02-05
-Date: Sat, 03 Feb 2024 17:17:26 +0000
-Message-ID: <286100.c1925399395@nixpkgs.nixlore.dev>
-In-Reply-To: <286100@nixpkgs.nixlore.dev>
-References: <286100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages: add common patch for new kernel releases
+Date: Sat, 03 Feb 2024 17:20:34 +0000
+Message-ID: <286058.c1925400237@nixpkgs.nixlore.dev>
+In-Reply-To: <286058@nixpkgs.nixlore.dev>
+References: <286058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286100#issuecomment-1925399395
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286058#issuecomment-1925400237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's some weird performance regression, drafting for now
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/cant-update-nvidia-driver-on-stable-branch/39246/3

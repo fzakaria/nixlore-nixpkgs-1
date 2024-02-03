@@ -1,53 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cie-middleware-linux: pull upstream `gcc-13` build fix
-Date: Sat, 03 Feb 2024 16:16:48 +0000
-Message-ID: <286096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cie-middleware-linux: pull upstream `gcc-13` build fix
+Date: Sat, 03 Feb 2024 16:16:49 +0000
+Message-ID: <286096.patch.689f7f0061f7@nixpkgs.nixlore.dev>
+In-Reply-To: <286096@nixpkgs.nixlore.dev>
+References: <286096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286096/commits/689f7f0061f7339ee7470bbcc3c41f4cf2a633b9
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build against `gcc-13` fails as https://hydra.nixos.org/build/247556526:
+Without the change build against `gcc-13` fails as
+https://hydra.nixos.org/build/247556526:
 
     ../pkcs11/src/LOGGER/Logger.h:74:15: error: 'uint8_t' has not been declared
        74 |   void buffer(uint8_t* buff, size_t buff_size) throw();
           |               ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/cie-middleware-linux/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286096
-base-commit: 737bde6fb2ddd8ecfea8b89b5a17d1954620ce35
+diff --git a/pkgs/tools/security/cie-middleware-linux/default.nix b/pkgs/tools/security/cie-middleware-linux/default.nix
+index fa5ec2d2af83..9982da5ae896 100644
+--- a/pkgs/tools/security/cie-middleware-linux/default.nix
++++ b/pkgs/tools/security/cie-middleware-linux/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , makeWrapper
+ , strip-nondeterminism
+ , meson
+@@ -92,6 +93,15 @@ stdenv.mkDerivation {
+     libxml2
+   ];
+ 
++  patches = [
++    # Fix gcc-13 build by adding missing include.
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/M0Rf30/cie-middleware-linux/commit/1da1196152f7a3bbe92ba3ce993ebb6785ff049e.patch";
++      hash = "sha256-aM23A1ZX8kebgX6RXVS78SEa+to93glUmIYO+lfUzfg=";
++    })
++  ];
++
+   postPatch = ''
+     # substitute the cieid command with this $out/bin/cieid
+     substituteInPlace libs/pkcs11/src/CSP/AbilitaCIE.cpp \

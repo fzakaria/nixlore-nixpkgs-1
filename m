@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] brainflow: init at 5.11.0
-Date: Sat, 03 Feb 2024 14:46:43 +0000
-Message-ID: <278412.rc1477076229@nixpkgs.nixlore.dev>
-In-Reply-To: <278412.patch.abd2b214bbf6@nixpkgs.nixlore.dev>
-References: <278412@nixpkgs.nixlore.dev> <278412.patch.abd2b214bbf6@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 14:48:07 +0000
+Message-ID: <278412.rc1477076389@nixpkgs.nixlore.dev>
+In-Reply-To: <278412.rc1447911442@nixpkgs.nixlore.dev>
+References: <278412@nixpkgs.nixlore.dev> <278412.rc1447911442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#discussion_r1477076229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#discussion_r1477076389
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
 > @@ -0,0 +1,38 @@
 > [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Obtain, parse and analyze EEG, EMG, ECG and other kinds of data from biosensors";
-> +    homepage = "https://brainflow.org/";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ ziguana ];
-> +    platforms = platforms.linux;
+> +      "cpp_package/build.cmake" \
+> +      "src/ml/build.cmake" \
+> +      "src/board_controller/openbci/ganglion_bglib/build.cmake" \
+> +      "src/utils/bluetooth/build.cmake" \
+> +      "src/board_controller/build.cmake" \
+> +      "src/board_controller/neuromd/brainbit_bglib/build.cmake" \
+> +      "src/board_controller/muse/muse_bglib/build.cmake" \
+> +      "src/data_handler/build.cmake"; do
 
-mainProgram?
+I like the more explicit approach. Keep it.

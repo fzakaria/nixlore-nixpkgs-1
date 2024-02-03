@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
-Date: Sat, 03 Feb 2024 18:28:26 +0000
-Message-ID: <285233.rc1477110051@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 18:29:36 +0000
+Message-ID: <285233.rc1477110155@nixpkgs.nixlore.dev>
 In-Reply-To: <285233.rc1476921015@nixpkgs.nixlore.dev>
 References: <285233@nixpkgs.nixlore.dev> <285233.rc1476921015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477110051
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477110155
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # actually part of a doc string, resholve bug?
 > +        "troublesome"
 
-For posterity, they already have a MR open for this: https://gitlab.freedesktop.org/xdg/xdg-utils/-/merge_requests/106
+Cool. I'll cherry-pick that instead of the workaround in a bit.

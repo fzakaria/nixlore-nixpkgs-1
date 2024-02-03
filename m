@@ -1,17 +1,20 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "xinyifly" <xinyifly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Add YourKit-JavaProfiler
-Date: Sat, 03 Feb 2024 06:59:00 +0000
-Message-ID: <277811.c1925176847@nixpkgs.nixlore.dev>
-In-Reply-To: <277811@nixpkgs.nixlore.dev>
-References: <277811@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager keep 100% CPU usage after upgraded to 23.11
+Date: Sat, 03 Feb 2024 07:25:39 +0000
+Message-ID: <278005.c1925194145@nixpkgs.nixlore.dev>
+In-Reply-To: <278005@nixpkgs.nixlore.dev>
+References: <278005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277811#issuecomment-1925176847
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278005#issuecomment-1925194145
+X-GitHub-Login: xinyifly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The format of commit messages is fine, but perhaps this could be rebased into just one `init at` commit since it’s a new package.
+I found that NetworkManger goes up 100% CPU usage once a program using a TUN device is running.
+Either I started tailscaled or Clash Meta.
 
-In a past PR with many commits like this, the committer squashed them as a single commit. Nonetheless, I will do it as required, and I will be on call.
+Another probably related information:
+https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/merge_requests/1756
+`connectivity: Make curl timeout callback non-repeating.`

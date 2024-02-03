@@ -1,49 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] skytemple: update dependencies to fix build
-Date: Sat, 03 Feb 2024 19:08:40 +0000
-Message-ID: <286131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.explorerscript: 0.1.4 -> 0.1.5
+Date: Sat, 03 Feb 2024 19:08:41 +0000
+Message-ID: <286131.patch.e917d374107d@nixpkgs.nixlore.dev>
+In-Reply-To: <286131@nixpkgs.nixlore.dev>
+References: <286131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286131/commits/e917d374107d85d09833c216716e29fce0f5fd63
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @marius851000
-
+Diff: https://github.com/SkyTemple/explorerscript/compare/0.1.4...0.1.5
 ---
+ .../development/python-modules/explorerscript/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286131
-base-commit: 9a8d449c0c3c41fdd0473248f6c91ad87bb964af
+diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+index 41521f096290..014fa1057d56 100644
+--- a/pkgs/development/python-modules/explorerscript/default.nix
++++ b/pkgs/development/python-modules/explorerscript/default.nix
+@@ -7,23 +7,25 @@
+ , pygments
+ , pytestCheckHook
+ , pythonRelaxDepsHook
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "explorerscript";
+-  version = "0.1.4";
+-  format = "setuptools";
++  version = "0.1.5";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-oa9q5k3OREGn6pQiyLy22MNJTiY6Pm+xrwA4DBUhxp0=";
++    hash = "sha256-dGbzZYEFEWE5bUz+647pPzP4Z/XmrJU82jNT4ZBRNHk=";
+   };
+ 
+   nativeBuildInputs = [
+     antlr4
+     pythonRelaxDepsHook
++    setuptools
+   ];
+ 
+   pythonRelaxDeps = [

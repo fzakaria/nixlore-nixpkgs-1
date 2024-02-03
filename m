@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phiadaarr" <phiadaarr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus: support kernel 6.7
-Date: Sat, 03 Feb 2024 19:13:35 +0000
-Message-ID: <286083.c1925432760@nixpkgs.nixlore.dev>
-In-Reply-To: <286083@nixpkgs.nixlore.dev>
-References: <286083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nanobind: init at 1.9.0
+Date: Sat, 03 Feb 2024 19:24:49 +0000
+Message-ID: <286125.rc1477116304@nixpkgs.nixlore.dev>
+In-Reply-To: <286125.rc1477114726@nixpkgs.nixlore.dev>
+References: <286125@nixpkgs.nixlore.dev> <286125.rc1477114726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286083#issuecomment-1925432760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286125#discussion_r1477116304
+X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    jaxlib
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/wjakob/nanobind";
+> +    changelog =
+> +      "https://github.com/wjakob/nanobind/blob/${src.rev}/docs/changelog.rst";
+> +    description = "tiny and efficient C++/Python bindings";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3384
+@dotlambda thanks for you incredibly quick review - highly appreciated

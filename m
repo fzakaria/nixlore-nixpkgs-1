@@ -1,39 +1,39 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] yuzuPackages.compat-list: unstable-2024-01-30 -> unstable-2024-02-04
-Date: Sat, 03 Feb 2024 16:30:56 +0000
-Message-ID: <286100.patch.14d55f17128a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] yuzuPackages.mainline: 1696 -> 1704
+Date: Sat, 03 Feb 2024 16:30:57 +0000
+Message-ID: <286100.patch.0263146d047c@nixpkgs.nixlore.dev>
 In-Reply-To: <286100@nixpkgs.nixlore.dev>
 References: <286100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286100/commits/14d55f17128ac042ffa4ba29daa9f5e8e223bc18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286100/commits/0263146d047cad417c5748e078011b7e234bf3d7
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://yuzu-emu.org/entry
 ---
- pkgs/applications/emulators/yuzu/compat-list.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/emulators/yuzu/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/yuzu/compat-list.nix b/pkgs/applications/emulators/yuzu/compat-list.nix
-index 8b285d825558..ee2eaa1b104c 100644
---- a/pkgs/applications/emulators/yuzu/compat-list.nix
-+++ b/pkgs/applications/emulators/yuzu/compat-list.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, unstableGitUpdater }:
- stdenv.mkDerivation {
-   pname = "yuzu-compatibility-list";
--  version = "unstable-2024-01-30";
-+  version = "unstable-2024-02-04";
+diff --git a/pkgs/applications/emulators/yuzu/mainline.nix b/pkgs/applications/emulators/yuzu/mainline.nix
+index 8fa803292d1e..d8fe6311076f 100644
+--- a/pkgs/applications/emulators/yuzu/mainline.nix
++++ b/pkgs/applications/emulators/yuzu/mainline.nix
+@@ -36,13 +36,13 @@
+ }:
+ stdenv.mkDerivation(finalAttrs: {
+   pname = "yuzu";
+-  version = "1696";
++  version = "1704";
  
    src = fetchFromGitHub {
-     owner = "flathub";
-     repo = "org.yuzu_emu.yuzu";
--    rev = "82194fa23ec35545ade47cc3dc2035b2b07badcb";
--    hash = "sha256-LsQZml8I43fZDFACtVZpc76/62Pv11Z6bm8w/9hTHdI=";
-+    rev = "963c657c2f852d96b5f203fbb6fafe6c56197ac9";
-+    hash = "sha256-TNvAonMoGpJXjrkBFrBlYoTlwdPEMwiF/YhsOTYEB4k=";
+     owner = "yuzu-emu";
+     repo = "yuzu-mainline";
+     rev = "mainline-0-${finalAttrs.version}";
+-    hash = "sha256-9xIhOA8hA7rsjtO0sgg1ucqghSzaOtkuTAHyQvmT+y4=";
++    hash = "sha256-8vIwWahl5JmFlOfMRuec1LiYz4F6mPEH4+p2e1IRBdU=";
+     fetchSubmodules = true;
    };
  
-   buildCommand = ''

@@ -1,102 +1,131 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] acl: 2.3.1 -> 2.3.2
-Date: Sat, 03 Feb 2024 07:39:58 +0000
-Message-ID: <285983.patch.c840191df517@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] ffmpeg: update license flags
+Date: Sat, 03 Feb 2024 07:39:59 +0000
+Message-ID: <285983.patch.cfb8f44c8c36@nixpkgs.nixlore.dev>
 In-Reply-To: <285983@nixpkgs.nixlore.dev>
 References: <285983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/c840191df517291d24c2752de427e5c81798ebad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983/commits/cfb8f44c8c364ffc1d7d4d6ffc4b493720acf53c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/acl/LFS64.patch | 38 ----------------------
- pkgs/development/libraries/acl/default.nix | 16 ++-------
- 2 files changed, 2 insertions(+), 52 deletions(-)
- delete mode 100644 pkgs/development/libraries/acl/LFS64.patch
+none = lgpl21Plus
+version3 = lgpl3Plus
+gpl = gpl2Plus
+version3 + gpl = gpl3Plus
+nonfree = unfree (unredistributable)
 
-diff --git a/pkgs/development/libraries/acl/LFS64.patch b/pkgs/development/libraries/acl/LFS64.patch
-deleted file mode 100644
-index dee951f4121e..000000000000
---- a/pkgs/development/libraries/acl/LFS64.patch
-+++ /dev/null
-@@ -1,38 +0,0 @@
--From 2b42f64737adf6a2ddd491213580d6e9cdd2f5af Mon Sep 17 00:00:00 2001
--From: Khem Raj <raj.khem@gmail.com>
--Date: Thu, 10 Nov 2022 18:04:15 -0800
--Subject: chacl: Use portable version of dirent and readdir
--
--Using 64bit versions on 32bit architectures should be enabled with
----enable-largefile, this makes it portable across musl and glibc
--
--Signed-off-by: Khem Raj <raj.khem@gmail.com>
-----
-- tools/chacl.c | 4 ++--
-- 1 file changed, 2 insertions(+), 2 deletions(-)
--
--diff --git a/tools/chacl.c b/tools/chacl.c
--index 525a7ff..8fff875 100644
----- a/tools/chacl.c
--+++ b/tools/chacl.c
--@@ -320,7 +320,7 @@ walk_dir(acl_t acl, acl_t dacl, const char *fname)
-- {
-- 	int failed = 0;
-- 	DIR *dir;
---	struct dirent64 *d;
--+	struct dirent *d;
-- 	char *name;
-- 
-- 	if ((dir = opendir(fname)) == NULL) {
--@@ -332,7 +332,7 @@ walk_dir(acl_t acl, acl_t dacl, const char *fname)
-- 		return(0);	/* got a file, not an error */
-- 	}
-- 
---	while ((d = readdir64(dir)) != NULL) {
--+	while ((d = readdir(dir)) != NULL) {
-- 		/* skip "." and ".." entries */
-- 		if (strcmp(d->d_name, ".") == 0 || strcmp(d->d_name, "..") == 0)
-- 			continue;
---- 
--cgit v1.1
--
-diff --git a/pkgs/development/libraries/acl/default.nix b/pkgs/development/libraries/acl/default.nix
-index eccfef568e9c..7d8a04a2f0a9 100644
---- a/pkgs/development/libraries/acl/default.nix
-+++ b/pkgs/development/libraries/acl/default.nix
-@@ -7,31 +7,19 @@
+see https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/HEAD:/LICENSE.md
+
+see for which libary which license is needed https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/8e23ebe6f971ec4177be73b453960d83c264b7b5:/configure#l1804
+---
+ pkgs/development/libraries/ffmpeg/generic.nix | 33 ++++++++++---------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 6161ff687b7b..436715478945 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -42,7 +42,7 @@
+ , withFdkAac ? withFullDeps && withUnfree # Fraunhofer FDK AAC de/encoder
+ , withFontconfig ? withHeadlessDeps # Needed for drawtext filter
+ , withFreetype ? withHeadlessDeps # Needed for drawtext filter
+-, withFrei0r ? withFullDeps # frei0r video filtering
++, withFrei0r ? withFullDeps && withGPL # frei0r video filtering
+ , withFribidi ? withFullDeps # Needed for drawtext filter
+ , withGme ? withFullDeps # Game Music Emulator
+ , withGnutls ? withHeadlessDeps
+@@ -61,7 +61,7 @@
+ , withOgg ? withHeadlessDeps # Ogg container used by vorbis & theora
+ , withOpenal ? withFullDeps # OpenAL 1.1 capture support
+ , withOpencl ? withFullDeps
+-, withOpencoreAmrnb ? withFullDeps # AMR-NB de/encoder & AMR-WB decoder
++, withOpencoreAmrnb ? withFullDeps && withVersion3 # AMR-NB de/encoder & AMR-WB decoder
+ , withOpengl ? false # OpenGL rendering
+ , withOpenh264 ? withFullDeps # H.264/AVC encoder
+ , withOpenjpeg ? withFullDeps # JPEG 2000 de/encoder
+@@ -70,7 +70,7 @@
+ , withPulse ? withSmallDeps && !stdenv.isDarwin # Pulseaudio input support
+ , withRav1e ? withFullDeps # AV1 encoder (focused on speed and safety)
+ , withRtmp ? false # RTMP[E] support
+-, withSamba ? withFullDeps && !stdenv.isDarwin # Samba protocol
++, withSamba ? withFullDeps && !stdenv.isDarwin && withGPLv3 # Samba protocol
+ , withSdl2 ? withSmallDeps
+ , withShaderc ? withFullDeps && !stdenv.isDarwin && lib.versionAtLeast version "5.0"
+ , withSoxr ? withHeadlessDeps # Resampling via soxr
+@@ -85,23 +85,23 @@
+ , withV4l2M2m ? withV4l2
+ , withVaapi ? withHeadlessDeps && (with stdenv; isLinux || isFreeBSD) # Vaapi hardware acceleration
+ , withVdpau ? withSmallDeps # Vdpau hardware acceleration
+-, withVidStab ? withFullDeps # Video stabilization
+-, withVmaf ? withFullDeps && withGPLv3 && !stdenv.isAarch64 && lib.versionAtLeast version "5" # Netflix's VMAF (Video Multi-Method Assessment Fusion)
+-, withVoAmrwbenc ? withFullDeps # AMR-WB encoder
++, withVidStab ? withFullDeps && withGPL # Video stabilization
++, withVmaf ? withFullDeps && !stdenv.isAarch64 && lib.versionAtLeast version "5" # Netflix's VMAF (Video Multi-Method Assessment Fusion)
++, withVoAmrwbenc ? withFullDeps && withVersion3 # AMR-WB encoder
+ , withVorbis ? withHeadlessDeps # Vorbis de/encoding, native encoder exists
+ , withVpx ? withHeadlessDeps && stdenv.buildPlatform == stdenv.hostPlatform # VP8 & VP9 de/encoding
+ , withVulkan ? withFullDeps && !stdenv.isDarwin
+ , withWebp ? withFullDeps # WebP encoder
+-, withX264 ? withHeadlessDeps # H.264/AVC encoder
+-, withX265 ? withHeadlessDeps # H.265/HEVC encoder
+-, withXavs ? withFullDeps # AVS encoder
++, withX264 ? withHeadlessDeps && withGPL # H.264/AVC encoder
++, withX265 ? withHeadlessDeps && withGPL # H.265/HEVC encoder
++, withXavs ? withFullDeps && withGPL # AVS encoder
+ , withXcb ? withXcbShm || withXcbxfixes || withXcbShape # X11 grabbing using XCB
+ , withXcbShape ? withFullDeps # X11 grabbing shape rendering
+ , withXcbShm ? withFullDeps # X11 grabbing shm communication
+ , withXcbxfixes ? withFullDeps # X11 grabbing mouse rendering
+ , withXlib ? withFullDeps # Xlib support
+ , withXml2 ? withFullDeps # libxml2 support, for IMF and DASH demuxers
+-, withXvid ? withHeadlessDeps # Xvid encoder, native encoder exists
++, withXvid ? withHeadlessDeps && withGPL # Xvid encoder, native encoder exists
+ , withZimg ? withHeadlessDeps
+ , withZlib ? withHeadlessDeps
+ , withZmq ? withFullDeps # Message passing
+@@ -110,7 +110,8 @@
+  *  Licensing options (yes some are listed twice, filters and such are not listed)
+  */
+ , withGPL ? true
+-, withGPLv3 ? true
++, withVersion3 ? true # When withGPL is set this implies GPLv3 otherwise it is LGPLv3
++, withGPLv3 ? withGPL && withVersion3
+ , withUnfree ? false
  
- stdenv.mkDerivation rec {
-   pname = "acl";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchurl {
-     url = "mirror://savannah/acl/acl-${version}.tar.gz";
--    sha256 = "sha256-dgxhxokBs3/dXu/ur0wMeia9/disdHoe3/HODiQ8Ea8=";
-+    hash = "sha256-XyvbrWKXB6p9hcYj+ZSqih0t7FWnPeUgW6wL9gWKL3w=";
-   };
- 
--  patches = [
--    ./LFS64.patch
--  ];
--
-   outputs = [ "bin" "dev" "out" "man" "doc" ];
- 
-   nativeBuildInputs = [ gettext ];
-   buildInputs = [ attr ];
- 
--  # causes failures in coreutils test suite
--  hardeningDisable = [ "fortify3" ];
--
--  # Upstream use C++-style comments in C code. Remove them.
--  # This comment breaks compilation if too strict gcc flags are used.
-   postPatch = ''
--    echo "Removing C++-style comments from include/acl.h"
--    sed -e '/^\/\//d' -i include/acl.h
--
-     patchShebangs .
-   '';
- 
+ /*
+@@ -306,8 +307,8 @@ assert lib.elem ffmpegVariant [ "headless" "small" "full" ];
+ /*
+  *  Licensing dependencies
+  */
+-assert withGPLv3 -> withGPL;
+-assert withUnfree -> withGPL && withGPLv3;
++assert withGPLv3 -> withGPL && withVersion3;
++
+ /*
+  *  Build dependencies
+  */
+@@ -381,7 +382,7 @@ stdenv.mkDerivation (finalAttrs: {
+      *  Licensing flags
+      */
+     (enableFeature withGPL "gpl")
+-    (enableFeature withGPLv3 "version3")
++    (enableFeature withVersion3 "version3")
+     (enableFeature withUnfree "nonfree")
+     /*
+      *  Build flags
+@@ -707,8 +708,10 @@ stdenv.mkDerivation (finalAttrs: {
+     '';
+     license = with licenses; [ lgpl21Plus ]
+       ++ optional withGPL gpl2Plus
++      ++ optional withVersion3 lgpl3Plus
+       ++ optional withGPLv3 gpl3Plus
+-      ++ optional withUnfree unfreeRedistributable;
++      ++ optional withUnfree unfreeRedistributable
++      ++ optional (withGPL && withUnfree) unfree;
+     pkgConfigModules = [ "libavutil" ];
+     platforms = platforms.all;
+     maintainers = with maintainers; [ atemu arthsmn ];

@@ -1,19 +1,28 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.169.0 -> 0.170.0
-Date: Sat, 03 Feb 2024 09:53:34 +0000
-Message-ID: <286017.r1860969637@nixpkgs.nixlore.dev>
-In-Reply-To: <286017@nixpkgs.nixlore.dev>
-References: <286017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asap: 6.0.1 -> 6.0.2
+Date: Sat, 03 Feb 2024 09:57:29 +0000
+Message-ID: <285977.r1860970083@nixpkgs.nixlore.dev>
+In-Reply-To: <285977@nixpkgs.nixlore.dev>
+References: <285977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286017#pullrequestreview-1860969637
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285977#pullrequestreview-1860970083
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@nixpkgs-merge-bot merge
+Result of `nixpkgs-review pr 285977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
+  2 packages built:
+
+- asap
+- asap.dev
+
+---
+
+Plays fine, LGTM.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>

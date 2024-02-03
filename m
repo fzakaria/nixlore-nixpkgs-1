@@ -1,49 +1,92 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imhex: unstable-2023-10-01 -> 1.32.2
-Date: Sat, 03 Feb 2024 22:01:51 +0000
-Message-ID: <286163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imhex: unstable-2023-10-01 -> 1.32.2
+Date: Sat, 03 Feb 2024 22:01:52 +0000
+Message-ID: <286163.patch.7d79fa0a1788@nixpkgs.nixlore.dev>
+In-Reply-To: <286163@nixpkgs.nixlore.dev>
+References: <286163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286163/commits/7d79fa0a17888f088c7172d27317e33839134a56
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Not compatible with LLVM 16.  We'll hopefully be bumping the default to 17 soon on Linux anyway, but since this package seems to be explicit about LLVM version required anyway.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Not compatible with LLVM 16.  We'll hopefully be bumping the default
+to 17 soon on Linux anyway, but since this package seems to be
+explicit about LLVM version required anyway.
 ---
+ pkgs/by-name/im/imhex/package.nix | 23 ++++++++++++++++-------
+ pkgs/top-level/all-packages.nix   |  4 ++++
+ 2 files changed, 20 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286163
-base-commit: 0bfe8595c38d3cd8497a607d148e79c0b04bb8fe
+diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+index 2f1a6b927df2..7ee075ae1888 100644
+--- a/pkgs/by-name/im/imhex/package.nix
++++ b/pkgs/by-name/im/imhex/package.nix
+@@ -3,6 +3,7 @@
+ , cmake
+ , llvm
+ , fetchFromGitHub
++, fetchpatch
+ , mbedtls
+ , gtk3
+ , pkg-config
+@@ -22,16 +23,14 @@
+ }:
+ 
+ let
+-  # FIXME: unstable, stable needs #252945 (details in #258964)
+-  # Next version bump should be stabilized
+-  version = "unstable-2023-10-01";
+-  patterns_version = "1.31.0";
++  version = "1.32.2";
++  patterns_version = "1.32.2";
+ 
+   patterns_src = fetchFromGitHub {
+     owner = "WerWolv";
+     repo = "ImHex-Patterns";
+     rev = "ImHex-v${patterns_version}";
+-    hash = "sha256-lTTXu9RxoD582lXWI789gNcWvJmxmBIlBRIiyY3DseM=";
++    hash = "sha256-K+LiQvykCrOwhEVy37lh7VSf5YJyBQtLz8AGFsuRznQ=";
+   };
+ 
+ in
+@@ -43,10 +42,20 @@ stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+     owner = "WerWolv";
+     repo = pname;
+-    rev = "a62ede784018f9d5aaf40587f71a1271429ab50b";
+-    hash = "sha256-L3ncmM7Ro60DvOF/Y0fjo2Smlw2LL8cPa8H6yVGdGAk=";
++    rev = "v${version}";
++    hash = "sha256-MYOZHQMYbbP01z0FyoCgTzwY1/71eUCmJYYfYvN9+so=";
+   };
+ 
++  patches = [
++    # Backport fixes (and fix to fix) for default plugin not being loaded.
++    (fetchpatch {
++      url = "https://github.com/WerWolv/PatternLanguage/compare/ImHex-v1.32.2..1adcdd358d3772681242267ddd3459c9d0913796.patch";
++      stripLen = 1;
++      extraPrefix = "lib/external/pattern_language/";
++      hash = "sha256-aGvt7vQ6PtFE3sw4rAXUP7Pq8cL29LEKyC0rJKkxOZI=";
++    })
++  ];
++
+   nativeBuildInputs = [ cmake llvm python3 perl pkg-config rsync ];
+ 
+   buildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 95f8236a9f09..127494d5ed1f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32762,6 +32762,10 @@ with pkgs;
+ 
+   imgp = python3Packages.callPackage ../applications/graphics/imgp { };
+ 
++  imhex = callPackage ../by-name/im/imhex/package.nix {
++    llvm = llvm_17;
++  };
++
+   inframap = callPackage ../applications/networking/cluster/inframap { };
+ 
+   inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };

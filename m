@@ -1,36 +1,37 @@
 From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] aduco: add patch to give exit code on dead session
-Date: Sat, 03 Feb 2024 18:49:31 +0000
-Message-ID: <286124.patch.4c5ada2276ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] abduco: add patch to report pixel sizes to child processes
+Date: Sat, 03 Feb 2024 18:49:32 +0000
+Message-ID: <286124.patch.79ba445fd570@nixpkgs.nixlore.dev>
 In-Reply-To: <286124@nixpkgs.nixlore.dev>
 References: <286124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124/commits/4c5ada2276ae311d210b4aa262be8b5a59f9f1a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124/commits/79ba445fd570ee4fee28003071afb80e49a0e603
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/abduco/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/tools/misc/abduco/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
-index 5dc017d57fdc..85eb225a6eb9 100644
+index 85eb225a6eb9..a551fa0a7ee0 100644
 --- a/pkgs/tools/misc/abduco/default.nix
 +++ b/pkgs/tools/misc/abduco/default.nix
-@@ -24,6 +24,14 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/martanne/abduco/commit/0e9a00312ac9777edcb169122144762e3611287b.patch";
-       sha256 = "sha256-4NkIflbRkUpS5XTM/fxBaELpvlZ4S5lecRa8jk0XC9g=";
+@@ -32,6 +32,15 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/martanne/abduco/commit/972ca8ab949ee342569dbd66b47cc4a17b28247b.patch";
+       sha256 = "sha256-8hios0iKYDOmt6Bi5NNM9elTflGudnG2xgPF1pSkHI0=";
      })
 +
-+    # “fix bug where attaching to dead session won't give underlying exit code”
-+    # https://github.com/martanne/abduco/pull/45
++    # “report pixel sizes to child processes that use ioctl(0, TIOCGWINSZ, ...)”
++    # used for kitty & other terminals that display images
++    # https://github.com/martanne/abduco/pull/62
 +    (fetchpatch {
-+      name = "exit-code-when-attaching-to-dead-session";
-+      url = "https://github.com/martanne/abduco/commit/972ca8ab949ee342569dbd66b47cc4a17b28247b.patch";
-+      sha256 = "sha256-8hios0iKYDOmt6Bi5NNM9elTflGudnG2xgPF1pSkHI0=";
++      name = "report-pixel-sizes-to-child-processes";
++      url = "https://github.com/martanne/abduco/commit/a1e222308119b3251f00b42e1ddff74a385d4249.patch";
++      sha256 = "sha256-eiF0A4IqJrrvXxjBYtltuVNpxQDv/iQPO+K7Y8hWBGg=";
 +    })
    ];
  

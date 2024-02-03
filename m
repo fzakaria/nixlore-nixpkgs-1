@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cryptography: 41.0.7 -> 42.0.2
-Date: Sat, 03 Feb 2024 01:11:10 +0000
-Message-ID: <285847.merged.1706922670@nixpkgs.nixlore.dev>
-In-Reply-To: <285847@nixpkgs.nixlore.dev>
-References: <285847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.nvmetcfg: init
+Date: Sat, 03 Feb 2024 01:12:34 +0000
+Message-ID: <285602.c1924993289@nixpkgs.nixlore.dev>
+In-Reply-To: <285602@nixpkgs.nixlore.dev>
+References: <285602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285847
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285602#issuecomment-1924993289
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 202b9ddc39326772bda261ef75625c1bafaad0ca.
+@ofborg test nvmetcfg

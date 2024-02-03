@@ -1,25 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.correctionlib: 2.4.0 -> 2.5.0
-Date: Sat, 03 Feb 2024 11:31:48 +0000
-Message-ID: <286050.c1925291334@nixpkgs.nixlore.dev>
-In-Reply-To: <286050@nixpkgs.nixlore.dev>
-References: <286050@nixpkgs.nixlore.dev>
+Subject: Re: Upstream change (or not) discussion: curl-impersonate
+Date: Sat, 03 Feb 2024 11:33:11 +0000
+Message-ID: <285618.c1925291586@nixpkgs.nixlore.dev>
+In-Reply-To: <285618@nixpkgs.nixlore.dev>
+References: <285618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286050#issuecomment-1925291334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285618#issuecomment-1925291586
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python311Packages.coffea
-- python311Packages.coffea.dist
-
-  2 packages built:
-
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
+If @lilyinstarlight is fine with it, I should probably be removed from the maintainer list since I don't see myself contributing effectively to the package currently. I was just happy to get the binary version in nixpkgs.

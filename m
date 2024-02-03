@@ -1,44 +1,35 @@
-From: "ilikefrogs101" <ilikefrogs101@users.noreply.github.com>
+From: "ilikefrogs101" <87593516+ilikefrogs101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Sat, 03 Feb 2024 02:30:12 +0000
-Message-ID: <285941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ilikefrogs101
+Date: Sat, 03 Feb 2024 02:30:13 +0000
+Message-ID: <285941.patch.e23c84699c90@nixpkgs.nixlore.dev>
+In-Reply-To: <285941@nixpkgs.nixlore.dev>
+References: <285941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941/commits/e23c84699c90bb7dbe88f2cd25c950905c213590
 X-GitHub-Login: ilikefrogs101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the mono version of godot4.2.1
-For now this is technically not a derivation of the base package godot4, but for now it does work.
-Recreation of my previous PR (#264287 ) after I tried uprading the godot version and commiting my make-deps.nix file it got very very broken and broke even more when I tried to fix it
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/285941
-base-commit: 79a13f1437e149dc7be2d1290c74d378dad60814
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 78441bad22c0..9e01bd66198d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7983,6 +7983,12 @@
+     githubId = 36193715;
+     name = "Lassi Haasio";
+   };
++  ilikefrogs101 = {
++    email = "ilikefrogs101_dev@proton.me";
++    github = "ilikefrogs101";
++    githubId = 87593516;
++    name = "ilikefrogs101";
++  };
+   ilkecan = {
+     email = "ilkecan@protonmail.com";
+     matrix = "@ilkecan:matrix.org";

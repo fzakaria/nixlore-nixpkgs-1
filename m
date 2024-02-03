@@ -1,41 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.skytemple-dtef: 1.6.0 -> 1.6.1
-Date: Sat, 03 Feb 2024 19:08:44 +0000
-Message-ID: <286131.patch.9a90fb622888@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.skytemple-ssb-debugger: 1.6.1 -> 1.6.2
+Date: Sat, 03 Feb 2024 19:08:45 +0000
+Message-ID: <286131.patch.f8802bf10d55@nixpkgs.nixlore.dev>
 In-Reply-To: <286131@nixpkgs.nixlore.dev>
 References: <286131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286131/commits/9a90fb622888d5b44c608906d486c458e2628d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286131/commits/f8802bf10d5576d1c293899b575fa797e5b41660
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SkyTemple/skytemple-dtef/compare/1.6.0...1.6.1
+Diff: https://github.com/SkyTemple/skytemple-ssb-debugger/compare/1.6.1...1.6.2
 ---
- pkgs/development/python-modules/skytemple-dtef/default.nix | 4 ++--
+ .../python-modules/skytemple-ssb-debugger/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-dtef/default.nix b/pkgs/development/python-modules/skytemple-dtef/default.nix
-index 238bae491a90..1c1edb663e3c 100644
---- a/pkgs/development/python-modules/skytemple-dtef/default.nix
-+++ b/pkgs/development/python-modules/skytemple-dtef/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+index b497c4406147..5e5d0c8d7951 100644
+--- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
++++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
+@@ -22,14 +22,14 @@
  
  buildPythonPackage rec {
-   pname = "skytemple-dtef";
--  version = "1.6.0";
-+  version = "1.6.1";
+   pname = "skytemple-ssb-debugger";
+-  version = "1.6.1";
++  version = "1.6.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    hash = "sha256-ngIjM8DW9HQJpa/U2f1sy+6CeWdccayp60vbJmos+A8=";
-+    hash = "sha256-vVh4WRjx/iFJnTZC7D/OCi0gOwKaXs/waVXUEu5Cda8=";
+-    hash = "sha256-Zqp/NSF3uoxktycg+Q3BLFUMzbHFKUkYCg+DvEcRydU=";
++    hash = "sha256-lMlBCAmmenEwxzt4ft5jwwvqedzu2omeoNx5g6lA+PE=";
    };
  
-   propagatedBuildInputs = [
+   buildInputs = [ gtk3 gtksourceview4 ];

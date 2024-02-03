@@ -1,13 +1,13 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
-Date: Sat, 03 Feb 2024 19:02:39 +0000
-Message-ID: <285233.rc1477113834@nixpkgs.nixlore.dev>
+Date: Sat, 03 Feb 2024 19:03:53 +0000
+Message-ID: <285233.rc1477113972@nixpkgs.nixlore.dev>
 In-Reply-To: <285233.rc1476921015@nixpkgs.nixlore.dev>
 References: <285233@nixpkgs.nixlore.dev> <285233.rc1476921015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477113834
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477113972
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # actually part of a doc string, resholve bug?
 > +        "troublesome"
 
-K. Will have at least one more comment on something else I noticed while poking at it, but trying to find time to look through the whole diff and compare it to my old wip branch in case I ~knew anything important then.
+I've done the pick for now.

@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 4.1.0 -> 4.1.1
-Date: Sat, 03 Feb 2024 12:09:16 +0000
-Message-ID: <285539.merged.1706962156@nixpkgs.nixlore.dev>
-In-Reply-To: <285539@nixpkgs.nixlore.dev>
-References: <285539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] folly: 2023.02.27.00 -> 2024.01.22.00, bump rest of ecosystem to 2024.01.22.00
+Date: Sat, 03 Feb 2024 12:14:04 +0000
+Message-ID: <285345.c1925305408@nixpkgs.nixlore.dev>
+In-Reply-To: <285345@nixpkgs.nixlore.dev>
+References: <285345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285539
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285345#issuecomment-1925305408
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73fbddf27056de9d29e16b42bd9850164063e8e.
+Oh I thought I did - wonder where that commit went...

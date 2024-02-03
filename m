@@ -1,127 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] mesa: reorder lists
-Date: Sat, 03 Feb 2024 14:45:06 +0000
-Message-ID: <286071.patch.9a86e0f07540@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] mesa: rewrite env.NIX_CFLAGS_COMPILE
+Date: Sat, 03 Feb 2024 14:45:07 +0000
+Message-ID: <286071.patch.ffe2d2fe9db0@nixpkgs.nixlore.dev>
 In-Reply-To: <286071@nixpkgs.nixlore.dev>
 References: <286071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071/commits/9a86e0f0754071421edb81a57a95dbb0e087f57a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286071/commits/ffe2d2fe9db00bafda4847e4b51fb0e0fa264dbd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One element per line, no reorder.
 ---
- pkgs/development/libraries/mesa/default.nix | 83 ++++++++++++++++-----
- 1 file changed, 64 insertions(+), 19 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 86b575b1bcde..df4d1fce3c63 100644
+index df4d1fce3c63..2f009c7a6a28 100644
 --- a/pkgs/development/libraries/mesa/default.nix
 +++ b/pkgs/development/libraries/mesa/default.nix
-@@ -282,21 +282,49 @@ self = stdenv.mkDerivation {
-   strictDeps = true;
+@@ -463,9 +463,12 @@ self = stdenv.mkDerivation {
+     ''}
+   '';
  
-   buildInputs = with xorg; [
--    expat glslang llvmPackages.libllvm libglvnd xorgproto
--    libX11 libXext libxcb libXt libXfixes libxshmfence libXrandr
--    libffi libvdpau libXvMC
--    libpthreadstubs openssl
-+    expat
-+    glslang
-+    llvmPackages.libllvm
-+    libglvnd
-+    xorgproto
-+    libX11
-+    libXext
-+    libxcb
-+    libXt
-+    libXfixes
-+    libxshmfence
-+    libXrandr
-+    libffi
-+    libvdpau
-+    libXvMC
-+    libpthreadstubs
-+    openssl
-     zstd
-   ] ++ lib.optionals withLibunwind [
-     libunwind
-   ] ++ [
-     python3Packages.python # for shebang
--  ] ++ lib.optionals haveWayland [ wayland wayland-protocols ]
--    ++ lib.optionals stdenv.isLinux [ elfutils libomxil-bellagio libva-minimal udev lm_sensors ]
--    ++ lib.optionals enableOpenCL [ llvmPackages.libclc llvmPackages.clang llvmPackages.clang-unwrapped spirv-llvm-translator ]
--    ++ lib.optionals withValgrind [ valgrind-light ]
--    ++ lib.optionals haveZink [ vulkan-loader ]
--    ++ lib.optionals haveDozen [ directx-headers ];
-+  ] ++ lib.optionals haveWayland [
-+    wayland
-+    wayland-protocols
-+  ] ++ lib.optionals stdenv.isLinux [
-+    elfutils
-+    libomxil-bellagio
-+    libva-minimal
-+    udev
-+    lm_sensors
-+  ] ++ lib.optionals enableOpenCL [
-+    llvmPackages.libclc
-+    llvmPackages.clang
-+    llvmPackages.clang-unwrapped
-+    spirv-llvm-translator
-+  ] ++ lib.optionals withValgrind [
-+    valgrind-light
-+  ] ++ lib.optionals haveZink [
-+    vulkan-loader
-+  ] ++ lib.optionals haveDozen [
-+    directx-headers
-+  ];
+-  env.NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.isDarwin [ "-fno-common" ] ++ lib.optionals enableOpenCL [
+-    "-UPIPE_SEARCH_DIR"
+-    "-DPIPE_SEARCH_DIR=\"${placeholder "opencl"}/lib/gallium-pipe\""
++  env.NIX_CFLAGS_COMPILE = toString (
++    lib.optionals stdenv.isDarwin [
++      "-fno-common"
++    ] ++ lib.optionals enableOpenCL [
++      "-UPIPE_SEARCH_DIR"
++      "-DPIPE_SEARCH_DIR=\"${placeholder "opencl"}/lib/gallium-pipe\""
+   ]);
  
-   depsBuildBuild = [
-     pkg-config
-@@ -310,17 +338,34 @@ self = stdenv.mkDerivation {
-   ];
- 
-   nativeBuildInputs = [
--    meson pkg-config ninja
--    intltool bison flex file
--    python3Packages.python python3Packages.mako python3Packages.ply
--    jdupes glslang
--    rustc rust-bindgen rustPlatform.bindgenHook
--  ] ++ lib.optionals haveWayland [ wayland-scanner ];
-+    meson
-+    pkg-config
-+    ninja
-+    intltool
-+    bison
-+    flex
-+    file
-+    python3Packages.python
-+    python3Packages.mako
-+    python3Packages.ply
-+    jdupes
-+    glslang
-+    rustc
-+    rust-bindgen
-+    rustPlatform.bindgenHook
-+  ] ++ lib.optionals haveWayland [
-+    wayland-scanner
-+  ];
- 
-   propagatedBuildInputs = with xorg; [
--    libXdamage libXxf86vm
--  ] ++ lib.optionals withLibdrm [ libdrm ]
--    ++ lib.optionals stdenv.isDarwin [ OpenGL Xplugin ];
-+    libXdamage
-+    libXxf86vm
-+  ] ++ lib.optionals withLibdrm [
-+    libdrm
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    OpenGL
-+    Xplugin
-+  ];
- 
-   doCheck = false;
- 
+   passthru = {

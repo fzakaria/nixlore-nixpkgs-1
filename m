@@ -1,27 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] micro: fix clipboard issue
-Date: Sat, 03 Feb 2024 11:33:29 +0000
-Message-ID: <284202.rc1477051727@nixpkgs.nixlore.dev>
-In-Reply-To: <284202.patch.c313242fe83e@nixpkgs.nixlore.dev>
-References: <284202@nixpkgs.nixlore.dev> <284202.patch.c313242fe83e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
+Date: Sat, 03 Feb 2024 12:08:03 +0000
+Message-ID: <284507.rc1477056703@nixpkgs.nixlore.dev>
+In-Reply-To: <284507@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284202#discussion_r1477051727
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477056703
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/micro/default.nix b/pkgs/applications/editors/micro/default.nix
-> @@ -1,5 +1,21 @@
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit.nix b/nixos/modules/services/hardware/nvidia-container-toolkit.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> +, buildGoModule
-> +, fetchFromGitHub
-> +, installShellFiles
-> +, callPackage
-> +, wl-clipboard
-> +, xclip
-> +, makeWrapper
-> +, withXclip ? true
+> +    # those at `/etc/cdi` (static dir). The latter ones are configured through `virtualisation.containers.cdi`.
+> +    # If the user is changing one and another back and forth trying the best setup for them, and we don't
+> +    # clean up the generated files, they might not see their changes applied to `/etc/cdi` due to our lack
+> +    # of cleanup at `/var/run/cdi`. If nvidia-container-toolkit is not enabled, and the generated file exists,
+> +    # clean it up.
+> +    #
+> +    # [1] https://github.com/cncf-tags/container-device-interface/blob/7b540ad63013eafbb6779fd06e3235653528d4ae/pkg/cdi/spec-dirs.go#L26-L31
+> +    systemd.services.nvidia-container-toolkit-cleanup = lib.mkIf (!config.hardware.nvidia-container-toolkit.enable) {
 
-@sund3RRR thank you for making the change
+It's not ideal that this unit will be present on all systems that don't have the nvidia-container-toolkit enabled.
+
+If you have a better idea to handle this case it would be really great.

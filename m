@@ -1,35 +1,45 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hal-hardware-analyzer: fix build with gcc 13
-Date: Sat, 03 Feb 2024 21:30:58 +0000
-Message-ID: <286155.patch.ce60e31cbd75@nixpkgs.nixlore.dev>
-In-Reply-To: <286155@nixpkgs.nixlore.dev>
-References: <286155@nixpkgs.nixlore.dev>
+Subject: development/tools/devpi-server: No module named 'py'
+Date: Sat, 03 Feb 2024 21:31:18 +0000
+Message-ID: <286156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286155/commits/ce60e31cbd7561a73d6e0a431c196cc8298a47f6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286156
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/electronics/hal-hardware-analyzer/default.nix   | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Describe the bug
+Devpi server seems to be missing its `py>=1.4.23` dependency
 
-diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-index 51e1011b8a2f..13a1ceba3cda 100644
---- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-+++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
-@@ -73,6 +73,12 @@ in stdenv.mkDerivation rec {
-       url = "https://github.com/emsec/hal/commit/b639a56b303141afbf6731b70b7cc7452551f024.patch";
-       hash = "sha256-a7AyDEKkqdbiHpa4OHTRuP9Yewb3Nxs/j6bwez5m0yU=";
-     })
-+    (fetchpatch {
-+      name = "fix-gcc-13-build.patch";
-+      # https://github.com/emsec/hal/pull/557
-+      url = "https://github.com/emsec/hal/commit/831b1a7866aa9aabd55ff288c084862dc6a138d8.patch";
-+      hash = "sha256-kB/sJJtLGl5PUv+mmWVpee/okkJzp5HF0BCiCRCcTKw=";
-+    })
-   ];
- 
-   # make sure bundled dependencies don't get in the way - install also otherwise
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `devpi-server --help` from c002c6aa977ad22c60398daaa9be52f2203d0006
+
+### Screenshots
+```shell
+$ nix-shell -p devpi-server --run "devpi-server --help"
+Traceback (most recent call last):
+  File "/nix/store/wxx4bj7cxb9a2znqrxq0dljx48c77m0q-devpi-server-6.9.2/bin/.devpi-server-wrapped", line 6, in <module>
+    from devpi_server.main import main
+  File "/nix/store/wxx4bj7cxb9a2znqrxq0dljx48c77m0q-devpi-server-6.9.2/lib/python3.11/site-packages/devpi_server/main.py", line 11, in <module>
+    import py
+ModuleNotFoundError: No module named 'py'
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@makefu
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286156

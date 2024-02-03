@@ -1,99 +1,96 @@
 From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] harec: unstable-2023-11-29 -> 0-unstable-2024-01-29
-Date: Sat, 03 Feb 2024 01:30:57 +0000
-Message-ID: <285932.patch.d59e2b500e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
+Date: Sat, 03 Feb 2024 01:30:58 +0000
+Message-ID: <285932.patch.7b9a168c3504@nixpkgs.nixlore.dev>
 In-Reply-To: <285932@nixpkgs.nixlore.dev>
 References: <285932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932/commits/d59e2b500e109226a7bfa722c5250f734fc22d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932/commits/7b9a168c3504b973407b456284927e5b6038072c
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harec/package.nix | 31 +++++++++++++++++++++++--------
- 1 file changed, 23 insertions(+), 8 deletions(-)
+Enable new debuggin features described on Hare's blog[0].
 
-diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
-index cbcb53b1ac4e..a19861570c0d 100644
---- a/pkgs/by-name/ha/harec/package.nix
-+++ b/pkgs/by-name/ha/harec/package.nix
-@@ -3,29 +3,33 @@
- , fetchFromSourcehut
- , qbe
- , fetchgit
+[0]: https://harelang.org/blog/2024-02-01-debugging-features/
+---
+ pkgs/by-name/ha/hare/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
+index a41bcb90a513..c2b75b43d44a 100644
+--- a/pkgs/by-name/ha/hare/package.nix
++++ b/pkgs/by-name/ha/hare/package.nix
+@@ -8,6 +8,7 @@
+ , scdoc
+ , tzdata
+ , substituteAll
 +, unstableGitUpdater
+ , callPackage
+ , enableCrossCompilation ? (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.is64bit)
+ , pkgsCross
+@@ -16,7 +17,7 @@
+ , riscv64PkgsCrossToolchain ? pkgsCross.riscv64
  }:
- let
-   # harec needs the dbgfile and dbgloc features implemented up to this commit.
--  # This can be dropped once 1.2 is released, for a possible release date see:
-+  # This can be dropped once 1.2 is released. For a possible release date, see:
-   # https://lists.sr.ht/~mpu/qbe/%3CZPkmHE9KLohoEohE%40cloudsdale.the-delta.net.eu.org%3E
-   qbe' = qbe.overrideAttrs (_old: {
--    version = "1.1-unstable-2023-08-18";
-+    version = "1.1-unstable-2024-01-12";
-     src = fetchgit {
-       url = "git://c9x.me/qbe.git";
--      rev = "36946a5142c40b733d25ea5ca469f7949ee03439";
--      hash = "sha256-bqxWFP3/aw7kRoD6ictbFcjzijktHvh4AgWAXBIODW8=";
-+      rev = "85287081c4a25785dec1ec48c488a5879b3c37ac";
-+      hash = "sha256-7bVbxUU/HXJXLtAxhoK0URmPtjGwMSZrPkx8WKl52Mg=";
-     };
-   });
-+
-+  platform = lib.toLower stdenv.hostPlatform.uname.system;
-+  arch = stdenv.hostPlatform.uname.processor;
+ 
+-# There's no support for `aarch64-freebsd` or `riscv64-freebsd` on nix.
++# There's no support for `aarch64` or `riscv64` for freebsd nor for openbsd on nix.
+ # See `lib.systems.doubles.aarch64` and `lib.systems.doubles.riscv64`.
+ assert let
+   inherit (stdenv.hostPlatform) isLinux is64bit;
+@@ -33,7 +34,6 @@ let
+   # We use harec's override of qbe until 1.2 is released, but the `qbe` argument
+   # is kept to avoid breakage.
+   qbe = harec.qbeUnstable;
+-  # https://harelang.org/platforms/
+   arch = stdenv.hostPlatform.uname.processor;
+   platform = lib.toLower stdenv.hostPlatform.uname.system;
+   embeddedOnBinaryTools =
+@@ -60,15 +60,15 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "harec";
--  version = "unstable-2023-11-29";
-+  version = "0-unstable-2024-01-29";
+   pname = "hare";
+-  version = "unstable-2023-11-27";
++  version = "0-unstable-2024-02-01";
+ 
+   outputs = [ "out" "man" ];
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "harec";
--    rev = "ec3193e3870436180b0f3df82b769adc57a1c099";
--    hash = "sha256-HXQIgFC4YVDJjo5xbyg1ea3jWYKLEwKkD1KFzWFz9UI= ";
-+    rev = "f9e17e633845d8d38566b4ea32db0a29ac85d96e";
-+    hash = "sha256-Xy9VOcDtbJUz3z6Vk8bqH41VbAFKtJ9fzPGEwVz8KQM=";
+     repo = "hare";
+-    rev = "d94f355481a320fb2aec13ef62cb3bfe2416f5e4";
+-    hash = "sha256-Mpl3VO4xvLCKHeYr/FPuS6jl8CkyeqDz18mQ6Zv05oc=";
++    rev = "4d387ed61968f468e43571d15485b498e28acaec";
++    hash = "sha256-vVL8e+P/lnp0/jO+lQ/q0CehwxAvXh+FPOMJ8r+2Ftk=";
    };
  
-   nativeBuildInputs = [
-@@ -36,15 +40,26 @@ stdenv.mkDerivation (finalAttrs: {
-     qbe'
-   ];
- 
-+  makeFlags = [
-+    "PREFIX=${builtins.placeholder "out"}"
-+    "ARCH=${arch}"
-+  ];
-+
-   strictDeps = true;
-+
-   enableParallelBuilding = true;
+   patches = [
+@@ -96,7 +96,6 @@ stdenv.mkDerivation (finalAttrs: {
+   makeFlags = [
+     "HARECACHE=.harecache"
+     "PREFIX=${builtins.placeholder "out"}"
+-    "PLATFORM=${platform}"
+     "ARCH=${arch}"
+     # Strip the variable of an empty $(SRCDIR)/hare/third-party, since nix does
+     # not follow the FHS.
+@@ -122,8 +121,8 @@ stdenv.mkDerivation (finalAttrs: {
  
    doCheck = true;
  
+-  preConfigure = ''
+-    ln -s config.example.mk config.mk
 +  postConfigure = ''
 +    ln -s configs/${platform}.mk config.mk
-+  '';
-+
-   passthru = {
-     # We create this attribute so that the `hare` package can access the
-     # overwritten `qbe`.
-     qbeUnstable = qbe';
-+    updateScript = unstableGitUpdater { };
-   };
+   '';
  
-   meta = {
-@@ -57,7 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://harelang.org/platforms/
-     # UPDATE: https://github.com/hshq/harelang provides a MacOS port
-     platforms = with lib.platforms;
--      lib.intersectLists (freebsd ++ linux) (aarch64 ++ x86_64 ++ riscv64);
-+      lib.intersectLists (freebsd ++ openbsd ++ linux) (aarch64 ++ x86_64 ++ riscv64);
-     badPlatforms = lib.platforms.darwin;
-   };
- })
+   postFixup = ''
+@@ -134,6 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+   setupHook = ./setup-hook.sh;
+ 
+   passthru = {
++    updateScript = unstableGitUpdater { };
+     tests = lib.optionalAttrs enableCrossCompilation {
+       crossCompilation = callPackage ./cross-compilation-tests.nix {
+         hare = finalAttrs.finalPackage;

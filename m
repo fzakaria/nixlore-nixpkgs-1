@@ -1,15 +1,15 @@
-From: "edman" <edman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set an rtpFilePath on tmuxPlugins.weather
-Date: Fri, 02 Feb 2024 22:43:16 +0000
-Message-ID: <280573.c1924830695@nixpkgs.nixlore.dev>
-In-Reply-To: <280573@nixpkgs.nixlore.dev>
-References: <280573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packet-sd: backport outfile permissions fixes
+Date: Sat, 03 Feb 2024 01:12:31 +0000
+Message-ID: <280848.merged.1706922751@nixpkgs.nixlore.dev>
+In-Reply-To: <280848@nixpkgs.nixlore.dev>
+References: <280848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280573#issuecomment-1924830695
-X-GitHub-Login: edman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280848
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, created https://github.com/NixOS/nixpkgs/pull/285909
+Merged into master as 08327155766d3fd5293b625ce3ebb44a7def5396.

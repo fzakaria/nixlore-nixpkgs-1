@@ -1,28 +1,37 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.linear-operator: fix build
-Date: Sat, 03 Feb 2024 08:49:26 +0000
-Message-ID: <285963.c1925220736@nixpkgs.nixlore.dev>
-In-Reply-To: <285963@nixpkgs.nixlore.dev>
-References: <285963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.librosa: fix
+Date: Sat, 03 Feb 2024 09:01:45 +0000
+Message-ID: <285803.c1925229004@nixpkgs.nixlore.dev>
+In-Reply-To: <285803@nixpkgs.nixlore.dev>
+References: <285803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285963#issuecomment-1925220736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285803#issuecomment-1925229004
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 285803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  10 packages built:
+  2 packages marked as broken and skipped:
 
-- python311Packages.ax
-- python311Packages.ax.dist
-- python311Packages.botorch
-- python311Packages.botorch.dist
-- python311Packages.gpytorch
-- python311Packages.gpytorch.dist
-- python311Packages.linear-operator
-- python311Packages.linear-operator.dist
-- python311Packages.optuna
-- python311Packages.optuna.dist
+- piper-train
+- piper-train.dist
+
+  2 packages failed to build:
+
+- tts
+- tts.dist
+
+  9 packages built:
+
+- pianotrans
+- pianotrans.dist
+- pitivi
+- python311Packages.librosa
+- python311Packages.librosa.dist
+- python311Packages.piano-transcription-inference
+- python311Packages.piano-transcription-inference.dist
+- python311Packages.torchlibrosa
+- python311Packages.torchlibrosa.dist

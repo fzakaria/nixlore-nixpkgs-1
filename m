@@ -1,49 +1,19 @@
-From: "brenix" <brenix@users.noreply.github.com>
+From: "Paul Nicholson" <brenix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvirt: substitute modules path
-Date: Sat, 03 Feb 2024 17:39:12 +0000
-Message-ID: <286112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: substitute modules path
+Date: Sat, 03 Feb 2024 17:39:13 +0000
+Message-ID: <286112.patch.33c6e8d00446@nixpkgs.nixlore.dev>
+In-Reply-To: <286112@nixpkgs.nixlore.dev>
+References: <286112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286112/commits/33c6e8d00446f90f286b1e25aaa5e55504f8cb8c
 X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Fixes 285929](https://github.com/NixOS/nixpkgs/issues/285929) by substituting the hard-coded `/lib/modules` path with the `/run/current-system/kernel-modules/lib/modules` path.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
+[nixlore: this commit changes 39307 files, too many to show as a patch.]
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286112
-base-commit: 2ca3e867682dbf94b001d2c4c38c1fe8b79e47ce
+The whole patch: https://github.com/NixOS/nixpkgs/commit/33c6e8d00446f90f286b1e25aaa5e55504f8cb8c.patch

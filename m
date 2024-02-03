@@ -1,47 +1,63 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodi: 20.2 -> 20.3
-Date: Sat, 03 Feb 2024 15:41:27 +0000
-Message-ID: <286086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodi: 20.2 -> 20.3
+Date: Sat, 03 Feb 2024 15:41:28 +0000
+Message-ID: <286086.patch.9845a55be107@nixpkgs.nixlore.dev>
+In-Reply-To: <286086@nixpkgs.nixlore.dev>
+References: <286086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286086/commits/9845a55be107a3acc558ce1c49dcbe3025ea766a
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/kodi/unwrapped.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286086
-base-commit: b334c71e6f679ae0862592566cf100681753b5b1
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 0f0008bd7a1c..0728fb73bb26 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -1,5 +1,4 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
+-, fetchpatch
+ , pkg-config, cmake, yasm, python3Packages
+ , libxcrypt, libgcrypt, libgpg-error, libunistring
+ , boost, avahi, lame
+@@ -39,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
+ assert gbmSupport || waylandSupport || x11Support;
+ 
+ let
+-  kodiReleaseDate = "20230629";
+-  kodiVersion = "20.2";
++  kodiReleaseDate = "20240109";
++  kodiVersion = "20.3";
+   rel = "Nexus";
+ 
+   kodi_src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = "xbmc";
+     rev = "${kodiVersion}-${rel}";
+-    hash = "sha256-nNdBjqY9gkpv3g/hcyjWPENHFwOlxrKs2cT4IvRPuXs=";
++    hash = "sha256-OMm8WhTQiEZvu8jHOUp2zT4Xd4NU3svMobW2k8AAtNI=";
+   };
+ 
+   # see https://github.com/xbmc/xbmc/blob/${kodiVersion}-${rel}/tools/depends/target/ to get suggested versions for all dependencies
+@@ -111,15 +110,6 @@ in stdenv.mkDerivation {
+     version = kodiVersion;
+ 
+     src = kodi_src;
+-    patches = [
+-      # Fix compatiblity with fmt 10.0 (from spdlog).
+-      # Remove with the next release: https://github.com/xbmc/xbmc/pull/23453
+-      (fetchpatch {
+-        name = "Fix fmt10 compat";
+-        url = "https://github.com/xbmc/xbmc/compare/acca69baa2eae65123e78ee2f77249181725ef5d...26c164a28cfd18ceef7a1f2bbba5bf8a4a5a750c.patch";
+-        hash = "sha256-zMUparbQ8gfgeXj8W3MDmPi5OgLNz/zGCJINU7H6Rx0=";
+-      })
+-    ];
+     buildInputs = [
+       gnutls libidn2 libtasn1 nasm p11-kit
+       libxml2 python3Packages.python

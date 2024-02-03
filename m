@@ -1,19 +1,15 @@
-From: "ipetkov" <ipetkov@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tandoor-recipes: 1.5.10 -> 1.5.12
-Date: Sat, 03 Feb 2024 22:58:38 +0000
-Message-ID: <286168.c1925478296@nixpkgs.nixlore.dev>
-In-Reply-To: <286168@nixpkgs.nixlore.dev>
-References: <286168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] renode-dts2repl: unstable-2024-01-20 -> unstable-2024-02-02
+Date: Sat, 03 Feb 2024 23:10:31 +0000
+Message-ID: <286161.merged.1707001831@nixpkgs.nixlore.dev>
+In-Reply-To: <286161@nixpkgs.nixlore.dev>
+References: <286161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286168#issuecomment-1925478296
-X-GitHub-Login: ipetkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286161
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tandoor-recipes
+Merged into release-23.11 as ffca98ffdf89c6347fca0f1106972448d65b0302.

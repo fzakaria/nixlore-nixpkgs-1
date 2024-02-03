@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.teslajsonpy: 3.9.9 -> 3.9.10
-Date: Sat, 03 Feb 2024 15:57:55 +0000
-Message-ID: <286038.merged.1706975875@nixpkgs.nixlore.dev>
-In-Reply-To: <286038@nixpkgs.nixlore.dev>
-References: <286038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.snakemake-interface-common: 1.15.2 -> 1.15.3
+Date: Sat, 03 Feb 2024 15:58:29 +0000
+Message-ID: <286027.r1861057733@nixpkgs.nixlore.dev>
+In-Reply-To: <286027@nixpkgs.nixlore.dev>
+References: <286027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286027#pullrequestreview-1861057733
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ea6a35b0f4f79458933fdca3bf2a66c7621976a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

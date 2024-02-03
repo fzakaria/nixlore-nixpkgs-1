@@ -1,19 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-push-qml: init at 0-unstable-2022-09-15
-Date: Sat, 03 Feb 2024 11:29:23 +0000
-Message-ID: <285876.c1925290791@nixpkgs.nixlore.dev>
-In-Reply-To: <285876@nixpkgs.nixlore.dev>
-References: <285876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.correctionlib: 2.4.0 -> 2.5.0
+Date: Sat, 03 Feb 2024 11:31:48 +0000
+Message-ID: <286050.c1925291334@nixpkgs.nixlore.dev>
+In-Reply-To: <286050@nixpkgs.nixlore.dev>
+References: <286050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285876#issuecomment-1925290791
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286050#issuecomment-1925291334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LAL test issue reported upstream: https://gitlab.com/ubports/development/core/lomiri-app-launch/-/issues/19
+Result of `nixpkgs-review pr 286050` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Will disable the test (and apply another patch) separately, let's just retry for now.
+  2 packages failed to build:
 
-@OfBorg build lomiri.lomiri-push-qml lomiri.lomiri-push-qml.passthru.tests
+- python311Packages.coffea
+- python311Packages.coffea.dist
+
+  2 packages built:
+
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist

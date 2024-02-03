@@ -1,39 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2: 2.28.5 -> 2.30.0
-Date: Sat, 03 Feb 2024 11:41:06 +0000
-Message-ID: <286052.patch.2f1b2150ef07@nixpkgs.nixlore.dev>
-In-Reply-To: <286052@nixpkgs.nixlore.dev>
-References: <286052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.vulkan_beta: 535.43.24 -> 535.43.25
+Date: Sat, 03 Feb 2024 11:44:42 +0000
+Message-ID: <286048.c1925295533@nixpkgs.nixlore.dev>
+In-Reply-To: <286048@nixpkgs.nixlore.dev>
+References: <286048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286052/commits/2f1b2150ef0722f2280c6a475e581d287677bf96
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286048#issuecomment-1925295533
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.30.0
----
- pkgs/development/libraries/SDL2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It looks like the proprietary module is running into GPL issue:
+```console
+ERROR: modpost: GPL-incompatible module nvidia.ko uses GPL-only symbol '__rcu_read_lock'
+ERROR: modpost: GPL-incompatible module nvidia.ko uses GPL-only symbol '__rcu_read_unlock'
+```
 
-diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
-index 2532bab798bc..167f0cbe7638 100644
---- a/pkgs/development/libraries/SDL2/default.nix
-+++ b/pkgs/development/libraries/SDL2/default.nix
-@@ -58,13 +58,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2";
--  version = "2.28.5";
-+  version = "2.30.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-YcM7bfLo+KkWx8LdtG4z2UwJvzlEkvIkm+M5aMSztwU=";
-+    hash = "sha256-uKL9/T6vCEqMqmD3Q3rCMtKPRJZ4fRYVUr+4628/Ajg=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [ "out" "dev" ];
+https://github.com/NVIDIA/open-gpu-kernel-modules/issues/594#issuecomment-1921251772
+
+I will make a separate PR to fix this issue since it also affects the other releases and probably needs to be backported.

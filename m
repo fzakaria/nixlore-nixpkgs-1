@@ -1,27 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Sat, 03 Feb 2024 10:39:15 +0000
-Message-ID: <278454.rc1477043633@nixpkgs.nixlore.dev>
-In-Reply-To: <278454.rc1476032376@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev> <278454.rc1476032376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brainflow: init at 5.11.0
+Date: Sat, 03 Feb 2024 14:46:43 +0000
+Message-ID: <278412.rc1477076229@nixpkgs.nixlore.dev>
+In-Reply-To: <278412.patch.abd2b214bbf6@nixpkgs.nixlore.dev>
+References: <278412@nixpkgs.nixlore.dev> <278412.patch.abd2b214bbf6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1477043633
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278412#discussion_r1477076229
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mealie.nix b/nixos/modules/services/web-apps/mealie.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/by-name/br/brainflow/package.nix b/pkgs/by-name/br/brainflow/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +      default = 9000;
-> +      description = "Port on which to serve the Mealie service.";
-> +    };
+> +  '';
 > +
-> +    settings = lib.mkOption {
-> +      type = lib.types.submodule {
-> +        freeformType = with lib.types; attrsOf str;
-> +      };
+> +  meta = with lib; {
+> +    description = "Obtain, parse and analyze EEG, EMG, ECG and other kinds of data from biosensors";
+> +    homepage = "https://brainflow.org/";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ ziguana ];
+> +    platforms = platforms.linux;
 
-Changed back to `attrsOf anything` so we can use numbers and booleans
+mainProgram?

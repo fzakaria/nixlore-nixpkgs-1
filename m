@@ -1,12 +1,12 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/19] ffmpeg: add withOpencv option
-Date: Sat, 03 Feb 2024 22:57:31 +0000
-Message-ID: <286171.patch.fbe599bd218a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/19] ffmpeg: add withRabbitmq option
+Date: Sat, 03 Feb 2024 22:57:32 +0000
+Message-ID: <286171.patch.3bc79768f061@nixpkgs.nixlore.dev>
 In-Reply-To: <286171@nixpkgs.nixlore.dev>
 References: <286171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/fbe599bd218af30b358fb4d63f1644ebe1fd3790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286171/commits/3bc79768f061a4354f3e231a7162506abb3889b0
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,38 +17,38 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 24c752bcecc1..e949f5ab6043 100644
+index e949f5ab6043..501b57529a00 100644
 --- a/pkgs/development/libraries/ffmpeg/generic.nix
 +++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -71,6 +71,7 @@
- , withOpencl ? withFullDeps
- , withOpencoreAmrnb ? withFullDeps && withVersion3 # AMR-NB de/encoder
- , withOpencoreAmrwb ? withFullDeps && withVersion3 # AMR-WB decoder
-+, withOpencv ? withFullDeps # video filtering with opencv
- , withOpengl ? false # OpenGL rendering
- , withOpenh264 ? withFullDeps # H.264/AVC encoder
- , withOpenjpeg ? withFullDeps # JPEG 2000 de/encoder
-@@ -265,6 +266,7 @@
- , openal
- , opencl-headers  # OpenCL headers
- , opencore-amr
-+, opencv2
+@@ -79,6 +79,7 @@
+ , withOpus ? withHeadlessDeps # Opus de/encoder
+ , withPlacebo ? withFullDeps && !stdenv.isDarwin # libplacebo video processing library
+ , withPulse ? withSmallDeps && !stdenv.isDarwin # Pulseaudio input support
++, withRabbitmq ? withFullDeps # RabbitMQ support
+ , withRav1e ? withFullDeps # AV1 encoder (focused on speed and safety)
+ , withRtmp ? false # RTMP[E] support
+ , withSamba ? withFullDeps && !stdenv.isDarwin && withGPLv3 # Samba protocol
+@@ -269,6 +270,7 @@
+ , opencv2
  , openh264
  , openjpeg
++, rabbitmq-c
  , rav1e
-@@ -529,6 +531,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (enableFeature withOpencl "opencl")
-     (enableFeature withOpencoreAmrnb "libopencore-amrnb")
-     (enableFeature withOpencoreAmrwb "libopencore-amrwb")
-+    (enableFeature withOpencv "libopencv")
-     (enableFeature withOpengl "opengl")
-     (enableFeature withOpenh264 "libopenh264")
-     (enableFeature withOpenjpeg "libopenjpeg")
-@@ -650,6 +653,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withOpenal [ openal ]
-   ++ optionals withOpencl [ ocl-icd opencl-headers ]
-   ++ optionals (withOpencoreAmrnb || withOpencoreAmrwb) [ opencore-amr ]
-+  ++ optionals withOpencv [ opencv2 ]
-   ++ optionals withOpengl [ libGL libGLU ]
-   ++ optionals withOpenh264 [ openh264 ]
-   ++ optionals withOpenjpeg [ openjpeg ]
+ , rtmpdump
+ , samba
+@@ -541,6 +543,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withPlacebo "libplacebo")
+   ] ++ [
+     (enableFeature withPulse "libpulse")
++    (enableFeature withRabbitmq "librabbitmq")
+     (enableFeature withRav1e "librav1e")
+     (enableFeature withRtmp "librtmp")
+     (enableFeature withSamba "libsmbclient")
+@@ -661,6 +664,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withOpus [ libopus ]
+   ++ optionals withPlacebo [ (if (lib.versionAtLeast finalAttrs.version "6.1") then libplacebo else libplacebo_5) vulkan-headers ]
+   ++ optionals withPulse [ libpulseaudio ]
++  ++ optionals withRabbitmq [ rabbitmq-c ]
+   ++ optionals withRav1e [ rav1e ]
+   ++ optionals withRtmp [ rtmpdump ]
+   ++ optionals withSamba [ samba ]

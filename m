@@ -1,19 +1,17 @@
-From: "star-szr" <star-szr@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace: 0.29.1 -> 0.30.1
-Date: Sat, 03 Feb 2024 12:33:15 +0000
-Message-ID: <285188.r1861017993@nixpkgs.nixlore.dev>
-In-Reply-To: <285188@nixpkgs.nixlore.dev>
-References: <285188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2: 2023-11-01 -> 2024-02-01
+Date: Sat, 03 Feb 2024 12:33:20 +0000
+Message-ID: <285490.r1861017999@nixpkgs.nixlore.dev>
+In-Reply-To: <285490@nixpkgs.nixlore.dev>
+References: <285490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285188#pullrequestreview-1861017993
-X-GitHub-Login: star-szr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285490#pullrequestreview-1861017999
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on x86_64-linux, thanks!
-
-Reviewed-by: star-szr <star-szr@users.noreply.github.com>
+Reviewed-by: azahi <azahi@users.noreply.github.com>

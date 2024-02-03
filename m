@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] linuxPackages.nvidiaPackages: add common patch for new kernel releases
-Date: Sat, 03 Feb 2024 17:20:35 +0000
-Message-ID: <286084.c1925400244@nixpkgs.nixlore.dev>
-In-Reply-To: <286084@nixpkgs.nixlore.dev>
-References: <286084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 20.2 -> 20.3
+Date: Sat, 03 Feb 2024 17:23:12 +0000
+Message-ID: <286086.merged.1706980992@nixpkgs.nixlore.dev>
+In-Reply-To: <286086@nixpkgs.nixlore.dev>
+References: <286086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286084#issuecomment-1925400244
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286086
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cant-update-nvidia-driver-on-stable-branch/39246/3
+Merged into master as 5bc82389456391e3ce4477a50550a0d742a47803.

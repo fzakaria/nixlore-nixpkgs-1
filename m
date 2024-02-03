@@ -1,37 +1,20 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
-Date: Sat, 03 Feb 2024 13:01:19 +0000
-Message-ID: <285932.c1925314910@nixpkgs.nixlore.dev>
-In-Reply-To: <285932@nixpkgs.nixlore.dev>
-References: <285932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helix-gpt: 0.15 -> 0.25
+Date: Sat, 03 Feb 2024 13:03:10 +0000
+Message-ID: <286046.c1925315382@nixpkgs.nixlore.dev>
+In-Reply-To: <286046@nixpkgs.nixlore.dev>
+References: <286046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#issuecomment-1925314910
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286046#issuecomment-1925315382
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Of course !
+Checkout this branch locally, and try to build helix-gpt on a darwin machine. It will complain of a sha mismatch. The first sha will be aaaaaa , i need the second sha.
 
-  1 package marked as broken and skipped:
+Let me know if you need help with any of the details.
 
-- himitsu-firefox
-
-  15 packages built:
-
-- bonsai
-- hare
-- hare.man
-- hareThirdParty.hare-compress
-- hareThirdParty.hare-ev
-- hareThirdParty.hare-json
-- hareThirdParty.hare-png
-- hareThirdParty.hare-ssh
-- hareThirdParty.hare-toml
-- harec
-- haredo
-- haredo.man
-- himitsu
-- treecat
-- treecat.man
+Another way could be to run nixpkgs review and paste the failure output, this works as well.

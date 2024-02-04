@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: 0.8.12 -> 0.9.1
-Date: Sat, 03 Feb 2024 22:00:06 +0000
-Message-ID: <284601.c1925466018@nixpkgs.nixlore.dev>
-In-Reply-To: <284601@nixpkgs.nixlore.dev>
-References: <284601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] obs-webkitgtk: init at unstable-2023-11-10
+Date: Sun, 04 Feb 2024 03:51:07 +0000
+Message-ID: <284887.r1861260500@nixpkgs.nixlore.dev>
+In-Reply-To: <284887@nixpkgs.nixlore.dev>
+References: <284887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284601#issuecomment-1925466018
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887#pullrequestreview-1861260500
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/3385
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,50 +1,54 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg: add avisynth support
-Date: Sun, 04 Feb 2024 11:28:18 +0000
-Message-ID: <286255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: add avisynth support
+Date: Sun, 04 Feb 2024 11:28:19 +0000
+Message-ID: <286255.patch.fa222a324c01@nixpkgs.nixlore.dev>
+In-Reply-To: <286255@nixpkgs.nixlore.dev>
+References: <286255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286255/commits/fa222a324c01b361593641d9af5e005dfa2fc409
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-depends on  #286292
-
-Makes it possible for ffmpeg to read AviSynth scripts
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ffmpeg/generic.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286255
-base-commit: 0156d8b9518bdf9085ac8423ba0c90f2b20f4d73
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index c1cd1f464a50..b6bfc4a5fd2a 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -40,6 +40,7 @@
+ , withAss ? withHeadlessDeps && stdenv.hostPlatform == stdenv.buildPlatform # (Advanced) SubStation Alpha subtitle rendering
+ , withAudioToolbox ? withHeadlessDeps && stdenv.isDarwin # Apple AudioToolbox
+ , withAvFoundation ? withHeadlessDeps && stdenv.isDarwin # Apple AVFoundation framework
++, withAvisynth ? withFullDeps # AviSynth script files reading
+ , withBluray ? withFullDeps # BluRay reading
+ , withBs2b ? withFullDeps # bs2b DSP library
+ , withBzlib ? withHeadlessDeps
+@@ -203,6 +204,7 @@
+  *  External libraries options
+  */
+ , alsa-lib
++, avisynthplus
+ , bzip2
+ , celt
+ , chromaprint
+@@ -500,6 +502,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (enableFeature withAss "libass")
+     (enableFeature withAudioToolbox "audiotoolbox")
+     (enableFeature withAvFoundation "avfoundation")
++    (enableFeature withAvisynth "avisynth")
+     (enableFeature withBluray "libbluray")
+     (enableFeature withBs2b "libbs2b")
+     (enableFeature withBzlib "bzlib")
+@@ -631,6 +634,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withAss [ libass ]
+   ++ optionals withAudioToolbox [ AudioToolbox ]
+   ++ optionals withAvFoundation [ AVFoundation ]
++  ++ optionals withAvisynth [ avisynthplus ]
+   ++ optionals withBluray [ libbluray ]
+   ++ optionals withBs2b [ libbs2b ]
+   ++ optionals withBzlib [ bzip2 ]

@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.hishel: 0.0.21 -> 0.0.22
-Date: Sun, 04 Feb 2024 21:47:52 +0000
-Message-ID: <285357.merged.1707083272@nixpkgs.nixlore.dev>
-In-Reply-To: <285357@nixpkgs.nixlore.dev>
-References: <285357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seqkit: 2.6.1 -> 2.7.0
+Date: Sun, 04 Feb 2024 22:59:41 +0000
+Message-ID: <285426.r1861596650@nixpkgs.nixlore.dev>
+In-Reply-To: <285426@nixpkgs.nixlore.dev>
+References: <285426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285357
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285426#pullrequestreview-1861596650
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a499345c1d854c9ef6f6886a3f917f75022f828.
+Approved.
+
+Builds & runs, macos 12 x86_64 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

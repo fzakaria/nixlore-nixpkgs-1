@@ -1,8 +1,8 @@
 From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fastcap: init at 2.0
-Date: Sun, 04 Feb 2024 12:04:41 +0000
-Message-ID: <282133.closed.1707048281@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 12:06:04 +0000
+Message-ID: <282133.reopened.1707048364@nixpkgs.nixlore.dev>
 In-Reply-To: <282133@nixpkgs.nixlore.dev>
 References: <282133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

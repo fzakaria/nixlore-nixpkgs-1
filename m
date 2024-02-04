@@ -1,147 +1,169 @@
 From: =?utf-8?q?Erin=E2=80=84Yuki=E2=80=89Schlarb?= <erin-dev@ninetailed.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
-Date: Sun, 04 Feb 2024 00:13:45 +0000
-Message-ID: <286184.patch.02c97b3236d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixos/dovecot: Move suitable options from `services.dovecot2.sieve.*` to `services.dovecot2.pluginSettings`
+Date: Sun, 04 Feb 2024 00:13:46 +0000
+Message-ID: <286184.patch.7ed19b7c34dc@nixpkgs.nixlore.dev>
 In-Reply-To: <286184@nixpkgs.nixlore.dev>
 References: <286184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184/commits/02c97b3236d5be898b37c1b4f14f0eccfbbe36d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184/commits/7ed19b7c34dc749082697f574b67d9074d66b698
 X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The added escaping functions cover the entire range of Dovecot supported
-config value constructs other than string-includes and variable references
-(neither of which has an equivalent in Nix) and are intended to be reusable
-for further structed configuration enhancements. Support for string-includes
-and variable references can be re-added (compared to the status quo where they
-happen to work due to lack of escaping) when they are needed.
+Legacy handlers were added since these options did make it into NixOS stable now.
 ---
- nixos/modules/services/mail/dovecot.nix | 91 ++++++++++++++++++++++---
- 1 file changed, 83 insertions(+), 8 deletions(-)
+ nixos/modules/services/mail/dovecot.nix | 104 +++++++++++++++---------
+ 1 file changed, 64 insertions(+), 40 deletions(-)
 
 diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-index b2a6b3ab6784..3cbe86e1ec0f 100644
+index 3cbe86e1ec0f..353dc723ca23 100644
 --- a/nixos/modules/services/mail/dovecot.nix
 +++ b/nixos/modules/services/mail/dovecot.nix
-@@ -1,12 +1,14 @@
- { config, lib, pkgs, ... }:
+@@ -4,8 +4,9 @@ let
+   inherit (lib) attrValues concatMapStringsSep concatStrings concatStringsSep
+     flatten imap1 isBool isDerivation isInt isList isPath isString
+     literalExpression mapAttrsToList mkEnableOption mkIf mkOption
+-    mkRemovedOptionModule optional optionalAttrs optionalString singleton
+-    types mkRenamedOptionModule nameValuePair mapAttrs' listToAttrs filter;
++    mkChangedOptionModule mkRemovedOptionModule optional optionalAttrs
++    optionalString singleton types mkRenamedOptionModule nameValuePair
++    mapAttrs' listToAttrs filter;
+   inherit (lib.generators) toPretty;
+   inherit (lib.lists) findFirstIndex length sublist reverseList;
+   inherit (lib.strings) escape match splitString;
+@@ -296,6 +297,11 @@ in
+   imports = [
+     (mkRemovedOptionModule [ "services" "dovecot2" "package" ] "")
+     (mkRenamedOptionModule [ "services" "dovecot2" "sieveScripts" ] [ "services" "dovecot2" "sieve" "scripts" ])
++    (mkRenamedOptionModule [ "services" "dovecot2" "sieve" "plugins" ] [ "services" "dovecot2" "pluginSettings" "sieve_plugins" ])
++    (mkChangedOptionModule [ "services" "dovecot2" "sieve" "extensions" ] [ "services" "dovecot2" "pluginSettings" "sieve_extensions" ]
++      (config: map (el: "+${el}") config.services.dovecot2.sieve.extensions))
++    (mkChangedOptionModule [ "services" "dovecot2" "sieve" "globalExtensions" ] [ "services" "dovecot2" "pluginSettings" "sieve_global_extensions" ]
++      (config: map (el: "+${el}") config.services.dovecot2.sieve.globalExtensions))
+   ];
  
- let
--  inherit (lib) attrValues concatMapStringsSep concatStrings
--    concatStringsSep flatten imap1 literalExpression mapAttrsToList
--    mkEnableOption mkIf mkOption mkRemovedOptionModule optional optionalAttrs
--    optionalString singleton types mkRenamedOptionModule nameValuePair
--    mapAttrs' listToAttrs filter;
--  inherit (lib.strings) match;
-+  inherit (lib) attrValues concatMapStringsSep concatStrings concatStringsSep
-+    flatten imap1 isBool isDerivation isInt isList isPath isString
-+    literalExpression mapAttrsToList mkEnableOption mkIf mkOption
-+    mkRemovedOptionModule optional optionalAttrs optionalString singleton
-+    types mkRenamedOptionModule nameValuePair mapAttrs' listToAttrs filter;
-+  inherit (lib.generators) toPretty;
-+  inherit (lib.lists) findFirstIndex length sublist reverseList;
-+  inherit (lib.strings) escape match splitString;
- 
-   cfg = config.services.dovecot2;
-   dovecotPkg = pkgs.dovecot;
-@@ -14,6 +16,75 @@ let
-   baseDir = "/run/dovecot2";
-   stateDir = "/var/lib/dovecot";
- 
-+  /* Helper: Format string in way that may strech over multiple
-+   * lines in a Dovecot configuration file
-+   *
-+   * This is a little complicated since Dovecot does not like when the last
-+   * line is empty, so we first have to truncate all trailing empty lines
-+   * before when can join them using the continuation line syntax.
-+   */
-+  formatDovecotMultiline =
-+    string:
-+      let
-+        # Split input into line list
-+        lines = splitString "\n" string;
-+        # Find index of last non-empty line in line list
-+        lastContentIndex = length lines - (findFirstIndex (
-+          line: match "[[:space:]]*" line == null  # <=> Line is not empty
-+        ) (length lines) (reverseList lines));
-+        # Drop empty trailing lines from line list
-+        trimmedLines = sublist 0 lastContentIndex lines;
-+      in
-+        # Reassemble content without trailing lines but with continuation markers
-+        concatStringsSep " \\\n" trimmedLines;
-+
-+  /* Helper: Apply string escaping and quotation to Dovecot string if needed
-+   *
-+   * Dovecot is sometimes touchy about strings being quoted, so this only
-+   * quotes the string when it is actually needed.
-+   */
-+  escapeDovecotString = string:
-+    let
-+      escapedString = escape ["\\" "\""] string;
-+    in   if match ''[[:space:]]*<.*|.*[[:space:]#"\].*|'' string != null
-+    then "\"${formatDovecotMultiline escapedString}\""
-+    else string;
-+
-+  /* Helper: Convert a Dovecot value to a string
-+   *
-+   * Strings are escaped except for config variable interpolation, as such
-+   * this function is unsuitable for performing in-Dovecot variable
-+   * substitutions, however these can also easily be done using Nix instead.
-+   *
-+   * Reference: https://doc.dovecot.org/settings/types/
-+   */
-+  mkDovecotValue =
-+    value: (
-+      if isString value || isPath value || isDerivation value
-+      then
-+        escapeDovecotString (toString value)
-+      else if isInt value
-+      then
-+        toString value
-+      else if isBool value
-+      then
-+        if value then "yes" else "no"
-+      else if isList value
-+      then
-+        concatMapStringsSep " " mkDovecotValue value
-+      else
-+        throw "mkDovecotValue: value not supported: ${toPretty {} value}"
-+    );
-+
-+  /* Helper: Convert a complete Dovecot settings key list to a multiline string
-+   *
-+   * Reference: https://doc.dovecot.org/configuration_manual/config_file/
-+   */
-+  toDovecotKeyValue = indent: settings:
-+    concatStringsSep "\n" (mapAttrsToList (
-+      name: value: "${indent}${name} = ${mkDovecotValue value}"
-+    ) settings);
-+
-   sieveScriptSettings = mapAttrs' (to: _: nameValuePair "sieve_${to}" "${stateDir}/sieve/${to}") cfg.sieve.scripts;
-   imapSieveMailboxSettings = listToAttrs (flatten (imap1 (idx: el:
-     singleton {
-@@ -167,7 +238,7 @@ let
-     # the control flow.
-     ''
-       plugin {
--        ${concatStringsSep "\n" (mapAttrsToList (key: value: "  ${key} = ${value}") cfg.pluginSettings)}
-+      ${toDovecotKeyValue "  " cfg.pluginSettings}
-       }
-     ''
- 
-@@ -399,7 +470,11 @@ in
+   options.services.dovecot2 = {
+@@ -470,11 +476,49 @@ in
  
      pluginSettings = mkOption {
        # types.str does not coerce from packages, like `sievePipeBinScriptDirectory`.
--      type = types.attrsOf (types.oneOf [ types.str types.package ]);
-+      type =
-+        let
-+          singleValueType = types.oneOf [ types.bool types.int types.str types.package ];
-+        in
-+        types.attrsOf (types.oneOf [ singleValueType (types.listOf singleValueType) ]);
+-      type =
+-        let
+-          singleValueType = types.oneOf [ types.bool types.int types.str types.package ];
+-        in
+-        types.attrsOf (types.oneOf [ singleValueType (types.listOf singleValueType) ]);
++      type = types.submodule {
++        freeformType =
++          let
++            singleValueType = types.oneOf [ types.bool types.int types.str types.package ];
++          in
++          types.attrsOf (types.oneOf [ singleValueType (types.listOf singleValueType) ]);
++        options = {
++          sieve_plugins = mkOption {
++            default = [];
++            example = [ "sieve_extprograms" ];
++            description = "Sieve plugins to load";
++            type = types.listOf types.str;
++          };
++
++          sieve_extensions = mkOption {
++            default = [];
++            description = "Sieve extensions to enable in user scripts";
++            example = [ "+notify" "+imapflags" "+vnd.dovecot.filter" ];
++            type = types.listOf types.str;
++          };
++
++          sieve_global_extensions = mkOption {
++            default = [];
++            example = [ "+vnd.dovecot.environment" ];
++            description = "Sieve extensions to enable in global scripts";
++            type = types.listOf types.str;
++          };
++
++          sieve_pipe_bin_dir = mkOption {
++            default = sievePipeBinScriptDirectory;
++            defaultText = "Directory containing the scripts defined in {option}`services.dovecot2.sieve.pipeBins`.";
++            example = "/etc/dovecot/sieve-pipe";
++            description = ''
++              Directory containing programs available for use by the vnd.dovecot.pipe extension
++
++              Unless you want to manage your own pipe-bins directory, it is
++              recommended to add items to the
++              {option}`services.dovecot2.sieve.pipeBins` list instead.
++            '';
++            type = types.either types.path types.package;
++          };
++        };
++      };
        default = {};
        example = literalExpression ''
          {
+@@ -488,6 +532,8 @@ in
+         can still override any plugin settings.
+ 
+         If you override a plugin setting, its value is cleared and you have to copy over the defaults.
++
++        See https://doc.dovecot.org/settings/plugin/ for an incomplete list of all allowed settings.
+       '';
+     };
+ 
+@@ -556,27 +602,6 @@ in
+     };
+ 
+     sieve = {
+-      plugins = mkOption {
+-        default = [];
+-        example = [ "sieve_extprograms" ];
+-        description = "Sieve plugins to load";
+-        type = types.listOf types.str;
+-      };
+-
+-      extensions = mkOption {
+-        default = [];
+-        description = "Sieve extensions for use in user scripts";
+-        example = [ "notify" "imapflags" "vnd.dovecot.filter" ];
+-        type = types.listOf types.str;
+-      };
+-
+-      globalExtensions = mkOption {
+-        default = [];
+-        example = [ "vnd.dovecot.environment" ];
+-        description = "Sieve extensions for use in global scripts";
+-        type = types.listOf types.str;
+-      };
+-
+       scripts = mkOption {
+         type = types.attrsOf types.path;
+         default = {};
+@@ -616,18 +641,17 @@ in
+         perProtocol.imap.enable = [ "imap_quota" ];
+       };
+ 
+-      sieve.plugins =
+-        optional (cfg.imapsieve.mailbox != []) "sieve_imapsieve"
+-        ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms";
+-
+-      sieve.globalExtensions = optional (cfg.sieve.pipeBins != []) "vnd.dovecot.pipe";
+-
+-      pluginSettings = lib.mapAttrs (n: lib.mkDefault) ({
+-        sieve_plugins = concatStringsSep " " cfg.sieve.plugins;
+-        sieve_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.extensions);
+-        sieve_global_extensions = concatStringsSep " " (map (el: "+${el}") cfg.sieve.globalExtensions);
+-        sieve_pipe_bin_dir = sievePipeBinScriptDirectory;
+-      } // sieveScriptSettings // imapSieveMailboxSettings);
++      pluginSettings = (lib.mapAttrs (n: lib.mkDefault) (
++        sieveScriptSettings // imapSieveMailboxSettings
++      )) // {
++        sieve_global_extensions = lib.mkBefore (
++          optional (cfg.sieve.pipeBins != []) "+vnd.dovecot.pipe"
++        );
++        sieve_plugins = lib.mkBefore (
++          optional (cfg.imapsieve.mailbox != []) "sieve_imapsieve"
++          ++ optional (cfg.sieve.pipeBins != []) "sieve_extprograms"
++        );
++      };
+     };
+ 
+     users.users = {

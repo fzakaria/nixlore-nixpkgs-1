@@ -1,48 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.google-cloud-securitycenter: refactor
-Date: Sun, 04 Feb 2024 06:31:50 +0000
-Message-ID: <286223.patch.d664193bfe54@nixpkgs.nixlore.dev>
-In-Reply-To: <286223@nixpkgs.nixlore.dev>
-References: <286223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] monkeysAudio: 10.44 -> 10.48
+Date: Sun, 04 Feb 2024 06:32:13 +0000
+Message-ID: <286203.rc1477187389@nixpkgs.nixlore.dev>
+In-Reply-To: <286203.patch.03fc7368f5bd@nixpkgs.nixlore.dev>
+References: <286203@nixpkgs.nixlore.dev> <286203.patch.03fc7368f5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286223/commits/d664193bfe54c5d843a84e7c686e2dd579f95870
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286203#discussion_r1477187389
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-securitycenter/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/audio/monkeys-audio/default.nix b/pkgs/applications/audio/monkeys-audio/default.nix
+> @@ -5,13 +5,13 @@
+> [...]
+> +  version = "10.48";
+>    pname = "monkeys-audio";
+>  
+>    src = fetchzip {
+>      url = "https://monkeysaudio.com/files/MAC_${
+>        builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
+> -    sha256 = "sha256-1JuzlCp9CI979ZT3a3zYfJIowrtQ42p1f9PPG6clQ4s=";
+> +    sha256 = "sha256-ZVJ6Czn2PNumMoWQwhJD0tjOJp9a0GxuD8LUMC47aNw=";
 
-diff --git a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-index 4736aa965664..f2975d3dd854 100644
---- a/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-securitycenter/default.nix
-@@ -8,12 +8,13 @@
- , pytest-asyncio
- , pytestCheckHook
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-securitycenter";
-   version = "1.26.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -22,6 +23,10 @@ buildPythonPackage rec {
-     hash = "sha256-wZKuMeXio7CINEm752+2QYd8TONejQ7RNi4ij0LtFVY=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     grpc-google-iam-v1
-     google-api-core
+```suggestion
+    hash = "sha256-ZVJ6Czn2PNumMoWQwhJD0tjOJp9a0GxuD8LUMC47aNw=";
+```

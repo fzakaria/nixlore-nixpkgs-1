@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: fix cross-compile: add python3 to nativeBuildInputs
-Date: Sun, 04 Feb 2024 19:58:54 +0000
-Message-ID: <286210.merged.1707076734@nixpkgs.nixlore.dev>
-In-Reply-To: <286210@nixpkgs.nixlore.dev>
-References: <286210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Bump all* JDK packages
+Date: Sun, 04 Feb 2024 19:59:07 +0000
+Message-ID: <286267.rc1477429766@nixpkgs.nixlore.dev>
+In-Reply-To: <286267@nixpkgs.nixlore.dev>
+References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286210
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#discussion_r1477429766
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e2b059fc50441c729f300a1d1ea96875be3922a.
+> diff --git a/pkgs/development/compilers/openjdk/openjfx/20.nix b/pkgs/development/compilers/openjdk/openjfx/20.nix
+> @@ -93,14 +93,14 @@ in makePackage {
+> [...]
+>      find "$out" -name \*.so | while read lib; do
+>        new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
+>        patchelf --set-rpath "$new_refs" "$lib"
+>      done
+>    '';
+>  
+> -  disallowedReferences = [ openjdk17_headless openjdk19_headless ];
+> +  disallowedReferences = [ openjdk17_headless openjdk20_headless ];
+
+Can we explicitly mark this version as EOL?

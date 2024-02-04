@@ -1,12 +1,12 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
-Date: Sun, 04 Feb 2024 06:48:11 +0000
-Message-ID: <285233.rc1477189335@nixpkgs.nixlore.dev>
-In-Reply-To: <285233.rc1477159226@nixpkgs.nixlore.dev>
-References: <285233@nixpkgs.nixlore.dev> <285233.rc1477159226@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 06:48:56 +0000
+Message-ID: <285233.rc1477189445@nixpkgs.nixlore.dev>
+In-Reply-To: <285233.rc1477159331@nixpkgs.nixlore.dev>
+References: <285233@nixpkgs.nixlore.dev> <285233.rc1477159331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477189335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#discussion_r1477189445
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
 > @@ -15,73 +16,233 @@ let
 > [...]
-> +        "gnomevfs-info"
 > +        "gvfs-info"
 > +        "kde4-config"
 > +        "kfile"
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        "kmimetypefinder5"
 > +        "ktraderclient"
 > +        "ktradertest"
+> +        "mimetype"
 
-ktrader is KDE3 (yes!), unprefixed is KDE4 or generic, 5 is 5, same.
+Possibly, but it falls back to `file`, which we have.

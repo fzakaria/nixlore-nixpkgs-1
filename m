@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seqkit: 2.6.1 -> 2.7.0
-Date: Sun, 04 Feb 2024 22:59:49 +0000
-Message-ID: <285426.merged.1707087589@nixpkgs.nixlore.dev>
-In-Reply-To: <285426@nixpkgs.nixlore.dev>
-References: <285426@nixpkgs.nixlore.dev>
+Subject: Re: Similar derivations: cargo-espflash and espflash
+Date: Sun, 04 Feb 2024 23:02:52 +0000
+Message-ID: <285240.c1925957840@nixpkgs.nixlore.dev>
+In-Reply-To: <285240@nixpkgs.nixlore.dev>
+References: <285240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285426
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285240#issuecomment-1925957840
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8904ea5c84f9d100964e7b7ad39f8bd9e0134a05.
+Ah, this is my fault, I did not know `cargo-espflash` contained `espflash` when I opened #275490
+
+I have created #286386 to resolve this.

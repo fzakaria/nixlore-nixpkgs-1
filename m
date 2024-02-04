@@ -1,17 +1,26 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Similar derivations: cargo-espflash and espflash
-Date: Sun, 04 Feb 2024 23:02:52 +0000
-Message-ID: <285240.c1925957840@nixpkgs.nixlore.dev>
-In-Reply-To: <285240@nixpkgs.nixlore.dev>
-References: <285240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.levenshtein: 0.23.0 -> 0.24.0
+Date: Sun, 04 Feb 2024 23:14:29 +0000
+Message-ID: <285216.rc1477475490@nixpkgs.nixlore.dev>
+In-Reply-To: <285216.patch.3a56a943bfec@nixpkgs.nixlore.dev>
+References: <285216@nixpkgs.nixlore.dev> <285216.patch.3a56a943bfec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285240#issuecomment-1925957840
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285216#discussion_r1477475490
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, this is my fault, I did not know `cargo-espflash` contained `espflash` when I opened #275490
+> diff --git a/pkgs/development/python-modules/python-docx/default.nix b/pkgs/development/python-modules/python-docx/default.nix
+> @@ -47,6 +47,16 @@ buildPythonPackage rec {
+>      "docx"
+>    ];
+>  
+> +  disabledTests = [
+> +    # lxml.etree.XMLSyntaxError: Blank needed here, line 1, column 21
 
-I have created #286386 to resolve this.
+```suggestion
+    # https://github.com/python-openxml/python-docx/issues/1302
+```
+Otherwise it suggests we're just disabling any test that fails.

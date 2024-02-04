@@ -1,56 +1,31 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] maintainers/scripts/haskell: optimise `calculateReverseDependencies`
-Date: Sun, 04 Feb 2024 15:02:47 +0000
-Message-ID: <286305.patch.18456d10ef0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] haskellPackages.cubical: mark broken
+Date: Sun, 04 Feb 2024 15:02:48 +0000
+Message-ID: <286305.patch.513a7873d0fa@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/18456d10ef0a568229cd5c6d6ae78ec09693c3e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/513a7873d0fafa391b6cd13ae388f7a52a418fae
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use an IntMap rather than a list for the fixpoint computation.
+Hasn't been touched in 10 years.
 ---
- maintainers/scripts/haskell/hydra-report.hs | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
-index 8b4f798cc543..e911830e8b3e 100755
---- a/maintainers/scripts/haskell/hydra-report.hs
-+++ b/maintainers/scripts/haskell/hydra-report.hs
-@@ -83,7 +83,7 @@ import Prelude hiding (id)
- import Data.List (sortOn)
- import Control.Concurrent.Async (concurrently)
- import Control.Exception (evaluate)
--import qualified Data.IntMap.Strict as IntMap
-+import qualified Data.IntMap.Lazy as IntMap
- import qualified Data.IntSet as IntSet
- import Data.Bifunctor (second)
- import Data.Data (Proxy)
-@@ -299,7 +299,7 @@ calculateReverseDependencies depMap =
-    Map.fromDistinctAscList $ zip keys (zip (rdepMap False) (rdepMap True))
-  where
-     -- This code tries to efficiently invert the dependency map and calculate
--    -- it’s transitive closure by internally identifying every pkg with it’s index
-+    -- its transitive closure by internally identifying every pkg with its index
-     -- in the package list and then using memoization.
-     keys :: [PkgName]
-     keys = Map.keys depMap
-@@ -317,11 +317,11 @@ calculateReverseDependencies depMap =
-     intDeps :: [(Int, (Bool, [Int]))]
-     intDeps = zip [0..] (fmap depInfoToIdx depInfos)
- 
--    rdepMap onlyUnbroken = IntSet.size <$> resultList
-+    rdepMap onlyUnbroken = IntSet.size <$> IntMap.elems resultList
-      where
--       resultList = go <$> [0..]
-+       resultList = IntMap.fromDistinctAscList [(i, go i) | i <- [0..length keys - 1]]
-        oneStepMap = IntMap.fromListWith IntSet.union $ (\(key,(_,deps)) -> (,IntSet.singleton key) <$> deps) <=< filter (\(_, (broken,_)) -> not (broken && onlyUnbroken)) $ intDeps
--       go pkg = IntSet.unions (oneStep:((resultList !!) <$> IntSet.toList oneStep))
-+       go pkg = IntSet.unions (oneStep:((resultList IntMap.!) <$> IntSet.toList oneStep))
-         where oneStep = IntMap.findWithDefault mempty pkg oneStepMap
- 
- -- | Generate a mapping of Hydra job names to maintainer GitHub handles. Calls
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 42eb75743297..4cfbc2f0686e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -1016,6 +1016,7 @@ broken-packages:
+   - csv-sip # failure in job https://hydra.nixos.org/build/233211292 at 2023-09-02
+   - ctemplate # failure in job https://hydra.nixos.org/build/233257909 at 2023-09-02
+   - ctkl # failure in job https://hydra.nixos.org/build/233219516 at 2023-09-02
++  - cubical # failure in job https://hydra.nixos.org/build/246186233 at 2024-01-13
+   - cuboid # failure in job https://hydra.nixos.org/build/234462220 at 2023-09-13
+   - cuckoo # failure in job https://hydra.nixos.org/build/233210915 at 2023-09-02
+   - cuckoo-filter # failure in job https://hydra.nixos.org/build/233226484 at 2023-09-02

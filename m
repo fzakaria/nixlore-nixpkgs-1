@@ -1,48 +1,65 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "raspher" <raspher@posteo.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scripthaus: init at 0.5.1
-Date: Sun, 04 Feb 2024 01:35:00 +0000
-Message-ID: <286194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scripthaus: init at 0.5.1
+Date: Sun, 04 Feb 2024 01:35:01 +0000
+Message-ID: <286194.patch.a8782abe6b93@nixpkgs.nixlore.dev>
+In-Reply-To: <286194@nixpkgs.nixlore.dev>
+References: <286194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286194/commits/a8782abe6b936c66e6ef8d5c74cb101738945c9a
 X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-needed by #280566
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: éclairevoyant <848000+eclairevoyant@users.noreply.github.com>
 ---
+ pkgs/by-name/sc/scripthaus/package.nix | 39 ++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scripthaus/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286194
-base-commit: 897df4cc4d21cefc2b3b298fa75b5a1ab500ebd5
+diff --git a/pkgs/by-name/sc/scripthaus/package.nix b/pkgs/by-name/sc/scripthaus/package.nix
+new file mode 100644
+index 000000000000..be6b1e5f9b14
+--- /dev/null
++++ b/pkgs/by-name/sc/scripthaus/package.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nix-update-script
++}:
++
++buildGoModule rec {
++  pname = "scripthaus";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "scripthaus-dev";
++    repo = "scripthaus";
++    rev = "v${version}";
++    hash = "sha256-ZWOSLkqjauONa+fKkagpUgWB4k+l1mzEEiC0RAMUmo0=";
++  };
++
++  vendorHash = "sha256-GUZNPLBgqN1zBzCcPl7TB9/4/Yk4e7K6I20nVaM6ank=";
++
++  CGO_ENABLED = 1;
++
++  ldflags = [ "-s" "-w" ];
++
++  postInstall = ''
++    mv $out/bin/cmd $out/bin/scripthaus
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex" "^(v[0-9.]+)$" ];
++  };
++
++  meta = with lib; {
++    description = "Run bash, Python, and JS snippets from your Markdown files directly from the command-line";
++    homepage = "https://github.com/scripthaus-dev/scripthaus";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ raspher ];
++    mainProgram = "scripthaus";
++  };
++}

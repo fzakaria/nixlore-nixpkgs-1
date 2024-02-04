@@ -1,45 +1,26 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] haskell.packages.ghc98: jailbreak deps of hip with too strict bounds
-Date: Sun, 04 Feb 2024 15:02:27 +0000
-Message-ID: <286305.patch.146350db3ff1@nixpkgs.nixlore.dev>
-In-Reply-To: <286305@nixpkgs.nixlore.dev>
-References: <286305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: fix build on musl
+Date: Sun, 04 Feb 2024 15:02:28 +0000
+Message-ID: <286244.rc1477339743@nixpkgs.nixlore.dev>
+In-Reply-To: <286244.rc1477331360@nixpkgs.nixlore.dev>
+References: <286244@nixpkgs.nixlore.dev> <286244.rc1477331360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/146350db3ff112c487ca11431ea3b70603ecf7c0
-X-GitHub-Login: danielrolls
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286244#discussion_r1477339743
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Rodney Lorrimar <dev@rodney.id.au>
----
- .../haskell-modules/configuration-ghc-9.8.x.nix           | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+> @@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-YSZqsa/J1z28YKiyr3PpnS/f9H2ZVE0IV2Dk+mZ7XdE=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isMusl [
+> +    ./libgudev-disable-test-double.patch # disable a tests that requires a correct implementation of locales
+> +  ];
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-index 9bb379f3b027..bef23660b94a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
-@@ -75,13 +75,21 @@ self: super: {
-   ormolu = doDistribute self.ormolu_0_7_3_0;
-   fourmolu = doDistribute (dontCheck self.fourmolu_0_14_1_0);
- 
-+  #
-   # Jailbreaks
-+  #
-+  blaze-svg = doJailbreak super.blaze-svg; # base <4.19
-   commutative-semigroups = doJailbreak super.commutative-semigroups; # base < 4.19
-+  diagrams-lib = doJailbreak super.diagrams-lib; # base <4.19, text <2.1
-+  diagrams-postscript = doJailbreak super.diagrams-postscript;  # base <4.19, bytestring <0.12
-+  diagrams-svg = doJailbreak super.diagrams-svg;  # base <4.19, text <2.1
-   ghc-trace-events = doJailbreak super.ghc-trace-events; # text < 2.1, bytestring < 0.12, base < 4.19
-   primitive-unlifted = doJailbreak super.primitive-unlifted; # bytestring < 0.12
-+  statestack = doJailbreak super.statestack; # base < 4.19
-   newtype-generics = doJailbreak super.newtype-generics; # base < 4.19
-   hw-prim = doJailbreak super.hw-prim; # doctest < 0.22, ghc-prim < 0.11, hedgehog < 1.4
-   hw-fingertree = doJailbreak super.hw-fingertree; # deepseq <1.5, doctest < 0.22, hedgehog < 1.4
-+  svg-builder = doJailbreak super.svg-builder; # base <4.19, bytestring <0.12, text <2.1
-   # Too strict bound on base, believe it or not.
-   # https://github.com/judah/terminfo/pull/55#issuecomment-1876894232
-   terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
+Probably best to commit the patch rather than fetchpatch-ing, because it might not stick around if they rebase merge and I delete the branch.
+
+(Other patch file also needs to be removed now, btw.)

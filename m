@@ -1,15 +1,15 @@
 From: "danielrolls" <danielrolls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] Merge pull request #279417 from hercules-ci/haskellPackages-openapi3
-Date: Sun, 04 Feb 2024 15:03:23 +0000
-Message-ID: <286305.patch.38178bbed765@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Merge pull request #281500 from turboMaCk/fix-elm-stackage-22-4
+Date: Sun, 04 Feb 2024 15:03:24 +0000
+Message-ID: <286305.patch.8639d573407a@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/38178bbed765c3a3127633440e50a4caf53033bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/8639d573407a576c40c504769c5d6b3ac6f8665b
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 38178bbed765c3a3127633440e50a4caf53033bd is a merge and has no patch of its own.]
+[nixlore: commit 8639d573407a576c40c504769c5d6b3ac6f8665b is a merge and has no patch of its own.]

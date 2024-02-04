@@ -1,49 +1,43 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] haskellPackages.irc-{conduit,client}: use crypton-connection
-Date: Sun, 04 Feb 2024 15:03:06 +0000
-Message-ID: <286305.patch.224a341c21bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] haskellPackages.tcod-haskell: mark as only supported on linux
+Date: Sun, 04 Feb 2024 15:03:07 +0000
+Message-ID: <286305.patch.fa2376a0b903@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/224a341c21bf3cbb628c9bc13e40f11523161851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/fa2376a0b903227770320f0edf1313e3fc4e878f
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix  | 20 +++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0f9aa9e929b8..1d5284e4ff31 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2495,8 +2495,24 @@ self: super: {
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 2754c3a3119e..452bf58f3736 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -770,6 +770,7 @@ supported-platforms:
+   swisstable:                                   [ platforms.x86_64 ] # Needs AVX2
+   systemd-api:                                  [ platforms.linux ]
+   tasty-papi:                                   [ platforms.linux ] # limited by pkgs.papi
++  tcod-haskell:                                 [ platforms.linux ] # limited by pkgs.libtcod
+   udev:                                         [ platforms.linux ]
+   vty-windows:                                  [ platforms.windows ] # depends on Win32
+   Win32-console:                                [ platforms.windows ]
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index dceba355c09d..35bcee4b5881 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -293932,6 +293932,7 @@ self: {
+        libraryPkgconfigDepends = [ libtcod ];
+        description = "Bindings to libtcod roguelike engine";
+        license = lib.licenses.bsd3;
++       platforms = lib.platforms.linux;
+      }) {inherit (pkgs) libtcod;};
  
-   # Too strict bounds on text and tls
-   # https://github.com/barrucadu/irc-conduit/issues/54
--  irc-conduit = doJailbreak super.irc-conduit;
--  irc-client = doJailbreak super.irc-client;
-+  # Use crypton-connection instead of connection
-+  # https://github.com/barrucadu/irc-conduit/pull/60 https://github.com/barrucadu/irc-client/pull/101
-+  irc-conduit = appendPatch (pkgs.fetchpatch {
-+    url = "https://github.com/barrucadu/irc-conduit/pull/60/commits/58f6b5ee0c23a0615e43292dbbacf40636dcd7a6.patch";
-+    hash = "sha256-d08tb9iL07mBWdlZ7PCfTLVFJLgcxeGVPzJ+jOej8io=";
-+  }) (doJailbreak (super.irc-conduit.override {
-+    connection = self.crypton-connection;
-+    x509-validation = self.crypton-x509-validation;
-+  }));
-+  irc-client = appendPatch (pkgs.fetchpatch {
-+    url = "https://github.com/barrucadu/irc-client/pull/101/commits/0440b7e2ce943d960234c50957a55025771f567a.patch";
-+    hash = "sha256-iZyZMrodgViXFCMH9y2wIJZRnjd6WhkqInAdykqTdkY=";
-+  }) (doJailbreak (super.irc-client.override {
-+    connection = self.crypton-connection;
-+    x509 = self.crypton-x509;
-+    x509-store = self.crypton-x509-store;
-+    x509-validation = self.crypton-x509-validation;
-+  }));
- 
-   # 2022-02-25: Unmaintained and to strict upper bounds
-   paths = doJailbreak super.paths;
+   "tconfig" = callPackage

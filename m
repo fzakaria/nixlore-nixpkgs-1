@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exodus: 23.12.21 -> 24.1.15
-Date: Sun, 04 Feb 2024 21:38:27 +0000
-Message-ID: <281691.merged.1707082707@nixpkgs.nixlore.dev>
-In-Reply-To: <281691@nixpkgs.nixlore.dev>
-References: <281691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circom: 2.1.6 -> 2.1.8
+Date: Sun, 04 Feb 2024 21:39:14 +0000
+Message-ID: <281690.merged.1707082754@nixpkgs.nixlore.dev>
+In-Reply-To: <281690@nixpkgs.nixlore.dev>
+References: <281690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281690
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b079d38e4b800a8f54078274c25cee51cf50bae.
+Merged into master as 4cf45689d470c5dbf83f9b00f25dd670237efe0d.

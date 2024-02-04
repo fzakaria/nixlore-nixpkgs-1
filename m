@@ -1,39 +1,41 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] kubernetes-helm: 3.15.0 -> 3.15.1
-Date: Sun, 04 Feb 2024 12:21:09 +0000
-Message-ID: <286267.patch.c7dc08dbe108@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] normcap: 0.5.7 -> 0.5.8
+Date: Sun, 04 Feb 2024 12:21:10 +0000
+Message-ID: <286267.patch.fa685b27e77d@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/c7dc08dbe10866af172bbf86c52e72c26f1f8787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/fa685b27e77dc2ebcc7f1a610859957d45dea8ec
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/helm/helm/compare/v3.15.0...v3.15.1
+Diff: https://github.com/dynobo/normcap/compare/refs/tags/v0.5.7...v0.5.8
 ---
- pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ pkgs/by-name/no/normcap/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 18e91c340b34..f005f317debc 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/no/normcap/package.nix b/pkgs/by-name/no/normcap/package.nix
+index 98fb6f27e117..a7c349a7a356 100644
+--- a/pkgs/by-name/no/normcap/package.nix
++++ b/pkgs/by-name/no/normcap/package.nix
+@@ -25,7 +25,7 @@ in
  
- buildGoModule rec {
-   pname = "kubernetes-helm";
--  version = "3.15.0";
-+  version = "3.15.1";
+ ps.buildPythonApplication rec {
+   pname = "normcap";
+-  version = "0.5.7";
++  version = "0.5.8";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "helm";
-     repo = "helm";
-     rev = "v${version}";
--    sha256 = "sha256-0YBpxXM/+mU0y1lf/h3xFbF5nfbjk6D9qT10IMR9XUY=";
-+    sha256 = "sha256-DTHohUkL4ophYeXSZ/acle6Ruum9IIHxnu7gvPOOaYY=";
+   disabled = ps.pythonOlder "3.9";
+@@ -34,7 +34,7 @@ ps.buildPythonApplication rec {
+     owner = "dynobo";
+     repo = "normcap";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-JeecX7rxM3T2WqGFwANI5+HQFWCLLA8ESHy8mEKYUmc=";
++    hash = "sha256-iMlW8oEt4OSipJaQ2XzBZeBVqiZP/C1sM0f5LYjv7/A=";
    };
-   vendorHash = "sha256-VPahAeeRz3fk1475dlCofiLVAKXMhpvspENmQmlPyPM=";
  
+   postPatch = ''

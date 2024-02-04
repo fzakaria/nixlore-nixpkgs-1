@@ -1,106 +1,51 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_squeeze: init at 1.5.2
-Date: Sun, 04 Feb 2024 21:52:15 +0000
-Message-ID: <286377.patch.14e1409469ab@nixpkgs.nixlore.dev>
-In-Reply-To: <286377@nixpkgs.nixlore.dev>
-References: <286377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.xiaomi-ble: 0.24.1 -> 0.25.2
+Date: Sun, 04 Feb 2024 21:56:00 +0000
+Message-ID: <286378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286377/commits/14e1409469ab86fb0921ea80cb9adddb5e9367b7
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286378
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../servers/sql/postgresql/ext/pg_squeeze.nix | 67 +++++++++++++++++++
- pkgs/servers/sql/postgresql/packages.nix      |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
+Diff: https://github.com/Bluetooth-Devices/xiaomi-ble/compare/refs/tags/v0.24.1...v0.25.2
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix b/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
-new file mode 100644
-index 000000000000..84395acf7cf3
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_squeeze.nix
-@@ -0,0 +1,67 @@
-+{ lib, stdenv, fetchFromGitHub, postgresql, postgresqlTestHook }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "pg_squeeze";
-+  version = "1.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "cybertec-postgresql";
-+    repo = "pg_squeeze";
-+    rev = finalAttrs.version;
-+    hash = "sha256-Sa5mVaUhuRHUjbcORVXe+3uwI1RxfsL6zaZixtU0BcU=";
-+  };
-+
-+  buildInputs = [
-+    postgresql
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -t $out/lib pg_squeeze${postgresql.dlSuffix}
-+    install -D -t $out/share/postgresql/extension pg_squeeze-*.sql
-+    install -D -t $out/share/postgresql/extension pg_squeeze.control
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests.extension = stdenv.mkDerivation {
-+    name = "pg_squeeze-test";
-+    dontUnpack = true;
-+    doCheck = true;
-+    nativeCheckInputs = [ postgresqlTestHook (postgresql.withPackages (_: [ finalAttrs.finalPackage ])) ];
-+    failureHook = "postgresqlStop";
-+    postgresqlTestUserOptions = "LOGIN SUPERUSER";
-+    postgresqlExtraSettings = ''
-+      wal_level = logical
-+      shared_preload_libraries = 'pg_squeeze'
-+    '';
-+    passAsFile = [ "sql" ];
-+    sql = ''
-+      CREATE EXTENSION pg_squeeze;
-+
-+      SELECT squeeze.start_worker();
-+
-+      CREATE TABLE a(i int PRIMARY KEY, j int);
-+      INSERT INTO a(i, j) SELECT x, x FROM generate_series(1, 20) AS g(x);
-+      INSERT INTO squeeze.tables (tabschema, tabname, schedule)
-+      VALUES ('public', 'a', ('{30}', '{22}', NULL, NULL, '{3, 5}'));
-+      SELECT squeeze.squeeze_table('public', 'a', NULL, NULL, NULL);
-+    '';
-+    checkPhase = ''
-+      runHook preCheck
-+      psql -a -v ON_ERROR_STOP=1 -f $sqlPath
-+      runHook postCheck
-+    '';
-+    installPhase = "touch $out";
-+  };
-+
-+  meta = with lib; {
-+    description = "A PostgreSQL extension for automatic bloat cleanup";
-+    homepage = "https://github.com/cybertec-postgresql/pg_squeeze";
-+    changelog = "https://github.com/cybertec-postgresql/pg_squeeze/blob/${finalAttrs.src.rev}/NEWS";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.marsam ];
-+    platforms = postgresql.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/servers/sql/postgresql/packages.nix b/pkgs/servers/sql/postgresql/packages.nix
-index 0e1677a09af4..8c0cf2194c7f 100644
---- a/pkgs/servers/sql/postgresql/packages.nix
-+++ b/pkgs/servers/sql/postgresql/packages.nix
-@@ -85,6 +85,8 @@ self: super: {
- 
-     pg_safeupdate = super.callPackage ./ext/pg_safeupdate.nix { };
- 
-+    pg_squeeze = super.callPackage ./ext/pg_squeeze.nix { };
-+
-     pg_uuidv7 = super.callPackage ./ext/pg_uuidv7.nix { };
- 
-     promscale_extension = super.callPackage ./ext/promscale_extension.nix { };
+Changelog: https://github.com/Bluetooth-Devices/xiaomi-ble/releases/tag/v0.25.2
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286378
+base-commit: b41d8168eef846a4a60f5fd0649ea026bc95732f

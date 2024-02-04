@@ -1,30 +1,25 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/libvirt: changing process priority for oom killer
-Date: Sun, 04 Feb 2024 17:00:24 +0000
-Message-ID: <286324.patch.9ad115e5f30b@nixpkgs.nixlore.dev>
-In-Reply-To: <286324@nixpkgs.nixlore.dev>
-References: <286324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Sun, 04 Feb 2024 17:02:59 +0000
+Message-ID: <286172.c1925835778@nixpkgs.nixlore.dev>
+In-Reply-To: <286172@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286324/commits/9ad115e5f30b0c57487b008bb4bbc7e41ffa0d91
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1925835778
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/libvirtd.nix | 1 +
- 1 file changed, 1 insertion(+)
+> I initially had the mode as nullOr str, but os.chmod complained about that. So that's when I made it nullOr int. Not sure how to represent file permissions properly in NixOS modules.
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 217242a8fbd2..b8f952d3ba0e 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -466,6 +466,7 @@ in
-         Type = "notify";
-         KillMode = "process"; # when stopping, leave the VMs alone
-         Restart = "no";
-+        OOMScoreAdjust = "-999";
-       };
-       restartIfChanged = false;
-     };
+Because it had quotes in the final config and was thus interpreted as a string? Would kinda suck though if that got propagated all the way down to the chmod call.
+
+How about `types.coercedTo` or something like this instead? Apparently YAML also accepts `0X` as base8, perhaps we can make use of that somehow.
+
+>  Apparently, Synapse interprets the mode as octal even if it's a (decimal) integer, so we would need to serialize this as mode: 0o660 or something similar in the generated yaml file.
+
+I don't really understand where this happens though, I skimmed a bit through the code of synapse and twisted and to me it seems that no more conversion hacks are done, so apparently a correct representation is assumed.
+
+Anyways, I think it's wrong that we even have to care and I think it's a bad idea to use a base10 integer when we need a base8 one. I think that a string with coercion (and a very strict regex check) is a better option here.

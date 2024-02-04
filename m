@@ -1,13 +1,13 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Sun, 04 Feb 2024 18:35:13 +0000
-Message-ID: <276866.rc1477418862@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 19:10:34 +0000
+Message-ID: <276866.rc1477423598@nixpkgs.nixlore.dev>
 In-Reply-To: <276866.rc1476843134@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev> <276866.rc1476843134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1477418862
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1477423598
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ''command="${bupstash} serve ${
 > +            builtins.toString (builtins.map (a: "--allow-${a}") allowed)
 
-Right, a call to `concatMapStringSep` is what is needed
+concatMapString**s**Sep

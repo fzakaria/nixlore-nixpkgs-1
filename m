@@ -1,53 +1,111 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tgpt: 2.0.4 -> 2.7.1, set `passthru.updateScript`, move to `by-name`
-Date: Sun, 04 Feb 2024 08:08:21 +0000
-Message-ID: <286236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tgpt: move to `pkgs/by-name`
+Date: Sun, 04 Feb 2024 08:08:22 +0000
+Message-ID: <286236.patch.5770fc7007fd@nixpkgs.nixlore.dev>
+In-Reply-To: <286236@nixpkgs.nixlore.dev>
+References: <286236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286236/commits/5770fc7007fd7cf4604de417203a78cb28d72e72
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #285916.
-
-- tgpt: move to `pkgs/by-name`
-- tgpt: set `passthru.updateScript`
-- tgpt: 2.0.4 -> 2.7.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tg/tgpt/package.nix | 32 ++++++++++++++++++++++++++++++++
+ pkgs/tools/misc/tgpt/default.nix | 32 --------------------------------
+ pkgs/top-level/all-packages.nix  |  2 --
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ create mode 100644 pkgs/by-name/tg/tgpt/package.nix
+ delete mode 100644 pkgs/tools/misc/tgpt/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286236
-base-commit: 9afb0cc001b356186aa5ee81e8fb180617a723aa
+diff --git a/pkgs/by-name/tg/tgpt/package.nix b/pkgs/by-name/tg/tgpt/package.nix
+new file mode 100644
+index 000000000000..cf100e5d33fd
+--- /dev/null
++++ b/pkgs/by-name/tg/tgpt/package.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "tgpt";
++  version = "2.0.4";
++
++  src = fetchFromGitHub {
++    owner = "aandrew-me";
++    repo = "tgpt";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-+5hNcemVVuCX1FCL6U9SoJ/Jsef9exQXQFCdPj8qhCk=";
++  };
++
++  vendorHash = "sha256-HXpSoihk0s218DVCHe9VCGLBggWY8I25sw2qSaiUz4I=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    description = "ChatGPT in terminal without needing API keys";
++    homepage = "https://github.com/aandrew-me/tgpt";
++    changelog = "https://github.com/aandrew-me/tgpt/releases/tag/v${version}";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "tgpt";
++  };
++}
+diff --git a/pkgs/tools/misc/tgpt/default.nix b/pkgs/tools/misc/tgpt/default.nix
+deleted file mode 100644
+index cf100e5d33fd..000000000000
+--- a/pkgs/tools/misc/tgpt/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
+-}:
+-
+-buildGoModule rec {
+-  pname = "tgpt";
+-  version = "2.0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "aandrew-me";
+-    repo = "tgpt";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-+5hNcemVVuCX1FCL6U9SoJ/Jsef9exQXQFCdPj8qhCk=";
+-  };
+-
+-  vendorHash = "sha256-HXpSoihk0s218DVCHe9VCGLBggWY8I25sw2qSaiUz4I=";
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  meta = with lib; {
+-    description = "ChatGPT in terminal without needing API keys";
+-    homepage = "https://github.com/aandrew-me/tgpt";
+-    changelog = "https://github.com/aandrew-me/tgpt/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ fab ];
+-    mainProgram = "tgpt";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03769b97d6c5..564c35a7da40 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27980,8 +27980,6 @@ with pkgs;
+ 
+   smemstat = callPackage ../os-specific/linux/smemstat { };
+ 
+-  tgpt = callPackage ../tools/misc/tgpt { };
+-
+   tgt = callPackage ../tools/networking/tgt { };
+ 
+   lkl = callPackage ../applications/virtualization/lkl { };

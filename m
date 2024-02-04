@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corectrl: 1.3.8 -> 1.3.9
-Date: Sun, 04 Feb 2024 21:07:21 +0000
-Message-ID: <283223.merged.1707080841@nixpkgs.nixlore.dev>
-In-Reply-To: <283223@nixpkgs.nixlore.dev>
-References: <283223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atlauncher: refactor
+Date: Sun, 04 Feb 2024 21:07:41 +0000
+Message-ID: <283227.merged.1707080861@nixpkgs.nixlore.dev>
+In-Reply-To: <283227@nixpkgs.nixlore.dev>
+References: <283227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283223
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283227
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcdece4151e760d9c99d5b02bbd2e0f84b734775.
+Merged into master as 016bdf3d1a39f6449af61b11b8e63ba7c6a75951.

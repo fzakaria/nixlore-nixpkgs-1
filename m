@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.argilla: 1.22.0 -> 1.23.0
-Date: Sun, 04 Feb 2024 17:29:56 +0000
-Message-ID: <286327.patch.5bc1e4c1c81b@nixpkgs.nixlore.dev>
-In-Reply-To: <286327@nixpkgs.nixlore.dev>
-References: <286327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-export: 1.7.1 -> 1.8.0
+Date: Sun, 04 Feb 2024 17:30:51 +0000
+Message-ID: <286062.r1861516992@nixpkgs.nixlore.dev>
+In-Reply-To: <286062@nixpkgs.nixlore.dev>
+References: <286062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286327/commits/5bc1e4c1c81b0545a22aa3cfd84337a4123a2601
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286062#pullrequestreview-1861516992
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/argilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/argilla/default.nix b/pkgs/development/python-modules/argilla/default.nix
-index 9450b6af44ae..884502a83683 100644
---- a/pkgs/development/python-modules/argilla/default.nix
-+++ b/pkgs/development/python-modules/argilla/default.nix
-@@ -65,7 +65,7 @@
- }:
- let
-   pname = "argilla";
--  version = "1.22.0";
-+  version = "1.23.0";
-   optional-dependencies = {
-     server = [
-       fastapi
-@@ -126,7 +126,7 @@ buildPythonPackage {
-     owner = "argilla-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-aPq/ZPewQId5OZq5v+TgvWWBS03QDftYLEwhzNLzrFQ=";
-+    hash = "sha256-+Yamol0o2dgQoXbi8RKLn3YOZ2mcTFikPkHZDd3Nnqo=";
-   };
- 
-   pythonRelaxDeps = [
+LGTM
+
+Reviewed-by: picnoir <picnoir@users.noreply.github.com>

@@ -1,26 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
-Date: Sun, 04 Feb 2024 20:54:21 +0000
-Message-ID: <285801.c1925911226@nixpkgs.nixlore.dev>
-In-Reply-To: <285801@nixpkgs.nixlore.dev>
-References: <285801@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 20:58:37 +0000
+Message-ID: <285801.rc1477437261@nixpkgs.nixlore.dev>
+In-Reply-To: <285801.patch.8c288360747b@nixpkgs.nixlore.dev>
+References: <285801@nixpkgs.nixlore.dev> <285801.patch.8c288360747b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#issuecomment-1925911226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#discussion_r1477437261
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we should not install `cli` binary:
-```
-$ results/gittuf/bin/cli -h
-Generate help docs
+> diff --git a/pkgs/by-name/gi/gittuf/package.nix b/pkgs/by-name/gi/gittuf/package.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-lECvgagcqBS+BVD296e6WjjSCA3vI0nfLzpLTi/7N0I=";
+> +  };
+> +
+> +  vendorHash = "sha256-UKhXbZXKNtMnQe7sHBOmzzXGBHuDTYeZGKnteZirskA=";
+> +
+> +  doCheck = false;
+> +
 
-Usage:
-  gendoc [flags]
-
-Flags:
-  -d, --dir string   Path to directory in which to generate docs (default ".")
-  -h, --help         help for gendoc
+```suggestion
+  ldflags = [ "-X github.com/gittuf/gittuf/internal/version.gitVersion=${version}" ];
 ```

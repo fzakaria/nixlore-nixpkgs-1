@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.aiooss2: 0.2.8 -> 0.2.9
-Date: Sun, 04 Feb 2024 14:55:54 +0000
-Message-ID: <286222.merged.1707058554@nixpkgs.nixlore.dev>
-In-Reply-To: <286222@nixpkgs.nixlore.dev>
-References: <286222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluetuith: 0.2.0 -> 0.2.1
+Date: Sun, 04 Feb 2024 14:56:12 +0000
+Message-ID: <286221.merged.1707058572@nixpkgs.nixlore.dev>
+In-Reply-To: <286221@nixpkgs.nixlore.dev>
+References: <286221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286221
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a91acbaaebe4ece1c4ea255434e112896afa86a7.
+Merged into master as 802d1e60d814f1d0362f61bbdb55a8bbfd46e69e.

@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] patch2pr: 0.24.0 -> 0.25.0
-Date: Sun, 04 Feb 2024 12:21:24 +0000
-Message-ID: <286267.patch.550060f75ad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] sherlock: 0-unstable-2024-05-15 -> 0-unstable-2024-05-22
+Date: Sun, 04 Feb 2024 12:21:25 +0000
+Message-ID: <286267.patch.0fcdadf73a2a@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/550060f75ad4e42aab4b91085b01df8c6263247e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/0fcdadf73a2acdc4ebc3b49a0470878a4871e93d
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/patch2pr/package.nix | 6 +++---
+ pkgs/tools/security/sherlock/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pa/patch2pr/package.nix b/pkgs/by-name/pa/patch2pr/package.nix
-index 488d2f858377..0795adf94f5f 100644
---- a/pkgs/by-name/pa/patch2pr/package.nix
-+++ b/pkgs/by-name/pa/patch2pr/package.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/tools/security/sherlock/default.nix b/pkgs/tools/security/sherlock/default.nix
+index 2a475e13d3d5..17cb861024dc 100644
+--- a/pkgs/tools/security/sherlock/default.nix
++++ b/pkgs/tools/security/sherlock/default.nix
+@@ -7,14 +7,14 @@
  
- buildGoModule rec {
-   pname = "patch2pr";
--  version = "0.24.0";
-+  version = "0.25.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "sherlock";
+-  version = "0-unstable-2024-05-15";
++  version = "0-unstable-2024-05-22";
+   format = "other";
  
    src = fetchFromGitHub {
-     owner = "bluekeyes";
-     repo = "patch2pr";
-     rev = "v${version}";
--    hash = "sha256-ot/PECNRuhJUYX1woektKC6VEV+rLKiSnCVCLIRhSUo=";
-+    hash = "sha256-mS7Yz1RPeA/pms3gGQ1oEjtzH9miIOWlf6YrrIoJk94=";
+     owner = "sherlock-project";
+     repo = "sherlock";
+-    rev = "0ecb496ae91bc36476e3e6800aa3928c5dcd82f8";
+-    hash = "sha256-CikQaQsiwKz0yEk3rA6hi570LIobEaxxgQ5I/B6OxWk=";
++    rev = "ab5fcbb90f592ea97239ceab5e8ca3a8d3f7f08b";
++    hash = "sha256-F793Co7CdpNrMFM7SHy/hrmzPKo5hiSHF3BqGtjmJbc=";
    };
  
--  vendorHash = "sha256-K2qYfS0A1gOo2n3pBy00oLbd1/q/p5N8RoId+OP1Jmw=";
-+  vendorHash = "sha256-XJC4rJI+adqiyFfiuyTbrAoWDiTThz7vjDZQrchDEiA=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+   nativeBuildInputs = [ makeWrapper ];

@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] act: 0.2.58 -> 0.2.59
-Date: Sun, 04 Feb 2024 04:44:26 +0000
-Message-ID: <286212.patch.c1e514be5f49@nixpkgs.nixlore.dev>
-In-Reply-To: <286212@nixpkgs.nixlore.dev>
-References: <286212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_devpi-server:_add_py_as_runtime_dep,_post-insta?= =?utf-8?q?l_test_to_ensure_execu=E2=80=A6?=
+Date: Sun, 04 Feb 2024 04:46:57 +0000
+Message-ID: <286205.rc1477177544@nixpkgs.nixlore.dev>
+In-Reply-To: <286205.rc1477174123@nixpkgs.nixlore.dev>
+References: <286205@nixpkgs.nixlore.dev> <286205.rc1477174123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286212/commits/c1e514be5f49575c4d08dffac939e3342347e1ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286205#discussion_r1477177544
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/act/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+> @@ -103,6 +104,10 @@ buildPythonApplication rec {
+>      "devpi_server"
+>    ];
+>  
+> +  postInstall = ''
 
-diff --git a/pkgs/development/tools/misc/act/default.nix b/pkgs/development/tools/misc/act/default.nix
-index e9f6d070b6f6..c620ca1649f0 100644
---- a/pkgs/development/tools/misc/act/default.nix
-+++ b/pkgs/development/tools/misc/act/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "act";
--  version = "0.2.58";
-+  version = "0.2.59";
- 
-   src = fetchFromGitHub {
-     owner = "nektos";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-JvkJYjgBdbd3ffgOTMeE6Pe94Ctk19nOd2b2HfckPTU=";
-+    hash = "sha256-Y8g+eVZ0c0YPVL8E/JAqD6EheQX6sBHpw1tT88BkbtI=";
-   };
- 
-   vendorHash = "sha256-0Sjj9+YJcIkigvJOXxtDVcUylZmVY/Xv/IYpEBN46Is=";
+thanks for the hint. i've updated the PR
+are passthru tests always run for example when the version is bumped or will this be a manual step (e.g. running `nix-build -A devpi-server.tests` before)

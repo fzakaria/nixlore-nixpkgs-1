@@ -1,15 +1,15 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
-Date: Sun, 04 Feb 2024 19:18:58 +0000
-Message-ID: <279638.c1925887254@nixpkgs.nixlore.dev>
-In-Reply-To: <279638@nixpkgs.nixlore.dev>
-References: <279638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neo4j: 5.9.0 -> 5.16.0
+Date: Sun, 04 Feb 2024 23:22:59 +0000
+Message-ID: <279913.c1925969183@nixpkgs.nixlore.dev>
+In-Reply-To: <279913@nixpkgs.nixlore.dev>
+References: <279913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638#issuecomment-1925887254
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279913#issuecomment-1925969183
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked and #282143 plus the superseding #285869 still contain version 14. The author notes on the [extension page](https://extensions.gnome.org/extension/4174/systemd-manager/) that they will no longer be publishing to that site, and indeed the latest version available for download there is still 14. So the metadata for that extension may need to be manually overridden in nixpkgs since it is not going to get the latest from extensions.gnome.org via the automated update process.
+@ofborg build neo4j neo4j.passthru.tests

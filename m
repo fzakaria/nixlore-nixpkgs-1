@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fstamour" <fstamour@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-lib: 1.2.9 -> 1.2.11
-Date: Sat, 03 Feb 2024 07:33:29 +0000
-Message-ID: <276663.merged.1706945609@nixpkgs.nixlore.dev>
-In-Reply-To: <276663@nixpkgs.nixlore.dev>
-References: <276663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linenoise: 1.0.10 -> 1.0-34-g93b2db9
+Date: Sun, 04 Feb 2024 02:01:57 +0000
+Message-ID: <276618.r1861242754@nixpkgs.nixlore.dev>
+In-Reply-To: <276618@nixpkgs.nixlore.dev>
+References: <276618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276663
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276618#pullrequestreview-1861242754
+X-GitHub-Login: fstamour
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cc0084d4e1edc8d06ec4a562ab4f7e5894a02bfb.
+Approved.
+
+Reviewed-by: fstamour <fstamour@users.noreply.github.com>

@@ -1,48 +1,73 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus.karl@eso.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] indi-full: update hash to match version, indilib: add package test
-Date: Sun, 04 Feb 2024 14:21:05 +0000
-Message-ID: <286293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] indilib: add passthu test
+Date: Sun, 04 Feb 2024 14:21:06 +0000
+Message-ID: <286293.patch.d5d09e6679c7@nixpkgs.nixlore.dev>
+In-Reply-To: <286293@nixpkgs.nixlore.dev>
+References: <286293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286293/commits/d5d09e6679c756812b5ea7e2065153a6ee5b4529
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-PR #285436 broke ([hydra](https://hydra.nixos.org/build/248390314)) indi-full, as it did not update the hash for the sources (indi-full version is inherited from indilib). Fixed the hash and added passthru.tests to indilib to test compilation of indi-full.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/astronomy/indilib/default.nix       | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286293
-base-commit: 024d000e9f572d28e004115c21cb19a7e3e40c58
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+index c38842f128c7..f0d25defe122 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+@@ -15,16 +15,17 @@
+ , gsl
+ , fftw
+ , gtest
++, indi-full
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "indilib";
+   version = "2.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-3MeF2G/rr//c7cgGzqDzmqoNKvR+7Kkbid1g8znKPkg=";
+   };
+ 
+@@ -48,7 +49,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = [
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DUDEVRULES_INSTALL_DIR=lib/udev/rules.d"
+-  ] ++ lib.optional doCheck [
++  ] ++ lib.optional finalAttrs.finalPackage.doCheck [
+     "-DINDI_BUILD_UNITTESTS=ON"
+     "-DINDI_BUILD_INTEGTESTS=ON"
+   ];
+@@ -68,13 +69,19 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.tests = {
++    # make sure 3rd party drivers compile with this indilib
++    indi-full = indi-full.override {
++      indilib = finalAttrs.finalPackage;
++    };
++  };
+ 
+   meta = with lib; {
+     homepage = "https://www.indilib.org/";
+     description = "Implementation of the INDI protocol for POSIX operating systems";
+-    changelog = "https://github.com/indilib/indi/releases/tag/v${version}";
++    changelog = "https://github.com/indilib/indi/releases/tag/v${finalAttrs.version}";
+     license = licenses.lgpl2Plus;
+     maintainers = with maintainers; [ hjones2199 sheepforce ];
+     platforms = platforms.unix;
+   };
+-}
++})

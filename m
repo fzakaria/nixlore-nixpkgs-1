@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanshi: 1.5.0 -> 1.5.1
-Date: Sun, 04 Feb 2024 23:09:52 +0000
-Message-ID: <285986.merged.1707088192@nixpkgs.nixlore.dev>
-In-Reply-To: <285986@nixpkgs.nixlore.dev>
-References: <285986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
+Date: Sun, 04 Feb 2024 23:11:17 +0000
+Message-ID: <285801.r1861598629@nixpkgs.nixlore.dev>
+In-Reply-To: <285801@nixpkgs.nixlore.dev>
+References: <285801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285986
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#pullrequestreview-1861598629
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5755e1c99f174df94348577978a5da78f4ed71a9.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

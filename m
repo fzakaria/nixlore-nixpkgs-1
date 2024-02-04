@@ -1,70 +1,40 @@
 From: "sefidel" <contact@sefidel.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] crystal: 1.9 -> 1.11
-Date: Sun, 04 Feb 2024 12:34:40 +0000
-Message-ID: <286273.patch.be06776eaf33@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] crystalline: 0.10.0 -> 0.12.1
+Date: Sun, 04 Feb 2024 12:34:41 +0000
+Message-ID: <286273.patch.bc0f50a3aeed@nixpkgs.nixlore.dev>
 In-Reply-To: <286273@nixpkgs.nixlore.dev>
 References: <286273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273/commits/be06776eaf33ff147a727cc3a149da9cf443abc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273/commits/bc0f50a3aeedeb6822fad1e41b25201a6cdbeb96
 X-GitHub-Login: sefidel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/crystal-lang/crystal/compare/1.9.2...1.11.2
-Changelog: https://github.com/crystal-lang/crystal/blob/master/CHANGELOG.md#1112-2024-01-18
 ---
- .../manual/release-notes/rl-2405.section.md   |  3 +++
- .../development/compilers/crystal/default.nix | 19 ++++++++++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ .../tools/language-servers/crystalline/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 06c3e1949b70..3ee7326cd200 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -228,6 +228,9 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
-   - The `erlang_node_short_name`, `erlang_node_name`, `port` and `options` configuration parameters are gone, and have been replaced with an `environment` parameter.
-     Use the appropriate [environment variables](https://hexdocs.pm/livebook/readme.html#environment-variables) inside `environment` to configure the service instead.
+diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
+index 67ecfdcb7fb8..65f74180d71f 100644
+--- a/pkgs/development/tools/language-servers/crystalline/default.nix
++++ b/pkgs/development/tools/language-servers/crystalline/default.nix
+@@ -7,7 +7,7 @@
+ }:
  
-+- The `crystal` package has been updated to 1.11.x, which has some breaking changes.
-+  Refer to crystal's changelog for more information. ([v1.10](https://github.com/crystal-lang/crystal/blob/master/CHANGELOG.md#1100-2023-10-09), [v1.11](https://github.com/crystal-lang/crystal/blob/master/CHANGELOG.md#1110-2024-01-08))
-+
- ## Other Notable Changes {#sec-release-24.05-notable-changes}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index c9ffed829b2d..26880fd5c121 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -267,6 +267,16 @@ rec {
-     };
+ let
+-  version = "0.10.0";
++  version = "0.12.1";
+ in
+ crystal.buildCrystalPackage {
+   pname = "crystalline";
+@@ -17,7 +17,7 @@ crystal.buildCrystalPackage {
+     owner = "elbywan";
+     repo = "crystalline";
+     rev = "v${version}";
+-    hash = "sha256-g4k/vP7yYbTAy2bTAfr6HQhkskWfI6Zv2lxP+AZf6yw=";
++    hash = "sha256-b/j1V5JlT+rjWYAA8nrE0PWHrzQq4rUZxZlADMmtpBk=";
    };
  
-+  binaryCrystal_1_10 = genericBinary {
-+    version = "1.10.1";
-+    sha256s = {
-+      x86_64-linux = "sha256-F0LjdV02U9G6B8ApHxClF/o5KvhxMNukSX7Z2CwSNIs=";
-+      aarch64-darwin = "sha256-5kkObQl0VIO6zqQ8TYl0JzYyUmwfmPE9targpfwseSQ=";
-+      x86_64-darwin = "sha256-5kkObQl0VIO6zqQ8TYl0JzYyUmwfmPE9targpfwseSQ=";
-+      aarch64-linux = "sha256-AzFz+nrU/HJmCL1hbCKXf5ej/uypqV1GJPVLQ4J3778=";
-+    };
-+  };
-+
-   crystal_1_2 = generic {
-     version = "1.2.2";
-     sha256 = "sha256-nyOXhsutVBRdtJlJHe2dALl//BUXD1JeeQPgHU4SwiU=";
-@@ -296,5 +306,12 @@ rec {
-     llvmPackages = llvmPackages_15;
-   };
- 
--  crystal = crystal_1_9;
-+  crystal_1_11 = generic {
-+    version = "1.11.2";
-+    sha256 = "sha256-BBEDWqFtmFUNj0kuGBzv71YHO3KjxV4d2ySTCD4HhLc=";
-+    binary = binaryCrystal_1_10;
-+    llvmPackages = llvmPackages_15;
-+  };
-+
-+  crystal = crystal_1_11;
- }
+   format = "crystal";

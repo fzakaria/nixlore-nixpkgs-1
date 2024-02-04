@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.12.4_=E2=86=92_2.12.5?=
-Date: Sun, 04 Feb 2024 14:57:26 +0000
-Message-ID: <286300.c1925784471@nixpkgs.nixlore.dev>
-In-Reply-To: <286300@nixpkgs.nixlore.dev>
-References: <286300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.zigpy-deconz: 0.22.4 -> 0.23.0
+Date: Sun, 04 Feb 2024 14:57:58 +0000
+Message-ID: <286213.merged.1707058678@nixpkgs.nixlore.dev>
+In-Reply-To: <286213@nixpkgs.nixlore.dev>
+References: <286213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286300#issuecomment-1925784471
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286213
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch has been [backported](https://github.com/NixOS/nixpkgs/pull/286300) and is part of [2.11.7](https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.11.5...v2.11.7). We should update stable to that.
+Merged into master as fe376a0a6a6b0bf8fde561e9c8fab153efc50a2f.

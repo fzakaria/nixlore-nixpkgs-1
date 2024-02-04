@@ -1,8 +1,8 @@
 From: "hmajid2301" <hmajid2301@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vimPlugins.animations-nvim: init at 2022-09-18
-Date: Sun, 04 Feb 2024 17:20:58 +0000
-Message-ID: <283872.closed.1707067258@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 17:58:28 +0000
+Message-ID: <283872.reopened.1707069508@nixpkgs.nixlore.dev>
 In-Reply-To: <283872@nixpkgs.nixlore.dev>
 References: <283872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

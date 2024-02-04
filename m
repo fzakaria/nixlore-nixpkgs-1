@@ -1,15 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Perlless Activation
-Date: Sun, 04 Feb 2024 13:30:01 +0000
-Message-ID: <270727.c1925750567@nixpkgs.nixlore.dev>
-In-Reply-To: <270727@nixpkgs.nixlore.dev>
-References: <270727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
+Date: Sun, 04 Feb 2024 16:16:23 +0000
+Message-ID: <270691.c1925810074@nixpkgs.nixlore.dev>
+In-Reply-To: <270691@nixpkgs.nixlore.dev>
+References: <270691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270727#issuecomment-1925750567
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#issuecomment-1925810074
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mlyxshi did you reboot, or attempt to switch from a running non-overlay-etc system? I don't think the latter is reasonable to invest a lot of effort to support.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1428

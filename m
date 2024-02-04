@@ -1,48 +1,89 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/no-x-libs: add fastfetch
-Date: Sun, 04 Feb 2024 18:54:48 +0000
-Message-ID: <286341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fastfetch: add x11Support option
+Date: Sun, 04 Feb 2024 18:54:49 +0000
+Message-ID: <286341.patch.556b8c7b6f20@nixpkgs.nixlore.dev>
+In-Reply-To: <286341@nixpkgs.nixlore.dev>
+References: <286341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341/commits/556b8c7b6f2034fa8ec60c1b91c7b0d23ffc0968
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Add override fastfetch package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/config/no-x-libs.nix    |  1 +
+ pkgs/tools/misc/fastfetch/default.nix | 24 ++++++++++++++++--------
+ 2 files changed, 17 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286341
-base-commit: 0a254180b4cad6be45aa46dce896bdb8db5d2930
+diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
+index a50a03ce52d4..ede41747317e 100644
+--- a/nixos/modules/config/no-x-libs.nix
++++ b/nixos/modules/config/no-x-libs.nix
+@@ -30,6 +30,7 @@ with lib;
+       beam = super.beam_nox;
+       cairo = super.cairo.override { x11Support = false; };
+       dbus = super.dbus.override { x11Support = false; };
++      fastfetch = super.fastfetch.override { x11Support = false; };
+       ffmpeg_4 = super.ffmpeg_4.override { ffmpegVariant = "headless"; };
+       ffmpeg_5 = super.ffmpeg_5.override { ffmpegVariant = "headless"; };
+       # dep of graphviz, libXpm is optional for Xpm support
+diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+index 2e5b5714827d..a2ebc67e4191 100644
+--- a/pkgs/tools/misc/fastfetch/default.nix
++++ b/pkgs/tools/misc/fastfetch/default.nix
+@@ -28,6 +28,7 @@
+ , xfce
+ , yyjson
+ , zlib
++, x11Support ? true
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -58,10 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+     dconf
+     ddcutil
+     glib
+-    libglvnd
+     libpulseaudio
+-    libxcb
+-    libXrandr
+     networkmanager
+     ocl-icd
+     opencl-headers
+@@ -69,10 +67,14 @@ stdenv.mkDerivation (finalAttrs: {
+     rpm
+     vulkan-loader
+     wayland
+-    xfce.xfconf
+     zlib
+-  ]
+-  ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
++  ] ++ lib.optionals x11Support [
++    libXrandr
++    libglvnd
++    libxcb
++  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin))  [
++    xfce.xfconf
++  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
+     Apple80211
+     AppKit
+     Cocoa
+@@ -88,8 +90,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ]);
+ 
+   cmakeFlags = [
+-    "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+-    "-DENABLE_SYSTEM_YYJSON=YES"
++    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
++    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
++    (lib.cmakeBool "ENABLE_GLX" x11Support)
++    (lib.cmakeBool "ENABLE_X11" x11Support)
++    (lib.cmakeBool "ENABLE_XCB" x11Support)
++    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
++    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
++    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
+   ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [

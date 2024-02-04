@@ -1,40 +1,38 @@
-From: "emilylange" <git@emilylange.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] chromium: 125.0.6422.76 -> 125.0.6422.112
-Date: Sun, 04 Feb 2024 12:21:20 +0000
-Message-ID: <286267.patch.fc37fd1ae241@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] kubecolor: 0.3.2 -> 0.3.3
+Date: Sun, 04 Feb 2024 12:21:21 +0000
+Message-ID: <286267.patch.9c70938601a0@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/fc37fd1ae241815479b438efa0e2369d40ad0405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/9c70938601a0852cfa1d1b726e7f756c3cf96011
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2024/05/stable-channel-update-for-desktop_23.html
-
-This update includes 1 security fix. Google is aware that an exploit for
-CVE-2024-5274 exists in the wild.
-
-CVEs:
-CVE-2024-5274
 ---
- .../networking/browsers/chromium/upstream-info.nix            | 4 ++--
+ pkgs/applications/networking/cluster/kubecolor/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 2c78950e3ff1..fe0e6ec6c41c 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -15,8 +15,8 @@
-         version = "2024-04-10";
-       };
-     };
--    hash = "sha256-m7WeRloS6tGH2AwhkNicpqThUQmS+9w2xFS2dbmu1vw=";
--    version = "125.0.6422.76";
-+    hash = "sha256-EA8TzemtndFb8qAp4XWNjwWmNRz/P4Keh3k1Cn9qLEU=";
-+    version = "125.0.6422.112";
+diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
+index 589b93cd2f72..ecd24e4afbe8 100644
+--- a/pkgs/applications/networking/cluster/kubecolor/default.nix
++++ b/pkgs/applications/networking/cluster/kubecolor/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubecolor";
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-9fL1zuhQ1B8QpJXcGVxg8mqIQoM5ZhwuE000rDcrrw0=";
++    sha256 = "sha256-VGpyYc6YmRr58OSRQvWTo4f8ku8L1/gn0ilbQSotO2k=";
    };
-   ungoogled-chromium = {
-     deps = {
+ 
+   vendorHash = "sha256-Gzz+mCEMQCcLwTiGMB8/nXk7HDAEGkEapC/VOyXrn/Q=";

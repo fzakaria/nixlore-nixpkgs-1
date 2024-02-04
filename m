@@ -1,17 +1,19 @@
-From: "fleaz" <fleaz@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frigate: 0.12.1 -> 0.13.1
-Date: Sun, 04 Feb 2024 14:02:08 +0000
-Message-ID: <286287.c1925761171@nixpkgs.nixlore.dev>
-In-Reply-To: <286287@nixpkgs.nixlore.dev>
-References: <286287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] varnish60: 6.0.11 -> 6.0.12, varnish: 7.4.1 -> 7.4.2
+Date: Sun, 04 Feb 2024 14:05:58 +0000
+Message-ID: <286248.r1861433586@nixpkgs.nixlore.dev>
+In-Reply-To: <286248@nixpkgs.nixlore.dev>
+References: <286248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287#issuecomment-1925761171
-X-GitHub-Login: fleaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286248#pullrequestreview-1861433586
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another small issue: The new "Export" tab is not working and throwing a weird JS stacktrace. Not really helpful and I also found nothing in the Frigate issue tracker.
- 
-![2024-02-04T14:57:42,134975207+01:00](https://github.com/NixOS/nixpkgs/assets/2489598/09a26f34-5ce5-4935-a674-74ae938b7558)
+Approved.
+
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & macos 12 x86_64. `passthru.tests pass`. `pkgsi686Linux` variants build.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>

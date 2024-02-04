@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpgtk: add `meta.mainProgram = wpg`
-Date: Sun, 04 Feb 2024 18:19:49 +0000
-Message-ID: <286121.c1925871552@nixpkgs.nixlore.dev>
-In-Reply-To: <286121@nixpkgs.nixlore.dev>
-References: <286121@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.12.4_=E2=86=92_2.12.5?=
+Date: Sun, 04 Feb 2024 18:26:09 +0000
+Message-ID: <286300.c1925873367@nixpkgs.nixlore.dev>
+In-Reply-To: <286300@nixpkgs.nixlore.dev>
+References: <286300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286121#issuecomment-1925871552
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286300#issuecomment-1925873367
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+You consider it serious enough to merge directly to `staging-next`?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1429
+EDIT: at this moment that would ditch 50-60k succeeding builds, I believe.  Or more if merged later.

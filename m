@@ -1,39 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] linux/hardened/patches/6.7: 6.7.2-hardened1 -> 6.7.3-hardened1
-Date: Sun, 04 Feb 2024 14:34:21 +0000
-Message-ID: <286296.patch.764133608f4c@nixpkgs.nixlore.dev>
-In-Reply-To: <286296@nixpkgs.nixlore.dev>
-References: <286296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unison-ucm: 0.5.14 -> 0.5.15
+Date: Sun, 04 Feb 2024 14:39:09 +0000
+Message-ID: <286174.r1861449348@nixpkgs.nixlore.dev>
+In-Reply-To: <286174@nixpkgs.nixlore.dev>
+References: <286174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286296/commits/764133608f4c194471424020c7844b8752eedf01
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286174#pullrequestreview-1861449348
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 37694cc8ef98..8d92d9cae355 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -72,11 +72,11 @@
-     "6.7": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.7.2-hardened1.patch",
--            "sha256": "1mkmqf8fc3dg77an9fkqp41141m01x93rydfmdn5ys5336mix8pi",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.7.2-hardened1/linux-hardened-6.7.2-hardened1.patch"
-+            "name": "linux-hardened-6.7.3-hardened1.patch",
-+            "sha256": "03jdch5fx6ly0haa2jrbjzyjnfv66dh1gkbhy1y79v3ylr4x29x4",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.7.3-hardened1/linux-hardened-6.7.3-hardened1.patch"
-         },
--        "sha256": "0wd6pxh7wy9bzjzwd0rdsdnghpr53qbs722fhg07bi19m8dy8kf3",
--        "version": "6.7.2"
-+        "sha256": "0i1bfkawyp917d9v3qa5nqzspzr3ixx7scbfl8x4lms74xjqrw5p",
-+        "version": "6.7.3"
-     }
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

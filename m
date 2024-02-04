@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "athre0z" <athre0z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.tesla-fleet-api: 0.2.5 -> 0.2.6
-Date: Sun, 04 Feb 2024 21:36:30 +0000
-Message-ID: <286372.patch.193ab79576cb@nixpkgs.nixlore.dev>
-In-Reply-To: <286372@nixpkgs.nixlore.dev>
-References: <286372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zydis: 4.0.0 -> 4.1.0
+Date: Sun, 04 Feb 2024 21:40:13 +0000
+Message-ID: <286371.rc1477452803@nixpkgs.nixlore.dev>
+In-Reply-To: <286371.patch.4b68221fbaeb@nixpkgs.nixlore.dev>
+References: <286371@nixpkgs.nixlore.dev> <286371.patch.4b68221fbaeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286372/commits/193ab79576cb4235314c185f363fd48bd3c25a50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286371#discussion_r1477452803
+X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teslemetry/python-tesla-fleet-api/compare/refs/tags/v0.2.5...v0.2.6
+> diff --git a/pkgs/development/libraries/zydis/default.nix b/pkgs/development/libraries/zydis/default.nix
+> @@ -13,33 +13,25 @@ let
+> [...]
+> -  checkPhase = ''
+> -    pushd ../tests
+> -    python3 ./regression.py test ../build/ZydisInfo
+> -    python3 ./regression_encoder.py \
+> -      ../build/Zydis{Fuzz{ReEncoding,Encoder},TestEncoderAbsolute}
+> -    popd
+> -  '';
+> -
 
-Changelog: https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v0.2.6
----
- pkgs/development/python-modules/tesla-fleet-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The custom test invocation here is no longer necessary: Zydis' tests are [now integrated into CMake](https://github.com/zyantific/zydis/commit/a56a39f15efe64a41013ec142c028e6f72476232) and Nix invokes them automatically:
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index e74f5b0c0edb..0af92c2a4a92 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "tesla-fleet-api";
--  version = "0.2.5";
-+  version = "0.2.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-zQPaOmSGqOeJ5E+m60g4ftXWI9woTxblJjRIocphR5E=";
-+    hash = "sha256-Kp/amNhDVGuGr2IA5t4R3HpVqUagI8Dzn+PkV15bO6w=";
-   };
- 
-   nativeBuildInputs = [
+```
+zydis> /nix/store/jacf2kn4dfj99c3ywbvfyg6w53xvxsfl-cmake-3.27.8/bin/ctest --force-new-ctest-process
+zydis> Test project /build/source/build
+zydis>     Start 1: ZydisRegression
+zydis>     Start 2: ZydisRegressionEncoder
+zydis> 1/2 Test #2: ZydisRegressionEncoder ...........   Passed    0.10 sec
+zydis> 2/2 Test #1: ZydisRegression ..................   Passed    0.13 sec
+zydis> 100% tests passed, 0 tests failed out of 2
+zydis> Total Test time (real) =   0.13 sec
+```

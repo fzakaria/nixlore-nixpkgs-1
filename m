@@ -1,19 +1,17 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cloak-nvim: init at 2024-02-02
-Date: Sun, 04 Feb 2024 23:11:35 +0000
-Message-ID: <286119.c1925960837@nixpkgs.nixlore.dev>
-In-Reply-To: <286119@nixpkgs.nixlore.dev>
-References: <286119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: only override pkg if it has a `nodeRuntimes` arg
+Date: Sun, 04 Feb 2024 23:13:01 +0000
+Message-ID: <286063.r1861599501@nixpkgs.nixlore.dev>
+In-Reply-To: <286063@nixpkgs.nixlore.dev>
+References: <286063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286119#issuecomment-1925960837
-X-GitHub-Login: caarlos0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286063#pullrequestreview-1861599501
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teto thanks for the review!
+Approved.
 
-not sure what happened... I used the updater script.
-
-fwiw I added just the new plugin manually.
+Reviewed-by: newAM <newAM@users.noreply.github.com>

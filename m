@@ -1,27 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Sun, 04 Feb 2024 23:20:35 +0000
-Message-ID: <284507.rc1477478940@nixpkgs.nixlore.dev>
-In-Reply-To: <284507.rc1477137756@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev> <284507.rc1477137756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 1.0.0-beta -> 1.0.0-beta.2
+Date: Sun, 04 Feb 2024 23:32:58 +0000
+Message-ID: <284358.merged.1707089578@nixpkgs.nixlore.dev>
+In-Reply-To: <284358@nixpkgs.nixlore.dev>
+References: <284358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477478940
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284358
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit.nix b/nixos/modules/services/hardware/nvidia-container-toolkit.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +            mkdir -p /var/run/cdi
-> +            ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk cdi generate \
-> +              --format json \
-> +              --ldconfig-path ${pkgs.glibc.bin}/bin/ldconfig \
-> +              --library-search-path ${config.hardware.nvidia.package}/lib \
-> +              --nvidia-ctk-path ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk | \
-> +            ${pkgs.jq}/bin/jq \
-> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "/run/current-system/sw/bin/nvidia-cuda-mps-control", "containerPath": "/usr/bin/nvidia-cuda-mps-control", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
-
-Updated with a more readable version. WDYT?
+Merged into master as 0bf2c59003ef6ab726b7d38410490fae07faaf4e.

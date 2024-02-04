@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.nameko: init at 2.4.1
-Date: Sat, 03 Feb 2024 23:48:19 +0000
-Message-ID: <282841.merged.1707004099@nixpkgs.nixlore.dev>
-In-Reply-To: <282841@nixpkgs.nixlore.dev>
-References: <282841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freetube: make compatible with NIXOS_OZONE_WL
+Date: Sun, 04 Feb 2024 00:48:18 +0000
+Message-ID: <282597.c1925504767@nixpkgs.nixlore.dev>
+In-Reply-To: <282597@nixpkgs.nixlore.dev>
+References: <282597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282597#issuecomment-1925504767
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9dd9c31a25916264aaeb3be51fb79e0a71bb313.
+greetings @prTopi 
+
+tests pass https://github.com/NixOS/nixpkgs/pull/286160
+
+to get x86 tests passing you just need to rebase on latest master, and for aarch64 i've just disabled tests for now

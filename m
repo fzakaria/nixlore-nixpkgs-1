@@ -1,48 +1,55 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/16] retroarchBare: 1.16.0.3 -> 1.17.0
-Date: Sun, 04 Feb 2024 15:35:12 +0000
-Message-ID: <286312.patch.95360a112376@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/16] retroarch-assets: unstable-2023-09-11 -> unstable-2024-01-02
+Date: Sun, 04 Feb 2024 15:35:13 +0000
+Message-ID: <286312.patch.cad783ebe0b5@nixpkgs.nixlore.dev>
 In-Reply-To: <286312@nixpkgs.nixlore.dev>
 References: <286312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286312/commits/95360a112376b16ef2dce05e20ed13755592e548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286312/commits/cad783ebe0b55b65f978cedcf5475e53a47872b9
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also set `passthru.updateScript = unstableGitUpdater`.
 ---
- pkgs/applications/emulators/retroarch/default.nix | 4 ++--
- pkgs/applications/emulators/retroarch/wrapper.nix | 1 -
- 2 files changed, 2 insertions(+), 3 deletions(-)
+ .../emulators/retroarch/retroarch-assets.nix          | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
-index 6b7da614cdbe..0be348d15804 100644
---- a/pkgs/applications/emulators/retroarch/default.nix
-+++ b/pkgs/applications/emulators/retroarch/default.nix
-@@ -46,12 +46,12 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "retroarch-bare";
--  version = "1.16.0.3";
-+  version = "1.17.0";
+diff --git a/pkgs/applications/emulators/retroarch/retroarch-assets.nix b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
+index 19022963979b..fe9669836624 100644
+--- a/pkgs/applications/emulators/retroarch/retroarch-assets.nix
++++ b/pkgs/applications/emulators/retroarch/retroarch-assets.nix
+@@ -1,17 +1,18 @@
+ { lib
+ , stdenvNoCC
+ , fetchFromGitHub
++, unstableGitUpdater
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation {
+   pname = "retroarch-assets";
+-  version = "unstable-2023-09-11";
++  version = "unstable-2024-01-02";
  
    src = fetchFromGitHub {
      owner = "libretro";
-     repo = "RetroArch";
--    hash = "sha256-BT+LzRDoQF03aNT2Kg7YaSWhK74CvOOiHUeHDtFpe9s=";
-+    hash = "sha256-8Y8ZYZFNK7zk0bQRiWwoQbu6q3r25bN3EvLOA3kIxdU=";
-     rev = "v${version}";
+     repo = "retroarch-assets";
+-    rev = "7b735ef18bcc6508b1c9a626eb237779ff787179";
+-    hash = "sha256-S9wWag9fNpCTMKY8yQaF7jFuX1P5XLy/Z4vjtVDK7lg=";
++    rev = "923b711dc6772a168d83dc8915e9260730fcf3a1";
++    hash = "sha256-Hwgga2hCJEdf/j2mU+hLGAsWdYcfuzjCycxSF37I4qk=";
    };
  
-diff --git a/pkgs/applications/emulators/retroarch/wrapper.nix b/pkgs/applications/emulators/retroarch/wrapper.nix
-index 4698bbe5bbed..ab1ffb2bb00c 100644
---- a/pkgs/applications/emulators/retroarch/wrapper.nix
-+++ b/pkgs/applications/emulators/retroarch/wrapper.nix
-@@ -1,5 +1,4 @@
- { lib
--, stdenv
- , makeWrapper
- , retroarch
- , symlinkJoin
+   makeFlags = [
+@@ -23,6 +24,8 @@ stdenvNoCC.mkDerivation rec {
+ 
+   dontBuild = true;
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "Assets needed for RetroArch";
+     homepage = "https://libretro.com";

@@ -1,27 +1,23 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "ribelo" <ribelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlx: init at 0.1.0
-Date: Sun, 04 Feb 2024 22:56:12 +0000
-Message-ID: <286243.rc1477471869@nixpkgs.nixlore.dev>
-In-Reply-To: <286243.rc1477305205@nixpkgs.nixlore.dev>
-References: <286243@nixpkgs.nixlore.dev> <286243.rc1477305205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] espanso: 2.1.8 -> 2.2.1
+Date: Sun, 04 Feb 2024 22:56:46 +0000
+Message-ID: <286384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286243#discussion_r1477471869
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286384
+X-GitHub-Login: ribelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mlx/default.nix b/pkgs/development/python-modules/mlx/default.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/ml-explore/mlx";
-> +    description = "An array framework for Apple silicon";
-> +    changelog = "https://github.com/ml-explore/mlx/releases/tag/v${version}";
-> +    license = licenses.mit;
-> +    platforms = [ "aarch64-darwin" ];
+## Description of changes
 
-It works only on new apple.
+Updating Espanso to the latest version.
+
+## Things done
+
+The version number was raised, and the SHA was changed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286384
+base-commit: e92b6015881907e698782c77641aa49298330223

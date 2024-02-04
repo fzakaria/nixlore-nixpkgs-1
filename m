@@ -1,22 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 4.6.2 -> 4.7.0
-Date: Sun, 04 Feb 2024 16:56:49 +0000
-Message-ID: <286321.c1925829559@nixpkgs.nixlore.dev>
-In-Reply-To: <286321@nixpkgs.nixlore.dev>
-References: <286321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cloak-nvim: init at 2024-02-02
+Date: Sun, 04 Feb 2024 16:57:53 +0000
+Message-ID: <286119.c1925830399@nixpkgs.nixlore.dev>
+In-Reply-To: <286119@nixpkgs.nixlore.dev>
+References: <286119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286321#issuecomment-1925829559
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286119#issuecomment-1925830399
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- esphome
-- esphome.dist
-- esptool
-- esptool.dist
+could you run `nixpkgs-review pr 286119` ? the update apparently breaks other plugins:
+ ```
+error: hash mismatch in fixed-output derivation '/nix/store/83j02zl303gwwyz6f502k9jdhmi2la4v-spectre_oxi-2024-02-01-vendor.tar.gz.drv':
+         specified: sha256-y2ZIgOApIShkIesXmItPKDO6XjFrG4GS5HCPncJUmN8=
+            got:    sha256-wzd+LMl0x9AonpMZWKcGCBrpakvTE9kWxWJEVawrZSY=
+```
+alternatively just submit cloak-nvim related changes.

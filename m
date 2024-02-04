@@ -1,52 +1,47 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "confus" <con-f-use@gmx.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gokey: init at 0.1.2-unstable-2023-11-16
-Date: Sun, 04 Feb 2024 16:36:11 +0000
-Message-ID: <286320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gokey: init at 0.1.2-unstable-2023-11-16
+Date: Sun, 04 Feb 2024 16:36:12 +0000
+Message-ID: <286320.patch.cd81223afcd0@nixpkgs.nixlore.dev>
+In-Reply-To: <286320@nixpkgs.nixlore.dev>
+References: <286320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286320/commits/cd81223afcd07b350c57627ef575925ce1d8359a
 X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Gokey is a vautless password manager/generator intended for reproducible initialization of cloud machines.
-
-https://github.com/cloudflare/gokey
-https://youtu.be/AcfHMqwTrjk
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/gokey/package.nix | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+ create mode 100644 pkgs/by-name/go/gokey/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286320
-base-commit: ae8019da57c4867bf6a16690c347ce85c5f98657
+diff --git a/pkgs/by-name/go/gokey/package.nix b/pkgs/by-name/go/gokey/package.nix
+new file mode 100644
+index 000000000000..66df20541b87
+--- /dev/null
++++ b/pkgs/by-name/go/gokey/package.nix
+@@ -0,0 +1,22 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++buildGoModule {
++  pname = "gokey";
++  version = "0.1.2-unstable-2023-11-16";
++
++  src = fetchFromGitHub {
++    owner = "cloudflare";
++    repo = "gokey";
++    rev = "26fcef24d123e0eaf7b92224e6880f529f94aa9f";
++    hash = "sha256-nt4fO8NKYfRkpoC1z8zDrEZC7+fo6sU/ZOHCMHIAT58=";
++  };
++
++  vendorHash = "sha256-ZDCoRE2oP8ANsu7jfLm3BMLzXdsq1dhsEigvwWgKk54=";
++
++  meta = with lib; {
++    homepage = "https://github.com/cloudflare/gokey";
++    description = "Vault-less password store";
++    license = licenses.bsd3;
++    maintainers = [ maintainers.confus ];
++    mainProgram = "gokey";
++  };
++}

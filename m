@@ -1,19 +1,20 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: 0.6.1 -> 0.7.0
-Date: Sun, 04 Feb 2024 13:31:15 +0000
-Message-ID: <286187.c1925750984@nixpkgs.nixlore.dev>
-In-Reply-To: <286187@nixpkgs.nixlore.dev>
-References: <286187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Sun, 04 Feb 2024 13:37:25 +0000
+Message-ID: <286172.r1861428284@nixpkgs.nixlore.dev>
+In-Reply-To: <286172@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286187#issuecomment-1925750984
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#pullrequestreview-1861428284
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286187` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+Okay no, I found a big issue with the `mode` setting. When not changing the mode from its default of 660 (which is 1224 in octal), the socket is created with `s-w--w-r-T` permissions which is completely wrong (but apparently enough for replication to still work?). I had to set the mode to 438 (which is 666 in octal) to get `srw-rw-rw-` permissions on the socket.
+Apparently, Synapse interprets the mode as octal even if it's a (decimal) integer, so we would need to serialize this as `mode: 0o660` or something similar in the generated yaml file.
 
-- rustic-rs
+EDIT: also the final `homeserver.yaml` still contains `port: null` for all UDS listeners and `mode: 660`,`path: null` for all TCP listeners.

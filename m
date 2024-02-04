@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] wdt: 1.27.1612021-unstable-2024-02-05 -> 1.27.1612021-unstable-2024-05-21
-Date: Sun, 04 Feb 2024 12:21:44 +0000
-Message-ID: <286267.patch.f16a0602c438@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] pantheon.elementary-calculator: 2.0.3 -> 8.0.0
+Date: Sun, 04 Feb 2024 12:21:45 +0000
+Message-ID: <286267.patch.9b88df27e86e@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/f16a0602c438ba568b386cac088df3d6e441a8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/9b88df27e86e765eef6c258f48d89784e0af5bc0
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/elementary/calculator/compare/2.0.3...8.0.0
 ---
- pkgs/applications/networking/sync/wdt/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-calculator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/wdt/default.nix b/pkgs/applications/networking/sync/wdt/default.nix
-index 34eef64b9f79..ccf3e05138f7 100644
---- a/pkgs/applications/networking/sync/wdt/default.nix
-+++ b/pkgs/applications/networking/sync/wdt/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+index dda264380dbc..12857b8946a7 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calculator/default.nix
+@@ -16,13 +16,13 @@
  
- stdenv.mkDerivation {
-   pname = "wdt";
--  version = "1.27.1612021-unstable-2024-02-05";
-+  version = "1.27.1612021-unstable-2024-05-21";
+ stdenv.mkDerivation rec {
+   pname = "elementary-calculator";
+-  version = "2.0.3";
++  version = "8.0.0";
  
    src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "wdt";
--    rev = "d94b2d5df6f1c803f9f3b8ed9247b752fa853865";
--    sha256 = "sha256-9TeJbZZq9uQ6KaEBFGDyIGcXgxi2y1aj55vxv5dAIzw=";
-+    rev = "6263fee3bebc8bb0012e095723170f70b99ff67d";
-+    sha256 = "sha256-CxwRfjPkR7d+Poe+8+TbBGcsK90EwupCyLqUkxUlITs=";
+     owner = "elementary";
+     repo = "calculator";
+     rev = version;
+-    sha256 = "sha256-VPxCW2lVA/nS2aJsjLgkuEM9wnAzyEr864XY8tfLQAY=";
++    sha256 = "sha256-QEs83hSv9Kupj2p/OTnuPZsC8tdm+IqgpeObBVrPRas=";
    };
  
-   nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [

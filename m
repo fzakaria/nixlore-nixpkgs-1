@@ -1,48 +1,68 @@
-From: "amalgame21" <amalgame21@users.noreply.github.com>
+From: "amalgame21" <amalgame21@git.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodiPackages.sponsorblock: init at 0.5.0
-Date: Sun, 04 Feb 2024 09:24:40 +0000
-Message-ID: <286241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodiPackages.sponsorblock: init at 0.5.0
+Date: Sun, 04 Feb 2024 09:24:41 +0000
+Message-ID: <286241.patch.e2381a3ae0a7@nixpkgs.nixlore.dev>
+In-Reply-To: <286241@nixpkgs.nixlore.dev>
+References: <286241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286241/commits/e2381a3ae0a733896a86b154c1decd1e5ff94291
 X-GitHub-Login: amalgame21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #285377
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../kodi/addons/sponsorblock/default.nix      | 29 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/sponsorblock/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286241
-base-commit: f4f9d00a45a7757a647f99d165e2800911472b82
+diff --git a/pkgs/applications/video/kodi/addons/sponsorblock/default.nix b/pkgs/applications/video/kodi/addons/sponsorblock/default.nix
+new file mode 100644
+index 000000000000..d174a09625e5
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/sponsorblock/default.nix
+@@ -0,0 +1,29 @@
++{ lib, buildKodiAddon, fetchFromGitHub, six, requests }:
++buildKodiAddon rec {
++  pname = "sponsorblock";
++  namespace = "script.service.sponsorblock";
++  version = "0.5.0";
++
++  src = fetchFromGitHub {
++    owner = "siku2";
++    repo = namespace;
++    rev = "v${version}";
++    hash = "sha256-IBgh2kdPgCy+HHrR7UZxTgjF1LR77ABGlUp3PgaobNM=";
++  };
++
++  propagatedBuildInputs = [
++    six
++    requests
++  ];
++
++  passthru = {
++    pythonPath = "resources/lib";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/siku2/script.service.sponsorblock";
++    description = "A Port of SponsorBlock for Invidious and YouTube Plugin";
++    license = licenses.mit;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index d0a494786561..7f0bfc5883f8 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -181,6 +181,8 @@ let self = rec {
+ 
+   six = callPackage ../applications/video/kodi/addons/six { };
+ 
++  sponsorblock = callPackage ../applications/video/kodi/addons/sponsorblock { };
++
+   urllib3 = callPackage ../applications/video/kodi/addons/urllib3 { };
+ 
+   websocket = callPackage ../applications/video/kodi/addons/websocket { };

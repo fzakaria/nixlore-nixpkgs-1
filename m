@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] displaylink, evdi: refactor
-Date: Sun, 04 Feb 2024 18:31:42 +0000
-Message-ID: <285313.c1925874796@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 18:35:11 +0000
+Message-ID: <285313.c1925875661@nixpkgs.nixlore.dev>
 In-Reply-To: <285313@nixpkgs.nixlore.dev>
 References: <285313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313#issuecomment-1925874796
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285313#issuecomment-1925875661
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes look good. Have you tested it on hardware? If not, I can do it tomorrow.
+Sadly I haven't tested it, I'll be glad if someone else could provide some feedback.

@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] kubecolor: 0.3.2 -> 0.3.3
-Date: Sun, 04 Feb 2024 12:21:21 +0000
-Message-ID: <286267.patch.9c70938601a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] kubebuilder: 3.15.0 -> 3.15.1
+Date: Sun, 04 Feb 2024 12:21:22 +0000
+Message-ID: <286267.patch.1b45be7f6aa6@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/9c70938601a0852cfa1d1b726e7f756c3cf96011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/1b45be7f6aa636b34f1fb18fb16e2d81efa4aecc
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kubecolor/default.nix | 4 ++--
+ pkgs/applications/networking/cluster/kubebuilder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
-index 589b93cd2f72..ecd24e4afbe8 100644
---- a/pkgs/applications/networking/cluster/kubecolor/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecolor/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/networking/cluster/kubebuilder/default.nix b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+index 7885df6af03f..f33da76e58a0 100644
+--- a/pkgs/applications/networking/cluster/kubebuilder/default.nix
++++ b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+@@ -12,13 +12,13 @@
  
  buildGoModule rec {
-   pname = "kubecolor";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "kubebuilder";
+-  version = "3.15.0";
++  version = "3.15.1";
  
    src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
+     owner = "kubernetes-sigs";
+     repo = "kubebuilder";
      rev = "v${version}";
--    sha256 = "sha256-9fL1zuhQ1B8QpJXcGVxg8mqIQoM5ZhwuE000rDcrrw0=";
-+    sha256 = "sha256-VGpyYc6YmRr58OSRQvWTo4f8ku8L1/gn0ilbQSotO2k=";
+-    hash = "sha256-YaISsW+USP9M4Mblluo+SXSwGspiTiiPFA3VvLmhqaQ=";
++    hash = "sha256-Fc9EzzOULRfzQENHd/7aXWqLeoPjNsseqpZETNGvV6U=";
    };
  
-   vendorHash = "sha256-Gzz+mCEMQCcLwTiGMB8/nXk7HDAEGkEapC/VOyXrn/Q=";
+   vendorHash = "sha256-g9QjalRLc2NUsyd7Do1PWw9oD9ATuJGMRaqSaC6AcD0=";

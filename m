@@ -1,15 +1,42 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.anthropic: 0.14.0 -> 0.15.0
+Subject: =?utf-8?q?[PATCH_1/1]_gtk3:_3.24.39_=E2=86=92_3.24.41?=
 Date: Sun, 04 Feb 2024 14:48:59 +0000
-Message-ID: <286189.merged.1707058139@nixpkgs.nixlore.dev>
-In-Reply-To: <286189@nixpkgs.nixlore.dev>
-References: <286189@nixpkgs.nixlore.dev>
+Message-ID: <286301.patch.342390326178@nixpkgs.nixlore.dev>
+In-Reply-To: <286301@nixpkgs.nixlore.dev>
+References: <286301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286189
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286301/commits/34239032617857582a5d8f24bb5bb45c373d6e0b
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36e7eb5329a5b9960cba938787a275374534c41b.
+https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.39...3.24.41
+https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.41/NEWS
+---
+ pkgs/development/libraries/gtk/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index c244414c5508..4692bbc97126 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -64,7 +64,7 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk+3";
+-  version = "3.24.39";
++  version = "3.24.41";
+ 
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
+   outputBin = "dev";
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version;
+   in fetchurl {
+     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "sha256-HKw+VmubLzZTpFjAjC3N/cqfkIA3rAPJ2FZLQpV3jXk=";
++    sha256 = "sha256-R9phSHrzCHqUvEkpb9AlygvAL5bvBsVW58iYi9ZRtvo=";
+   };
+ 
+   patches = [

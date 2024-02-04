@@ -1,29 +1,29 @@
 From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: 2024-01-28T22-35-53Z -> 2024-01-31T20-20-33Z
-Date: Sun, 04 Feb 2024 06:28:01 +0000
-Message-ID: <286211.rc1477187027@nixpkgs.nixlore.dev>
-In-Reply-To: <286211.patch.9cb56d620abc@nixpkgs.nixlore.dev>
-References: <286211@nixpkgs.nixlore.dev> <286211.patch.9cb56d620abc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgenc: 0.17.0 -> 0.18.0
+Date: Sun, 04 Feb 2024 06:29:01 +0000
+Message-ID: <286208.rc1477187092@nixpkgs.nixlore.dev>
+In-Reply-To: <286208.patch.0ac0dbeb67df@nixpkgs.nixlore.dev>
+References: <286208@nixpkgs.nixlore.dev> <286208.patch.0ac0dbeb67df@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286211#discussion_r1477187027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286208#discussion_r1477187092
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
-> @@ -21,13 +21,13 @@ let
+> diff --git a/pkgs/development/tools/gqlgenc/default.nix b/pkgs/development/tools/gqlgenc/default.nix
+> @@ -2,13 +2,13 @@
 > [...]
-> +  version = "2024-01-31T20-20-33Z";
+> +  version = "0.18.0";
 >  
 >    src = fetchFromGitHub {
->      owner = "minio";
->      repo = "minio";
->      rev = "RELEASE.${version}";
-> -    sha256 = "sha256-FI+YVpl8BeY2GbMrjUCLkXARLqeU3qwqbnFU6iZPRG8=";
-> +    sha256 = "sha256-cQqgLjUGjLGV9o1asMbZrmGZ2FPB0/08JaoYW6hgDPE=";
+>      owner = "yamashou";
+>      repo = "gqlgenc";
+>      rev = "v${version}";
+> -    sha256 = "sha256-CkVPbMepkBpCeyRv30S6RTvBSe6BsJuit87x1S9GPMU=";
+> +    sha256 = "sha256-KAUdddVjX1yQLSqnvSAoYPaLL8N8SOfR/gvQ5In4Z/Y=";
 
 ```suggestion
-    hash = "sha256-cQqgLjUGjLGV9o1asMbZrmGZ2FPB0/08JaoYW6hgDPE=";
+    hash = "sha256-KAUdddVjX1yQLSqnvSAoYPaLL8N8SOfR/gvQ5In4Z/Y=";
 ```

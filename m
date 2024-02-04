@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trunk: 0.18.3 -> 0.18.7
-Date: Sun, 04 Feb 2024 21:48:02 +0000
-Message-ID: <286376.patch.06f199410a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <286376@nixpkgs.nixlore.dev>
-References: <286376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbip-country-lite: 2024-01 -> 2024-02
+Date: Sun, 04 Feb 2024 21:49:37 +0000
+Message-ID: <286348.merged.1707083377@nixpkgs.nixlore.dev>
+In-Reply-To: <286348@nixpkgs.nixlore.dev>
+References: <286348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286376/commits/06f199410a0fd8e0e34ba2b430265e8e00509531
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286348
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/trunk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/trunk/default.nix b/pkgs/development/tools/trunk/default.nix
-index 1c933c6179c4..e7b06a18b3c1 100644
---- a/pkgs/development/tools/trunk/default.nix
-+++ b/pkgs/development/tools/trunk/default.nix
-@@ -12,13 +12,13 @@ SystemConfiguration
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trunk";
--  version = "0.18.3";
-+  version = "0.18.7";
- 
-   src = fetchFromGitHub {
-     owner = "thedodd";
-     repo = "trunk";
-     rev = "v${version}";
--    hash = "sha256-R7i2tY8wd7Jhyx+zs+OqkZ+K+d/triBRqaAsATtCM+o=";
-+    hash = "sha256-TNF1J/hQ/b89Qo5gkYkYNZ9EQ/21n2YD0fA8cLQic5g=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-   # requires network
-   checkFlags = [ "--skip=tools::tests::download_and_install_binaries" ];
- 
--  cargoHash = "sha256-70fzBqF/6bDStvhpc7IV4ekVEinBFqiCScK4X0HTkgY=";
-+  cargoHash = "sha256-kqOaqhxBWcduu3Y1ShI7wko10dubJOs3W4FRZMaRNkc=";
- 
-   # the dependency css-minify contains both README.md and Readme.md,
-   # which causes a hash mismatch on systems with a case-insensitive filesystem
+Merged into master as 931b825af59da299b3f379b7ac3fa209de433f4b.

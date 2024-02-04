@@ -1,51 +1,50 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-doc: 0.6.4 -> 0.6.5
-Date: Sun, 04 Feb 2024 05:39:55 +0000
-Message-ID: <286218@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-doc: 0.6.4 -> 0.6.5
+Date: Sun, 04 Feb 2024 05:39:56 +0000
+Message-ID: <286218.patch.3c5e44162a1f@nixpkgs.nixlore.dev>
+In-Reply-To: <286218@nixpkgs.nixlore.dev>
+References: <286218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286218/commits/3c5e44162a1fde0a8720675bb091b8d4fe5e47ee
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update nix-doc to have additional API compatibility for Nix 2.20 (still builds and works on previous versions as always).
+Update nix-doc to be API compatible with Nix 2.20 when that is released.
 
 cc https://github.com/NixOS/nixpkgs/pull/285264
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix-doc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286218
-base-commit: e1297790f1c4ef4f607a907ba9ce0c4b3a557609
+diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
+index 8a4e523e98b5..2c7940b8d87d 100644
+--- a/pkgs/tools/package-management/nix-doc/default.nix
++++ b/pkgs/tools/package-management/nix-doc/default.nix
+@@ -2,13 +2,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "nix-doc";
+-  version = "0.6.4";
++  version = "0.6.5";
+ 
+   src = fetchFromGitHub {
+     rev = "v${version}";
+     owner = "lf-";
+     repo = "nix-doc";
+-    sha256 = "sha256-yL0oG0NiQ7OdGQ/kZxQbSbNphKapu5HBFNP5E2fVe+Y=";
++    sha256 = "sha256-9cuNzq+CBA2jz0LkZb7lh/WISIlKklfovGBAbSo1Mgk=";
+   };
+ 
+   doCheck = true;
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+     RUSTFLAGS = "-Z relro-level=partial";
+   };
+ 
+-  cargoSha256 = "sha256-4bzLZt45ZLTZyZPZ4Nkvz7mNe4oqOIoaZUbCbNWBKG0=";
++  cargoSha256 = "sha256-CHagzXTG9AfrFd3WmHanQ+YddMgmVxSuB8vK98A1Mlw=";
+ 
+   meta = with lib; {
+     description = "An interactive Nix documentation tool";

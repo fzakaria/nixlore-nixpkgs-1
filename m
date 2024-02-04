@@ -1,23 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: fix build on musl
-Date: Sun, 04 Feb 2024 12:22:54 +0000
-Message-ID: <286244.rc1477302658@nixpkgs.nixlore.dev>
-In-Reply-To: <286244.rc1477277896@nixpkgs.nixlore.dev>
-References: <286244@nixpkgs.nixlore.dev> <286244.rc1477277896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluez: 5.71 -> 5.72
+Date: Sun, 04 Feb 2024 12:22:56 +0000
+Message-ID: <286260.closed.1707049376@nixpkgs.nixlore.dev>
+In-Reply-To: <286260@nixpkgs.nixlore.dev>
+References: <286260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286244#discussion_r1477302658
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286260
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-> @@ -25,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-YSZqsa/J1z28YKiyr3PpnS/f9H2ZVE0IV2Dk+mZ7XdE=";
->    };
->  
-> +  patches = lib.optional stdenv.hostPlatform.isMusl
-> +    ./libgudev-disable-test-double.patch # disable a tests that requires a correct implementation of locales
-
-Yup 😬
+Closed without merging.

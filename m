@@ -1,42 +1,35 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gtk3:_3.24.39_=E2=86=92_3.24.41?=
-Date: Sun, 04 Feb 2024 14:48:59 +0000
-Message-ID: <286301.patch.342390326178@nixpkgs.nixlore.dev>
-In-Reply-To: <286301@nixpkgs.nixlore.dev>
-References: <286301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poco: 1.12.5 -> 1.12.5p2
+Date: Sun, 04 Feb 2024 14:49:11 +0000
+Message-ID: <286074.r1861453891@nixpkgs.nixlore.dev>
+In-Reply-To: <286074@nixpkgs.nixlore.dev>
+References: <286074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286301/commits/34239032617857582a5d8f24bb5bb45c373d6e0b
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286074#pullrequestreview-1861453891
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.39...3.24.41
-https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.41/NEWS
----
- pkgs/development/libraries/gtk/3.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
-index c244414c5508..4692bbc97126 100644
---- a/pkgs/development/libraries/gtk/3.x.nix
-+++ b/pkgs/development/libraries/gtk/3.x.nix
-@@ -64,7 +64,7 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gtk+3";
--  version = "3.24.39";
-+  version = "3.24.41";
- 
-   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
-   outputBin = "dev";
-@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) version;
-   in fetchurl {
-     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
--    sha256 = "sha256-HKw+VmubLzZTpFjAjC3N/cqfkIA3rAPJ2FZLQpV3jXk=";
-+    sha256 = "sha256-R9phSHrzCHqUvEkpb9AlygvAL5bvBsVW58iYi9ZRtvo=";
-   };
- 
-   patches = [
+Looks fine to me, I'm letting the maintainer some times to take a look at the PR before merging.
+
+Result of `nixpkgs-review pr 286074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  11 packages built:
+
+- craftos-pc
+- ioquake3
+- litebrowser
+- mumble
+- mumble_overlay
+- murmur
+- poco
+- poco.dev
+- pothos
+- quake3demo
+- sanjuuni
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

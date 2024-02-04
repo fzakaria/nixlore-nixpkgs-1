@@ -1,31 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] haskellPackages.configurator-pg: remove jailbreak
-Date: Sun, 04 Feb 2024 15:02:03 +0000
-Message-ID: <286305.patch.636f5f7a4385@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] haskellPackages.postgrest: update comment
+Date: Sun, 04 Feb 2024 15:02:04 +0000
+Message-ID: <286305.patch.8d15aa4ac670@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/636f5f7a438572f69d26befd4b7da01f7639cdfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/8d15aa4ac67065e845961631b68a7d36c1ca142d
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8e566a0f0c59..d1a751a0c330 100644
+index d1a751a0c330..681544713e05 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2764,8 +2764,4 @@ self: super: {
-     ghc-syntax-highlighter = self.ghc-syntax-highlighter_0_0_10_0;
-   });
+@@ -2655,8 +2655,8 @@ self: super: {
+   co-log-polysemy = doJailbreak super.co-log-polysemy;
+   co-log-polysemy-formatting = doJailbreak super.co-log-polysemy-formatting;
  
--  # 2024-01-01: Too strict bounds on megaparsec
--  # Fixed in 0.2.8: https://github.com/PostgREST/configurator-pg/pull/20
--  configurator-pg = doJailbreak super.configurator-pg;
--
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+-  # 2023-12-20: Needs newer hasql-pool package and extra dependencies
+   postgrest = lib.pipe super.postgrest [
++    # 2023-12-20: New version needs extra dependencies
+     (addBuildDepends [ self.extra self.fuzzyset_0_2_4 self.cache self.timeit ])
+     # 2022-12-02: Too strict bounds: https://github.com/PostgREST/postgrest/issues/2580
+     doJailbreak

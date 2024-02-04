@@ -1,27 +1,27 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Sun, 04 Feb 2024 10:31:52 +0000
-Message-ID: <275730.rc1477263509@nixpkgs.nixlore.dev>
-In-Reply-To: <275730.rc1461106426@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev> <275730.rc1461106426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 14.0.0 -> 15.0.0
+Date: Sun, 04 Feb 2024 18:47:39 +0000
+Message-ID: <275871.rc1477420586@nixpkgs.nixlore.dev>
+In-Reply-To: <275871.rc1475119115@nixpkgs.nixlore.dev>
+References: <275871@nixpkgs.nixlore.dev> <275871.rc1475119115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1477263509
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871#discussion_r1477420586
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
+> @@ -1,93 +1,83 @@
 > [...]
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
-> +  ];
-> +
+> +    methods_black = builtins.filter (m: builtins.elem m fontFormats) methods.black;
+> +    methods_color = builtins.filter (m: builtins.elem m fontFormats) methods.color;
+> +    saturations = lib.optional (methods_black != [ ]) "black" ++ lib.optional (methods_color != [ ]) "color";
+> +    maximumColorVersions = lib.optionals (buildMaximumColorFonts != false) (
+> +      lib.optional (builtins.elem "glyf_colr_0" fontFormats) "0"
+> +      ++ lib.optional (builtins.elem "glyf_colr_1" fontFormats) "1"
+> +    );
+> +  };
 
-Done.
+I haven't really figured out a good way to pass arrays when using `env`, so I hope this is okay? Do you know of a better way to do this?

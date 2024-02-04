@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] suitesparse-graphblas: 7.4.4 -> 9.0.1
-Date: Sun, 04 Feb 2024 22:07:55 +0000
-Message-ID: <285599.merged.1707084475@nixpkgs.nixlore.dev>
-In-Reply-To: <285599@nixpkgs.nixlore.dev>
-References: <285599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-openstackclient: 6.4.0 -> 6.5.0
+Date: Sun, 04 Feb 2024 22:08:32 +0000
+Message-ID: <286049.r1861587223@nixpkgs.nixlore.dev>
+In-Reply-To: <286049@nixpkgs.nixlore.dev>
+References: <286049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285599
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286049#pullrequestreview-1861587223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c99f2964cbc580e8cebb88c6050a30d9d5dad76b.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

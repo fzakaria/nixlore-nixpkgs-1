@@ -1,15 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-export: 1.7.1 -> 1.8.0
-Date: Sun, 04 Feb 2024 17:30:59 +0000
-Message-ID: <286062.merged.1707067859@nixpkgs.nixlore.dev>
-In-Reply-To: <286062@nixpkgs.nixlore.dev>
-References: <286062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: substitute modules path
+Date: Sun, 04 Feb 2024 17:35:06 +0000
+Message-ID: <286112.closed.1707068106@nixpkgs.nixlore.dev>
+In-Reply-To: <286112@nixpkgs.nixlore.dev>
+References: <286112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286062
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286112
+X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca3e867682dbf94b001d2c4c38c1fe8b79e47ce.
+Closed without merging.

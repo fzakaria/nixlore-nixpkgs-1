@@ -1,43 +1,47 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: =?utf-8?q?Timo_Myllym=C3=A4ki?= <tmyllymaki@myllymaki.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] flexget: 3.11.33 -> 3.11.34
-Date: Sun, 04 Feb 2024 12:21:11 +0000
-Message-ID: <286267.patch.3a23a3ac34e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] gnomeExtensions.ddterm: fix gjs path
+Date: Sun, 04 Feb 2024 12:21:12 +0000
+Message-ID: <286267.patch.d89c0a9689b3@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/3a23a3ac34e89ad5c28f2098c6288aa9ddc0e708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/d89c0a9689b34a8e649e13b9a10b8ecf35028190
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Flexget/Flexget/compare/refs/tags/v3.11.33...v3.11.34
+The new version has #!@GJS_SHEBANG@ which ended up as #!/usr/bin/gjs -> #!/usr/bin//nix/store../bin/gjs.
 
-Changelog: https://github.com/Flexget/Flexget/releases/tag/v3.11.34
+gnomeExtensions.ddterm: add libhandy as dependency
+
+libhandy was added as dependency on commit: https://github.com/ddterm/gnome-shell-extension-ddterm/commit/eade14f6f4994f501c5290c6e2318c1e7eaee2d3
 ---
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/gnome/extensions/extensionOverrides.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index b2349dff44cf..8f65d33b429f 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/desktops/gnome/extensions/extensionOverrides.nix b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+index 373715d357ed..22eff684afc4 100644
+--- a/pkgs/desktops/gnome/extensions/extensionOverrides.nix
++++ b/pkgs/desktops/gnome/extensions/extensionOverrides.nix
+@@ -9,6 +9,7 @@
+ , hddtemp
+ , libgda
+ , libgtop
++, libhandy
+ , liquidctl
+ , lm_sensors
+ , netcat-gnu
+@@ -47,9 +48,9 @@ super: lib.trivial.pipe super [
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.11.33";
-+  version = "3.11.34";
-   pyproject = true;
- 
-   # Fetch from GitHub in order to use `requirements.in`
-@@ -14,7 +14,7 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "Flexget";
-     repo = "Flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kgTlz3cUztIUKKqmUpUpEwu5qyjE0fCarG/EKJ1PoPc=";
-+    hash = "sha256-g5TmjR3N/21JgXoRy56PN5A+Jbow2DFaAu0ammLtPxw=";
-   };
- 
-   postPatch = ''
+   (patchExtension "ddterm@amezin.github.com" (old: {
+     nativeBuildInputs = [ gobject-introspection wrapGAppsHook3 ];
+-    buildInputs = [ vte ];
++    buildInputs = [ vte libhandy gjs ];
+     postFixup = ''
+-      substituteInPlace "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm" --replace "gjs" "${gjs}/bin/gjs"
++      patchShebangs "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
+       wrapGApp "$out/share/gnome-shell/extensions/ddterm@amezin.github.com/bin/com.github.amezin.ddterm"
+     '';
+   }))

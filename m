@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/bupstash: init module
-Date: Sun, 04 Feb 2024 17:32:41 +0000
-Message-ID: <276866.rc1477399564@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 18:35:13 +0000
+Message-ID: <276866.rc1477418862@nixpkgs.nixlore.dev>
 In-Reply-To: <276866.rc1476843134@nixpkgs.nixlore.dev>
 References: <276866@nixpkgs.nixlore.dev> <276866.rc1476843134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1477399564
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276866#discussion_r1477418862
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          ''command="${bupstash} serve ${
 > +            builtins.toString (builtins.map (a: "--allow-${a}") allowed)
 
-You can fold that into one specialized function call, that is much more common and well understood by most contributors. I think this is a no-brainer.
+Right, a call to `concatMapStringSep` is what is needed

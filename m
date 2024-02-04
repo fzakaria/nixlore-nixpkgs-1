@@ -1,27 +1,17 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "cwp" <cwp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmoji-color,openmoji-black: 14.0.0 -> 15.0.0
-Date: Sun, 04 Feb 2024 18:47:39 +0000
-Message-ID: <275871.rc1477420586@nixpkgs.nixlore.dev>
-In-Reply-To: <275871.rc1475119115@nixpkgs.nixlore.dev>
-References: <275871@nixpkgs.nixlore.dev> <275871.rc1475119115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Fix venv creation in Python environments
+Date: Sun, 04 Feb 2024 19:06:50 +0000
+Message-ID: <275701.c1925883990@nixpkgs.nixlore.dev>
+In-Reply-To: <275701@nixpkgs.nixlore.dev>
+References: <275701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275871#discussion_r1477420586
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275701#issuecomment-1925883990
+X-GitHub-Login: cwp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/openmoji/default.nix b/pkgs/data/fonts/openmoji/default.nix
-> @@ -1,93 +1,83 @@
-> [...]
-> +    methods_black = builtins.filter (m: builtins.elem m fontFormats) methods.black;
-> +    methods_color = builtins.filter (m: builtins.elem m fontFormats) methods.color;
-> +    saturations = lib.optional (methods_black != [ ]) "black" ++ lib.optional (methods_color != [ ]) "color";
-> +    maximumColorVersions = lib.optionals (buildMaximumColorFonts != false) (
-> +      lib.optional (builtins.elem "glyf_colr_0" fontFormats) "0"
-> +      ++ lib.optional (builtins.elem "glyf_colr_1" fontFormats) "1"
-> +    );
-> +  };
+@3541 Nice, I do think that's the right approach
 
-I haven't really figured out a good way to pass arrays when using `env`, so I hope this is okay? Do you know of a better way to do this?
+I've been digging into the python interpreter code to see exactly what it's doing with argv0. There seems to be a lot of special handling for PyLauncher, so that might be something we could exploit.

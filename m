@@ -1,19 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gtk4:_4.12.4_=E2=86=92_4.12.5?=
-Date: Sun, 04 Feb 2024 16:02:35 +0000
-Message-ID: <286303.r1861466354@nixpkgs.nixlore.dev>
-In-Reply-To: <286303@nixpkgs.nixlore.dev>
-References: <286303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: fix build on musl
+Date: Sun, 04 Feb 2024 16:05:35 +0000
+Message-ID: <286244.rc1477350105@nixpkgs.nixlore.dev>
+In-Reply-To: <286244.rc1477331360@nixpkgs.nixlore.dev>
+References: <286244@nixpkgs.nixlore.dev> <286244.rc1477331360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286303#pullrequestreview-1861466354
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286244#discussion_r1477350105
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+> @@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-YSZqsa/J1z28YKiyr3PpnS/f9H2ZVE0IV2Dk+mZ7XdE=";
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isMusl [
+> +    ./libgudev-disable-test-double.patch # disable a tests that requires a correct implementation of locales
+> +  ];
 
-NEWS look okay, demo works.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+Done

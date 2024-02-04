@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.neo: 0.12.0 -> 0.13.0
-Date: Sun, 04 Feb 2024 14:29:40 +0000
-Message-ID: <286138.merged.1707056980@nixpkgs.nixlore.dev>
-In-Reply-To: <286138@nixpkgs.nixlore.dev>
-References: <286138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault-bin: 1.15.4 -> 1.15.5
+Date: Sun, 04 Feb 2024 14:30:22 +0000
+Message-ID: <286118.r1861448005@nixpkgs.nixlore.dev>
+In-Reply-To: <286118@nixpkgs.nixlore.dev>
+References: <286118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286138
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286118#pullrequestreview-1861448005
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b51ac738cf491dd485717e0709562a710328a449.
+Approved.
+
+Result of `nixpkgs-review pr 286118` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vault-bin
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

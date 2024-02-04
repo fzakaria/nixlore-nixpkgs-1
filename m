@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ytmusicapi: 1.5.1 -> 1.5.2
-Date: Sun, 04 Feb 2024 16:30:04 +0000
-Message-ID: <286318.patch.673b4c4953f2@nixpkgs.nixlore.dev>
-In-Reply-To: <286318@nixpkgs.nixlore.dev>
-References: <286318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: Pass -split-sections when cross-compiling
+Date: Sun, 04 Feb 2024 16:31:03 +0000
+Message-ID: <286317.rc1477365247@nixpkgs.nixlore.dev>
+In-Reply-To: <286317.patch.c08216e896ee@nixpkgs.nixlore.dev>
+References: <286317@nixpkgs.nixlore.dev> <286317.patch.c08216e896ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286318/commits/673b4c4953f2d304a130c5d90b6a0f7f13a40be1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286317#discussion_r1477365247
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ytmusicapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -245,8 +245,7 @@ let
+> [...]
+>      "--enable-library-vanilla"  # TODO: Should this be configurable?
+>      (enableFeature enableLibraryForGhci "library-for-ghci")
+> -  ] ++ optionals (enableDeadCodeElimination && (lib.versionOlder "8.0.1" ghc.version)) [
+> -     "--ghc-option=-split-sections"
+> +    (enableFeature enableDeadCodeElimination "split-sections")
+>    ] ++ optionals dontStrip [
+>      "--disable-library-stripping"
+>      "--disable-executable-stripping"
 
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index a52954af91f2..700a250130aa 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "1.5.1";
-+  version = "1.5.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "sigma67";
-     repo = "ytmusicapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-9HpGmilaV5AhzN90/KLFpJjOZJMKS8SjuSE8cXLcBNA=";
-+    hash = "sha256-3dJ9Mu1cblBJh3BVEyxdfO+RD8kSxpdvnvox7ljMWT4=";
-   };
- 
-   nativeBuildInputs = [
+The change makes me wonder whether using `enableFeature` would be ok for the stripping part here, too?
+
+```suggestion
+    (enableFeature !dontStrip "library-stripping")
+    (enableFeature !dontStrip "executable-stripping")
+```
+
+This would pass `--enable-xxx-stripping` explicitly. Both seem to default to true, although this is not 100% clear from the [docs for library-stripping](https://cabal.readthedocs.io/en/3.10/cabal-project.html#cfg-field-library-stripping).

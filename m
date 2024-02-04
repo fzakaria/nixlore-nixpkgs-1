@@ -1,26 +1,109 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: fix build on musl
+Subject: [PATCH 037/100] haskellPackages.hip: allow more simplifier ticks for GHC >= 9.6
 Date: Sun, 04 Feb 2024 15:02:28 +0000
-Message-ID: <286244.rc1477339743@nixpkgs.nixlore.dev>
-In-Reply-To: <286244.rc1477331360@nixpkgs.nixlore.dev>
-References: <286244@nixpkgs.nixlore.dev> <286244.rc1477331360@nixpkgs.nixlore.dev>
+Message-ID: <286305.patch.4c27ef073812@nixpkgs.nixlore.dev>
+In-Reply-To: <286305@nixpkgs.nixlore.dev>
+References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286244#discussion_r1477339743
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/4c27ef073812cca25178bc5d6e467a92229355ce
+X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-> @@ -25,6 +25,15 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-YSZqsa/J1z28YKiyr3PpnS/f9H2ZVE0IV2Dk+mZ7XdE=";
->    };
->  
-> +  patches = lib.optionals stdenv.hostPlatform.isMusl [
-> +    ./libgudev-disable-test-double.patch # disable a tests that requires a correct implementation of locales
-> +  ];
+Co-authored-by: Rodney Lorrimar <dev@rodney.id.au>
+---
+ .../haskell-modules/configuration-ghc-9.6.x.nix    |  4 ++++
+ .../haskell-modules/configuration-ghc-9.8.x.nix    | 14 ++++++++++++++
+ .../transitive-broken.yaml                         |  1 -
+ .../haskell-modules/hackage-packages.nix           |  1 -
+ 4 files changed, 18 insertions(+), 2 deletions(-)
 
-Probably best to commit the patch rather than fetchpatch-ing, because it might not stick around if they rebase merge and I delete the branch.
-
-(Other patch file also needs to be removed now, btw.)
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 5eecffa508bf..03d601a25400 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -167,6 +167,10 @@ self: super: {
+   # Pending text-2.0 support https://github.com/gtk2hs/gtk2hs/issues/327
+   gtk = doJailbreak super.gtk;
+ 
++  # 2023-12-23: It needs this to build under ghc-9.6.3.
++  #   A factor of 100 is insufficent, 200 seems seems to work.
++  hip = appendConfigureFlag "--ghc-options=-fsimpl-tick-factor=200" super.hip;
++
+   # Doctest comments have bogus imports.
+   bsb-http-chunked = dontCheck super.bsb-http-chunked;
+ 
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index bef23660b94a..92177fcd0740 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -49,8 +49,10 @@ self: super: {
+   unix = null;
+   xhtml = null;
+ 
++  #
+   # HLS
+   # https://haskell-language-server.readthedocs.io/en/latest/support/plugin-support.html
++  #
+   haskell-language-server = super.haskell-language-server.override {
+     hls-class-plugin = null;
+     hls-fourmolu-plugin = null;
+@@ -64,7 +66,9 @@ self: super: {
+     hls-stylish-haskell-plugin = null;
+   };
+ 
++  #
+   # Version upgrades
++  #
+   th-abstraction = doDistribute self.th-abstraction_0_6_0_0;
+   ghc-lib-parser = doDistribute self.ghc-lib-parser_9_8_1_20231121;
+   ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_8_0_0;
+@@ -94,7 +98,9 @@ self: super: {
+   # https://github.com/judah/terminfo/pull/55#issuecomment-1876894232
+   terminfo_0_4_1_6 = doJailbreak super.terminfo_0_4_1_6;
+ 
++  #
+   # Test suite issues
++  #
+   unordered-containers = dontCheck super.unordered-containers; # ChasingBottoms doesn't support base 4.20
+   lifted-base = dontCheck super.lifted-base; # doesn't compile with transformers == 0.6.*
+   # https://github.com/wz1000/HieDb/issues/64
+@@ -103,4 +109,12 @@ self: super: {
+       "--match" "!/hiedb/Command line/point-info/correctly prints type signatures/"
+     ];
+   }) super.hiedb;
++
++  #
++  # Other build fixes
++  #
++
++  # 2023-12-23: It needs this to build under ghc-9.6.3.
++  #   A factor of 100 is insufficent, 200 seems seems to work.
++  hip = appendConfigureFlag "--ghc-options=-fsimpl-tick-factor=200" super.hip;
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index fb116e35e1cb..5a7b85ddf221 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2071,7 +2071,6 @@ dont-distribute-packages:
+  - hinduce-examples
+  - hinvaders
+  - hinze-streams
+- - hip
+  - hipbot
+  - hipe
+  - hipsql-client
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index a5bd34592195..dc370129bac8 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -147003,7 +147003,6 @@ self: {
+        ];
+        description = "Haskell Image Processing (HIP) Library";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hipbot" = callPackage

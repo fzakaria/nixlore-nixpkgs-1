@@ -1,49 +1,60 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hal-hardware-analyzer: fix build on darwin
-Date: Sun, 04 Feb 2024 11:36:45 +0000
-Message-ID: <286257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hal-hardware-analyzer: fix build on darwin
+Date: Sun, 04 Feb 2024 11:36:46 +0000
+Message-ID: <286257.patch.a9efe8b6357c@nixpkgs.nixlore.dev>
+In-Reply-To: <286257@nixpkgs.nixlore.dev>
+References: <286257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286257/commits/a9efe8b6357cde039aea10bd4d0473f07ebbbb35
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allow old `igraph` to build on modern clang by ignoring some new warnings, and build with sdk 11 to avoid memstream problems.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+allow old igraph to build on modern clang by ignoring some new
+warnings, and build with sdk 11 to avoid memstream problems
 ---
+ .../science/electronics/hal-hardware-analyzer/default.nix   | 6 +++++-
+ pkgs/top-level/all-packages.nix                             | 4 +++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286257
-base-commit: 1be8478d00f91aa3a1980093c8accf0ce54d33bf
+diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+index 51e1011b8a2f..cfafcac16d47 100644
+--- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
++++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+@@ -44,6 +44,11 @@ let
+         --replace "igraph_scg_grouping3" "" \
+         --replace "igraph_scg_semiprojectors2" ""
+     '';
++    NIX_CFLAGS_COMPILE = (prev.NIX_CFLAGS_COMPILE or []) ++ lib.optionals stdenv.cc.isClang [
++      "-Wno-strict-prototypes"
++      "-Wno-unused-but-set-parameter"
++      "-Wno-unused-but-set-variable"
++    ];
+     # general options brought back from the old 0.9.x package
+     buildInputs = prev.buildInputs ++ [ suitesparse ];
+     cmakeFlags = prev.cmakeFlags ++ [ "-DIGRAPH_USE_INTERNAL_CXSPARSE=OFF" ];
+@@ -132,7 +137,6 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "A comprehensive reverse engineering and manipulation framework for gate-level netlists";
+     homepage = "https://github.com/emsec/hal";
+     license = licenses.mit;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 03769b97d6c5..2d9605cd20a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9106,7 +9106,9 @@ with pkgs;
+ 
+   hatch = python3Packages.callPackage ../development/tools/hatch { };
+ 
+-  hal-hardware-analyzer = libsForQt5.callPackage ../applications/science/electronics/hal-hardware-analyzer { };
++  hal-hardware-analyzer = libsForQt5.callPackage ../applications/science/electronics/hal-hardware-analyzer {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
++  };
+ 
+   half = callPackage ../development/libraries/half { };
+ 

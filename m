@@ -1,32 +1,38 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cavalier: 2023.01.29 -> 2024.1.0, refactor
-Date: Sun, 04 Feb 2024 15:54:31 +0000
-Message-ID: <285967.c1925802890@nixpkgs.nixlore.dev>
-In-Reply-To: <285967@nixpkgs.nixlore.dev>
-References: <285967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffglue: add missing `meta.mainProgram` value
+Date: Sun, 04 Feb 2024 16:04:30 +0000
+Message-ID: <285766.c1925806151@nixpkgs.nixlore.dev>
+In-Reply-To: <285766@nixpkgs.nixlore.dev>
+References: <285766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285967#issuecomment-1925802890
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285766#issuecomment-1925806151
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't managed to get this to work:
-```
-✗  nix run github:zendo/nixpkgs/upd/cavalier#cavalier  
+I could use `nix build '.#sniffglue'` to build it.
+```bash
+$ nix build '.#sniffglue'
 
-(process:19445): Adwaita-WARNING **: 17:51:47.077: Using GtkSettings:gtk-application-prefer-dark-theme with libadwaita is unsupported. Please use AdwStyleManager:color-scheme instead.
-[AURA] Listening to commands.
-UnhandledException - unhandled exception: System.ComponentModel.Win32Exception (2): An error occurred trying to start process 'cava' with working directory '/home/username/nixpkgs'. No such file or directory
-   at System.Diagnostics.Process.ForkAndExecProcess(ProcessStartInfo startInfo, String resolvedFilename, String[] argv, String[] envp, String cwd, Boolean setCredentials, UInt32 userId, UInt32 groupId, UInt32[] groups, Int32& stdinFd, Int32& stdoutFd, Int32& stderrFd, Boolean usesTerminal, Boolean throwOnNoExec)
-   at System.Diagnostics.Process.StartCore(ProcessStartInfo startInfo)
-   at NickvisionCavalier.Shared.Models.CAVA.Restart() in /build/source/NickvisionCavalier.Shared/Models/CAVA.cs:line 99
-   at NickvisionCavalier.Shared.Controllers.DrawingViewController..ctor() in /build/source/NickvisionCavalier.Shared/Controllers/DrawingViewController.cs:line 23
-   at NickvisionCavalier.GNOME.Views.MainWindow..ctor(Builder builder, MainWindowController controller, Application application) in /build/source/NickvisionCavalier.GNOME/Views/MainWindow.cs:line 46
-   at NickvisionCavalier.GNOME.Views.MainWindow..ctor(MainWindowController controller, Application application) in /build/source/NickvisionCavalier.GNOME/Views/MainWindow.cs:line 128
-   at NickvisionCavalier.GNOME.Program.OnActivate(Application sedner, EventArgs e) in /build/source/NickvisionCavalier.GNOME/Program.cs:line 105
-   at GObject.Signal`1.<>c__DisplayClass11_0.<Connect>b__0(Value returnValue, Value[] parameters)
-   at GObject.Closure.InternalCallback(IntPtr closure, IntPtr returnValuePtr, UInt32 nParamValues, ValueData[] paramValuesData, IntPtr invocationHint, IntPtr userData)
+$ file result
+result: symbolic link to /nix/store/z8vlzrjnq6k0mmc8sv12d93b36ycgvq8-sniffglue-0.16.0
 
+$ ./result/bin/sniffglue -h
+Usage: sniffglue [OPTIONS] [DEVICE]
+
+Arguments:
+  [DEVICE]  The device or file to read packets from
+
+Options:
+  -p, --promisc                   Set device to promiscuous mode
+      --debugging                 Show fully dissected packets with all headers for development
+  -j, --json                      Json output (unstable)
+  -v, --verbose...                Increase filter sensitivity to show more (possibly less useful) packets.
+                                  The default only shows few packets, this flag can be specified multiple times. (maximum: 4)
+  -r, --read                      Open a pcap file instead of a device
+  -n, --threads <THREADS>         Number of packet parsing threads (defaults to number of cpu cores)
+      --insecure-disable-seccomp  Disable syscall filter sandbox, this flag disables security features in sniffglue, please file a bug report if you need this option
+  -h, --help                      Print help
 ```

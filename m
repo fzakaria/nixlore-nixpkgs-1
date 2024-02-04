@@ -1,40 +1,114 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aidan Gauland" <aidalgol@fastmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python311Packages.duckdb-engine: 0.12.0 -> 0.12.1
-Date: Sun, 04 Feb 2024 12:21:26 +0000
-Message-ID: <286267.patch.015325578542@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] libXNVCtrl: build shared library
+Date: Sun, 04 Feb 2024 12:21:27 +0000
+Message-ID: <286267.patch.b57aa8829191@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/0153255785421b5ec4eba4e3d337b3c3a7f1a779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/b57aa88291910689aeaa83ff40dd02c50ab8199b
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The libXNVCtrl library is used by several programs in nixpkgs to get
+Nvidia GPU stats, and they all load the library dynamically, but the
+libXNVCtrl package only builds a static library.  There is no build flag
+to enable this, so we have to patch the Makefile to produce a shared
+library.
 
-diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
-index eb596f7413ec..5b13f55ebed9 100644
---- a/pkgs/development/python-modules/duckdb-engine/default.nix
-+++ b/pkgs/development/python-modules/duckdb-engine/default.nix
-@@ -17,7 +17,7 @@
+Based on a patch by @negativo17 for Fedora.
+https://github.com/negativo17/nvidia-settings/blob/master/nvidia-settings-libXNVCtrl.patch
+---
+ .../libxnvctrl-build-shared-3xx.patch         | 24 +++++++++++++++++++
+ .../nvidia-x11/libxnvctrl-build-shared.patch  | 21 ++++++++++++++++
+ .../os-specific/linux/nvidia-x11/settings.nix |  9 +++++++
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared-3xx.patch
+ create mode 100644 pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared.patch
+
+diff --git a/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared-3xx.patch b/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared-3xx.patch
+new file mode 100644
+index 000000000000..d2e074add754
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared-3xx.patch
+@@ -0,0 +1,24 @@
++--- a/src/libXNVCtrl/Makefile
+++++ b/src/libXNVCtrl/Makefile
++@@ -33,6 +33,8 @@
++ 
++ LIBXNVCTRL = libXNVCtrl.a
++ 
+++LIBXNVCTRL_SHARED = $(OUTPUTDIR)/libXNVCtrl.so
+++
++ LIBXNVCTRL_PROGRAM_NAME = "libXNVCtrl"
++ 
++ LIBXNVCTRL_VERSION := $(NVIDIA_VERSION)
++@@ -62,6 +64,12 @@
++ $(LIBXNVCTRL) : $(OBJS)
++ 	$(AR) ru $@ $(OBJS)
++ 
+++$(LIBXNVCTRL_SHARED): $(LIBXNVCTRL_OBJ)
+++	$(RM) $@ $@.*
+++	$(CC) -shared -Wl,-soname=$(@F).0 -o $@.0.0.0 $(LDFLAGS) $^ -lXext -lX11
+++	ln -s $(@F).0.0.0 $@.0
+++	ln -s $(@F).0 $@
+++
++ # define the rule to build each object file
++ $(foreach src,$(SRC),$(eval $(call DEFINE_OBJECT_RULE,TARGET,$(src))))
++ 
+diff --git a/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared.patch b/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared.patch
+new file mode 100644
+index 000000000000..ad1dc1eae400
+--- /dev/null
++++ b/pkgs/os-specific/linux/nvidia-x11/libxnvctrl-build-shared.patch
+@@ -0,0 +1,21 @@
++--- a/src/libXNVCtrl/xnvctrl.mk
+++++ b/src/libXNVCtrl/xnvctrl.mk
++@@ -39,6 +39,8 @@
++ 
++ LIBXNVCTRL = $(OUTPUTDIR)/libXNVCtrl.a
++ 
+++LIBXNVCTRL_SHARED = $(OUTPUTDIR)/libXNVCtrl.so
+++
++ LIBXNVCTRL_SRC = $(XNVCTRL_DIR)/NVCtrl.c
++ 
++ LIBXNVCTRL_OBJ = $(call BUILD_OBJECT_LIST,$(LIBXNVCTRL_SRC))
++@@ -47,3 +49,9 @@
++ 
++ $(LIBXNVCTRL) : $(LIBXNVCTRL_OBJ)
++ 	$(call quiet_cmd,AR) ru $@ $(LIBXNVCTRL_OBJ)
+++
+++$(LIBXNVCTRL_SHARED): $(LIBXNVCTRL_OBJ)
+++	$(RM) $@ $@.*
+++	$(CC) -shared -Wl,-soname=$(@F).0 -o $@.0.0.0 $(LDFLAGS) $^ -lXext -lX11
+++	ln -s $(@F).0.0.0 $@.0
+++	ln -s $(@F).0 $@
+diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+index 2d9dfd81829e..0df0989c123d 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
+@@ -43,6 +43,14 @@ let
  
- buildPythonPackage rec {
-   pname = "duckdb-engine";
--  version = "0.12.0";
-+  version = "0.12.1";
-   pyproject = true;
+     makeFlags = [
+       "OUTPUTDIR=." # src/libXNVCtrl
++      "libXNVCtrl.a"
++      "libXNVCtrl.so"
++    ];
++
++    patches = [
++      # Patch the Makefile to also produce a shared library.
++      (if lib.versionOlder nvidia_x11.settingsVersion "400" then ./libxnvctrl-build-shared-3xx.patch
++      else ./libxnvctrl-build-shared.patch)
+     ];
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     repo = "duckdb_engine";
-     owner = "Mause";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-cm0vbz0VZ2Ws6FDWJO16q4KZW2obs0CBNrfY9jmR+6A=";
-+    hash = "sha256-+l6sRZHJnLfei1LR8WHqpC+0+91VLYKXn2e0w9+QRyk=";
+     installPhase = ''
+@@ -52,6 +60,7 @@ let
+       cp libXNVCtrl.a $out/lib
+       cp NVCtrl.h     $out/include/NVCtrl
+       cp NVCtrlLib.h  $out/include/NVCtrl
++      cp -P libXNVCtrl.so* $out/lib
+     '';
    };
  
-   nativeBuildInputs = [ poetry-core ];

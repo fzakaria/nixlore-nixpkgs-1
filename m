@@ -1,55 +1,79 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: =?utf-8?q?Joel_H=C3=B6ner?= <athre0z@zyantific.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zydis: 4.0.0 -> 4.1.0
-Date: Sun, 04 Feb 2024 21:34:46 +0000
-Message-ID: <286371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zydis: v4.0.0 -> v4.1.0
+Date: Sun, 04 Feb 2024 21:34:47 +0000
+Message-ID: <286371.patch.4b68221fbaeb@nixpkgs.nixlore.dev>
+In-Reply-To: <286371@nixpkgs.nixlore.dev>
+References: <286371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286371/commits/4b68221fbaebfd39c575bde7449135355554c926
 X-GitHub-Login: athre0z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates Zydis from v4.0.0 -> v4.1.0, the latest version as of writing.
-
-Zydis release: https://github.com/zyantific/zydis/releases/tag/v4.1.0
-
-The Zycore "sub-derivation" is also updated to v1.5.0. This is the Zycore version required by v4.1.0 and is also the latest version as of writing.
-
-Zycore release: https://github.com/zyantific/zycore-c/releases/tag/v1.5.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/zydis/default.nix | 13 ++-----------
+ pkgs/development/libraries/zydis/zycore.nix  |  4 ++--
+ 2 files changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286371
-base-commit: 4cf45689d470c5dbf83f9b00f25dd670237efe0d
+diff --git a/pkgs/development/libraries/zydis/default.nix b/pkgs/development/libraries/zydis/default.nix
+index e889d92273ef..16379f63c9b2 100644
+--- a/pkgs/development/libraries/zydis/default.nix
++++ b/pkgs/development/libraries/zydis/default.nix
+@@ -13,33 +13,24 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "zydis";
+-  version = "4.0.0";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zyantific";
+     repo = "zydis";
+     rev = "v${version}";
+-    hash = "sha256-/no/8FNa5LlwhZMSMao4/cwZk6GlamLjqr+isbh6tEI=";
++    hash = "sha256-akusu0T7q5RX4KGtjRqqOFpW5i9Bd1L4RVZt8Rg3PJY=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ zycore ];
+   cmakeFlags = [
+-    "-DZYAN_SYSTEM_ZYCORE=ON"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+   ];
+ 
+   doCheck = true;
+   nativeCheckInputs = [ python3 ];
+-  checkPhase = ''
+-    pushd ../tests
+-    python3 ./regression.py test ../build/ZydisInfo
+-    python3 ./regression_encoder.py \
+-      ../build/Zydis{Fuzz{ReEncoding,Encoder},TestEncoderAbsolute}
+-    popd
+-  '';
+-
+   passthru = { inherit zycore; };
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/libraries/zydis/zycore.nix b/pkgs/development/libraries/zydis/zycore.nix
+index c0ad668d1227..a070f761677d 100644
+--- a/pkgs/development/libraries/zydis/zycore.nix
++++ b/pkgs/development/libraries/zydis/zycore.nix
+@@ -5,13 +5,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zycore";
+-  version = "1.4.1";
++  version = "1.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zyantific";
+     repo = "zycore-c";
+     rev = "v${version}";
+-    hash = "sha256-kplUgrYecymGxz92tEU6H+NNtcN/Ao/tmmqdVo2c7HA=";
++    hash = "sha256-Kz51EIaw4RwrOKXhuDXAFieGF1mS+HL06gEuj+cVJmk=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

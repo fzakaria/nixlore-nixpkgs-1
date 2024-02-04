@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-openstackclient: 6.4.0 -> 6.5.0
-Date: Sun, 04 Feb 2024 22:08:45 +0000
-Message-ID: <286049.merged.1707084525@nixpkgs.nixlore.dev>
-In-Reply-To: <286049@nixpkgs.nixlore.dev>
-References: <286049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailcatcher: fix libxml2.12 breaking change
+Date: Sun, 04 Feb 2024 22:15:26 +0000
+Message-ID: <285822.c1925943346@nixpkgs.nixlore.dev>
+In-Reply-To: <285822@nixpkgs.nixlore.dev>
+References: <285822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285822#issuecomment-1925943346
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5822070afebef7cecd2e15312b158bff45816546.
+not saying that it's wrong to update the lockfile resolution but I am missing something, why do you say it's broken?
+
+the nixos test runs fine and so are my manual tests, what are you experiencing @szucsitg ?

@@ -1,19 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
-Date: Sun, 04 Feb 2024 23:37:47 +0000
-Message-ID: <286341.c1925983985@nixpkgs.nixlore.dev>
-In-Reply-To: <286341@nixpkgs.nixlore.dev>
-References: <286341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.1.8 -> 2.2.1
+Date: Sun, 04 Feb 2024 23:41:23 +0000
+Message-ID: <286384.r1861633684@nixpkgs.nixlore.dev>
+In-Reply-To: <286384@nixpkgs.nixlore.dev>
+References: <286384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#issuecomment-1925983985
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286384#pullrequestreview-1861633684
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I poked around the upstream repo, and it appears fastfetch needs `lscpu` from util-linux but not any headers. You might need to wrap it to make sure `lscpu` is available at runtime or patch `src/detection/cpu/cpu_linux.c` with the full path.
-> 
-> https://github.com/fastfetch-cli/fastfetch/blob/736d5316cc680eae82e60873fd03a1e51e9d2cc2/src/detection/cpu/cpu_linux.c#L173
+Changes requested.
 
-Since they separate their detection by linux/mac etc. I think we could get away with just moving util-linux to the linux section of buildInputs and wouldn't have the clash on darwin.
+Thanks for the contribution! Since there's a lockfile for this package, that should be updated as well.
+
+The easiest way to do this would be to run `nix-update espanso` from the root of your nixpkgs clone.
+
+Also, please make sure to follow the guidelines in CONTRIBUTING.md, particularly which branch to make PRs against as well as the commit message format.

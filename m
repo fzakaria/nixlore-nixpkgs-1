@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vault-medusa: 0.4.1 -> 0.7.0
-Date: Sun, 04 Feb 2024 22:29:05 +0000
-Message-ID: <286381.patch.c7cd34defe95@nixpkgs.nixlore.dev>
-In-Reply-To: <286381@nixpkgs.nixlore.dev>
-References: <286381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: fix fhsenv etc entries
+Date: Sun, 04 Feb 2024 22:29:38 +0000
+Message-ID: <286360.c1925947478@nixpkgs.nixlore.dev>
+In-Reply-To: <286360@nixpkgs.nixlore.dev>
+References: <286360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286381/commits/c7cd34defe95c5fb2b206abbacd84dcab94b97b1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286360#issuecomment-1925947478
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vault-medusa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+A quick test shows that `bwrap --ro-bind` binds the target of the symlink when used on a symlink, which shouldn't normally cause any problems, when the target is static, which in this case it is.
 
-diff --git a/pkgs/tools/security/vault-medusa/default.nix b/pkgs/tools/security/vault-medusa/default.nix
-index 9cd6bd1fd46e..382a732cf6b5 100644
---- a/pkgs/tools/security/vault-medusa/default.nix
-+++ b/pkgs/tools/security/vault-medusa/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "vault-medusa";
--  version = "0.4.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "jonasvinther";
-     repo = "medusa";
-     rev = "v${version}";
--    sha256 = "sha256-VL22p723LDHpn+WhKoPm3u1uSTMofJpy3tZNlgcWQSk=";
-+    sha256 = "sha256-8lbaXcu+o+grbFPJxZ6p/LezxDFCUvOQyX49zX4V/v0=";
-   };
- 
--  vendorHash = "sha256-pptAtzw9vRguQJK73kjfM/wnTJDekXBWV3Yeb8p8LOY=";
-+  vendorHash = "sha256-/8wusZt0BQ//HCokjiSpsgsGb19FggrGrEuhCrwm9L0=";
- 
-   meta = with lib; {
-     description = "A cli tool for importing and exporting Hashicorp Vault secrets";
+In the case of `/etc/mtab` in the FHS env, it shows as zero length because the eventual target of the symlink chain is in `/proc`, and proc doesn't report file sizes accurately, but the contents are there.
+
+```console
+$ steam-run bash
+$ ls -l /etc/mtab
+-r--r--r-- 1 tejing users 0 Feb  4 17:27 /etc/mtab
+$ wc -l /etc/mtab
+71 /etc/mtab
+```
+
+I'm still not seeing a reason this is necessary.

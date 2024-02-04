@@ -1,51 +1,55 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_devpi-server:_add_py_as_runtime_dep,_post-instal_te?= =?utf-8?q?st_to_ensure_execu=E2=80=A6?=
-Date: Sun, 04 Feb 2024 03:27:52 +0000
-Message-ID: <286205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devpi-server: add py as runtime dep, add version test
+Date: Sun, 04 Feb 2024 03:27:53 +0000
+Message-ID: <286205.patch.14ba13d9ea3f@nixpkgs.nixlore.dev>
+In-Reply-To: <286205@nixpkgs.nixlore.dev>
+References: <286205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286205/commits/14ba13d9ea3f60b1764cf0a585c6f1eecd0cf407
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-the test is not performed in the postCheck phase because the dependency py was previously provided as nativeTestInput. Running test in the installPhase ensure no extra dependencies are used which are not available at runtime
+the test is not performed in the postCheck phase because the dependency py was previously
+provided as nativeTestInput. Running test in the installPhase ensure no extra
+dependencies are used which are not available at runtime
 
 fixes #286156
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/devpi-server/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286205
-base-commit: e1297790f1c4ef4f607a907ba9ce0c4b3a557609
+diff --git a/pkgs/development/tools/devpi-server/default.nix b/pkgs/development/tools/devpi-server/default.nix
+index 00511c83801d..0b64f8c615af 100644
+--- a/pkgs/development/tools/devpi-server/default.nix
++++ b/pkgs/development/tools/devpi-server/default.nix
+@@ -20,6 +20,8 @@
+ , strictyaml
+ , waitress
+ , webtest
++, testers
++, devpi-server
+ }:
+ 
+ 
+@@ -64,6 +66,7 @@ buildPythonApplication rec {
+     setuptools
+     strictyaml
+     waitress
++    py
+   ] ++ passlib.optional-dependencies.argon2;
+ 
+   nativeCheckInputs = [
+@@ -103,6 +106,10 @@ buildPythonApplication rec {
+     "devpi_server"
+   ];
+ 
++  passthru.tests.version = testers.testVersion {
++    package = devpi-server;
++  };
++
+   meta = with lib;{
+     homepage = "http://doc.devpi.net";
+     description = "Github-style pypi index server and packaging meta tool";

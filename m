@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
-Date: Sun, 04 Feb 2024 23:11:17 +0000
-Message-ID: <285801.r1861598629@nixpkgs.nixlore.dev>
-In-Reply-To: <285801@nixpkgs.nixlore.dev>
-References: <285801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apparmor-utils: fix aa-remove-unknown read check
+Date: Sun, 04 Feb 2024 23:11:19 +0000
+Message-ID: <285915.c1925960751@nixpkgs.nixlore.dev>
+In-Reply-To: <285915@nixpkgs.nixlore.dev>
+References: <285915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#pullrequestreview-1861598629
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285915#issuecomment-1925960751
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+This needs to go to staging.

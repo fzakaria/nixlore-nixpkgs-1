@@ -1,26 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.33 -> 1.34.34
-Date: Sun, 04 Feb 2024 21:34:50 +0000
-Message-ID: <286369.c1925925525@nixpkgs.nixlore.dev>
-In-Reply-To: <286369@nixpkgs.nixlore.dev>
-References: <286369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Sun, 04 Feb 2024 21:35:46 +0000
+Message-ID: <286176.rc1477448462@nixpkgs.nixlore.dev>
+In-Reply-To: <286176.rc1477425121@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev> <286176.rc1477425121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286369#issuecomment-1925925525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1477448462
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +
+> +          lowerdir = map (s: prefix + s) config.overlay.lowerdir;
+> +          upperdir = prefix + config.overlay.upperdir;
+> +          workdir = prefix + config.overlay.workdir;
+> +        in
+> +        [
+> +          "x-systemd.wanted-by=local-fs.target"
+> +          "x-systemd.before=local-fs.target"
 
-  8 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
+The issue is, fstab generator doesn't take care of this outside the initrd. If I don't add them, the overlays sometimes don't get mounted at all.

@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roomeqwizard: 5.30.5 -> 5.30.8
-Date: Sun, 04 Feb 2024 14:08:29 +0000
-Message-ID: <286290.patch.362b494c82c5@nixpkgs.nixlore.dev>
-In-Reply-To: <286290@nixpkgs.nixlore.dev>
-References: <286290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Sun, 04 Feb 2024 14:08:55 +0000
+Message-ID: <286176.rc1477319821@nixpkgs.nixlore.dev>
+In-Reply-To: <286176.rc1477288963@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev> <286176.rc1477288963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286290/commits/362b494c82c5618345db9fbfa45b633cdc78ec2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1477319821
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/roomeqwizard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +          # workdir.
+> +          after = [ "sysroot.mount" ];
+> +          unitConfig = {
+> +            DefaultDependencies = false;
+> +          };
+> +          serviceConfig = {
+> +            Type = "oneshot";
+> +            ExecStart = "${pkgs.coreutils}/bin/mkdir -p -m 0755 ${toString upperdir} ${toString workdir}";
 
-diff --git a/pkgs/applications/audio/roomeqwizard/default.nix b/pkgs/applications/audio/roomeqwizard/default.nix
-index 7292f9694b00..80b5f733ce06 100644
---- a/pkgs/applications/audio/roomeqwizard/default.nix
-+++ b/pkgs/applications/audio/roomeqwizard/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roomeqwizard";
--  version = "5.30.5";
-+  version = "5.30.8";
- 
-   src = fetchurl {
-     url = "https://www.roomeqwizard.com/installers/REW_linux_no_jre_${lib.replaceStrings [ "." ] [ "_" ] version}.sh";
--    sha256 = "sha256-lxOI6vvPFtC/oYs2cKV0IhRbvaFzK8wBmSXPUwhAsi0=";
-+    sha256 = "sha256-ZHxMwbT2SoWEIuBJEuuVhU26V4NAbJKqx3lawedIwYo=";
-   };
- 
-   dontUnpack = true;
+Maybe? I think `overlay.mode` would suggest that you somehow set the mode of the overlay instead (as opposed to the directories backing the writable layer). Also not sure if changing the mode is allowed or sensible. I'd book this a future improvement if we find out that we need/want it.

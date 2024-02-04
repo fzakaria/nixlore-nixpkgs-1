@@ -1,33 +1,36 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] haskellPackages.brick: disable tests
-Date: Sun, 04 Feb 2024 15:02:55 +0000
-Message-ID: <286305.patch.2721b4501461@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] haskellPackages.hnix: allow free 5.2
+Date: Sun, 04 Feb 2024 15:02:56 +0000
+Message-ID: <286305.patch.c4a42ee02934@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/2721b450146183d0e53279a9386b4c4a4896353a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/c4a42ee0293432a951f80387953c2fdca34da273
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7d8ad48419e0..147c234c04c1 100644
+index 147c234c04c1..71c457ded600 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -279,6 +279,10 @@ self: super: {
-   # 2023-04-17: https://gitlab.haskell.org/ghc/ghc-debug/-/issues/20
-   ghc-debug-brick = doJailbreak super.ghc-debug-brick;
+@@ -542,10 +542,11 @@ self: super: {
+   lzma-conduit = doJailbreak super.lzma-conduit;
  
-+  # Test failure.  Tests also disabled in Stackage:
-+  # https://github.com/jtdaugherty/brick/issues/499
-+  brick = dontCheck super.brick;
-+
-   # Needs older QuickCheck version
-   attoparsec-varword = dontCheck super.attoparsec-varword;
+   # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
+-  hnix = dontCheck (super.hnix.override {
++  # 2024-01-15: too strict bound on free < 5.2
++  hnix = doJailbreak (dontCheck (super.hnix.override {
+     # 2023-12-11: Needs older core due to remote
+     hnix-store-core = self.hnix-store-core_0_6_1_0;
+-  });
++  }));
  
+ 
+   # Too strict bounds on algebraic-graphs

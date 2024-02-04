@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pupdate: 3.2.0 -> 3.2.1
-Date: Sun, 04 Feb 2024 14:57:24 +0000
-Message-ID: <286216.merged.1707058644@nixpkgs.nixlore.dev>
-In-Reply-To: <286216@nixpkgs.nixlore.dev>
-References: <286216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_libxml2:_2.12.4_=E2=86=92_2.12.5?=
+Date: Sun, 04 Feb 2024 14:57:26 +0000
+Message-ID: <286300.c1925784471@nixpkgs.nixlore.dev>
+In-Reply-To: <286300@nixpkgs.nixlore.dev>
+References: <286300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286216
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286300#issuecomment-1925784471
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 388c0de9f663a942273f22f7c840e833c269bf00.
+The patch has been [backported](https://github.com/NixOS/nixpkgs/pull/286300) and is part of [2.11.7](https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.11.5...v2.11.7). We should update stable to that.

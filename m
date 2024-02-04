@@ -1,41 +1,27 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.postgresql-libpq: Use pkg-config instead of pg_config to find libpq
-Date: Sun, 04 Feb 2024 21:05:51 +0000
-Message-ID: <286370.patch.8649033dd0a2@nixpkgs.nixlore.dev>
-In-Reply-To: <286370@nixpkgs.nixlore.dev>
-References: <286370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
+Date: Sun, 04 Feb 2024 21:07:08 +0000
+Message-ID: <286341.rc1477438295@nixpkgs.nixlore.dev>
+In-Reply-To: <286341.patch.83045befd368@nixpkgs.nixlore.dev>
+References: <286341@nixpkgs.nixlore.dev> <286341.patch.83045befd368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286370/commits/8649033dd0a29011bbe20dfc208a261c27df249b
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#discussion_r1477438295
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During configure, postgresql-libpq's Setup.hs will try to execute pg_config to
-find libpq. This will not work when cross-compiling, because pg_config was compiled
-for the target system, but needs to run on the host.
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -58,19 +59,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    zlib
+> +  ] ++ lib.optionals x11Support [
+> +    libXrandr
+> +    libglvnd
+> +    libxcb
+>      vulkan-loader
+>      wayland
+>      xfce.xfconf
 
-The "use-pkg-config" flag allows to do this via pkg-config instead, which works
-better in those cases.
----
- pkgs/development/haskell-modules/configuration-nix.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 1fce8999643a..c0a2d4c59542 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1379,4 +1379,12 @@ self: super: builtins.intersectAttrs super {
-     mpi-hs-cereal
-     mpi-hs-binary
-     ;
-+
-+  postgresql-libpq = overrideCabal (drv: {
-+    # Using use-pkg-config flag, because pg_config won't work when cross-compiling.
-+    configureFlags = drv.configureFlags or [] ++ [ "-fuse-pkg-config" ];
-+    # Move postgresql from SystemDepends to PkgconfigDepends
-+    libraryPkgconfigDepends = drv.librarySystemDepends;
-+    librarySystemDepends = [];
-+  }) super.postgresql-libpq;
- }
+this needs to be wrapped in a linux check.. it's broken on darwin.

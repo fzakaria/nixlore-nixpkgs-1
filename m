@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] flannel: 0.25.1 -> 0.25.2
-Date: Sun, 04 Feb 2024 12:21:07 +0000
-Message-ID: <286267.patch.a47f6dfa9f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] vault-medusa: 0.7.0 -> 0.7.1
+Date: Sun, 04 Feb 2024 12:21:08 +0000
+Message-ID: <286267.patch.09a78289fc99@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/a47f6dfa9f4eea4f7fe1b4b0f63369452c8b5e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/09a78289fc99e0dbdaa4b3e308628dd927e694ca
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/flannel/default.nix | 6 +++---
+ pkgs/tools/security/vault-medusa/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/flannel/default.nix b/pkgs/tools/networking/flannel/default.nix
-index b4f632722b0b..a2654b90d3e1 100644
---- a/pkgs/tools/networking/flannel/default.nix
-+++ b/pkgs/tools/networking/flannel/default.nix
+diff --git a/pkgs/tools/security/vault-medusa/default.nix b/pkgs/tools/security/vault-medusa/default.nix
+index cd7cf537de58..a0984534f1c8 100644
+--- a/pkgs/tools/security/vault-medusa/default.nix
++++ b/pkgs/tools/security/vault-medusa/default.nix
 @@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "flannel";
--  version = "0.25.1";
-+  version = "0.25.2";
-   rev = "v${version}";
- 
--  vendorHash = "sha256-hitYX6Y2ElDhjwgoX5feSNwpTUA6PXqpH70ZnIW9RaM=";
-+  vendorHash = "sha256-Oo5vguQJOV0rh9gjFO9WdDWZFep3tdUg0ItMo8x4Lkk=";
+   pname = "vault-medusa";
+-  version = "0.7.0";
++  version = "0.7.1";
  
    src = fetchFromGitHub {
-     inherit rev;
-     owner = "flannel-io";
-     repo = "flannel";
--    sha256 = "sha256-Aa+LPn5fRrv7vzCqqbHzNaVn5nU6/mi09t6y/5nx0+s=";
-+    sha256 = "sha256-OyYZMSQGsJaYvGwMC2JpJDosYSjIP7c4/CgwcmYEr5Q=";
+     owner = "jonasvinther";
+     repo = "medusa";
+     rev = "v${version}";
+-    sha256 = "sha256-8lbaXcu+o+grbFPJxZ6p/LezxDFCUvOQyX49zX4V/v0=";
++    sha256 = "sha256-4fYtWRWonZC9HSNGMqZZPH3xHi6wPk3vSF+htu34g6A=";
    };
  
-   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
+-  vendorHash = "sha256-/8wusZt0BQ//HCokjiSpsgsGb19FggrGrEuhCrwm9L0=";
++  vendorHash = "sha256-GdQiPeU5SWZlqWkyk8gU9yVTUQxJlurhY3l1xZXKeJY=";
+ 
+   meta = with lib; {
+     description = "A cli tool for importing and exporting Hashicorp Vault secrets";

@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] vault-medusa: 0.7.0 -> 0.7.1
-Date: Sun, 04 Feb 2024 12:21:08 +0000
-Message-ID: <286267.patch.09a78289fc99@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] kubernetes-helm: 3.15.0 -> 3.15.1
+Date: Sun, 04 Feb 2024 12:21:09 +0000
+Message-ID: <286267.patch.c7dc08dbe108@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/09a78289fc99e0dbdaa4b3e308628dd927e694ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/c7dc08dbe10866af172bbf86c52e72c26f1f8787
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/helm/helm/compare/v3.15.0...v3.15.1
 ---
- pkgs/tools/security/vault-medusa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/helm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/vault-medusa/default.nix b/pkgs/tools/security/vault-medusa/default.nix
-index cd7cf537de58..a0984534f1c8 100644
---- a/pkgs/tools/security/vault-medusa/default.nix
-+++ b/pkgs/tools/security/vault-medusa/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 18e91c340b34..f005f317debc 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -2,13 +2,13 @@
  
  buildGoModule rec {
-   pname = "vault-medusa";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "kubernetes-helm";
+-  version = "3.15.0";
++  version = "3.15.1";
  
    src = fetchFromGitHub {
-     owner = "jonasvinther";
-     repo = "medusa";
+     owner = "helm";
+     repo = "helm";
      rev = "v${version}";
--    sha256 = "sha256-8lbaXcu+o+grbFPJxZ6p/LezxDFCUvOQyX49zX4V/v0=";
-+    sha256 = "sha256-4fYtWRWonZC9HSNGMqZZPH3xHi6wPk3vSF+htu34g6A=";
+-    sha256 = "sha256-0YBpxXM/+mU0y1lf/h3xFbF5nfbjk6D9qT10IMR9XUY=";
++    sha256 = "sha256-DTHohUkL4ophYeXSZ/acle6Ruum9IIHxnu7gvPOOaYY=";
    };
+   vendorHash = "sha256-VPahAeeRz3fk1475dlCofiLVAKXMhpvspENmQmlPyPM=";
  
--  vendorHash = "sha256-/8wusZt0BQ//HCokjiSpsgsGb19FggrGrEuhCrwm9L0=";
-+  vendorHash = "sha256-GdQiPeU5SWZlqWkyk8gU9yVTUQxJlurhY3l1xZXKeJY=";
- 
-   meta = with lib; {
-     description = "A cli tool for importing and exporting Hashicorp Vault secrets";

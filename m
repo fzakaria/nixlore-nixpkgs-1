@@ -1,92 +1,117 @@
 From: "Wulfsta" <wulfstawulfsta@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gerbonara: init at v1.2.0
-Date: Sun, 04 Feb 2024 21:04:16 +0000
-Message-ID: <286368.patch.f0962ef6a559@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gerbolyze: init at v3.1.7
+Date: Sun, 04 Feb 2024 21:04:17 +0000
+Message-ID: <286368.patch.a9ae08ce3d8c@nixpkgs.nixlore.dev>
 In-Reply-To: <286368@nixpkgs.nixlore.dev>
 References: <286368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368/commits/f0962ef6a559bdebf697747f0ec750f3c4bd976b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368/commits/a9ae08ce3d8cb586347ddaedeec127cd231f9966
 X-GitHub-Login: Wulfsta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gerbonara/default.nix      | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/gerbonara/default.nix
+ pkgs/by-name/ge/gerbolyze/package.nix | 92 +++++++++++++++++++++++++++
+ 1 file changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gerbolyze/package.nix
 
-diff --git a/pkgs/development/python-modules/gerbonara/default.nix b/pkgs/development/python-modules/gerbonara/default.nix
+diff --git a/pkgs/by-name/ge/gerbolyze/package.nix b/pkgs/by-name/ge/gerbolyze/package.nix
 new file mode 100644
-index 000000000000..2e79e8aa3d43
+index 000000000000..ce177e6aa03b
 --- /dev/null
-+++ b/pkgs/development/python-modules/gerbonara/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/ge/gerbolyze/package.nix
+@@ -0,0 +1,92 @@
 +{ lib
-+, buildPythonPackage
++, stdenv
++, python3Packages
 +, fetchFromGitHub
-+, setuptools
-+, pytest
-+, click
-+, numpy
-+, scipy
-+, rtree
++, resvg
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "gerbonara";
-+  version = "1.2.0";
++let
++  version = "3.1.7";
 +  src = fetchFromGitHub {
 +    owner = "jaseg";
-+    repo = "gerbonara";
++    repo = "gerbolyze";
 +    rev = "v${version}";
-+    hash = "sha256-VU4Of90YUPoLuiUpIDwSUfxQOoKChNbZE0klHkHEmaY=";
++    hash = "sha256-0iTelSlUJUafclRowwsUAoO44nc/AXaOKXnZKfKOIaE=";
++    fetchSubmodules = true;
 +  };
++
++  svg-flatten = stdenv.mkDerivation rec {
++    inherit version src;
++    pname = "svg-flatten";
++
++    sourceRoot = "${src.name}/svg-flatten";
++
++    postPatch = ''
++      substituteInPlace Makefile \
++        --replace "$(INSTALL) $(BUILDDIR)/$(BINARY) $(PREFIX)/bin" \
++        "$(INSTALL) $(BUILDDIR)/$(BINARY) $(PREFIX)/bin/svg-flatten" \
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/bin
++      PREFIX=$out make install
++      runHook postInstall
++    '';
++
++    meta = with lib; {
++      description = "svg-flatten SVG downconverter";
++      homepage = "https://github.com/jaseg/gerbolyze";
++      license = with licenses; [ agpl3 ];
++      maintainers = with maintainers; [ wulfsta ];
++      mainProgram = "svg-flatten";
++      platforms = platforms.linux;
++    };
++  };
++in python3Packages.buildPythonApplication rec {
++  inherit version src;
++  pname = "gerbolyze";
 +
 +  format = "setuptools";
 +
 +  nativeBuildInputs = [
-+    setuptools
++    python3Packages.setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    click
-+    numpy
-+    scipy
-+    rtree
++    python3Packages.beautifulsoup4
++    python3Packages.click
++    python3Packages.numpy
++    python3Packages.scipy
++    python3Packages.python-slugify
++    python3Packages.lxml
++    python3Packages.gerbonara
++    resvg
++    svg-flatten
 +  ];
 +
 +  preConfigure = ''
 +    # setup.py tries to execute a call to git in a subprocess, this avoids it.
 +    substituteInPlace setup.py \
-+      --replace "version=version()," \
-+                "version='${version}',"
++      --replace "version = get_version()," \
++                "version = '${version}'," \
++
++    # setup.py tries to execute a call to git in a subprocess, this avoids it.
++    substituteInPlace setup.py \
++      --replace "long_description=format_readme_for_pypi()," \
++                "long_description='\n'.join(Path('README.rst').read_text().splitlines()),"
 +  '';
 +
-+  pythonImportsCheck = [ "gerbonara" ];
++  pythonImportsCheck = [ "gerbolyze" ];
 +
-+  # Test environment is exceptionally tricky to get set up, so skip for now.
-+  doCheck = false;
++  nativeCheckInputs = [ python3Packages.pytestCheckHook resvg svg-flatten ];
 +
 +  meta = with lib; {
-+    description = "Pythonic library for reading/modifying/writing Gerber/Excellon/IPC-356 files";
-+    homepage = "https://github.com/jaseg/gerbonara";
-+    license = with licenses; [ asl20 ];
++    description = "Directly render SVG overlays into Gerber and Excellon files";
++    homepage = "https://github.com/jaseg/gerbolyze";
++    license = with licenses; [ agpl3 ];
 +    maintainers = with maintainers; [ wulfsta ];
++    mainProgram = "gerbolyze";
++    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45683f15df3e..de448b63ebc0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4573,6 +4573,8 @@ self: super: with self; {
- 
-   georss-wa-dfes-client = callPackage ../development/python-modules/georss-wa-dfes-client { };
- 
-+  gerbonara = callPackage ../development/python-modules/gerbonara { };
-+
-   getjump = callPackage ../development/python-modules/getjump { };
- 
-   getmac = callPackage ../development/python-modules/getmac { };

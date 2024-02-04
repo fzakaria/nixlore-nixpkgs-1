@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Sun, 04 Feb 2024 20:42:11 +0000
-Message-ID: <284507.rc1477435268@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 20:43:26 +0000
+Message-ID: <284507.rc1477435372@nixpkgs.nixlore.dev>
 In-Reply-To: <284507.rc1477056703@nixpkgs.nixlore.dev>
 References: <284507@nixpkgs.nixlore.dev> <284507.rc1477056703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477435268
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477435372
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # [1] https://github.com/cncf-tags/container-device-interface/blob/7b540ad63013eafbb6779fd06e3235653528d4ae/pkg/cdi/spec-dirs.go#L26-L31
 > +    systemd.services.nvidia-container-toolkit-cleanup = lib.mkIf (!config.hardware.nvidia-container-toolkit.enable) {
 
-> systemd.services.nvidia-container-toolkit-cleanup
+> Does something like the following work?
 
-Is there a chance we could move everything to `systemd.exec`'s `RuntimeDirecty` and not implement the `cleanup`?
+No, not really. `systemd.services.nvidia-container-toolkit-cleanup` will always be applied if `!config.hardware.nvidia-container-toolkit.enable`.
+
+This is my main concern with the solution that I'm proposing and what I'd like to improve.

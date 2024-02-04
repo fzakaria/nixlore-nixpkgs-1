@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sun, 04 Feb 2024 21:21:21 +0000
-Message-ID: <277531.rc1477442980@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1477346449@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1477346449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonraker: unstable-2023-12-16 -> unstable-2023-12-27
+Date: Sun, 04 Feb 2024 23:50:11 +0000
+Message-ID: <277239.c1925990976@nixpkgs.nixlore.dev>
+In-Reply-To: <277239@nixpkgs.nixlore.dev>
+References: <277239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1477442980
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277239#issuecomment-1925990976
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "xdg-desktop-portal-termfilechooser";
-> +  version = "0.1.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nani8ot";
-
-@jtojnar The forks look dead too, which is probably fine, if development is "done". Just wondering why this fork specifically, and IMO the homepage should match.
+Wow that thing hanged here for quite a while. Thank you!

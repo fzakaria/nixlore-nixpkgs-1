@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] twitch-tui: 2.6.9 -> 2.6.10
-Date: Sun, 04 Feb 2024 12:21:33 +0000
-Message-ID: <286267.patch.37b1593aba55@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.quantile-forest: 1.3.5 -> 1.3.6
+Date: Sun, 04 Feb 2024 12:21:34 +0000
+Message-ID: <286267.patch.60147b468a76@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/37b1593aba55ba88b15efccb73fcdf62168b17af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/60147b468a76e2200f84a317c12d03b7ff5edfb2
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/twitch-tui/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/quantile-forest/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-index ab7168a0ed23..48ddc5d952a6 100644
---- a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/quantile-forest/default.nix b/pkgs/development/python-modules/quantile-forest/default.nix
+index 0b6d5df933b1..e38a6175c09d 100644
+--- a/pkgs/development/python-modules/quantile-forest/default.nix
++++ b/pkgs/development/python-modules/quantile-forest/default.nix
+@@ -16,7 +16,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "twitch-tui";
--  version = "2.6.9";
-+  version = "2.6.10";
+ buildPythonPackage rec {
+   pname = "quantile-forest";
+-  version = "1.3.5";
++  version = "1.3.6";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "Xithrius";
-     repo = pname;
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "zillow";
+     repo = "quantile-forest";
      rev = "refs/tags/v${version}";
--    hash = "sha256-c5wDneX7p3kOhARaDISHFdPpo4Bs1KbRdShp2cjI6wQ=";
-+    hash = "sha256-RJ/+yXbCS8DkdvblBYlxE4sStpTQcGQZXWAApdL7/2o=";
+-    hash = "sha256-0zlj9nks5KsgsLSflRW+4uiYlYVQsF0HMkZ3zG3if2E=";
++    hash = "sha256-cYi4idA6gcUd/aVMlIwlCB/jdKpxZtc6xQEhxNSY08Y=";
    };
  
--  cargoHash = "sha256-4kz8s5cQDSPZEyHB7+A5q+PrvSr/jAyjfLw+uhThFxQ=";
-+  cargoHash = "sha256-lI0HR0iNA2C0kf+oBLxxjcOhsf70wCo3tKPMAC76EZM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+   build-system = [

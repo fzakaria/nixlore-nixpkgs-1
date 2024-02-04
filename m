@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] tests.nixpkgs-check-by-name: Syntactic `callPackage` detection and allow new package variants
-Date: Sun, 04 Feb 2024 23:49:10 +0000
-Message-ID: <285089.rc1477505106@nixpkgs.nixlore.dev>
-In-Reply-To: <285089.rc1477110983@nixpkgs.nixlore.dev>
-References: <285089@nixpkgs.nixlore.dev> <285089.rc1477110983@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 23:54:23 +0000
+Message-ID: <285089.rc1477507890@nixpkgs.nixlore.dev>
+In-Reply-To: <285089.rc1477111138@nixpkgs.nixlore.dev>
+References: <285089@nixpkgs.nixlore.dev> <285089.rc1477111138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089#discussion_r1477505106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089#discussion_r1477507890
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs b/pkgs/test/nixpkgs-check-by-name/src/nix_file.rs
 > @@ -0,0 +1,508 @@
 > [...]
-> +pub enum ResolvedPath {
-> +    /// Something like `./foo/${bar}/baz`, can't be known statically
-> +    Interpolated,
-> +    /// Something like `<nixpkgs>`, can't be known statically
-> +    SearchPath,
-> +    /// Path couldn't be resolved due to an IO error,
-> +    /// e.g. if the path doesn't exist or you don't have the right permissions
-> +    Unresolvable(std::io::Error),
+> +
+> +impl NixFile {
+> +    /// Statically resolves a Nix path expression and checks that it's within an absolute path
+> +    /// path
+> +    ///
+> +    /// E.g. for the path expression `./bar.nix` in `./foo.nix` and an absolute path of the
+> +    /// current directory, the function returns `ResolvedPath::Within(./bar.nix)`
+> +    pub fn static_resolve_path(&self, node: ast::Path, relative_to: &Path) -> ResolvedPath {
 
-I have seen it occur in PRs before, e.g. when you forget to `git add` files :)
+Hmm I'm not sure, it definitely can't resolve arbitrary Nix path expressions, because that would require Nix evaluation. So static here refers to not doing any evaluation.

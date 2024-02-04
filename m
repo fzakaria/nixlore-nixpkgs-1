@@ -1,15 +1,15 @@
 From: "danielrolls" <danielrolls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] Merge pull request #281500 from turboMaCk/fix-elm-stackage-22-4
-Date: Sun, 04 Feb 2024 15:03:24 +0000
-Message-ID: <286305.patch.8639d573407a@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] Merge master into haskell-updates
+Date: Sun, 04 Feb 2024 15:03:25 +0000
+Message-ID: <286305.patch.393ca0ec36dc@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/8639d573407a576c40c504769c5d6b3ac6f8665b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/393ca0ec36dc89104728e0f1959004945b6654c1
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8639d573407a576c40c504769c5d6b3ac6f8665b is a merge and has no patch of its own.]
+[nixlore: commit 393ca0ec36dc89104728e0f1959004945b6654c1 is a merge and has no patch of its own.]

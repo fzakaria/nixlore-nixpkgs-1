@@ -1,43 +1,83 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python312Packages.langsmith: 0.1.60 -> 0.1.63
-Date: Sun, 04 Feb 2024 12:21:38 +0000
-Message-ID: <286267.patch.02581f637cf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] uv: build with python builder to include python module
+Date: Sun, 04 Feb 2024 12:21:39 +0000
+Message-ID: <286267.patch.05e3b4fa4d4f@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/02581f637cf05da1c237ebc055c57e8d350dd460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/05e3b4fa4d4f347355a7489366f77afa46c82f34
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/langchain-ai/langsmith-sdk/compare/refs/tags/v0.1.60...v0.1.63
-
-Changelog: https://github.com/langchain-ai/langsmith-sdk/releases/tag/v0.1.63
 ---
- pkgs/development/python-modules/langsmith/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/uv/uv/package.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langsmith/default.nix b/pkgs/development/python-modules/langsmith/default.nix
-index 2685a5260c16..c02aae4844a3 100644
---- a/pkgs/development/python-modules/langsmith/default.nix
-+++ b/pkgs/development/python-modules/langsmith/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index 7b2b589ac5db..ad7c4d67698d 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -3,16 +3,19 @@
+ , darwin
+ , fetchFromGitHub
+ , installShellFiles
++, libiconv
+ , openssl
+ , pkg-config
++, python3Packages
+ , rustPlatform
+ , stdenv
+ , nix-update-script
+ }:
  
- buildPythonPackage rec {
-   pname = "langsmith";
--  version = "0.1.60";
-+  version = "0.1.63";
-   pyproject = true;
+-rustPlatform.buildRustPackage rec {
++python3Packages.buildPythonApplication rec {
+   pname = "uv";
+   version = "0.1.45";
++  pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "langchain-ai";
-     repo = "langsmith-sdk";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YoJ9rdbc4lcQ0ZxE0bYCa+VMKO2kqJRTpxZz4QGPzzM=";
-+    hash = "sha256-zIrSQubYB5AuwAF0hktT/wY5/ktwQJ4Z/3F6po2wC3o=";
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+@@ -21,7 +24,7 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-PJeUndpD7jHcpM66dMIyXpDx95Boc01rzovS0Y7io7w=";
    };
  
-   sourceRoot = "${src.name}/python";
+-  cargoLock = {
++  cargoDeps = rustPlatform.importCargoLock {
+     lockFile = ./Cargo.lock;
+     outputHashes = {
+       "async_zip-0.0.17" = "sha256-Q5fMDJrQtob54CTII3+SXHeozy5S5s3iLOzntevdGOs=";
+@@ -33,14 +36,19 @@ rustPlatform.buildRustPackage rec {
+     cmake
+     installShellFiles
+     pkg-config
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
+   ];
+ 
+   buildInputs = [
++    libiconv
+     openssl
+   ] ++ lib.optionals stdenv.isDarwin [
+     darwin.apple_sdk.frameworks.SystemConfiguration
+   ];
+ 
++  dontUseCmakeConfigure = true;
++
+   cargoBuildFlags = [ "--package" "uv" ];
+ 
+   # Tests require network access
+@@ -58,6 +66,10 @@ rustPlatform.buildRustPackage rec {
+       --zsh <($out/bin/uv --generate-shell-completion zsh)
+   '';
+ 
++  pythonImportsCheck = [
++    "uv"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = with lib; {

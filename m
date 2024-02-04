@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff-lsp: add `meta.mainProgram`
-Date: Sun, 04 Feb 2024 11:30:16 +0000
-Message-ID: <285782.c1925712495@nixpkgs.nixlore.dev>
-In-Reply-To: <285782@nixpkgs.nixlore.dev>
-References: <285782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{flufl-lock,flufl-i18n}: rename from flufl_lock,flufl_i18n
+Date: Sun, 04 Feb 2024 11:31:03 +0000
+Message-ID: <285868.rc1477288289@nixpkgs.nixlore.dev>
+In-Reply-To: <285868.rc1477136855@nixpkgs.nixlore.dev>
+References: <285868@nixpkgs.nixlore.dev> <285868.rc1477136855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285782#issuecomment-1925712495
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285868#discussion_r1477288289
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently at Fosdem, can't really give meaningful help here. If you're in a hurry just close the PR and open a new open, ping me in it.
+> diff --git a/pkgs/development/python-modules/flufl/bounce.nix b/pkgs/development/python-modules/flufl/bounce.nix
+> @@ -1,14 +1,49 @@
+> [...]
+> +
+> +  pythonImportsCheck = [
+> +    "flufl.bounce"
+> +  ];
+> +
+> +  pythonNamespaces = [
+> +    "flufl"
+> +  ];
+
+That is the style we use throughout python-modules.

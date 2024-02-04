@@ -1,55 +1,128 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: fix vp8/vp9 WebRTC video support
-Date: Sun, 04 Feb 2024 12:37:40 +0000
-Message-ID: <286277@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: fix vp8/vp9 WebRTC video support
+Date: Sun, 04 Feb 2024 12:37:41 +0000
+Message-ID: <286277.patch.8e0ce57c6310@nixpkgs.nixlore.dev>
+In-Reply-To: <286277@nixpkgs.nixlore.dev>
+References: <286277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286277/commits/8e0ce57c6310792be31f0259963ec75ed57c1ab3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The WebRTC parts of Firefox 122.0 are unconditionally linked against the vendored libvpx that they ship with This lead to an ABI mismatch¹, when building with --with-system-libvpx, since our libvpx version differs.
+The WebRTC parts of Firefox 122.0 are unconditionally linked against the
+vendored libvpx that they ship with This lead to an ABI mismatch¹, when
+building with --with-system-libvpx, since our libvpx version differs.
 
-An upstream fix is expected to be shipped in Firefox 122.0.1, which is due in the next few days.
+An upstream fix is expected to be shipped in Firefox 122.0.1, which is
+due in the next few days.
 
 [1] https://bugzilla.mozilla.org/show_bug.cgi?id=1875201#c11
-
-cc #283010
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../firefox/122.0-libvpx-mozbz1875201.patch   | 80 +++++++++++++++++++
+ .../networking/browsers/firefox/common.nix    |  3 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286277
-base-commit: 61276c8099fbfc6d6ab72b9b2794cf22e9c9db45
+diff --git a/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch b/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
+new file mode 100644
+index 000000000000..4acf0fa6a7fc
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/firefox/122.0-libvpx-mozbz1875201.patch
+@@ -0,0 +1,80 @@
++This patch is a rebase of https://bugzilla.mozilla.org/attachment.cgi?id=9377318
++on top of Firefox 122.0.
++
++Fixes: https://bugzilla.mozilla.org/show_bug.cgi?id=1875201
++
++diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
++index c5dabce8b0..e325905282 100644
++--- a/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
+++++ b/third_party/libwebrtc/modules/video_coding/webrtc_libvpx_interface_gn/moz.build
++@@ -5,6 +5,8 @@
++ 
++   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
++   ### DO NOT edit it by hand.                                       ###
+++if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+++    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
++ 
++ COMPILE_FLAGS["OS_INCLUDES"] = []
++ AllowCompilerWarnings()
++@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
++     "!/ipc/ipdl/_ipdlheaders",
++     "!/third_party/libwebrtc/gen",
++     "/ipc/chromium/src",
++-    "/media/libvpx/libvpx/",
++     "/third_party/libwebrtc/",
++     "/third_party/libwebrtc/third_party/abseil-cpp/",
++     "/tools/profiler/public"
++diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
++index 77a6b3870b..d515bc0595 100644
++--- a/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
+++++ b/third_party/libwebrtc/modules/video_coding/webrtc_vp8_gn/moz.build
++@@ -5,6 +5,8 @@
++ 
++   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
++   ### DO NOT edit it by hand.                                       ###
+++if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+++    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
++ 
++ COMPILE_FLAGS["OS_INCLUDES"] = []
++ AllowCompilerWarnings()
++@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
++     "!/ipc/ipdl/_ipdlheaders",
++     "!/third_party/libwebrtc/gen",
++     "/ipc/chromium/src",
++-    "/media/libvpx/libvpx/",
++     "/media/libyuv/",
++     "/media/libyuv/libyuv/include/",
++     "/third_party/libwebrtc/",
++diff --git a/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build b/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
++index 4bece72807..5cc8d30e1a 100644
++--- a/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
+++++ b/third_party/libwebrtc/modules/video_coding/webrtc_vp9_gn/moz.build
++@@ -5,6 +5,8 @@
++ 
++   ### This moz.build was AUTOMATICALLY GENERATED from a GN config,  ###
++   ### DO NOT edit it by hand.                                       ###
+++if not CONFIG["MOZ_SYSTEM_LIBVPX"]:
+++    LOCAL_INCLUDES += [ "/media/libvpx/libvpx/" ]
++ 
++ COMPILE_FLAGS["OS_INCLUDES"] = []
++ AllowCompilerWarnings()
++@@ -25,7 +27,6 @@ LOCAL_INCLUDES += [
++     "!/ipc/ipdl/_ipdlheaders",
++     "!/third_party/libwebrtc/gen",
++     "/ipc/chromium/src",
++-    "/media/libvpx/libvpx/",
++     "/media/libyuv/",
++     "/media/libyuv/libyuv/include/",
++     "/third_party/libwebrtc/",
++diff --git a/third_party/libwebrtc/moz.build b/third_party/libwebrtc/moz.build
++index 7baea55b7e..86d4f0f288 100644
++--- a/third_party/libwebrtc/moz.build
+++++ b/third_party/libwebrtc/moz.build
++@@ -436,7 +436,6 @@ DIRS += [
++     "/third_party/libwebrtc/third_party/abseil-cpp/absl/types/span_gn",
++     "/third_party/libwebrtc/third_party/abseil-cpp/absl/types/variant_gn",
++     "/third_party/libwebrtc/third_party/abseil-cpp/absl/utility/utility_gn",
++-    "/third_party/libwebrtc/third_party/libvpx/libvpx_gn",
++     "/third_party/libwebrtc/third_party/libyuv/libyuv_gn",
++     "/third_party/libwebrtc/third_party/pffft/pffft_gn",
++     "/third_party/libwebrtc/third_party/rnnoise/rnn_vad_gn",
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index 9f0826f0ba08..c7f323c69ef9 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -245,6 +245,9 @@ buildStdenv.mkDerivation {
+       hash = "sha256-cWOyvjIPUU1tavPRqg61xJ53XE4EJTdsFzadfVxyTyM=";
+     })
+   ]
++  ++ lib.optionals (lib.versionAtLeast version "122" && lib.versionOlder version "122.0.1") [
++    ./122.0-libvpx-mozbz1875201.patch
++  ]
+   ++ extraPatches;
+ 
+   postPatch = ''

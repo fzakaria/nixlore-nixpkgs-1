@@ -1,41 +1,30 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: substitute modules path
-Date: Sun, 04 Feb 2024 15:31:24 +0000
-Message-ID: <286112.rc1477344457@nixpkgs.nixlore.dev>
-In-Reply-To: <286112@nixpkgs.nixlore.dev>
-References: <286112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/getty: add option to autologin once per boot
+Date: Sun, 04 Feb 2024 15:32:56 +0000
+Message-ID: <286310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286112#discussion_r1477344457
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286310
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-> @@ -161,6 +161,9 @@ stdenv.mkDerivation rec {
->      sed -i '/qemufirmwaretest/d' tests/meson.build
->      sed -i '/qemuvhostusertest/d' tests/meson.build
->      sed -i '/qemuxml2xmltest/d' tests/meson.build
-> +  '' + lib.optionalString isLinux ''
-> +    substituteInPlace src/util/virpci.c \
-> +      --replace '/lib/modules' '/run/current-system/kernel-modules/lib/modules'
+## Description of changes
 
-This will likely break non-NixOS Linux. May instead need to patch something like this (untested) to work for both:
-```diff
-diff --git a/src/util/virpci.c b/src/util/virpci.c
-index 780b4f9eec..0edb848d14 100644
---- a/src/util/virpci.c
-+++ b/src/util/virpci.c
-@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
-     uname(&unameInfo);
-     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
-     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
--        return -1;
-+        modulesAliasPath = g_strdup_printf("/run/current-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
-+        if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
-+            return -1;
- 
-     /* Look for all lines that are aliases for vfio_pci drivers.
-      * (The first line is always a comment, so we can be sure "alias"
-```
+## Things done
+
+- Tested
+  - [x] nixosTests.simple
+  - [x] nixosTests.gnupg (uses `autologinUser`)
+  - [x] that with `autologinOnce` user is logged in on tty1 only
+  - [x] that with `autologinOnce` logging out does not retrigger autologin
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286310
+base-commit: 8f893ff1dadba01ae14fa99fb69abba64d5b4a21

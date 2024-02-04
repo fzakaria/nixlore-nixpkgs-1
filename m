@@ -1,49 +1,122 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_protonvpn-gui_4.1.0-unstable-2023-10-25_?= =?utf-8?q?=E2=86=92_4.1.10?=
-Date: Sun, 04 Feb 2024 21:43:55 +0000
-Message-ID: <286374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] retroarch: 1.16.0.3 -> 1.17.0; libretro: update cores
+Date: Sun, 04 Feb 2024 21:43:58 +0000
+Message-ID: <286312.c1925931601@nixpkgs.nixlore.dev>
+In-Reply-To: <286312@nixpkgs.nixlore.dev>
+References: <286312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286374
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286312#issuecomment-1925931601
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: protonvpn-gui
-- Latest released version: [4.1.10](https://github.com/ProtonVPN/proton-vpn-gtk-app/releases/tag/v4.1.10)
+Result of `nixpkgs-review pr 286312` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 4.1.0-unstable-2023-10-25
-- Current version on the stable/release channel: 1.12.0
+  104 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@WolfangAukang
-
------
-
-Note for maintainers: Please tag this issue in your PR.
----
-
-Strange situation
-----
-I don't know how should it be resolved, so i'll try to describe current state:
-- this package was linked to repository which is archived -> [linux-app](https://github.com/ProtonVPN/linux-app)
-- new repository was created by ProtonVPN -> [proton-vpn-gtk-app](https://github.com/ProtonVPN/proton-vpn-gtk-app/tags)
-- current master is outdated and is using new repository
-- current stable (23.11) is using old repository and does not work at all #128114
-
-It's ok to migrate from one application (repository) to other using same package name? That is, from the user's perspective, it may be the same application, but let's say newer, completely rewritten version. On the other hand, it's totally different application builded with gtk.
-
-TODO:
-- [x] update master
-- [ ] update 23.11
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/286374
+- kodiPackages.libretro-2048
+- kodiPackages.libretro-fuse
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-nestopia
+- kodiPackages.libretro-snes9x
+- libretro-core-info
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.dosbox-pure
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.fuse
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mrboom
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.same_cdi
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.twenty-fortyeight
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarch-assets
+- retroarch-joypad-autoconfig
+- retroarchBare
+- retroarchFull

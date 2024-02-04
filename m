@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switcheroo: init at 2.0.1
-Date: Sat, 03 Feb 2024 16:26:56 +0000
-Message-ID: <282067.merged.1706977616@nixpkgs.nixlore.dev>
-In-Reply-To: <282067@nixpkgs.nixlore.dev>
-References: <282067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcap: init at 2.0
+Date: Sun, 04 Feb 2024 11:47:32 +0000
+Message-ID: <282133.rc1477294963@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.rc1477063095@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.rc1477063095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282067
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1477294963
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76c7c99d89ab3f4a906555a8bb07b6fe73dea41c.
+> diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Multipole-accelerated capacitance extraction program";
+> +    longDescription = ''
+> +      Fastcap is a capacitance extraction program based on a
+> +      multipole-accelerated algorithm.'';
+> +    homepage = "https://www.rle.mit.edu/cpg/research_codes.htm";
+> +    license = licenses.mit; # see "src/fastcap.c"
+
+OK

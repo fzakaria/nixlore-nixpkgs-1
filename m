@@ -1,13 +1,13 @@
-From: "j-hui" <j-hui@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] obs-webkitgtk: init at unstable-2023-11-10
-Date: Sun, 04 Feb 2024 04:17:47 +0000
-Message-ID: <284887.rc1477174520@nixpkgs.nixlore.dev>
-In-Reply-To: <284887.patch.c55f3fcf845b@nixpkgs.nixlore.dev>
-References: <284887@nixpkgs.nixlore.dev> <284887.patch.c55f3fcf845b@nixpkgs.nixlore.dev>
+Date: Sun, 04 Feb 2024 04:31:20 +0000
+Message-ID: <284887.rc1477175602@nixpkgs.nixlore.dev>
+In-Reply-To: <284887.rc1477174520@nixpkgs.nixlore.dev>
+References: <284887@nixpkgs.nixlore.dev> <284887.rc1477174520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887#discussion_r1477174520
-X-GitHub-Login: j-hui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284887#discussion_r1477175602
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    repo = "obs-webkitgtk";
 > +    rev = version;
 
-@fpletz should I still use the commit hash for the `fetchFromGitHub` invocation?
-
-```suggestion
-    rev = "ddf230852c3c338e69b248bdf453a0630f1298a7";
-```
+Oh, right! ;)

@@ -1,35 +1,57 @@
 From: "lychee" <itslychee@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add lychee
-Date: Sun, 04 Feb 2024 11:10:57 +0000
-Message-ID: <286251.patch.63b06aed46c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gwakeonlan: init at 0.8.5
+Date: Sun, 04 Feb 2024 11:10:58 +0000
+Message-ID: <286251.patch.bd0d763d4323@nixpkgs.nixlore.dev>
 In-Reply-To: <286251@nixpkgs.nixlore.dev>
 References: <286251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286251/commits/63b06aed46c4828b93a7d15d7d581c921e87934b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286251/commits/bd0d763d432348312a7f873628c32a3a4f856315
 X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gw/gwakeonlan/package.nix | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/gw/gwakeonlan/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3d85cb2e684a..8b4a94ada227 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11254,6 +11254,12 @@
-     githubId = 7910815;
-     name = "Alex McGrath";
-   };
-+  lychee = {
-+    email = "itslychee+nixpkgs@protonmail.com";
-+    githubId = 82718618;
-+    github = "itslychee";
-+    name = "Lychee";
+diff --git a/pkgs/by-name/gw/gwakeonlan/package.nix b/pkgs/by-name/gw/gwakeonlan/package.nix
+new file mode 100644
+index 000000000000..2be0d3239c00
+--- /dev/null
++++ b/pkgs/by-name/gw/gwakeonlan/package.nix
+@@ -0,0 +1,32 @@
++{
++  fetchFromGitHub,
++  python310Packages,
++  wrapGAppsHook,
++  gobject-introspection,
++  gettext
++}:
++python310Packages.buildPythonPackage rec {
++  pname = "gwakeonlan";
++  version = "0.8.5";
++  format = "setuptools";
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++    gettext
++    gobject-introspection
++  ];
++  propagatedBuildInputs = with python310Packages; [
++    pyxdg
++    pygobject3
++  ];
++
++  doCheck = false;
++
++  src = fetchFromGitHub {
++    repo = "gwakeonlan";
++    owner = "muflone";
++    rev = "refs/tags/${version}";
++    hash = "sha256-e2X6nO0v9ZLV2RIc9S9j215if5TwK0kQpMz1RV8Rekw=";
 +  };
-   lynty = {
-     email = "ltdong93+nix@gmail.com";
-     github = "Lynty";
++}
++

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krb5: add support for building with LDAP database
-Date: Sun, 04 Feb 2024 14:33:06 +0000
-Message-ID: <286043.c1925776437@nixpkgs.nixlore.dev>
-In-Reply-To: <286043@nixpkgs.nixlore.dev>
-References: <286043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openh264: 2.4.0 -> 2.4.1
+Date: Sun, 04 Feb 2024 14:36:53 +0000
+Message-ID: <285797.c1925777416@nixpkgs.nixlore.dev>
+In-Reply-To: <285797@nixpkgs.nixlore.dev>
+References: <285797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286043#issuecomment-1925776437
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285797#issuecomment-1925777416
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will need to be retargeted at staging using the technique outlined in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+@ofborg build pkgsCross.x86_64-freebsd.openh264

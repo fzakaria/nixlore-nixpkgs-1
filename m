@@ -1,30 +1,34 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] haskell.packages.ghc96.mmark: work around codegen issue on aarch64
-Date: Sun, 04 Feb 2024 15:03:15 +0000
-Message-ID: <286305.patch.bb0e433d0116@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] release-haskell.nix: hoogle and hlint work with GHC 9.6.3
+Date: Sun, 04 Feb 2024 15:03:16 +0000
+Message-ID: <286305.patch.e1be0b03bdc6@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/bb0e433d0116ba71b9a4ae0f8ff3ffcf26784cb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/e1be0b03bdc635143ffda27247587fd83cf4355f
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/top-level/release-haskell.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index 27524c69add6..8bad72bc9a9a 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -182,5 +182,7 @@ self: super: {
-   # the workaround on 9.6 is to revert to the LLVM backend (which is used
-   # for these sorts of situations even on 9.2 and 9.4).
-   # https://gitlab.haskell.org/ghc/ghc/-/issues/23746#note_525318
-+  # TODO(@sternenseemann): after ghc963, with ghc964 these can be disabled
-   tls = if pkgs.stdenv.hostPlatform.isAarch64 then self.forceLlvmCodegenBackend super.tls else super.tls;
-+  mmark = if pkgs.stdenv.hostPlatform.isAarch64 then self.forceLlvmCodegenBackend super.mmark else super.mmark;
- }
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index afaa94a23a32..09aa50ecb4f0 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -511,11 +511,9 @@ let
+         compilerNames.ghc902
+       ] released;
+       hoogle = lib.subtractLists [
+-        compilerNames.ghc963
+         compilerNames.ghc981
+       ] released;
+       hlint = lib.subtractLists [
+-        compilerNames.ghc963
+         compilerNames.ghc981
+       ] released;
+       hpack = lib.subtractLists [

@@ -1,48 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "erikkrieg" <erikkrieg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.trytond: 7.0.7 -> 7.0.8
-Date: Sun, 04 Feb 2024 05:50:02 +0000
-Message-ID: <286220.patch.fd4876ec6b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <286220@nixpkgs.nixlore.dev>
-References: <286220@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pkl
+Date: Sun, 04 Feb 2024 06:06:54 +0000
+Message-ID: <286104.c1925594075@nixpkgs.nixlore.dev>
+In-Reply-To: <286104@nixpkgs.nixlore.dev>
+References: <286104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286220/commits/fd4876ec6b3c5ff494eb8c69c04504b477eed28b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286104#issuecomment-1925594075
+X-GitHub-Login: erikkrieg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trytond/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I'm not a maintainer, but took a look at this out of curiosity. This project is written in Java/Kotlin and built with Gradle. I was messing around with a derivation to build it from source but hit a lot of walls with the gradle build. Made progress on several issues. Reached a point where it _seems_ like Gradle expects JDK version 11 for some tasks, but then claims to need v17.0 for others? GraalVm is installed as one of the tasks and is configured to use v17.0, but since I set `JAVA_HOME` v17 might not be used by the correct task?
 
-diff --git a/pkgs/development/python-modules/trytond/default.nix b/pkgs/development/python-modules/trytond/default.nix
-index eb1665bf0bf2..d9cc9ae10312 100644
---- a/pkgs/development/python-modules/trytond/default.nix
-+++ b/pkgs/development/python-modules/trytond/default.nix
-@@ -25,14 +25,14 @@
- 
- buildPythonPackage rec {
-   pname = "trytond";
--  version = "7.0.7";
-+  version = "7.0.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cxh9Aqn5gNVXJ2ArQPVSAX8joSnwyXakY4KE9d1VREk=";
-+    hash = "sha256-ZpK3+DZi2U4TK7dHwIJnw5u/lFrvtBD+MhRLkdO8DLI=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -80,7 +80,7 @@ buildPythonPackage rec {
-       modularity, scalability and security.
-     '';
-     homepage = "http://www.tryton.org/";
--    changelog = "https://hg.tryton.org/trytond/file/${version}/CHANGELOG";
-+    changelog = "https://foss.heptapod.net/tryton/tryton/-/blob/trytond-${version}/trytond/CHANGELOG?ref_type=tags";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ udono johbo ];
-   };
+Honestly, since this is the first time I've looked at building Java software I don't know what I'm doing and have gone well past the amount of time I intended to look at this :P
+
+Curious to see someone with actual Java build experience take a crack at it.

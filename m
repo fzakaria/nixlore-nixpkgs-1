@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: tctl-next: 0.10.7 -> 0.11.0
-Date: Sun, 04 Feb 2024 11:59:03 +0000
-Message-ID: <285424.merged.1707047943@nixpkgs.nixlore.dev>
-In-Reply-To: <285424@nixpkgs.nixlore.dev>
-References: <285424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] folly: 2023.02.27.00 -> 2024.01.22.00, bump rest of ecosystem to 2024.01.22.00
+Date: Sun, 04 Feb 2024 12:05:37 +0000
+Message-ID: <285345.c1925725165@nixpkgs.nixlore.dev>
+In-Reply-To: <285345@nixpkgs.nixlore.dev>
+References: <285345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285424
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285345#issuecomment-1925725165
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4dc52ec83fdbd25e53f84a10992d303d24c4c6e8.
+Oh I probably need to make `mvfst` a by-name package (:roll_eyes:) before I merge or I will get nagged to death.

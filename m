@@ -1,16 +1,27 @@
-From: "999eagle" <999eagle@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
-Date: Sun, 04 Feb 2024 19:22:29 +0000
-Message-ID: <286172.c1925888266@nixpkgs.nixlore.dev>
-In-Reply-To: <286172@nixpkgs.nixlore.dev>
-References: <286172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Sun, 04 Feb 2024 19:23:17 +0000
+Message-ID: <286176.rc1477425121@nixpkgs.nixlore.dev>
+In-Reply-To: <286176.patch.1c1cfa073a80@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev> <286176.patch.1c1cfa073a80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1925888266
-X-GitHub-Login: 999eagle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1477425121
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I've gathered the mode actually has to be an integer but its bits are directly set as the file mode. There is no special handling anywhere because python uses [an octal literal](https://github.com/element-hq/synapse/blob/50a332cf30a6b00e57964746a3c0786822985ab0/synapse/config/server.py#L1009) as default for the mode, so the default value is actually `0o666`, which is 438 in decimal.
-The config parser does not seem to do any kind of type conversions so the expectation is that the yaml already contains an integer. I *think* yaml supports octal literals using the same `0o`-syntax, so that's how we should specify the mode.
+> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +
+> +          lowerdir = map (s: prefix + s) config.overlay.lowerdir;
+> +          upperdir = prefix + config.overlay.upperdir;
+> +          workdir = prefix + config.overlay.workdir;
+> +        in
+> +        [
+> +          "x-systemd.wanted-by=local-fs.target"
+> +          "x-systemd.before=local-fs.target"
+
+Oh, I missed these. These actually shouldn't be here at all. Let the `fstab-generator` take care of making these wanted by the correct target (which isn't `local-fs` in initrd anyway).

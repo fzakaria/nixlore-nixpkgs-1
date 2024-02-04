@@ -1,22 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esptool: 4.6.2 -> 4.7.0
-Date: Sun, 04 Feb 2024 19:51:33 +0000
-Message-ID: <286321.c1925895723@nixpkgs.nixlore.dev>
-In-Reply-To: <286321@nixpkgs.nixlore.dev>
-References: <286321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] opera: 106.0.4998.52 -> 106.0.4998.70
+Date: Sun, 04 Feb 2024 19:52:43 +0000
+Message-ID: <286353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286321#issuecomment-1925895723
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286353
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286321` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-23.11`, triggered by a label in #283949.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- esphome
-- esphome.dist
-- esptool
-- esptool.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286353
+base-commit: 560e1ef31833f48d9a1aacd807948ffbf8c913fb

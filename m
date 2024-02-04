@@ -1,19 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gittuf: init at 0.3.0
-Date: Sun, 04 Feb 2024 20:51:50 +0000
-Message-ID: <285801.c1925910692@nixpkgs.nixlore.dev>
-In-Reply-To: <285801@nixpkgs.nixlore.dev>
-References: <285801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osl: 1.12.14.0 -> 1.13.6.1
+Date: Sun, 04 Feb 2024 20:53:18 +0000
+Message-ID: <285750.r1861556087@nixpkgs.nixlore.dev>
+In-Reply-To: <285750@nixpkgs.nixlore.dev>
+References: <285750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285801#issuecomment-1925910692
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285750#pullrequestreview-1861556087
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285801` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+`nixpkgs-review` reveals no new failures, macos 12 x86_64 & nixos x86_64
 
-- gittuf
+Reviewed-by: risicle <risicle@users.noreply.github.com>

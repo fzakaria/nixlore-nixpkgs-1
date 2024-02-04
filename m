@@ -1,66 +1,35 @@
 From: "Siddarth Kumar" <siddarthkay@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xcbeautify: init at 1.4.0
-Date: Sun, 04 Feb 2024 13:08:39 +0000
-Message-ID: <286284.patch.fb5603461839@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add siddarthkay
+Date: Sun, 04 Feb 2024 13:08:40 +0000
+Message-ID: <286284.patch.100c2c38a981@nixpkgs.nixlore.dev>
 In-Reply-To: <286284@nixpkgs.nixlore.dev>
 References: <286284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284/commits/fb5603461839dfbc1ae62e723e450b0c13417c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284/commits/100c2c38a981aac431becbfec745218563acee5b
 X-GitHub-Login: siddarthkay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xc/xcbeautify/package.nix | 41 ++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/xc/xcbeautify/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-new file mode 100644
-index 000000000000..5ad33771d358
---- /dev/null
-+++ b/pkgs/by-name/xc/xcbeautify/package.nix
-@@ -0,0 +1,41 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, unzip
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "xcbeautify";
-+  version = "1.4.0";
-+
-+  src = fetchurl {
-+    url = "https://github.com/cpisciotta/xcbeautify/releases/download/${version}/xcbeautify-${version}-${stdenv.hostPlatform.darwinArch}-apple-macosx.zip";
-+    hash = lib.getAttr stdenv.hostPlatform.darwinArch {
-+      arm64 = "sha256-4b4mXT5IfNOS8iOrZASDhTrmOehG4mePcoiKxR+IdZk=";
-+      x86_64 = "sha256-adEfAK7n3Q/Yd1deyJx7htX7hZaGDztEeBv4z2A0wzg=";
-+    };
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3ed0af81fc6d..67ad4f39dbbb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17445,6 +17445,12 @@
+     github = "shymega";
+     githubId = 1334592;
+   };
++  siddarthkay = {
++    email = "siddarthkay@gmail.com";
++    github = "siddarthkay";
++    githubId = 64726664;
++    name = "Siddarth Kumar";
 +  };
-+
-+  nativeBuildInputs = [ unzip ];
-+
-+  unpackPhase = ''
-+    unzip $src
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D xcbeautify $out/bin/xcbeautify
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Little beautifier tool for xcodebuild";
-+    homepage = "https://github.com/cpisciotta/xcbeautify";
-+    license = licenses.mit;
-+    platforms = platforms.darwin;
-+    mainProgram = "xcbeautify";
-+    maintainers = with maintainers; [ siddarthkay ];
-+  };
-+}
+   siddharthdhakane = {
+     email = "siddharthdhakane@gmail.com";
+     github = "siddharthdhakane";

@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goodhosts: 1.1.1 -> 1.1.2
-Date: Sun, 04 Feb 2024 20:06:31 +0000
-Message-ID: <283739.merged.1707077191@nixpkgs.nixlore.dev>
-In-Reply-To: <283739@nixpkgs.nixlore.dev>
-References: <283739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aardvark-dns: 1.9.0 -> 1.10.0
+Date: Sun, 04 Feb 2024 20:07:25 +0000
+Message-ID: <283734.merged.1707077245@nixpkgs.nixlore.dev>
+In-Reply-To: <283734@nixpkgs.nixlore.dev>
+References: <283734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283734
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 558cc9bb03aa0ba9f832ed4be59efaf093cb899e.
+Merged into master as 57bf69e642119a100a334fefa639c1587f3d9bc8.

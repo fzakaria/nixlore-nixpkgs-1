@@ -1,27 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
-Date: Sun, 04 Feb 2024 11:31:24 +0000
-Message-ID: <286176.rc1477288963@nixpkgs.nixlore.dev>
-In-Reply-To: <286176.patch.1c1cfa073a80@nixpkgs.nixlore.dev>
-References: <286176@nixpkgs.nixlore.dev> <286176.patch.1c1cfa073a80@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-manager: unstable-2024-01-28 -> unstable-2024-02-03
+Date: Sun, 04 Feb 2024 11:33:26 +0000
+Message-ID: <286192.r1861404811@nixpkgs.nixlore.dev>
+In-Reply-To: <286192@nixpkgs.nixlore.dev>
+References: <286192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1477288963
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286192#pullrequestreview-1861404811
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
-> @@ -0,0 +1,151 @@
-> [...]
-> +          # workdir.
-> +          after = [ "sysroot.mount" ];
-> +          unitConfig = {
-> +            DefaultDependencies = false;
-> +          };
-> +          serviceConfig = {
-> +            Type = "oneshot";
-> +            ExecStart = "${pkgs.coreutils}/bin/mkdir -p -m 0755 ${toString upperdir} ${toString workdir}";
+Approved.
 
-Don't think `toString` is necessary here, is it?
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

@@ -1,51 +1,45 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] haskell.packages.ghc94.haskell-language-server: fix eval
-Date: Sun, 04 Feb 2024 15:02:12 +0000
-Message-ID: <286305.patch.960bbb996324@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] haskell.packages.ghc{810,90,92}.cabal-install: fix eval
+Date: Sun, 04 Feb 2024 15:02:13 +0000
+Message-ID: <286305.patch.002e2059cac7@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/960bbb9963243d952d8620aa579ff74be2472e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/002e2059cac75b50c533d6b1dc2454f33c8ed7e9
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A lot of version upgrades now go away, but we need to keep this
-machinery, it seems, due to the Cabal-syntax upgrade.
+The hspec version upgrade is unnecessary now, as 2.11.* is the default.
 ---
- .../haskell-modules/configuration-ghc-9.4.x.nix       | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+ .../haskell-modules/configuration-common.nix      | 15 ---------------
+ 1 file changed, 15 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index f4daa4648d83..d8a79b01ab3d 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -109,23 +109,18 @@ in {
-     (
-       let
-         hls_overlay = lself: lsuper: {
--          ghc-lib-parser = lself.ghc-lib-parser_9_6_3_20231121;
--          ghc-lib-parser-ex = doDistribute lself.ghc-lib-parser-ex_9_6_0_2;
-           Cabal-syntax = lself.Cabal-syntax_3_10_2_0;
-         };
-       in
-       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
-         haskell-language-server = allowInconsistentDependencies super.haskell-language-server;
--        fourmolu = self.fourmolu_0_14_0_0;
--        ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_2_0);
--        hlint = super.hlint_3_6_1;
-+        fourmolu = super.fourmolu;
-+        ormolu = super.ormolu;
-+        hlint = super.hlint;
-         stylish-haskell = super.stylish-haskell;
-       }
-     )
-     haskell-language-server
--    # HLS from 2.3 needs at least formolu 0.14.
--    # This means we need to bump a lot of other tools, too, because they all us ghc-lib-parser
--    # We do this globally to prevent inconsistent formatting or lints between hls and the command line tools.
-     fourmolu
-     ormolu
-     hlint
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6d3b7cff895c..4e061226e0d9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -50,21 +50,6 @@ self: super: {
+           # process depends on directory.
+           process = cself.process_1_6_18_0;
+ 
+-          # hspec < 2.10 depends on ghc (the library) directly which in turn
+-          # depends on directory, causing a dependency conflict which is practically
+-          # not solvable short of recompiling GHC. Instead of adding
+-          # allowInconsistentDependencies for all reverse dependencies of hspec-core,
+-          # just upgrade to an hspec version without the offending dependency.
+-          hspec-core = cself.hspec-core_2_11_7;
+-          hspec-discover = cself.hspec-discover_2_11_7;
+-          hspec = cself.hspec_2_11_7;
+-
+-          # hspec-discover and hspec-core depend on hspec-meta for testing which
+-          # we need to avoid since it depends on ghc as well. Since hspec*_2_11*
+-          # are overridden to take the versioned attributes as inputs, we need
+-          # to make sure to override the versioned attribute with this fix.
+-          hspec-discover_2_11_7 = dontCheck csuper.hspec-discover_2_11_7;
+-
+           # Prevent dependency on doctest which causes an inconsistent dependency
+           # due to depending on ghc which depends on directory etc.
+           vector = dontCheck csuper.vector;

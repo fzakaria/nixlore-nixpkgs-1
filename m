@@ -1,59 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.google-cloud-os-config: refactor
-Date: Sun, 04 Feb 2024 03:26:32 +0000
-Message-ID: <286204.patch.2e8d0a8323f8@nixpkgs.nixlore.dev>
-In-Reply-To: <286204@nixpkgs.nixlore.dev>
-References: <286204@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_devpi-server:_add_py_as_runtime_dep,_post-instal_te?= =?utf-8?q?st_to_ensure_execu=E2=80=A6?=
+Date: Sun, 04 Feb 2024 03:27:52 +0000
+Message-ID: <286205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286204/commits/2e8d0a8323f83c2345edad2e07df59ad4f35a767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286205
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-os-config/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/google-cloud-os-config/default.nix b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-index 087a1bec5149..085603f01ab4 100644
---- a/pkgs/development/python-modules/google-cloud-os-config/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-os-config/default.nix
-@@ -7,12 +7,13 @@
- , pytestCheckHook
- , pytest-asyncio
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "google-cloud-os-config";
-   version = "1.17.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -21,6 +22,10 @@ buildPythonPackage rec {
-     hash = "sha256-SrLT/0pYAjGpp+6Pi4d/ICCJoUsbXYe0Wht63s4UwOE=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-api-core
-     proto-plus
-@@ -45,8 +50,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Google Cloud OS Config API client library";
--    homepage = "https://github.com/googleapis/python-os-config";
--    changelog = "https://github.com/googleapis/python-os-config/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-os-config";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-os-config-v${version}/packages/google-cloud-os-config/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ ];
-   };
+the test is not performed in the postCheck phase because the dependency py was previously provided as nativeTestInput. Running test in the installPhase ensure no extra dependencies are used which are not available at runtime
+
+fixes #286156
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286205
+base-commit: e1297790f1c4ef4f607a907ba9ce0c4b3a557609

@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] fortls: 3.0.0 -> 3.1.0
-Date: Sun, 04 Feb 2024 12:21:30 +0000
-Message-ID: <286267.patch.8317109fc9e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] drawterm: 0-unstable-2024-04-23 -> 0-unstable-2024-05-23
+Date: Sun, 04 Feb 2024 12:21:31 +0000
+Message-ID: <286267.patch.08637bb78f3f@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/8317109fc9e44b29971f3c40ed67a94c278c1c97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/08637bb78f3f77a4e0601c7b682d65e2e261dd57
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/language-servers/fortls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/admin/drawterm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/fortls/default.nix b/pkgs/development/tools/language-servers/fortls/default.nix
-index ccb70db0727c..96db58da0076 100644
---- a/pkgs/development/tools/language-servers/fortls/default.nix
-+++ b/pkgs/development/tools/language-servers/fortls/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
+index dacf5155b321..74a951f74acf 100644
+--- a/pkgs/tools/admin/drawterm/default.nix
++++ b/pkgs/tools/admin/drawterm/default.nix
+@@ -19,13 +19,13 @@
  
- buildPythonApplication rec {
-   pname = "fortls";
--  version = "3.0.0";
-+  version = "3.1.0";
+ stdenv.mkDerivation {
+   pname = "drawterm";
+-  version = "0-unstable-2024-04-23";
++  version = "0-unstable-2024-05-23";
  
-   src = fetchFromGitHub {
-     owner = "fortran-lang";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kRL4kLX1T2Sontl8f3VO8Hb7uI41JwhZBiH//gdcmNE=";
-+    hash = "sha256-4iOE9OkqSu7enEMx4aAaGZ0KDKCT1377Su728JncIso=";
+   src = fetchFrom9Front {
+     owner = "plan9front";
+     repo = "drawterm";
+-    rev = "c0951f2a3182d8b70ffe579bfd9da24c2b86e232";
+-    hash = "sha256-7y2Mte6R4yeayxdFSFGb9Q5M/GQwqyFb+AW/BFsQeZc=";
++    rev = "8391a9e364622cb7d85e128b427fb96c75e18265";
++    hash = "sha256-YHko0lCCn7SydnKbepZpt4Ua6NdvuPD3Y3ZQ1Ysb0+g=";
    };
  
-   nativeBuildInputs = [ setuptools-scm ];
+   enableParallelBuilding = true;

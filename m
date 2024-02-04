@@ -1,17 +1,27 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roomeqwizard: 5.30.5 -> 5.30.8
-Date: Sun, 04 Feb 2024 16:23:09 +0000
-Message-ID: <286290.r1861474507@nixpkgs.nixlore.dev>
-In-Reply-To: <286290@nixpkgs.nixlore.dev>
-References: <286290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: fix build on musl
+Date: Sun, 04 Feb 2024 16:23:43 +0000
+Message-ID: <286244.rc1477357521@nixpkgs.nixlore.dev>
+In-Reply-To: <286244.rc1477351582@nixpkgs.nixlore.dev>
+References: <286244@nixpkgs.nixlore.dev> <286244.rc1477351582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286290#pullrequestreview-1861474507
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286244#discussion_r1477357521
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+> @@ -25,6 +24,17 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> +  patches = [
+> +    # Conditionally disable one test that requires a locale implementation
+> +    # https://gitlab.gnome.org/GNOME/libgudev/-/merge_requests/31
+> +    ./tests-skip-double-test-on-stub-locale-impls.patch
+> +  ];
+> +
+> +  postPatch = ''
 
-Reviewed-by: zaninime <zaninime@users.noreply.github.com>
+Done

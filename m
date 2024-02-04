@@ -1,35 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] haskellPackages.ShellCheck: fix failing test
-Date: Sun, 04 Feb 2024 15:02:09 +0000
-Message-ID: <286305.patch.6d58e1bf6479@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] haskellPackages.tasty-discover: allow hspec 2.11.*
+Date: Sun, 04 Feb 2024 15:02:10 +0000
+Message-ID: <286305.patch.3f51344505eb@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/6d58e1bf6479ce66da79b94a896b5383367f7481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/3f51344505eb7336eaf4bc49c539c5bd5b8842e3
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5f0a2fedbf0f..7603ceb4f717 100644
+index 7603ceb4f717..2869818bf328 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -234,6 +234,12 @@ self: super: {
-     sha256 = "14gllipl28lqry73c5dnclsskzk1bsrrgazibl4lkl8z98j2csjb";
-   }) super.leveldb-haskell;
+@@ -208,6 +208,7 @@ self: super: {
  
-+  # 2024-01-08: fix tests failure for fgl >= 5.8.1 https://github.com/koalaman/shellcheck/issues/2677
-+  ShellCheck = appendPatch (fetchpatch {
-+    url = "https://github.com/koalaman/shellcheck/commit/c05380d518056189412e12128a8906b8ca6f6717.patch";
-+    hash = "sha256-FXZQ/D7ut84Yng2/denihDM8e+q04/t2LVALFbohfT0=";
-+  }) super.ShellCheck;
-+
-   # Arion's test suite needs a Nixpkgs, which is cumbersome to do from Nixpkgs
-   # itself. For instance, pkgs.path has dirty sources and puts a huge .git in the
-   # store. Testing is done upstream.
+   # Too strict bounds on hspec < 2.11
+   http-api-data = doJailbreak super.http-api-data;
++  tasty-discover = doJailbreak super.tasty-discover;
+ 
+   # Allow aeson == 2.1.*
+   # https://github.com/hdgarrood/aeson-better-errors/issues/23

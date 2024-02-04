@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild --target-host fails over ssh with --use-remote-sudo and `RequestTTY=force` in NIX_SSHOPTS
-Date: Sun, 04 Feb 2024 00:54:01 +0000
-Message-ID: <282856.c1925505760@nixpkgs.nixlore.dev>
-In-Reply-To: <282856@nixpkgs.nixlore.dev>
-References: <282856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-unwrapped: 121.0.1 -> 122.0
+Date: Sun, 04 Feb 2024 11:05:19 +0000
+Message-ID: <283010.c1925703583@nixpkgs.nixlore.dev>
+In-Reply-To: <283010@nixpkgs.nixlore.dev>
+References: <283010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282856#issuecomment-1925505760
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283010#issuecomment-1925703583
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Bisect says commit 3b64fdbae9648eae53a15499d3df3c250a83e84f `firefox-unwrapped: 121.0.1 -> 122.0` broke the camera handling on `https://meet.google.com` for me.
 
-https://discourse.nixos.org/t/how-can-i-nixos-rebuild-on-the-pi-without-getting-the-error-serialized-integer-is-too-large-for-type/39108/4
+Fedora saw the same: https://discussion.fedoraproject.org/t/firefox-122-workaround-to-fix-google-meet-issue/103667
+
+The claim is that `--with-system-libvpx` causes the problem.

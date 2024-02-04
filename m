@@ -1,15 +1,24 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "tejing1" <tejing1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: niri
-Date: Sun, 04 Feb 2024 21:24:34 +0000
-Message-ID: <286358.c1925922630@nixpkgs.nixlore.dev>
-In-Reply-To: <286358@nixpkgs.nixlore.dev>
-References: <286358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: fix fhsenv etc entries
+Date: Sun, 04 Feb 2024 21:25:02 +0000
+Message-ID: <286360.rc1477446951@nixpkgs.nixlore.dev>
+In-Reply-To: <286360.patch.09b82b349a12@nixpkgs.nixlore.dev>
+References: <286360@nixpkgs.nixlore.dev> <286360.patch.09b82b349a12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286358#issuecomment-1925922630
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286360#discussion_r1477446951
+X-GitHub-Login: tejing1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/issues/262804
+> diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/default.nix b/pkgs/build-support/build-fhsenv-bubblewrap/default.nix
+> @@ -136,6 +138,7 @@ let
+>        fi
+>      done
+>  
+> +    # lopp through the entries of /etc in the fhs environment.
+
+```suggestion
+    # loop through the entries of /etc in the fhs environment.
+```

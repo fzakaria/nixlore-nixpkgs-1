@@ -1,15 +1,15 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Sun, 04 Feb 2024 19:01:13 +0000
-Message-ID: <284736.closed.1707073273@nixpkgs.nixlore.dev>
-In-Reply-To: <284736@nixpkgs.nixlore.dev>
-References: <284736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pynndescent: fix build
+Date: Sun, 04 Feb 2024 19:05:30 +0000
+Message-ID: <284690.merged.1707073530@nixpkgs.nixlore.dev>
+In-Reply-To: <284690@nixpkgs.nixlore.dev>
+References: <284690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as e788c7bfd0db20bb35023feefe9bacfef6f0f6c9.

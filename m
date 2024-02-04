@@ -1,74 +1,55 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_hid-tools:_0.4_=E2=86=92_0.7?=
-Date: Sun, 04 Feb 2024 15:33:29 +0000
-Message-ID: <286311.patch.14d416c430cc@nixpkgs.nixlore.dev>
-In-Reply-To: <286311@nixpkgs.nixlore.dev>
-References: <286311@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] retroarch: 1.16.0.3 -> 1.17.0; libretro: update cores
+Date: Sun, 04 Feb 2024 15:35:11 +0000
+Message-ID: <286312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286311/commits/14d416c430cc31adc7601200e70aaf71371539fd
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286312
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Code modernization
+## Description of changes
 
-https://gitlab.freedesktop.org/libevdev/hid-tools/-/compare/0.4...0.7
+Substitute for PR: https://github.com/NixOS/nixpkgs/pull/286263.
+
+New release: https://www.libretro.com/index.php/retroarch-1-17-0-release/.
+
+Also a bunch of improvements in our related retroarch derivations:
+- libretro cores now have a proper version date according to their commit instead of having the date when the `update_core.py` script was run
+- `retroarch-assets`, `retroarch-joypad-autoconfig`, `libretro-core-info` and libretro cores now have `passthru.updateScript` set
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/misc/hid-tools/default.nix | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/hid-tools/default.nix b/pkgs/tools/misc/hid-tools/default.nix
-index dcba7fb10532..82c61caf020a 100644
---- a/pkgs/tools/misc/hid-tools/default.nix
-+++ b/pkgs/tools/misc/hid-tools/default.nix
-@@ -5,24 +5,30 @@
- 
- python3.pkgs.buildPythonPackage rec {
-   pname = "hid-tools";
--  version = "0.4";
-+  version = "0.7";
- 
--  format = "setuptools";
-+  format = "pyproject";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "libevdev";
-     repo = "hid-tools";
-     rev = version;
--    hash = "sha256-pxU1BvB+rjc5sptafMGnWi+vWPNDyCyUv8gTWg6z5hU=";
-+    hash = "sha256-h880jJcZDc9pIPf+nr30wu2i9y3saAKFZpooJ4MF67E=";
-   };
- 
-+  nativeBuildInputs = with python3.pkgs; [
-+    hatchling
-+    pypandoc
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     libevdev
-     parse
-     pyyaml
-     click
-     pyudev
-+    typing-extensions
-   ];
- 
-   nativeCheckInputs = with python3.pkgs; [
-@@ -30,8 +36,14 @@ python3.pkgs.buildPythonPackage rec {
-   ];
- 
-   # Tests require /dev/uhid
-+  # https://gitlab.freedesktop.org/libevdev/hid-tools/-/issues/18#note_166353
-   doCheck = false;
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "pypandoc_binary" "pypandoc"
-+  '';
-+
-   meta = with lib; {
-     description = "Python scripts to manipulate HID data";
-     homepage = "https://gitlab.freedesktop.org/libevdev/hid-tools";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286312
+base-commit: a73375f455d824991d253c1207074931ce277d94

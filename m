@@ -1,38 +1,25 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffglue: add missing `meta.mainProgram` value
-Date: Sun, 04 Feb 2024 16:04:30 +0000
-Message-ID: <285766.c1925806151@nixpkgs.nixlore.dev>
-In-Reply-To: <285766@nixpkgs.nixlore.dev>
-References: <285766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffuse: fix missing icons and use absolute path to macos bundle in the diffuse CLI wrapper for macos
+Date: Sun, 04 Feb 2024 16:05:04 +0000
+Message-ID: <285617.rc1477349957@nixpkgs.nixlore.dev>
+In-Reply-To: <285617.patch.b279badb1cea@nixpkgs.nixlore.dev>
+References: <285617@nixpkgs.nixlore.dev> <285617.patch.b279badb1cea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285766#issuecomment-1925806151
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285617#discussion_r1477349957
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could use `nix build '.#sniffglue'` to build it.
-```bash
-$ nix build '.#sniffglue'
+> diff --git a/pkgs/applications/misc/diffuse/default.nix b/pkgs/applications/misc/diffuse/default.nix
+> @@ -47,7 +48,7 @@ python3.pkgs.buildPythonApplication rec {
+>  
+>    preConfigure = ''
+>      # app bundle for macos
+> -    substituteInPlace src/diffuse/meson.build data/icons/meson.build --replace "/Applications" "$out/Applications";
+> +    substituteInPlace src/diffuse/meson.build data/icons/meson.build src/diffuse/mac-os-app/diffuse-mac.in --replace "/Applications" "$out/Applications";
 
-$ file result
-result: symbolic link to /nix/store/z8vlzrjnq6k0mmc8sv12d93b36ycgvq8-sniffglue-0.16.0
-
-$ ./result/bin/sniffglue -h
-Usage: sniffglue [OPTIONS] [DEVICE]
-
-Arguments:
-  [DEVICE]  The device or file to read packets from
-
-Options:
-  -p, --promisc                   Set device to promiscuous mode
-      --debugging                 Show fully dissected packets with all headers for development
-  -j, --json                      Json output (unstable)
-  -v, --verbose...                Increase filter sensitivity to show more (possibly less useful) packets.
-                                  The default only shows few packets, this flag can be specified multiple times. (maximum: 4)
-  -r, --read                      Open a pcap file instead of a device
-  -n, --threads <THREADS>         Number of packet parsing threads (defaults to number of cpu cores)
-      --insecure-disable-seccomp  Disable syscall filter sandbox, this flag disables security features in sniffglue, please file a bug report if you need this option
-  -h, --help                      Print help
+```suggestion
+    substituteInPlace src/diffuse/meson.build data/icons/meson.build src/diffuse/mac-os-app/diffuse-mac.in --replace-fail "/Applications" "$out/Applications";
 ```

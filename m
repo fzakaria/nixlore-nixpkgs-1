@@ -1,27 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Bump all* JDK packages
-Date: Sun, 04 Feb 2024 19:59:07 +0000
-Message-ID: <286267.rc1477429766@nixpkgs.nixlore.dev>
-In-Reply-To: <286267@nixpkgs.nixlore.dev>
-References: <286267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poco: 1.12.5 -> 1.12.5p2
+Date: Sun, 04 Feb 2024 20:01:25 +0000
+Message-ID: <286074.merged.1707076885@nixpkgs.nixlore.dev>
+In-Reply-To: <286074@nixpkgs.nixlore.dev>
+References: <286074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267#discussion_r1477429766
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286074
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/20.nix b/pkgs/development/compilers/openjdk/openjfx/20.nix
-> @@ -93,14 +93,14 @@ in makePackage {
-> [...]
->      find "$out" -name \*.so | while read lib; do
->        new_refs="$(patchelf --print-rpath "$lib" | perl -pe 's,:?\Q$ENV{openjdkOutPath}\E[^:]*,,')"
->        patchelf --set-rpath "$new_refs" "$lib"
->      done
->    '';
->  
-> -  disallowedReferences = [ openjdk17_headless openjdk19_headless ];
-> +  disallowedReferences = [ openjdk17_headless openjdk20_headless ];
-
-Can we explicitly mark this version as EOL?
+Merged into master as f827a61fba4139da4ee3891018d2062b3793a641.

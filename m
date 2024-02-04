@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] sherlock: 0-unstable-2024-05-15 -> 0-unstable-2024-05-22
-Date: Sun, 04 Feb 2024 12:21:25 +0000
-Message-ID: <286267.patch.0fcdadf73a2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python311Packages.duckdb-engine: 0.12.0 -> 0.12.1
+Date: Sun, 04 Feb 2024 12:21:26 +0000
+Message-ID: <286267.patch.015325578542@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/0fcdadf73a2acdc4ebc3b49a0470878a4871e93d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/0153255785421b5ec4eba4e3d337b3c3a7f1a779
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sherlock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/duckdb-engine/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/sherlock/default.nix b/pkgs/tools/security/sherlock/default.nix
-index 2a475e13d3d5..17cb861024dc 100644
---- a/pkgs/tools/security/sherlock/default.nix
-+++ b/pkgs/tools/security/sherlock/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/duckdb-engine/default.nix b/pkgs/development/python-modules/duckdb-engine/default.nix
+index eb596f7413ec..5b13f55ebed9 100644
+--- a/pkgs/development/python-modules/duckdb-engine/default.nix
++++ b/pkgs/development/python-modules/duckdb-engine/default.nix
+@@ -17,7 +17,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "sherlock";
--  version = "0-unstable-2024-05-15";
-+  version = "0-unstable-2024-05-22";
-   format = "other";
+ buildPythonPackage rec {
+   pname = "duckdb-engine";
+-  version = "0.12.0";
++  version = "0.12.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "sherlock-project";
-     repo = "sherlock";
--    rev = "0ecb496ae91bc36476e3e6800aa3928c5dcd82f8";
--    hash = "sha256-CikQaQsiwKz0yEk3rA6hi570LIobEaxxgQ5I/B6OxWk=";
-+    rev = "ab5fcbb90f592ea97239ceab5e8ca3a8d3f7f08b";
-+    hash = "sha256-F793Co7CdpNrMFM7SHy/hrmzPKo5hiSHF3BqGtjmJbc=";
+   disabled = pythonOlder "3.8";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     repo = "duckdb_engine";
+     owner = "Mause";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-cm0vbz0VZ2Ws6FDWJO16q4KZW2obs0CBNrfY9jmR+6A=";
++    hash = "sha256-+l6sRZHJnLfei1LR8WHqpC+0+91VLYKXn2e0w9+QRyk=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   nativeBuildInputs = [ poetry-core ];

@@ -1,49 +1,147 @@
-From: "ntninja" <ntninja@users.noreply.github.com>
+From: =?utf-8?q?Erin=E2=80=84Yuki=E2=80=89Schlarb?= <erin-dev@ninetailed.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
-Date: Sun, 04 Feb 2024 00:13:44 +0000
-Message-ID: <286184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/dovecot: Add proper escaping and support for more value types to plugin settings
+Date: Sun, 04 Feb 2024 00:13:45 +0000
+Message-ID: <286184.patch.02c97b3236d5@nixpkgs.nixlore.dev>
+In-Reply-To: <286184@nixpkgs.nixlore.dev>
+References: <286184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286184/commits/02c97b3236d5be898b37c1b4f14f0eccfbbe36d5
 X-GitHub-Login: ntninja
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The added escaping functions cover the entire range of Dovecot supported config value constructs other than string-includes and variable references (neither of which has an equivalent in Nix) and are intended to be reusable for further structed configuration enhancements. Support for string-includes and variable references can be re-added (compared to the status quo where they happen to work due to lack of escaping) when they are needed.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The added escaping functions cover the entire range of Dovecot supported
+config value constructs other than string-includes and variable references
+(neither of which has an equivalent in Nix) and are intended to be reusable
+for further structed configuration enhancements. Support for string-includes
+and variable references can be re-added (compared to the status quo where they
+happen to work due to lack of escaping) when they are needed.
 ---
+ nixos/modules/services/mail/dovecot.nix | 91 ++++++++++++++++++++++---
+ 1 file changed, 83 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286184
-base-commit: d7547a7ed4d0bedcd73c64b2b854426ab55da543
+diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+index b2a6b3ab6784..3cbe86e1ec0f 100644
+--- a/nixos/modules/services/mail/dovecot.nix
++++ b/nixos/modules/services/mail/dovecot.nix
+@@ -1,12 +1,14 @@
+ { config, lib, pkgs, ... }:
+ 
+ let
+-  inherit (lib) attrValues concatMapStringsSep concatStrings
+-    concatStringsSep flatten imap1 literalExpression mapAttrsToList
+-    mkEnableOption mkIf mkOption mkRemovedOptionModule optional optionalAttrs
+-    optionalString singleton types mkRenamedOptionModule nameValuePair
+-    mapAttrs' listToAttrs filter;
+-  inherit (lib.strings) match;
++  inherit (lib) attrValues concatMapStringsSep concatStrings concatStringsSep
++    flatten imap1 isBool isDerivation isInt isList isPath isString
++    literalExpression mapAttrsToList mkEnableOption mkIf mkOption
++    mkRemovedOptionModule optional optionalAttrs optionalString singleton
++    types mkRenamedOptionModule nameValuePair mapAttrs' listToAttrs filter;
++  inherit (lib.generators) toPretty;
++  inherit (lib.lists) findFirstIndex length sublist reverseList;
++  inherit (lib.strings) escape match splitString;
+ 
+   cfg = config.services.dovecot2;
+   dovecotPkg = pkgs.dovecot;
+@@ -14,6 +16,75 @@ let
+   baseDir = "/run/dovecot2";
+   stateDir = "/var/lib/dovecot";
+ 
++  /* Helper: Format string in way that may strech over multiple
++   * lines in a Dovecot configuration file
++   *
++   * This is a little complicated since Dovecot does not like when the last
++   * line is empty, so we first have to truncate all trailing empty lines
++   * before when can join them using the continuation line syntax.
++   */
++  formatDovecotMultiline =
++    string:
++      let
++        # Split input into line list
++        lines = splitString "\n" string;
++        # Find index of last non-empty line in line list
++        lastContentIndex = length lines - (findFirstIndex (
++          line: match "[[:space:]]*" line == null  # <=> Line is not empty
++        ) (length lines) (reverseList lines));
++        # Drop empty trailing lines from line list
++        trimmedLines = sublist 0 lastContentIndex lines;
++      in
++        # Reassemble content without trailing lines but with continuation markers
++        concatStringsSep " \\\n" trimmedLines;
++
++  /* Helper: Apply string escaping and quotation to Dovecot string if needed
++   *
++   * Dovecot is sometimes touchy about strings being quoted, so this only
++   * quotes the string when it is actually needed.
++   */
++  escapeDovecotString = string:
++    let
++      escapedString = escape ["\\" "\""] string;
++    in   if match ''[[:space:]]*<.*|.*[[:space:]#"\].*|'' string != null
++    then "\"${formatDovecotMultiline escapedString}\""
++    else string;
++
++  /* Helper: Convert a Dovecot value to a string
++   *
++   * Strings are escaped except for config variable interpolation, as such
++   * this function is unsuitable for performing in-Dovecot variable
++   * substitutions, however these can also easily be done using Nix instead.
++   *
++   * Reference: https://doc.dovecot.org/settings/types/
++   */
++  mkDovecotValue =
++    value: (
++      if isString value || isPath value || isDerivation value
++      then
++        escapeDovecotString (toString value)
++      else if isInt value
++      then
++        toString value
++      else if isBool value
++      then
++        if value then "yes" else "no"
++      else if isList value
++      then
++        concatMapStringsSep " " mkDovecotValue value
++      else
++        throw "mkDovecotValue: value not supported: ${toPretty {} value}"
++    );
++
++  /* Helper: Convert a complete Dovecot settings key list to a multiline string
++   *
++   * Reference: https://doc.dovecot.org/configuration_manual/config_file/
++   */
++  toDovecotKeyValue = indent: settings:
++    concatStringsSep "\n" (mapAttrsToList (
++      name: value: "${indent}${name} = ${mkDovecotValue value}"
++    ) settings);
++
+   sieveScriptSettings = mapAttrs' (to: _: nameValuePair "sieve_${to}" "${stateDir}/sieve/${to}") cfg.sieve.scripts;
+   imapSieveMailboxSettings = listToAttrs (flatten (imap1 (idx: el:
+     singleton {
+@@ -167,7 +238,7 @@ let
+     # the control flow.
+     ''
+       plugin {
+-        ${concatStringsSep "\n" (mapAttrsToList (key: value: "  ${key} = ${value}") cfg.pluginSettings)}
++      ${toDovecotKeyValue "  " cfg.pluginSettings}
+       }
+     ''
+ 
+@@ -399,7 +470,11 @@ in
+ 
+     pluginSettings = mkOption {
+       # types.str does not coerce from packages, like `sievePipeBinScriptDirectory`.
+-      type = types.attrsOf (types.oneOf [ types.str types.package ]);
++      type =
++        let
++          singleValueType = types.oneOf [ types.bool types.int types.str types.package ];
++        in
++        types.attrsOf (types.oneOf [ singleValueType (types.listOf singleValueType) ]);
+       default = {};
+       example = literalExpression ''
+         {

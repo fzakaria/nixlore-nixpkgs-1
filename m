@@ -1,32 +1,30 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] haskellPackages.utf8-light: allow hspec 2.11
-Date: Sun, 04 Feb 2024 15:03:14 +0000
-Message-ID: <286305.patch.76a419433f08@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] haskell.packages.ghc96.mmark: work around codegen issue on aarch64
+Date: Sun, 04 Feb 2024 15:03:15 +0000
+Message-ID: <286305.patch.bb0e433d0116@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/76a419433f08424fc4abc3536d1b0d4cb78a128e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/bb0e433d0116ba71b9a4ae0f8ff3ffcf26784cb1
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8c1c24dc3165..266eea60b713 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2279,6 +2279,9 @@ self: super: {
-     Cabal-syntax = self.Cabal-syntax_3_10_2_0;
-   }));
- 
-+  # Too strict bound on hspec (<2.11)
-+  utf8-light = doJailbreak super.utf8-light;
-+
-   large-hashable = lib.pipe (super.large-hashable.override {
-     # https://github.com/factisresearch/large-hashable/commit/5ec9d2c7233fc4445303564047c992b693e1155c
-     utf8-light = null;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+index 27524c69add6..8bad72bc9a9a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
+@@ -182,5 +182,7 @@ self: super: {
+   # the workaround on 9.6 is to revert to the LLVM backend (which is used
+   # for these sorts of situations even on 9.2 and 9.4).
+   # https://gitlab.haskell.org/ghc/ghc/-/issues/23746#note_525318
++  # TODO(@sternenseemann): after ghc963, with ghc964 these can be disabled
+   tls = if pkgs.stdenv.hostPlatform.isAarch64 then self.forceLlvmCodegenBackend super.tls else super.tls;
++  mmark = if pkgs.stdenv.hostPlatform.isAarch64 then self.forceLlvmCodegenBackend super.mmark else super.mmark;
+ }

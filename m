@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dork: 1.0.2 -> 1.0.3
-Date: Sun, 04 Feb 2024 12:09:59 +0000
-Message-ID: <286264.patch.45a5dfffd497@nixpkgs.nixlore.dev>
-In-Reply-To: <286264@nixpkgs.nixlore.dev>
-References: <286264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetragon: init at 0.11.0
+Date: Sun, 04 Feb 2024 12:10:26 +0000
+Message-ID: <286147.c1925727950@nixpkgs.nixlore.dev>
+In-Reply-To: <286147@nixpkgs.nixlore.dev>
+References: <286147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286264/commits/45a5dfffd49724079ce169d907b40e3e3f12aeb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286147#issuecomment-1925727950
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/go-dork/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Package builded on x86_64-linux with `nixpkgs-review pr X`, executables are present, but i've problem running `tetragon`.
+```
+time="2024-02-04T13:06:32+01:00" level=fatal msg="Failed to start tetragon" error="tetragon, aborting could not find BPF programs: sensor program \"bpf_exit.o\" can not be found"
+```
 
-diff --git a/pkgs/tools/security/go-dork/default.nix b/pkgs/tools/security/go-dork/default.nix
-index d5b999d96990..a92f8957e3ad 100644
---- a/pkgs/tools/security/go-dork/default.nix
-+++ b/pkgs/tools/security/go-dork/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "go-dork";
--  version = "1.0.2";
-+  version = "1.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "dwisiswant0";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tFmXutX3UnKAFFS4mO4PCv7Bhw1wJ7qjdA1ROryqYZU=";
-+    hash = "sha256-Q7ECwXH9q6qWba2URh3LjMx8g6vPF1DWfKnmXej7ht4=";
-   };
- 
-   vendorHash = "sha256-6V58RRRPamBMDAf0gg4sQMQkoD5dWauCFtPrwf5EasI=";
+[full log](https://gist.github.com/raspher/7a72c5fb643fe408618159a885370de5)

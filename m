@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wrapRustcWith: allow --sysroot to be overridden
-Date: Sat, 03 Feb 2024 16:28:21 +0000
-Message-ID: <274853.c1925374993@nixpkgs.nixlore.dev>
-In-Reply-To: <274853@nixpkgs.nixlore.dev>
-References: <274853@nixpkgs.nixlore.dev>
+Subject: Re: Package request: openrocket
+Date: Sun, 04 Feb 2024 23:33:26 +0000
+Message-ID: <274805.closed.1707089606@nixpkgs.nixlore.dev>
+In-Reply-To: <274805@nixpkgs.nixlore.dev>
+References: <274805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274853#issuecomment-1925374993
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274805
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rust-cross-compiling-no-std-with-custom-target/39236/3
+Closed.

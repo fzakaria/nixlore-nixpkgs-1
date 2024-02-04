@@ -1,97 +1,108 @@
 From: "fleaz" <mail@felixbreidenstein.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.motmetrics: init at 1.4.0-unstable-20240130
-Date: Sun, 04 Feb 2024 13:22:22 +0000
-Message-ID: <286287.patch.e376785642d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.norfair: init at 2.2.0
+Date: Sun, 04 Feb 2024 13:22:23 +0000
+Message-ID: <286287.patch.b6eaf6269aa8@nixpkgs.nixlore.dev>
 In-Reply-To: <286287@nixpkgs.nixlore.dev>
 References: <286287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287/commits/e376785642d4a8f4127131af545903f91fef199c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287/commits/b6eaf6269aa88a51cd6124add36afe99aa72af97
 X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/motmetrics/default.nix     | 58 +++++++++++++++++++
+ .../python-modules/norfair/default.nix        | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/motmetrics/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/norfair/default.nix
 
-diff --git a/pkgs/development/python-modules/motmetrics/default.nix b/pkgs/development/python-modules/motmetrics/default.nix
+diff --git a/pkgs/development/python-modules/norfair/default.nix b/pkgs/development/python-modules/norfair/default.nix
 new file mode 100644
-index 000000000000..36fa2d9a7557
+index 000000000000..17c4e3553531
 --- /dev/null
-+++ b/pkgs/development/python-modules/motmetrics/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/norfair/default.nix
+@@ -0,0 +1,69 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+
-+# build-system
-+, setuptools
-+
-+# dependencies
++, poetry-core
++, filterpy
++, importlib-metadata
 +, numpy
-+, pandas
++, rich
 +, scipy
-+, xmltodict
-+
-+# tests
++, motmetrics
++, opencv4
 +, pytestCheckHook
-+, pytest-benchmark
++, pythonRelaxDepsHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "motmetrics";
-+  version = "1.4.0-unstable-20240130";
++  pname = "norfair";
++  version = "2.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "cheind";
-+    repo = "py-motmetrics";
-+    # latest release is not compatible with pandas 2.0
-+    rev = "7210fcce0be1b76c96a62f6fe4ddbc90d944eacb";
-+    hash = "sha256-7LKLHXWgW4QpivAgzvWl6qEG0auVvpiZ6bfDViCKsFY=";
++    owner = "tryolabs";
++    repo = "norfair";
++    rev = "v${version}";
++    hash = "sha256-aKB5TYSLW7FOXIy9u2hK7px6eEmIQdKPrhChKaU1uYs=";
 +  };
 +
 +  nativeBuildInputs = [
-+    setuptools
++    poetry-core
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "rich"
 +  ];
 +
 +  propagatedBuildInputs = [
++    filterpy
++    importlib-metadata
 +    numpy
-+    pandas
++    rich
 +    scipy
-+    xmltodict
 +  ];
++
++  passthru.optional-dependencies = {
++    metrics = [
++      motmetrics
++    ];
++    video = [
++      opencv4
++    ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    pytest-benchmark
 +  ];
 +
 +  pythonImportsCheck = [
-+    "motmetrics"
++    "norfair"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Bar_chart: Benchmark multiple object trackers (MOT) in Python";
-+    homepage = "https://github.com/cheind/py-motmetrics";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++    description = "Lightweight Python library for adding real-time multi-object tracking to any detector";
++    changelog = "https://github.com/tryolabs/norfair/releases/tag/v${version}";
++    homepage = "https://github.com/tryolabs/norfair";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ fleaz ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a1f07865abcf..bc0fd5bc4d1a 100644
+index bc0fd5bc4d1a..4dc27ef59a4a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7278,6 +7278,8 @@ self: super: with self; {
+@@ -8437,6 +8437,8 @@ self: super: with self; {
  
-   mortgage = callPackage ../development/python-modules/mortgage { };
+   noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
  
-+  motmetrics = callPackage ../development/python-modules/motmetrics { };
++  norfair = callPackage ../development/python-modules/norfair { };
 +
-   motionblinds = callPackage ../development/python-modules/motionblinds { };
+   normality = callPackage ../development/python-modules/normality { };
  
-   motioneye-client = callPackage ../development/python-modules/motioneye-client { };
+   nose = callPackage ../development/python-modules/nose { };

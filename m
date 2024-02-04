@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stravalib: mark unbroken
-Date: Sun, 04 Feb 2024 09:17:57 +0000
-Message-ID: <284259.merged.1707038277@nixpkgs.nixlore.dev>
-In-Reply-To: <284259@nixpkgs.nixlore.dev>
-References: <284259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc: remove leading slash from paths
+Date: Sun, 04 Feb 2024 11:32:48 +0000
+Message-ID: <284508.c1925716345@nixpkgs.nixlore.dev>
+In-Reply-To: <284508@nixpkgs.nixlore.dev>
+References: <284508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284259
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284508#issuecomment-1925716345
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 724adc7aeb674797d0eadcdb4de39da9571805bf.
+A more proper fix would probably be to disallow leading slashes via an assertion or similar, because the approach here still leaves the collision problem open ("what if both `etc."resolv.conf"` and `etc."/resolv.conf"` are defined?").

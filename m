@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] drawterm: 0-unstable-2024-04-23 -> 0-unstable-2024-05-23
-Date: Sun, 04 Feb 2024 12:21:31 +0000
-Message-ID: <286267.patch.08637bb78f3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python311Packages.clickhouse-connect: 0.7.8 -> 0.7.10
+Date: Sun, 04 Feb 2024 12:21:32 +0000
+Message-ID: <286267.patch.4e65f02c0313@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/08637bb78f3f77a4e0601c7b682d65e2e261dd57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/4e65f02c0313162d9bbc3d29690d17d8fee6c94e
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/drawterm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/python-modules/clickhouse-connect/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/drawterm/default.nix b/pkgs/tools/admin/drawterm/default.nix
-index dacf5155b321..74a951f74acf 100644
---- a/pkgs/tools/admin/drawterm/default.nix
-+++ b/pkgs/tools/admin/drawterm/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
+index c0cefdb58431..d3763045dd8e 100644
+--- a/pkgs/development/python-modules/clickhouse-connect/default.nix
++++ b/pkgs/development/python-modules/clickhouse-connect/default.nix
+@@ -24,7 +24,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "clickhouse-connect";
+-  version = "0.7.8";
++  version = "0.7.10";
  
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "0-unstable-2024-04-23";
-+  version = "0-unstable-2024-05-23";
+   format = "setuptools";
  
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "c0951f2a3182d8b70ffe579bfd9da24c2b86e232";
--    hash = "sha256-7y2Mte6R4yeayxdFSFGb9Q5M/GQwqyFb+AW/BFsQeZc=";
-+    rev = "8391a9e364622cb7d85e128b427fb96c75e18265";
-+    hash = "sha256-YHko0lCCn7SydnKbepZpt4Ua6NdvuPD3Y3ZQ1Ysb0+g=";
+@@ -34,7 +34,7 @@ buildPythonPackage rec {
+     repo = "clickhouse-connect";
+     owner = "ClickHouse";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tdf9aYKAFpRyaqGGNxXs4bzmY6mdhKZ5toFBJRmD2VY=";
++    hash = "sha256-joY8T0BrqoysHl3PFmx8BqQjvROAD67O0nDLOOEZ7OI=";
    };
  
-   enableParallelBuilding = true;
+   nativeBuildInputs = [ cython ];

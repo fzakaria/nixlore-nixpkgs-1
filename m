@@ -1,86 +1,27 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.urn-timer: init
-Date: Sun, 04 Feb 2024 19:01:33 +0000
-Message-ID: <286343.patch.6bc390f75b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <286343@nixpkgs.nixlore.dev>
-References: <286343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Sun, 04 Feb 2024 19:02:33 +0000
+Message-ID: <286172.rc1477422518@nixpkgs.nixlore.dev>
+In-Reply-To: <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev> <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286343/commits/6bc390f75b2c3812d2ad6efc753c2f2fd820fd7a
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#discussion_r1477422518
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix             |  1 +
- nixos/tests/urn-timer.nix             | 26 ++++++++++++++++++++++++++
- pkgs/tools/misc/urn-timer/default.nix |  3 +++
- 3 files changed, 30 insertions(+)
- create mode 100644 nixos/tests/urn-timer.nix
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -992,6 +1025,17 @@ in {
+> [...]
+> +          (
+> +            listener:
+> +              listener.path != null || (listener.bind_addresses != null && listener.port != null)
+> +          ) cfg.settings.listeners;
+> +        message = ''
+> +          Listener configurations require either `bind_addresses` and `port` for TCP sockets,
+> +          or `path` for UNIX domain sockets.
+> +        '';
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index fbb4573d8135..1411ee192835 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -932,6 +932,7 @@ in {
-   upnp.nftables = handleTest ./upnp.nix { useNftables = true; };
-   uptermd = handleTest ./uptermd.nix {};
-   uptime-kuma = handleTest ./uptime-kuma.nix {};
-+  urn-timer = handleTest ./urn-timer.nix {};
-   usbguard = handleTest ./usbguard.nix {};
-   user-activation-scripts = handleTest ./user-activation-scripts.nix {};
-   user-expiry = runTest ./user-expiry.nix;
-diff --git a/nixos/tests/urn-timer.nix b/nixos/tests/urn-timer.nix
-new file mode 100644
-index 000000000000..10c5bef49b5b
---- /dev/null
-+++ b/nixos/tests/urn-timer.nix
-@@ -0,0 +1,26 @@
-+import ./make-test-python.nix ({ pkgs, ... }: {
-+  name = "urn-timer";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ fgaz ];
-+  };
-+
-+  nodes.machine = { config, pkgs, ... }: {
-+    imports = [
-+      ./common/x11.nix
-+    ];
-+
-+    services.xserver.enable = true;
-+    environment.systemPackages = [ pkgs.urn-timer ];
-+  };
-+
-+  enableOCR = true;
-+
-+  testScript =
-+    ''
-+      machine.wait_for_x()
-+      machine.execute("urn-gtk ${pkgs.urn-timer.src}/splits_examples/sotn.json >&2 &")
-+      machine.wait_for_window("urn")
-+      machine.wait_for_text(r"(Mist|Bat|Reverse|Dracula)")
-+      machine.screenshot("screen")
-+    '';
-+})
-diff --git a/pkgs/tools/misc/urn-timer/default.nix b/pkgs/tools/misc/urn-timer/default.nix
-index 24b9e8849fac..26b59a7f908a 100644
---- a/pkgs/tools/misc/urn-timer/default.nix
-+++ b/pkgs/tools/misc/urn-timer/default.nix
-@@ -7,6 +7,7 @@
- , wrapGAppsHook
- , gtk3
- , jansson
-+, nixosTests
- }:
- 
- stdenv.mkDerivation {
-@@ -38,6 +39,8 @@ stdenv.mkDerivation {
-     url = "https://github.com/paoloose/urn.git";
-   };
- 
-+  passthru.tests.nixosTest = nixosTests.urn-timer;
-+
-   meta = with lib; {
-     homepage = "https://github.com/paoloose/urn";
-     description = "Split tracker / timer for speedrunning with GTK+ frontend";
+It's perhaps a little easier to generate one assertion for each listener and then dump the `path` & `bind_addresses` into the message. That probably makes it easier to spot the bogus listener.

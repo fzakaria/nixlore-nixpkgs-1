@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
-Date: Sun, 04 Feb 2024 22:40:12 +0000
-Message-ID: <286172.c1925950736@nixpkgs.nixlore.dev>
-In-Reply-To: <286172@nixpkgs.nixlore.dev>
-References: <286172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 20240128-202157-1e552d76 -> 20240203-110809-5046fc22
+Date: Sun, 04 Feb 2024 22:40:35 +0000
+Message-ID: <286239.r1861593016@nixpkgs.nixlore.dev>
+In-Reply-To: <286239@nixpkgs.nixlore.dev>
+References: <286239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1925950736
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286239#pullrequestreview-1861593016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Write a function that converts octal to decimal
+Approved.
 
-This happened. The function name `toIntBase8` sounds weird, but it follows the naming in `lib`.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.social-auth-core: 4.5.1 -> 4.5.2
-Date: Sun, 04 Feb 2024 23:10:36 +0000
-Message-ID: <284182.merged.1707088236@nixpkgs.nixlore.dev>
-In-Reply-To: <284182@nixpkgs.nixlore.dev>
-References: <284182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
+Date: Sun, 04 Feb 2024 23:20:35 +0000
+Message-ID: <284507.rc1477478940@nixpkgs.nixlore.dev>
+In-Reply-To: <284507.rc1477137756@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev> <284507.rc1477137756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284182
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1477478940
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8433ee66f36c93b70ee2e71e24d35d42c85fa30b.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit.nix b/nixos/modules/services/hardware/nvidia-container-toolkit.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +            mkdir -p /var/run/cdi
+> +            ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk cdi generate \
+> +              --format json \
+> +              --ldconfig-path ${pkgs.glibc.bin}/bin/ldconfig \
+> +              --library-search-path ${config.hardware.nvidia.package}/lib \
+> +              --nvidia-ctk-path ${pkgs.nvidia-container-toolkit}/bin/nvidia-ctk | \
+> +            ${pkgs.jq}/bin/jq \
+> +               '.containerEdits.mounts[.containerEdits.mounts | length] |= . + { "hostPath": "/run/current-system/sw/bin/nvidia-cuda-mps-control", "containerPath": "/usr/bin/nvidia-cuda-mps-control", "options": ["ro", "nosuid", "nodev", "bind"] }' | \
+
+Updated with a more readable version. WDYT?

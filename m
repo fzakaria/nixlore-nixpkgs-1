@@ -1,34 +1,45 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] release-haskell.nix: hoogle and hlint work with GHC 9.6.3
-Date: Sun, 04 Feb 2024 15:03:16 +0000
-Message-ID: <286305.patch.e1be0b03bdc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] release-haskell.nix: express weeder test range via exclusion
+Date: Sun, 04 Feb 2024 15:03:17 +0000
+Message-ID: <286305.patch.31858b7516bc@nixpkgs.nixlore.dev>
 In-Reply-To: <286305@nixpkgs.nixlore.dev>
 References: <286305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/e1be0b03bdc635143ffda27247587fd83cf4355f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286305/commits/31858b7516bcf4d0166df973680120b934e05dbf
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/top-level/release-haskell.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index afaa94a23a32..09aa50ecb4f0 100644
+index 09aa50ecb4f0..3a5f3780554b 100644
 --- a/pkgs/top-level/release-haskell.nix
 +++ b/pkgs/top-level/release-haskell.nix
-@@ -511,11 +511,9 @@ let
-         compilerNames.ghc902
-       ] released;
-       hoogle = lib.subtractLists [
--        compilerNames.ghc963
+@@ -561,19 +561,9 @@ let
          compilerNames.ghc981
        ] released;
-       hlint = lib.subtractLists [
+       primitive = released;
+-      weeder = [
+-        compilerNames.ghc8107
+-        compilerNames.ghc902
+-        compilerNames.ghc925
+-        compilerNames.ghc926
+-        compilerNames.ghc927
+-        compilerNames.ghc928
+-        compilerNames.ghc945
+-        compilerNames.ghc946
+-        compilerNames.ghc947
+-        compilerNames.ghc948
 -        compilerNames.ghc963
-         compilerNames.ghc981
-       ] released;
-       hpack = lib.subtractLists [
+-      ];
++      weeder = lib.subtractLists [
++        compilerNames.ghc981
++      ] released;
+     })
+     {
+       mergeable = pkgs.releaseTools.aggregate {

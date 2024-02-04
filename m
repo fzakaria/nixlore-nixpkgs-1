@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python311Packages.clickhouse-connect: 0.7.8 -> 0.7.10
-Date: Sun, 04 Feb 2024 12:21:32 +0000
-Message-ID: <286267.patch.4e65f02c0313@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] twitch-tui: 2.6.9 -> 2.6.10
+Date: Sun, 04 Feb 2024 12:21:33 +0000
+Message-ID: <286267.patch.37b1593aba55@nixpkgs.nixlore.dev>
 In-Reply-To: <286267@nixpkgs.nixlore.dev>
 References: <286267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/4e65f02c0313162d9bbc3d29690d17d8fee6c94e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286267/commits/37b1593aba55ba88b15efccb73fcdf62168b17af
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/clickhouse-connect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/twitch-tui/default.nix    | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/clickhouse-connect/default.nix b/pkgs/development/python-modules/clickhouse-connect/default.nix
-index c0cefdb58431..d3763045dd8e 100644
---- a/pkgs/development/python-modules/clickhouse-connect/default.nix
-+++ b/pkgs/development/python-modules/clickhouse-connect/default.nix
-@@ -24,7 +24,7 @@
- }:
- buildPythonPackage rec {
-   pname = "clickhouse-connect";
--  version = "0.7.8";
-+  version = "0.7.10";
+diff --git a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
+index ab7168a0ed23..48ddc5d952a6 100644
+--- a/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
++++ b/pkgs/applications/networking/instant-messengers/twitch-tui/default.nix
+@@ -11,16 +11,16 @@
  
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "twitch-tui";
+-  version = "2.6.9";
++  version = "2.6.10";
  
-@@ -34,7 +34,7 @@ buildPythonPackage rec {
-     repo = "clickhouse-connect";
-     owner = "ClickHouse";
+   src = fetchFromGitHub {
+     owner = "Xithrius";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-tdf9aYKAFpRyaqGGNxXs4bzmY6mdhKZ5toFBJRmD2VY=";
-+    hash = "sha256-joY8T0BrqoysHl3PFmx8BqQjvROAD67O0nDLOOEZ7OI=";
+-    hash = "sha256-c5wDneX7p3kOhARaDISHFdPpo4Bs1KbRdShp2cjI6wQ=";
++    hash = "sha256-RJ/+yXbCS8DkdvblBYlxE4sStpTQcGQZXWAApdL7/2o=";
    };
  
-   nativeBuildInputs = [ cython ];
+-  cargoHash = "sha256-4kz8s5cQDSPZEyHB7+A5q+PrvSr/jAyjfLw+uhThFxQ=";
++  cargoHash = "sha256-lI0HR0iNA2C0kf+oBLxxjcOhsf70wCo3tKPMAC76EZM=";
+ 
+   nativeBuildInputs = [
+     pkg-config

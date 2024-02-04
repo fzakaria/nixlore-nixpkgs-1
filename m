@@ -1,74 +1,50 @@
-From: "dcarosone" <dcarosone@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd.network.netdevs is missing a bridgeConfig option
-Date: Sun, 04 Feb 2024 08:26:32 +0000
-Message-ID: <286238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wezterm: 20240128-202157-1e552d76 -> 20240203-110809-5046fc22
+Date: Sun, 04 Feb 2024 08:53:57 +0000
+Message-ID: <286239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286238
-X-GitHub-Login: dcarosone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286239
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-There are lots of possible entries under `systemd.network.netdevs.<name>.` for all the different sections of a netdev file.  However, a `bridgeConfig` options for the `[Bridge]` section is missing.
+## Description of changes
 
-### Steps To Reproduce
+[Release](https://github.com/wez/wezterm/releases/tag/20240203-110809-5046fc22)
+[Changelog](https://wezfurlong.org/wezterm/changelog.html#20240203-110809-5046fc22)
 
-Attempt to use vlan filtering, stp, or other bridge features, trying to create a netdev file similar to:
-```
-[NetDev]
-Kind=bridge
-Name=br0
+## Things done
 
-[Bridge]
-VLANFiltering=yes
-```
-### Expected behavior
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-To be able to configure the bridge section via nix entities.
-
-The workaround is to use extraConfig:
-```nix
-
-  systemd.network = {
-    enable = true;
-    netdevs = {
-      "30-br0" = {
-        netdevConfig = {
-          Kind = "bridge";
-          Name = "br0";
-        };
-        extraConfig = ''
-          [Bridge]
-          VLANFiltering=yes
-        '';
-      };
-     …
-```
-### Additional context
-
-Note that there is a `bridgeConfig` under networks. That's a distinct thing. It's confusing and may have been part of the source of the oversight.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, NixOS, 24.05 (Uakari), 24.05.20240129.97b17f3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/5gc4ncnkzcgma8fl1qabm8v9kj7w68gl-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/286238
+GitHub: https://github.com/NixOS/nixpkgs/pull/286239
+base-commit: c45d87c2470a42af3681be003e34ded6c8314ae4

@@ -1,36 +1,25 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remnote: 1.13.34 -> 1.13.52
-Date: Mon, 05 Feb 2024 13:33:54 +0000
-Message-ID: <286490.patch.b122390e3358@nixpkgs.nixlore.dev>
-In-Reply-To: <286490@nixpkgs.nixlore.dev>
-References: <286490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
+Date: Mon, 05 Feb 2024 13:35:12 +0000
+Message-ID: <286341.rc1478263343@nixpkgs.nixlore.dev>
+In-Reply-To: <286341.patch.83045befd368@nixpkgs.nixlore.dev>
+References: <286341@nixpkgs.nixlore.dev> <286341.patch.83045befd368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286490/commits/b122390e3358c7f75a58461c0d3a56737d9ae24b
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#discussion_r1478263343
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/remnote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -88,8 +111,21 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]);
+>  
+>    cmakeFlags = [
+> -    "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+> -    "-DENABLE_SYSTEM_YYJSON=YES"
+> +    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
+> +    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
 
-diff --git a/pkgs/applications/misc/remnote/default.nix b/pkgs/applications/misc/remnote/default.nix
-index db8a19e11b62..a7c781ebdda8 100644
---- a/pkgs/applications/misc/remnote/default.nix
-+++ b/pkgs/applications/misc/remnote/default.nix
-@@ -6,11 +6,11 @@ stdenv.mkDerivation (finalAttrs: let
- in
- {
-   pname = "remnote";
--  version = "1.13.34";
-+  version = "1.13.52";
- 
-   src = fetchurl {
-     url = "https://download.remnote.io/remnote-desktop/RemNote-${version}.AppImage";
--    hash = "sha256-QOfU1pZWQfShq8bQPh9ZiGKxzIV6LH8S/sQk3MQVKD0=";
-+    hash = "sha256-4wN4lqeA9olo6igr1M1JhecPG/ruVivdOyWiRlDAzQQ=";
-   };
-   appexec = appimageTools.wrapType2 {
-     inherit pname version src;
+Does fastfetch run on Windows? O.o

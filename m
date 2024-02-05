@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Mon, 05 Feb 2024 17:14:52 +0000
-Message-ID: <286522.rc1478601718@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 17:15:35 +0000
+Message-ID: <286522.rc1478602524@nixpkgs.nixlore.dev>
 In-Reply-To: <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev> <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478601718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478602524
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +    qt6Packages
-> +    // frameworks
-> +    // gear
-> +    // plasma
-> +    // {
-> +      inherit sources;
+> +        taglib
+> +        wayland
+> +        wayland-protocols
+> +        zxing-cpp
+> +        ;
 > +
-> +      mkKdeDerivation = self.callPackage (import ./lib/mk-kde-derivation.nix self) {};
+> +      # Alias to match metadata
+> +      kquickimageeditor = self.kquickimageedit;
 
-Isn't the import redundant here?
+Can we rename the package to match that?

@@ -1,27 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lx-music-desktop: init at 2.6.0
-Date: Mon, 05 Feb 2024 08:42:32 +0000
-Message-ID: <286446.rc1477833042@nixpkgs.nixlore.dev>
-In-Reply-To: <286446.patch.59e1cf86b47b@nixpkgs.nixlore.dev>
-References: <286446@nixpkgs.nixlore.dev> <286446.patch.59e1cf86b47b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Mon, 05 Feb 2024 08:45:02 +0000
+Message-ID: <286172.c1926477333@nixpkgs.nixlore.dev>
+In-Reply-To: <286172@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286446#discussion_r1477833042
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1926477333
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lx-music-desktop/default.nix b/pkgs/applications/audio/lx-music-desktop/default.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +, xorg
-> +}:
-> +
-> +let
-> +  pname = "lx-music-desktop";
-> +  version = "2.6.0";
-> +
-> +  buildUrl = version: arch: "https://github.com/lyswhut/lx-music-desktop/releases/download/v${version}/lx-music-desktop_${version}_${arch}.deb";
+We could also replace the filtering of `finalSettings` in line 10 with something like this to correctly remove the `null` values from the generated config file:
 
-version can be removed from argument, version from let block can be used instead
+```nix
+  finalSettings = let
+    filter = lib.filterAttrsRecursive (_: v: v != null) cfg.settings;
+  in
+    filter //
+    {
+      listeners = builtins.map (l: lib.filterAttrsRecursive (_: v: v != null) l) filter.listeners;
+    };
+```

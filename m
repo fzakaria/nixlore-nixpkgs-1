@@ -1,91 +1,17 @@
-From: "Cassie Cheung" <me@soopy.moe>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] writefreely: 0.14.0 -> 0.15.0
-Date: Mon, 05 Feb 2024 13:58:49 +0000
-Message-ID: <286494.patch.d6eff9ae51b8@nixpkgs.nixlore.dev>
-In-Reply-To: <286494@nixpkgs.nixlore.dev>
-References: <286494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.django-import-export: 3.3.6 -> 3.3.7
+Date: Mon, 05 Feb 2024 13:59:20 +0000
+Message-ID: <286447.r1862877197@nixpkgs.nixlore.dev>
+In-Reply-To: <286447@nixpkgs.nixlore.dev>
+References: <286447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286494/commits/d6eff9ae51b8bbc923244851cf1dc226692cd897
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286447#pullrequestreview-1862877197
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/writefreely/writefreely/releases/tag/v0.15.0
----
- .../applications/misc/writefreely/default.nix | 10 ++++--
- .../writefreely/fix-go-version-error.patch    | 36 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/applications/misc/writefreely/fix-go-version-error.patch
+Approved.
 
-diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
-index 9f2d6743c387..58eba281b8f6 100644
---- a/pkgs/applications/misc/writefreely/default.nix
-+++ b/pkgs/applications/misc/writefreely/default.nix
-@@ -2,16 +2,20 @@
- 
- buildGoModule rec {
-   pname = "writefreely";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "writefreely";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vOoTAr33FMQaHIwpwIX0g/KJWQvDn3oVJg14kEY6FIQ=";
-+    sha256 = "sha256-7KTNimthtfmQCgyXevAEj+CZ2MS+uOby73OO1fGNXfs=";
-   };
- 
--  vendorHash = "sha256-xTo/zbz9pSjvNntr5dnytiJ7oRAdtEuyiu4mJZgwHTc=";
-+  vendorHash = "sha256-6RTshhxX+w/gdK53wCHVMpm6EkkRtEJ2/Fe7MfZ0WvY=";
-+
-+  patches = [
-+    ./fix-go-version-error.patch
-+  ];
- 
-   ldflags = [ "-s" "-w" "-X github.com/writefreely/writefreely.softwareVer=${version}" ];
- 
-diff --git a/pkgs/applications/misc/writefreely/fix-go-version-error.patch b/pkgs/applications/misc/writefreely/fix-go-version-error.patch
-new file mode 100644
-index 000000000000..bfe7ba2dd5dc
---- /dev/null
-+++ b/pkgs/applications/misc/writefreely/fix-go-version-error.patch
-@@ -0,0 +1,36 @@
-+diff --git a/go.mod b/go.mod
-+index c49d701..601443d 100644
-+--- a/go.mod
-++++ b/go.mod
-+@@ -89,4 +89,6 @@ require (
-+ 	gopkg.in/yaml.v3 v3.0.1 // indirect
-+ )
-+ 
-+-go 1.19
-++go 1.21
-++
-++toolchain go1.21.6
-+diff --git a/go.sum b/go.sum
-+index a9256ea..28ad24f 100644
-+--- a/go.sum
-++++ b/go.sum
-+@@ -72,6 +72,7 @@ github.com/google/go-cmp v0.3.1/go.mod h1:8QqcDgzrUqlUb/G2PQTWiueGozuR1884gddMyw
-+ github.com/google/go-cmp v0.4.0/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
-+ github.com/google/go-cmp v0.5.5/go.mod h1:v8dTdLbMG2kIc/vJvl+f65V22dbkXbowE6jgT/gNBxE=
-+ github.com/google/gofuzz v1.2.0 h1:xRy4A+RhZaiKjJ1bPfwQ8sedCA+YS2YcCHW6ec7JMi0=
-++github.com/google/gofuzz v1.2.0/go.mod h1:dBl0BpW6vV/+mYPU4Po3pmUjxk6FQPldtuIdl/M65Eg=
-+ github.com/gopherjs/gopherjs v0.0.0-20181103185306-d547d1d9531e h1:JKmoR8x90Iww1ks85zJ1lfDGgIiMDuIptTOhJq+zKyg=
-+ github.com/gopherjs/gopherjs v0.0.0-20181103185306-d547d1d9531e/go.mod h1:wJfORRmW1u3UXTncJ5qlYoELFm8eSnnEO6hX4iZ3EWY=
-+ github.com/gorilla/csrf v1.7.2 h1:oTUjx0vyf2T+wkrx09Trsev1TE+/EbDAeHtSTbtC2eI=
-+@@ -106,9 +107,11 @@ github.com/jtolds/gls v4.2.1+incompatible/go.mod h1:QJZ7F/aHp+rZTRtaJ1ow/lLfFfVY
-+ github.com/kr/pretty v0.1.0/go.mod h1:dAy3ld7l9f0ibDNOQOHHMYYIIbhfbHSm3C4ZsoJORNo=
-+ github.com/kr/pretty v0.2.1/go.mod h1:ipq/a2n7PKx3OHsz4KJII5eveXtPO4qwEXGdVfWzfnI=
-+ github.com/kr/pretty v0.3.1 h1:flRD4NNwYAUpkphVc1HcthR4KEIFJ65n8Mw5qdRn3LE=
-++github.com/kr/pretty v0.3.1/go.mod h1:hoEshYVHaxMs3cyo3Yncou5ZscifuDolrwPKZanG3xk=
-+ github.com/kr/pty v1.1.1/go.mod h1:pFQYn66WHrOpPYNljwOMqo10TkYh1fy3cYio2l3bCsQ=
-+ github.com/kr/text v0.1.0/go.mod h1:4Jbv+DJW3UT/LiOwJeYQe1efqtUx/iVham/4vfdArNI=
-+ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
-++github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
-+ github.com/kylemcc/twitter-text-go v0.0.0-20180726194232-7f582f6736ec h1:ZXWuspqypleMuJy4bzYEqlMhJnGAYpLrWe5p7W3CdvI=
-+ github.com/kylemcc/twitter-text-go v0.0.0-20180726194232-7f582f6736ec/go.mod h1:voECJzdraJmolzPBgL9Z7ANwXf4oMXaTCsIkdiPpR/g=
-+ github.com/mailgun/mailgun-go v2.0.0+incompatible h1:0FoRHWwMUctnd8KIR3vtZbqdfjpIMxOZgcSa51s8F8o=
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

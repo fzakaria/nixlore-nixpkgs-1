@@ -1,84 +1,146 @@
 From: "Vonfry" <moooffice@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.opentelemetry-instrumentation-fastapi: init at 0.43b0
-Date: Mon, 05 Feb 2024 07:45:23 +0000
-Message-ID: <286445.patch.82f484f8fc41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.chroma-hnswlib: init at 0.7.4
+Date: Mon, 05 Feb 2024 07:45:24 +0000
+Message-ID: <286445.patch.efa6d15584e9@nixpkgs.nixlore.dev>
 In-Reply-To: <286445@nixpkgs.nixlore.dev>
 References: <286445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286445/commits/82f484f8fc41cac2a6393bd385f4fd4f802039ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286445/commits/efa6d15584e9342d800e9d06d6599b6c05a28cc9
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+ pkgs/by-name/ch/chroma-hnswlib/package.nix    | 65 +++++++++++++++++++
+ .../python-modules/chroma-hnswlib/default.nix | 32 +++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chroma-hnswlib/package.nix
+ create mode 100644 pkgs/development/python-modules/chroma-hnswlib/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
+diff --git a/pkgs/by-name/ch/chroma-hnswlib/package.nix b/pkgs/by-name/ch/chroma-hnswlib/package.nix
 new file mode 100644
-index 000000000000..5353a7999a13
+index 000000000000..530f6383aba0
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-fastapi/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ch/chroma-hnswlib/package.nix
+@@ -0,0 +1,65 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, python3
++}:
++let
++  python = python3.withPackages(ps: with ps; [
++    numpy
++  ]);
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "chroma-hnswlib";
++  version = "0.7.3";
++
++  src = fetchFromGitHub {
++    owner = "chroma-core";
++    repo = "hnswlib";
++    rev = "${finalAttrs.version}";
++    hash = "sha256-c4FvymqZy8AZKbh6Y8xZRjKAqYcUyZABRGc1u7vwlsk=";
++  };
++
++  # this is a header-only library, so we don't need to build it
++  # we need `cmake` only to run tests
++  nativeCheckInputs = [
++    cmake
++    python
++  ];
++
++  # we only want to run buildPhase when we run tests
++  dontBuild = !finalAttrs.finalPackage.doCheck;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm644 $src/hnswlib/*.h -t $out/include/hnswlib
++
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  preCheck = ''
++    pushd ../tests/cpp
++    ${python.interpreter} update_gen_data.py
++    popd
++  '';
++
++  checkPhase = ''
++    runHook preCheck
++
++    ./test_updates
++
++    runHook postCheck
++  '';
++
++  meta = with lib; {
++    description = "Chroma's fork of hnswlib - a header-only C++/python library for fast approximate nearest neighbors";
++    homepage = "https://github.com/chroma-core/hnswlib";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ vonfry ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/development/python-modules/chroma-hnswlib/default.nix b/pkgs/development/python-modules/chroma-hnswlib/default.nix
+new file mode 100644
+index 000000000000..03bfa235e369
+--- /dev/null
++++ b/pkgs/development/python-modules/chroma-hnswlib/default.nix
+@@ -0,0 +1,32 @@
 +{ buildPythonPackage
-+, fastapi
-+, hatchling
-+, opentelemetry-api
-+, opentelemetry-instrumentation
-+, opentelemetry-instrumentation-asgi
-+, opentelemetry-semantic-conventions
-+, opentelemetry-test-utils
-+, opentelemetry-util-http
-+, pytestCheckHook
-+, pythonOlder
++, chroma-hnswlib
++, numpy
++, pybind11
++, setuptools
++, unittestCheckHook
 +}:
 +
 +buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-fastapi";
-+  disabled = pythonOlder "3.7";
-+
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-fastapi";
-+
++  pname = "chroma-hnswlib";
++  inherit (chroma-hnswlib) version src meta;
 +  format = "pyproject";
 +
-+  nativeBuildInputs = [ hatchling ];
-+
-+  propagatedBuildInputs = [
-+    fastapi
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-instrumentation-asgi
-+    opentelemetry-semantic-conventions
-+    opentelemetry-util-http
++  nativeBuildInputs = [
++    numpy
++    setuptools
++    pybind11
 +  ];
 +
 +  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
++    unittestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.fastapi" ];
++  unittestFlagsArray = [
++    "tests/python"
++    "--pattern 'bindings_test*.py'"
++  ];
 +
-+  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-fastapi";
-+    description = "This library provides automatic and manual instrumentation of FastAPI web frameworks, instrumenting http requests served by applications utilizing the framework";
-+  };
++  pythonImportsCheck = [
++    "hnswlib"
++  ];
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 45683f15df3e..672b6ab2e134 100644
+index 672b6ab2e134..ad7fb22d87a7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8800,6 +8800,8 @@ self: super: with self; {
+@@ -2043,6 +2043,10 @@ self: super: with self; {
  
-   opentelemetry-instrumentation-django = callPackage ../development/python-modules/opentelemetry-instrumentation-django { };
+   chispa = callPackage ../development/python-modules/chispa { };
  
-+  opentelemetry-instrumentation-fastapi = callPackage ../development/python-modules/opentelemetry-instrumentation-fastapi { };
++  chroma-hnswlib = callPackage ../development/python-modules/chroma-hnswlib {
++    inherit (pkgs) chroma-hnswlib;
++  };
 +
-   opentelemetry-instrumentation-flask = callPackage ../development/python-modules/opentelemetry-instrumentation-flask { };
+   chromaprint = callPackage ../development/python-modules/chromaprint { };
  
-   opentelemetry-instrumentation-grpc = callPackage ../development/python-modules/opentelemetry-instrumentation-grpc { };
+   ci-info = callPackage ../development/python-modules/ci-info { };

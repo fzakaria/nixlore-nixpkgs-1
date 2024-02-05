@@ -1,12 +1,12 @@
 From: "pathetic_lynx" <pathetic_lynx@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] perlPackages.StringPrint: init at 0.94
-Date: Mon, 05 Feb 2024 18:53:19 +0000
-Message-ID: <286549.patch.6411517c9bcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] perlPackages.TermReadLinePerl: init at 1.0303
+Date: Mon, 05 Feb 2024 18:53:20 +0000
+Message-ID: <286549.patch.b7653148ea6e@nixpkgs.nixlore.dev>
 In-Reply-To: <286549@nixpkgs.nixlore.dev>
 References: <286549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286549/commits/6411517c9bcb829bd8624b08925da55322248b59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286549/commits/b7653148ea6ea6f2edff55748a034819638a049e
 X-GitHub-Login: pathetic-lynx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,28 +17,28 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 843425702b02..db285508f500 100644
+index db285508f500..7f08cf66e7fd 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -23544,6 +23544,21 @@ with self; {
+@@ -24575,6 +24575,21 @@ with self; {
      };
    };
  
-+  StringPrint = buildPerlPackage {
-+    pname = "String-Print";
-+    version = "0.94";
++  TermReadLinePerl = buildPerlPackage {
++    pname = "Term-ReadLine-Perl";
++    version = "1.0303";
++    outputs = [ "out" ];
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/M/MA/MARKOV/String-Print-0.94.tar.gz";
-+      sha256 = "9b3cd677adb7a40cb183bd6c60db80d96adcabd5aae27e324e3ee37e3275229b";
++      url = "mirror://cpan/authors/id/I/IL/ILYAZ/modules/Term-ReadLine-Perl-1.0303.tar.gz";
++      sha256 = "314b9f8df7e89e77eaac200b9bbcbe28e01e0dab2646ada83c5b26584839095d";
 +    };
-+    propagatedBuildInputs = [ HTMLParser TimeDate UnicodeLineBreak ];
 +    meta = {
-+      homepage = "http://perl.overmeer.net/CPAN/";
-+      description = "Printf extensions";
++      homepage = "https://metacpan.org/dist/Term-ReadLine";
++      description = "Perl interface to various readline packages.";
 +      license = with lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   StringRandom = buildPerlModule {
-     pname = "String-Random";
-     version = "0.32";
+   TermReadLineGnu = buildPerlPackage {
+     pname = "Term-ReadLine-Gnu";
+     version = "1.46";

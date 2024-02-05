@@ -1,27 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
-Date: Mon, 05 Feb 2024 11:27:23 +0000
-Message-ID: <285932.rc1478036357@nixpkgs.nixlore.dev>
-In-Reply-To: <285932.rc1477667326@nixpkgs.nixlore.dev>
-References: <285932@nixpkgs.nixlore.dev> <285932.rc1477667326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpressPackages: add license information
+Date: Mon, 05 Feb 2024 12:00:22 +0000
+Message-ID: <285798.merged.1707134422@nixpkgs.nixlore.dev>
+In-Reply-To: <285798@nixpkgs.nixlore.dev>
+References: <285798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#discussion_r1478036357
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285798
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
-> @@ -3,29 +3,33 @@
-> [...]
->  let
->    # harec needs the dbgfile and dbgloc features implemented up to this commit.
->    # This can be dropped once 1.2 is released, for a possible release date see:
->    # https://lists.sr.ht/~mpu/qbe/%3CZPkmHE9KLohoEohE%40cloudsdale.the-delta.net.eu.org%3E
-> -  qbe' = qbe.overrideAttrs (_old: {
-> -    version = "1.1-unstable-2023-08-18";
-> +  qbe' = qbe.overrideAttrs (old: {
-> +    version = old.version + "-unstable-2024-01-12";
-
-Reverted the changes.
+Merged into master as 4c7c79948e1ca471257b1d866c599c9929c751ca.

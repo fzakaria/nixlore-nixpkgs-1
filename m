@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyhomematic: 0.1.77 -> 0.1.78
-Date: Mon, 05 Feb 2024 07:31:51 +0000
-Message-ID: <286434.merged.1707118311@nixpkgs.nixlore.dev>
-In-Reply-To: <286434@nixpkgs.nixlore.dev>
-References: <286434@nixpkgs.nixlore.dev>
+Subject: Re: odin version dev-2024-02: new base library collection not copied
+Date: Mon, 05 Feb 2024 07:36:31 +0000
+Message-ID: <286441.c1926382904@nixpkgs.nixlore.dev>
+In-Reply-To: <286441@nixpkgs.nixlore.dev>
+References: <286441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286434
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286441#issuecomment-1926382904
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 768e0cf423e18cb56eb321f7b73609904d8f1611.
+Looks like this occured in https://github.com/NixOS/nixpkgs/pull/285742. Seems like it was approved without testing? Will make a quick fix right now

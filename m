@@ -1,65 +1,42 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lua51Packages.rocks-nvim: init at 2.7.3-1
-Date: Mon, 05 Feb 2024 18:48:43 +0000
-Message-ID: <286548.patch.0d44579e512b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] luaPackages.fidget-nvim: 1.0.0-1 -> 1.1.0.1
+Date: Mon, 05 Feb 2024 18:48:44 +0000
+Message-ID: <286548.patch.9e25f3d501a2@nixpkgs.nixlore.dev>
 In-Reply-To: <286548@nixpkgs.nixlore.dev>
 References: <286548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548/commits/0d44579e512b31f7b5b44a5d60e5855e3fd6cff2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548/commits/9e25f3d501a2de87aa7fc91290103859aafc8770
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 8e1c5275401d..59ef2abe4c25 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -103,6 +103,7 @@ nvim-cmp,https://github.com/hrsh7th/nvim-cmp,,,,,
- penlight,https://github.com/lunarmodules/Penlight.git,,,,,alerque
- plenary.nvim,https://github.com/nvim-lua/plenary.nvim.git,,,,5.1,
- rapidjson,https://github.com/xpol/lua-rapidjson.git,,,,,
-+rocks.nvim,,,,,5.1,teto mrcjkb
- rest.nvim,,,,,5.1,teto
- rustaceanvim,,,,,,mrcjkb
- say,https://github.com/Olivine-Labs/say.git,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 2afd4582c361..00d4e0c6b079 100644
+index 00d4e0c6b079..f30aac5ab887 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2948,6 +2948,29 @@ buildLuarocksPackage {
-   };
- }) {};
- 
-+rocks-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, fidget-nvim, fzy, lua, luaOlder, nvim-nio, toml, toml-edit }:
-+buildLuarocksPackage {
-+  pname = "rocks.nvim";
-+  version = "2.7.3-1";
-+  knownRockspec = (fetchurl {
-+    url    = "mirror://luarocks/rocks.nvim-2.7.3-1.rockspec";
-+    sha256 = "1nv6ym32d9vk69c6mg2i4bzn1lq0p1c039g5scf7482rx029zvnh";
-+  }).outPath;
-+  src = fetchzip {
-+    url    = "https://github.com/nvim-neorocks/rocks.nvim/archive/v2.7.3.zip";
-+    sha256 = "02s7bqskfpk2xbipryvv7ybxl3gjllmn8wa8by1sqmmb4p56836j";
-+  };
-+
-+  disabled = (luaOlder "5.1");
-+  propagatedBuildInputs = [ fidget-nvim fzy lua nvim-nio toml toml-edit ];
-+
-+  meta = {
-+    homepage = "https://github.com/nvim-neorocks/rocks.nvim";
-+    description = "Neovim plugin management inspired by Cargo.";
-+    license.fullName = "GPL-3.0";
-+  };
-+}) {};
-+
- rest-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder }:
+@@ -460,14 +460,14 @@ buildLuarocksPackage {
+ fidget-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder }:
  buildLuarocksPackage {
-   pname = "rest.nvim";
+   pname = "fidget.nvim";
+-  version = "1.0.0-1";
++  version = "1.1.0-1";
+   knownRockspec = (fetchurl {
+-    url    = "mirror://luarocks/fidget.nvim-1.0.0-1.rockspec";
+-    sha256 = "09hhm95gvdxd6n9mz2y012gmvs05mpfr4w0qgwcr8zb4kz11nqlw";
++    url    = "mirror://luarocks/fidget.nvim-1.1.0-1.rockspec";
++    sha256 = "0pgjbsqp6bs9kwi0qphihwhl47j1lzdgg3xfa6msikrcf8d7j0hf";
+   }).outPath;
+   src = fetchzip {
+-    url    = "https://github.com/j-hui/fidget.nvim/archive/fa1445fe7230845ea66b2c8bec3398fe5d900307.zip";
+-    sha256 = "0krvmyww42dx4q0gxv0qdyv14zxbbl5g4g8pa5dl5qdlznw9vagq";
++    url    = "https://github.com/j-hui/fidget.nvim/archive/300018af4abd00610a345e382ca1f4b7ba420f77.zip";
++    sha256 = "0bwjcqkb735wqnzc8rngvpq1b2rxgc7m0arjypvnvzsxw6wd1f61";
+   };
+ 
+   disabled = (luaOlder "5.1");

@@ -1,22 +1,37 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] telegram-desktop: 4.14.9 -> 4.14.12
-Date: Mon, 05 Feb 2024 16:50:50 +0000
-Message-ID: <285603.c1927460139@nixpkgs.nixlore.dev>
-In-Reply-To: <285603@nixpkgs.nixlore.dev>
-References: <285603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
+Date: Mon, 05 Feb 2024 17:05:56 +0000
+Message-ID: <285932.c1927491024@nixpkgs.nixlore.dev>
+In-Reply-To: <285932@nixpkgs.nixlore.dev>
+References: <285932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285603#issuecomment-1927460139
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#issuecomment-1927491024
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see only the following errors in the current build log
-```
-/tmp/nix-build-telegram-desktop-4.14.13.drv-0/source/Telegram/lib_webrtc/webrtc/platform/mac/webrtc_environment_mac.mm:54:14: error: use of undeclared identifier 'kAudioObjectPropertyElementMain'; did you mean 'kAudioObjectPropertyElementName'?
-        .mElement = kAudioObjectPropertyElementMain,
-                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                    kAudioObjectPropertyElementName
-```
-It seems it's since macOS 12.0 but nixpkgs has SDK 11.0 so replacing all the occurrences of `kAudioObjectPropertyElementMain` with `kAudioObjectPropertyElementMaster` is likely the solution
+Result of `nixpkgs-review pr 285932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- himitsu-firefox
+
+  15 packages built:
+
+- bonsai
+- hare
+- hare.man
+- hareThirdParty.hare-compress
+- hareThirdParty.hare-ev
+- hareThirdParty.hare-json
+- hareThirdParty.hare-png
+- hareThirdParty.hare-ssh
+- hareThirdParty.hare-toml
+- harec
+- haredo
+- haredo.man
+- himitsu
+- treecat
+- treecat.man

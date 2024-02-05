@@ -1,22 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.hstspreload: 2024.1.5 -> 2024.2.1
-Date: Mon, 05 Feb 2024 09:00:36 +0000
-Message-ID: <286456.c1926503695@nixpkgs.nixlore.dev>
-In-Reply-To: <286456@nixpkgs.nixlore.dev>
-References: <286456@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.scikit-learn fails on darwin after scipy 1.12 update
+Date: Mon, 05 Feb 2024 09:04:24 +0000
+Message-ID: <286458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286456#issuecomment-1926503695
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286458
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Build log
 
-  4 packages built:
+https://hydra.nixos.org/build/247540976
 
-- python311Packages.hstspreload
-- python311Packages.hstspreload.dist
-- python312Packages.hstspreload
-- python312Packages.hstspreload.dist
+### Additional context
+
+- build succeeds on x64 darwin when scipy reverted to 1.11.4
+- created issue https://github.com/scikit-learn/scikit-learn/issues/28367
+
+### Notify maintainers
+
+@DavHau
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286458

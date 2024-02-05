@@ -1,29 +1,21 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ctrld: init at 1.3.3
-Date: Mon, 05 Feb 2024 16:17:41 +0000
-Message-ID: <275730.rc1478506516@nixpkgs.nixlore.dev>
-In-Reply-To: <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
-References: <275730@nixpkgs.nixlore.dev> <275730.patch.662352127b7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delfin: init at 0.3.0
+Date: Mon, 05 Feb 2024 17:07:08 +0000
+Message-ID: <275607.c1927493288@nixpkgs.nixlore.dev>
+In-Reply-To: <275607@nixpkgs.nixlore.dev>
+References: <275607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275730#discussion_r1478506516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275607#issuecomment-1927493288
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ct/ctrld/package.nix b/pkgs/by-name/ct/ctrld/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X=main.version=${version}"
-> +    "-X=main.commit=${src.rev}"
-> +  ];
-> +
-> +  # Requires network
-> +    doCheck = false;
+Result of `nixpkgs-review pr 275607` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  doCheck = false;
-```
+  1 package built:
+
+- delfin
+
+Runs fine and lgtm

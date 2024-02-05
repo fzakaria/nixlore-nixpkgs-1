@@ -1,15 +1,20 @@
-From: "mstrangfeld" <mstrangfeld@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The UI of Spotify doesn't work (it shows a black screen)
-Date: Mon, 05 Feb 2024 07:05:17 +0000
-Message-ID: <285629.c1926347302@nixpkgs.nixlore.dev>
-In-Reply-To: <285629@nixpkgs.nixlore.dev>
-References: <285629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Mon, 05 Feb 2024 07:06:34 +0000
+Message-ID: <285660.c1926348530@nixpkgs.nixlore.dev>
+In-Reply-To: <285660@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285629#issuecomment-1926347302
-X-GitHub-Login: mstrangfeld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#issuecomment-1926348530
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use Wayland and had the same problem. Deleting the `.cache/spotify` directory worked for me, so it's definitely not a Wayland problem.
+> I looked through the docs, yeah, they say you shouldn't backport new modules and packages
+
+Not sure where you saw this. [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases) explicitly says it is ok:
+
+> Here are some examples of backwards-compatible changes that are okay to backport:
+> - ✔️ New packages, modules and functions

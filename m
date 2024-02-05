@@ -1,22 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] onlyoffice-bin_latest: 7.5.1 -> 8.0.0
-Date: Mon, 05 Feb 2024 17:32:20 +0000
-Message-ID: <285888.rc1478621746@nixpkgs.nixlore.dev>
-In-Reply-To: <285888.patch.9d551ab29895@nixpkgs.nixlore.dev>
-References: <285888@nixpkgs.nixlore.dev> <285888.patch.9d551ab29895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pygltflib: init at 1.16.1
+Date: Mon, 05 Feb 2024 17:34:04 +0000
+Message-ID: <285900.rc1478623832@nixpkgs.nixlore.dev>
+In-Reply-To: <285900.rc1476856541@nixpkgs.nixlore.dev>
+References: <285900@nixpkgs.nixlore.dev> <285900.rc1476856541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285888#discussion_r1478621746
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285900#discussion_r1478623832
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -791,6 +791,7 @@ mapAliases ({
->    openvpn_24 = throw "openvpn_24 has been removed, because it went EOL. 2.5.x or newer is still available"; # Added 2023-01-23
->    orchis = orchis-theme; # Added 2021-06-09
->    oni2 = throw "oni2 was removed, because it is unmaintained and was abandoned years ago."; #Added 2024-01-15
-> +  onlyoffice-bin_7_5 = throw "onlyoffice-bin_7_5 has been renamed to onlyoffice-bin_latest (and updated from 7.5.x)"; # Added 2024-02-03
+> diff --git a/pkgs/development/python-modules/pygltflib/default.nix b/pkgs/development/python-modules/pygltflib/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.6";
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "dodgyville";
+> +    repo = "pygltflib";
+> +    rev = "da1c687f5ea88d6063616857d54d195fa0739b37";  # no tags in repo, only on PyPI
 
-Alias for 7.2 is also needed
+https://gitlab.com/dodgyville/pygltflib/-/issues/66

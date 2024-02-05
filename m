@@ -1,35 +1,15 @@
-From: "Jerry Starke" <42114389+JerrySM64@users.noreply.github.com>
+From: "JerrySM64" <JerrySM64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxKernel.kernels.linux_lqx: 6.7.2-lqx2 -> 6.7.3-lqx1
-Date: Mon, 05 Feb 2024 01:00:32 +0000
-Message-ID: <286398.patch.770fdb1d2415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_lqx: 6.7.2-lqx2 -> 6.7.3-lqx1
+Date: Mon, 05 Feb 2024 01:00:52 +0000
+Message-ID: <286398.c1926036468@nixpkgs.nixlore.dev>
 In-Reply-To: <286398@nixpkgs.nixlore.dev>
 References: <286398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286398/commits/770fdb1d241536aca52d1718d4f565ad73dd3d4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286398#issuecomment-1926036468
 X-GitHub-Login: JerrySM64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 7a3beba7db33..0286319f6583 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -11,9 +11,9 @@ let
-   };
-   # ./update-zen.py lqx
-   lqxVariant = {
--    version = "6.7.2"; #lqx
--    suffix = "lqx2"; #lqx
--    sha256 = "0w82k39rqps8xwxnp87b16nfh4nmiys8532vrc8akjl1ffj68bqd"; #lqx
-+    version = "6.7.3"; #lqx
-+    suffix = "lqx1"; #lqx
-+    sha256 = "19yia3bvzl9yax7z550hw9nb2n7xjmd87gsva52dy1khj49285nx"; #lqx
-     isLqx = true;
-   };
-   zenKernelsFor = { version, suffix, sha256, isLqx }: buildLinux (args // {
+CC @thiagokokada if you want to review this one.

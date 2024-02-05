@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff-lsp: add `meta.mainProgram`
-Date: Mon, 05 Feb 2024 10:51:32 +0000
-Message-ID: <285782.merged.1707130292@nixpkgs.nixlore.dev>
-In-Reply-To: <285782@nixpkgs.nixlore.dev>
-References: <285782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_19: drop
+Date: Mon, 05 Feb 2024 11:01:43 +0000
+Message-ID: <285926.r1862435565@nixpkgs.nixlore.dev>
+In-Reply-To: <285926@nixpkgs.nixlore.dev>
+References: <285926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285782
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285926#pullrequestreview-1862435565
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42f7df89d8d0daa47f79a14a2791b7a1fee7c12.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

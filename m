@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parallel-disk-usage (pdu): init at 0.9.0
-Date: Mon, 05 Feb 2024 20:47:23 +0000
-Message-ID: <280371.c1928066999@nixpkgs.nixlore.dev>
-In-Reply-To: <280371@nixpkgs.nixlore.dev>
-References: <280371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitvcs: 0.18 -> 0.19
+Date: Mon, 05 Feb 2024 21:03:09 +0000
+Message-ID: <280316.closed.1707166989@nixpkgs.nixlore.dev>
+In-Reply-To: <280316@nixpkgs.nixlore.dev>
+References: <280316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280371#issuecomment-1928066999
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280316
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286563
+Closed without merging.

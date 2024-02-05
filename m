@@ -1,25 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
-Date: Mon, 05 Feb 2024 13:42:34 +0000
-Message-ID: <286341.rc1478274182@nixpkgs.nixlore.dev>
-In-Reply-To: <286341.rc1478263343@nixpkgs.nixlore.dev>
-References: <286341@nixpkgs.nixlore.dev> <286341.rc1478263343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Mon, 05 Feb 2024 13:43:39 +0000
+Message-ID: <286172.c1927043341@nixpkgs.nixlore.dev>
+In-Reply-To: <286172@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#discussion_r1478274182
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1927043341
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
-> @@ -88,8 +111,21 @@ stdenv.mkDerivation (finalAttrs: {
->    ]);
->  
->    cmakeFlags = [
-> -    "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
-> -    "-DENABLE_SYSTEM_YYJSON=YES"
-> +    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
-> +    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
+> We could also replace the filtering of finalSettings in line 10
 
-The fastfetch page has a binary for Windows and it works :)
+I came up with a recursive variant, that should work. It could also be generalized and reused elsewhere.

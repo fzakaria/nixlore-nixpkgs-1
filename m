@@ -1,27 +1,27 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Mon, 05 Feb 2024 18:34:31 +0000
-Message-ID: <286522.rc1478717586@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.rc1478586773@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.rc1478586773@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 18:35:01 +0000
+Message-ID: <286522.rc1478718131@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478595566@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478595566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478717586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478718131
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libappimage/package.nix b/pkgs/by-name/li/libappimage/package.nix
-> @@ -0,0 +1,89 @@
+> diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
+> @@ -0,0 +1,51 @@
 > [...]
-> +  fuse,
-> +  glib,
-> +  libarchive,
-> +  librsvg,
-> +  squashfuse,
-> +  zlib,
-> +}: let
-> +  xdg-utils-cxx = callPackage ./xdg-utils-cxx.nix {};
+> +  pname = "plasma-workspace";
+> +
+> +  patches = [
+> +    (substituteAll {
+> +      src = ./tool-paths.patch;
+> +      xmessage = "${lib.getBin xorg.xmessage}/bin/xmessage";
+> +      xsetroot = "${lib.getBin xorg.xsetroot}/bin/xsetroot";
+> +      qdbus = "${lib.getBin qttools}/bin/qdbus";
 
-Moved.
+It's not the only binary in qttools.

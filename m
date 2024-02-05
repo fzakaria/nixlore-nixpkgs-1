@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpkgconf: 2.1.0 -> 2.1.1
-Date: Mon, 05 Feb 2024 14:51:55 +0000
-Message-ID: <286423.c1927178334@nixpkgs.nixlore.dev>
-In-Reply-To: <286423@nixpkgs.nixlore.dev>
-References: <286423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp-sdl: 1.17 -> 1.17.1
+Date: Mon, 05 Feb 2024 14:52:01 +0000
+Message-ID: <286443.c1927178544@nixpkgs.nixlore.dev>
+In-Reply-To: <286443@nixpkgs.nixlore.dev>
+References: <286443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286423#issuecomment-1927178334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286443#issuecomment-1927178544
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

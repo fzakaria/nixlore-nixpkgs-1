@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Atari emulators updates and cleanups
-Date: Mon, 05 Feb 2024 15:39:16 +0000
-Message-ID: <277586.merged.1707147556@nixpkgs.nixlore.dev>
-In-Reply-To: <277586@nixpkgs.nixlore.dev>
-References: <277586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sonarr: 3.0.10.1567 -> 4.0.0.748
+Date: Mon, 05 Feb 2024 16:22:34 +0000
+Message-ID: <278050.c1927371374@nixpkgs.nixlore.dev>
+In-Reply-To: <278050@nixpkgs.nixlore.dev>
+References: <278050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277586
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278050#issuecomment-1927371374
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 053489f6e4bfbef32a5e72ad809aa472e05650cf.
+Thanks @SuperSandro2000! ❤️

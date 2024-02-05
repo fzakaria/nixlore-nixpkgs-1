@@ -1,36 +1,27 @@
-From: "Soner Sayakci" <s.sayakci@shopware.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] percona-server_8_0: 8.0.34 -> 8.0.35
-Date: Mon, 05 Feb 2024 17:35:42 +0000
-Message-ID: <286534.patch.f709a7aafd15@nixpkgs.nixlore.dev>
-In-Reply-To: <286534@nixpkgs.nixlore.dev>
-References: <286534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 05 Feb 2024 17:36:11 +0000
+Message-ID: <286522.rc1478628604@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286534/commits/f709a7aafd15311042899ce06dc3b700ede6d135
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478628604
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/percona-server/8.0.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +        spdxId = "FSFULLR";
+> +        fullName = "FSF Unlimited License (with License Retention)";
+> +      };
+> +
+> +      "W3C-20150513" = {
+> +        spdxId = "W3C-20150513";
+> +        fullName = "W3C Software Notice and Document License (2015-05-13)";
+> +      };
 
-diff --git a/pkgs/servers/sql/percona-server/8.0.x.nix b/pkgs/servers/sql/percona-server/8.0.x.nix
-index 02660eb187f0..a868c9cff22a 100644
---- a/pkgs/servers/sql/percona-server/8.0.x.nix
-+++ b/pkgs/servers/sql/percona-server/8.0.x.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "percona-server";
--  version = "8.0.34-26";
-+  version = "8.0.35-27";
- 
-   src = fetchurl {
-     url = "https://www.percona.com/downloads/Percona-Server-8.0/Percona-Server-${finalAttrs.version}/source/tarball/percona-server-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-xOaXfnh/lg/TutanwGt+EmxG4UA8oTPdil2nvU3NZXQ=";
-+    sha256 = "sha256-YxrZBj8SNe55OjW2AucSR2Yot7DMcTXdVIVtu1i0HUU";
-   };
- 
-   nativeBuildInputs = [ bison cmake pkg-config ]
+We should probably move them to lib.licesnses.

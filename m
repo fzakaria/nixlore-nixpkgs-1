@@ -1,42 +1,65 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] luaPackages.fidget-nvim: 1.0.0-1 -> 1.1.0.1
-Date: Mon, 05 Feb 2024 18:48:44 +0000
-Message-ID: <286548.patch.9e25f3d501a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] luaPackages.nvim-nio: init at 1.2.0-1
+Date: Mon, 05 Feb 2024 18:48:45 +0000
+Message-ID: <286548.patch.86af9d1ce807@nixpkgs.nixlore.dev>
 In-Reply-To: <286548@nixpkgs.nixlore.dev>
 References: <286548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548/commits/9e25f3d501a2de87aa7fc91290103859aafc8770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548/commits/86af9d1ce807cfac566950a31cc8b525cdf08075
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 59ef2abe4c25..25a93566cdf8 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -100,6 +100,7 @@ moonscript,https://github.com/leafo/moonscript.git,dev-1,,,,arobyn
+ nlua,,,,,,teto
+ nui.nvim,,,,,,mrcjkb
+ nvim-cmp,https://github.com/hrsh7th/nvim-cmp,,,,,
++nvim-nio,,,,,,mrcjkb
+ penlight,https://github.com/lunarmodules/Penlight.git,,,,,alerque
+ plenary.nvim,https://github.com/nvim-lua/plenary.nvim.git,,,,5.1,
+ rapidjson,https://github.com/xpol/lua-rapidjson.git,,,,,
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 00d4e0c6b079..f30aac5ab887 100644
+index f30aac5ab887..9fdcc3b202ac 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -460,14 +460,14 @@ buildLuarocksPackage {
- fidget-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder }:
- buildLuarocksPackage {
-   pname = "fidget.nvim";
--  version = "1.0.0-1";
-+  version = "1.1.0-1";
-   knownRockspec = (fetchurl {
--    url    = "mirror://luarocks/fidget.nvim-1.0.0-1.rockspec";
--    sha256 = "09hhm95gvdxd6n9mz2y012gmvs05mpfr4w0qgwcr8zb4kz11nqlw";
-+    url    = "mirror://luarocks/fidget.nvim-1.1.0-1.rockspec";
-+    sha256 = "0pgjbsqp6bs9kwi0qphihwhl47j1lzdgg3xfa6msikrcf8d7j0hf";
-   }).outPath;
-   src = fetchzip {
--    url    = "https://github.com/j-hui/fidget.nvim/archive/fa1445fe7230845ea66b2c8bec3398fe5d900307.zip";
--    sha256 = "0krvmyww42dx4q0gxv0qdyv14zxbbl5g4g8pa5dl5qdlznw9vagq";
-+    url    = "https://github.com/j-hui/fidget.nvim/archive/300018af4abd00610a345e382ca1f4b7ba420f77.zip";
-+    sha256 = "0bwjcqkb735wqnzc8rngvpq1b2rxgc7m0arjypvnvzsxw6wd1f61";
+@@ -2860,6 +2860,29 @@ buildLuarocksPackage {
    };
+ }) {};
  
-   disabled = (luaOlder "5.1");
++nvim-nio = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder }:
++buildLuarocksPackage {
++  pname = "nvim-nio";
++  version = "1.2.0-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/nvim-nio-1.2.0-1.rockspec";
++    sha256 = "0a62iv1lyx8ldrdbip6az0ixm8dmpcai3k8j5jsf49cr4zjpcjzk";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/nvim-neotest/nvim-nio/archive/11864149f47e0c7a38c4dadbcea8fc17c968556e.zip";
++    sha256 = "141py3csgbijpqhscgmsbnkg4lbx7ma7nwpj0akfc7v37c143dq3";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "https://github.com/nvim-neotest/nvim-nio";
++    description = "A library for asynchronous IO in Neovim";
++    license.fullName = "MIT";
++  };
++}) {};
++
+ penlight = callPackage({ buildLuarocksPackage, fetchgit, lua, luaOlder, luafilesystem }:
+ buildLuarocksPackage {
+   pname = "penlight";

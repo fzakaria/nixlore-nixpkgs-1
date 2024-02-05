@@ -1,28 +1,20 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fava: 1.27.1 -> 1.27.2
-Date: Mon, 05 Feb 2024 11:53:08 +0000
-Message-ID: <286448.r1862544682@nixpkgs.nixlore.dev>
-In-Reply-To: <286448@nixpkgs.nixlore.dev>
-References: <286448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Yuzu updates for 2024-02-05
+Date: Mon, 05 Feb 2024 11:54:29 +0000
+Message-ID: <286100.r1862549154@nixpkgs.nixlore.dev>
+In-Reply-To: <286100@nixpkgs.nixlore.dev>
+References: <286100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286448#pullrequestreview-1862544682
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286100#pullrequestreview-1862549154
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-The changes look good to me and `fava` runs smoothly on a simple beancount file.
+![image](https://github.com/NixOS/nixpkgs/assets/1368952/105c11d4-ffe4-4150-89ba-0bebed3b7f10)
+![image](https://github.com/NixOS/nixpkgs/assets/1368952/8d8d3dc7-3b83-4afa-ba24-c4df49aca46e)
 
----
-
-Result of `nixpkgs-review pr 286448` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- fava
-- fava.dist
-
-Reviewed-by: kilianar <kilianar@users.noreply.github.com>
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

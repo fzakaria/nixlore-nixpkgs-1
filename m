@@ -1,50 +1,67 @@
-From: "gwg313" <gwg313@users.noreply.github.com>
+From: "gwg313" <gwg313@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sesh: init at 0.12.0
-Date: Mon, 05 Feb 2024 22:30:23 +0000
-Message-ID: <286576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sesh: init at 0.12.0
+Date: Mon, 05 Feb 2024 22:30:24 +0000
+Message-ID: <286576.patch.136849e3c16e@nixpkgs.nixlore.dev>
+In-Reply-To: <286576@nixpkgs.nixlore.dev>
+References: <286576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286576/commits/136849e3c16e901bc9adaa8c43ecd7df4f79ec2d
 X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Sesh is a Smart session manager for the terminal that can be to assist with tmux workflows
-https://github.com/joshmedeski/sesh
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/sesh/default.nix | 28 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/tools/misc/sesh/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286576
-base-commit: 4b1aab22192b787355733c9495d47f4c66af084c
+diff --git a/pkgs/tools/misc/sesh/default.nix b/pkgs/tools/misc/sesh/default.nix
+new file mode 100644
+index 000000000000..ba0bbb07217d
+--- /dev/null
++++ b/pkgs/tools/misc/sesh/default.nix
+@@ -0,0 +1,28 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGoModule,
++}:
++buildGoModule rec {
++  pname = "sesh";
++  version = "0.12.0";
++
++  src = fetchFromGitHub {
++    owner = "joshmedeski";
++    repo = "sesh";
++    rev = "v${version}";
++    sha256 = "sha256-m/EcWh4wfna9PB/NN+MCRUsz5Er0OZ70AAumlKdrm/s=";
++  };
++
++  vendorHash = "sha256-zt1/gE4bVj+3yr9n0kT2FMYMEmiooy3k1lQ77rN6sTk=";
++
++  ldflags = ["-s" "-w"];
++
++  meta = {
++    description = "Smart session manager for the terminal";
++    homepage = "https://github.com/joshmedeski/sesh";
++    changelog = "https://github.com/joshmedeski/sesh/releases/tag/${src.rev}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [gwg313];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 441a1439b1c1..9570e1c8e164 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2030,6 +2030,8 @@ with pkgs;
+ 
+   sdkmanager = with python3Packages; toPythonApplication sdkmanager;
+ 
++  sesh = callPackage ../tools/misc/sesh { };
++
+   sgrep = callPackage ../tools/text/sgrep { };
+ 
+   shaperglot = with python3Packages; toPythonApplication shaperglot;

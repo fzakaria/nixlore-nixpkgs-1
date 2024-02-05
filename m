@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Mon, 05 Feb 2024 17:36:11 +0000
-Message-ID: <286522.rc1478628604@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 17:38:09 +0000
+Message-ID: <286522.rc1478631523@nixpkgs.nixlore.dev>
+In-Reply-To: <286522@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478628604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478631523
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
-> @@ -0,0 +1,121 @@
+> diff --git a/pkgs/kde/misc/krdp/default.nix b/pkgs/kde/misc/krdp/default.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +        spdxId = "FSFULLR";
-> +        fullName = "FSF Unlimited License (with License Retention)";
-> +      };
+> +  ];
 > +
-> +      "W3C-20150513" = {
-> +        spdxId = "W3C-20150513";
-> +        fullName = "W3C Software Notice and Document License (2015-05-13)";
-> +      };
+> +  meta = with lib; {
+> +    description = "Library and examples for creating an RDP server";
+> +    homepage = "https://invent.kde.org/plasma/krdp";
+> +    license = with licenses; [cc0 lgpl21Only lgpl3Only lgpl3Plus];
+> +    mainProgram = "krdp";
+> +    platforms = platforms.all;
 
-We should probably move them to lib.licesnses.
+Probably more like unix, I guess

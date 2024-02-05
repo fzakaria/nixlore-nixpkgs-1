@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Mon, 05 Feb 2024 14:57:49 +0000
-Message-ID: <285660.c1927192003@nixpkgs.nixlore.dev>
-In-Reply-To: <285660@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ff2mpv: 5.0.1 -> 5.1.0
+Date: Mon, 05 Feb 2024 14:58:03 +0000
+Message-ID: <286045.merged.1707145083@nixpkgs.nixlore.dev>
+In-Reply-To: <286045@nixpkgs.nixlore.dev>
+References: <286045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#issuecomment-1927192003
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286045
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, seems like it, running in plain vtty I don't get them either.
-
-That was a lie apparently, I forgot to add `-f` to strace, I do in fact see them
+Merged into master as 5af18efd2db1f07413b938e08a3422db0f8bfea7.

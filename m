@@ -1,17 +1,18 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ludtwig: 0.8.0 -> 0.8.2
-Date: Mon, 05 Feb 2024 09:46:49 +0000
-Message-ID: <285799.r1862285550@nixpkgs.nixlore.dev>
-In-Reply-To: <285799@nixpkgs.nixlore.dev>
-References: <285799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Mon, 05 Feb 2024 09:50:35 +0000
+Message-ID: <285660.c1926592592@nixpkgs.nixlore.dev>
+In-Reply-To: <285660@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285799#pullrequestreview-1862285550
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#issuecomment-1926592592
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>qt.qpa.plugin: Could not load the Qt platform plugin "xcb" in "" even though it was found.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Okay, so, I was able to reproduce this issue by running PenTablet from withing a framebuffer tty. Clearly both KDE and Pantheon set the QT variables, when you don't have them the app fails.
+[6b83b83](https://github.com/NixOS/nixpkgs/pull/285660/commits/6b83b83c38ead460959b19b4ff9ab7418ee89ee5), at least for me, fixed it, I don't get the error now

@@ -1,49 +1,86 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marcofeltmann" <marcofeltmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.litellm: use pyproject = true
+Subject: Build failure: tinygo
 Date: Mon, 05 Feb 2024 20:58:47 +0000
-Message-ID: <286565@nixpkgs.nixlore.dev>
+Message-ID: <286566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286565
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286566
+X-GitHub-Login: marcofeltmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+If this is a dup I was unable to find it.
 
-@dotlambda thank you for suggesting the change!
+### Steps To Reproduce
 
-## Things done
+Steps to reproduce the behavior:
+- I did have the `tinygo` package in my home-manager configuration literally forever and simply ran `nixos-rebuild switch --upgrade` some day end of January 2024 to see it fail.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+### Build log
+
+The interesting part before build ends with failure is:
+```
+src/device/sam/atsamv71q21.go
+src/device/sam/atsamv71q21b.go
+buildPhase completed in 42 seconds
+Running phase: checkPhase
+sh: line 1: node: command not found
+make: which: No such file or directory
+/build/source/build/tinygo version
+tinygo version 0.30.0 linux/amd64 (using go version go1.21.6 and LLVM version 16.0.6)
+/build/source/build/tinygo targets > /dev/null
+# regression test for #2892
+cd tests/testing/recurse && (/build/source/build/tinygo test ./... > recurse.log && cat recurse.log && test $(wc -l < recurse.log) = 2 && rm recurse.log)
+error: could not find build ID in /build/source/build/tinygo
+error: could not find build ID in /build/source/build/tinygo
+make: *** [Makefile:454: smoketest] Error 1
+error: builder for '/nix/store/jsr85p2ap80yqw20ix25nh5mihcf7jy9-tinygo-0.30.0.drv' failed with exit code 2
+error: 1 dependencies of derivation '/nix/store/4vr45112172mcy8sxd833r3mck0xrr2s-user-environment.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/5a5cpai6p7lbwgy29wn9wf41i5a9fslx-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/cw2fw2g37hlg8jkrbvic5x5b8dnv65rj-nixos-system-marco-framework-13-24.05pre579329.e92b60158819.drv' failed to build
+```
+So build itself worked, `checkPhase` did find neither `node` nor `which` and afterwards some build IDs went missing.
+
+### Additional context
+
+It run until ~January 2024 or so, so I heavily guess it's not the package but something else.
+
+If I simply try ` nix-build -E 'with import <nixpkgs> {}; callPackage /code/world/nixpkgs/pkgs/development/compilers/tinygo/d
+efault.nix {}'` it fails with a complete different reason:
+```
+error:
+       … while calling the 'abort' builtin
+
+         at /nix/store/himbcd8dmkdwfd14vbnsasafhl3yxl5v-nixos/nixos/lib/customisation.nix:210:13:
+
+          209|        # which is especially relevant with allowAliases = false
+          210|        else abort "lib.customisation.callPackageWith: ${error}";
+             |             ^
+          211|
+
+       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "wasi-libc" at /code/world/nixpkgs/pkgs/development/compilers/tinygo/default.nix:15, did you mean "wasilibc"?'
+```
+It looks like [wasilibc](https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/libraries/wasilibc) was updated to v21 for llvm17 support a few weeks ago.
+
+I'm using "testing" Home Manager from `https://github.com/nix-community/home-manager/archive/master.tar.gz`, if that's of any interest.
+
+### Notify maintainers
+@Madouura @muscaln
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.76, NixOS, 24.05 (Uakari), 24.05pre579329.e92b60158819`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
 ---
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286565
-base-commit: 7aeb86c1fab782a971d7ed2d15ff026fc2dadb42
+GitHub: https://github.com/NixOS/nixpkgs/issues/286566

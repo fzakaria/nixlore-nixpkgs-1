@@ -1,17 +1,27 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_squeak_5.3-19459_=E2=86=92_6.0-22148?=
-Date: Mon, 05 Feb 2024 02:25:42 +0000
-Message-ID: <282414.c1926112742@nixpkgs.nixlore.dev>
-In-Reply-To: <282414@nixpkgs.nixlore.dev>
-References: <282414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastcap: init at 2.0
+Date: Mon, 05 Feb 2024 12:26:49 +0000
+Message-ID: <282133.rc1478126920@nixpkgs.nixlore.dev>
+In-Reply-To: <282133.rc1477063498@nixpkgs.nixlore.dev>
+References: <282133@nixpkgs.nixlore.dev> <282133.rc1477063498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282414#issuecomment-1926112742
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282133#discussion_r1478126920
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried updating opensmalltalk vm, and it needs a little work to build. I'm working on that.
+> diff --git a/pkgs/by-name/fa/fastcap/package.nix b/pkgs/by-name/fa/fastcap/package.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    texliveMedium
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace ./doc/Makefile \
+> +      --replace '/bin/rm' 'rm'
+> +
+> +    for f in "doc/*.tex" ; do
 
-After that's done, I'm open to trying to consolidate the squeak packages, but I also don't use squeak or smalltalk that much to feel confident messing around with what's already there on my own. That's why when I added the opensmalltalk vm packages I left everything else alone.
+There's no upstream anymore. The program is finished as it is. It works and made available.

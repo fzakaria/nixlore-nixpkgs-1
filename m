@@ -1,315 +1,102 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] nixos/plasma6: init
-Date: Mon, 05 Feb 2024 16:10:24 +0000
-Message-ID: <286522.patch.3f650b567f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] nixos/tests: add plasma6
+Date: Mon, 05 Feb 2024 16:10:25 +0000
+Message-ID: <286522.patch.16f963794af8@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/3f650b567f57fb8ea22a5e34e97a7f78635aa858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/16f963794af86f9fa53255895303d1af79cf39e0
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/desktop-managers/default.nix |   2 +-
- .../services/x11/desktop-managers/plasma6.nix | 276 ++++++++++++++++++
- 2 files changed, 277 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/services/x11/desktop-managers/plasma6.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/plasma6.nix   | 64 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 65 insertions(+)
+ create mode 100644 nixos/tests/plasma6.nix
 
-diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
-index 66cb4ee29c0a..ecb8d1e91bde 100644
---- a/nixos/modules/services/x11/desktop-managers/default.nix
-+++ b/nixos/modules/services/x11/desktop-managers/default.nix
-@@ -18,7 +18,7 @@ in
-   # determines the default: later modules (if enabled) are preferred.
-   # E.g., if Plasma 5 is enabled, it supersedes xterm.
-   imports = [
--    ./none.nix ./xterm.nix ./phosh.nix ./xfce.nix ./plasma5.nix ./lumina.nix
-+    ./none.nix ./xterm.nix ./phosh.nix ./xfce.nix ./plasma5.nix ./plasma6.nix ./lumina.nix
-     ./lxqt.nix ./enlightenment.nix ./gnome.nix ./retroarch.nix ./kodi.nix
-     ./mate.nix ./pantheon.nix ./surf-display.nix ./cde.nix
-     ./cinnamon.nix ./budgie.nix ./deepin.nix
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a5991abbfc88..e9d3e9935c9a 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -695,6 +695,7 @@ in {
+   plantuml-server = handleTest ./plantuml-server.nix {};
+   plasma-bigscreen = handleTest ./plasma-bigscreen.nix {};
+   plasma5 = handleTest ./plasma5.nix {};
++  plasma6 = handleTest ./plasma6.nix {};
+   plasma5-systemd-start = handleTest ./plasma5-systemd-start.nix {};
+   plausible = handleTest ./plausible.nix {};
+   please = handleTest ./please.nix {};
+diff --git a/nixos/tests/plasma6.nix b/nixos/tests/plasma6.nix
 new file mode 100644
-index 000000000000..bc246b1af278
+index 000000000000..ec5b3f24ef74
 --- /dev/null
-+++ b/nixos/modules/services/x11/desktop-managers/plasma6.nix
-@@ -0,0 +1,276 @@
++++ b/nixos/tests/plasma6.nix
+@@ -0,0 +1,64 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  utils,
-+  ...
-+}: let
-+  xcfg = config.services.xserver;
-+  cfg = xcfg.desktopManager.plasma6;
++  name = "plasma6";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ k900 ];
++  };
 +
-+  inherit (pkgs) kdePackages;
-+  inherit (lib) literalExpression mkDefault mkIf mkOption mkPackageOptionMD types;
-+in {
-+  options = {
-+    services.xserver.desktopManager.plasma6 = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc "Enable the Plasma 6 (KDE 6) desktop environment.";
-+      };
++  nodes.machine = { ... }:
 +
-+      enableQt5Integration = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc "Enable Qt 5 integration (theming, etc). Disable for a pure Qt 6 system.";
-+      };
-+
-+      notoPackage = mkPackageOptionMD pkgs "Noto fonts - used for UI by default" {
-+        default = ["noto-fonts"];
-+        example = "noto-fonts-lgc-plus";
-+      };
-+    };
-+
-+    environment.plasma6.excludePackages = mkOption {
-+      description = lib.mdDoc "List of default packages to exclude from the configuration";
-+      type = types.listOf types.package;
-+      default = [];
-+      example = literalExpression "[ pkgs.kdePackages.elisa ]";
++  {
++    imports = [ ./common/user-account.nix ];
++    services.xserver.enable = true;
++    services.xserver.displayManager.sddm.enable = true;
++    # FIXME: this should be testing Wayland
++    services.xserver.displayManager.defaultSession = "plasmax11";
++    services.xserver.desktopManager.plasma6.enable = true;
++    environment.plasma6.excludePackages = [ pkgs.kdePackages.elisa ];
++    services.xserver.displayManager.autoLogin = {
++      enable = true;
++      user = "alice";
 +    };
 +  };
 +
-+  config = mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.enable -> !config.services.xserver.desktopManager.plasma5.enable;
-+        message = "Cannot enable plasma5 and plasma6 at the same time!";
-+      }
-+    ];
++  testScript = { nodes, ... }: let
++    user = nodes.machine.users.users.alice;
++    xdo = "${pkgs.xdotool}/bin/xdotool";
++  in ''
++    with subtest("Wait for login"):
++        start_all()
++        machine.wait_for_file("/tmp/xauth_*")
++        machine.succeed("xauth merge /tmp/xauth_*")
 +
-+    qt.enable = true;
-+    environment.systemPackages = with kdePackages; let
-+      requiredPackages = [
-+        # Hack? To make everything run on Wayland
-+        qtwayland
-+        # Needed to render SVG icons
-+        qtsvg
++    with subtest("Check plasmashell started"):
++        machine.wait_until_succeeds("pgrep plasmashell")
++        machine.wait_for_window("^Desktop ")
 +
-+        # Frameworks with globally loadable bits
-+        frameworkintegration # provides Qt plugin
-+        kauth # provides helper service
-+        kcoreaddons # provides extra mime type info
-+        kded # provides helper service
-+        kfilemetadata # provides Qt plugins
-+        kguiaddons # provides geo URL handlers
-+        kiconthemes # provides Qt plugins
-+        kimageformats # provides Qt plugins
-+        kio # provides helper service + a bunch of other stuff
-+        kpackage # provides kpackagetool tool
-+        kservice # provides kbuildsycoca6 tool
-+        kwallet # provides helper service
-+        kwallet-pam # provides helper service
-+        kwalletmanager # provides KCMs and stuff
-+        plasma-activities # provides plasma-activities-cli tool
-+        solid # provides solid-hardware6 tool
-+        phonon-vlc # provides Phonon plugin
++    with subtest("Check that KDED is running"):
++        machine.succeed("pgrep kded6")
 +
-+        # Core Plasma parts
-+        kwin
-+        pkgs.xwayland
++    with subtest("Ensure Elisa is not installed"):
++        machine.fail("which elisa")
 +
-+        kscreen
-+        libkscreen
++    machine.succeed("su - ${user.name} -c 'xauth merge /tmp/xauth_*'")
 +
-+        kscreenlocker
++    with subtest("Run Dolphin"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 dolphin >&2 &'")
++        machine.wait_for_window(" Dolphin")
 +
-+        kactivitymanagerd
-+        kde-cli-tools
-+        kglobalacceld
-+        kwrited # wall message proxy, not to be confused with kwrite
++    with subtest("Run Konsole"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 konsole >&2 &'")
++        machine.wait_for_window("Konsole")
 +
-+        milou
-+        polkit-kde-agent-1
++    with subtest("Run systemsettings"):
++        machine.execute("su - ${user.name} -c 'DISPLAY=:0.0 systemsettings >&2 &'")
++        machine.wait_for_window("Settings")
 +
-+        plasma-desktop
-+        plasma-workspace
-+
-+        # Crash handler
-+        drkonqi
-+
-+        # Application integration
-+        libplasma # provides Kirigami platform theme
-+        plasma-integration # provides Qt platform theme
-+        kde-gtk-config
-+
-+        # Artwork + themes
-+        breeze
-+        breeze-icons
-+        breeze-gtk
-+        ocean-sound-theme
-+        plasma-workspace-wallpapers
-+        pkgs.hicolor-icon-theme # fallback icons
-+        qqc2-breeze-style
-+        qqc2-desktop-style
-+
-+        # misc Plasma extras
-+        kdeplasma-addons
-+
-+        pkgs.xdg-user-dirs # recommended upstream
-+
-+        # Plasma utilities
-+        kmenuedit
-+
-+        kinfocenter
-+        plasma-systemmonitor
-+        ksystemstats
-+        libksysguard
-+
-+        spectacle
-+        systemsettings
-+
-+        # Gear
-+        baloo
-+        dolphin
-+        dolphin-plugins
-+        ffmpegthumbs
-+        kdegraphics-thumbnailers
-+        kde-inotify-survey
-+        kio-admin
-+        kio-extras
-+        kio-fuse
-+      ];
-+      optionalPackages = [
-+        plasma-browser-integration
-+        konsole
-+        (lib.getBin qttools) # Expose qdbus in PATH
-+
-+        ark
-+        elisa
-+        gwenview
-+        okular
-+        kate
-+        khelpcenter
-+        print-manager
-+      ];
-+    in
-+      requiredPackages
-+      ++ utils.removePackagesByName optionalPackages config.environment.plasma6.excludePackages
-+      ++ lib.optionals config.services.xserver.desktopManager.plasma6.enableQt5Integration [
-+        breeze.qt5
-+        plasma-integration.qt5
-+        pkgs.plasma5Packages.kwayland-integration
-+        kio-extras-kf5
-+      ]
-+      # Optional hardware support features
-+      ++ lib.optionals config.hardware.bluetooth.enable [bluedevil bluez-qt pkgs.openobex pkgs.obexftp]
-+      ++ lib.optional config.networking.networkmanager.enable plasma-nm
-+      ++ lib.optional config.hardware.pulseaudio.enable plasma-pa
-+      ++ lib.optional config.services.pipewire.pulse.enable plasma-pa
-+      ++ lib.optional config.powerManagement.enable powerdevil
-+      ++ lib.optional config.services.colord.enable colord-kde
-+      ++ lib.optional config.services.hardware.bolt.enable plasma-thunderbolt
-+      ++ lib.optionals config.services.samba.enable [kdenetwork-filesharing pkgs.samba]
-+      ++ lib.optional config.services.xserver.wacom.enable wacomtablet
-+      ++ lib.optional config.services.flatpak.enable flatpak-kcm;
-+
-+    environment.pathsToLink = [
-+      # FIXME: modules should link subdirs of `/share` rather than relying on this
-+      "/share"
-+      "/libexec" # for drkonqi
-+    ];
-+
-+    environment.etc."X11/xkb".source = xcfg.xkb.dir;
-+
-+    # Add ~/.config/kdedefaults to XDG_CONFIG_DIRS for shells, since Plasma sets that.
-+    # FIXME: maybe we should append to XDG_CONFIG_DIRS in /etc/set-environment instead?
-+    environment.sessionVariables.XDG_CONFIG_DIRS = ["$HOME/.config/kdedefaults"];
-+
-+    # Needed for things that depend on other store.kde.org packages to install correctly,
-+    # notably Plasma look-and-feel packages (a.k.a. Global Themes)
-+    #
-+    # FIXME: this is annoyingly impure and should really be fixed at source level somehow,
-+    # but kpackage is a library so we can't just wrap the one thing invoking it and be done.
-+    # This also means things won't work for people not on Plasma, but at least this way it
-+    # works for SOME people.
-+    environment.sessionVariables.KPACKAGE_DEP_RESOLVERS_PATH = "${kdePackages.frameworkintegration.out}/libexec/kf6/kpackagehandlers";
-+
-+    # Enable GTK applications to load SVG icons
-+    services.xserver.gdk-pixbuf.modulePackages = [pkgs.librsvg];
-+
-+    fonts.packages = [cfg.notoPackage pkgs.hack-font];
-+    fonts.fontconfig.defaultFonts = {
-+      monospace = ["Hack" "Noto Sans Mono"];
-+      sansSerif = ["Noto Sans"];
-+      serif = ["Noto Serif"];
-+    };
-+
-+    programs.ssh.askPassword = mkDefault "${kdePackages.ksshaskpass.out}/bin/ksshaskpass";
-+
-+    # Enable helpful DBus services.
-+    services.accounts-daemon.enable = true;
-+    # when changing an account picture the accounts-daemon reads a temporary file containing the image which systemsettings5 may place under /tmp
-+    systemd.services.accounts-daemon.serviceConfig.PrivateTmp = false;
-+
-+    services.power-profiles-daemon.enable = mkDefault true;
-+    services.system-config-printer.enable = mkIf config.services.printing.enable (mkDefault true);
-+    services.udisks2.enable = true;
-+    services.upower.enable = config.powerManagement.enable;
-+    services.xserver.libinput.enable = mkDefault true;
-+
-+    # Extra UDEV rules used by Solid
-+    services.udev.packages = [
-+      # libmtp has "bin", "dev", "out" outputs. UDEV rules file is in "out".
-+      pkgs.libmtp.out
-+      pkgs.media-player-info
-+    ];
-+
-+    # Set up Dr. Konqi as crash handler
-+    systemd.packages = [kdePackages.drkonqi];
-+    systemd.services."drkonqi-coredump-processor@".wantedBy = ["systemd-coredump@.service"];
-+
-+    xdg.portal.enable = true;
-+    xdg.portal.extraPortals = [kdePackages.xdg-desktop-portal-kde];
-+    xdg.portal.configPackages = mkDefault [kdePackages.xdg-desktop-portal-kde];
-+    services.pipewire.enable = mkDefault true;
-+
-+    services.xserver.displayManager = {
-+      sessionPackages = [kdePackages.plasma-workspace];
-+      defaultSession = mkDefault "plasma";
-+    };
-+    services.xserver.displayManager.sddm = {
-+      package = kdePackages.sddm;
-+      theme = mkDefault "breeze";
-+      extraPackages = with kdePackages; [
-+        breeze-icons
-+        kirigami
-+        plasma5support
-+        qtsvg
-+        qtvirtualkeyboard
-+      ];
-+    };
-+
-+    security.pam.services = {
-+      login.kwallet = {
-+        enable = true;
-+        package = kdePackages.kwallet-pam;
-+      };
-+      kde.kwallet = {
-+        enable = true;
-+        package = kdePackages.kwallet-pam;
-+      };
-+      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
-+      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
-+    };
-+
-+    programs.dconf.enable = true;
-+
-+    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
-+
-+    programs.chromium = {
-+      enablePlasmaBrowserIntegration = true;
-+      plasmaBrowserIntegrationPackage = pkgs.kdePackages.plasma-browser-integration;
-+    };
-+
-+    programs.kdeconnect.package = kdePackages.kdeconnect-kde;
-+  };
-+}
++    with subtest("Wait to get a screenshot"):
++        machine.execute(
++            "${xdo} key Alt+F1 sleep 10"
++        )
++        machine.screenshot("screen")
++  '';
++})

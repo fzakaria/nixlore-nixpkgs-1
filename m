@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.nccl: 2.19.3-1 -> 2.20.3-1
-Date: Mon, 29 Jan 2024 12:57:52 +0000
-Message-ID: <273599.c1914645603@nixpkgs.nixlore.dev>
-In-Reply-To: <273599@nixpkgs.nixlore.dev>
-References: <273599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.21.1234 -> 0.21.1468
+Date: Mon, 05 Feb 2024 18:58:05 +0000
+Message-ID: <273699.c1927833049@nixpkgs.nixlore.dev>
+In-Reply-To: <273699@nixpkgs.nixlore.dev>
+References: <273699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273599#issuecomment-1914645603
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273699#issuecomment-1927833049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Successfully created backport PR for `release-23.11`:
+- #286550

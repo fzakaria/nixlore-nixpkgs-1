@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
-Date: Mon, 05 Feb 2024 13:43:39 +0000
-Message-ID: <286172.c1927043341@nixpkgs.nixlore.dev>
-In-Reply-To: <286172@nixpkgs.nixlore.dev>
-References: <286172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
+Date: Mon, 05 Feb 2024 13:43:49 +0000
+Message-ID: <286341.rc1478275840@nixpkgs.nixlore.dev>
+In-Reply-To: <286341.rc1478268620@nixpkgs.nixlore.dev>
+References: <286341@nixpkgs.nixlore.dev> <286341.rc1478268620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1927043341
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#discussion_r1478275840
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also replace the filtering of finalSettings in line 10
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -88,8 +111,21 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    cmakeFlags = [
+> -    "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+> -    "-DENABLE_SYSTEM_YYJSON=YES"
+> +    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
+> +    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
+> +    (lib.cmakeBool "ENABLE_DRM" false)
+> +    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
 
-I came up with a recursive variant, that should work. It could also be generalized and reused elsewhere.
+The default is ImageMagic v7.

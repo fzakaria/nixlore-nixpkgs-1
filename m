@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.1510 -> 0.21.1588
-Date: Mon, 05 Feb 2024 19:48:11 +0000
-Message-ID: <282865.c1927950260@nixpkgs.nixlore.dev>
-In-Reply-To: <282865@nixpkgs.nixlore.dev>
-References: <282865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.glyphslib: 6.6.0 -> 6.6.1
+Date: Mon, 05 Feb 2024 19:52:47 +0000
+Message-ID: <282698.c1927972860@nixpkgs.nixlore.dev>
+In-Reply-To: <282698@nixpkgs.nixlore.dev>
+References: <282698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282865#issuecomment-1927950260
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282698#issuecomment-1927972860
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286556
+6.6.3 is out, please create a new PR.

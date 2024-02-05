@@ -1,52 +1,106 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.modules.doRename: Add doc comments
-Date: Mon, 05 Feb 2024 18:25:41 +0000
-Message-ID: <286544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.modules.doRename: Add doc comments
+Date: Mon, 05 Feb 2024 18:25:42 +0000
+Message-ID: <286544.patch.fe36252019a7@nixpkgs.nixlore.dev>
+In-Reply-To: <286544@nixpkgs.nixlore.dev>
+References: <286544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286544/commits/fe36252019a7b21c951825f7028d4ef7b46c99a8
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 I don't think these are rendered yet, but this at least provides
 the content.
 
-- Follow-up to https://github.com/NixOS/nixpkgs/pull/285612
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Follow-up to https://github.com/NixOS/nixpkgs/pull/285612
 ---
+ lib/modules.nix | 73 ++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 72 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286544
-base-commit: 8c8cc53769544533a367a710c4b20d94878a99b0
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 0c484fa684aa..f603d94fdbef 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -1256,7 +1256,78 @@ let
+       (opt.highestPrio or defaultOverridePriority)
+       (f opt.value);
+ 
+-  doRename = { from, to, visible, warn, use, withPriority ? true, condition ? true }:
++  /*
++    Return a module that help declares an option that has been renamed.
++    When a value is defined for the old option, it is forwarded to the `to` option.
++   */
++  doRename = {
++    # List of strings representing the attribute path of the old option.
++    from,
++    # List of strings representing the attribute path of the new option.
++    to,
++    # Boolean, whether the old option is to be included in documentation.
++    visible,
++    # Whether to warn when a value is defined for the old option.
++    # NOTE: This requires the NixOS assertions module to be imported, so
++    #        - this generally does not work in submodules
++    #        - this may or may not work outside NixOS
++    warn,
++    # A function that is applied to the option value, to form the value
++    # of the old `from` option.
++    #
++    # For example, the identity function can be passed, to return the option value unchanged.
++    # ```nix
++    # use = x: x;
++    # ```
++    #
++    # To add a warning, you can pass the partially applied `warn` function.
++    # ```nix
++    # use = lib.warn "Obsolete option `${opt.old}' is used. Use `${opt.to}' instead.";
++    # ```
++    use,
++    # Legacy option, enabled by default: whether to preserve the priority of definitions in `old`.
++    withPriority ? true,
++    # A boolean that defines the `mkIf` condition for `to`.
++    # If the condition evaluates to `true`, and the `to` path points into an
++    # `attrsOf (submodule ...)`, then `doRename` would cause an empty module to
++    # be created, even if the `from` option is undefined.
++    # By setting this to an expression that may return `false`, you can inhibit
++    # this undesired behavior.
++    #
++    # Example:
++    #
++    # ```nix
++    # { config, lib, ... }:
++    # let
++    #   inherit (lib) mkOption mkEnableOption types doRename;
++    # in
++    # {
++    #   options = {
++    #
++    #     # Old service
++    #     services.foo.enable = mkEnableOption "foo";
++    #
++    #     # New multi-instance service
++    #     services.foos = mkOption {
++    #       type = types.attrsOf (types.submodule …);
++    #     };
++    #   };
++    #   imports = [
++    #     (doRename {
++    #       from = [ "services" "foo" "bar" ];
++    #       to = [ "services" "foos" "" "bar" ];
++    #       visible = true;
++    #       warn = false;
++    #       use = x: x;
++    #       withPriority = true;
++    #       # Only define services.foos."" if needed. (It's not just about `bar`)
++    #       condition = config.services.foo.enable;
++    #     })
++    #   ];
++    # }
++    # ```
++    condition ? true
++  }:
+     { config, options, ... }:
+     let
+       fromOpt = getAttrFromPath from options;

@@ -1,56 +1,100 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vimPlugins.nvim-dbee: init at 2024-01-13
-Date: Mon, 05 Feb 2024 15:51:15 +0000
-Message-ID: <286517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vimPlugins.nvim-dbee: init at 2024-01-13
+Date: Mon, 05 Feb 2024 15:51:16 +0000
+Message-ID: <286517.patch.ec57f782488c@nixpkgs.nixlore.dev>
+In-Reply-To: <286517@nixpkgs.nixlore.dev>
+References: <286517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286517/commits/ec57f782488c2c473b56540c76569355ef34364a
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is just to share a working version of the plugin, but best wait for
-upstream to merge a few fixes.
-
-Bugs right now without this PR:
-> Error detected while processing command line:
-> E154: Duplicate tag "DefaultLayout" in file /nix/store/fxz97s5axqz0w65ssgysc57f8ja3apmy-vimplugin-nvim-dbee-2024-01-13/./doc/dbee-reference.txtFailed to build help tags!
-
-I also packaged the go component
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nvim-dbee looks for the go binary in paths returned bu M.dir() and M.bin() defined in lua/dbee/install/init.lua
+If we patch this path then it should be ok
 ---
+ .../editors/vim/plugins/generated.nix         | 12 ++++++++++
+ .../editors/vim/plugins/overrides.nix         | 24 ++++++++++++++++++-
+ .../editors/vim/plugins/vim-plugin-names      |  1 +
+ 3 files changed, 36 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286517
-base-commit: 23f72da00567daf335912d982ff1fd24ba54d775
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1fade4c0b1bc..5eb772dccf05 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -7657,6 +7657,18 @@ final: prev:
+     meta.homepage = "https://github.com/theHamsta/nvim-dap-virtual-text/";
+   };
+ 
++  nvim-dbee = buildVimPlugin {
++    pname = "nvim-dbee";
++    version = "2024-01-13";
++    src = fetchFromGitHub {
++      owner = "kndndrj";
++      repo = "nvim-dbee";
++      rev = "513708655383f9253cb6d46523a2152a8d13e775";
++      hash = "sha256-HiceS+e8aQhrCUBqtLKwOZ2IRA7l0yHlHsF95rmMjhE=";
++    };
++    meta.homepage = "https://github.com/kndndrj/nvim-dbee/";
++  };
++
+   nvim-docs-view = buildVimPlugin {
+     pname = "nvim-docs-view";
+     version = "2024-01-20";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 58524a92d1a7..7d1ba59fa6c4 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -19,6 +19,7 @@
+ , dasht
+ , deno
+ , direnv
++, duckdb
+ , fish
+ , fzf
+ , gawk
+@@ -1027,8 +1028,29 @@
+     passthru.python3Dependencies = [ python3.pkgs.mwclient ];
+   };
+ 
++  nvim-dbee = super.nvim-dbee.overrideAttrs (oa: let
++        dbee-go = buildGoModule {
++          name = "nvim-dbee";
++          src = "${oa.src}/dbee";
++          vendorHash = "sha256-AItvgOehVskGLARJWDnJLtWM5YHKN/zn/FnZQ0evAtI=";
++          buildInputs = [ duckdb ];
++        };
++      in {
++    dependencies = [ self.nui-nvim ];
++
++    # nvim-dbee looks for the go binary in paths returned bu M.dir() and M.bin() defined in lua/dbee/install/init.lua
++    postPatch = ''
++      substituteInPlace lua/dbee/install/init.lua --replace 'return vim.fn.stdpath("data") .. "/dbee/bin"' 'return "${dbee-go}/bin"'
++    '';
++
++    preFixup = ''
++      mkdir $target/bin
++      ln -s ${dbee-go}/bin/dbee $target/bin/dbee
++      '';
++  });
++
+   nvim-navic = super.nvim-navic.overrideAttrs {
+-    dependencies = with self; [ nvim-lspconfig ];
++    dependencies =  [ self.nvim-lspconfig ];
+   };
+ 
+   nvim-spectre = super.nvim-spectre.overrideAttrs (old:
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index ce39e6a488a7..62d8b5a519dd 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -644,6 +644,7 @@ https://github.com/leoluz/nvim-dap-go/,HEAD,
+ https://github.com/mfussenegger/nvim-dap-python/,HEAD,
+ https://github.com/rcarriga/nvim-dap-ui/,,
+ https://github.com/theHamsta/nvim-dap-virtual-text/,,
++https://github.com/kndndrj/nvim-dbee/,HEAD,
+ https://github.com/amrbashir/nvim-docs-view/,HEAD,
+ https://github.com/allendang/nvim-expand-expr/,,
+ https://github.com/vijaymarupudi/nvim-fzf/,,

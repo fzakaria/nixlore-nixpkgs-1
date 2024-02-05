@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xdg-ninja: 0.2.0.1 -> 0.2.0.2
-Date: Mon, 05 Feb 2024 04:57:21 +0000
-Message-ID: <286415.patch.852b39ecad0e@nixpkgs.nixlore.dev>
-In-Reply-To: <286415@nixpkgs.nixlore.dev>
-References: <286415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvirt: substitute modules path
+Date: Mon, 05 Feb 2024 04:58:31 +0000
+Message-ID: <286330.rc1477666953@nixpkgs.nixlore.dev>
+In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
+References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286415/commits/852b39ecad0e6db7737c13ac272fb88862b5476e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1477666953
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xdg-ninja/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> +--- a/src/util/virpci.c
+> ++++ b/src/util/virpci.c
+> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
+> +     uname(&unameInfo);
+> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
+> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
+> +-        return -1;
+> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
 
-diff --git a/pkgs/tools/misc/xdg-ninja/default.nix b/pkgs/tools/misc/xdg-ninja/default.nix
-index 351a7c0e8c0c..f3c4ca677051 100644
---- a/pkgs/tools/misc/xdg-ninja/default.nix
-+++ b/pkgs/tools/misc/xdg-ninja/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "xdg-ninja";
--  version = "0.2.0.1";
-+  version = "0.2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "b3nj5m1n";
-     repo = "xdg-ninja";
-     rev = "v${version}";
--    sha256 = "sha256-ZyqxMlyCB8gEsZTVrxgLdW/mQ/4xeTHTK+lDKIzYs6I=";
-+    sha256 = "sha256-ASJIFQ/BpZMQGRtw8kPhtMCbXC1eb/X8TWQz+CAnaSM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`g_autofree` clears the value of the pointer at the end of the block scope where the variable is defined . If you overwrite the value of the variable before then, only the final value will be cleaned – unlike C++ smart pointers (which override `operator=`) or Rust (which calls destructor automatically on shadowing), C has no way to access the previous pointer values to free.

@@ -1,32 +1,49 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Move `nixpkgs-check-by-name` to a separate repository
-Date: Mon, 05 Feb 2024 20:11:38 +0000
-Message-ID: <286559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libunwind: remove incorrect badPlatforms
+Date: Mon, 05 Feb 2024 20:31:10 +0000
+Message-ID: <286560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286559
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286560
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-check-by-name` is the tool used for the `pkgs/by-name` CI check. Its source code is defined in Nixpkgs itself under [`pkgs/test/nixpkgs-check-by-name`](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test/nixpkgs-check-by-name).
+It is unclear what platforms are actually meant to be unsupported, but some platforms are included in this badPlatforms pattern even though they work, e.g. armv7l-unknown-linux-musleabihf
 
-While it's somewhat convenient for it to be in the same repository it checks, experience has shown that it's really a separate project, especially after https://github.com/NixOS/nixpkgs/pull/281374, which started pinning the tooling.
+## Description of changes
 
-It would be best if this codebase was moved to a separate repository, with benefits such as:
-- A separate issue/PR tracker, making it easy to track issues and watch for updates. Currently I'm using [a milestone](https://github.com/NixOS/nixpkgs/milestone/25) to do that instead.
-- Improves clarity on the update process, because currently there's always two Nixpkgs PRs needed to apply a change (the first to change the codebase, the second to update the pinned CI tooling)
-- A separate Hydra jobset can significantly shorten turnaround time, since there's no need to wait for the NixOS channel to update anymore (that's what is currently used to avoid having to build the tooling for every CI run triggered in GitHub Actions).
-- Versioning the tool properly improves signalling regarding the significance of updates.
+## Things done
 
-With more details:
-- Move `pkgs/test/nixpkgs-check-by-name` (except `./scripts`) to something under https://github.com/NixOS
-  - This codebase is showing promise to also be useful for non-`pkgs/by-name` checks, so a name not specific to that might be best
-  - @philiptaron suggested `nixpkgs-vet`, since it "vets" the Nixpkgs Architecture :)
-- Create a separate Hydra project for the codebase and set up the Nixpkgs-side pinning to use it
-  - It's not necessary to expose the tooling's Nix derivation in Nixpkgs, because pinning for CI is best based directly on the store path, because it makes CI very fast because it doesn't need to download any Nixpkgs
-- Make at least me the owner of the repository
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/286559
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286560
+base-commit: 3b01c53180e241ddad92f000b3d2c77f323c7aa4

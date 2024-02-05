@@ -1,33 +1,27 @@
-From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
+From: "brenix" <brenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/vim/plugins/overrides.nix
-Date: Mon, 05 Feb 2024 15:51:17 +0000
-Message-ID: <286517.patch.675168690a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <286517@nixpkgs.nixlore.dev>
-References: <286517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libvirt: substitute modules path
+Date: Mon, 05 Feb 2024 15:51:18 +0000
+Message-ID: <286330.rc1478468436@nixpkgs.nixlore.dev>
+In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
+References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286517/commits/675168690a5b2dccbe4a890d70cf6edd6298ffce
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1478468436
+X-GitHub-Login: brenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Gaétan Lepage <33058747+GaetanLepage@users.noreply.github.com>
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> +--- a/src/util/virpci.c
+> ++++ b/src/util/virpci.c
+> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
+> +     uname(&unameInfo);
+> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
+> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
+> +-        return -1;
+> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 7d1ba59fa6c4..ee4484a3cb62 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1040,7 +1040,8 @@
- 
-     # nvim-dbee looks for the go binary in paths returned bu M.dir() and M.bin() defined in lua/dbee/install/init.lua
-     postPatch = ''
--      substituteInPlace lua/dbee/install/init.lua --replace 'return vim.fn.stdpath("data") .. "/dbee/bin"' 'return "${dbee-go}/bin"'
-+      substituteInPlace lua/dbee/install/init.lua \
-+        --replace-fail 'return vim.fn.stdpath("data") .. "/dbee/bin"' 'return "${dbee-go}/bin"'
-     '';
- 
-     preFixup = ''
+Can you provide an example that I could update the PR with? I don't have enough experience with C here and this is going beyond what I have time to contribute at the moment.

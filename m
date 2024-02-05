@@ -1,49 +1,111 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] mpvc: 1.3 -> 1.4-unstable-2024-07-09
-Date: Mon, 05 Feb 2024 23:35:57 +0000
-Message-ID: <286590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mpvc: migrate to by-name
+Date: Mon, 05 Feb 2024 23:35:58 +0000
+Message-ID: <286590.patch.00c522b86bb7@nixpkgs.nixlore.dev>
+In-Reply-To: <286590@nixpkgs.nixlore.dev>
+References: <286590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286590/commits/00c522b86bb73fffda1c7f4e1fba7cd7eb529e6b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-closes https://github.com/NixOS/nixpkgs/pull/286347
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mpvc/default.nix | 32 -------------------------
+ pkgs/by-name/mp/mpvc/package.nix        | 32 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 --
+ 3 files changed, 32 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mpvc/default.nix
+ create mode 100644 pkgs/by-name/mp/mpvc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286590
-base-commit: 672da6a40e31a0ae1ac158be6a7a55b08ce09a88
+diff --git a/pkgs/applications/misc/mpvc/default.nix b/pkgs/applications/misc/mpvc/default.nix
+deleted file mode 100644
+index 5182b53faa9a..000000000000
+--- a/pkgs/applications/misc/mpvc/default.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, socat, fetchFromGitHub, makeWrapper }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "mpvc";
+-  version = "1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "lwilletts";
+-    repo = "mpvc";
+-    rev = version;
+-    sha256 = "sha256-wPETEG0BtNBEj3ZyP70byLzIP+NMUKbnjQ+kdvrvK3s=";
+-  };
+-
+-  makeFlags = [ "PREFIX=$(out)" ];
+-  installFlags = [ "PREFIX=$(out)" ];
+-
+-  postInstall = ''
+-    wrapProgram $out/bin/mpvc --prefix PATH : "${socat}/bin/"
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ socat ];
+-
+-  meta = with lib; {
+-    description = "Mpc-like control interface for mpv";
+-    mainProgram = "mpvc";
+-    homepage = "https://github.com/lwilletts/mpvc";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.neeasade ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/mp/mpvc/package.nix b/pkgs/by-name/mp/mpvc/package.nix
+new file mode 100644
+index 000000000000..5182b53faa9a
+--- /dev/null
++++ b/pkgs/by-name/mp/mpvc/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, socat, fetchFromGitHub, makeWrapper }:
++
++stdenv.mkDerivation rec {
++  pname = "mpvc";
++  version = "1.3";
++
++  src = fetchFromGitHub {
++    owner = "lwilletts";
++    repo = "mpvc";
++    rev = version;
++    sha256 = "sha256-wPETEG0BtNBEj3ZyP70byLzIP+NMUKbnjQ+kdvrvK3s=";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++  installFlags = [ "PREFIX=$(out)" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/mpvc --prefix PATH : "${socat}/bin/"
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++  buildInputs = [ socat ];
++
++  meta = with lib; {
++    description = "Mpc-like control interface for mpv";
++    mainProgram = "mpvc";
++    homepage = "https://github.com/lwilletts/mpvc";
++    license = licenses.mit;
++    maintainers = [ maintainers.neeasade ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5a285502f32..a5e737ec9311 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39962,8 +39962,6 @@ with pkgs;
+ 
+   mg = callPackage ../applications/editors/mg { };
+ 
+-  mpvc = callPackage ../applications/misc/mpvc { };
+-
+   # Overriding does not work when using callPackage on discord using import instead. (https://github.com/NixOS/nixpkgs/pull/179906)
+   discord = import ../applications/networking/instant-messengers/discord {
+     inherit lib stdenv;

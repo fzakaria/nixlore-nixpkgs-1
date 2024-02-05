@@ -1,30 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
-Date: Mon, 05 Feb 2024 17:23:24 +0000
-Message-ID: <286176.rc1478611277@nixpkgs.nixlore.dev>
-In-Reply-To: <286176.rc1477288963@nixpkgs.nixlore.dev>
-References: <286176@nixpkgs.nixlore.dev> <286176.rc1477288963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 05 Feb 2024 17:25:49 +0000
+Message-ID: <286522.rc1478614156@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1478611277
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478614156
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
-> @@ -0,0 +1,151 @@
+> diff --git a/pkgs/kde/gear/audiotube/default.nix b/pkgs/kde/gear/audiotube/default.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +          # workdir.
-> +          after = [ "sysroot.mount" ];
-> +          unitConfig = {
-> +            DefaultDependencies = false;
-> +          };
-> +          serviceConfig = {
-> +            Type = "oneshot";
-> +            ExecStart = "${pkgs.coreutils}/bin/mkdir -p -m 0755 ${toString upperdir} ${toString workdir}";
+> +        kwindowsystem
+> +        purpose
+> +        qcoro
+> +      ]
+> +      ++ pythonDeps;
+> +
+> +    qtWrapperArgs = [
+> +      "--prefix PYTHONPATH : ${python3.pkgs.makePythonPath pythonDeps}"
 
-> I'd say guarding against accidental import-into-store explicitly with toString makes sense
-
-This conversation demonstrates pretty well why I think `types.path` is not a good choice unless you actually want to copy a path to the store.
-In other words, the fix here is IMHO to not use `types.path`, but `types.str` instead.
+```suggestion
+      "--prefix PYTHONPATH : ${ps.makePythonPath pythonDeps}"
+```

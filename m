@@ -1,67 +1,263 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pkgs.formats: pkgs.formats version of lib.generators.toINIWithGlobalSection
-Date: Mon, 05 Feb 2024 01:14:57 +0000
-Message-ID: <286399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pkgs.formats: negative type checking tests
+Date: Mon, 05 Feb 2024 01:14:58 +0000
+Message-ID: <286399.patch.3e72e7c01483@nixpkgs.nixlore.dev>
+In-Reply-To: <286399@nixpkgs.nixlore.dev>
+References: <286399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286399/commits/3e72e7c01483666a4465abfeefbcd4c668c79865
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Tests using `shouldFail` (new) enable testing for whether the type system catches any unintended uses (missing parameters or unavailable data types in the format).
+It should not be necessary to test for all possible outliers for each format, however format-specific tests (for instance those using a rigid submodule structure) can ensure that common mistakes err out instead of being silently discarded, while also allowing test-driven development of sorts.
 
-This allows freeform style options using the `lib.generators.toINIWithGlobalSection` backend.
-
-Usage examples are contained in the tests, for instance:
-
-https://github.com/NixOS/nixpkgs/blob/14b6354312cfa95dcd6592e4b45121f41a9fbae9/pkgs/pkgs-lib/tests/formats.nix#L266-L290
-
-This also includes an extra commit restructuring the tests such that negative tests can be written (aka. `shouldFail`) for types so that we can ensure that type errors are actually caught.
-This can be used to expand the tests for other formats too of course.
-
-This PR obsoletes #228051 which contains further information and history on the development of this.
-
-## Meta
-
-Thanks to:
-
-- @tim-tx for writing the above PR (you're retained as co-author as per git commits, pinged FYI)
-- @infinisil for the guidance (pinged in case you want to review this one)
-
-## Things done
-
-- [ ] first and foremost this needs a thorough review (I do expect some of the code to change in response, so that'd be nice to get done first)
-- [ ] nixfmt would like to touch a lot of this, and in some instances (e.g. the tests) making it less readable IMHO, input appreciated
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- ~~[24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)~~
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: benaryorg <binary@benary.org>
 ---
+ pkgs/pkgs-lib/tests/formats.nix | 156 ++++++++++++++++++++++++--------
+ 1 file changed, 118 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286399
-base-commit: ed8b568db33ac57f7adc80b7d41730ae3c512e24
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index b7e100dd73bc..72994803d584 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -1,24 +1,21 @@
+ { pkgs }:
+ let
+   inherit (pkgs) lib formats;
+-in
+-with lib;
+-let
+ 
+-  evalFormat = format: args: def:
+-    let
+-      formatSet = format args;
+-      config = formatSet.type.merge [] (imap1 (n: def: {
+-        # We check the input values, so that
+-        #  - we don't write nonsensical tests that will impede progress
+-        #  - the test author has a slightly more realistic view of the
+-        #    final format during development.
+-        value = lib.throwIfNot (formatSet.type.check def) (builtins.trace def "definition does not pass the type's check function") def;
+-        file = "def${toString n}";
+-      }) [ def ]);
+-    in formatSet.generate "test-format-file" config;
+-
+-  runBuildTest = name: { drv, expected }: pkgs.runCommand name {
++  # merging allows us to add metadata to the input
++  # this makes error messages more readable during development
++  mergeInput = name: format: input:
++    format.type.merge [] [
++      {
++        # explicitly throw here to trigger the code path that prints the error message for users
++        value = lib.throwIfNot (format.type.check input) (builtins.trace input "definition does not pass the type's check function") input;
++        # inject the name
++        file = "format-test-${name}";
++      }
++    ];
++
++  # run a diff between expected and real output
++  runDiff = name: drv: expected: pkgs.runCommand name {
+     passAsFile = ["expected"];
+     inherit expected drv;
+   } ''
+@@ -31,12 +28,66 @@ let
+     fi
+   '';
+ 
+-  runBuildTests = tests: pkgs.linkFarm "nixpkgs-pkgs-lib-format-tests" (mapAttrsToList (name: value: { inherit name; path = runBuildTest name value; }) (filterAttrs (name: value: value != null) tests));
++  # use this to check for proper serialization
++  # in practice you do not have to supply the name parameter as this one will be added by runBuildTests
++  shouldPass = { format, input, expected }: name: {
++    name = "pass-${name}";
++    path = runDiff "test-format-${name}" (format.generate "test-format-${name}" (mergeInput name format input)) expected;
++  };
++
++  # use this function to assert that a type check must fail
++  # in practice you do not have to supply the name parameter as this one will be added by runBuildTests
++  # note that as per 352e7d330a26 and 352e7d330a26 the type checking of attrsets and lists are not strict
++  # this means that the code below needs to properly merge the module type definition and also evaluate the (lazy) return value
++  shouldFail = { format, input }: name:
++    let
++      # trigger a deep type check using the module system
++      typeCheck = lib.modules.mergeDefinitions
++        [ "tests" name ]
++        format.type
++        [
++          {
++            file = "format-test-${name}";
++            value = input;
++          }
++        ];
++      # actually use the return value to trigger the evaluation
++      eval = builtins.tryEval (typeCheck.mergedValue == input);
++      # the check failing is what we want, so don't do anything here
++      typeFails = pkgs.runCommand "test-format-${name}" {} "touch $out";
++      # bail with some verbose information in case the type check passes
++      typeSucceeds = pkgs.runCommand "test-format-${name}" {
++          passAsFile = [ "inputText" ];
++          testName = name;
++          # this will fail if the input contains functions as values
++          # however that should get caught by the type check already
++          inputText = builtins.toJSON input;
++        }
++        ''
++          echo "Type check $testName passed when it shouldn't."
++          echo "The following data was used as input:"
++          echo
++          cat "$inputTextPath"
++          exit 1
++        '';
++    in {
++      name = "fail-${name}";
++      path = if eval.success then typeSucceeds else typeFails;
++    };
++
++  # this function creates a linkFarm for all the tests below such that the results are easily visible in the filesystem after a build
++  # the parameters are an attrset of name: test pairs where the name is automatically passed to the test
++  # the test therefore is an invocation of ShouldPass or shouldFail with the attrset parameters but *not* the name (which this adds for convenience)
++  runBuildTests = (lib.flip lib.pipe) [
++    (lib.mapAttrsToList (name: value: value name))
++    (pkgs.linkFarm "nixpkgs-pkgs-lib-format-tests")
++  ];
+ 
+ in runBuildTests {
+ 
+-  testJsonAtoms = {
+-    drv = evalFormat formats.json {} {
++  jsonAtoms = shouldPass {
++    format = formats.json {};
++    input = {
+       null = null;
+       false = false;
+       true = true;
+@@ -67,8 +118,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testYamlAtoms = {
+-    drv = evalFormat formats.yaml {} {
++  yamlAtoms = shouldPass {
++    format = formats.yaml {};
++    input = {
+       null = null;
+       false = false;
+       true = true;
+@@ -93,8 +145,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testIniAtoms = {
+-    drv = evalFormat formats.ini {} {
++  iniAtoms = shouldPass {
++    format = formats.ini {};
++    input = {
+       foo = {
+         bool = true;
+         int = 10;
+@@ -111,8 +164,29 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testIniDuplicateKeys = {
+-    drv = evalFormat formats.ini { listsAsDuplicateKeys = true; } {
++  iniInvalidAtom = shouldFail {
++    format = formats.ini {};
++    input = {
++      foo = {
++        function = _: 1;
++      };
++    };
++  };
++
++  iniDuplicateKeysWithoutList = shouldFail {
++    format = formats.ini {};
++    input = {
++      foo = {
++        bar = [ null true "test" 1.2 10 ];
++        baz = false;
++        qux = "qux";
++      };
++    };
++  };
++
++  iniDuplicateKeys = shouldPass {
++    format = formats.ini { listsAsDuplicateKeys = true; };
++    input = {
+       foo = {
+         bar = [ null true "test" 1.2 10 ];
+         baz = false;
+@@ -131,8 +205,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testIniListToValue = {
+-    drv = evalFormat formats.ini { listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault {}); } {
++  iniListToValue = shouldPass {
++    format = formats.ini { listToValue = lib.concatMapStringsSep ", " (lib.generators.mkValueStringDefault {}); };
++    input = {
+       foo = {
+         bar = [ null true "test" 1.2 10 ];
+         baz = false;
+@@ -147,8 +222,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testKeyValueAtoms = {
+-    drv = evalFormat formats.keyValue {} {
++  keyValueAtoms = shouldPass {
++    format = formats.keyValue {};
++    input = {
+       bool = true;
+       int = 10;
+       float = 3.141;
+@@ -162,8 +238,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testKeyValueDuplicateKeys = {
+-    drv = evalFormat formats.keyValue { listsAsDuplicateKeys = true; } {
++  keyValueDuplicateKeys = shouldPass {
++    format = formats.keyValue { listsAsDuplicateKeys = true; };
++    input = {
+       bar = [ null true "test" 1.2 10 ];
+       baz = false;
+       qux = "qux";
+@@ -179,8 +256,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testKeyValueListToValue = {
+-    drv = evalFormat formats.keyValue { listToValue = concatMapStringsSep ", " (generators.mkValueStringDefault {}); } {
++  keyValueListToValue = shouldPass {
++    format = formats.keyValue { listToValue = lib.concatMapStringsSep ", " (lib.generators.mkValueStringDefault {}); };
++    input = {
+       bar = [ null true "test" 1.2 10 ];
+       baz = false;
+       qux = "qux";
+@@ -192,8 +270,9 @@ in runBuildTests {
+     '';
+   };
+ 
+-  testTomlAtoms = {
+-    drv = evalFormat formats.toml {} {
++  tomlAtoms = shouldPass {
++    format = formats.toml {};
++    input = {
+       false = false;
+       true = true;
+       int = 10;
+@@ -222,8 +301,9 @@ in runBuildTests {
+   #   1. testing type coercions
+   #   2. providing a more readable example test
+   # Whereas java-properties/default.nix tests the low level escaping, etc.
+-  testJavaProperties = {
+-    drv = evalFormat formats.javaProperties {} {
++  javaProperties = shouldPass {
++    format = formats.javaProperties {};
++    input = {
+       floaty = 3.1415;
+       tautologies = true;
+       contradictions = false;

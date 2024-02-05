@@ -1,20 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] xppen: init package with nixos module
-Date: Mon, 05 Feb 2024 07:06:34 +0000
-Message-ID: <285660.c1926348530@nixpkgs.nixlore.dev>
-In-Reply-To: <285660@nixpkgs.nixlore.dev>
-References: <285660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.qemu: init at 0.6.1.0a1
+Date: Mon, 05 Feb 2024 07:09:04 +0000
+Message-ID: <285760.merged.1707116944@nixpkgs.nixlore.dev>
+In-Reply-To: <285760@nixpkgs.nixlore.dev>
+References: <285760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#issuecomment-1926348530
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285760
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I looked through the docs, yeah, they say you shouldn't backport new modules and packages
-
-Not sure where you saw this. [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases) explicitly says it is ok:
-
-> Here are some examples of backwards-compatible changes that are okay to backport:
-> - ✔️ New packages, modules and functions
+Merged into master as c3c03f17ee9b9cdc823d7c1251ff3f60ccdd75f7.

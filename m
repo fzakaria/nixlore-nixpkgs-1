@@ -1,53 +1,37 @@
 From: "rafaelrc7" <contact@rafaelrc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] starsector: update JVM flags
-Date: Mon, 05 Feb 2024 23:13:19 +0000
-Message-ID: <286586.patch.ff5a8516dd95@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] starsector: 0.96a-RC10 -> 0.97a-RC8
+Date: Mon, 05 Feb 2024 23:13:20 +0000
+Message-ID: <286586.patch.8f1cf739a8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <286586@nixpkgs.nixlore.dev>
 References: <286586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286586/commits/ff5a8516dd95a2197877e977e71c43e75650ef9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286586/commits/8f1cf739a8d4853735c85e49d3bcda6ddc7eac56
 X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During this update, due to a new version of Java, the software broke.
-On startup it crashed with the error: "Conflicting collector
-combinations in option list". This was due to mixing the default
-`-XX:+UseG1GC` and the `-XX:+UseConcMarkSweepGC -XX:+UseParNewGC` flags.
-I removed the latter flags, leaving the default garbage collector
-
-Furthermore, on succesful launch, the game wound warn about the
-`-XX:PermSize=192m -XX:MaxPermSize=192m` flags, that were removed in
-Java 8. Thus, those flags were also removed.
-
-The `substituteInPlace` deprecated `--replace` argument was also
-replaced by the new alternatives.
+Release notes: https://fractalsoftworks.com/2024/02/02/starsector-0-97a-release/
 ---
- pkgs/games/starsector/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/games/starsector/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/games/starsector/default.nix b/pkgs/games/starsector/default.nix
-index 2dbb0ed54791..cfcd70a0bb94 100644
+index cfcd70a0bb94..1a65c1f67c8a 100644
 --- a/pkgs/games/starsector/default.nix
 +++ b/pkgs/games/starsector/default.nix
-@@ -63,12 +63,14 @@ stdenv.mkDerivation rec {
-   # it tries to run everything with relative paths, which makes it CWD dependent
-   # also point mod, screenshot, and save directory to $XDG_DATA_HOME
-   # additionally, add some GC options to improve performance of the game
-+  # and remove flags "PermSize" and "MaxPermSize" that were removed with Java 8
-   postPatch = ''
-     substituteInPlace starsector.sh \
--      --replace "./jre_linux/bin/java" "${openjdk}/bin/java" \
--      --replace "./native/linux" "$out/share/starsector/native/linux" \
--      --replace "=." "=\''${XDG_DATA_HOME:-\$HOME/.local/share}/starsector" \
--      --replace "-XX:+CompilerThreadHintNoPreempt" "-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:+UseConcMarkSweepGC -XX:+UseParNewGC -XX:+CMSConcurrentMTEnabled -XX:+DisableExplicitGC"
-+      --replace-fail "./jre_linux/bin/java" "${openjdk}/bin/java" \
-+      --replace-fail "./native/linux" "$out/share/starsector/native/linux" \
-+      --replace-fail "=." "=\''${XDG_DATA_HOME:-\$HOME/.local/share}/starsector" \
-+      --replace-warn "-XX:+CompilerThreadHintNoPreempt" "-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote -XX:+CMSConcurrentMTEnabled -XX:+DisableExplicitGC" \
-+      --replace-quiet " -XX:PermSize=192m -XX:MaxPermSize=192m" ""
-   '';
+@@ -14,11 +14,11 @@
  
-   meta = with lib; {
+ stdenv.mkDerivation rec {
+   pname = "starsector";
+-  version = "0.96a-RC10";
++  version = "0.97a-RC8";
+ 
+   src = fetchzip {
+     url = "https://f005.backblazeb2.com/file/fractalsoftworks/release/starsector_linux-${version}.zip";
+-    sha256 = "sha256-RBSnms+QlKgTOhm3t2hDfv7OcMrQCk1rfkz9GaM74WM=";
++    sha256 = "sha256-mfx6tmgIT+bMEpMXAcHVMMJMr1zlALStpoUxYw8MYsY=";
+   };
+ 
+   nativeBuildInputs = [ copyDesktopItems makeWrapper ];

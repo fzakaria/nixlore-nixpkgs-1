@@ -1,53 +1,25 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inotify-info: init at unstable-2024-01-05
-Date: Mon, 05 Feb 2024 17:49:03 +0000
-Message-ID: <286538.patch.248d90e6ec20@nixpkgs.nixlore.dev>
-In-Reply-To: <286538@nixpkgs.nixlore.dev>
-References: <286538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 05 Feb 2024 17:49:07 +0000
+Message-ID: <286522.rc1478647480@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.patch.86a94a43bfce@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.patch.86a94a43bfce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286538/commits/248d90e6ec208f1b1de1491164c4d83bf3683ca5
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478647480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inotify-info/package.nix | 28 ++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/in/inotify-info/package.nix
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -108,3 +108,7 @@ charset = unset
+>  [lib/tests/*.plist]
+>  indent_style = tab
+>  insert_final_newline = unset
+> +
+> +[pkgs/kde/generated/**]
+> +insert_final_newline = unset
+> +end_of_line = unset
 
-diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
-new file mode 100644
-index 000000000000..2faa45771160
---- /dev/null
-+++ b/pkgs/by-name/in/inotify-info/package.nix
-@@ -0,0 +1,28 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "inotify-info";
-+  version = "unstable-2024-01-05";
-+
-+  src = fetchFromGitHub {
-+    owner = "mikesart";
-+    repo = "inotify-info";
-+    rev = "a7ff6fa62ed96ec5d2195ef00756cd8ffbf23ae1";
-+    hash = "sha256-yY+hjdb5J6dpFkIMMUWvZlwoGT/jqOuQIcFp3Dv+qB8=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 _release/inotify-info $out/bin/inotify-info
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Easily track down the number of inotify watches, instances, and which files are being watched.";
-+    homepage = "https://github.com/mikesart/inotify-info";
-+    license = licenses.mit;
-+    mainProgram = "inotify-info";
-+    maintainers = with maintainers; [ motiejus ];
-+    platforms = platforms.linux;
-+  };
-+})
+We should really set those otherwise the diff will probably sometimes be broken.

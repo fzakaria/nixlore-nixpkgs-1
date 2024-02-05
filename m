@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcp-scanner: 1.3.0 -> 1.4.0
-Date: Mon, 05 Feb 2024 09:16:50 +0000
-Message-ID: <286461.c1926533085@nixpkgs.nixlore.dev>
-In-Reply-To: <286461@nixpkgs.nixlore.dev>
-References: <286461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhsenv-bubblewrap: fix fhsenv etc entries
+Date: Mon, 05 Feb 2024 09:19:37 +0000
+Message-ID: <286360.c1926537858@nixpkgs.nixlore.dev>
+In-Reply-To: <286360@nixpkgs.nixlore.dev>
+References: <286360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286461#issuecomment-1926533085
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286360#issuecomment-1926537858
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286461` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Does this fix #258359?
 
-  2 packages built:
-
-- gcp-scanner
-- gcp-scanner.dist
+It actually does. And I haven't done a complete analysis on why it actually fixed. It was @a-n-n-a-l-e-e who first brought to me that this is what I should look into further to fix the root cause.

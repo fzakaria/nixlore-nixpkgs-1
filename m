@@ -1,29 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.quickflux: init at 1.1-unstable-2020-11-10
-Date: Mon, 05 Feb 2024 02:10:13 +0000
-Message-ID: <285553.rc1477576997@nixpkgs.nixlore.dev>
-In-Reply-To: <285553.patch.cb77c77f5a76@nixpkgs.nixlore.dev>
-References: <285553@nixpkgs.nixlore.dev> <285553.patch.cb77c77f5a76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.2
+Date: Mon, 05 Feb 2024 08:20:24 +0000
+Message-ID: <285472.c1926440034@nixpkgs.nixlore.dev>
+In-Reply-To: <285472@nixpkgs.nixlore.dev>
+References: <285472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285553#discussion_r1477576997
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285472#issuecomment-1926440034
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/quickflux/default.nix b/pkgs/development/libraries/quickflux/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "quickflux";
-> +  version = "1.1-unstable-2020-11-10";
-> +
-> +  src = fetchFromGitHub {
-> +   owner = "benlau";
-
-```suggestion
-    owner = "benlau";
-```
+I have no preference whether we merge #275284 first and then rebase this one, or go straight for this one (assuming they are on-par in terms of changes). On any case, though, this one should target `staging` rather than `master` (https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-causing-mass-rebuilds)

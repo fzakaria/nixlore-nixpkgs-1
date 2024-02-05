@@ -1,17 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nextcloud: don't execute cron when in maintenace/upgrade, don't kill cgroup
-Date: Mon, 05 Feb 2024 01:10:55 +0000
-Message-ID: <286394.r1861685455@nixpkgs.nixlore.dev>
-In-Reply-To: <286394@nixpkgs.nixlore.dev>
-References: <286394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: init at unstable-2024-02-03
+Date: Mon, 05 Feb 2024 01:12:41 +0000
+Message-ID: <286129.c1926045240@nixpkgs.nixlore.dev>
+In-Reply-To: <286129@nixpkgs.nixlore.dev>
+References: <286129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286394#pullrequestreview-1861685455
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286129#issuecomment-1926045240
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Seems to build and run for me, but I unfortunately I cant test it right at this moment as xdg-desktop-portal-wlr doesn't support org.freedesktop.portal.RemoteDesktop yet, will see if I can spin up gnome again tomorrow to give it a shot, but I have been able to test that i can connect to my phone and that seems to be working all fine.
 
-Reviewed-by: Kranzes <Kranzes@users.noreply.github.com>
+Don't want to delay this pull as it's really needed just to finally have hydra caching of this package (rip laptops), but I think it would be worth looking into getting the other rustdesk crate features working in our builds in a future PR.

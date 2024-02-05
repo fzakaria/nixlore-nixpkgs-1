@@ -1,25 +1,19 @@
-From: "sbellem" <sbellem@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sgx-sdk: 2.21 -> 2.23
-Date: Mon, 05 Feb 2024 06:30:27 +0000
-Message-ID: <283405.c1926312609@nixpkgs.nixlore.dev>
-In-Reply-To: <283405@nixpkgs.nixlore.dev>
-References: <283405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: compile with harfbuzz
+Date: Mon, 05 Feb 2024 07:32:03 +0000
+Message-ID: <283527.c1926377452@nixpkgs.nixlore.dev>
+In-Reply-To: <283527@nixpkgs.nixlore.dev>
+References: <283527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283405#issuecomment-1926312609
-X-GitHub-Login: sbellem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283527#issuecomment-1926377452
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```shell
-> $ nix run .#sgx-ssl.tests.HW
-> ```
+> How can we test this?
 
-What is required to run the sgx-ssl hardware tests? I have the out-of-tree sgx driver installed, on an SGX -capable machine, and get the following error:
+I mean... I built (rebased on master) `ffmpeg_4-headless`, `ffmpeg_5-headless`, and `ffmpeg_6-headless`. `ffmpeg -filters` all showed `drawtext` on all of them.
 
-```shell
-$ nix run .#sgx-ssl.tests.HW
-token_path: /home/sylvain/enclave.token
-Error: Unexpected error occurred.
-```
+I don't have the resources to do a full world rebuild on staging, so that's probably the best I can do.

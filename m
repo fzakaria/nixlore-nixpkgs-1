@@ -1,27 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Mon, 05 Feb 2024 17:48:22 +0000
-Message-ID: <286522.rc1478646278@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.patch.3f650b567f57@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.patch.3f650b567f57@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] inotify-info: init at unstable-2024-01-05
+Date: Mon, 05 Feb 2024 17:49:01 +0000
+Message-ID: <286538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478646278
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286538
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
-> @@ -0,0 +1,263 @@
-> [...]
-> +      # kde.enableKwallet = true;
-> +      kde = {};
-> +      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
-> +      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
-> +    };
-> +
-> +    programs.dconf.enable = true;
-> +    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
+## Description of changes
 
-Can we finally bring kdeconnect to chromium https://github.com/NixOS/nixpkgs/pull/232528 ?
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286538
+base-commit: 0302e47841653952b496fbe1a8be6fb2ebb1c8c4

@@ -1,45 +1,47 @@
-From: "Misaka13514" <Misaka13514@gmail.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] subfinder: 2.6.4 -> 2.6.5
-Date: Mon, 05 Feb 2024 12:06:50 +0000
-Message-ID: <286479.patch.5a6806875957@nixpkgs.nixlore.dev>
-In-Reply-To: <286479@nixpkgs.nixlore.dev>
-References: <286479@nixpkgs.nixlore.dev>
+Subject: Build failure: mkdocs-simple-hooks
+Date: Mon, 05 Feb 2024 12:06:58 +0000
+Message-ID: <286480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286479/commits/5a6806875957cb774f8372cb83f9f5198cd82d8b
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286480
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/subfinder/compare/v2.6.4...v2.6.5
+### Steps To Reproduce
 
-Changelog: https://github.com/projectdiscovery/subfinder/releases/tag/v2.6.5
+Steps to reproduce the behavior:
+1. build *python311.packages.mkdocs-simple-hooks*
+
+### Build log
+
+https://hydra.nixos.org/build/247802209/nixlog/1
+
+### Additional context
+
+An update of the nixos-23.11 channel broke `mkdocs-simple-hooks` and by extension `ntfy-sh` can no longer build.
+
+### Notify maintainers
+
+@arjan-s 
+
+### Metadata
+
+Channel used :
+
+```
+    name: nixos-23.11
+    url: https://releases.nixos.org/nixos/23.11/nixos-23.11.3920.25e3d4c0d359/nixexprs.tar.xz
+    hash: 1wx3qxnz0pm3ld7k6gfvlxs7cv8dvj26917c3136ihvg7znfj1i8
+```
 ---
- pkgs/tools/networking/subfinder/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/subfinder/default.nix b/pkgs/tools/networking/subfinder/default.nix
-index eca5ee264631..73fe59095a0c 100644
---- a/pkgs/tools/networking/subfinder/default.nix
-+++ b/pkgs/tools/networking/subfinder/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "subfinder";
--  version = "2.6.4";
-+  version = "2.6.5";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-pCfTaxGScGg2pcQERfWYOwBI3dnfOuXcFZ9msncpPwE=";
-+    hash = "sha256-+Xw4fom7lNfVxbGGoeWG7f37Gk1Dic+jzozh6HodplE=";
-   };
- 
--  vendorHash = "sha256-3JlCXW5TfZT6zJ93V45XMDtfpuc31tHCLiJOscizG9M=";
-+  vendorHash = "sha256-n+FKmgluRfzhufia5rPqLKt4owCyWO4bP6Zgi+4Ax9w=";
- 
-   modRoot = "./v2";
- 
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286480

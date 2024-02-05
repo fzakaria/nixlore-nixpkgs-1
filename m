@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boundary: 0.14.3 -> 0.15.0
-Date: Mon, 05 Feb 2024 13:50:39 +0000
-Message-ID: <285157.r1862855034@nixpkgs.nixlore.dev>
-In-Reply-To: <285157@nixpkgs.nixlore.dev>
-References: <285157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.2
+Date: Mon, 05 Feb 2024 13:54:49 +0000
+Message-ID: <285472.c1927064862@nixpkgs.nixlore.dev>
+In-Reply-To: <285472@nixpkgs.nixlore.dev>
+References: <285472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285157#pullrequestreview-1862855034
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285472#issuecomment-1927064862
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+@gracicot what is your opinion on that?

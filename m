@@ -1,58 +1,89 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/24] sddm: add Wayland to the wrapper if enabled
-Date: Mon, 05 Feb 2024 16:10:28 +0000
-Message-ID: <286522.patch.2614e40893ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/24] nixos/release: add Plasma 6 ISO variant
+Date: Mon, 05 Feb 2024 16:10:29 +0000
+Message-ID: <286522.patch.7d939284924e@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/2614e40893ef27d0bcda0d475cb732c47c331b78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/7d939284924e0fd12163b2ebab83d40f8873a054
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/x11/display-managers/sddm.nix | 5 ++++-
- pkgs/applications/display-managers/sddm/default.nix  | 5 ++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ ...llation-cd-graphical-calamares-plasma6.nix | 46 +++++++++++++++++++
+ nixos/release.nix                             |  6 +++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index d556bcc8b163..5b7f4bc58d80 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -7,7 +7,10 @@ let
-   cfg = dmcfg.sddm;
-   xEnv = config.systemd.services.display-manager.environment;
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
+new file mode 100644
+index 000000000000..11118db3aae2
+--- /dev/null
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix
+@@ -0,0 +1,46 @@
++# This module defines a NixOS installation CD that contains Plasma 6.
++
++{ pkgs, ... }:
++
++{
++  imports = [ ./installation-cd-graphical-calamares.nix ];
++
++  isoImage.edition = "plasma6";
++
++  services.xserver = {
++    desktopManager.plasma6.enable = true;
++
++    # Automatically login as nixos.
++    displayManager = {
++      sddm.enable = true;
++      autoLogin = {
++        enable = true;
++        user = "nixos";
++      };
++    };
++  };
++
++  environment.systemPackages = [
++    # FIXME: using Qt5 builds of Maliit as upstream has not ported to Qt6 yet
++    pkgs.maliit-framework
++    pkgs.maliit-keyboard
++  ];
++
++  system.activationScripts.installerDesktop = let
++
++    # Comes from documentation.nix when xserver and nixos.enable are true.
++    manualDesktopFile = "/run/current-system/sw/share/applications/nixos-manual.desktop";
++
++    homeDir = "/home/nixos/";
++    desktopDir = homeDir + "Desktop/";
++
++  in ''
++    mkdir -p ${desktopDir}
++    chown nixos ${homeDir} ${desktopDir}
++
++    ln -sfT ${manualDesktopFile} ${desktopDir + "nixos-manual.desktop"}
++    ln -sfT ${pkgs.gparted}/share/applications/gparted.desktop ${desktopDir + "gparted.desktop"}
++    ln -sfT ${pkgs.calamares-nixos}/share/applications/io.calamares.calamares.desktop ${desktopDir + "io.calamares.calamares.desktop"}
++  '';
++
++}
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 2acc5ade7848..ff60b0b79f6d 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -177,6 +177,12 @@ in rec {
+     inherit system;
+   });
  
--  sddm = cfg.package.override(old: { extraPackages = old.extraPackages or [] ++ cfg.extraPackages; });
-+  sddm = cfg.package.override(old: {
-+    withWayland = cfg.wayland.enable;
-+    extraPackages = old.extraPackages or [] ++ cfg.extraPackages;
++  iso_plasma6 = forMatchingSystems supportedSystems (system: makeIso {
++    module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-plasma6.nix;
++    type = "plasma6";
++    inherit system;
 +  });
- 
-   iniFmt = pkgs.formats.ini { };
- 
-diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
-index d565d2d1213f..2708ff060814 100644
---- a/pkgs/applications/display-managers/sddm/default.nix
-+++ b/pkgs/applications/display-managers/sddm/default.nix
-@@ -1,14 +1,17 @@
- {
-+  lib,
-   callPackage,
-   runCommand,
-+  qtwayland,
-   wrapQtAppsHook,
-   unwrapped ? callPackage ./unwrapped.nix {},
-+  withWayland ? false,
-   extraPackages ? [],
- }:
- runCommand "sddm-wrapped" {
-   inherit (unwrapped) version;
- 
--  buildInputs = unwrapped.buildInputs ++ extraPackages;
-+  buildInputs = unwrapped.buildInputs ++ extraPackages ++ lib.optional withWayland qtwayland;
-   nativeBuildInputs = [ wrapQtAppsHook ];
- 
-   passthru = {
++
+   iso_gnome = forMatchingSystems supportedSystems (system: makeIso {
+     module = ./modules/installer/cd-dvd/installation-cd-graphical-calamares-gnome.nix;
+     type = "gnome";

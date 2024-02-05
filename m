@@ -1,65 +1,422 @@
-From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejusja@wix.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add inotify-info
-Date: Mon, 05 Feb 2024 12:50:39 +0000
-Message-ID: <286484.patch.6fe06f523a75@nixpkgs.nixlore.dev>
-In-Reply-To: <286484@nixpkgs.nixlore.dev>
-References: <286484@nixpkgs.nixlore.dev>
+Subject: Bambu-Studio crashes on launch
+Date: Mon, 05 Feb 2024 12:57:50 +0000
+Message-ID: <286485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286484/commits/6fe06f523a75cc8bf62f44f4cb68abb0fa664b28
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286485
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2405.section.md   |  2 ++
- pkgs/by-name/in/inotify-info/package.nix      | 26 +++++++++++++++++++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/in/inotify-info/package.nix
+### Describe the bug
+When I go to boot up bambu-studio, the splash screen briefly shows (albeit in all black) and after that the window opens (still all black) and then crashes.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 740f8bc93686..23eb38d8e360 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -257,6 +257,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - `libass` now uses the native CoreText backend on Darwin, which may fix subtitle rendering issues with `mpv`, `ffmpeg`, etc.
- 
-+- [inotify-info](https://github.com/mikesart/inotify-info), a command-line utility to track inotify watches, was added.
-+
- - [Lilypond](https://lilypond.org/index.html) and [Denemo](https://www.denemo.org) are now compiled with Guile 3.0.
- 
- - The following options of the Nextcloud module were moved into [`services.nextcloud.settings`](#opt-services.nextcloud.settings) and renamed to match the name from Nextcloud's `config.php`:
-diff --git a/pkgs/by-name/in/inotify-info/package.nix b/pkgs/by-name/in/inotify-info/package.nix
-new file mode 100644
-index 000000000000..b018fff04673
---- /dev/null
-+++ b/pkgs/by-name/in/inotify-info/package.nix
-@@ -0,0 +1,26 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "inotify-info";
-+  version = "unstable-2024-01-06";
-+
-+  src = fetchFromGitHub {
-+    owner = "mikesart";
-+    repo = pname;
-+    rev = "a7ff6fa62ed96ec5d2195ef00756cd8ffbf23ae1";
-+    sha256 = "sha256-yY+hjdb5J6dpFkIMMUWvZlwoGT/jqOuQIcFp3Dv+qB8=";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p "$out/bin"
-+    cp "_release/inotify-info" "$out/bin/"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Easily track down the number of inotify watches, instances, and which files are being watched.";
-+    homepage = "https://github.com/mikesart/inotify-info";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.motiejus ];
-+  };
-+}
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Start bambu-studio (cli or desktop doesn't matter)
+
+### Expected behavior
+bambu-studio starts up as expected
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Terminal output:
+```
+❯ bambu-studio
+[2024-02-05 13:50:05.233274] [0x00007fa09c941100] [trace]   Initializing StaticPrintConfigs
+add font of HarmonyOS_Sans_SC_Bold returns 1
+add font of HarmonyOS_Sans_SC_Regular returns 1
+loading network module at /home/florian/.config/BambuStudio/plugins/libbambu_networking.so
+after dlopen, network_module is 0x4420c00
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.412: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.413: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.413: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.414: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.416: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.417: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.477: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.478: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.482: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.483: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.483: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.545: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.545: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.545: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.545: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.549: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.549: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.549: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.549: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.550: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.550: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.550: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.550: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.554: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.554: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.554: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.554: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.557: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.557: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.557: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.557: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.560: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.560: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.560: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.560: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.564: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.564: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.564: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.564: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+** (bambu-studio:14422): CRITICAL **: 13:50:05.700: Cannot register URI scheme wxfs more than once
+
+** (bambu-studio:14422): CRITICAL **: 13:50:05.700: Cannot register URI scheme memory more than once
+
+** (bambu-studio:14422): CRITICAL **: 13:50:05.705: Cannot register URI scheme wxfs more than once
+
+** (bambu-studio:14422): CRITICAL **: 13:50:05.705: Cannot register URI scheme memory more than once
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.753: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.753: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.753: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.754: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.755: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.755: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.755: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.758: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.758: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.758: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.843: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.843: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.843: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.843: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.844: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.844: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.844: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.844: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.844: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.845: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.845: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.845: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.847: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.847: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.847: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.938: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.939: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.939: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.940: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.940: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.941: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.941: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.941: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.941: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:05.960: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.017: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.019: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.019: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.020: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.021: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_window_resize: assertion 'width > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_cell_layout_get_cells: assertion 'GTK_IS_CELL_LAYOUT (cell_layout)' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.022: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.036: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.040: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.040: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.040: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.041: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.041: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.041: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.041: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.041: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.044: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.048: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.048: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.048: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.051: gtk_window_resize: assertion 'height > 0' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.051: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.051: gtk_widget_set_size_request: assertion 'width >= -1' failed
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+failed to bind extensions
+failed to bind extensions
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+Failed to create GBM device for render device: /dev/dri/renderD128: Illegal seek
+Failed to create GBM device for render device: /dev/dri/renderD128: Illegal seek
+DRI driver not from this Mesa build ('23.1.9' vs '23.3.3')
+failed to bind extensions
+Failed to create GBM device for render device: /dev/dri/renderD128: Illegal seek
+
+** (WebKitWebProcess:14502): WARNING **: 13:50:06.190: Can't connect to a11y bus: Could not connect: Permis
+** (WebKitWebProcess:14503): WARNING **: 13:50:06.190: Can't connect to a11y bus: Could not connect: Permission denied
+sion denied
+
+** (WebKitWebProcess:14470): WARNING **: 13:50:06.205: Can't connect to a11y bus: Could not connect: Permission denied
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+
+(bambu-studio:14422): Gtk-CRITICAL **: 13:50:06.248: gtk_widget_set_size_request: assertion 'width >= -1' failed
+fish: Job 1, 'bambu-studio' terminated by signal SIGSEGV (Address boundary error)
+```
+
+### Notify maintainers
+@zhaofengli 
+
+### Metadata
+On a Framework 13" AMD, 7840U with 64GB of RAM if that helps with anything :smile:
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.64, NixOS, 23.11 (Tapir), 23.11.20231129.057f9ae`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(florian): `"nixos-23.11, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/florian/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286485

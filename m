@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Silver-Golden" <Silver-Golden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cmake on mipsel
-Date: Mon, 05 Feb 2024 11:02:14 +0000
-Message-ID: <284734.c1926723666@nixpkgs.nixlore.dev>
-In-Reply-To: <284734@nixpkgs.nixlore.dev>
-References: <284734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: init GUI at 2023.10.0
+Date: Mon, 05 Feb 2024 11:44:29 +0000
+Message-ID: <284623.c1926796173@nixpkgs.nixlore.dev>
+In-Reply-To: <284623@nixpkgs.nixlore.dev>
+References: <284623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284734#issuecomment-1926723666
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284623#issuecomment-1926796173
+X-GitHub-Login: Silver-Golden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out all of the hard parts were already done ;) - https://github.com/NixOS/nixpkgs/pull/286473
+Apologies, with college starting up again this alst week has been a  blur.

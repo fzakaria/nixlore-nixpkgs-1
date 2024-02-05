@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.django-ipware: 6.0.3 -> 6.0.4
-Date: Mon, 05 Feb 2024 08:12:51 +0000
-Message-ID: <286449.patch.483ebed7efbb@nixpkgs.nixlore.dev>
-In-Reply-To: <286449@nixpkgs.nixlore.dev>
-References: <286449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yalexs-ble: 2.4.0 -> 2.4.1
+Date: Mon, 05 Feb 2024 08:18:03 +0000
+Message-ID: <286379.c1926436800@nixpkgs.nixlore.dev>
+In-Reply-To: <286379@nixpkgs.nixlore.dev>
+References: <286379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286449/commits/483ebed7efbb3eebf169de29c346a51fdc00092b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286379#issuecomment-1926436800
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-ipware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 286379` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
-index deaf003701b0..34f17a8d7304 100644
---- a/pkgs/development/python-modules/django-ipware/default.nix
-+++ b/pkgs/development/python-modules/django-ipware/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-ipware";
--  version = "6.0.3";
-+  version = "6.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-D2gt1POv73kJuz3TlpScNVmCU5vUOS1OnfCwsxYESE0=";
-+    hash = "sha256-YU0PCpEfinZeVbbTWLFxW7he62PR67d0R9CdZF8TQ+g=";
-   };
- 
-   propagatedBuildInputs = [ django ];
+  4 packages built:
+
+- home-assistant-component-tests.august
+- home-assistant-component-tests.yalexs_ble
+- python311Packages.yalexs-ble
+- python311Packages.yalexs-ble.dist

@@ -1,19 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] itm: replace itm-tools
-Date: Mon, 05 Feb 2024 01:41:59 +0000
-Message-ID: <285957.c1926071109@nixpkgs.nixlore.dev>
-In-Reply-To: <285957@nixpkgs.nixlore.dev>
-References: <285957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk: add rustdesk url handler
+Date: Mon, 05 Feb 2024 01:50:25 +0000
+Message-ID: <286051.merged.1707097825@nixpkgs.nixlore.dev>
+In-Reply-To: <286051@nixpkgs.nixlore.dev>
+References: <286051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285957#issuecomment-1926071109
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286051
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- itm
+Merged into master as 629906e6a94b0cc022cbbfa6b85a6b9c960e624a.

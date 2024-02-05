@@ -1,19 +1,17 @@
-From: "sefidel" <sefidel@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2024.1.5 -> 2023.10.0
-Date: Mon, 05 Feb 2024 09:30:21 +0000
-Message-ID: <286463.r1862251424@nixpkgs.nixlore.dev>
-In-Reply-To: <286463@nixpkgs.nixlore.dev>
-References: <286463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cloak-nvim: init at 2024-02-02
+Date: Mon, 05 Feb 2024 09:31:03 +0000
+Message-ID: <286119.c1926557984@nixpkgs.nixlore.dev>
+In-Reply-To: <286119@nixpkgs.nixlore.dev>
+References: <286119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286463#pullrequestreview-1862251424
-X-GitHub-Login: sefidel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286119#issuecomment-1926557984
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> not sure what happened... I used the updater script.
 
-LGTM
-
-Reviewed-by: sefidel <sefidel@users.noreply.github.com>
+the updater sadly updates everything. Anwyay, just tested the plugin, I didn't know I needed this but now I do. Ty

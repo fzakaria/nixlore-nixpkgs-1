@@ -1,49 +1,43 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lockfileProgs: fix build on darwin
-Date: Mon, 05 Feb 2024 16:28:51 +0000
-Message-ID: <286524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockfileProgs: fix build on darwin
+Date: Mon, 05 Feb 2024 16:28:52 +0000
+Message-ID: <286524.patch.b2e85af5c635@nixpkgs.nixlore.dev>
+In-Reply-To: <286524@nixpkgs.nixlore.dev>
+References: <286524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286524/commits/b2e85af5c63546f62e4b9e42294436047bf488bc
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Builds fine on macOS without this CFLAG.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin (reported by another user on matrix)
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lockfile-progs/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286524
-base-commit: 2b7e1ddb4a7f761877244f6aa35ca61a5eec2456
+diff --git a/pkgs/tools/misc/lockfile-progs/default.nix b/pkgs/tools/misc/lockfile-progs/default.nix
+index 624a89ef9794..eec9564f0f5c 100644
+--- a/pkgs/tools/misc/lockfile-progs/default.nix
++++ b/pkgs/tools/misc/lockfile-progs/default.nix
+@@ -11,10 +11,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ liblockfile ];
+ 
+-  env.NIX_CFLAGS_COMPILE = toString [
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU (toString [
+     # Needed with GCC 12
+     "-Wno-error=format-overflow"
+-  ];
++  ]);
+ 
+   installPhase = ''
+     runHook preInstall
+@@ -25,7 +25,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = {
+-    broken = stdenv.isDarwin;
+     description = "Programs for locking and unlocking files and mailboxes";
+     homepage = "http://packages.debian.org/sid/lockfile-progs";
+     license = lib.licenses.gpl2Only;

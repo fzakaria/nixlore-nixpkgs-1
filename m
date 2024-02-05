@@ -1,12 +1,12 @@
 From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] hare: unstable-2023-11-27 -> 0-unstable-2024-02-01
-Date: Mon, 05 Feb 2024 11:22:53 +0000
-Message-ID: <285932.rc1478031572@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 11:27:23 +0000
+Message-ID: <285932.rc1478036357@nixpkgs.nixlore.dev>
 In-Reply-To: <285932.rc1477667326@nixpkgs.nixlore.dev>
 References: <285932@nixpkgs.nixlore.dev> <285932.rc1477667326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#discussion_r1478031572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285932#discussion_r1478036357
 X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  qbe' = qbe.overrideAttrs (old: {
 > +    version = old.version + "-unstable-2024-01-12";
 
-I get your point: I've changed this already thinking of dropping it when qbe gets updated to `1.2`, but, as you've pointed out, it looks like it will be updated with every qbe update. Going to change back to the hardcoded usage of `1.1`.
+Reverted the changes.

@@ -1,27 +1,38 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.xarray: 2023.11.0 -> 2024.1.1
-Date: Mon, 05 Feb 2024 03:29:27 +0000
-Message-ID: <286359.rc1477631655@nixpkgs.nixlore.dev>
-In-Reply-To: <286359.rc1477572926@nixpkgs.nixlore.dev>
-References: <286359@nixpkgs.nixlore.dev> <286359.rc1477572926@nixpkgs.nixlore.dev>
+Subject: Build failure: r-igraph 2.0.1
+Date: Mon, 05 Feb 2024 03:34:38 +0000
+Message-ID: <286406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286359#discussion_r1477631655
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286406
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-> @@ -13,14 +13,14 @@
-> [...]
->  buildPythonPackage rec {
->    pname = "xarray";
-> -  version = "2023.11.0";
-> -  format = "pyproject";
-> +  version = "2024.1.1";
-> +  pyproject = true;
->  
->    disabled = pythonOlder "3.7";
+### Steps To Reproduce
 
-Done.
+This is an issue rather than a PR because it involves a future version of a package that has only been released recently upstream. Nixpkgs does not have the future version yet.
+
+When r-igraph 2.0.1 hits nixpkgs, it will fail to build. The fix is to add `pkgs.which` to the package dependency.
+
+`pkgs.glpk` will also be needed, but the error produced clearly pointed to the missing package.
+
+
+### Build log
+
+Here is the unhelpful build error:
+
+```
+Error: Neither xml2-config nor pkg-config is available
+```
+
+### Additional context
+
+### Notify maintainers
+@jbedo 
+
+### Metadata
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286406

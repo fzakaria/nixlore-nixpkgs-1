@@ -1,15 +1,25 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.12.27 -> 2.12.28
-Date: Mon, 05 Feb 2024 16:12:06 +0000
-Message-ID: <286510.merged.1707149526@nixpkgs.nixlore.dev>
-In-Reply-To: <286510@nixpkgs.nixlore.dev>
-References: <286510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Mon, 05 Feb 2024 16:12:29 +0000
+Message-ID: <286172.rc1478499443@nixpkgs.nixlore.dev>
+In-Reply-To: <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev> <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286510
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#discussion_r1478499443
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec43fa2f05b43de5016e84bfd6bb6c0a0dad2d07.
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -1022,15 +1096,26 @@ in {
+>            This is done by default unless you manually configure either of those settings.
+>          '';
+>        }
+> -    ];
+> +    ]
+> +    ++ (map (listener: {
+> +      assertion = listener.path == null || (listener.path != null && (listener.bind_addresses == null && listener.port == null && listener.tls == null));
+
+Isn't the `path != null` check redundant here?

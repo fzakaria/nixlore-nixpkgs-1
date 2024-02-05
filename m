@@ -1,17 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bugdom2: init at 4.0.0
-Date: Mon, 05 Feb 2024 07:00:59 +0000
-Message-ID: <279599.r1862002386@nixpkgs.nixlore.dev>
-In-Reply-To: <279599@nixpkgs.nixlore.dev>
-References: <279599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.inquirer: 3.1.4 -> 3.2.1
+Date: Mon, 05 Feb 2024 19:48:59 +0000
+Message-ID: <279727.c1927954337@nixpkgs.nixlore.dev>
+In-Reply-To: <279727@nixpkgs.nixlore.dev>
+References: <279727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279599#pullrequestreview-1862002386
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279727#issuecomment-1927954337
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Any updates on this?
 
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+FYI, the latest version of this package is now `3.2.3`.

@@ -1,49 +1,71 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua51Packages.xml2lua: init at 1.5-2
-Date: Mon, 05 Feb 2024 20:04:11 +0000
-Message-ID: <286558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua51Packages.xml2lua: init at 1.5-2
+Date: Mon, 05 Feb 2024 20:04:12 +0000
+Message-ID: <286558.patch.2c6bfa7a69f9@nixpkgs.nixlore.dev>
+In-Reply-To: <286558@nixpkgs.nixlore.dev>
+References: <286558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286558/commits/2c6bfa7a69f9b38a72e310f2d4271a26e80c065d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 required by the upcoming rest.nvim
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 31 +++++++++++++++++++
+ 2 files changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286558
-base-commit: 17f95a99dd31c321fcb08577f33aafafdc0ed068
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 25a93566cdf8..939905ab81d9 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -121,3 +121,4 @@ toml,,,,,,mrcjkb
+ toml-edit,,,,,5.1,mrcjkb
+ vstruct,https://github.com/ToxicFrog/vstruct.git,,,,,
+ vusted,,,,,,figsoda
++xml2lua,,,,,,teto
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 9fdcc3b202ac..3bc58c29ff96 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3455,6 +3455,37 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++xml2lua = callPackage({ buildLuarocksPackage, fetchgit, fetchurl, lua, luaOlder }:
++buildLuarocksPackage {
++  pname = "xml2lua";
++  version = "1.5-2";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/xml2lua-1.5-2.rockspec";
++    sha256 = "1h0zszjzi65jc2rmpam7ai38sx2ph09q66jkik5mgzr6cxm1cm4h";
++  }).outPath;
++  src = fetchgit ( removeAttrs (builtins.fromJSON ''{
++  "url": "https://github.com/manoelcampos/xml2lua",
++  "rev": "b24be89a154d49b33295958584944bfd7ba2b24e",
++  "date": "2021-07-13T10:22:09-03:00",
++  "path": "/nix/store/i5dvpc0mhhw7jbrvg4bsz1scs0kvmx5f-xml2lua",
++  "sha256": "1vk3chcpq8b98dss5kwskbzxig58zar0jgi8mizdccw4rx698c44",
++  "hash": "sha256-hDCUTM+EM9Z+rCg+CbL6qLzY/5qaz6J1Q2khfBlkY+4=",
++  "fetchLFS": false,
++  "fetchSubmodules": true,
++  "deepClone": false,
++  "leaveDotGit": false
++}
++ '') ["date" "path" "sha256"]) ;
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ lua ];
++
++  meta = {
++    homepage = "http://manoelcampos.github.io/xml2lua/";
++    description = "An XML Parser written entirely in Lua that works for Lua 5.1+";
++    license.fullName = "MIT";
++  };
++}) {};
+ 
+ }
+ /* GENERATED - do not edit this file */

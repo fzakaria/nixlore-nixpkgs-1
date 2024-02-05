@@ -1,56 +1,58 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] kdePackages.itinerary: hack to fix build for now
-Date: Mon, 05 Feb 2024 16:10:30 +0000
-Message-ID: <286522.patch.30c4a4b8f335@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] maintainers/scripts/kde/collect-logs: rewrite in Nu
+Date: Mon, 05 Feb 2024 16:10:31 +0000
+Message-ID: <286522.patch.4cbb0adf4dda@nixpkgs.nixlore.dev>
 In-Reply-To: <286522@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/30c4a4b8f3355d0ed5031a3d10690c3deae3364b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522/commits/4cbb0adf4dda6938e7ea67b31d046d361fcc502d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unblock Plasma 6.0 merge, proper fix soon(tm)
+Fast.
 ---
- pkgs/kde/gear/itinerary/default.nix               |  3 +++
- .../itinerary/optional-runtime-dependencies.patch | 15 +++++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/kde/gear/itinerary/optional-runtime-dependencies.patch
+ maintainers/scripts/kde/collect-logs.nu | 11 +++++++++++
+ maintainers/scripts/kde/collect-logs.sh | 13 -------------
+ 2 files changed, 11 insertions(+), 13 deletions(-)
+ create mode 100755 maintainers/scripts/kde/collect-logs.nu
+ delete mode 100755 maintainers/scripts/kde/collect-logs.sh
 
-diff --git a/pkgs/kde/gear/itinerary/default.nix b/pkgs/kde/gear/itinerary/default.nix
-index 5a0b7b7d714a..29c129132071 100644
---- a/pkgs/kde/gear/itinerary/default.nix
-+++ b/pkgs/kde/gear/itinerary/default.nix
-@@ -9,6 +9,9 @@
- mkKdeDerivation {
-   pname = "itinerary";
- 
-+  # FIXME: this should really be fixed at ECM level somehow
-+  patches = [./optional-runtime-dependencies.patch];
-+
-   extraNativeBuildInputs = [pkg-config shared-mime-info];
-   extraBuildInputs = [qtlocation qtpositioning libical];
- }
-diff --git a/pkgs/kde/gear/itinerary/optional-runtime-dependencies.patch b/pkgs/kde/gear/itinerary/optional-runtime-dependencies.patch
-new file mode 100644
-index 000000000000..004122fab4c8
+diff --git a/maintainers/scripts/kde/collect-logs.nu b/maintainers/scripts/kde/collect-logs.nu
+new file mode 100755
+index 000000000000..1d07fa9d2caf
 --- /dev/null
-+++ b/pkgs/kde/gear/itinerary/optional-runtime-dependencies.patch
-@@ -0,0 +1,15 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 55ae3280..cac86220 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -85,8 +85,8 @@ ecm_find_qmlmodule(QtPositioning 6.0)
-+ ecm_find_qmlmodule(org.kde.kitemmodels 5.245)
-+ ecm_find_qmlmodule(org.kde.prison 5.245)
-+ ecm_find_qmlmodule(org.kde.prison.scanner 5.245)
-+-ecm_find_qmlmodule(org.kde.kosmindoormap 24.02 REQUIRED)
-+-ecm_find_qmlmodule(org.kde.kopeninghours 24.02 REQUIRED)
-++ecm_find_qmlmodule(org.kde.kosmindoormap 24.02)
-++ecm_find_qmlmodule(org.kde.kopeninghours 24.02)
-+ 
-+ # runtime dependencies are build-time dependencies on Android
-+ if (ANDROID)
++++ b/maintainers/scripts/kde/collect-logs.nu
+@@ -0,0 +1,11 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i nu -p nushell
++cd $"($env.FILE_PWD)/../../.."
++
++mkdir logs
++nix-env -qaP -f . -A kdePackages --json --out-path | from json | values | par-each { |it|
++    echo $"Processing ($it.pname)..."
++    if "outputs" in $it {
++        nix-store --read-log $it.outputs.out | save -f $"logs/($it.pname).log"
++    }
++}
+diff --git a/maintainers/scripts/kde/collect-logs.sh b/maintainers/scripts/kde/collect-logs.sh
+deleted file mode 100755
+index 44db8da44898..000000000000
+--- a/maintainers/scripts/kde/collect-logs.sh
++++ /dev/null
+@@ -1,13 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p gnused jq
+-set -eu
+-cd "$(dirname "$(readlink -f "$0")")"/../../..
+-
+-mkdir -p logs
+-for name in $(nix-env -qaP -f . -A kdePackages --json | jq -r 'to_entries[] | .key' | sed s/kdePackages.//); do
+-    echo "Processing ${name}..."
+-    path=$(nix eval ".#kdePackages.${name}.outPath" --json --option warn-dirty false | jq -r)
+-    if [ -n "${path}" ]; then
+-        nix-store --read-log "${path}" > "logs/${name}.log" || true
+-    fi
+-done

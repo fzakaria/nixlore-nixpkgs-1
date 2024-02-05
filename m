@@ -1,38 +1,23 @@
-From: =?utf-8?q?Ma=C3=ABlys_Bras_de_fer?= <mae.bdf@outlook.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-desktop: fix on wayland
-Date: Mon, 05 Feb 2024 22:50:34 +0000
-Message-ID: <286581.patch.7e6dd121bc83@nixpkgs.nixlore.dev>
-In-Reply-To: <286581@nixpkgs.nixlore.dev>
-References: <286581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua51Packages.xml2lua: init at 1.5-2
+Date: Mon, 05 Feb 2024 22:52:53 +0000
+Message-ID: <286558.c1928448995@nixpkgs.nixlore.dev>
+In-Reply-To: <286558@nixpkgs.nixlore.dev>
+References: <286558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286581/commits/7e6dd121bc83834e2883cd770dd7d4c663775541
-X-GitHub-Login: m-bdf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286558#issuecomment-1928448995
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-desktop/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 286558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
-index 1ac8deb24861..65f00781af82 100644
---- a/pkgs/by-name/gi/github-desktop/package.nix
-+++ b/pkgs/by-name/gi/github-desktop/package.nix
-@@ -17,6 +17,7 @@
- , mesa
- , systemd
- , openssl
-+, libglvnd
- }:
- 
- let
-@@ -82,6 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   preFixup = ''
-     gappsWrapperArgs+=(
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
-+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd ]}
-     )
-   '';
- 
+  5 packages built:
+
+- lua51Packages.xml2lua
+- luaPackages.xml2lua (lua52Packages.xml2lua)
+- lua53Packages.xml2lua
+- lua54Packages.xml2lua
+- luajitPackages.xml2lua

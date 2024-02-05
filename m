@@ -1,27 +1,28 @@
-From: "brenix" <brenix@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvirt: substitute modules path
-Date: Mon, 05 Feb 2024 15:51:18 +0000
-Message-ID: <286330.rc1478468436@nixpkgs.nixlore.dev>
-In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
-References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.attrsets: Correct wrong documentation in `getLib` etc
+Date: Mon, 05 Feb 2024 15:51:22 +0000
+Message-ID: <286518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1478468436
-X-GitHub-Login: brenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286518
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> +--- a/src/util/virpci.c
-> ++++ b/src/util/virpci.c
-> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
-> +     uname(&unameInfo);
-> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
-> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
-> +-        return -1;
-> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
+- Functions do not return a `String` but a `Derivation`.
 
-Can you provide an example that I could update the PR with? I don't have enough experience with C here and this is going beyond what I have time to contribute at the moment.
+## Description of changes
+
+Correct some small documentation issues.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286518
+base-commit: 7c0a1290767428e9381541adf94bf5067fe37189

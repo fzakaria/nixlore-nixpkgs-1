@@ -1,32 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frigate: 0.12.1 -> 0.13.1
-Date: Mon, 05 Feb 2024 22:44:00 +0000
-Message-ID: <286287.rc1479017262@nixpkgs.nixlore.dev>
-In-Reply-To: <286287.patch.b6eaf6269aa8@nixpkgs.nixlore.dev>
-References: <286287@nixpkgs.nixlore.dev> <286287.patch.b6eaf6269aa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gerbolyze: init at v3.1.7, gerbonara: init at v1.2.0
+Date: Mon, 05 Feb 2024 22:45:18 +0000
+Message-ID: <286368.rc1479018278@nixpkgs.nixlore.dev>
+In-Reply-To: <286368.r1863973102@nixpkgs.nixlore.dev>
+References: <286368@nixpkgs.nixlore.dev> <286368.r1863973102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287#discussion_r1479017262
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#discussion_r1479018278
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8431,6 +8433,8 @@ self: super: with self; {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -39654,6 +39654,10 @@ with pkgs;
 >  
->    node-semver = callPackage ../development/python-modules/node-semver { };
+>    gedit = callPackage ../applications/editors/gedit { };
 >  
-> +  norfair = callPackage ../development/python-modules/norfair { };
-> +
->    noise = callPackage ../development/python-modules/noise { };
->  
->    noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
+> +  gerbolyze = callPackage ../by-name/ge/gerbolyze/package.nix {
+> +    pythonPackages = python3Packages;
 
-```suggestion
-  noise = callPackage ../development/python-modules/noise { };
-
-  noiseprotocol = callPackage ../development/python-modules/noiseprotocol { };
-
-  norfair = callPackage ../development/python-modules/norfair { };
-```
+Perhaps in gerbolyze's package.nix you could pass `pythonPackages` as a function argument that defaults to `python3Packages`? That would let you remove this entry.

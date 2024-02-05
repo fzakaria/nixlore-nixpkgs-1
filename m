@@ -1,15 +1,20 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] uptime-kuma: 1.23.7 -> 1.23.11
-Date: Mon, 05 Feb 2024 19:22:43 +0000
-Message-ID: <286547.merged.1707160963@nixpkgs.nixlore.dev>
-In-Reply-To: <286547@nixpkgs.nixlore.dev>
-References: <286547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.5 -> 3.2.8
+Date: Mon, 05 Feb 2024 19:24:48 +0000
+Message-ID: <286553.c1927878422@nixpkgs.nixlore.dev>
+In-Reply-To: <286553@nixpkgs.nixlore.dev>
+References: <286553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286547
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286553#issuecomment-1927878422
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 52826de06492a5da6b759476ff2380db5a3f1f34.
+Result of `nixpkgs-review pr 286553` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- checkov
+- checkov.dist

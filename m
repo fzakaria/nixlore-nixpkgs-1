@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gnuastro: 0.21 -> 0.22
-Date: Mon, 05 Feb 2024 05:46:34 +0000
-Message-ID: <286427.patch.5727c18299da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gnuastro: add meta.changelog
+Date: Mon, 05 Feb 2024 05:46:35 +0000
+Message-ID: <286427.patch.6d544c6ff137@nixpkgs.nixlore.dev>
 In-Reply-To: <286427@nixpkgs.nixlore.dev>
 References: <286427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286427/commits/5727c18299da7477424b3d3a5ce48eb98c41b830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286427/commits/6d544c6ff137dfa830991786d76e591c972e5f9b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/gnuastro/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/astronomy/gnuastro/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/applications/science/astronomy/gnuastro/default.nix b/pkgs/applications/science/astronomy/gnuastro/default.nix
-index a1fef6404e46..0443a21ad7ea 100644
+index 0443a21ad7ea..d1c40d3fefb3 100644
 --- a/pkgs/applications/science/astronomy/gnuastro/default.nix
 +++ b/pkgs/applications/science/astronomy/gnuastro/default.nix
-@@ -3,11 +3,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnuastro";
--  version = "0.21";
-+  version = "0.22";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnuastro/gnuastro-${version}.tar.gz";
--    sha256 = "sha256-L7qZPYQiORUXtV9+tRF4iUbXqIaqFYSYT9Rni90nU38=";
-+    sha256 = "sha256-f9fxaga95VrtliggkM2SITW+6pAjaeWvgUOJ6rnMcwg=";
-   };
- 
-   nativeBuildInputs = [ libtool ];
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "GNU astronomy utilities and library";
+     homepage = "https://www.gnu.org/software/gnuastro/";
++    changelog = "https://git.savannah.gnu.org/cgit/gnuastro.git/plain/NEWS?id=gnuastro_v${version}";
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ sikmir ];

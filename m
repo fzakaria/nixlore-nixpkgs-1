@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "999eagle" <999eagle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libpng: 1.6.40 -> 1.6.43
-Date: Mon, 05 Feb 2024 08:27:50 +0000
-Message-ID: <286253.c1926450591@nixpkgs.nixlore.dev>
-In-Reply-To: <286253@nixpkgs.nixlore.dev>
-References: <286253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Mon, 05 Feb 2024 08:31:04 +0000
+Message-ID: <286172.rc1477819283@nixpkgs.nixlore.dev>
+In-Reply-To: <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev> <286172.patch.91d9c159da33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286253#issuecomment-1926450591
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#discussion_r1477819283
+X-GitHub-Login: 999eagle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OfBorg confirmed it builds on the two linux platforms and the first libpng build was also OK on the two darwin platforms (all was not finished due to libpng triggering a stdenv rebuild on darwins).
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -195,15 +202,16 @@ in {
+>      listenerType = workerContext: types.submodule {
+
+```suggestion
+    listenerType = workerContext: types.submodule ({config, ...}: {
+```

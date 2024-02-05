@@ -1,26 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Mon, 05 Feb 2024 17:19:17 +0000
-Message-ID: <286522.rc1478606684@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.patch.ce77225e21f9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Mon, 05 Feb 2024 17:20:27 +0000
+Message-ID: <286176.rc1478608022@nixpkgs.nixlore.dev>
+In-Reply-To: <286176.rc1477288963@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev> <286176.rc1477288963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478606684
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#discussion_r1478608022
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/frameworks/kconfigwidgets/default.nix b/pkgs/kde/frameworks/kconfigwidgets/default.nix
-> @@ -0,0 +1,9 @@
-> +{
-> +  mkKdeDerivation,
-> +  qttools,
-> +}:
-> +mkKdeDerivation {
-> +  pname = "kconfigwidgets";
-> +
-> +  extraBuildInputs = [qttools];
+> diff --git a/nixos/modules/tasks/filesystems/overlayfs.nix b/nixos/modules/tasks/filesystems/overlayfs.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +          # workdir.
+> +          after = [ "sysroot.mount" ];
+> +          unitConfig = {
+> +            DefaultDependencies = false;
+> +          };
+> +          serviceConfig = {
+> +            Type = "oneshot";
+> +            ExecStart = "${pkgs.coreutils}/bin/mkdir -p -m 0755 ${toString upperdir} ${toString workdir}";
 
-Why is qttools sometimes in nativeBuildInputs and sometimes in buildInputs?
+I'd say guarding against accidental import-into-store explicitly with toString makes sense? Or am I missing a guarantee that it won't be a store path elsewhere?

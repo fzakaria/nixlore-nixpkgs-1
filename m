@@ -1,15 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyplot: 1.6.1 -> 1.6.2
-Date: Mon, 05 Feb 2024 07:07:13 +0000
-Message-ID: <284898.merged.1707116833@nixpkgs.nixlore.dev>
-In-Reply-To: <284898@nixpkgs.nixlore.dev>
-References: <284898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
+Date: Mon, 05 Feb 2024 09:00:19 +0000
+Message-ID: <284804.rc1477855919@nixpkgs.nixlore.dev>
+In-Reply-To: <284804@nixpkgs.nixlore.dev>
+References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284898
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#discussion_r1477855919
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1439dcd8acac8026436c36d6709e2f85e7150b5.
+> diff --git a/pkgs/by-name/pa/paper-plane/tdlib.nix b/pkgs/by-name/pa/paper-plane/tdlib.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +
+> +  buildInputs = [ gperf openssl readline zlib ];
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  # https://github.com/tdlib/td/issues/1974
+> +  postPatch = ''
+> +    substituteInPlace CMake/GeneratePkgConfig.cmake \
+> +      --replace 'function(generate_pkgconfig' \
+
+replace-fail is proffered 
+
+edit: sorry my terrible spelling

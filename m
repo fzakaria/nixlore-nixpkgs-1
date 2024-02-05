@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riffdiff: 2.29.1 -> 2.30.0
-Date: Mon, 05 Feb 2024 13:40:49 +0000
-Message-ID: <286351.merged.1707140449@nixpkgs.nixlore.dev>
-In-Reply-To: <286351@nixpkgs.nixlore.dev>
-References: <286351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/no-x-libs: add fastfetch
+Date: Mon, 05 Feb 2024 13:42:34 +0000
+Message-ID: <286341.rc1478274182@nixpkgs.nixlore.dev>
+In-Reply-To: <286341.rc1478263343@nixpkgs.nixlore.dev>
+References: <286341@nixpkgs.nixlore.dev> <286341.rc1478263343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286351
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286341#discussion_r1478274182
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80265fd9a216451069f17a7bb9670d47527b7acb.
+> diff --git a/pkgs/tools/misc/fastfetch/default.nix b/pkgs/tools/misc/fastfetch/default.nix
+> @@ -88,8 +111,21 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]);
+>  
+>    cmakeFlags = [
+> -    "-DCMAKE_INSTALL_SYSCONFDIR=${placeholder "out"}/etc"
+> -    "-DENABLE_SYSTEM_YYJSON=YES"
+> +    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
+> +    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
+
+The fastfetch page has a binary for Windows and it works :)

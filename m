@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cronutils: init at 1.10
-Date: Mon, 05 Feb 2024 11:19:04 +0000
-Message-ID: <279001.merged.1707131944@nixpkgs.nixlore.dev>
-In-Reply-To: <279001@nixpkgs.nixlore.dev>
-References: <279001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fitsverify: init at 4.22
+Date: Mon, 05 Feb 2024 14:27:10 +0000
+Message-ID: <278717.merged.1707143230@nixpkgs.nixlore.dev>
+In-Reply-To: <278717@nixpkgs.nixlore.dev>
+References: <278717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279001
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278717
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2859b6ff89f0083d74411b97d90721509920ef3.
+Merged into master as bc304171c0f6fa69aa2ba0caf89153e5aafe094a.

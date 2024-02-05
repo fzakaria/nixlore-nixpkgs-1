@@ -1,37 +1,27 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_gmsh_4.11.1_=E2=86=92_4.12.2?=
-Date: Mon, 05 Feb 2024 17:44:04 +0000
-Message-ID: <286536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 05 Feb 2024 17:44:31 +0000
+Message-ID: <286522.rc1478639764@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.patch.3f650b567f57@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.patch.3f650b567f57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286536
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478639764
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: gmsh
-- Latest released version: 4.12.2
-- Current version on the unstable channel: 4.11.1
-- Current version on the stable/release channel: 4.11.1
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+> @@ -0,0 +1,263 @@
+> [...]
+> +        qqc2-breeze-style
+> +        qqc2-desktop-style
+> +
+> +        # misc Plasma extras
+> +        kdeplasma-addons
+> +
+> +        pkgs.xdg-user-dirs # recommended upstream
+> +        xdg-desktop-portal-kde # FIXME: figure out how to install this properly
 
-**Notify maintainers**
-
-**This package has no maintainers.**
-
-https://gitlab.onelab.info/gmsh/gmsh/-/releases/gmsh_4_12_2
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/286536
+Isn't this supported to be installed via the xdg.portal.extraPortals option?

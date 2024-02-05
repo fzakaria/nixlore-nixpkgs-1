@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frigate: 0.12.1 -> 0.13.1
-Date: Mon, 05 Feb 2024 23:47:53 +0000
-Message-ID: <286287.c1928519919@nixpkgs.nixlore.dev>
-In-Reply-To: <286287@nixpkgs.nixlore.dev>
-References: <286287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rage: 0.9.2 -> 0.10.0
+Date: Mon, 05 Feb 2024 23:52:55 +0000
+Message-ID: <286395.merged.1707177175@nixpkgs.nixlore.dev>
+In-Reply-To: <286395@nixpkgs.nixlore.dev>
+References: <286395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287#issuecomment-1928519919
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286395
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All packages (but frigate itself) build happily on macos 12 x86_64.
+Merged into master as 7aeb86c1fab782a971d7ed2d15ff026fc2dadb42.

@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnuastro: 0.21 -> 0.22
-Date: Mon, 05 Feb 2024 15:53:53 +0000
-Message-ID: <286427.merged.1707148433@nixpkgs.nixlore.dev>
-In-Reply-To: <286427@nixpkgs.nixlore.dev>
-References: <286427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.attrsets: Correct wrong documentation in `getLib` etc
+Date: Mon, 05 Feb 2024 15:54:46 +0000
+Message-ID: <286518.c1927313929@nixpkgs.nixlore.dev>
+In-Reply-To: <286518@nixpkgs.nixlore.dev>
+References: <286518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286427
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286518#issuecomment-1927313929
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ca762663e703eb5722bfab7b83a9d53033249b9.
+I think in the examples you want to add `.drv` at the end of all derivations:
+```
+nix-repl> lib.getLib pkgs.openssl     
+«derivation /nix/store/plq8ixzschp4njfz95l0pvghx859y6qk-openssl-3.0.7.drv»
+```

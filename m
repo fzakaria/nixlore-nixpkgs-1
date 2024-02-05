@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] unifi-protect-backup: add aiolimiter
-Date: Mon, 05 Feb 2024 13:13:11 +0000
-Message-ID: <286478.merged.1707138791@nixpkgs.nixlore.dev>
-In-Reply-To: <286478@nixpkgs.nixlore.dev>
-References: <286478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcomix: 3.0.0 -> 3.1.0
+Date: Mon, 05 Feb 2024 13:13:12 +0000
+Message-ID: <286385.merged.1707138792@nixpkgs.nixlore.dev>
+In-Reply-To: <286385@nixpkgs.nixlore.dev>
+References: <286385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286478
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286385
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 0a83a23adaa7be3d59938d1d84b60ca823da7293.
+Merged into master as 5c5ae0c213a38fa686e78bac8a916db84e6e7af1.

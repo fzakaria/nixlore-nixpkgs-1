@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-mutants: 24.1.2 -> 24.2.0
-Date: Mon, 05 Feb 2024 13:53:04 +0000
-Message-ID: <286409.merged.1707141184@nixpkgs.nixlore.dev>
-In-Reply-To: <286409@nixpkgs.nixlore.dev>
-References: <286409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-23.11] mupdf: fix includedir in pkg-config file
+Date: Mon, 05 Feb 2024 13:53:05 +0000
+Message-ID: <286493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286409
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286493
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97c69c0c7f6fbbc28f6653c9917eae2fb15db1de.
+Bot-based backport to `staging-23.11`, triggered by a label in #272809.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286493
+base-commit: b9e37b6887b084c72790eaf9d65ee4766bb3f717

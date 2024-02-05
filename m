@@ -1,49 +1,65 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lua51Packages.rocks-nvim: init at 2.7.3-1
-Date: Mon, 05 Feb 2024 18:48:42 +0000
-Message-ID: <286548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lua51Packages.rocks-nvim: init at 2.7.3-1
+Date: Mon, 05 Feb 2024 18:48:43 +0000
+Message-ID: <286548.patch.0d44579e512b@nixpkgs.nixlore.dev>
+In-Reply-To: <286548@nixpkgs.nixlore.dev>
+References: <286548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548/commits/0d44579e512b31f7b5b44a5d60e5855e3fd6cff2
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I am trying to setup rocks.nvim correctly, this is a first step.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 23 +++++++++++++++++++
+ 2 files changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286548
-base-commit: 21dd4a0faaf3c3e127138f9ae22fec78befb8a37
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 8e1c5275401d..59ef2abe4c25 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -103,6 +103,7 @@ nvim-cmp,https://github.com/hrsh7th/nvim-cmp,,,,,
+ penlight,https://github.com/lunarmodules/Penlight.git,,,,,alerque
+ plenary.nvim,https://github.com/nvim-lua/plenary.nvim.git,,,,5.1,
+ rapidjson,https://github.com/xpol/lua-rapidjson.git,,,,,
++rocks.nvim,,,,,5.1,teto mrcjkb
+ rest.nvim,,,,,5.1,teto
+ rustaceanvim,,,,,,mrcjkb
+ say,https://github.com/Olivine-Labs/say.git,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 2afd4582c361..00d4e0c6b079 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2948,6 +2948,29 @@ buildLuarocksPackage {
+   };
+ }) {};
+ 
++rocks-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, fidget-nvim, fzy, lua, luaOlder, nvim-nio, toml, toml-edit }:
++buildLuarocksPackage {
++  pname = "rocks.nvim";
++  version = "2.7.3-1";
++  knownRockspec = (fetchurl {
++    url    = "mirror://luarocks/rocks.nvim-2.7.3-1.rockspec";
++    sha256 = "1nv6ym32d9vk69c6mg2i4bzn1lq0p1c039g5scf7482rx029zvnh";
++  }).outPath;
++  src = fetchzip {
++    url    = "https://github.com/nvim-neorocks/rocks.nvim/archive/v2.7.3.zip";
++    sha256 = "02s7bqskfpk2xbipryvv7ybxl3gjllmn8wa8by1sqmmb4p56836j";
++  };
++
++  disabled = (luaOlder "5.1");
++  propagatedBuildInputs = [ fidget-nvim fzy lua nvim-nio toml toml-edit ];
++
++  meta = {
++    homepage = "https://github.com/nvim-neorocks/rocks.nvim";
++    description = "Neovim plugin management inspired by Cargo.";
++    license.fullName = "GPL-3.0";
++  };
++}) {};
++
+ rest-nvim = callPackage({ buildLuarocksPackage, fetchurl, fetchzip, lua, luaOlder }:
+ buildLuarocksPackage {
+   pname = "rest.nvim";

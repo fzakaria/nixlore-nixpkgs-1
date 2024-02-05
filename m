@@ -1,43 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcachegrind: fix graphviz missing at runtime
-Date: Mon, 05 Feb 2024 18:32:31 +0000
-Message-ID: <286546.patch.67d1d801b048@nixpkgs.nixlore.dev>
-In-Reply-To: <286546@nixpkgs.nixlore.dev>
-References: <286546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Mon, 05 Feb 2024 18:33:50 +0000
+Message-ID: <286522.rc1478716817@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478585571@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478585571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286546/commits/67d1d801b048c7200942e99606eb844e46d17329
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1478716817
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kcachegrind.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/li/libappimage/package.nix b/pkgs/by-name/li/libappimage/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +      "-DUSE_SYSTEM_XZ=1"
+> +    ];
+> +
+> +    nativeBuildInputs = [
+> +      cmake
+> +      autoconf
+> +      automake
+> +      libtool
 
-diff --git a/pkgs/applications/kde/kcachegrind.nix b/pkgs/applications/kde/kcachegrind.nix
-index 61ff38f31684..3648c1893449 100644
---- a/pkgs/applications/kde/kcachegrind.nix
-+++ b/pkgs/applications/kde/kcachegrind.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
-   karchive, ki18n, kio, perl, python3, php, qttools,
--  kdbusaddons
-+  kdbusaddons, makeBinaryWrapper, graphviz
- }:
- 
- mkDerivation {
-@@ -13,6 +13,10 @@ mkDerivation {
-     license = with lib.licenses; [ gpl2 ];
-     maintainers = with lib.maintainers; [ orivej ];
-   };
--  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools makeBinaryWrapper ];
-   buildInputs = [ karchive ki18n kio perl python3 php qttools kdbusaddons ];
-+  postInstall = ''
-+    wrapProgram $out/bin/kcachegrind \
-+      --suffix PATH : "${lib.makeBinPath [ graphviz ]}"
-+  '';
- }
+It needs both for some reason.

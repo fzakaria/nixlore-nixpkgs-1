@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 3.30.7 -> 3.30.8
-Date: Mon, 05 Feb 2024 05:01:50 +0000
-Message-ID: <286417.patch.6b70e23e373a@nixpkgs.nixlore.dev>
-In-Reply-To: <286417@nixpkgs.nixlore.dev>
-References: <286417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nautilus-open-any-terminal: add to module-list.nix
+Date: Mon, 05 Feb 2024 05:04:45 +0000
+Message-ID: <286069.c1926238538@nixpkgs.nixlore.dev>
+In-Reply-To: <286069@nixpkgs.nixlore.dev>
+References: <286069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286417/commits/6b70e23e373aabc2bab9503541423b06a3fc98d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286069#issuecomment-1926238538
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index 68e427d61ab0..a900c6d69695 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "3.30.7";
-+  version = "3.30.8";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    hash = "sha256-J0nruwx2Tt2QmloDTQoUQiEjR7UD/B5kY8A5SrUob1I=";
-+    hash = "sha256-U/lzTzvvMdnid2AHJ6fK3GHVqsr1h7X330RkR4jNTuQ=";
-   };
- 
-   patches = [
+@Stunkymonkey

@@ -1,29 +1,29 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] urdfdom: 3.3.1 -> 4.0.0
-Date: Mon, 05 Feb 2024 15:32:29 +0000
-Message-ID: <282671.rc1478442236@nixpkgs.nixlore.dev>
-In-Reply-To: <282671.patch.d72fe03152f1@nixpkgs.nixlore.dev>
-References: <282671@nixpkgs.nixlore.dev> <282671.patch.d72fe03152f1@nixpkgs.nixlore.dev>
+Date: Mon, 05 Feb 2024 15:33:13 +0000
+Message-ID: <282671.rc1478443275@nixpkgs.nixlore.dev>
+In-Reply-To: <282671.patch.9b398ce9a16c@nixpkgs.nixlore.dev>
+References: <282671@nixpkgs.nixlore.dev> <282671.patch.9b398ce9a16c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282671#discussion_r1478442236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282671#discussion_r1478443275
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/urdfdom-headers/default.nix b/pkgs/development/libraries/urdfdom-headers/default.nix
-> @@ -2,20 +2,20 @@
+> diff --git a/pkgs/development/libraries/urdfdom/default.nix b/pkgs/development/libraries/urdfdom/default.nix
+> @@ -1,27 +1,28 @@
 > [...]
 >    };
 >  
 >    patches = [
->      # Fix CMake relative install dir assumptions (https://github.com/ros/urdfdom_headers/pull/66)
+>      # Fix CMake relative install dir assumptions (https://github.com/ros/urdfdom/pull/142)
 >      (fetchpatch {
-> -      url = "https://github.com/ros/urdfdom_headers/commit/c9c993147bbf18d5ec83bae684c5780281e529b4.patch";
-> -      hash = "sha256-BnYPdcetYSim2O1R38N0d1tY0Id++AgKNic8+dlM6Vg=";
-> +      url = "https://github.com/ros/urdfdom_headers/commit/6e0cea148c3a7123f8367cd48d5709a4490c32f1.patch";
+> -      url = "https://github.com/ros/urdfdom/commit/cbe6884d267779463bb444be851f6404e692cc0a.patch";
+> -      hash = "sha256-1gTRKIGqiSRion76bGecSfFJSBskYUJguUIa6ePIiX4=";
+> +      url = "https://github.com/ros/urdfdom/commit/61a7e35cd5abece97259e76aed8504052b2f5b53.patch";
 
 ```suggestion
-      url = "https://github.com/ros/urdfdom_headers/pull/66/commits/6e0cea148c3a7123f8367cd48d5709a4490c32f1.patch";
+      url = "https://github.com/ros/urdfdom/pull/142/commits/61a7e35cd5abece97259e76aed8504052b2f5b53.patch";
 ```

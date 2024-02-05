@@ -1,15 +1,37 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lua51Packages.rocks-nvim: init at 2.7.3-1
-Date: Mon, 05 Feb 2024 19:55:31 +0000
-Message-ID: <286548.merged.1707162931@nixpkgs.nixlore.dev>
-In-Reply-To: <286548@nixpkgs.nixlore.dev>
-References: <286548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] skytemple: update dependencies to fix build
+Date: Mon, 05 Feb 2024 19:56:45 +0000
+Message-ID: <286131.c1927993238@nixpkgs.nixlore.dev>
+In-Reply-To: <286131@nixpkgs.nixlore.dev>
+References: <286131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286548
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286131#issuecomment-1927993238
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5c9d67586fb496e4e5531761fbfa62592c1f740.
+Result of `nixpkgs-review pr 286131` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages marked as broken and skipped:
+
+- python311Packages.skytemple-dtef
+- python311Packages.skytemple-dtef.dist
+- python311Packages.skytemple-files
+- python311Packages.skytemple-files.dist
+- python311Packages.skytemple-ssb-debugger
+- python311Packages.skytemple-ssb-debugger.dist
+- skytemple
+- skytemple.dist
+
+  8 packages failed to build:
+
+- python311Packages.explorerscript
+- python311Packages.explorerscript.dist
+- python311Packages.skytemple-rust
+- python311Packages.skytemple-rust.dist
+- python312Packages.explorerscript
+- python312Packages.explorerscript.dist
+- python312Packages.skytemple-rust
+- python312Packages.skytemple-rust.dist

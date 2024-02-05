@@ -1,15 +1,20 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyprland: 1.7.1 -> 1.8.7
-Date: Mon, 05 Feb 2024 18:56:55 +0000
-Message-ID: <286507.c1927828331@nixpkgs.nixlore.dev>
-In-Reply-To: <286507@nixpkgs.nixlore.dev>
-References: <286507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] jackett: 0.21.1234 -> 0.21.1468
+Date: Mon, 05 Feb 2024 18:58:04 +0000
+Message-ID: <286550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286507#issuecomment-1927828331
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286550
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.8.7 was released in the meantime. Updated the PR.
+Bot-based backport to `release-23.11`, triggered by a label in #273699.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286550
+base-commit: fc819befe88a0b7737900164cdf8dff3298eb87a

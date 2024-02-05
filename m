@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxPackages.nvidiaPackages: add common patch for new kernel releases
-Date: Mon, 05 Feb 2024 20:12:29 +0000
-Message-ID: <286058.c1928017435@nixpkgs.nixlore.dev>
-In-Reply-To: <286058@nixpkgs.nixlore.dev>
-References: <286058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server_8_0: 8.0.34 -> 8.0.35
+Date: Mon, 05 Feb 2024 20:13:34 +0000
+Message-ID: <286534.r1863737550@nixpkgs.nixlore.dev>
+In-Reply-To: <286534@nixpkgs.nixlore.dev>
+References: <286534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286058#issuecomment-1928017435
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286534#pullrequestreview-1863737550
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/cant-update-nvidia-driver-on-stable-branch/39246/23
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

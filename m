@@ -1,19 +1,30 @@
-From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
+From: "tannerlegvold" <tannerlegvold@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] starsector: 0.96a-RC10 -> 0.97a-RC8
-Date: Mon, 05 Feb 2024 23:28:42 +0000
-Message-ID: <286586.c1928489886@nixpkgs.nixlore.dev>
-In-Reply-To: <286586@nixpkgs.nixlore.dev>
-References: <286586@nixpkgs.nixlore.dev>
+Subject: Package request: nautilus-copy-path
+Date: Mon, 05 Feb 2024 23:34:07 +0000
+Message-ID: <286589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286586#issuecomment-1928489886
-X-GitHub-Login: rafaelrc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286589
+X-GitHub-Login: tannerlegvold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I honestly don't remember the specifics, but those flags were more like a recommendation that I was using at the time, so it should be fine
-> 
-> The important bit is disabling bytecode verification :)
+A Nautilus extension that adds context menu entries for copying the filename and copying the absolute filename as a Unix path or as a URL
 
-Ok, thanks for the quick answer! It might be worthed reviewing the remaining flags, to check if they are still relevant and if there are newer recommendations.
+**Metadata**
+
+* homepage URL: https://github.com/chr314/nautilus-copy-path
+* source URL: https://github.com/chr314/nautilus-copy-path
+* license: mit
+* platforms: gnome
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286589

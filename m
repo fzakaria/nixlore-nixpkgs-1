@@ -1,20 +1,22 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia_x11_latest
-Date: Mon, 05 Feb 2024 08:58:10 +0000
-Message-ID: <286313.c1926499746@nixpkgs.nixlore.dev>
-In-Reply-To: <286313@nixpkgs.nixlore.dev>
-References: <286313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.hstspreload: 2024.1.5 -> 2024.2.1
+Date: Mon, 05 Feb 2024 09:00:36 +0000
+Message-ID: <286456.c1926503695@nixpkgs.nixlore.dev>
+In-Reply-To: <286456@nixpkgs.nixlore.dev>
+References: <286456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286313#issuecomment-1926499746
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286456#issuecomment-1926503695
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can use a local instance of nixpkgs and manually cherry pick commits in #286058,
-or *temporally* use my fork of nixpkgs/nixos-unstable as remote for now if you are lazy.
+Result of `nixpkgs-review pr 286456` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/Guanran928/nixpkgs/commits/nixos-unstable/
+  4 packages built:
 
-(Maybe you can also add the patch in your NixOS configuration, but idk how to do it)
+- python311Packages.hstspreload
+- python311Packages.hstspreload.dist
+- python312Packages.hstspreload
+- python312Packages.hstspreload.dist

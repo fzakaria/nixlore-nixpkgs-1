@@ -1,12 +1,12 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libremidi: 3.0 -> 4.2.4
-Date: Mon, 05 Feb 2024 22:25:12 +0000
-Message-ID: <286542.r1863939066@nixpkgs.nixlore.dev>
-In-Reply-To: <286542@nixpkgs.nixlore.dev>
-References: <286542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 5.4.4 -> 5.5.1
+Date: Mon, 05 Feb 2024 22:26:03 +0000
+Message-ID: <286541.r1863941287@nixpkgs.nixlore.dev>
+In-Reply-To: <286541@nixpkgs.nixlore.dev>
+References: <286541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286542#pullrequestreview-1863939066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286541#pullrequestreview-1863941287
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

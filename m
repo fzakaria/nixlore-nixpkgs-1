@@ -1,43 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.nats-py: 2.6.0 -> 2.7.0
-Date: Tue, 06 Feb 2024 09:14:33 +0000
-Message-ID: <286708.patch.c8007548d1d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.nats-py: refactor
+Date: Tue, 06 Feb 2024 09:14:34 +0000
+Message-ID: <286708.patch.5ae1c67cd175@nixpkgs.nixlore.dev>
 In-Reply-To: <286708@nixpkgs.nixlore.dev>
 References: <286708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286708/commits/c8007548d1d43a2ad764629184ca50f138dabac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286708/commits/5ae1c67cd17553f4faab1eb109e374c173a62051
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nats-io/nats.py/compare/refs/tags/v2.6.0...v2.7.0
-
-Changelog: https://github.com/nats-io/nats.py/releases/tag/v2.7.0
 ---
- pkgs/development/python-modules/nats-py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/nats-py/default.nix        | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 5028ab345f03..6869bb18d67c 100644
+index 6869bb18d67c..3c384b8c5784 100644
 --- a/pkgs/development/python-modules/nats-py/default.nix
 +++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -13,7 +13,7 @@
- 
+@@ -5,6 +5,7 @@
+ , ed25519
+ , fetchFromGitHub
+ , nats-server
++, nkeys
+ , pytestCheckHook
+ , pythonOlder
+ , setuptools
+@@ -14,7 +15,7 @@
  buildPythonPackage rec {
    pname = "nats-py";
--  version = "2.6.0";
-+  version = "2.7.0";
-   format = "pyproject";
+   version = "2.7.0";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "nats-io";
-     repo = "nats.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gpQXCihKvuXzCt1WNOd5W7RxxfVAvpaVP6OuHUiAQkw=";
-+    hash = "sha256-spKz0rKTI8hWdO6r8VLtP3G8tS9ANsjYRbinXOARCOQ=";
+ 
+@@ -25,20 +26,26 @@ buildPythonPackage rec {
+     hash = "sha256-spKz0rKTI8hWdO6r8VLtP3G8tS9ANsjYRbinXOARCOQ=";
    };
  
-   postPatch = ''
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace '"--cov=nats", "--cov-report=html"' ""
+-  '';
+-
+   nativeBuildInputs = [
+     setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+-    aiohttp
+     ed25519
+   ];
+ 
++  passthru.optional-dependencies = {
++    aiohttp = [
++      aiohttp
++    ];
++    nkeys = [
++      nkeys
++    ];
++    # fast_parse = [
++    #   fast-mail-parser
++    # ];
++  };
++
+   nativeCheckInputs = [
+     nats-server
+     pytestCheckHook

@@ -1,29 +1,27 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
-Date: Tue, 06 Feb 2024 08:06:24 +0000
-Message-ID: <279716.c1928974757@nixpkgs.nixlore.dev>
-In-Reply-To: <279716@nixpkgs.nixlore.dev>
-References: <279716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Tue, 06 Feb 2024 17:00:43 +0000
+Message-ID: <279789.rc1480253385@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#issuecomment-1928974757
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1480253385
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems i should have looked harder before i started on this, see https://github.com/NixOS/nixpkgs/compare/master...nu-nu-ko:nixpkgs:init-nixos-qbittorrent
-differences between our work now are
-1. qBittorrent.conf options thanks to `gendeepINI` ( thanks [eclairevoyant](https://github.com/eclairevoyant) )
-2. I'm missing `openFirewall` ( i want to include in config values here )
-3. I'm missing a type for the configs options.
-4. I'm missing any tests and docs additions.
-5. I apply much more service hardening. ( the rw paths will obviously need to become as set in the service options / the defaults. ) for a exposure level of 1.1
+> diff --git a/nixos/doc/manual/configuration/linux-kernel.chapter.md b/nixos/doc/manual/configuration/linux-kernel.chapter.md
+> @@ -136,3 +136,85 @@ the latest kernel version that ZFS is compatible with may decrease over time.
+>  An example: the latest version ZFS is compatible with is 5.19 which is a non-longterm version. When 5.19
+>  is out of maintenance, the latest supported kernel version is 5.15 because it's longterm and the versions
+>  5.16, 5.17 and 5.18 are already out of maintenance because they're non-longterm.
+> +
+> +## Using custom EDID files {#sec-linux-config-edid-files}
+> +
+> +This section describes how to use a custom-tailored EDID file for your monitor.
+> +It is helpful in cases when either monitor-side controller or graphic driver .
 
-I'll draft my own PR if I can get `openFirewall`  and rw paths setting done in an acceptable way myself.
-open to however you may want to work with this or not, would love to have the config options available with nix instead of expecting the user to write a file out themselves etc.
-
-as reference for how my module can be used right now i have a working use case in my systems repo [here](https://github.com/nu-nu-ko/crystal/blob/main/mods/services/qbit.nix)
-
-would also appreciate your insight as another current qbit user / someone who wants a service module for it.
-as well as testing on `aarch-64`
+when either what?
+The sentence is incomplete.

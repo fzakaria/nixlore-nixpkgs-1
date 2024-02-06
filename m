@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zigbee2mqtt: 1.35.1 -> 1.35.2
-Date: Tue, 06 Feb 2024 22:51:28 +0000
-Message-ID: <285931.c1930903095@nixpkgs.nixlore.dev>
-In-Reply-To: <285931@nixpkgs.nixlore.dev>
-References: <285931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireless-regdb: 2023.09.01 -> 2024.01.23
+Date: Tue, 06 Feb 2024 22:57:08 +0000
+Message-ID: <286012.c1930909002@nixpkgs.nixlore.dev>
+In-Reply-To: <286012@nixpkgs.nixlore.dev>
+References: <286012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285931#issuecomment-1930903095
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286012#issuecomment-1930909002
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/Koenkk/zigbee2mqtt/pull/20482
+Upstream responded that `crda` is not needed for kernels 4.16 and above (`nixpkgs` does not ship so old kernels).
+
+Proposed a `crda` removal and `wireless-regdb` update as:
+- https://github.com/NixOS/nixpkgs/pull/286832

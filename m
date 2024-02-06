@@ -1,18 +1,15 @@
-From: "CertainLach" <CertainLach@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.openai-triton: remove ptxas --version call when built without cuda support
-Date: Tue, 06 Feb 2024 19:09:07 +0000
-Message-ID: <286763.rc1480417792@nixpkgs.nixlore.dev>
-In-Reply-To: <286763.rc1480178321@nixpkgs.nixlore.dev>
-References: <286763@nixpkgs.nixlore.dev> <286763.rc1480178321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eigenmath: unstable-2024-01-23 -> unstable-2024-02-04
+Date: Tue, 06 Feb 2024 19:10:36 +0000
+Message-ID: <286787.merged.1707246636@nixpkgs.nixlore.dev>
+In-Reply-To: <286787@nixpkgs.nixlore.dev>
+References: <286787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286763#discussion_r1480417792
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286787
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openai-triton/0001-ptxas-disable-version-key-for-non-cuda-targets.patch b/pkgs/development/python-modules/openai-triton/0001-ptxas-disable-version-key-for-non-cuda-targets.patch
-
-Huh, so I also need to add setuptools to propagatedBuildInputs.
-setuptools error doesn't occur to me due to being used in much more complex package graph (vllm)
+Merged into master as e1b96fe7ab0eb5568b38dac8d8f21cb001a65621.

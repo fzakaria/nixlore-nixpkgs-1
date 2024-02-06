@@ -1,15 +1,22 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensuperclone: init at 2.4.1
-Date: Tue, 06 Feb 2024 17:22:47 +0000
-Message-ID: <279900.c1930413860@nixpkgs.nixlore.dev>
-In-Reply-To: <279900@nixpkgs.nixlore.dev>
-References: <279900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Tue, 06 Feb 2024 17:31:47 +0000
+Message-ID: <279789.rc1480309918@nixpkgs.nixlore.dev>
+In-Reply-To: <279789@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279900#issuecomment-1930413860
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1480309918
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like it only supports `x86_64-linux`, so I only set that.
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -323,3 +323,5 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  - QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
+>    The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
+>  
+> +- New module `hardware.display` streamlines working with custom display configurations allowing workarounds for misbehaving monitors
+
+Please see the comment under the next headline

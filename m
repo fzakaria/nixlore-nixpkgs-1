@@ -1,24 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite-cli: add fish completion
-Date: Mon, 05 Feb 2024 21:47:10 +0000
-Message-ID: <285364.r1863867823@nixpkgs.nixlore.dev>
-In-Reply-To: <285364@nixpkgs.nixlore.dev>
-References: <285364@nixpkgs.nixlore.dev>
+Subject: Re: buildGoModule: checkPhase is very slow
+Date: Tue, 06 Feb 2024 00:48:24 +0000
+Message-ID: <285362.c1928576190@nixpkgs.nixlore.dev>
+In-Reply-To: <285362@nixpkgs.nixlore.dev>
+References: <285362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285364#pullrequestreview-1863867823
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285362#issuecomment-1928576190
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> > `go build` and `go test` do accept multiple dirs so we could technically just do `buildGoDir test $(getGoDirs test)` assuming we've modified buildGoDir to accept multiple directories and pass them as arguments to `go $cmd`
+> 
+> Could we not make the argument list too big for large projects this way?
 
-The content of `$out/share/fish/vendor_completions.d/gt.fish` is
-```
-UNCAUGHT EXCEPTION: spawn git ENOENT
-UNCAUGHT EXCEPTION: Error: spawn git ENOENT
-    at ChildProcess._handle.onexit (node:internal/child_process:286:19)
-    at onErrorNT (node:internal/child_process:484:16)
-    at process.processTicksAndRejections (node:internal/process/task_queues:82:21)
-```
+That's possible but I wonder how probable that is. @katexochen if you get a chance, can you try your PR to build Kubernetes or some other large project?

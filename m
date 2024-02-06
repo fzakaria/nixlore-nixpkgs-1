@@ -1,18 +1,16 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python311Packages.aioelectricitymaps: 0.3.0 -> 0.4.0
-Date: Tue, 06 Feb 2024 16:47:05 +0000
-Message-ID: <286770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.ring-doorbell: 0.8.6 -> 0.8.7
+Date: Tue, 06 Feb 2024 16:47:14 +0000
+Message-ID: <286771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286771
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jpbede/aioelectricitymaps/compare/refs/tags/v0.3.0...v0.4.0
-
-Changelog: https://github.com/jpbede/aioelectricitymaps/releases/tag/v0.4.0
+Changelog: https://github.com/tchellomello/python-ring-doorbell/releases/tag/0.8.7
 
 ## Description of changes
 
@@ -47,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/286770
-base-commit: cc408bdb68d0195b6f3c88ff4e72d51fec88f54f
+GitHub: https://github.com/NixOS/nixpkgs/pull/286771
+base-commit: 7277751bc0ab45fc637e8c88db4ddf924ac8b731

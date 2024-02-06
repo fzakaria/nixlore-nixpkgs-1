@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marcofeltmann" <marcofeltmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: unstable-2024-02-02 -> unstable-2024-02-08
-Date: Tue, 06 Feb 2024 21:57:18 +0000
-Message-ID: <286820.patch.873df4468f3e@nixpkgs.nixlore.dev>
-In-Reply-To: <286820@nixpkgs.nixlore.dev>
-References: <286820@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tinygo
+Date: Tue, 06 Feb 2024 21:59:29 +0000
+Message-ID: <286566.c1930822840@nixpkgs.nixlore.dev>
+In-Reply-To: <286566@nixpkgs.nixlore.dev>
+References: <286566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286820/commits/873df4468f3e39409bfc8426b6c4f50e598d7ddd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286566#issuecomment-1930822840
+X-GitHub-Login: marcofeltmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thank you for your enlightening insights.
+I managed to achieve the same behavior via `nix-build -A tinygo` inside this repo and it feels like an issue in the Makefile.
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index 0ba3bfa6a4b5..4726ee47421a 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "unstable-2024-02-02";
-+  version = "unstable-2024-02-08";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "84b14adc21fcd12b9772f69f9dcf702133fa6551";
--    hash = "sha256-xFMkYjSZajQSflsTF1BtARUZWbnAvBRfN4gK3RAgeIU=";
-+    rev = "6e8ab15760db19614122bd54c8bb39217fbcb318";
-+    hash = "sha256-bJFqAcEdjMyHSk0iji4jc0Vw45zEAmCqDWjAOIZfXWs=";
-   };
- 
-   nativeBuildInputs = [
+I'll fork and fiddle on the TinyGo for this one, so it should be self-curing as far as nixpkgs is concerned.

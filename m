@@ -1,50 +1,21 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qsreplace: use buildGoModule
-Date: Tue, 06 Feb 2024 15:09:20 +0000
-Message-ID: <286755.patch.5a3c3d30d990@nixpkgs.nixlore.dev>
-In-Reply-To: <286755@nixpkgs.nixlore.dev>
-References: <286755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: implement a way to override a property based on its previous value
+Date: Tue, 06 Feb 2024 15:13:36 +0000
+Message-ID: <286578.c1930011431@nixpkgs.nixlore.dev>
+In-Reply-To: <286578@nixpkgs.nixlore.dev>
+References: <286578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286755/commits/5a3c3d30d990bccc09c35323f607c1a22270ad3c
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286578#issuecomment-1930011431
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qs/qsreplace/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+I'm not sure that we should have this. Encoding logic into priority numbers is ultimately just not an easy to understand concept, and it is not declarative. I've closed my own PR for this reason.
 
-diff --git a/pkgs/by-name/qs/qsreplace/package.nix b/pkgs/by-name/qs/qsreplace/package.nix
-index a12c27e26ec5..6949374e212f 100644
---- a/pkgs/by-name/qs/qsreplace/package.nix
-+++ b/pkgs/by-name/qs/qsreplace/package.nix
-@@ -1,14 +1,12 @@
- { lib
- , fetchFromGitHub
--, buildGoPackage
-+, buildGoModule
- }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "qsreplace";
-   version = "0.0.3";
- 
--  goPackagePath = "github.com/tomnomnom/qsreplace";
--
-   src = fetchFromGitHub {
-     owner = "tomnomnom";
-     repo = "qsreplace";
-@@ -16,6 +14,10 @@ buildGoPackage rec {
-     hash = "sha256-j9bqO2gp4RUxZHGBCIxI5nA3nD1dG4nCpJ1i4TM/fbo=";
-   };
- 
-+  vendorHash = null;
-+
-+  ldflags = [ "-s" "-w" ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/tomnomnom/qsreplace";
-     description = "Accept URLs on stdin, replace all query string values with a user-supplied value";
+> neither of those previously suggested approaches work with priorities. Instead, the one @roberth suggested transforms a default value
+
+Did you try it? I'm pretty sure it uses the next priority in line; not just `mkDefault` priority or something like that. I might have used "default" as a shortcut in an explanation.
+
+Not to give you false hope, but in general I would recommend to split out refactorings from the actual change, into separate commits, because there's a lot going on in the diff that's not essential.

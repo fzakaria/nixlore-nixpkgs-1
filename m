@@ -1,37 +1,27 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make gnome-keyring PAM module components configurable
-Date: Tue, 06 Feb 2024 15:45:34 +0000
-Message-ID: <284173.rc1480063007@nixpkgs.nixlore.dev>
-In-Reply-To: <284173.patch.3e995f1e233e@nixpkgs.nixlore.dev>
-References: <284173@nixpkgs.nixlore.dev> <284173.patch.3e995f1e233e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
+Date: Tue, 06 Feb 2024 16:02:43 +0000
+Message-ID: <284085.rc1480097490@nixpkgs.nixlore.dev>
+In-Reply-To: <284085.patch.ea8378fb8e5c@nixpkgs.nixlore.dev>
+References: <284085@nixpkgs.nixlore.dev> <284085.patch.ea8378fb8e5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173#discussion_r1480063007
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#discussion_r1480097490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/gnome-keyring/default.nix b/pkgs/desktops/gnome/core/gnome-keyring/default.nix
-> @@ -33,6 +33,13 @@ stdenv.mkDerivation rec {
->      sha256 = "x/TQQMx2prf+Z+CO+RBpEcPIDUD8iMv8jiaEpMlG4+Y=";
->    };
->  
-> +  patches = [
-> +    # Make the components started via PAM module configurable
-> +    # https://gitlab.gnome.org/GNOME/gnome-keyring/-/merge_requests/40
-> +    ./pam-components-config.patch
-> +    ./fix-warnings.patch
+> diff --git a/pkgs/by-name/th/thorium-browser/package.nix b/pkgs/by-name/th/thorium-browser/package.nix
+> @@ -0,0 +1,173 @@
+> [...]
+> +    substituteInPlace $out/share/applications/thorium-browser.desktop \
+> +      --replace /usr/bin $out/bin \
+> +      --replace StartupWMClass=thorium StartupWMClass=thorium-browser \
+> +      --replace Icon=thorium-browser Icon=$out/opt/chromium.org/thorium/product_logo_256.png
+> +    addAutoPatchelfSearchPath $out/chromium.org/thorium
+> +    addAutoPatchelfSearchPath $out/chromium.org/thorium/lib
+> +    substituteInPlace $out/opt/chromium.org/thorium/thorium-browser \
+> +      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${lib.makeLibraryPath buildInputs}:$out/chromium.org/thorium:$out/chromium.org/thorium/lib"
 
-```suggestion
-    (fetchpatch2 {
-      name = "pam-components-config.patch";
-      url = "https://gitlab.gnome.org/GNOME/gnome-keyring/-/commit/821edabbcc783a8e9c26743279b4e0b4ce332128.patch";
-      hash = "sha256-UNjDGHtFFDdnGLhxAGe9A5keTSEd7XIBaVNjwUHpNb0=";
-    })
-    (fetchpatch2 {
-      name = "fix-warnings.patch";
-      url = "https://gitlab.gnome.org/GNOME/gnome-keyring/-/commit/2bdd3748867d009702285d9876954e32923d155a.patch";
-      hash = "sha256-ZvSHbe9Zbvh3fdMDElfFxKwspOz/etsQpL6caKsbSgA=";
-    })
-```
+Do we really need to set LD_LIBRARY_PATH to everything? Isn't autopatchelfHook taking care of this?

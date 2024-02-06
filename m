@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "zeuner" <zeuner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] overseerr: init at 1.33.2
-Date: Tue, 06 Feb 2024 06:37:13 +0000
-Message-ID: <278526.r1864373986@nixpkgs.nixlore.dev>
-In-Reply-To: <278526@nixpkgs.nixlore.dev>
-References: <278526@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libpng
+Date: Tue, 06 Feb 2024 09:56:41 +0000
+Message-ID: <278130.c1929156887@nixpkgs.nixlore.dev>
+In-Reply-To: <278130@nixpkgs.nixlore.dev>
+References: <278130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278526#pullrequestreview-1864373986
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278130#issuecomment-1929156887
+X-GitHub-Login: zeuner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> SIGPIPE would probably mean that the `tar` part exited.
+
+Presuming that `tar` knows when everything is ok, it should then suffice to disregard the error code from the `xz` invocation (https://github.com/zeuner/nixpkgs/blob/xz-unpack-issue-workaround/pkgs/development/libraries/libpng/setup-xz-workaround.sh#L1051).

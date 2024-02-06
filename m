@@ -1,22 +1,15 @@
-From: "Sixstring982" <Sixstring982@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.capnp: init at 3.6.0
-Date: Tue, 06 Feb 2024 22:10:19 +0000
-Message-ID: <285652.rc1480599991@nixpkgs.nixlore.dev>
-In-Reply-To: <285652.rc1480518411@nixpkgs.nixlore.dev>
-References: <285652@nixpkgs.nixlore.dev> <285652.rc1480518411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zigbee2mqtt: 1.35.1 -> 1.35.2
+Date: Tue, 06 Feb 2024 22:51:28 +0000
+Message-ID: <285931.c1930903095@nixpkgs.nixlore.dev>
+In-Reply-To: <285931@nixpkgs.nixlore.dev>
+References: <285931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652#discussion_r1480599991
-X-GitHub-Login: Sixstring982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285931#issuecomment-1930903095
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/capnp/default.nix b/pkgs/development/ocaml-modules/capnp/default.nix
-> @@ -0,0 +1,56 @@
-> +{ lib
-> +, buildDunePackage
-> +, fetchFromGitHub
-> +, base_quickcheck
-
-Sounds good -- done!
+See https://github.com/Koenkk/zigbee2mqtt/pull/20482

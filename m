@@ -1,50 +1,44 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Florian Nagel" <florian.nagel@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tectonic: wrap with a correct --web-bundle
-Date: Tue, 06 Feb 2024 03:26:45 +0000
-Message-ID: <286615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tectonic: 0.14.1 -> 0.15.0
+Date: Tue, 06 Feb 2024 03:26:46 +0000
+Message-ID: <286615.patch.712b8275ae20@nixpkgs.nixlore.dev>
+In-Reply-To: <286615@nixpkgs.nixlore.dev>
+References: <286615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286615/commits/712b8275ae20304de67980f3b52ac0afc9855dde
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on:  #286505
-First proposed in: https://github.com/tectonic-typesetting/tectonic/pull/1132#issuecomment-1864392520
-
-Wraps tectonic with a locked web bundle to ensure reproducibility & compatibility with biber.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Release notes: https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.15.0
 ---
+ pkgs/tools/typesetting/tectonic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286615
-base-commit: 269028fe51e7832507cd33afa1891bccbf32be48
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index 6b98a5db6343..016ed39978e0 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -21,17 +21,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tectonic";
+-  version = "0.14.1";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tectonic-typesetting";
+     repo = "tectonic";
+     rev = "tectonic@${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-Cd8YzjU5mCA5DmgLBjg8eVRc87chVVIXinJuf8cNw3o=";
++    sha256 = "sha256-xZHYiaQ8ASUwu0ieHIXcjRaH06SQoB6OR1y7Ok+FjAs=";
+   };
+ 
+-  cargoHash = "sha256-1WjZbmZFPB1+QYpjqq5Y+fDkMZNmWJYIxmMFWg7Tiac=";
++  cargoHash = "sha256-niMgb4zsTWHw5yaa4kJOZzpOzO5gMG4k3cTHwSV+wmY=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

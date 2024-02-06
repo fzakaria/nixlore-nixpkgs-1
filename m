@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [staging] libmicrohttpd: 0.9.74 -> 0.9.77, several unpinnings
-Date: Tue, 06 Feb 2024 17:10:47 +0000
-Message-ID: <278920.r1865896198@nixpkgs.nixlore.dev>
-In-Reply-To: <278920@nixpkgs.nixlore.dev>
-References: <278920@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvmPackages_git.lldb
+Date: Tue, 06 Feb 2024 20:37:10 +0000
+Message-ID: <278667.closed.1707251830@nixpkgs.nixlore.dev>
+In-Reply-To: <278667@nixpkgs.nixlore.dev>
+References: <278667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278920#pullrequestreview-1865896198
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278667
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Closed.

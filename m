@@ -1,56 +1,157 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] luajit: adjust defaults LUA_(C)PATH
-Date: Tue, 06 Feb 2024 22:14:47 +0000
-Message-ID: <286822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] lua: smarter/more correct patching
+Date: Tue, 06 Feb 2024 22:14:48 +0000
+Message-ID: <286822.patch.640cdcb814ce@nixpkgs.nixlore.dev>
+In-Reply-To: <286822@nixpkgs.nixlore.dev>
+References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822/commits/640cdcb814ce7476d002a306816ed9d88baaf4f3
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running in an ubuntu, I get:
-```
-root@a5319686430d:/# luajit -e "print(package.path)" ./?.lua;/usr/share/luajit-2.1.0-beta3/?.lua;/usr/local/share/lua/5.1/?.lua;/usr/local/share/lua/5.1/?/init.lua;/usr/share/lua/5.1/?.lua;/usr/share/lua/5.1/?/init.lua 
-root@a5319686430d:/# luajit -e "print(package.cpath)" ./?.so;/usr/local/lib/lua/5.1/?.so;/usr/lib/x86_64-linux-gnu/lua/5.1/?.so;/usr/local/lib/lua/5.1/loadall.so
-```
-so I've adjusted the paths accordingly
+In order to have the 'reset' LUA_PATH (aka `;;`) work, and for purity
+reasons(removing /usr paths) we(I) decided to patch the lua interpreters default LUA_PATH.
+Turns out the interpreters have different defaults and the patch was too
+coarse.
+There is smarter patching that can be done via LUA_ROOT.
 
-TODO target staging
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also luajit doesn't need patching at all since LUA_ROOT is set via the
+build system.
 ---
+ .../interpreters/lua-5/hooks/default.nix      |  1 -
+ .../interpreters/lua-5/interpreter.nix        | 25 ++++++++-----------
+ .../interpreters/luajit/default.nix           | 16 +++---------
+ 3 files changed, 14 insertions(+), 28 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286822
-base-commit: b00700a4e41499fe4141d83c2a43ad6b1b91162c
+diff --git a/pkgs/development/interpreters/lua-5/hooks/default.nix b/pkgs/development/interpreters/lua-5/hooks/default.nix
+index 6c303f770dec..ca9c15e8a3b1 100644
+--- a/pkgs/development/interpreters/lua-5/hooks/default.nix
++++ b/pkgs/development/interpreters/lua-5/hooks/default.nix
+@@ -8,7 +8,6 @@
+ 
+ let
+   callPackage = lua.pkgs.callPackage;
+-  luaInterpreter = lua.interpreter;
+ in {
+ 
+   lua-setup-hook = LuaPathSearchPaths: LuaCPathSearchPaths:
+diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+index 4091fdd49e0e..2856951d9fbd 100644
+--- a/pkgs/development/interpreters/lua-5/interpreter.nix
++++ b/pkgs/development/interpreters/lua-5/interpreter.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation (finalAttrs:
+   let
+     luaPackages = self.pkgs;
+ 
+-    luaversion = lib.versions.majorMinor version;
++    luaversion = lib.versions.majorMinor finalAttrs.version;
+ 
+     plat = if (stdenv.isLinux && lib.versionOlder self.luaversion "5.4") then "linux"
+           else if (stdenv.isLinux && lib.versionAtLeast self.luaversion "5.4") then "linux-readline"
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (finalAttrs:
+   outputs = [ "out" "doc" ];
+ 
+   src = fetchurl {
+-    url = "https://www.lua.org/ftp/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    url = "https://www.lua.org/ftp/lua-${finalAttrs.version}.tar.gz";
+     sha256 = hash;
+   };
+ 
+@@ -60,16 +60,11 @@ stdenv.mkDerivation (finalAttrs:
+ 
+   inherit patches;
+ 
+-  # we can't pass flags to the lua makefile because for portability, everything is hardcoded
+   postPatch = ''
+-    {
+-      echo -e '
+-        #undef  LUA_PATH_DEFAULT
+-        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
+-        #undef  LUA_CPATH_DEFAULT
+-        #define LUA_CPATH_DEFAULT "./lib/lua/${luaversion}/?.so;./?.so;./lib/lua/${luaversion}/loadall.so"
+-      '
+-    } >> src/luaconf.h
++      sed -i "s@#define LUA_ROOT[[:space:]]*\"/usr/local/\"@#define LUA_ROOT  \"$out/\"@g" src/luaconf.h
++
++      # abort if patching didn't work
++      grep $out src/luaconf.h
+   '' + lib.optionalString (!stdenv.isDarwin && !staticOnly) ''
+     # Add a target for a shared library to the Makefile.
+     sed -e '1s/^/LUA_SO = liblua.so/' \
+@@ -102,8 +97,8 @@ stdenv.mkDerivation (finalAttrs:
+     makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
+ 
+     installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
+-      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib"
+-                else ("liblua.a" + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${version}" )}" )
++      TO_LIB="${if stdenv.isDarwin then "liblua.${finalAttrs.version}.dylib"
++                else ("liblua.a" + lib.optionalString (!staticOnly) " liblua.so liblua.so.${luaversion} liblua.so.${finalAttrs.version}" )}" )
+ 
+     runHook postConfigure
+   '';
+@@ -128,7 +123,7 @@ stdenv.mkDerivation (finalAttrs:
+ 
+     Name: Lua
+     Description: An Extensible Extension Language
+-    Version: ${version}
++    Version: ${finalAttrs.version}
+     Requires:
+     Libs: -L$out/lib -llua
+     Cflags: -I$out/include
+@@ -138,7 +133,7 @@ stdenv.mkDerivation (finalAttrs:
+     ln -s "$out/lib/pkgconfig/lua.pc" "$out/lib/pkgconfig/lua${lib.replaceStrings [ "." ] [ "" ] luaversion}.pc"
+ 
+     # Make documentation outputs of different versions co-installable.
+-    mv $out/share/doc/lua $out/share/doc/lua-${version}
++    mv $out/share/doc/lua $out/share/doc/lua-${finalAttrs.version}
+   '';
+ 
+   # copied from python
+diff --git a/pkgs/development/interpreters/luajit/default.nix b/pkgs/development/interpreters/luajit/default.nix
+index 211fa56e9119..15bcfee3a44c 100644
+--- a/pkgs/development/interpreters/luajit/default.nix
++++ b/pkgs/development/interpreters/luajit/default.nix
+@@ -62,7 +62,7 @@ let
+     else buildPackages.stdenv;
+ 
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "luajit";
+   inherit version src;
+ 
+@@ -75,15 +75,6 @@ stdenv.mkDerivation rec {
+       # passed by nixpkgs CC wrapper is insufficient on its own
+       substituteInPlace src/Makefile --replace "#CCDEBUG= -g" "CCDEBUG= -g"
+     fi
+-
+-    {
+-      echo -e '
+-        #undef  LUA_PATH_DEFAULT
+-        #define LUA_PATH_DEFAULT "./share/lua/${luaversion}/?.lua;./?.lua;./?/init.lua"
+-        #undef  LUA_CPATH_DEFAULT
+-        #define LUA_CPATH_DEFAULT "./lib/lua/${luaversion}/?.so;./?.so;./lib/lua/${luaversion}/loadall.so"
+-      '
+-    } >> src/luaconf.h
+   '';
+ 
+   dontConfigure = true;
+@@ -122,7 +113,8 @@ stdenv.mkDerivation rec {
+     inputs' = lib.filterAttrs (n: v: ! lib.isDerivation v && n != "passthruFun") inputs;
+     override = attr: let lua = attr.override (inputs' // { self = lua; }); in lua;
+   in passthruFun rec {
+-    inherit self luaversion packageOverrides luaAttr;
++    inherit self packageOverrides luaAttr;
++    inherit (finalAttrs) luaversion;
+     executable = "lua";
+     luaOnBuildForBuild = override pkgsBuildBuild.${luaAttr};
+     luaOnBuildForHost = override pkgsBuildHost.${luaAttr};
+@@ -142,4 +134,4 @@ stdenv.mkDerivation rec {
+     ];
+     maintainers = with maintainers; [ thoughtpolice smironov vcunat lblasc ];
+   } // extraMeta;
+-}
++})

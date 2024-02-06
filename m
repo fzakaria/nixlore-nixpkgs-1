@@ -1,21 +1,27 @@
-From: "rettetdemdativ" <rettetdemdativ@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidtui: 0.3.8 -> 0.4.1
-Date: Tue, 06 Feb 2024 22:00:47 +0000
-Message-ID: <286470.c1930824576@nixpkgs.nixlore.dev>
-In-Reply-To: <286470@nixpkgs.nixlore.dev>
-References: <286470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Tue, 06 Feb 2024 22:21:52 +0000
+Message-ID: <286522.rc1480610271@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286470#issuecomment-1930824576
-X-GitHub-Login: rettetdemdativ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480610271
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286470` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix b/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    cmake
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the FreeDesktop specifications to be used in c++ projects";
+> +    homepage = "https://github.com/azubieta/xdg-utils-cxx";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [];
 
-  1 package built:
-
-- invidtui
-
-also tested binary manually
+maintainer and github teams are separate technically but we should do both if we are really awesome.

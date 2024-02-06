@@ -1,47 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python311Packages.xknx: 2.11.2 -> 2.12.0, python311Packages.xknxproject: 3.4.1 -> 3.5.0
-Date: Tue, 06 Feb 2024 23:03:36 +0000
-Message-ID: <286834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python311Packages.xknx: 2.11.2 -> 2.12.0
+Date: Tue, 06 Feb 2024 23:03:37 +0000
+Message-ID: <286834.patch.a45d18dbb652@nixpkgs.nixlore.dev>
+In-Reply-To: <286834@nixpkgs.nixlore.dev>
+References: <286834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286834/commits/a45d18dbb652b0df5dc776a6e780a8d5732a27ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/XKNX/xknx/compare/refs/tags/2.11.2...2.12.0
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/XKNX/xknx/releases/tag/2.12.0
 ---
+ .../development/python-modules/xknx/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286834
-base-commit: e8f25e03718e0b4dca7f5db66364ebc4f62159e1
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 6151edfb5066..91721fdd169a 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -2,7 +2,6 @@
+ , async-timeout
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , cryptography
+ , ifaddr
+ , pytest-asyncio
+@@ -14,26 +13,18 @@
+ 
+ buildPythonPackage rec {
+   pname = "xknx";
+-  version = "2.11.2";
+-  format = "pyproject";
++  version = "2.12.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "XKNX";
+-    repo = pname;
++    repo = "xknx";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-rKvHb0wkWVuZO8M8uIQdOiY1N6DmGSpqUgz4YYbUfSM=";
++    hash = "sha256-Fwo76tvkLLx8QJeokuGohhnt83eGBMyWIUSHJGuQWJ4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "unpin-setuptools.patch";
+-      url = "https://github.com/XKNX/xknx/commit/c0826aec52ab69b8bd81f600bea154fae16f334e.patch";
+-      hash = "sha256-EpfgEq4pIx7ahqJZalzo30ruj8NlZYHcKHxFXCGL98w=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     setuptools
+     wheel

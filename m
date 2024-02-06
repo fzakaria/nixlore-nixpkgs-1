@@ -1,70 +1,102 @@
 From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nrfconnect: init at 4.3.0
-Date: Tue, 06 Feb 2024 20:21:24 +0000
-Message-ID: <286801.patch.a32d2b238e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nrf-command-line-tools: init at 10.23.2
+Date: Tue, 06 Feb 2024 20:21:25 +0000
+Message-ID: <286801.patch.9b439ed4b08d@nixpkgs.nixlore.dev>
 In-Reply-To: <286801@nixpkgs.nixlore.dev>
 References: <286801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286801/commits/a32d2b238e470463e1caa1cbcbcbb0cc4d48543b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286801/commits/9b439ed4b08ddc1b1d8546659e1bf78dec9d94c9
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2f2509a7591da15d5159ca6b6d52efa950c0f88)
+(cherry picked from commit 9058bc4e8f118f83f877c34a4c59f87bbf295d2d)
 ---
- pkgs/by-name/nr/nrfconnect/package.nix | 44 ++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/nr/nrfconnect/package.nix
+ .../nr/nrf-command-line-tools/package.nix     | 76 +++++++++++++++++++
+ 1 file changed, 76 insertions(+)
+ create mode 100755 pkgs/by-name/nr/nrf-command-line-tools/package.nix
 
-diff --git a/pkgs/by-name/nr/nrfconnect/package.nix b/pkgs/by-name/nr/nrfconnect/package.nix
-new file mode 100644
-index 000000000000..c3a6e0e7f3dd
+diff --git a/pkgs/by-name/nr/nrf-command-line-tools/package.nix b/pkgs/by-name/nr/nrf-command-line-tools/package.nix
+new file mode 100755
+index 000000000000..09644c151378
 --- /dev/null
-+++ b/pkgs/by-name/nr/nrfconnect/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/nr/nrf-command-line-tools/package.nix
+@@ -0,0 +1,76 @@
 +{ lib
++, stdenv
 +, fetchurl
-+, appimageTools
++, autoPatchelfHook
++, udev
++, libusb1
++, segger-jlink
 +}:
 +
 +let
-+  pname = "nrfconnect";
-+  version = "4.3.0";
++  supported = {
++    x86_64-linux = {
++      name = "linux-amd64";
++      hash = "sha256-zL9tXl2HsO8JZXEGsjg4+lDJJz30StOMH96rU7neDsg=";
++    };
++    aarch64-linux = {
++      name = "linux-arm64";
++      hash = "sha256-ACy3rXsvBZNVXdVkpP2AqrsoqKPliw6m9UUWrFOCBzs=";
++    };
++    armv7l-linux = {
++      name = "linux-armhf";
++      hash = "sha256-nD1pHL/SQqC7OlxuovWwvtnXKMmhfx5qFaF4ti8gh8g=";
++    };
++  };
++
++  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
++
++  version = "10.23.2";
++
++  url = let
++    versionWithDashes = builtins.replaceStrings ["."] ["-"] version;
++  in "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-command-line-tools/sw/versions-${lib.versions.major version}-x-x/${versionWithDashes}/nrf-command-line-tools-${version}_${platform.name}.tar.gz";
++
++in stdenv.mkDerivation {
++  pname = "nrf-command-line-tools";
++  inherit version;
 +
 +  src = fetchurl {
-+    url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-connect-for-desktop/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrfconnect-${version}-x86_64.appimage";
-+    hash = "sha256-G8//dZqPxn6mR8Bjzf/bAn9Gv7t2AFWIF9twCGbqMd8=";
-+    name = "${pname}-${version}.AppImage";
++    inherit url;
++    inherit (platform) hash;
 +  };
 +
-+  appimageContents = appimageTools.extractType2 {
-+    inherit pname version src;
-+  };
-+
-+in appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraPkgs = pkgs: with pkgs; [
++  runtimeDependencies = [
 +    segger-jlink
 +  ];
 +
-+  extraInstallCommands = ''
-+    mv $out/bin/nrfconnect-* $out/bin/nrfconnect
-+    install -Dm444 ${appimageContents}/nrfconnect.desktop -t $out/share/applications
-+    install -Dm444 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/nrfconnect.png \
-+      -t $out/share/icons/hicolor/512x512/apps
-+    substituteInPlace $out/share/applications/nrfconnect.desktop \
-+      --replace 'Exec=AppRun' 'Exec=nrfconnect'
++  nativeBuildInputs = [
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    udev
++    libusb1
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf ./python
++    mkdir -p $out
++    cp -r * $out
++
++    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    description = "Nordic Semiconductor nRF Connect for Desktop";
-+    homepage = "https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-desktop";
++    description = "Nordic Semiconductor nRF Command Line Tools";
++    homepage = "https://www.nordicsemi.com/Products/Development-tools/nRF-Command-Line-Tools";
 +    license = licenses.unfree;
-+    platforms = platforms.linux;
++    platforms = attrNames supported;
 +    maintainers = with maintainers; [ stargate01 ];
-+    mainProgram = "nrfconnect";
 +  };
 +}

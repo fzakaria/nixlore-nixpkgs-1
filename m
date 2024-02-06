@@ -1,42 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] cargo-run-bin: 1.7.0 -> 1.7.2
-Date: Tue, 06 Feb 2024 15:19:08 +0000
-Message-ID: <286757.patch.f6082b9ba35b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] cargo-semver-checks: 0.27.0 -> 0.28.0
+Date: Tue, 06 Feb 2024 15:19:09 +0000
+Message-ID: <286757.patch.39f1d183e511@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/f6082b9ba35bb32dcabf78b9be6c7af26b1aab7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/39f1d183e5118f5445cfb9648628f6c5e15e0d0c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 748aa8db1847784cb09a51f811580c9435423f79)
+(cherry picked from commit 15e70dbab75da3dd9676013c76035746dcce55b1)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-run-bin/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-semver-checks/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-run-bin/default.nix b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-index 2bf9734be33e..d19cf8e9333e 100644
---- a/pkgs/development/tools/rust/cargo-run-bin/default.nix
-+++ b/pkgs/development/tools/rust/cargo-run-bin/default.nix
-@@ -5,14 +5,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+index e1b2f6867e1f..1d940aac1e27 100644
+--- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
++++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-run-bin";
--  version = "1.7.0";
-+  version = "1.7.2";
+   pname = "cargo-semver-checks";
+-  version = "0.27.0";
++  version = "0.28.0";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-1+Xt+q2PgqMrSXhOkZ6+m1tqmgKICuIZe7vEmdSDdqI=";
-+    hash = "sha256-VhDCOTabj/HHc6bYdAUOErvxXOzyY3+e7GccZcb1cSQ=";
+   src = fetchFromGitHub {
+     owner = "obi1kenobi";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-DN50syZ965MWXKg3lhEhvINeqZUtZgJNjusevf4EIUw=";
++    hash = "sha256-5QXTbsNp36jYrcSDmCXT5Nmhhr9TaWpF3QqaCKv5TTg=";
    };
  
--  cargoHash = "sha256-+avbhdKLUMqPFI8A/0w+Bne9/8KOKAJxJIMa4pSgRXs=";
-+  cargoHash = "sha256-riWWxv3FsBrgzVUWGtKvV4WjhgsXImLpiS9EJ40kCn8=";
+-  cargoHash = "sha256-ulsU/QSSNqyZTjM77PQnr3HVUg2dS8SxHv2y6Lsvths=";
++  cargoHash = "sha256-uRgSNVleGzD75q16hd/AOl23DT1btWGuNgZ2IprGa7k=";
  
-   # multiple impurities in tests
-   doCheck = false;
+   nativeBuildInputs = [
+     cmake

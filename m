@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-directory-connector: init GUI at 2023.10.0
-Date: Tue, 06 Feb 2024 17:11:24 +0000
-Message-ID: <284623.rc1480275835@nixpkgs.nixlore.dev>
-In-Reply-To: <284623.rc1478057304@nixpkgs.nixlore.dev>
-References: <284623@nixpkgs.nixlore.dev> <284623.rc1478057304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vorta: 0.8.12 -> 0.9.1
+Date: Tue, 06 Feb 2024 17:11:39 +0000
+Message-ID: <284601.rc1480276338@nixpkgs.nixlore.dev>
+In-Reply-To: <284601.rc1468925309@nixpkgs.nixlore.dev>
+References: <284601@nixpkgs.nixlore.dev> <284601.rc1468925309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284623#discussion_r1480275835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284601#discussion_r1480276338
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/applications/backup/vorta/default.nix b/pkgs/applications/backup/vorta/default.nix
+> @@ -63,33 +62,28 @@ python3Packages.buildPythonApplication rec {
 > [...]
-> +      pkg-config
-> +    ];
-> +
-> +    meta = with lib; {
-> +      description = "LDAP connector for Bitwarden";
-> +      homepage = "https://github.com/bitwarden/directory-connector";
-> +      license = licenses.gpl3Only;
-> +      maintainers = with maintainers; [Silver-Golden];
+> -    "diff_archives_dict_issue-Users"
+> -    "diff_archives-test"
+> -    "test_repo_unlink"
+> -    "test_repo_add_success"
+> -    "test_ssh_dialog"
+> -    "test_create"
+> -    "test_scheduler_create_backup"
+> +    # QObject::connect: No such signal QPlatformNativeInterface::systemTrayWindowChanged(QScreen*)
 
-if you want to 
-
-```suggestion
-      maintainers = with maintainers; [ Silver-Golden SuperSandro2000 ];
-```
+xvfb-run doesn't seem to help

@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thorium-browser: init at 120.0.6099.235
-Date: Tue, 06 Feb 2024 16:02:43 +0000
-Message-ID: <284085.rc1480097490@nixpkgs.nixlore.dev>
-In-Reply-To: <284085.patch.ea8378fb8e5c@nixpkgs.nixlore.dev>
-References: <284085@nixpkgs.nixlore.dev> <284085.patch.ea8378fb8e5c@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm-16.0.6
+Date: Tue, 06 Feb 2024 16:17:19 +0000
+Message-ID: <284056.c1930205553@nixpkgs.nixlore.dev>
+In-Reply-To: <284056@nixpkgs.nixlore.dev>
+References: <284056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284085#discussion_r1480097490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284056#issuecomment-1930205553
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/th/thorium-browser/package.nix b/pkgs/by-name/th/thorium-browser/package.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +    substituteInPlace $out/share/applications/thorium-browser.desktop \
-> +      --replace /usr/bin $out/bin \
-> +      --replace StartupWMClass=thorium StartupWMClass=thorium-browser \
-> +      --replace Icon=thorium-browser Icon=$out/opt/chromium.org/thorium/product_logo_256.png
-> +    addAutoPatchelfSearchPath $out/chromium.org/thorium
-> +    addAutoPatchelfSearchPath $out/chromium.org/thorium/lib
-> +    substituteInPlace $out/opt/chromium.org/thorium/thorium-browser \
-> +      --replace 'export LD_LIBRARY_PATH' "export LD_LIBRARY_PATH=\$LD_LIBRARY_PATH:${lib.makeLibraryPath buildInputs}:$out/chromium.org/thorium:$out/chromium.org/thorium/lib"
+I don't have a better workaround to this but I'm also not sure we should include such a workaround since Hydra appears to be unaffected?
 
-Do we really need to set LD_LIBRARY_PATH to everything? Isn't autopatchelfHook taking care of this?
+Are there any common quirks to your respective setups, like mounting /tmp noatime or the file system?

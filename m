@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [23.11] nextcloudPackages: update, nextcloud-notify_push: 0.6.7 -> 0.6.9
-Date: Tue, 06 Feb 2024 09:48:31 +0000
-Message-ID: <286339.r1864705596@nixpkgs.nixlore.dev>
-In-Reply-To: <286339@nixpkgs.nixlore.dev>
-References: <286339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: init at unstable-2024-02-03
+Date: Tue, 06 Feb 2024 09:49:57 +0000
+Message-ID: <286129.rc1479494044@nixpkgs.nixlore.dev>
+In-Reply-To: <286129.patch.f86ac9b06a28@nixpkgs.nixlore.dev>
+References: <286129@nixpkgs.nixlore.dev> <286129.patch.f86ac9b06a28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286339#pullrequestreview-1864705596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286129#discussion_r1479494044
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +    })
+> +    (makeDesktopItem {
+> +      name = "rustdesk-link";
+> +      desktopName = "RustDeskURL Scheme Handler";
+> +      noDisplay = true;
+> +      mimeTypes = [ "x-scheme-handler/rustdesk" ];
+> +      tryExec = "rustdesk";
+> +      exec = "${meta.mainProgram} %u";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+A change in meta should never trigger a cache miss.

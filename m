@@ -1,47 +1,34 @@
 From: =?utf-8?q?Ma=C3=ABlys_Bras_de_fer?= <mae.bdf@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sonic-pi: add pipewire.jack
-Date: Tue, 06 Feb 2024 00:54:54 +0000
-Message-ID: <286600.patch.385f21ae20a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sonic-pi: bump elixir
+Date: Tue, 06 Feb 2024 00:54:55 +0000
+Message-ID: <286600.patch.30332b97c376@nixpkgs.nixlore.dev>
 In-Reply-To: <286600@nixpkgs.nixlore.dev>
 References: <286600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286600/commits/385f21ae20a8466ff70d6b9db408e9898de21536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286600/commits/30332b97c376ee71c3a7bbf2b489954a252bbc7f
 X-GitHub-Login: m-bdf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/sonic-pi/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/sonic-pi/default.nix b/pkgs/applications/audio/sonic-pi/default.nix
-index 6635cb4784f9..c35a2a80643c 100644
---- a/pkgs/applications/audio/sonic-pi/default.nix
-+++ b/pkgs/applications/audio/sonic-pi/default.nix
-@@ -26,6 +26,7 @@
- , aubio
- , jack2
- , jack-example-tools
-+, pipewire
- , supercollider-with-sc3-plugins
- , parallel
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 441a1439b1c1..1020e0502754 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35185,10 +35185,7 @@ with pkgs;
  
-@@ -188,14 +189,14 @@ stdenv.mkDerivation rec {
-   preFixup = ''
-     # Wrap Qt GUI (distributed binary)
-     wrapQtApp $out/bin/sonic-pi \
--      --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools ]}
-+      --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools pipewire.jack ]}
+   wavebox = libsForQt5.callPackage ../applications/networking/instant-messengers/wavebox { };
  
-     # If ImGui was built
-     if [ -e $out/app/build/gui/imgui/sonic-pi-imgui ]; then
-       # Wrap ImGui into bin
-       makeWrapper $out/app/build/gui/imgui/sonic-pi-imgui $out/bin/sonic-pi-imgui \
-         --inherit-argv0 \
--        --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools ]}
-+        --prefix PATH : ${lib.makeBinPath [ ruby supercollider-with-sc3-plugins jack2 jack-example-tools pipewire.jack ]}
-     fi
+-  sonic-pi = libsForQt5.callPackage ../applications/audio/sonic-pi {
+-    elixir = elixir_1_14;
+-    beamPackages = beamPackages.extend (self: super: { elixir = elixir_1_14; });
+-  };
++  sonic-pi = libsForQt5.callPackage ../applications/audio/sonic-pi { };
  
-     # Remove runtime Erlang references
+   stag = callPackage ../applications/misc/stag {
+     curses = ncurses;

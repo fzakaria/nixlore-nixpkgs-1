@@ -1,12 +1,12 @@
 From: "szlend" <szlend@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
-Date: Tue, 06 Feb 2024 18:40:06 +0000
-Message-ID: <284706.rc1480386891@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 19:02:29 +0000
+Message-ID: <284706.rc1480411151@nixpkgs.nixlore.dev>
 In-Reply-To: <284706.rc1480013439@nixpkgs.nixlore.dev>
 References: <284706@nixpkgs.nixlore.dev> <284706.rc1480013439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284706#discussion_r1480386891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284706#discussion_r1480411151
 X-GitHub-Login: szlend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > -preConfigureHooks+=(forceLinkCoreFoundationFramework)
 
-Actually, my description was slightly incorrect. Here's where it's executed:
+`activatePackage` runs for every build input in your derivation. Its purpose is to configure `PATH` and run setup hooks in the context of your derivation. This means the setup hook is aware of how it's being included in the derivation (either through `buildInputs` or `nativeBuildInput`). That context is lost when you postpone the execution of the hook to `preConfigure`.
 
-https://github.com/NixOS/nixpkgs/blob/fec2bb16200119774e6f34e5d1d65d3a5eb7c61f/pkgs/stdenv/generic/setup.sh#L669-L671
-
-`getHostRole` requires `$hostOffset` which is not available in the configuration phase. The setup code needs to run in the scope of `activatePackage`.
+I'm not sure why this was originally configured in the `preConfigureHooks`. But I think configuring compiler/linker flags here should be fine. That's what setup hooks are for, no?

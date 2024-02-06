@@ -1,15 +1,24 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_rocmPackages.hipblas_5.7.1_=E2=86=92_6.0.0?=
-Date: Tue, 06 Feb 2024 13:06:01 +0000
-Message-ID: <285279.closed.1707224761@nixpkgs.nixlore.dev>
-In-Reply-To: <285279@nixpkgs.nixlore.dev>
-References: <285279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: add wayland and package option
+Date: Tue, 06 Feb 2024 15:56:16 +0000
+Message-ID: <285138.rc1480080386@nixpkgs.nixlore.dev>
+In-Reply-To: <285138.rc1479324995@nixpkgs.nixlore.dev>
+References: <285138@nixpkgs.nixlore.dev> <285138.rc1479324995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285279
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1480080386
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+> @@ -6,19 +6,28 @@ in {
+>    meta = { maintainers = with lib.maintainers; [ numkem ]; };
+>  
+>    options = {
+> -    services.espanso = { enable = options.mkEnableOption (lib.mdDoc "Espanso"); };
+> +    services.espanso = {
+> +      enable = mkEnableOption (lib.mdDoc "Espanso");
+
+I was unaware of this, thanks.

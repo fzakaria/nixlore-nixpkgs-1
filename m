@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libpng
-Date: Tue, 06 Feb 2024 06:16:09 +0000
-Message-ID: <278130.c1928854701@nixpkgs.nixlore.dev>
-In-Reply-To: <278130@nixpkgs.nixlore.dev>
-References: <278130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overseerr: init at 1.33.2
+Date: Tue, 06 Feb 2024 06:21:04 +0000
+Message-ID: <278526.rc1479272882@nixpkgs.nixlore.dev>
+In-Reply-To: <278526.patch.c6ae76029139@nixpkgs.nixlore.dev>
+References: <278526@nixpkgs.nixlore.dev> <278526.patch.c6ae76029139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278130#issuecomment-1928854701
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278526#discussion_r1479272882
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SIGPIPE would probably mean that the `tar` part exited.
+> diff --git a/nixos/modules/services/misc/overseerr.nix b/nixos/modules/services/misc/overseerr.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +let
+> +  cfg = config.services.overseerr;
+> +in
+> +{
+> +  meta.maintainers = [ maintainers.caarlos0 ];
+> +
+> +  options.services.overseerr = {
+> +    enable = mkEnableOption (mdDoc ''
+
+`mdDoc` is a no-op, can be removed

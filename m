@@ -1,27 +1,15 @@
-From: "Sixstring982" <Sixstring982@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.capnp: init at 3.6.0
-Date: Tue, 06 Feb 2024 16:02:27 +0000
-Message-ID: <285652.rc1480096570@nixpkgs.nixlore.dev>
-In-Reply-To: <285652.rc1479116795@nixpkgs.nixlore.dev>
-References: <285652@nixpkgs.nixlore.dev> <285652.rc1479116795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.7
+Date: Tue, 06 Feb 2024 16:10:48 +0000
+Message-ID: <285768.merged.1707235848@nixpkgs.nixlore.dev>
+In-Reply-To: <285768@nixpkgs.nixlore.dev>
+References: <285768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652#discussion_r1480096570
-X-GitHub-Login: Sixstring982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/capnp/default.nix b/pkgs/development/ocaml-modules/capnp/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  nativeBuildInputs = [
-> +    capnproto
-> +  ];
-> +
-> +  buildInputs = [
-> +    result
-
-Excellent! Thanks for the tip!
+Merged into master as 7a579e4eadf5d8b5d7358931d760064078889010.

@@ -1,51 +1,135 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/tests/knot: test the XDP interface
-Date: Tue, 06 Feb 2024 00:37:39 +0000
-Message-ID: <286596.patch.08a775839dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/knot: refactor
+Date: Tue, 06 Feb 2024 00:37:40 +0000
+Message-ID: <286596.patch.ec89463a6112@nixpkgs.nixlore.dev>
 In-Reply-To: <286596@nixpkgs.nixlore.dev>
 References: <286596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596/commits/08a775839dc3cf82fb32744d027ae0dbe3391c1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596/commits/ec89463a611237052d32fe6da418eb805e11bbeb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We reconfigure the secondary nameserver VM to do all the same things that
-it did before, but now over the XDP interface.
+- Stop using `with lib`
+- Drop `lib.mdDoc`
+- Use `escaepSystemdExecArgs` for escaping
 ---
- nixos/tests/knot.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/knot.nix | 54 ++++++++++++++++++----
+ 1 file changed, 44 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/tests/knot.nix b/nixos/tests/knot.nix
-index 44efd93b6fa9..c5af8bf1edcc 100644
---- a/nixos/tests/knot.nix
-+++ b/nixos/tests/knot.nix
-@@ -114,11 +114,14 @@ in {
-       services.knot.extraArgs = [ "-v" ];
-       services.knot.settings = {
-         server = {
-+          automatic-acl = true;
-+        };
+diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+index 1646e4c491b0..6488a159b3b7 100644
+--- a/nixos/modules/services/networking/knot.nix
++++ b/nixos/modules/services/networking/knot.nix
+@@ -1,8 +1,36 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, utils, ... }:
+ 
+-with lib;
+ 
+ let
++  inherit (lib)
++    attrNames
++    concatMapStrings
++    concatMapStringsSep
++    concatStrings
++    concatStringsSep
++    elem
++    filter
++    flip
++    hasAttr
++    hasPrefix
++    isAttrs
++    isBool
++    isDerivation
++    isList
++    mapAttrsToList
++    mkChangedOptionModule
++    mkEnableOption
++    mkIf
++    mkOption
++    mkPackageOption
++    optionals
++    types
++  ;
 +
-+        xdp = {
-           listen = [
--            "0.0.0.0@53"
--            "::@53"
-+            "eth1"
-           ];
--          automatic-acl = true;
-+          tcp = true;
-         };
++  inherit (utils)
++    escapeSystemdExecArgs
++  ;
++
+   cfg = config.services.knot;
  
-         remote.primary = {
-@@ -140,7 +143,7 @@ in {
-           "sub.example.com".file = "sub.example.com.zone";
-         };
+   yamlConfig = let
+@@ -141,7 +169,7 @@ let
+ in {
+   options = {
+     services.knot = {
+-      enable = mkEnableOption (lib.mdDoc "Knot authoritative-only DNS server");
++      enable = mkEnableOption "Knot authoritative-only DNS server";
  
--        log.syslog.any = "info";
-+        log.syslog.any = "debug";
+       enableXDP = mkOption {
+         type = types.bool;
+@@ -179,7 +207,7 @@ in {
+       extraArgs = mkOption {
+         type = types.listOf types.str;
+         default = [];
+-        description = lib.mdDoc ''
++        description = ''
+           List of additional command line parameters for knotd
+         '';
        };
-     };
-     client = { lib, nodes, ... }: {
+@@ -187,7 +215,7 @@ in {
+       keyFiles = mkOption {
+         type = types.listOf types.path;
+         default = [];
+-        description = lib.mdDoc ''
++        description = ''
+           A list of files containing additional configuration
+           to be included using the include directive. This option
+           allows to include configuration like TSIG keys without
+@@ -200,7 +228,7 @@ in {
+       settings = mkOption {
+         type = types.attrs;
+         default = {};
+-        description = lib.mdDoc ''
++        description = ''
+           Extra configuration as nix values.
+         '';
+       };
+@@ -208,7 +236,7 @@ in {
+       settingsFile = mkOption {
+         type = types.nullOr types.path;
+         default = null;
+-        description = lib.mdDoc ''
++        description = ''
+           As alternative to ``settings``, you can provide whole configuration
+           directly in the almost-YAML format of Knot DNS.
+           You might want to utilize ``pkgs.writeText "knot.conf" "longConfigString"`` for this.
+@@ -254,8 +282,14 @@ in {
+         ];
+       in {
+         Type = "notify";
+-        ExecStart = "${cfg.package}/bin/knotd --config=${configFile} --socket=${socketFile} ${concatStringsSep " " cfg.extraArgs}";
+-        ExecReload = "${knot-cli-wrappers}/bin/knotc reload";
++        ExecStart = escapeSystemdExecArgs ([
++          (lib.getExe cfg.package)
++          "--config=${configFile}"
++          "--socket=${socketFile}"
++        ] ++ cfg.extraArgs);
++        ExecReload = escapeSystemdExecArgs [
++          "${knot-cli-wrappers}/bin/knotc" "reload"
++        ];
+         User = "knot";
+         Group = "knot";
+ 
+@@ -289,7 +323,7 @@ in {
+           "AF_INET"
+           "AF_INET6"
+           "AF_UNIX"
+-        ] ++ lib.optionals (cfg.enableXDP) [
++        ] ++ optionals (cfg.enableXDP) [
+           "AF_NETLINK"
+           "AF_XDP"
+         ];

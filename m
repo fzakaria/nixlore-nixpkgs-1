@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shot-scraper: 1.3 -> 1.4
-Date: Tue, 06 Feb 2024 01:23:09 +0000
-Message-ID: <286605.patch.4ade524f21c0@nixpkgs.nixlore.dev>
-In-Reply-To: <286605@nixpkgs.nixlore.dev>
-References: <286605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] winePackages{unstable,staging}: 9.0 -> 9.2, cleanup
+Date: Tue, 06 Feb 2024 01:27:05 +0000
+Message-ID: <286580.rc1479118129@nixpkgs.nixlore.dev>
+In-Reply-To: <286580.patch.b2182b9130c1@nixpkgs.nixlore.dev>
+References: <286580@nixpkgs.nixlore.dev> <286580.patch.b2182b9130c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286605/commits/4ade524f21c0667af9c4b2ba8f4f7000f3565baa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286580#discussion_r1479118129
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/shot-scraper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+> @@ -201,16 +200,15 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+> [...]
+>      license = with lib.licenses; [ lgpl21Plus ];
+>      sourceProvenance = with lib.sourceTypes; [
+>        fromSource
+>        binaryNativeCode  # mono, gecko
+>      ];
+>      broken = stdenv.isDarwin && !supportFlags.mingwSupport;
+> -    description = if supportFlags.waylandSupport then "An Open Source implementation of the Windows API on top of OpenGL and Unix (with experimental Wayland support)" else "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
+> -    platforms = if supportFlags.waylandSupport then (lib.remove "x86_64-darwin" prevPlatforms) else prevPlatforms;
 
-diff --git a/pkgs/tools/graphics/shot-scraper/default.nix b/pkgs/tools/graphics/shot-scraper/default.nix
-index a5406d7334c7..0c3e8688a3f7 100644
---- a/pkgs/tools/graphics/shot-scraper/default.nix
-+++ b/pkgs/tools/graphics/shot-scraper/default.nix
-@@ -5,14 +5,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "shot-scraper";
--  version = "1.3";
-+  version = "1.4";
-   format = "setuptools";
- 
-   disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IC6S6LnavwxTcGEDX7lSHF1GZKBH1QcHQy17LGx4Ago=";
-+    hash = "sha256-hPzOwvTQAFs9IQRkq/uw+pHv5ZP5XU3Zn605SL8udPA=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+Did you mean to remove the `platforms` definition? Wayland isn’t supported on Darwin.

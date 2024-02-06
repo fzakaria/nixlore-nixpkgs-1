@@ -1,31 +1,25 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libtiff: build with webp & zstd support
+Subject: [PATCH 0/2] [Backport release-23.11] csharprepl: init at 0.6.6
 Date: Tue, 06 Feb 2024 21:23:39 +0000
-Message-ID: <286814@nixpkgs.nixlore.dev>
+Message-ID: <286815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286814
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286815
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-this fixes #284608, along with issues in other applications that may read webp/zstd compressed TIFF files with libtiff. it follows the example of other distributions such as [fedora](https://src.fedoraproject.org/rpms/libtiff/c/163d5da8528cee194fb1326bf2ca5abc75d3d7c7?branch=rawhide)
-
-basing this on master for now -- i imagine it'll need to go to staging once ofborg gets us the rebuild count
-
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
+  - [x] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
+  - [x] `sandbox = true`
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
@@ -47,5 +41,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/286814
-base-commit: dad2e7854ed7c681497fadebc1b2b916a3b02d1b
+GitHub: https://github.com/NixOS/nixpkgs/pull/286815
+base-commit: 470882506cac36ddbe4aa1518b0c21fac2e996c6

@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roslyn-ls: init at 4.10.0-2.24102.11
-Date: Tue, 06 Feb 2024 16:44:24 +0000
-Message-ID: <285645.rc1480218989@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 16:45:22 +0000
+Message-ID: <285645.rc1480221437@nixpkgs.nixlore.dev>
 In-Reply-To: <285645.patch.c6f4ab4b5440@nixpkgs.nixlore.dev>
 References: <285645@nixpkgs.nixlore.dev> <285645.patch.c6f4ab4b5440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285645#discussion_r1480218989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285645#discussion_r1480221437
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
 > @@ -0,0 +1,76 @@
 > [...]
-> +    rev = "VSCode-CSharp-${vsVersion}";
-> +    hash = "sha256-pTZ8cEqDupfZn6SfVd38mJnDEABvXW1S3xaRd0LryoY=";
-> +  };
-> +
-> +  # versioned independently from vscode-csharp
-> +  # "roslyn" in here:
-> +  # https://github.com/dotnet/vscode-csharp/blob/main/package.json
-> +  version = "4.10.0-1.24069.13";
+> +          -p:Deterministic=true \
+> +          -p:InformationalVersion=$version \
+> +          -p:UseAppHost=true \
+> +          -p:PublishTrimmed=false \
+> +          -p:PublishReadyToRun=false \
+> +          --configuration Release \
+> +          --no-self-contained \
+> +          --output "$out/lib/$pname" \
 
-Does this need to match some version present in the source code?
+Please don't interpolate pname over eagerly

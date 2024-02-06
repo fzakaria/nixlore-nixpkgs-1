@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] mpv: 0.36.0 -> 0.37.0
-Date: Tue, 06 Feb 2024 11:25:09 +0000
-Message-ID: <270691.rc1479620250@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 13:32:15 +0000
+Message-ID: <270691.rc1479798632@nixpkgs.nixlore.dev>
 In-Reply-To: <270691.rc1479397474@nixpkgs.nixlore.dev>
 References: <270691@nixpkgs.nixlore.dev> <270691.rc1479397474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#discussion_r1479620250
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270691#discussion_r1479798632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  outputs = [ "out" "dev" "man" ];
 > +  outputs = [ "out" "doc" "man" ];
 
-How?
+I did nix build --keep-failed and noticed that they code the dev output into the shared objects.

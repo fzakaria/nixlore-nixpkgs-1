@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Tue, 06 Feb 2024 22:21:52 +0000
-Message-ID: <286522.rc1480610271@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] frigate: 0.12.1 -> 0.13.1
+Date: Tue, 06 Feb 2024 22:22:02 +0000
+Message-ID: <286287.r1866436473@nixpkgs.nixlore.dev>
+In-Reply-To: <286287@nixpkgs.nixlore.dev>
+References: <286287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480610271
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286287#pullrequestreview-1866436473
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix b/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    cmake
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Implementation of the FreeDesktop specifications to be used in c++ projects";
-> +    homepage = "https://github.com/azubieta/xdg-utils-cxx";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [];
+Approved.
 
-maintainer and github teams are separate technically but we should do both if we are really awesome.
+Reviewed-by: risicle <risicle@users.noreply.github.com>

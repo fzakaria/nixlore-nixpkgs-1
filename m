@@ -1,38 +1,15 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_surge-XT_1.2.3_=E2=86=92_1.3.1?=
-Date: Tue, 06 Feb 2024 19:43:15 +0000
-Message-ID: <286795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] tetragon: init at 0.11.0
+Date: Tue, 06 Feb 2024 19:44:43 +0000
+Message-ID: <286786.merged.1707248683@nixpkgs.nixlore.dev>
+In-Reply-To: <286786@nixpkgs.nixlore.dev>
+References: <286786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286795
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286786
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: surge-XT
-- Latest released version: 1.3.1
-- Current version on the unstable channel: 1.2.3
-- Current version on the stable/release channel: 1.2.0
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@magnetophon  
-@orivej
-
-https://surge-synthesizer.github.io/changelog/
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/286795
+Merged into release-23.11 as 470882506cac36ddbe4aa1518b0c21fac2e996c6.

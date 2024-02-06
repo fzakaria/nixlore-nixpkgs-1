@@ -1,53 +1,135 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] posterazor: minor improvements
-Date: Tue, 06 Feb 2024 15:42:30 +0000
-Message-ID: <286759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] posterazor: minor improvements
+Date: Tue, 06 Feb 2024 15:42:31 +0000
+Message-ID: <286759.patch.439f6752c27e@nixpkgs.nixlore.dev>
+In-Reply-To: <286759@nixpkgs.nixlore.dev>
+References: <286759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286759/commits/439f6752c27e077ce0f28fd4178e8e2a47eaa2d6
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Some minor improvements:
-
-- add meta.mainProgram
-- move to pkgs/by-name
-- change sha256 -> hash
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/posterazor/default.nix | 39 ---------------
+ pkgs/by-name/po/posterazor/package.nix        | 49 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 49 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/misc/posterazor/default.nix
+ create mode 100644 pkgs/by-name/po/posterazor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286759
-base-commit: 194fa8635d6b0e6a7998f42c4fed30b433a0eba3
+diff --git a/pkgs/applications/misc/posterazor/default.nix b/pkgs/applications/misc/posterazor/default.nix
+deleted file mode 100644
+index 77e5e34899ea..000000000000
+--- a/pkgs/applications/misc/posterazor/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ lib, stdenv, fetchurl, cmake, unzip, pkg-config, libXpm, fltk13, freeimage }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "posterazor";
+-  version = "1.5.1";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/posterazor/${version}/PosteRazor-${version}-Source.zip";
+-    sha256 = "1dqpdk8zl0smdg4fganp3hxb943q40619qmxjlga9jhjc01s7fq5";
+-  };
+-
+-  hardeningDisable = [ "format" ];
+-
+-  nativeBuildInputs = [ cmake pkg-config unzip ];
+-  buildInputs = [ libXpm fltk13 freeimage ];
+-
+-  unpackPhase = ''
+-    unzip $src -d posterazor
+-    cd posterazor/src
+-  '';
+-
+-  # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=667328
+-  patchPhase = ''
+-    sed "s/\(#define CASESENSITIVESTRCMP strcasecmp\)/#include <unistd.h>\n\1/" -i FlPosteRazorDialog.cpp
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp PosteRazor $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://posterazor.sourceforge.net/";
+-    description = "Cuts a raster image into pieces which can afterwards be printed out and assembled to a poster";
+-    maintainers = [ maintainers.madjar ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/po/posterazor/package.nix b/pkgs/by-name/po/posterazor/package.nix
+new file mode 100644
+index 000000000000..6ccb0598506e
+--- /dev/null
++++ b/pkgs/by-name/po/posterazor/package.nix
+@@ -0,0 +1,49 @@
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, unzip
++, pkg-config
++, libXpm
++, fltk13
++, freeimage
++}:
++
++stdenv.mkDerivation rec {
++  pname = "posterazor";
++  version = "1.5.1";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/posterazor/${version}/PosteRazor-${version}-Source.zip";
++    hash = "sha256-BbujA2ASyqQelb3iFAwgeJC0OhzXqufIa1UD+tFsF7c=";
++  };
++
++  hardeningDisable = [ "format" ];
++
++  nativeBuildInputs = [ cmake pkg-config unzip ];
++  buildInputs = [ libXpm fltk13 freeimage ];
++
++  unpackPhase = ''
++    unzip $src -d posterazor
++    cd posterazor/src
++  '';
++
++  # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=667328
++  patchPhase = ''
++    sed "s/\(#define CASESENSITIVESTRCMP strcasecmp\)/#include <unistd.h>\n\1/" -i FlPosteRazorDialog.cpp
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp PosteRazor $out/bin
++  '';
++
++  meta = with lib; {
++    homepage = "http://posterazor.sourceforge.net/";
++    description = "Cuts a raster image into pieces which can afterwards be printed out and assembled to a poster";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = [ maintainers.madjar ];
++    mainProgram = "PosteRazor";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2de3b5d49b3e..dc6af249a2a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34666,8 +34666,6 @@ with pkgs;
+ 
+   potrace = callPackage ../applications/graphics/potrace { };
+ 
+-  posterazor = callPackage ../applications/misc/posterazor { };
+-
+   pqiv = callPackage ../applications/graphics/pqiv { };
+ 
+   qiv = callPackage ../applications/graphics/qiv {

@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokyo-night-gtk: change package name
-Date: Tue, 06 Feb 2024 09:48:13 +0000
-Message-ID: <284621.c1929141682@nixpkgs.nixlore.dev>
-In-Reply-To: <284621@nixpkgs.nixlore.dev>
-References: <284621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csharprepl: init at 0.6.6
+Date: Tue, 06 Feb 2024 10:38:18 +0000
+Message-ID: <284634.c1929230744@nixpkgs.nixlore.dev>
+In-Reply-To: <284634@nixpkgs.nixlore.dev>
+References: <284634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284621#issuecomment-1929141682
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284634#issuecomment-1929230744
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds about right.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3392

@@ -1,17 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.emporia_vue: init at 0.8.3
-Date: Tue, 06 Feb 2024 00:04:53 +0000
-Message-ID: <285927.c1928536446@nixpkgs.nixlore.dev>
-In-Reply-To: <285927@nixpkgs.nixlore.dev>
-References: <285927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.capnp: init at 3.6.0
+Date: Tue, 06 Feb 2024 01:22:15 +0000
+Message-ID: <285652.rc1479115491@nixpkgs.nixlore.dev>
+In-Reply-To: <285652.patch.16d31d346c8d@nixpkgs.nixlore.dev>
+References: <285652@nixpkgs.nixlore.dev> <285652.patch.16d31d346c8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285927#issuecomment-1928536446
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652#discussion_r1479115491
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit needs to start with the attribute name and follow the scheme described in CONTRIBUTING.md.
+> diff --git a/pkgs/development/ocaml-modules/capnp/default.nix b/pkgs/development/ocaml-modules/capnp/default.nix
+> @@ -0,0 +1,50 @@
+> +{ pkgs
+> +, lib
 
-> home-assistant-custom-components.emporia_vue: init at $VERSION
+```suggestion
+{ lib
+```
+
+This parameter is not used.

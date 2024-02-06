@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-colorama: 0.4.15.20240106 -> 0.4.15.20240205
-Date: Tue, 06 Feb 2024 09:36:25 +0000
-Message-ID: <286709.c1929120949@nixpkgs.nixlore.dev>
-In-Reply-To: <286709@nixpkgs.nixlore.dev>
-References: <286709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] winePackages{unstable,staging}: 9.0 -> 9.2, cleanup
+Date: Tue, 06 Feb 2024 09:37:19 +0000
+Message-ID: <286580.rc1479476460@nixpkgs.nixlore.dev>
+In-Reply-To: <286580.rc1479118129@nixpkgs.nixlore.dev>
+References: <286580@nixpkgs.nixlore.dev> <286580.rc1479118129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286709#issuecomment-1929120949
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286580#discussion_r1479476460
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mdformat-beautysh` failure is addressed with #286714.
+> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+> @@ -201,16 +200,15 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+> [...]
+>      license = with lib.licenses; [ lgpl21Plus ];
+>      sourceProvenance = with lib.sourceTypes; [
+>        fromSource
+>        binaryNativeCode  # mono, gecko
+>      ];
+>      broken = stdenv.isDarwin && !supportFlags.mingwSupport;
+> -    description = if supportFlags.waylandSupport then "An Open Source implementation of the Windows API on top of OpenGL and Unix (with experimental Wayland support)" else "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
+> -    platforms = if supportFlags.waylandSupport then (lib.remove "x86_64-darwin" prevPlatforms) else prevPlatforms;
+
+It is possible to build `wine-wayland` without Wayland. (This line was originally checking for the "wayland" release)
+
+If you meant "the evaluation will fail if `waylandSupport` is true because the dependencies don't exist on Darwin"... you are right, but that would also apply to other dependencies too.

@@ -1,13 +1,13 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gerbolyze: init at v3.1.7, gerbonara: init at v1.2.0
-Date: Tue, 06 Feb 2024 03:23:27 +0000
-Message-ID: <286368.rc1479177863@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 03:26:36 +0000
+Message-ID: <286368.rc1479179427@nixpkgs.nixlore.dev>
 In-Reply-To: <286368.rc1479015599@nixpkgs.nixlore.dev>
 References: <286368@nixpkgs.nixlore.dev> <286368.rc1479015599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#discussion_r1479177863
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286368#discussion_r1479179427
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/jaseg/gerbolyze";
 > +    license = with licenses; [ agpl3 ];
 
-Done. Do we also need it in `svg-flatten` or is this required for top-level only?
+For both, just as long as the package has a main binary.

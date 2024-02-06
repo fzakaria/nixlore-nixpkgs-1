@@ -1,15 +1,29 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nvidia_x11_latest
-Date: Tue, 06 Feb 2024 00:18:51 +0000
-Message-ID: <286313.c1928550187@nixpkgs.nixlore.dev>
-In-Reply-To: <286313@nixpkgs.nixlore.dev>
-References: <286313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher: refactor
+Date: Tue, 06 Feb 2024 00:30:19 +0000
+Message-ID: <286380.rc1479086938@nixpkgs.nixlore.dev>
+In-Reply-To: <286380.rc1477722474@nixpkgs.nixlore.dev>
+References: <286380@nixpkgs.nixlore.dev> <286380.rc1477722474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286313#issuecomment-1928550187
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1479086938
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How long till they fix it then? Will this patch continue to work in the meantime?
+> diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
+> @@ -1,50 +1,63 @@
+> [...]
+> +      repo = "ATLauncher";
+> +      rev = "v${version}";
+> +      sha256 = "sha256-9jOvElwb3jmO18MZOFqbB/mF75SdKufZvM1oWLKZDII=";
+> +    });
+> +    jar = (fetchurl {
+> +      url = "https://github.com/ATLauncher/ATLauncher/releases/download/v${version}/ATLauncher-${version}.jar";
+> +      hash = "sha256-Y3Xe85Pte55ijIpJubOCfqIodSfpigJte2i/6eYzyO8=";
+> +    });
+
+Fair enough. In that case I think you should keep the icon and .desktop
+file set up as they were previously, for simplicity's sake. No need to
+add extra sources if you don't have to.

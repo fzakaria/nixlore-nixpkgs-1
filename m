@@ -1,50 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireless-regdb: revert "2023.09.01 -> 2024.01.23 (#286012)"
-Date: Tue, 06 Feb 2024 11:05:45 +0000
-Message-ID: <286726.patch.b08cb4999f43@nixpkgs.nixlore.dev>
-In-Reply-To: <286726@nixpkgs.nixlore.dev>
-References: <286726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] winePackages{unstable,staging}: 9.0 -> 9.2, cleanup
+Date: Tue, 06 Feb 2024 11:07:15 +0000
+Message-ID: <286580.c1929286122@nixpkgs.nixlore.dev>
+In-Reply-To: <286580@nixpkgs.nixlore.dev>
+References: <286580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286726/commits/b08cb4999f43210e35bbab07fb73cbfa4f384cf1
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286580#issuecomment-1929286122
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit abe3cbb1c1e25b28e608cf79a9b62103db5d92dd.
+Result of `nixpkgs-review pr 286580` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reported by Martin Weinelt at https://github.com/NixOS/nixpkgs/pull/286012#issuecomment-1929238512
+  4 packages failed to build:
 
-The change caused `crda` test failure as:
+- wine64Packages.wayland
+- wine64Packages.waylandFull
+- wineWow64Packages.wayland
+- wineWow64Packages.waylandFull
 
-    crda> Running phase: checkPhase
-    crda> check flags: -j64 SHELL=/nix/store/cjbyb45nxiqidj95c4k1mh65azn1x896-bash-5.2-p21/bin/bash PREFIX=\$\(out\) SBINDIR=\$\(out\)/bin/ UDEV_RULE_DIR=\$\(out\)/lib/udev/rules.d/ REG_BIN=/nix/store/qx9xcsda4ypxfkg1x3s3ra1v6p38k6a5-wireless-regdb-2024.01.23/lib/crda/regulatory.bin VERBOSE=y verify
-    crda>   CHK  /nix/store/qx9xcsda4ypxfkg1x3s3ra1v6p38k6a5-wireless-regdb-2024.01.23/lib/crda/regulatory.bin
-    crda> Database signature verification failed.
-    crda> Invalid or empty regulatory file, note: a binary regulatory file should be used.
-    crda> make: *** [Makefile:161: verify] Error 234
+  14 packages built:
 
-Let's revert until it's sorted upstream.
----
- pkgs/data/misc/wireless-regdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/misc/wireless-regdb/default.nix b/pkgs/data/misc/wireless-regdb/default.nix
-index 284e6f524de5..cc419ffbea15 100644
---- a/pkgs/data/misc/wireless-regdb/default.nix
-+++ b/pkgs/data/misc/wireless-regdb/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "wireless-regdb";
--  version = "2024.01.23";
-+  version = "2023.09.01";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/network/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-yKYcms92+n60I56J9kDe4+hwmNn2m001GMnGD8bSDFU=";
-+    hash = "sha256-JtTCpyfMWSObhHNarYVrfH0LBOMKpcI1xPf0f18FNJE=";
-   };
- 
-   dontBuild = true;
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.base (wine64Packages.stable)
+- wine64Packages.minimal
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wineWow64Packages.base (wineWow64Packages.stable)
+- wineWow64Packages.full (wineWow64Packages.stableFull)
+- wineWow64Packages.minimal
+- wineWow64Packages.staging
+- wineWow64Packages.stagingFull
+- wineWow64Packages.unstable
+- wineWow64Packages.unstableFull

@@ -1,44 +1,23 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.django_5: 5.0.1 -> 5.0.2
-Date: Tue, 06 Feb 2024 16:28:45 +0000
-Message-ID: <286769.patch.0ba87719a5f7@nixpkgs.nixlore.dev>
-In-Reply-To: <286769@nixpkgs.nixlore.dev>
-References: <286769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.goodwe: 0.2.33 -> 0.3.0
+Date: Tue, 06 Feb 2024 16:28:52 +0000
+Message-ID: <286633.c1930248022@nixpkgs.nixlore.dev>
+In-Reply-To: <286633@nixpkgs.nixlore.dev>
+References: <286633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286769/commits/0ba87719a5f7b71cdcab78bbc87718372cdd253b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286633#issuecomment-1930248022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.0/releases/5.0.2/
-https://www.djangoproject.com/weblog/2024/feb/06/security-releases/
-https://www.openwall.com/lists/oss-security/2024/02/06/2
+Result of `nixpkgs-review pr 286633` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Fixes: CVE-2024-24680
----
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  5 packages built:
 
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index 565309cef538..686280dcdd24 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -42,14 +42,14 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "5.0.1";
-+  version = "5.0.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jIZZZlvG46RP7+GrCikeWj+zl5+agjC+Kd6XXlfo+FQ=";
-+    hash = "sha256-tbsdEbJRil+RNyooLyRmL1j2Z0lmawooarBXAp9ygIA=";
-   };
- 
-   patches = [
+- home-assistant-component-tests.goodwe
+- python311Packages.goodwe
+- python311Packages.goodwe.dist
+- python312Packages.goodwe
+- python312Packages.goodwe.dist

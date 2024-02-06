@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.jupyterlab-lsp: 5.0.2 -> 5.0.3
-Date: Tue, 06 Feb 2024 19:46:37 +0000
-Message-ID: <286796.patch.8063dcc843fb@nixpkgs.nixlore.dev>
-In-Reply-To: <286796@nixpkgs.nixlore.dev>
-References: <286796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tor: disabled tests on aarch32
+Date: Tue, 06 Feb 2024 19:52:28 +0000
+Message-ID: <286792.rc1480461683@nixpkgs.nixlore.dev>
+In-Reply-To: <286792.rc1480437389@nixpkgs.nixlore.dev>
+References: <286792@nixpkgs.nixlore.dev> <286792.rc1480437389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286796/commits/8063dcc843fbc4a5c3fbee5a5170e45682911ea8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286792#discussion_r1480461683
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab-lsp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/tor/default.nix b/pkgs/tools/security/tor/default.nix
+> @@ -77,7 +77,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +  # sandbox/chown_filename: [forking] Feb 06 17:43:14.561 [err] install_syscall_filter(): Bug: (Sandbox) failed to load: -125 (Operation canceled)! Are you sure that your kernel has seccomp2 support? The sandbox won't work without it. (on Tor 0.4.8.10 )
+> +  #   FAIL src/test/test_sandbox.c:208: assert(rc OP_EQ -1): 0 vs -1
+> +  #   [chown_filename FAILED]
+> +  # sandbox/rename_filename: [forking] Feb 06 17:43:14.629 [err] install_syscall_filter(): Bug: (Sandbox) failed to load: -125 (Operation canceled)! Are you sure that your kernel has seccomp2 support? The sandbox won't work without it. (on Tor 0.4.8.10 )
+> +  #   FAIL src/test/test_sandbox.c:228: assert(rc OP_EQ -1): 0 vs -1
+> +  #   [rename_filename FAILED]
+> +
+> +  doCheck = !(stdenv.isDarwin && stdenv.isAarch64) && !stdenv.isAarch32;
 
-diff --git a/pkgs/development/python-modules/jupyterlab-lsp/default.nix b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-index 71012f747e47..eba16194d69c 100644
---- a/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-lsp/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab-lsp";
--  version = "5.0.2";
-+  version = "5.0.3";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-JmiGhOkHUPjvikFimgpAUOc26IFVWqFBP7Xah54GNfE=";
-+    hash = "sha256-qcijpkZJS+SE1+MXSrHSQV7WD0dzzshHmqW6N+XwS8k=";
-   };
- 
-   nativeBuildInputs = [
+super, thanks, I just pushed your suggestion and requested a gitlab account at the tor project.

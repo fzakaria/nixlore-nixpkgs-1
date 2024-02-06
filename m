@@ -1,44 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/28] cargo-semver-checks: 0.27.0 -> 0.28.0
-Date: Tue, 06 Feb 2024 15:19:09 +0000
-Message-ID: <286757.patch.39f1d183e511@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/28] cargo-udeps: 0.1.43 -> 0.1.45
+Date: Tue, 06 Feb 2024 15:19:10 +0000
+Message-ID: <286757.patch.f5203d181ef9@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/39f1d183e5118f5445cfb9648628f6c5e15e0d0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/f5203d181ef956b2f340a9b33115a4e9ee517716
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15e70dbab75da3dd9676013c76035746dcce55b1)
+(cherry picked from commit b788592ce55c65cccbb40bd20f582fab3da5d733)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-semver-checks/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-udeps/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index e1b2f6867e1f..1d940aac1e27 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-udeps/default.nix b/pkgs/development/tools/rust/cargo-udeps/default.nix
+index 6c0b02c189db..e82d9b01ce1f 100644
+--- a/pkgs/development/tools/rust/cargo-udeps/default.nix
++++ b/pkgs/development/tools/rust/cargo-udeps/default.nix
+@@ -2,16 +2,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-semver-checks";
--  version = "0.27.0";
-+  version = "0.28.0";
+   pname = "cargo-udeps";
+-  version = "0.1.43";
++  version = "0.1.45";
  
    src = fetchFromGitHub {
-     owner = "obi1kenobi";
+     owner = "est31";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-DN50syZ965MWXKg3lhEhvINeqZUtZgJNjusevf4EIUw=";
-+    hash = "sha256-5QXTbsNp36jYrcSDmCXT5Nmhhr9TaWpF3QqaCKv5TTg=";
+-    sha256 = "sha256-aZzkVyRWxpSB0lPD7A8kbZc93h43OyPn0Pk9tCIZRnA=";
++    sha256 = "sha256-pfEvztV/DAPPOxm8An/PsBdoF8S/AK+/S+vllezYCeo=";
    };
  
--  cargoHash = "sha256-ulsU/QSSNqyZTjM77PQnr3HVUg2dS8SxHv2y6Lsvths=";
-+  cargoHash = "sha256-uRgSNVleGzD75q16hd/AOl23DT1btWGuNgZ2IprGa7k=";
+-  cargoHash = "sha256-kQ1NQDvOBU8mmQQgNR4l1bBN0nr/ZSudJkL7Gf9hpgU=";
++  cargoHash = "sha256-SYlFENdnMeKxeDDHw73/edu1807rgrg8ncWTBsmgPtY=";
  
-   nativeBuildInputs = [
-     cmake
+   nativeBuildInputs = [ pkg-config ];
+ 

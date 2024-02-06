@@ -1,27 +1,27 @@
 From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stylelint: init at 16.2.0
-Date: Tue, 06 Feb 2024 10:37:10 +0000
-Message-ID: <285348.rc1479556347@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 10:41:45 +0000
+Message-ID: <285348.rc1479563066@nixpkgs.nixlore.dev>
 In-Reply-To: <285348.patch.3f9cd38c38a2@nixpkgs.nixlore.dev>
 References: <285348@nixpkgs.nixlore.dev> <285348.patch.3f9cd38c38a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285348#discussion_r1479556347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285348#discussion_r1479563066
 X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stylelint/extensions/stylelint-config-clean-order/package.nix b/pkgs/by-name/st/stylelint/extensions/stylelint-config-clean-order/package.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/by-name/st/stylelint/package.nix b/pkgs/by-name/st/stylelint/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
+> +    };
 > +
-> +  dontNpmBuild = true;
-> +  npmDepsHash = "sha256-b3lxKp+mK3wZUrks3nzcNjW/MNZTS3VH+eyJYsEK2hc=";
-> +  npmFlags = [ "--legacy-peer-deps" ];
+> +    npmDepsHash = "sha256-F4XSp6s4VHZdHAeGfY/XHK6+PSpNi3ZMzFKRK6eQ+Uw=";
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/kutsan/stylelint-config-clean-order";
-> +    description = "A clean and complete config for stylelint-order.";
+> +    meta = with lib; {
+> +      homepage = "https://stylelint.io/";
+> +      description =
+> +        "A mighty CSS linter that helps you avoid errors and enforce conventions.";
 
-description sholu not end with period(.)
+Description should not end with a period

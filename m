@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/knot: add support for XDP setups
-Date: Tue, 06 Feb 2024 12:52:48 +0000
-Message-ID: <286596.c1929464640@nixpkgs.nixlore.dev>
-In-Reply-To: <286596@nixpkgs.nixlore.dev>
-References: <286596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.types-colorama: 0.4.15.20240106 -> 0.4.15.20240205
+Date: Tue, 06 Feb 2024 12:55:17 +0000
+Message-ID: <286709.merged.1707224117@nixpkgs.nixlore.dev>
+In-Reply-To: <286709@nixpkgs.nixlore.dev>
+References: <286709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596#issuecomment-1929464640
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I meant it for the ability to disable the checks.  There might be some more corner cases that we haven't discovered yet.
+Merged into master as c09c603785fe35656b162dca260884630149537a.

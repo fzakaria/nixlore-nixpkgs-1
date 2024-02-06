@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Tue, 06 Feb 2024 19:09:36 +0000
-Message-ID: <286522.rc1480418219@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.rc1478595566@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.rc1478595566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] popsicle: 1.3.2 -> 1.3.3
+Date: Tue, 06 Feb 2024 19:13:32 +0000
+Message-ID: <286527.merged.1707246812@nixpkgs.nixlore.dev>
+In-Reply-To: <286527@nixpkgs.nixlore.dev>
+References: <286527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480418219
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286527
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/plasma/plasma-workspace/default.nix b/pkgs/kde/plasma/plasma-workspace/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  pname = "plasma-workspace";
-> +
-> +  patches = [
-> +    (substituteAll {
-> +      src = ./tool-paths.patch;
-> +      xmessage = "${lib.getBin xorg.xmessage}/bin/xmessage";
-> +      xsetroot = "${lib.getBin xorg.xsetroot}/bin/xsetroot";
-> +      qdbus = "${lib.getBin qttools}/bin/qdbus";
-
-I must admit I only looked at the other two but fine to keep as is.
+Merged into release-23.11 as 248f971bc1af682bc5aa6206388b95fcf5ca947c.

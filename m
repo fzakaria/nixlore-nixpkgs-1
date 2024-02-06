@@ -1,34 +1,26 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.34 -> 1.34.35
-Date: Tue, 06 Feb 2024 08:47:43 +0000
-Message-ID: <286695.c1929036908@nixpkgs.nixlore.dev>
-In-Reply-To: <286695@nixpkgs.nixlore.dev>
-References: <286695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pontos: 24.1.2 -> 24.2.0
+Date: Tue, 06 Feb 2024 08:47:48 +0000
+Message-ID: <286694.c1929037035@nixpkgs.nixlore.dev>
+In-Reply-To: <286694@nixpkgs.nixlore.dev>
+References: <286694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286695#issuecomment-1929036908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286694#issuecomment-1929037035
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 286694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  16 packages built:
+  8 packages built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- gvm-tools (python311Packages.gvm-tools)
+- gvm-tools.dist (python311Packages.gvm-tools.dist)
+- python311Packages.pontos
+- python311Packages.pontos.dist
+- python311Packages.python-gvm
+- python311Packages.python-gvm.dist

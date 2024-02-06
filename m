@@ -1,44 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] cargo-nextest: 0.9.66 -> 0.9.67
-Date: Tue, 06 Feb 2024 15:19:02 +0000
-Message-ID: <286757.patch.21cc6dbefa2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] cargo-public-api: 0.32.0 -> 0.33.0
+Date: Tue, 06 Feb 2024 15:19:03 +0000
+Message-ID: <286757.patch.87cde6b16565@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/21cc6dbefa2af00a7d4fb32137844a7ad47c14d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/87cde6b16565cc89e1169b1fbd2689c3a1981d4b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit afc467ae76555b2199902abc031478371c821631)
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
+(cherry picked from commit e5be54d129670cd46863b9e657a6f8cecd7df6d2)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-nextest/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
-index 0e808f060823..a9418f51c5fe 100644
---- a/pkgs/development/tools/rust/cargo-nextest/default.nix
-+++ b/pkgs/development/tools/rust/cargo-nextest/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
+index af5937e328d0..9d91bf8a1b70 100644
+--- a/pkgs/development/tools/rust/cargo-public-api/default.nix
++++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
+@@ -10,14 +10,14 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-nextest";
--  version = "0.9.66";
-+  version = "0.9.67";
+   pname = "cargo-public-api";
+-  version = "0.32.0";
++  version = "0.33.0";
  
-   src = fetchFromGitHub {
-     owner = "nextest-rs";
-     repo = "nextest";
-     rev = "cargo-nextest-${version}";
--    hash = "sha256-MHXQnOUtFIRak05IX6oge3AyRC6M1XHwjpAPWBc8ByQ=";
-+    hash = "sha256-M2WkgECTAKux+sq+1rYt2rg/LP4ctMMprY3MsBO5cn4=";
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-etEwMmfwyOTHRb/UfkcHvmnLVVqeSagWJ5HjuJ6gZVo=";
++    hash = "sha256-tTmFUqFTzhr/dyHnHKaK3Soz+EFi1jaEtyL3Ns2vFiI=";
    };
  
--  cargoHash = "sha256-AqWySq72teaVv6xFmIgcL7uufBQdaFO5DrAIy8mfh34=";
-+  cargoHash = "sha256-hJAsmT8T3YGSWjishSQeVMFty6HmdNewRR9nr66fRN0=";
+-  cargoHash = "sha256-7GyPjEit3FEjnegLnZt9TMLBI3BtzcDssrJPj60gpTo=";
++  cargoHash = "sha256-ZqCiH8fj4S0EF7aYdN8yvxb/718GNngHBmO8C5Y6WRI=";
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.SystemConfiguration
+   nativeBuildInputs = [ pkg-config ];
+ 

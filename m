@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] firefox-unwrapped: 122.0 -> 122.0.1
-Date: Tue, 06 Feb 2024 14:52:57 +0000
-Message-ID: <286735.merged.1707231177@nixpkgs.nixlore.dev>
-In-Reply-To: <286735@nixpkgs.nixlore.dev>
-References: <286735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-homewizard-energy: 4.2.2 -> 4.3.0
+Date: Tue, 06 Feb 2024 14:53:24 +0000
+Message-ID: <286732.merged.1707231204@nixpkgs.nixlore.dev>
+In-Reply-To: <286732@nixpkgs.nixlore.dev>
+References: <286732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286732
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as f2c7ca6b0e273ffd5bc0b0a0f83c983cc675e5f1.
+Merged into master as 390e040a94eb3b66b0ea21c446a3a3ef005ffba3.

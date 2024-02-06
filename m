@@ -1,19 +1,29 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "caarlos0" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.yasi: use buildPythonPackage, fypp: move python application out of python-modules
-Date: Tue, 06 Feb 2024 11:18:40 +0000
-Message-ID: <278394.r1864895759@nixpkgs.nixlore.dev>
-In-Reply-To: <278394@nixpkgs.nixlore.dev>
-References: <278394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] overseerr: init at 1.33.2
+Date: Tue, 06 Feb 2024 16:41:12 +0000
+Message-ID: <278526.rc1480207354@nixpkgs.nixlore.dev>
+In-Reply-To: <278526.rc1479273027@nixpkgs.nixlore.dev>
+References: <278526@nixpkgs.nixlore.dev> <278526.rc1479273027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278394#pullrequestreview-1864895759
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278526#discussion_r1480207354
+X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/overseerr.nix b/nixos/modules/services/misc/overseerr.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  meta.maintainers = [ maintainers.caarlos0 ];
+> +
+> +  options.services.overseerr = {
+> +    enable = mkEnableOption (mdDoc ''
+> +      Request management and media discovery tool for the Plex ecosystem
+> +    '');
+> +
+> +    openFirewall = mkOption {
 
-fypp changes are fine for me :)
+I saw that some other services have this option too... I can change it though, either way is fine to me.
 
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+I think the diff is that if you only use it locally, there's no need to open the port

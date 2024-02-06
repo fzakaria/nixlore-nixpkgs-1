@@ -1,27 +1,27 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "gwg313" <gwg313@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] winePackages{unstable,staging}: 9.0 -> 9.2, cleanup
-Date: Tue, 06 Feb 2024 01:27:05 +0000
-Message-ID: <286580.rc1479118129@nixpkgs.nixlore.dev>
-In-Reply-To: <286580.patch.b2182b9130c1@nixpkgs.nixlore.dev>
-References: <286580@nixpkgs.nixlore.dev> <286580.patch.b2182b9130c1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sesh: init at 0.12.0
+Date: Tue, 06 Feb 2024 01:30:08 +0000
+Message-ID: <286594.rc1479119757@nixpkgs.nixlore.dev>
+In-Reply-To: <286594.rc1479107919@nixpkgs.nixlore.dev>
+References: <286594@nixpkgs.nixlore.dev> <286594.rc1479107919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286580#discussion_r1479118129
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286594#discussion_r1479119757
+X-GitHub-Login: gwg313
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -201,16 +200,15 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+> diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
->      license = with lib.licenses; [ lgpl21Plus ];
->      sourceProvenance = with lib.sourceTypes; [
->        fromSource
->        binaryNativeCode  # mono, gecko
->      ];
->      broken = stdenv.isDarwin && !supportFlags.mingwSupport;
-> -    description = if supportFlags.waylandSupport then "An Open Source implementation of the Windows API on top of OpenGL and Unix (with experimental Wayland support)" else "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
-> -    platforms = if supportFlags.waylandSupport then (lib.remove "x86_64-darwin" prevPlatforms) else prevPlatforms;
+> +
+> +  ldflags = ["-s" "-w"];
+> +
+> +  meta = {
+> +    description = "Smart session manager for the terminal";
+> +    homepage = "https://github.com/joshmedeski/sesh";
+> +    changelog = "https://github.com/joshmedeski/sesh/releases/tag/${src.rev}";
+> +    license = lib.licenses.mit;
 
-Did you mean to remove the `platforms` definition? Wayland isn’t supported on Darwin.
+done

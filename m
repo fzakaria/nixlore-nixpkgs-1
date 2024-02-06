@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2024.2.4 -> 2024.2.5
-Date: Tue, 06 Feb 2024 23:55:31 +0000
-Message-ID: <286842.patch.e330f455b1b9@nixpkgs.nixlore.dev>
-In-Reply-To: <286842@nixpkgs.nixlore.dev>
-References: <286842@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python312Packages.fpdf2_2.7.6_=E2=86=92_2.7.7?=
+Date: Tue, 06 Feb 2024 23:58:29 +0000
+Message-ID: <286843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286842/commits/e330f455b1b92b419d03e502f5ee3f72c476de6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286843
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mise/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: python312Packages.fpdf2
+- Latest released version: 2.7.7
 
-diff --git a/pkgs/tools/misc/mise/default.nix b/pkgs/tools/misc/mise/default.nix
-index 7202526e54cd..c26ffdb8b801 100644
---- a/pkgs/tools/misc/mise/default.nix
-+++ b/pkgs/tools/misc/mise/default.nix
-@@ -17,16 +17,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mise";
--  version = "2024.2.4";
-+  version = "2024.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     rev = "v${version}";
--    hash = "sha256-SBfnfEY2ostzVWUWPB1f381XnzcNpkqeV+L9xRcRYaw=";
-+    hash = "sha256-dShe8h1aRDZPwzCKAhJag5xfylYqWJuCiB9A4afV8g0=";
-   };
- 
--  cargoHash = "sha256-Q63h6ln1uswyvAhWlKhMLJGCZRJCbY3Rovu+jJ1O+0c=";
-+  cargoHash = "sha256-3yV26WZid5e7H9UsAaKLjSvL1MSQ+M5BjBR5Mt701Io=";
- 
-   nativeBuildInputs = [ installShellFiles pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+- Current version on the unstable channel: 2.7.6
+- Current version on the stable/release channel: N/A
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@jfvillablanca
+
+https://github.com/py-pdf/fpdf2/blob/master/CHANGELOG.md
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286843

@@ -1,43 +1,42 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/28] cargo-public-api: 0.33.0 -> 0.33.1
-Date: Tue, 06 Feb 2024 15:19:04 +0000
-Message-ID: <286757.patch.bfdbed7976ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/28] cargo-run-bin: 1.5.0 -> 1.6.0
+Date: Tue, 06 Feb 2024 15:19:05 +0000
+Message-ID: <286757.patch.de383e6e5e40@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/bfdbed7976adb3462a13746afd346ae4ba1d77da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/de383e6e5e4084336f091376b9fd8aa207a651d3
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-(cherry picked from commit 5cdd0b9a38b8463d8210dbe092f6b5a7b1af8456)
+(cherry picked from commit c0a56eb2e801c3938a6e6c1dc70ec2e8a676adad)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-public-api/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-run-bin/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-public-api/default.nix b/pkgs/development/tools/rust/cargo-public-api/default.nix
-index 9d91bf8a1b70..2b5a83f8d0c1 100644
---- a/pkgs/development/tools/rust/cargo-public-api/default.nix
-+++ b/pkgs/development/tools/rust/cargo-public-api/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-run-bin/default.nix b/pkgs/development/tools/rust/cargo-run-bin/default.nix
+index 91d914422277..facc1566a990 100644
+--- a/pkgs/development/tools/rust/cargo-run-bin/default.nix
++++ b/pkgs/development/tools/rust/cargo-run-bin/default.nix
+@@ -5,14 +5,14 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-public-api";
--  version = "0.33.0";
-+  version = "0.33.1";
+   pname = "cargo-run-bin";
+-  version = "1.5.0";
++  version = "1.6.0";
  
    src = fetchCrate {
      inherit pname version;
--    hash = "sha256-tTmFUqFTzhr/dyHnHKaK3Soz+EFi1jaEtyL3Ns2vFiI=";
-+    hash = "sha256-poS8s4rfktNKQ0co8G4RLXUJAeUAGcS8YIvb4W0IFNo=";
+-    hash = "sha256-FPkZk5qKHrRR3V8s04yLgOVOKj+Rln3Cu/VW2bnr2fE=";
++    hash = "sha256-PB44m39TDH1z8N3DrxAlZ/FKOdZmpe+U84tbmBBP9VQ=";
    };
  
--  cargoHash = "sha256-ZqCiH8fj4S0EF7aYdN8yvxb/718GNngHBmO8C5Y6WRI=";
-+  cargoHash = "sha256-+tmLUxDxI/W2g7cdQD/Ph5wBpW3QbZzH2M/oRXLzsgU=";
+-  cargoHash = "sha256-aFHuIEDpGCel1FC7D0hTUmzHbEj7wVarsE0wNZ/3Khw=";
++  cargoHash = "sha256-FMlirUr3c8QhnTmTHvfNPff7PYlWSl83vCGLOLbyaR4=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   # multiple impurities in tests
+   doCheck = false;

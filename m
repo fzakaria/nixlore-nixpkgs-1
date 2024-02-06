@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.google-cloud-resource-manager: 1.11.0 -> 1.12.0
-Date: Tue, 06 Feb 2024 12:06:05 +0000
-Message-ID: <286282.merged.1707221165@nixpkgs.nixlore.dev>
-In-Reply-To: <286282@nixpkgs.nixlore.dev>
-References: <286282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
+Date: Tue, 06 Feb 2024 12:27:33 +0000
+Message-ID: <286284.c1929423608@nixpkgs.nixlore.dev>
+In-Reply-To: <286284@nixpkgs.nixlore.dev>
+References: <286284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286282
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#issuecomment-1929423608
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a0d85301586969548be5bbd540851d0ffc9655.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/83

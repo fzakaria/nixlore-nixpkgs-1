@@ -1,254 +1,70 @@
 From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] segger-jlink: init at 794a
-Date: Tue, 06 Feb 2024 20:21:23 +0000
-Message-ID: <286801.patch.734655ae55b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nrfconnect: init at 4.3.0
+Date: Tue, 06 Feb 2024 20:21:24 +0000
+Message-ID: <286801.patch.a32d2b238e47@nixpkgs.nixlore.dev>
 In-Reply-To: <286801@nixpkgs.nixlore.dev>
 References: <286801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286801/commits/734655ae55b1e900cd9dfd78848cf86a05133bd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286801/commits/a32d2b238e470463e1caa1cbcbcbb0cc4d48543b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5fd2638269a1e140f2c30d1f3535e755183ccfb)
+(cherry picked from commit c2f2509a7591da15d5159ca6b6d52efa950c0f88)
 ---
- pkgs/by-name/se/segger-jlink/package.nix | 228 +++++++++++++++++++++++
- 1 file changed, 228 insertions(+)
- create mode 100755 pkgs/by-name/se/segger-jlink/package.nix
+ pkgs/by-name/nr/nrfconnect/package.nix | 44 ++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/nr/nrfconnect/package.nix
 
-diff --git a/pkgs/by-name/se/segger-jlink/package.nix b/pkgs/by-name/se/segger-jlink/package.nix
-new file mode 100755
-index 000000000000..cfec869a04ca
+diff --git a/pkgs/by-name/nr/nrfconnect/package.nix b/pkgs/by-name/nr/nrfconnect/package.nix
+new file mode 100644
+index 000000000000..c3a6e0e7f3dd
 --- /dev/null
-+++ b/pkgs/by-name/se/segger-jlink/package.nix
-@@ -0,0 +1,228 @@
++++ b/pkgs/by-name/nr/nrfconnect/package.nix
+@@ -0,0 +1,44 @@
 +{ lib
-+, stdenv
 +, fetchurl
-+, autoPatchelfHook
-+, udev
-+, config
-+, acceptLicense ? config.segger-jlink.acceptLicense or false
-+, fontconfig
-+, xorg
-+, makeDesktopItem
-+, copyDesktopItems
++, appimageTools
 +}:
 +
 +let
-+  supported = {
-+    x86_64-linux = {
-+      name = "x86_64";
-+      hash = "sha256-WGEDvB6TJ8Y2Xl1VUB1JWVMK54OevvPoVGris3I27t4=";
-+    };
-+    i686-linux = {
-+      name = "i386";
-+      hash = "sha256-BOQ4yExDRGKuUvsPUUswElrps0SpXcDCHxy2tmGbV/I=";
-+    };
-+    aarch64-linux = {
-+      name = "arm64";
-+      hash = "sha256-ZWzaWCUgV4x5Fbz+jphj771kIyLyeoRZKjgf8rmbFxQ=";
-+    };
-+    armv7l-linux = {
-+      name = "arm";
-+      hash = "sha256-Qjb5P1XH/CoiLP9iqWyEX0YHUjDIuSdw5ej1bE61T48=";
-+    };
++  pname = "nrfconnect";
++  version = "4.3.0";
++
++  src = fetchurl {
++    url = "https://nsscprodmedia.blob.core.windows.net/prod/software-and-other-downloads/desktop-software/nrf-connect-for-desktop/${lib.versions.major version}-${lib.versions.minor version}-${lib.versions.patch version}/nrfconnect-${version}-x86_64.appimage";
++    hash = "sha256-G8//dZqPxn6mR8Bjzf/bAn9Gv7t2AFWIF9twCGbqMd8=";
++    name = "${pname}-${version}.AppImage";
 +  };
 +
-+  platform = supported.${stdenv.system} or (throw "unsupported platform ${stdenv.system}");
-+
-+  version = "794a";
-+
-+  url = "https://www.segger.com/downloads/jlink/JLink_Linux_V${version}_${platform.name}.tgz";
-+
-+  src =
-+    assert !acceptLicense -> throw ''
-+      Use of the "SEGGER JLink Software and Documentation pack" requires the
-+      acceptance of the following licenses:
-+
-+        - SEGGER Downloads Terms of Use [1]
-+        - SEGGER Software Licensing [2]
-+
-+      You can express acceptance by setting acceptLicense to true in your
-+      configuration. Note that this is not a free license so it requires allowing
-+      unfree licenses as well.
-+
-+      configuration.nix:
-+        nixpkgs.config.allowUnfree = true;
-+        nixpkgs.config.segger-jlink.acceptLicense = true;
-+
-+      config.nix:
-+        allowUnfree = true;
-+        segger-jlink.acceptLicense = true;
-+
-+      [1]: ${url}
-+      [2]: https://www.segger.com/purchase/licensing/
-+    '';
-+      fetchurl {
-+        inherit url;
-+        inherit (platform) hash;
-+        curlOpts = "--data accept_license_agreement=accepted";
-+      };
-+
-+  qt4-bundled = stdenv.mkDerivation {
-+    pname = "segger-jlink-qt4";
-+    inherit src version;
-+
-+    nativeBuildInputs = [
-+      autoPatchelfHook
-+    ];
-+
-+    buildInputs = [
-+      stdenv.cc.cc.lib
-+      fontconfig
-+      xorg.libXrandr
-+      xorg.libXfixes
-+      xorg.libXcursor
-+      xorg.libSM
-+      xorg.libICE
-+      xorg.libX11
-+    ];
-+
-+    dontConfigure = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      # Install libraries
-+      mkdir -p $out/lib
-+      mv libQt* $out/lib
-+
-+      runHook postInstall
-+    '';
-+
-+    meta = with lib; {
-+      description = "Bundled QT4 libraries for the J-Link Software and Documentation pack";
-+      homepage = "https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack";
-+      license = licenses.lgpl21;
-+      maintainers = with maintainers; [ stargate01 ];
-+      knownVulnerabilities = [
-+        "This bundled version of Qt 4 has reached its end of life after 2015. See https://github.com/NixOS/nixpkgs/pull/174634"
-+        "CVE-2023-43114"
-+        "CVE-2023-38197"
-+        "CVE-2023-37369"
-+        "CVE-2023-34410"
-+        "CVE-2023-32763"
-+        "CVE-2023-32762"
-+        "CVE-2023-32573"
-+        "CVE-2022-25634"
-+        "CVE-2020-17507"
-+        "CVE-2020-0570"
-+        "CVE-2018-21035"
-+        "CVE-2018-19873"
-+        "CVE-2018-19871"
-+        "CVE-2018-19870"
-+        "CVE-2018-19869"
-+        "CVE-2015-1290"
-+        "CVE-2014-0190"
-+        "CVE-2013-0254"
-+        "CVE-2012-6093"
-+        "CVE-2012-5624"
-+        "CVE-2009-2700"
-+      ];
-+    };
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
 +  };
 +
-+in stdenv.mkDerivation {
-+  pname = "segger-jlink";
-+  inherit src version;
++in appimageTools.wrapType2 {
++  inherit pname version src;
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    copyDesktopItems
++  extraPkgs = pkgs: with pkgs; [
++    segger-jlink
 +  ];
 +
-+  buildInputs = [
-+    qt4-bundled
-+  ];
-+
-+  # Udev is loaded late at runtime
-+  appendRunpaths = [
-+    "${udev}/lib"
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  desktopItems = map (entry:
-+    (makeDesktopItem {
-+      name = entry;
-+      exec = entry;
-+      icon = "applications-utilities";
-+      desktopName = entry;
-+      genericName = "SEGGER ${entry}";
-+      categories = [ "Development" ];
-+      type = "Application";
-+      terminal = false;
-+      startupNotify = false;
-+    })
-+  ) [
-+    "JFlash"
-+    "JFlashLite"
-+    "JFlashSPI"
-+    "JLinkConfig"
-+    "JLinkGDBServer"
-+    "JLinkLicenseManager"
-+    "JLinkRTTViewer"
-+    "JLinkRegistration"
-+    "JLinkRemoteServer"
-+    "JLinkSWOViewer"
-+    "JLinkUSBWebServer"
-+    "JMem"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Install binaries and runtime files into /opt/
-+    mkdir -p $out/opt
-+    mv J* ETC GDBServer Firmwares $out/opt
-+
-+    # Link executables into /bin/
-+    mkdir -p $out/bin
-+    for binr in $out/opt/*Exe; do
-+      binrlink=''${binr#"$out/opt/"}
-+      ln -s $binr $out/bin/$binrlink
-+      # Create additional symlinks without "Exe" suffix
-+      binrlink=''${binrlink/%Exe}
-+      ln -s $binr $out/bin/$binrlink
-+    done
-+
-+    # Copy special alias symlinks
-+    for slink in $(find $out/opt/. -type l); do
-+      cp -P -n $slink $out/bin || true
-+      rm $slink
-+    done
-+
-+    # Install libraries
-+    install -Dm444 libjlinkarm.so* -t $out/lib
-+    for libr in $out/lib/libjlinkarm.*; do
-+      ln -s $libr $out/opt
-+    done
-+
-+    # Install docs and examples
-+    mkdir -p $out/share
-+    mv Doc $out/share/docs
-+    mv Samples $out/share/examples
-+
-+    # Install udev rules
-+    install -Dm444 99-jlink.rules -t $out/lib/udev/rules.d/
-+
-+    runHook postInstall
++  extraInstallCommands = ''
++    mv $out/bin/nrfconnect-* $out/bin/nrfconnect
++    install -Dm444 ${appimageContents}/nrfconnect.desktop -t $out/share/applications
++    install -Dm444 ${appimageContents}/usr/share/icons/hicolor/512x512/apps/nrfconnect.png \
++      -t $out/share/icons/hicolor/512x512/apps
++    substituteInPlace $out/share/applications/nrfconnect.desktop \
++      --replace 'Exec=AppRun' 'Exec=nrfconnect'
 +  '';
 +
 +  meta = with lib; {
-+    description = "J-Link Software and Documentation pack";
-+    homepage = "https://www.segger.com/downloads/jlink/#J-LinkSoftwareAndDocumentationPack";
++    description = "Nordic Semiconductor nRF Connect for Desktop";
++    homepage = "https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-desktop";
 +    license = licenses.unfree;
-+    platforms = attrNames supported;
-+    maintainers = with maintainers; [ FlorianFranzen stargate01 ];
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ stargate01 ];
++    mainProgram = "nrfconnect";
 +  };
 +}

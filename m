@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.4_=E2=86=92_2.42.5?=
-Date: Tue, 06 Feb 2024 14:01:14 +0000
-Message-ID: <286612.c1929733273@nixpkgs.nixlore.dev>
-In-Reply-To: <286612@nixpkgs.nixlore.dev>
-References: <286612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add support for XDP setups
+Date: Tue, 06 Feb 2024 14:02:21 +0000
+Message-ID: <286596.c1929737019@nixpkgs.nixlore.dev>
+In-Reply-To: <286596@nixpkgs.nixlore.dev>
+References: <286596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286612#issuecomment-1929733273
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596#issuecomment-1929737019
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286748
+I like the approach.  It's nice to utilize NixOS's knowledge of the daemon configs in this way.

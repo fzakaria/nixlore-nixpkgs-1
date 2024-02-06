@@ -1,19 +1,17 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildGoModule: checkPhase is very slow
-Date: Tue, 06 Feb 2024 00:48:24 +0000
-Message-ID: <285362.c1928576190@nixpkgs.nixlore.dev>
-In-Reply-To: <285362@nixpkgs.nixlore.dev>
-References: <285362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.quickflux: init at 1.1-unstable-2020-11-10
+Date: Tue, 06 Feb 2024 01:53:24 +0000
+Message-ID: <285553.r1864146559@nixpkgs.nixlore.dev>
+In-Reply-To: <285553@nixpkgs.nixlore.dev>
+References: <285553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285362#issuecomment-1928576190
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285553#pullrequestreview-1864146559
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `go build` and `go test` do accept multiple dirs so we could technically just do `buildGoDir test $(getGoDirs test)` assuming we've modified buildGoDir to accept multiple directories and pass them as arguments to `go $cmd`
-> 
-> Could we not make the argument list too big for large projects this way?
+Approved.
 
-That's possible but I wonder how probable that is. @katexochen if you get a chance, can you try your PR to build Kubernetes or some other large project?
+Reviewed-by: wineee <wineee@users.noreply.github.com>

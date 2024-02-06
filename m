@@ -1,26 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.georss-generic-client: 0.7 -> 0.8
-Date: Tue, 06 Feb 2024 05:31:38 +0000
-Message-ID: <286366.rc1479240186@nixpkgs.nixlore.dev>
-In-Reply-To: <286366.patch.80eca9cdca34@nixpkgs.nixlore.dev>
-References: <286366@nixpkgs.nixlore.dev> <286366.patch.80eca9cdca34@nixpkgs.nixlore.dev>
+Subject: Re: jellyfin-web: how to customize config.json?
+Date: Tue, 06 Feb 2024 05:39:34 +0000
+Message-ID: <286503.c1928821450@nixpkgs.nixlore.dev>
+In-Reply-To: <286503@nixpkgs.nixlore.dev>
+References: <286503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286366#discussion_r1479240186
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286503#issuecomment-1928821450
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/georss-generic-client/default.nix b/pkgs/development/python-modules/georss-generic-client/default.nix
-> @@ -8,15 +8,15 @@
->  
->  buildPythonPackage rec {
->    pname = "georss-generic-client";
-> -  version = "0.7";
-> +  version = "0.8";
->    format = "setuptools";
-
-```suggestion
-  pyproject = true;
-```
+the `webdir` is given to jellyfin with a wrapper [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/jellyfin/default.nix#L50), moving `webdir` out of the store seems like a messy move.
+Is there something wrong with overriding the `jellyfin-web` package to change that file?

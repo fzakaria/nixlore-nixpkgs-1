@@ -1,15 +1,15 @@
-From: "polarmutex" <polarmutex@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.mdformat-gfm: fix build
-Date: Tue, 06 Feb 2024 13:35:07 +0000
-Message-ID: <283013.closed.1707226507@nixpkgs.nixlore.dev>
-In-Reply-To: <283013@nixpkgs.nixlore.dev>
-References: <283013@nixpkgs.nixlore.dev>
+Subject: Re: ir.lv2 does not build because it is no longer hosted on github
+Date: Tue, 06 Feb 2024 20:06:11 +0000
+Message-ID: <282694.c1930668255@nixpkgs.nixlore.dev>
+In-Reply-To: <282694@nixpkgs.nixlore.dev>
+References: <282694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283013
-X-GitHub-Login: polarmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282694#issuecomment-1930668255
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@colons Thanks for the heads up!

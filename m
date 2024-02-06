@@ -1,56 +1,44 @@
-From: =?utf-8?q?Misty_De_M=C3=A9o?= <misty@axo.dev>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/28] cargo-dist: 0.8.0 -> 0.8.2
-Date: Tue, 06 Feb 2024 15:18:57 +0000
-Message-ID: <286757.patch.8cb2b90e8c1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/28] cargo-generate: 0.18.5 -> 0.19.0
+Date: Tue, 06 Feb 2024 15:18:58 +0000
+Message-ID: <286757.patch.943b9c80050a@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/8cb2b90e8c1e51674bbb3ce9262595098da4ad60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/943b9c80050a7557152d91bbc0f3098ed263575e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a44e8302f9d7df06fdfa8d610befa4126bcc10e)
+(cherry picked from commit 715d39b1b1ee6f43e4d98f55986104e87bf0c76b)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-dist/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/tools/rust/cargo-generate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-dist/default.nix b/pkgs/development/tools/rust/cargo-dist/default.nix
-index c19b3f930cd8..bce7b5f8db80 100644
---- a/pkgs/development/tools/rust/cargo-dist/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dist/default.nix
-@@ -14,16 +14,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
+index 4fb099b3c0b1..869a0c8bbbc3 100644
+--- a/pkgs/development/tools/rust/cargo-generate/default.nix
++++ b/pkgs/development/tools/rust/cargo-generate/default.nix
+@@ -11,16 +11,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-dist";
--  version = "0.8.0";
-+  version = "0.8.2";
+   pname = "cargo-generate";
+-  version = "0.18.5";
++  version = "0.19.0";
  
    src = fetchFromGitHub {
-     owner = "axodotdev";
-     repo = "cargo-dist";
+     owner = "cargo-generate";
+     repo = "cargo-generate";
      rev = "v${version}";
--    hash = "sha256-AyxC1YS1VvCBIS6lKDtT2zX3bhorF4G+qg+brm4tJm8=";
-+    hash = "sha256-Y4jXAZgJj0d1fUFuM94umlj/JsawWs3KxEQAucsT24s=";
+-    sha256 = "sha256-be0jgjhaboutT+c3rRyp6fjmv8nAkggkcqofWmH83Zc=";
++    sha256 = "sha256-OT2cjNYcEKk6Thnlq7SZvK2RJ6M1Zn62GrqpKbtrUdM=";
    };
  
--  cargoHash = "sha256-kStLY/Hjj0DeisjXzw2BbmJalNljUP0ogBEXcoDX3FE=";
-+  cargoHash = "sha256-Jza9U5vL45rvDPLb4/iELneKgy1OTCMBM1JxfuxZigQ=";
+-  cargoHash = "sha256-Sset3+jRm6yOUkvLYxBHdFvVCYOq3bvix9b3pnt7AV8=";
++  cargoHash = "sha256-DAJsW3uKrSyIju7K13dMQFNOwE9WDuBuPx8imdPAxqk=";
  
-   nativeBuildInputs = [
-     pkg-config
-@@ -46,10 +46,9 @@ rustPlatform.buildRustPackage rec {
-     ZSTD_SYS_USE_PKG_CONFIG = true;
-   };
+   nativeBuildInputs = [ pkg-config ];
  
--  # remove tests that require internet access and a git repo
-+  # remove tests that require internet access
-   postPatch = ''
-     rm cargo-dist/tests/integration-tests.rs
--    rm cargo-dist/tests/cli-tests.rs
-   '';
- 
-   passthru.updateScript = nix-update-script { };

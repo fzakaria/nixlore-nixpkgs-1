@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konst-aa" <konst-aa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llama-cpp: 2050 -> 2074
-Date: Tue, 06 Feb 2024 00:34:00 +0000
-Message-ID: <286595.patch.27398a3fe2be@nixpkgs.nixlore.dev>
-In-Reply-To: <286595@nixpkgs.nixlore.dev>
-References: <286595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssl-proxy: 0.2.7 -> 0.2.7-unstable-2024-02-05
+Date: Tue, 06 Feb 2024 00:35:06 +0000
+Message-ID: <286592.c1928564921@nixpkgs.nixlore.dev>
+In-Reply-To: <286592@nixpkgs.nixlore.dev>
+References: <286592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286595/commits/27398a3fe2be9dd665710bcc9e7b1f7966830afa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286592#issuecomment-1928564921
+X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llama-cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 51d46d8019f4..8ac649de9478 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -31,13 +31,13 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "2050";
-+  version = "2074";
- 
-   src = fetchFromGitHub {
-     owner = "ggerganov";
-     repo = "llama.cpp";
-     rev = "refs/tags/b${finalAttrs.version}";
--    hash = "sha256-Wli9dZ5Aa4Xk/c9e2DqcernyfXaT3hd8qRo0GzrnxZU=";
-+    hash = "sha256-i5I0SsjnDSo+/EzKQzCLV/SNMlLdvY+h9jKN+KlN6L4=";
-   };
- 
-   postPatch = ''
+I just realized that I forgot to remove the `fetchFromGithub` dependency, I will do that when I get home. Also, is it reasonable to use `fetchGit` here?

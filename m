@@ -1,17 +1,27 @@
 From: "benhiemer" <benhiemer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.mkdocs-redoc-tag: init at 0.1.0
-Date: Tue, 06 Feb 2024 20:40:19 +0000
-Message-ID: <286788.rc1480513001@nixpkgs.nixlore.dev>
-In-Reply-To: <286788.rc1480415561@nixpkgs.nixlore.dev>
-References: <286788@nixpkgs.nixlore.dev> <286788.rc1480415561@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 20:40:43 +0000
+Message-ID: <286788.rc1480513416@nixpkgs.nixlore.dev>
+In-Reply-To: <286788.rc1480420806@nixpkgs.nixlore.dev>
+References: <286788@nixpkgs.nixlore.dev> <286788.rc1480420806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286788#discussion_r1480513001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286788#discussion_r1480513416
 X-GitHub-Login: benhiemer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> diff --git a/pkgs/development/python-modules/mkdocs-redoc-tag/default.nix b/pkgs/development/python-modules/mkdocs-redoc-tag/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabledTests = [
+> +    "test_material"
+> +    "test_material_dark_scheme_name"
+> +    "test_template"
+> +  ];
 
-Done, thanks.
+I implemented your suggestion. Thanks!

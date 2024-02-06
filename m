@@ -1,64 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.xknx: 2.11.2 -> 2.12.0
-Date: Tue, 06 Feb 2024 23:03:37 +0000
-Message-ID: <286834.patch.a45d18dbb652@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.xknxproject: 3.4.1 -> 3.5.0
+Date: Tue, 06 Feb 2024 23:03:38 +0000
+Message-ID: <286834.patch.d9fd193d2f39@nixpkgs.nixlore.dev>
 In-Reply-To: <286834@nixpkgs.nixlore.dev>
 References: <286834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286834/commits/a45d18dbb652b0df5dc776a6e780a8d5732a27ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286834/commits/d9fd193d2f3943a956669d916ed3f30023187d3c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/XKNX/xknx/compare/refs/tags/2.11.2...2.12.0
+Diff: https://github.com/XKNX/xknxproject/compare/refs/tags/3.4.1...3.5.0
 
-Changelog: https://github.com/XKNX/xknx/releases/tag/2.12.0
+Changelog: https://github.com/XKNX/xknxproject/releases/tag/3.5.0
 ---
- .../development/python-modules/xknx/default.nix | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/xknxproject/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 6151edfb5066..91721fdd169a 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -2,7 +2,6 @@
- , async-timeout
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , cryptography
- , ifaddr
- , pytest-asyncio
-@@ -14,26 +13,18 @@
+diff --git a/pkgs/development/python-modules/xknxproject/default.nix b/pkgs/development/python-modules/xknxproject/default.nix
+index 56d08ad5146d..940ab2423374 100644
+--- a/pkgs/development/python-modules/xknxproject/default.nix
++++ b/pkgs/development/python-modules/xknxproject/default.nix
+@@ -12,8 +12,8 @@
  
  buildPythonPackage rec {
-   pname = "xknx";
--  version = "2.11.2";
+   pname = "xknxproject";
+-  version = "3.4.1";
 -  format = "pyproject";
-+  version = "2.12.0";
++  version = "3.5.0";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.9";
  
-   src = fetchFromGitHub {
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "XKNX";
--    repo = pname;
-+    repo = "xknx";
+     repo = "xknxproject";
      rev = "refs/tags/${version}";
--    hash = "sha256-rKvHb0wkWVuZO8M8uIQdOiY1N6DmGSpqUgz4YYbUfSM=";
-+    hash = "sha256-Fwo76tvkLLx8QJeokuGohhnt83eGBMyWIUSHJGuQWJ4=";
+-    hash = "sha256-J257Y8Y0mVtlFHiHju5lxPyV0yx3IAYH8ikbmZlI3fY=";
++    hash = "sha256-0tnmD5X2wskyX9AKhn3JKwzZFpkKy5cKaGnzkUyjWhk=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "unpin-setuptools.patch";
--      url = "https://github.com/XKNX/xknx/commit/c0826aec52ab69b8bd81f600bea154fae16f334e.patch";
--      hash = "sha256-EpfgEq4pIx7ahqJZalzo30ruj8NlZYHcKHxFXCGL98w=";
--    })
--  ];
--
    nativeBuildInputs = [
-     setuptools
-     wheel

@@ -1,50 +1,82 @@
-From: "konst-aa" <konst-aa@users.noreply.github.com>
+From: "Konstantin Astafurov" <konstantin.astafurov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ssl-proxy: 0.2.7 -> 0.2.7-unstable-2024-02-05
-Date: Tue, 06 Feb 2024 00:27:31 +0000
-Message-ID: <286592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ssl-proxy: 0.2.7 -> 0.2.7-unstable-2024-02-05
+Date: Tue, 06 Feb 2024 00:27:32 +0000
+Message-ID: <286592.patch.069c5a74f1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <286592@nixpkgs.nixlore.dev>
+References: <286592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286592/commits/069c5a74f1c7a6e90fceabfc31ed66c73ed34503
 X-GitHub-Login: konst-aa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-cc: @marsam
-
-In PR #282237, marsam unpinned `ssl-proxy`'s dependency on go 1.19 by adding a patch directly into the derivation. I put up a [PR upstream](https://github.com/suyashkumar/ssl-proxy/pull/53), and it was merged! As we don't need the patch now, I removed it and updated the fetcher to grab the commit where it was applied.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Remove patch as it has been applied in the ssl-proxy repo.
 ---
+ pkgs/tools/networking/ssl-proxy/default.nix    | 14 +++++---------
+ .../ssl-proxy/go120-compatibility.patch        | 18 ------------------
+ 2 files changed, 5 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286592
-base-commit: 119232480d2d72eed7ce3fbbe00a61faade2d7d8
+diff --git a/pkgs/tools/networking/ssl-proxy/default.nix b/pkgs/tools/networking/ssl-proxy/default.nix
+index 1bfb1418355f..da710379e5fc 100644
+--- a/pkgs/tools/networking/ssl-proxy/default.nix
++++ b/pkgs/tools/networking/ssl-proxy/default.nix
+@@ -2,20 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "ssl-proxy";
+-  version = "0.2.7";
++  version = "0.2.7-unstable-2024-02-05";
+ 
+   src = fetchFromGitHub {
+     owner = "suyashkumar";
+     repo = "ssl-proxy";
+-    rev = "v${version}";
+-    hash = "sha256-c9BLdDlkrg1z1QrO+vEAVyPtrV/nQcYlGXFmwfAOSpQ=";
++    rev = "6b0f364be9bbf0de46520a6b85d30792fcc3cb80";
++    hash = "sha256-tYAsz99YCOOEyxPp8Yp+PTn+q2Edir+xy4Vs0yyHWOQ=";
+   };
+ 
+-  vendorHash = "sha256-310K9ZSxy/OQ4HYFCcHQaj4NQwzATrOZ2YkhiSkhY5I=";
+-
+-  patches = [
+-    ./go120-compatibility.patch
+-  ];
++  vendorHash = "sha256-PQ465+4AcH0wP4z2GsGdf/yABaGezaPq+eM0U2lu13o=";
+ 
+   checkTarget = "test";
+ 
+@@ -30,6 +26,6 @@ buildGoModule rec {
+     license = licenses.mit;
+     mainProgram = "ssl-proxy";
+     maintainers = [ maintainers.konst-aa ];
+-    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows ;
++    platforms = platforms.linux ++ platforms.darwin ++ platforms.windows;
+   };
+ }
+diff --git a/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch b/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
+deleted file mode 100644
+index 868ca39a5414..000000000000
+--- a/pkgs/tools/networking/ssl-proxy/go120-compatibility.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-Check whether User-Agent is defined before trying to override it
+-
+-Since Go 1.20 [1], ReverseProxy no longer adds a User-Agent header to forwarded
+-requests.
+-
+-[1] https://github.com/golang/go/commit/f001df540b3fc66a475985c1b7c810e7df063c8f
+-
+---- a/reverseproxy/reverseproxy.go
+-+++ b/reverseproxy/reverseproxy.go
+-@@ -32,7 +32,7 @@ func newDirector(target *url.URL, extraDirector func(*http.Request)) func(*http.
+- 		} else {
+- 			req.URL.RawQuery = targetQuery + "&" + req.URL.RawQuery
+- 		}
+--		if _, ok := req.Header["User-Agent"]; !ok {
+-+		if req.Header.Get("User-Agent") != "" {
+- 			// explicitly disable User-Agent so it's not set to default value
+- 			req.Header.Set("User-Agent", "")
+- 		}

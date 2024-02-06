@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ir.lv2: fix build with gcc 13
-Date: Tue, 06 Feb 2024 20:04:55 +0000
-Message-ID: <286798.patch.bd720a1050f3@nixpkgs.nixlore.dev>
-In-Reply-To: <286798@nixpkgs.nixlore.dev>
-References: <286798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qpsolvers: 4.2.0 -> 4.3.1
+Date: Tue, 06 Feb 2024 20:10:40 +0000
+Message-ID: <286766.merged.1707250240@nixpkgs.nixlore.dev>
+In-Reply-To: <286766@nixpkgs.nixlore.dev>
+References: <286766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286798/commits/bd720a1050f3f1a463f90d5179d0b8c1e9908640
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286766
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/ir.lv2/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/audio/ir.lv2/default.nix b/pkgs/applications/audio/ir.lv2/default.nix
-index e96cb939639d..90b816d1290d 100644
---- a/pkgs/applications/audio/ir.lv2/default.nix
-+++ b/pkgs/applications/audio/ir.lv2/default.nix
-@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [  pkg-config ];
- 
-+  env.NIX_CFLAGS_COMPILE = "-fpermissive";
-+
-   postBuild = "make convert4chan";
- 
-   installPhase = ''
+Merged into master as b21a62832f70a7b796134d2cd19ede13660eb993.

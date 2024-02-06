@@ -1,19 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/zammad: refactor package, module and nixos-test
-Date: Mon, 05 Feb 2024 23:51:09 +0000
-Message-ID: <277456.r1864047690@nixpkgs.nixlore.dev>
-In-Reply-To: <277456@nixpkgs.nixlore.dev>
-References: <277456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nginxModules.echo: 0.62 -> 0.63, nginxModules.lua: 0.10.22 -> 0.10.26
+Date: Tue, 06 Feb 2024 11:14:09 +0000
+Message-ID: <277450.c1929297425@nixpkgs.nixlore.dev>
+In-Reply-To: <277450@nixpkgs.nixlore.dev>
+References: <277450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277456#pullrequestreview-1864047690
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277450#issuecomment-1929297425
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I haven't tested it, but the code looks good to me.
-
-Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
+Looks good. The maintainer approved, I don't see any blockers. I will let you do the honours:)

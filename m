@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: init at 4.10.0-2.24102.11
-Date: Tue, 06 Feb 2024 16:45:22 +0000
-Message-ID: <285645.rc1480221437@nixpkgs.nixlore.dev>
-In-Reply-To: <285645.patch.c6f4ab4b5440@nixpkgs.nixlore.dev>
-References: <285645@nixpkgs.nixlore.dev> <285645.patch.c6f4ab4b5440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wiki-js: 2.5.300 -> 2.5.301
+Date: Tue, 06 Feb 2024 16:47:19 +0000
+Message-ID: <285562.merged.1707238039@nixpkgs.nixlore.dev>
+In-Reply-To: <285562@nixpkgs.nixlore.dev>
+References: <285562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285645#discussion_r1480221437
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285562
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roslyn-ls/package.nix b/pkgs/by-name/ro/roslyn-ls/package.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +          -p:Deterministic=true \
-> +          -p:InformationalVersion=$version \
-> +          -p:UseAppHost=true \
-> +          -p:PublishTrimmed=false \
-> +          -p:PublishReadyToRun=false \
-> +          --configuration Release \
-> +          --no-self-contained \
-> +          --output "$out/lib/$pname" \
-
-Please don't interpolate pname over eagerly
+Merged into master as 28c4ae0c1ad2ae12f3b85b234e565eb3b142bbe0.

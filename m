@@ -1,10 +1,12 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua.tests: add test for relative import
-Date: Tue, 06 Feb 2024 21:41:36 +0000
-Message-ID: <286817@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua.tests: add test for relative import
+Date: Tue, 06 Feb 2024 21:41:37 +0000
+Message-ID: <286817.patch.c1cbbfc1abdc@nixpkgs.nixlore.dev>
+In-Reply-To: <286817@nixpkgs.nixlore.dev>
+References: <286817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286817/commits/c1cbbfc1abdc9c139ff6264c86e8928313774e5d
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +16,101 @@ better error message as well
 extracted from https://github.com/NixOS/nixpkgs/pull/273342
 
 written by heyarne
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/lua-5/default.nix            |  2 +-
+ .../interpreters/lua-5/tests/assert.sh        | 11 +++++---
+ .../interpreters/lua-5/tests/default.nix      | 26 ++++++++++++++++---
+ 3 files changed, 31 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286817
-base-commit: 189fe8725e3cacae7bc0b248cad2bbcde6859df2
+diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
+index ce91b024ce84..bbd93c725f73 100644
+--- a/pkgs/development/interpreters/lua-5/default.nix
++++ b/pkgs/development/interpreters/lua-5/default.nix
+@@ -71,7 +71,7 @@ let
+         inherit executable luaversion;
+         luaOnBuild = luaOnBuildForHost.override { inherit packageOverrides; self = luaOnBuild; };
+ 
+-        tests = callPackage ./tests { inherit (luaPackages) wrapLua; };
++        tests = callPackage ./tests { lua = self; inherit (luaPackages) wrapLua; };
+ 
+         inherit luaAttr;
+   };
+diff --git a/pkgs/development/interpreters/lua-5/tests/assert.sh b/pkgs/development/interpreters/lua-5/tests/assert.sh
+index fe5582a0b062..c5783a24b2d7 100644
+--- a/pkgs/development/interpreters/lua-5/tests/assert.sh
++++ b/pkgs/development/interpreters/lua-5/tests/assert.sh
+@@ -8,9 +8,14 @@ function fail() {
+ }
+ 
+ 
+-function assertStringEqual {
+-
++function assertStringEqual() {
+     if ! diff <(echo "$1") <(echo "$2") ; then
+-        fail "Strings differ"
++        fail "expected \"$1\" to be equal to \"$2\""
++    fi
++}
++
++function assertStringContains() {
++    if ! echo "$1" | grep -q "$2" ; then
++        fail "expected \"$1\" to contain \"$2\""
+     fi
+ }
+diff --git a/pkgs/development/interpreters/lua-5/tests/default.nix b/pkgs/development/interpreters/lua-5/tests/default.nix
+index 38479af5f207..7351fb7cd6f4 100644
+--- a/pkgs/development/interpreters/lua-5/tests/default.nix
++++ b/pkgs/development/interpreters/lua-5/tests/default.nix
+@@ -8,7 +8,7 @@
+ let
+ 
+   runTest = lua: { name, command }:
+-    pkgs.runCommandLocal "test-${lua.name}" ({
++    pkgs.runCommandLocal "test-${lua.name}-${name}" ({
+       nativeBuildInputs = [lua];
+       meta.platforms = lua.meta.platforms;
+     }) (''
+@@ -27,6 +27,10 @@ let
+         wrapLuaPrograms
+       '';
+     });
++
++    luaWithModule = lua.withPackages(ps: [
++      ps.lua-cjson
++    ]);
+ in
+   pkgs.recurseIntoAttrs ({
+ 
+@@ -36,15 +40,29 @@ in
+       generated=$(lua -e 'print(package.path)')
+       golden_LUA_PATH='./share/lua/${lua.luaversion}/?.lua;./?.lua;./?/init.lua'
+ 
+-      assertStringEqual "$generated" "$golden_LUA_PATH"
++      assertStringContains "$generated" "$golden_LUA_PATH"
+       '';
+   };
+ 
+-  checkWrapping = pkgs.runCommandLocal "test-${lua.name}" ({
++  checkWrapping = pkgs.runCommandLocal "test-${lua.name}-wrapping" ({
+     }) (''
+       grep -- 'LUA_PATH=' ${wrappedHello}/bin/hello
+       touch $out
+     '');
+ 
+-})
++  checkRelativeImports = pkgs.runCommandLocal "test-${lua.name}-relative-imports" ({
++    }) (''
++      source ${./assert.sh}
++
++      lua_vanilla_package_path="$(${lua}/bin/lua -e "print(package.path)")"
++      lua_with_module_package_path="$(${luaWithModule}/bin/lua -e "print(package.path)")"
+ 
++      assertStringContains "$lua_vanilla_package_path" "./?.lua"
++      assertStringContains "$lua_vanilla_package_path" "./?/init.lua"
++
++      assertStringContains "$lua_with_module_package_path" "./?.lua"
++      assertStringContains "$lua_with_module_package_path" "./?/init.lua"
++
++      touch $out
++    '');
++})

@@ -1,47 +1,92 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] certbot-full: fix build
-Date: Tue, 06 Feb 2024 23:12:28 +0000
-Message-ID: <286836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] certbot-full: fix build
+Date: Tue, 06 Feb 2024 23:12:29 +0000
+Message-ID: <286836.patch.e598f4da92b8@nixpkgs.nixlore.dev>
+In-Reply-To: <286836@nixpkgs.nixlore.dev>
+References: <286836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286836/commits/e598f4da92b89ad5c6c2a5d510ae03f5199f27b4
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/certbot-dns-cloudflare/default.nix          | 3 +++
+ pkgs/development/python-modules/certbot-dns-google/default.nix | 3 +++
+ pkgs/development/python-modules/certbot-dns-ovh/default.nix    | 3 +++
+ .../development/python-modules/certbot-dns-rfc2136/default.nix | 3 +++
+ .../development/python-modules/certbot-dns-route53/default.nix | 3 +++
+ 5 files changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286836
-base-commit: 7317fb9f77e9748a384b9e45e6e887d4d72612ce
+diff --git a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+index 2b66de576d27..22577e21c201 100644
+--- a/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix
+@@ -30,6 +30,9 @@ buildPythonPackage rec {
+ 
+     # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
+     "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
++
++    # Monitor https://github.com/certbot/certbot/issues/9828 for a solution
++    "-W 'ignore:X509Extension support in pyOpenSSL is deprecated:DeprecationWarning'"
+   ];
+ 
+   meta = certbot.meta // {
+diff --git a/pkgs/development/python-modules/certbot-dns-google/default.nix b/pkgs/development/python-modules/certbot-dns-google/default.nix
+index 6d5ab6954e9d..d8b18b4eee23 100644
+--- a/pkgs/development/python-modules/certbot-dns-google/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-google/default.nix
+@@ -32,6 +32,9 @@ buildPythonPackage rec {
+ 
+     # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
+     "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
++
++    # Monitor https://github.com/certbot/certbot/issues/9828 for a solution
++    "-W 'ignore:X509Extension support in pyOpenSSL is deprecated:DeprecationWarning'"
+   ];
+ 
+   meta = certbot.meta // {
+diff --git a/pkgs/development/python-modules/certbot-dns-ovh/default.nix b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
+index d9b554c7a86c..bfb62c1fec77 100644
+--- a/pkgs/development/python-modules/certbot-dns-ovh/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-ovh/default.nix
+@@ -32,6 +32,9 @@ buildPythonPackage rec {
+     "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
+     "-W 'ignore:Package lexicon.providers is deprecated and will be removed in Lexicon 4>=.:DeprecationWarning'"
+     "-W 'ignore:Legacy configuration object has been used to load the ConfigResolver.:DeprecationWarning'"
++
++    # Monitor https://github.com/certbot/certbot/issues/9828 for a solution
++    "-W 'ignore:X509Extension support in pyOpenSSL is deprecated:DeprecationWarning'"
+   ];
+ 
+   meta = certbot.meta // {
+diff --git a/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
+index 9278435e09f0..1db035232948 100644
+--- a/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-rfc2136/default.nix
+@@ -30,6 +30,9 @@ buildPythonPackage rec {
+ 
+     # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
+     "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
++
++    # Monitor https://github.com/certbot/certbot/issues/9828 for a solution
++    "-W 'ignore:X509Extension support in pyOpenSSL is deprecated:DeprecationWarning'"
+   ];
+ 
+   meta = certbot.meta // {
+diff --git a/pkgs/development/python-modules/certbot-dns-route53/default.nix b/pkgs/development/python-modules/certbot-dns-route53/default.nix
+index 7637aec52b88..c2cc97bc1e80 100644
+--- a/pkgs/development/python-modules/certbot-dns-route53/default.nix
++++ b/pkgs/development/python-modules/certbot-dns-route53/default.nix
+@@ -28,6 +28,9 @@ buildPythonPackage rec {
+ 
+     # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
+     "-W 'ignore:pkg_resources is deprecated as an API:DeprecationWarning'"
++
++    # Monitor https://github.com/certbot/certbot/issues/9828 for a solution
++    "-W 'ignore:X509Extension support in pyOpenSSL is deprecated:DeprecationWarning'"
+   ];
+ 
+   sourceRoot = "${src.name}/certbot-dns-route53";

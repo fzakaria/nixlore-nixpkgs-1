@@ -1,17 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Tue, 06 Feb 2024 14:07:17 +0000
-Message-ID: <286746.c1929750856@nixpkgs.nixlore.dev>
-In-Reply-To: <286746@nixpkgs.nixlore.dev>
-References: <286746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.10.5 -> 0.10.6
+Date: Tue, 06 Feb 2024 14:10:41 +0000
+Message-ID: <286593.r1865308470@nixpkgs.nixlore.dev>
+In-Reply-To: <286593@nixpkgs.nixlore.dev>
+References: <286593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286746#issuecomment-1929750856
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286593#pullrequestreview-1865308470
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you require an update to any package, please move it out of nodePackages to get updates to it easily.
+Approved.
 
-It's for wrangler and it uses bazel for the workerd parts which is not really feasible for me currently
+Logseq runs smoothly; re-indexing a simple graph also worked without any issues.
+
+Reviewed-by: kilianar <kilianar@users.noreply.github.com>

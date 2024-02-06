@@ -1,53 +1,415 @@
-From: "WessellUrdata" <WessellUrdata@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pairdrop: 1.7.6 -> 1.10.10
-Date: Tue, 06 Feb 2024 03:02:47 +0000
-Message-ID: <282200.c1928697947@nixpkgs.nixlore.dev>
-In-Reply-To: <282200@nixpkgs.nixlore.dev>
-References: <282200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.grpc-google-iam-v1: 0.12.7 -> 0.13.0
+Date: Tue, 06 Feb 2024 09:45:56 +0000
+Message-ID: <282075.c1929137716@nixpkgs.nixlore.dev>
+In-Reply-To: <282075@nixpkgs.nixlore.dev>
+References: <282075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282200#issuecomment-1928697947
-X-GitHub-Login: WessellUrdata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282075#issuecomment-1929137716
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doesn't work. Running the two binaries in the latest build, `pairdrop` and `.pairdrop-wrapped`, yield the following error message:
+Result of `nixpkgs-review pr 282075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```bash
-[tim@wessell:/nix/store/z5a1xp9li4mn106kxngijab1a6qw2mkg-pairdrop-1.10.6/bin]$ ./pairdrop 
-node:internal/modules/cjs/loader:1147
-  throw err;
-  ^
+  68 packages failed to build:
 
-Error: Cannot find module '/nix/store/z5a1xp9li4mn106kxngijab1a6qw2mkg-pairdrop-1.10.6/lib/index.js'
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1144:15)
-    at Module._load (node:internal/modules/cjs/loader:985:27)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:135:12)
-    at node:internal/main/run_main_module:28:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
+- apache-airflow
+- apache-airflow.dist
+- browsr
+- browsr.dist
+- chatgpt-retrieval-plugin
+- chatgpt-retrieval-plugin.dist
+- das
+- das.dist
+- dbx
+- dbx.dist
+- ggshield
+- ggshield.dist
+- irrd
+- irrd.dist
+- khoj
+- khoj.dist
+- libretranslate (python311Packages.libretranslate)
+- libretranslate.dist (python311Packages.libretranslate.dist)
+- nixops_unstable
+- nixops_unstable.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.farm-haystack
+- python311Packages.farm-haystack.dist
+- python311Packages.flask-appbuilder
+- python311Packages.flask-appbuilder.dist
+- python311Packages.ibis-framework
+- python311Packages.ibis-framework.dist
+- python311Packages.kmapper
+- python311Packages.kmapper.dist
+- python311Packages.labelbox
+- python311Packages.labelbox.dist
+- python311Packages.langchain
+- python311Packages.langchain.dist
+- python311Packages.papermill
+- python311Packages.papermill.dist
+- python311Packages.pycardano
+- python311Packages.pycardano.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.scikit-tda
+- python311Packages.scikit-tda.dist
+- streamlit (python311Packages.streamlit)
+- streamlit.dist (python311Packages.streamlit.dist)
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python312Packages.limits
+- python312Packages.limits.dist
+- tts
+- tts.dist
 
-Node.js v20.11.0
+  326 packages built:
 
-[tim@wessell:/nix/store/z5a1xp9li4mn106kxngijab1a6qw2mkg-pairdrop-1.10.6/bin]$ ./.pairdrop-wrapped 
-node:internal/modules/cjs/loader:1147
-  throw err;
-  ^
-
-Error: Cannot find module '/nix/store/z5a1xp9li4mn106kxngijab1a6qw2mkg-pairdrop-1.10.6/bin/index.js'
-    at Module._resolveFilename (node:internal/modules/cjs/loader:1144:15)
-    at Module._load (node:internal/modules/cjs/loader:985:27)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:135:12)
-    at node:internal/main/run_main_module:28:49 {
-  code: 'MODULE_NOT_FOUND',
-  requireStack: []
-}
-
-Node.js v20.11.0
-```
-
-`index.js` does not exist in either `./bin` or `./lib` directories.
-
-Tested on NixOS 23.11.3920.25e3d4c0d359 (Tapir)
+- adl
+- anime-downloader
+- anime-downloader.dist
+- apkleaks
+- apkleaks.dist
+- barman
+- barman.dist
+- baserow
+- baserow.dist
+- bikeshed
+- bikeshed.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- calibre-web
+- calibre-web.dist
+- cryptop
+- cryptop.dist
+- cve-bin-tool
+- cve-bin-tool.dist
+- dbt (python311Packages.dbt-core)
+- dbt.dist (python311Packages.dbt-core.dist)
+- deeptools
+- deeptools.dist
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- fit-trackee
+- fit-trackee.dist
+- git-annex-remote-googledrive
+- git-annex-remote-googledrive.dist
+- home-assistant-component-tests.enphase_envoy
+- home-assistant-component-tests.google_pubsub
+- home-assistant-component-tests.nest
+- home-assistant-component-tests.nibe_heatpump
+- home-assistant-component-tests.renault
+- home-assistant-component-tests.smart_meter_texas
+- home-assistant-component-tests.v2c
+- home-assistant-component-tests.yolink
+- hp2p
+- jadx
+- lektor
+- lektor.dist
+- luigi
+- luigi.dist
+- mnamer
+- mnamer.dist
+- mycli
+- mycli.dist
+- octoprint
+- octoprint.dist
+- picosnitch
+- picosnitch.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.aiokef
+- python311Packages.aiokef.dist
+- python311Packages.asf-search
+- python311Packages.asf-search.dist
+- python311Packages.atomman
+- python311Packages.atomman.dist
+- python311Packages.ax
+- python311Packages.ax.dist
+- python311Packages.botorch
+- python311Packages.botorch.dist
+- python311Packages.catboost
+- python311Packages.catboost.dist
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.chart-studio
+- python311Packages.chart-studio.dist
+- python311Packages.cloudpathlib
+- python311Packages.cloudpathlib.dist
+- python311Packages.compressai
+- python311Packages.compressai.dist
+- python311Packages.cufflinks
+- python311Packages.cufflinks.dist
+- python311Packages.dash
+- python311Packages.dash.dist
+- python311Packages.dbt-bigquery
+- python311Packages.dbt-bigquery.dist
+- python311Packages.dbt-postgres
+- python311Packages.dbt-postgres.dist
+- python311Packages.dbt-redshift
+- python311Packages.dbt-redshift.dist
+- python311Packages.dbt-semantic-interfaces
+- python311Packages.dbt-semantic-interfaces.dist
+- python311Packages.dbt-snowflake
+- python311Packages.dbt-snowflake.dist
+- python311Packages.deal
+- python311Packages.deal.dist
+- python311Packages.django-storages
+- python311Packages.django-storages.dist
+- python311Packages.duckdb
+- python311Packages.duckdb-engine
+- python311Packages.duckdb-engine.dist
+- python311Packages.duckdb.dist
+- python311Packages.dvc-gs
+- python311Packages.dvc-gs.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.etcd3
+- python311Packages.etcd3.dist
+- python311Packages.experiment-utilities
+- python311Packages.experiment-utilities.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.filedepot
+- python311Packages.filedepot.dist
+- python311Packages.flask-limiter
+- python311Packages.flask-limiter.dist
+- python311Packages.fuzzytm
+- python311Packages.fuzzytm.dist
+- python311Packages.gcsfs
+- python311Packages.gcsfs.dist
+- python311Packages.gensim
+- python311Packages.gensim.dist
+- python311Packages.google-cloud-appengine-logging
+- python311Packages.google-cloud-appengine-logging.dist
+- python311Packages.google-cloud-artifact-registry
+- python311Packages.google-cloud-artifact-registry.dist
+- python311Packages.google-cloud-asset
+- python311Packages.google-cloud-asset.dist
+- python311Packages.google-cloud-automl
+- python311Packages.google-cloud-automl.dist
+- python311Packages.google-cloud-bigquery
+- python311Packages.google-cloud-bigquery-logging
+- python311Packages.google-cloud-bigquery-logging.dist
+- python311Packages.google-cloud-bigquery.dist
+- python311Packages.google-cloud-bigtable
+- python311Packages.google-cloud-bigtable.dist
+- python311Packages.google-cloud-datacatalog
+- python311Packages.google-cloud-datacatalog.dist
+- python311Packages.google-cloud-dataproc
+- python311Packages.google-cloud-dataproc.dist
+- python311Packages.google-cloud-error-reporting
+- python311Packages.google-cloud-error-reporting.dist
+- python311Packages.google-cloud-iam-logging
+- python311Packages.google-cloud-iam-logging.dist
+- python311Packages.google-cloud-iot
+- python311Packages.google-cloud-iot.dist
+- python311Packages.google-cloud-kms
+- python311Packages.google-cloud-kms.dist
+- python311Packages.google-cloud-logging
+- python311Packages.google-cloud-logging.dist
+- python311Packages.google-cloud-pubsub
+- python311Packages.google-cloud-pubsub.dist
+- python311Packages.google-cloud-resource-manager
+- python311Packages.google-cloud-resource-manager.dist
+- python311Packages.google-cloud-secret-manager
+- python311Packages.google-cloud-secret-manager.dist
+- python311Packages.google-cloud-securitycenter
+- python311Packages.google-cloud-securitycenter.dist
+- python311Packages.google-cloud-spanner
+- python311Packages.google-cloud-spanner.dist
+- python311Packages.google-cloud-storage
+- python311Packages.google-cloud-storage.dist
+- python311Packages.google-cloud-tasks
+- python311Packages.google-cloud-tasks.dist
+- python311Packages.google-nest-sdm
+- python311Packages.google-nest-sdm.dist
+- python311Packages.gpytorch
+- python311Packages.gpytorch.dist
+- python311Packages.grpc-google-iam-v1
+- python311Packages.grpc-google-iam-v1.dist
+- python311Packages.icontract
+- python311Packages.icontract.dist
+- python311Packages.jaxtyping
+- python311Packages.jaxtyping.dist
+- python311Packages.jedi-language-server
+- python311Packages.jedi-language-server.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.limits
+- python311Packages.limits.dist
+- python311Packages.linear-operator
+- python311Packages.linear-operator.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.marshmallow-dataclass
+- python311Packages.marshmallow-dataclass.dist
+- python311Packages.monai-deploy
+- python311Packages.monai-deploy.dist
+- python311Packages.natasha
+- python311Packages.natasha.dist
+- python311Packages.navec
+- python311Packages.navec.dist
+- python311Packages.nibe
+- python311Packages.nibe.dist
+- python311Packages.optuna
+- python311Packages.optuna.dist
+- python311Packages.orange-canvas-core
+- python311Packages.orange-canvas-core.dist
+- python311Packages.orange-widget-base
+- python311Packages.orange-widget-base.dist
+- python311Packages.orange3
+- python311Packages.orange3.dist
+- python311Packages.pathy
+- python311Packages.pathy.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.plotly
+- python311Packages.plotly.dist
+- python311Packages.pyathena
+- python311Packages.pyathena.dist
+- python311Packages.pyenphase
+- python311Packages.pyenphase.dist
+- python311Packages.pygitguardian
+- python311Packages.pygitguardian.dist
+- python311Packages.pygls
+- python311Packages.pygls.dist
+- python311Packages.pylddwrap
+- python311Packages.pylddwrap.dist
+- python311Packages.pymatgen
+- python311Packages.pymatgen.dist
+- python311Packages.pysychonaut
+- python311Packages.pysychonaut.dist
+- python311Packages.pytrydan
+- python311Packages.pytrydan.dist
+- python311Packages.ray
+- python311Packages.ray.dist
+- python311Packages.renault-api
+- python311Packages.renault-api.dist
+- python311Packages.requests-cache
+- python311Packages.requests-cache.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.slovnet
+- python311Packages.slovnet.dist
+- python311Packages.slowapi
+- python311Packages.slowapi.dist
+- python311Packages.smart-meter-texas
+- python311Packages.smart-meter-texas.dist
+- python311Packages.smart-open
+- python311Packages.smart-open.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.sqlglot
+- python311Packages.sqlglot.dist
+- python311Packages.sumo
+- python311Packages.sumo.dist
+- python311Packages.synergy
+- python311Packages.synergy.dist
+- python311Packages.tenacity
+- python311Packages.tenacity.dist
+- python311Packages.teslajsonpy
+- python311Packages.teslajsonpy.dist
+- python311Packages.textual-universal-directorytree
+- python311Packages.textual-universal-directorytree.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.tvdb-api
+- python311Packages.tvdb-api.dist
+- python311Packages.typeguard
+- python311Packages.typeguard.dist
+- python311Packages.typeguard.doc
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python311Packages.weasel
+- python311Packages.weasel.dist
+- python311Packages.yolink-api
+- python311Packages.yolink-api.dist
+- python312Packages.aiokef
+- python312Packages.aiokef.dist
+- python312Packages.dash
+- python312Packages.dash.dist
+- python312Packages.dbt-semantic-interfaces
+- python312Packages.dbt-semantic-interfaces.dist
+- python312Packages.etcd3
+- python312Packages.etcd3.dist
+- python312Packages.grpc-google-iam-v1
+- python312Packages.grpc-google-iam-v1.dist
+- python312Packages.jaxtyping
+- python312Packages.jaxtyping.dist
+- python312Packages.jedi-language-server
+- python312Packages.jedi-language-server.dist
+- python312Packages.marshmallow-dataclass
+- python312Packages.marshmallow-dataclass.dist
+- python312Packages.monai-deploy
+- python312Packages.monai-deploy.dist
+- python312Packages.plotly
+- python312Packages.plotly.dist
+- python312Packages.pygitguardian
+- python312Packages.pygitguardian.dist
+- python312Packages.pygls
+- python312Packages.pygls.dist
+- python312Packages.pysychonaut
+- python312Packages.pysychonaut.dist
+- python312Packages.requests-cache
+- python312Packages.requests-cache.dist
+- python312Packages.tenacity
+- python312Packages.tenacity.dist
+- python312Packages.tvdb-api
+- python312Packages.tvdb-api.dist
+- python312Packages.typeguard
+- python312Packages.typeguard.dist
+- python312Packages.typeguard.doc
+- quark-engine
+- quark-engine.dist
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- ruff-lsp
+- ruff-lsp.dist
+- snakemake
+- snakemake.dist
+- sway-assign-cgroups
+- tandoor-recipes
+- theharvester
+- theharvester.dist
+- vimPlugins.YouCompleteMe
+- vscode-extensions.ms-python.python
+- wal_e
+- wal_e.dist
+- ycmd

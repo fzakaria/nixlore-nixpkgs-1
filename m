@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcdr: fix build issue due to doxygen warnings
-Date: Tue, 06 Feb 2024 16:42:39 +0000
-Message-ID: <285072.merged.1707237759@nixpkgs.nixlore.dev>
-In-Reply-To: <285072@nixpkgs.nixlore.dev>
-References: <285072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tests.nixpkgs-check-by-name: Syntactic `callPackage` detection and allow new package variants
+Date: Tue, 06 Feb 2024 17:21:19 +0000
+Message-ID: <285089.c1930411113@nixpkgs.nixlore.dev>
+In-Reply-To: <285089@nixpkgs.nixlore.dev>
+References: <285089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285072
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285089#issuecomment-1930411113
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7277751bc0ab45fc637e8c88db4ddf924ac8b731.
+My understanding was that this check would only apply if the "extra" parameter was empty `{}`. Thus exempting cases like:
+```
+new-package = callPackage ./pkgs/somewhere.nix { some-arg = true;};
+```

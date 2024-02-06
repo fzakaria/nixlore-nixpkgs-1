@@ -1,44 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/28] cargo-generate: 0.18.5 -> 0.19.0
-Date: Tue, 06 Feb 2024 15:18:58 +0000
-Message-ID: <286757.patch.943b9c80050a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/28] cargo-license: 0.6.0 -> 0.6.1
+Date: Tue, 06 Feb 2024 15:18:59 +0000
+Message-ID: <286757.patch.fc0e852af446@nixpkgs.nixlore.dev>
 In-Reply-To: <286757@nixpkgs.nixlore.dev>
 References: <286757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/943b9c80050a7557152d91bbc0f3098ed263575e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757/commits/fc0e852af4467c22c140a333ed18ee619dd14c8c
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 715d39b1b1ee6f43e4d98f55986104e87bf0c76b)
+(cherry picked from commit 4b595655e9284514cf0e62551402d0c187d6c0ea)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-generate/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-license/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-index 4fb099b3c0b1..869a0c8bbbc3 100644
---- a/pkgs/development/tools/rust/cargo-generate/default.nix
-+++ b/pkgs/development/tools/rust/cargo-generate/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-license/default.nix b/pkgs/development/tools/rust/cargo-license/default.nix
+index c6bb649866b8..27798f4ca85e 100644
+--- a/pkgs/development/tools/rust/cargo-license/default.nix
++++ b/pkgs/development/tools/rust/cargo-license/default.nix
+@@ -2,14 +2,14 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-generate";
--  version = "0.18.5";
-+  version = "0.19.0";
+   pname = "cargo-license";
+-  version = "0.6.0";
++  version = "0.6.1";
  
-   src = fetchFromGitHub {
-     owner = "cargo-generate";
-     repo = "cargo-generate";
-     rev = "v${version}";
--    sha256 = "sha256-be0jgjhaboutT+c3rRyp6fjmv8nAkggkcqofWmH83Zc=";
-+    sha256 = "sha256-OT2cjNYcEKk6Thnlq7SZvK2RJ6M1Zn62GrqpKbtrUdM=";
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-hBlyRk23gRfKdYuVnrFoDE883S32X9DFvTIsR2zfJck=";
++    sha256 = "sha256-qwyWj0vPWQOZYib2ZZutX25a4wwnG1kFAiRCWqGyVms=";
    };
  
--  cargoHash = "sha256-Sset3+jRm6yOUkvLYxBHdFvVCYOq3bvix9b3pnt7AV8=";
-+  cargoHash = "sha256-DAJsW3uKrSyIju7K13dMQFNOwE9WDuBuPx8imdPAxqk=";
+-  cargoHash = "sha256-4P2kR+Jxki62IdUKpMNL7hzBQWci2tKWrQXV5rkMXkw=";
++  cargoHash = "sha256-ifw/n7eejUWUqhieDLojuO3xgosn28NnjAKkq/ZSLEI=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   meta = with lib; {
+     description = "Cargo subcommand to see license of dependencies";

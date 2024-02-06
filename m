@@ -1,19 +1,29 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss-bridge: 2023-09-24 -> 2024-02-02
-Date: Tue, 06 Feb 2024 20:24:59 +0000
-Message-ID: <286392.r1866248183@nixpkgs.nixlore.dev>
-In-Reply-To: <286392@nixpkgs.nixlore.dev>
-References: <286392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Tue, 06 Feb 2024 20:26:43 +0000
+Message-ID: <286522.rc1480495642@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286392#pullrequestreview-1866248183
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480495642
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix b/pkgs/by-name/li/libappimage/xdg-utils-cxx.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    cmake
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Implementation of the FreeDesktop specifications to be used in c++ projects";
+> +    homepage = "https://github.com/azubieta/xdg-utils-cxx";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [];
 
-Looks good, I confirmed a config.php.ini is loaded correctly. Thanks.
+We do technically have a team (@NixOS/qt-kde), however it is currently just @ttuegel.
 
-Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
+If they're OK with it, I can add myself, you, and anyone else that wants to volunteer (@NickCao? @mjm?).

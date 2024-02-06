@@ -1,19 +1,18 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-viewer: 2.32 -> 3.02
-Date: Tue, 06 Feb 2024 13:26:42 +0000
-Message-ID: <286743.c1929599610@nixpkgs.nixlore.dev>
-In-Reply-To: <286743@nixpkgs.nixlore.dev>
-References: <286743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/knot: add support for XDP setups
+Date: Tue, 06 Feb 2024 13:31:18 +0000
+Message-ID: <286596.c1929613203@nixpkgs.nixlore.dev>
+In-Reply-To: <286596@nixpkgs.nixlore.dev>
+References: <286596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286743#issuecomment-1929599610
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596#issuecomment-1929613203
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Added two options in the latest change:
 
-  1 package built:
-
-- gpu-viewer
+- `enableXDP` with the same default as before, but now everyone may enable it at their own discrection
+- `checkConfig` as discussed

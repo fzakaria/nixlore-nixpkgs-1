@@ -1,17 +1,29 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: add wayland and package option
-Date: Tue, 06 Feb 2024 15:57:11 +0000
-Message-ID: <285138.c1930109904@nixpkgs.nixlore.dev>
-In-Reply-To: <285138@nixpkgs.nixlore.dev>
-References: <285138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.bash-language-server: Add shellcheck to bin path
+Date: Tue, 06 Feb 2024 19:43:44 +0000
+Message-ID: <285146.rc1480452758@nixpkgs.nixlore.dev>
+In-Reply-To: <285146.patch.b10b9598278e@nixpkgs.nixlore.dev>
+References: <285146@nixpkgs.nixlore.dev> <285146.patch.b10b9598278e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#issuecomment-1930109904
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285146#discussion_r1480452758
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We cannot compile x11 and wayland at the same time? :(
+> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+> @@ -40,6 +40,13 @@ final: prev: {
+>      };
+>    };
+>  
+> +  bash-language-server = prev.bash-language-server.override {
+> +    nativeBuildInputs = [ pkgs.buildPackages.makeWrapper ];
+> +    postInstall = ''
+> +      wrapProgram "$out/bin/bash-language-server" --prefix PATH : ${lib.makeBinPath [ pkgs.shellcheck ]}
 
-Unfortunately does not seem possible with espanso atm.
+```suggestion
+      wrapProgram "$out/bin/bash-language-server" \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.shellcheck ]}
+```
+looks nicer to me but that's just personal preference.

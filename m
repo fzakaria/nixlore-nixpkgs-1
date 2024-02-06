@@ -1,17 +1,20 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 8.18.7 -> 8.19.0
-Date: Tue, 06 Feb 2024 11:56:14 +0000
-Message-ID: <286529.r1864961821@nixpkgs.nixlore.dev>
-In-Reply-To: <286529@nixpkgs.nixlore.dev>
-References: <286529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-resource-manager: 1.11.0 -> 1.12.0
+Date: Tue, 06 Feb 2024 12:05:35 +0000
+Message-ID: <286282.c1929382370@nixpkgs.nixlore.dev>
+In-Reply-To: <286282@nixpkgs.nixlore.dev>
+References: <286282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286529#pullrequestreview-1864961821
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286282#issuecomment-1929382370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 286282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+  2 packages built:
+
+- python311Packages.google-cloud-resource-manager
+- python311Packages.google-cloud-resource-manager.dist

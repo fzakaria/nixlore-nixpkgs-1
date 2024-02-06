@@ -1,34 +1,58 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tectonic: wrap with a correct --web-bundle
+Subject: [PATCH 1/1] python311Packages.pontos: 24.1.2 -> 24.2.0
 Date: Tue, 06 Feb 2024 08:21:38 +0000
-Message-ID: <286615.rc1479378145@nixpkgs.nixlore.dev>
-In-Reply-To: <286615.patch.771e06e9eedb@nixpkgs.nixlore.dev>
-References: <286615@nixpkgs.nixlore.dev> <286615.patch.771e06e9eedb@nixpkgs.nixlore.dev>
+Message-ID: <286694.patch.360ba47d4046@nixpkgs.nixlore.dev>
+In-Reply-To: <286694@nixpkgs.nixlore.dev>
+References: <286694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286615#discussion_r1479378145
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286694/commits/360ba47d404658e9d59373aaa182cd229c2f8c0f
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tectonic/wrapper.nix b/pkgs/tools/typesetting/tectonic/wrapper.nix
-> @@ -1,41 +1,43 @@
-> [...]
-> -    # complete, and as of currently, upstream hasn't even reviewed it, or
-> -    # commented on the idea.
-> +    # Pin the version of the online TeX bundle that Tectonic's developer
-> +    # distribute, so that the `biber` version and the `biblatex` version
-> +    # distributed from there are compatible.
->      #
->      # Note also that upstream has announced that they will put less time and
->      # energy for the project:
+Diff: https://github.com/greenbone/pontos/compare/refs/tags/v24.1.2...v24.2.0
 
-Now that we match the biber version and the biblatex version by ourselves, we can be less apologetic regarding this issue, so I'd suggest writing instead of all this text:
+Changelog: https://github.com/greenbone/pontos/releases/tag/v24.2.0
+---
+ pkgs/development/python-modules/pontos/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-```suggestion
-    # Upstream is updating it's online TeX bundle slower then
-    # https://github.com/plk/biber . That's why we match here the `bundleURL`
-    # version with that of `biber-for-tectonic`. See also upstream discussion:
-    #
-    # https://github.com/tectonic-typesetting/tectonic/discussions/1122
+diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
+index 0ea724ed044b..0fa52ce34ee1 100644
+--- a/pkgs/development/python-modules/pontos/default.nix
++++ b/pkgs/development/python-modules/pontos/default.nix
+@@ -11,13 +11,14 @@
+ , python-dateutil
+ , pythonOlder
+ , semver
++, shtab
+ , rich
+ , tomlkit
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pontos";
+-  version = "24.1.2";
++  version = "24.2.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "greenbone";
+     repo = "pontos";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-t8mfAi5EG/k5dXsEjC5IpBn/adpSOhqCIkpZ2IMzMkQ=";
++    hash = "sha256-vvI8jOqEdC0YPecoR7otPFmitFlD0j7s9DALlqwB9DU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -40,6 +41,7 @@ buildPythonPackage rec {
+     packaging
+     python-dateutil
+     semver
++    shtab
+     rich
+     tomlkit
+   ] ++ httpx.optional-dependencies.http2;

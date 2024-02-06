@@ -1,19 +1,15 @@
-From: "yvesf" <yvesf@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qcad: fix build on aarch64-darwin
-Date: Tue, 06 Feb 2024 20:09:17 +0000
-Message-ID: <284316.r1866224368@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 20:30:24 +0000
+Message-ID: <284316.c1930701660@nixpkgs.nixlore.dev>
 In-Reply-To: <284316@nixpkgs.nixlore.dev>
 References: <284316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284316#pullrequestreview-1866224368
-X-GitHub-Login: yvesf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284316#issuecomment-1930701660
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can't test aarch64-darwin but change LGTM, no effect on x86_64-linux
-
-Reviewed-by: yvesf <yvesf@users.noreply.github.com>
+Wait, this isn't actually working, I'm going to close this.

@@ -1,30 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.types-colorama: 0.4.15.20240106 -> 0.4.15.20240205
-Date: Tue, 06 Feb 2024 11:31:40 +0000
-Message-ID: <286709.c1929327861@nixpkgs.nixlore.dev>
-In-Reply-To: <286709@nixpkgs.nixlore.dev>
-References: <286709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.42.4_=E2=86=92_2.42.5?=
+Date: Tue, 06 Feb 2024 11:31:52 +0000
+Message-ID: <286612.r1864919054@nixpkgs.nixlore.dev>
+In-Reply-To: <286612@nixpkgs.nixlore.dev>
+References: <286612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286709#issuecomment-1929327861
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286612#pullrequestreview-1864919054
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  12 packages built:
+Builds fine, tested briefly with Epiphany.
 
-- beautysh (python311Packages.beautysh)
-- beautysh.dist (python311Packages.beautysh.dist)
-- python311Packages.mdformat-beautysh
-- python311Packages.mdformat-beautysh.dist
-- python311Packages.types-colorama
-- python311Packages.types-colorama.dist
-- python312Packages.beautysh
-- python312Packages.beautysh.dist
-- python312Packages.mdformat-beautysh
-- python312Packages.mdformat-beautysh.dist
-- python312Packages.types-colorama
-- python312Packages.types-colorama.dist
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>

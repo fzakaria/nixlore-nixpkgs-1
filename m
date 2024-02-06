@@ -1,29 +1,23 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: refactor
-Date: Tue, 06 Feb 2024 00:30:19 +0000
-Message-ID: <286380.rc1479086938@nixpkgs.nixlore.dev>
-In-Reply-To: <286380.rc1477722474@nixpkgs.nixlore.dev>
-References: <286380@nixpkgs.nixlore.dev> <286380.rc1477722474@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 00:35:51 +0000
+Message-ID: <286380.rc1479089966@nixpkgs.nixlore.dev>
+In-Reply-To: <286380.rc1477722745@nixpkgs.nixlore.dev>
+References: <286380@nixpkgs.nixlore.dev> <286380.rc1477722745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1479086938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286380#discussion_r1479089966
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/at/atlauncher/package.nix b/pkgs/by-name/at/atlauncher/package.nix
-> @@ -1,50 +1,63 @@
-> [...]
-> +      repo = "ATLauncher";
-> +      rev = "v${version}";
-> +      sha256 = "sha256-9jOvElwb3jmO18MZOFqbB/mF75SdKufZvM1oWLKZDII=";
-> +    });
-> +    jar = (fetchurl {
-> +      url = "https://github.com/ATLauncher/ATLauncher/releases/download/v${version}/ATLauncher-${version}.jar";
-> +      hash = "sha256-Y3Xe85Pte55ijIpJubOCfqIodSfpigJte2i/6eYzyO8=";
-> +    });
+> @@ -56,4 +69,4 @@ stdenv.mkDerivation (finalAttrs: {
+>      platforms = platforms.all;
+>      sourceProvenance = [ sourceTypes.binaryBytecode ];
+>    };
+> -})
+> +}
 
-Fair enough. In that case I think you should keep the icon and .desktop
-file set up as they were previously, for simplicity's sake. No need to
-add extra sources if you don't have to.
+finalAttrs should be used in place of `rec` wherever possible. It makes overriding more effective and in your case, allows you to remove the `let` binding that you made, see: https://nixos.org/manual/nixpkgs/stable/#mkderivation-recursive-attributes

@@ -1,29 +1,17 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] winePackages{unstable,staging}: 9.0 -> 9.2, cleanup
-Date: Tue, 06 Feb 2024 09:37:19 +0000
-Message-ID: <286580.rc1479476460@nixpkgs.nixlore.dev>
-In-Reply-To: <286580.rc1479118129@nixpkgs.nixlore.dev>
-References: <286580@nixpkgs.nixlore.dev> <286580.rc1479118129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tectonic: wrap with a correct --web-bundle
+Date: Tue, 06 Feb 2024 09:38:57 +0000
+Message-ID: <286615.c1929125482@nixpkgs.nixlore.dev>
+In-Reply-To: <286615@nixpkgs.nixlore.dev>
+References: <286615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286580#discussion_r1479476460
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286615#issuecomment-1929125482
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -201,16 +200,15 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
-> [...]
->      license = with lib.licenses; [ lgpl21Plus ];
->      sourceProvenance = with lib.sourceTypes; [
->        fromSource
->        binaryNativeCode  # mono, gecko
->      ];
->      broken = stdenv.isDarwin && !supportFlags.mingwSupport;
-> -    description = if supportFlags.waylandSupport then "An Open Source implementation of the Windows API on top of OpenGL and Unix (with experimental Wayland support)" else "An Open Source implementation of the Windows API on top of X, OpenGL, and Unix";
-> -    platforms = if supportFlags.waylandSupport then (lib.remove "x86_64-darwin" prevPlatforms) else prevPlatforms;
+Done! Waiting for OfBorg and my nixpkgs-review!
 
-It is possible to build `wine-wayland` without Wayland. (This line was originally checking for the "wayland" release)
-
-If you meant "the evaluation will fail if `waylandSupport` is true because the dependencies don't exist on Darwin"... you are right, but that would also apply to other dependencies too.
+**Update:** fixed some minor typos in the comments.

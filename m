@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Tue, 06 Feb 2024 17:04:04 +0000
-Message-ID: <286284.rc1480258965@nixpkgs.nixlore.dev>
-In-Reply-To: <286284.rc1479756063@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev> <286284.rc1479756063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.mopeka-iot-ble: 0.5.0 -> 0.7.0
+Date: Tue, 06 Feb 2024 17:11:35 +0000
+Message-ID: <286521.c1930391815@nixpkgs.nixlore.dev>
+In-Reply-To: <286521@nixpkgs.nixlore.dev>
+References: <286521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#discussion_r1480258965
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286521#issuecomment-1930391815
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20309,6 +20309,8 @@ with pkgs;
->  
->    xcpretty = callPackage ../development/tools/xcpretty { };
->  
-> +  xcbeautify = callPackage ../by-name/xc/xcbeautify/package.nix { stdenv = gcc13Stdenv; };
-> +
+Result of `nixpkgs-review pr 286521` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This should be fixed by moving the package instead.
+  3 packages built:
+
+- home-assistant-component-tests.mopeka
+- python311Packages.mopeka-iot-ble
+- python311Packages.mopeka-iot-ble.dist

@@ -1,46 +1,38 @@
-From: "seth" <getchoo@tuta.io>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libtiff: build with webp & zstd support
+Subject: [PATCH 1/2] maintainers: add donteatoreo
 Date: Tue, 06 Feb 2024 21:23:40 +0000
-Message-ID: <286814.patch.5855b1f7195a@nixpkgs.nixlore.dev>
-In-Reply-To: <286814@nixpkgs.nixlore.dev>
-References: <286814@nixpkgs.nixlore.dev>
+Message-ID: <286815.patch.99abff8e9e98@nixpkgs.nixlore.dev>
+In-Reply-To: <286815@nixpkgs.nixlore.dev>
+References: <286815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286814/commits/5855b1f7195a917e4f0dea5216dc10baf8d4aa1f
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286815/commits/99abff8e9e98ee82f53e159944e5df3b29fb8411
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 4285443034fbe390d6c327a46b32fa7cee87f164)
 ---
- pkgs/development/libraries/libtiff/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/libtiff/default.nix b/pkgs/development/libraries/libtiff/default.nix
-index 8e735369e076..13ce0d971fc7 100644
---- a/pkgs/development/libraries/libtiff/default.nix
-+++ b/pkgs/development/libraries/libtiff/default.nix
-@@ -9,8 +9,10 @@
- 
- , libdeflate
- , libjpeg
-+, libwebp
- , xz
- , zlib
-+, zstd
- 
-   # for passthru.tests
- , libgeotiff
-@@ -65,8 +67,12 @@ stdenv.mkDerivation rec {
-   propagatedBuildInputs = [
-     libdeflate
-     libjpeg
-+    # libwebp depends on us; this will cause infinite
-+    # recursion otherwise
-+    (libwebp.override { tiffSupport = false; })
-     xz
-     zlib
-+    zstd
-   ];
- 
-   enableParallelBuilding = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 05c2179a64d4..a78d5499bc4c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4725,6 +4725,14 @@
+       fingerprint = "EE7D 158E F9E7 660E 0C33  86B2 8FC5 F7D9 0A5D 8F4D";
+     }];
+   };
++  donteatoreo = {
++    name = "DontEatOreo";
++    github = "DontEatOreo";
++    githubId = 57304299;
++    keys = [{
++      fingerprint = "33CD 5C0A 673C C54D 661E  5E4C 0DB5 361B EEE5 30AB";
++    }];
++  };
+   doriath = {
+     email = "tomasz.zurkowski@gmail.com";
+     github = "doriath";

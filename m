@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] youtube-music: 3.1.0 -> 3.2.2, little cleanup
+Subject: [PATCH 1/1] go_1_20: 1.20.13 -> 1.20.14
 Date: Tue, 06 Feb 2024 22:20:57 +0000
-Message-ID: <286804.rc1480609631@nixpkgs.nixlore.dev>
-In-Reply-To: <286804.patch.9c52c605731d@nixpkgs.nixlore.dev>
-References: <286804@nixpkgs.nixlore.dev> <286804.patch.9c52c605731d@nixpkgs.nixlore.dev>
+Message-ID: <286824.patch.a8db37019dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <286824@nixpkgs.nixlore.dev>
+References: <286824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286804#discussion_r1480609631
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286824/commits/a8db37019dbcb962d6a0a96b589154a6b259ef05
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/youtube-music/default.nix b/pkgs/applications/audio/youtube-music/default.nix
-> @@ -51,17 +46,15 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      outputHash = {
-> -      x86_64-linux = "sha256-Oy11V7FXfVhLUR9gX0sjQEFuVPFpbaVdT518oOSLcvA=";
-> -      aarch64-linux = "sha256-6nXemaGiQjp2stjjKItPJ62VcH5Q5pRf63qKtl2haXI=";
-> -      x86_64-darwin = "sha256-jSMAw+AMD63vqPckZjblw4EDngA4E8h0WlsZu3hUShY=";
-> +      x86_64-linux = "sha256-SOtueFJ+w6k9BQMbyd7xtbQ4CusExIEO5gMRywu4+0I=";
-> +      aarch64-linux = "sha256-MHnVoQMqDvCqNpmV/lFKGlGJErXZEKPjdWfgEUszu90=";
-> +      x86_64-darwin = "sha256-XK7qof8HQ3qf7Dwql04+0yWvHOPI5YanfID+y1VuM+Y=";
->        aarch64-darwin = "sha256-zujXURpIcw7IOw63AW167h6cywYXydhHZMzA2apGZAs=";
+Changelog: https://go.dev/doc/devel/release#go1.20
+---
+ pkgs/development/compilers/go/1.20.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-If someone could provide that it would be awesome. ofborg is taking it's sweet time
+diff --git a/pkgs/development/compilers/go/1.20.nix b/pkgs/development/compilers/go/1.20.nix
+index 2adeaf69bb11..5b3cbdd4cc81 100644
+--- a/pkgs/development/compilers/go/1.20.nix
++++ b/pkgs/development/compilers/go/1.20.nix
+@@ -46,11 +46,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.20.13";
++  version = "1.20.14";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-D+dFxTDy8dZxk688XqJSRr4HeYnsUXjfJm6XXzUyRJ4=";
++    hash = "sha256-Gu8yGg4+OLfpHS1+tkBAZmyr3Md9OD3jyVItDWm2f04=";
+   };
+ 
+   strictDeps = true;

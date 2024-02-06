@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Plasma 6
-Date: Tue, 06 Feb 2024 20:26:43 +0000
-Message-ID: <286522.rc1480495642@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 20:27:48 +0000
+Message-ID: <286522.rc1480496658@nixpkgs.nixlore.dev>
 In-Reply-To: <286522.rc1478583093@nixpkgs.nixlore.dev>
 References: <286522@nixpkgs.nixlore.dev> <286522.rc1478583093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480495642
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480496658
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [];
 
-We do technically have a team (@NixOS/qt-kde), however it is currently just @ttuegel.
-
-If they're OK with it, I can add myself, you, and anyone else that wants to volunteer (@NickCao? @mjm?).
+Count me in.

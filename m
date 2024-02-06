@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "naturallaw777" <naturallaw777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Tue, 06 Feb 2024 17:36:41 +0000
-Message-ID: <279789.rc1480317938@nixpkgs.nixlore.dev>
-In-Reply-To: <279789.patch.676a51c41fc8@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev> <279789.patch.676a51c41fc8@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
+Date: Tue, 06 Feb 2024 19:13:53 +0000
+Message-ID: <279638.c1930593433@nixpkgs.nixlore.dev>
+In-Reply-To: <279638@nixpkgs.nixlore.dev>
+References: <279638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1480317938
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638#issuecomment-1930593433
+X-GitHub-Login: naturallaw777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  ###### implementation
-> +
-> +  # services.udev implements hardware.firmware option,
-> +  # there is no point running EDIDs without it
-> +  config = lib.mkIf config.services.udev.enable {
+okay, well I will look into how to overly in a nix file. 
 
-Maybe it is cleaner to enabled udev below and depend on cfg.edid.packages here?
+Also, it is hard to maintain a package? As, maybe I could learn how to maintain this extension if @4JX will be unable to maintain it?

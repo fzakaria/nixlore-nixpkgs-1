@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-directory-connector: init GUI at 2023.10.0
-Date: Tue, 06 Feb 2024 17:12:13 +0000
-Message-ID: <284623.rc1480277281@nixpkgs.nixlore.dev>
-In-Reply-To: <284623.rc1478059437@nixpkgs.nixlore.dev>
-References: <284623@nixpkgs.nixlore.dev> <284623.rc1478059437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
+Date: Tue, 06 Feb 2024 18:22:40 +0000
+Message-ID: <284706.rc1480367533@nixpkgs.nixlore.dev>
+In-Reply-To: <284706.rc1480013439@nixpkgs.nixlore.dev>
+References: <284706@nixpkgs.nixlore.dev> <284706.rc1480013439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284623#discussion_r1480277281
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284706#discussion_r1480367533
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-> @@ -0,0 +1,103 @@
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk-11.0/cf-setup-hook.sh
+> @@ -1,6 +1,14 @@
 > [...]
+> +  export NIX_CFLAGS_COMPILE${role_post}="-F@out@/Library/Frameworks${cflags_compile_role:+ $cflags_compile_role}"
 > +
-> +      mkdir -p $out/libexec/bitwarden-directory-connector
-> +      cp -R build-cli node_modules $out/libexec/bitwarden-directory-connector
-> +
-> +      # needs to be wrapped with nodejs so that it can be executed
-> +      chmod +x $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js
-> +      mkdir -p $out/bin
-> +      ln -s $out/libexec/bitwarden-directory-connector/build-cli/bwdc.js $out/bin/bitwarden-directory-connector-cli
+> +  local ldflags_role_var="NIX_LDFLAGS${role_post}"
+> +  local ldflags_role="${!ldflags_role_var-}"
+> +  export NIX_LDFLAGS${role_post}+="${ldflags_role:+ }@out@/Library/Frameworks/CoreFoundation.framework/CoreFoundation.tbd"
+>  }
+>  
+> -preConfigureHooks+=(forceLinkCoreFoundationFramework)
 
-No, it just makes constructing overrides easier because you can omit the previous postInstall
+When does this run when not explicitly added to one of the *Hooks variables?

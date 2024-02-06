@@ -1,33 +1,33 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc/lua: mention the patching of interpreters
-Date: Tue, 06 Feb 2024 22:14:51 +0000
-Message-ID: <286822.patch.545c14d5e4d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] doc: update release notes for 24.05
+Date: Tue, 06 Feb 2024 22:14:52 +0000
+Message-ID: <286822.patch.99bb198cddd7@nixpkgs.nixlore.dev>
 In-Reply-To: <286822@nixpkgs.nixlore.dev>
 References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822/commits/545c14d5e4d65d8ac8aa282bf5720e83695cd1f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822/commits/99bb198cddd7c6d39d86736d5dbb27c9b0d21cd4
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-explain why they are patched in nixpkgs.
+with the lua patching
 ---
- doc/languages-frameworks/lua.section.md | 3 +++
+ nixos/doc/manual/release-notes/rl-2405.section.md | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
-index a6577a56a436..87cd0c4c90d7 100644
---- a/doc/languages-frameworks/lua.section.md
-+++ b/doc/languages-frameworks/lua.section.md
-@@ -17,6 +17,9 @@ The main package set contains aliases to these package sets, e.g.
- `luaPackages` refers to `lua5_1.pkgs` and `lua52Packages` to
- `lua5_2.pkgs`.
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index b4eea551d270..6c72ef30b87e 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -58,6 +58,9 @@ In addition to numerous new and upgraded packages, this release has the followin
+   }
+   ```
  
-+Note that nixpkgs patches the non-luajit interpreters to avoid referring to
-+`/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
++- lua interpreters default LUA_PATH and LUA_CPATH are not overriden by nixpkgs
++  anymore, we patch LUA_ROOT instead which is more respectful to upstream.
 +
- ### Installing Lua and packages {#installing-lua-and-packages}
+ - Plasma 6 is now available and can be installed with `services.xserver.desktopManager.plasma6.enable = true;`. Plasma 5 will likely be deprecated in the next release (24.11). Note that Plasma 6 runs as Wayland by default, and the X11 session needs to be explicitly selected if necessary.
  
- #### Lua environment defined in separate `.nix` file {#lua-environment-defined-in-separate-.nix-file}
+ ## New Services {#sec-release-24.05-new-services}

@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Linux kernels 2024-02-04
-Date: Tue, 06 Feb 2024 06:50:04 +0000
-Message-ID: <286296.c1928885821@nixpkgs.nixlore.dev>
-In-Reply-To: <286296@nixpkgs.nixlore.dev>
-References: <286296@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch --upgrade` behaviour should be consistent when installing the bootloader fails
+Date: Tue, 06 Feb 2024 07:06:25 +0000
+Message-ID: <286552.c1928902325@nixpkgs.nixlore.dev>
+In-Reply-To: <286552@nixpkgs.nixlore.dev>
+References: <286552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286296#issuecomment-1928885821
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286552#issuecomment-1928902325
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286664
+To clarify, here's what happened.
+
+`BOOTX64.EFI` was owned by another boot loader, i.e. not a systemd-boot binary. This caused `bootctl update` to exit non-zero even though it did update `systemd-bootx64.efi`, which terminated `systemd-boot-builder.py` before it was finished. On subsequent rebuilds, `bootctl update` was not invoked at all because `systemd-bootx64.efi` was found with the up-to-date version, so `systemd-boot-builder.py` was able to finish.
+
+This inconsistency is problematic, but I'm not sure what to do about it.

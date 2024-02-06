@@ -1,52 +1,51 @@
-From: "Yaroslav Bolyukin" <iam@lach.pw>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.openai-triton: add import-triton passthru test
-Date: Tue, 06 Feb 2024 15:58:28 +0000
-Message-ID: <286763.patch.962cceda8eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <286763@nixpkgs.nixlore.dev>
-References: <286763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] batman-adv: 2023.3 -> 2024.0
+Date: Tue, 06 Feb 2024 16:01:14 +0000
+Message-ID: <286737.r1865653135@nixpkgs.nixlore.dev>
+In-Reply-To: <286737@nixpkgs.nixlore.dev>
+References: <286737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286763/commits/962cceda8eb192453247dcc5a8ff32c10966197d
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286737#pullrequestreview-1865653135
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/openai-triton/default.nix     | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/openai-triton/default.nix b/pkgs/development/python-modules/openai-triton/default.nix
-index a0bc809fbdc5..018852bdc743 100644
---- a/pkgs/development/python-modules/openai-triton/default.nix
-+++ b/pkgs/development/python-modules/openai-triton/default.nix
-@@ -19,6 +19,9 @@
- , filelock
- , torchWithRocm
- , python
-+
-+, runCommand
-+
- , cudaPackages
- , cudaSupport ? config.cudaSupport
- }:
-@@ -158,7 +161,18 @@ buildPythonPackage rec {
-   # ];
- 
-   # Ultimately, torch is our test suite:
--  passthru.tests = { inherit torchWithRocm; };
-+  passthru.tests = {
-+    inherit torchWithRocm;
-+    # Implemented as alternative to pythonImportsCheck, in case if circular dependency on torch occurs again,
-+    # and pythonImportsCheck is commented back.
-+    import-triton = runCommand "import-triton" { nativeBuildInputs = [(python.withPackages (ps: [ps.openai-triton]))]; } ''
-+      python << \EOF
-+      import triton
-+      import triton.language
-+      EOF
-+      touch "$out"
-+    '';
-+  };
- 
-   pythonRemoveDeps = [
-     # Circular dependency, cf. https://github.com/openai/triton/issues/1374
+Hardened kernels continue to not build (that's fine).
+
+Result of `nixpkgs-review pr 286737` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages failed to build:
+
+- linuxPackages_4_19_hardened.batman_adv (linuxKernel.packages.linux_4_19_hardened.batman_adv)
+- linuxPackages_5_10_hardened.batman_adv (linuxKernel.packages.linux_5_10_hardened.batman_adv)
+- linuxPackages_5_4_hardened.batman_adv (linuxKernel.packages.linux_5_4_hardened.batman_adv)
+
+  21 packages built:
+
+- alfred
+- batctl
+- linuxKernel.packages.linux_4_19.batman_adv
+- linuxKernel.packages.linux_5_10.batman_adv
+- linuxKernel.packages.linux_5_15.batman_adv
+- linuxPackages_5_15_hardened.batman_adv (linuxKernel.packages.linux_5_15_hardened.batman_adv)
+- linuxKernel.packages.linux_5_4.batman_adv
+- linuxPackages.batman_adv (linuxKernel.packages.linux_6_1.batman_adv)
+- linuxPackages_hardened.batman_adv (linuxPackages_6_1_hardened.batman_adv)
+- linuxKernel.packages.linux_6_5.batman_adv
+- linuxPackages_6_5_hardened.batman_adv (linuxKernel.packages.linux_6_5_hardened.batman_adv)
+- linuxKernel.packages.linux_6_6.batman_adv
+- linuxPackages_6_6_hardened.batman_adv (linuxKernel.packages.linux_6_6_hardened.batman_adv)
+- linuxPackages_latest.batman_adv (linuxKernel.packages.linux_6_7.batman_adv)
+- linuxPackages_6_7_hardened.batman_adv (linuxKernel.packages.linux_6_7_hardened.batman_adv)
+- linuxPackages_latest-libre.batman_adv (linuxKernel.packages.linux_latest_libre.batman_adv)
+- linuxPackages-libre.batman_adv (linuxKernel.packages.linux_libre.batman_adv)
+- linuxPackages_lqx.batman_adv (linuxKernel.packages.linux_lqx.batman_adv)
+- linuxPackages_xanmod.batman_adv (linuxKernel.packages.linux_xanmod.batman_adv)
+- linuxPackages_xanmod_latest.batman_adv (linuxKernel.packages.linux_xanmod_latest.batman_adv ,linuxPackages_xanmod_stable.batman_adv)
+- linuxPackages_zen.batman_adv (linuxKernel.packages.linux_zen.batman_adv)
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

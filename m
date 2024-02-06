@@ -1,18 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "DirectorX" <DirectorX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/modules: implement a way to override a property based on its previous value
-Date: Tue, 06 Feb 2024 22:32:59 +0000
-Message-ID: <286578.c1930882245@nixpkgs.nixlore.dev>
-In-Reply-To: <286578@nixpkgs.nixlore.dev>
-References: <286578@nixpkgs.nixlore.dev>
+Subject: Package request: MySQL++
+Date: Tue, 06 Feb 2024 22:34:41 +0000
+Message-ID: <286826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286578#issuecomment-1930882245
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286826
+X-GitHub-Login: DirectorX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but I don't understand what's more complicated about it than override already is.
+**Project description**
 
-By making the overriding feature more capable and complex, we remove an incentive to write good declarative modules that properly support the use cases that might also be achievable with `mkForceWith` (or `mkPostMerge` or whatever).
-Users will be worse off, for being required to program rather than treat `configuration.nix` as a configuration file. Configuration UIs can not feasibly support it either.
+MySQL++ is a C++ wrapper for the [MySQL](http://mysql.com/) and [MariaDB](https://mariadb.org/) C APIs. It is built on the same principles as the Standard C++ Library to make dealing with the database as easy as dealing with std containers. MySQL++ lets you avoid the most repetitive sorts of SQL by providing native C++ interfaces for these common tasks.
+
+**Metadata**
+
+* homepage URL: https://tangentsoft.com/mysqlpp/wiki?name=MySQL%2B%2B&p&nsm
+* source URL: https://github.com/tangentsoft/mysqlpp
+* license: LGPL-2.1
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286826

@@ -1,56 +1,33 @@
 From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lua: update setup-hook to limit LUA_PATH size
-Date: Tue, 06 Feb 2024 22:14:50 +0000
-Message-ID: <286822.patch.0c9417100fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] doc/lua: mention the patching of interpreters
+Date: Tue, 06 Feb 2024 22:14:51 +0000
+Message-ID: <286822.patch.545c14d5e4d6@nixpkgs.nixlore.dev>
 In-Reply-To: <286822@nixpkgs.nixlore.dev>
 References: <286822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822/commits/0c9417100fb3172cfa874f0d8641471d91a94c76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286822/commits/545c14d5e4d65d8ac8aa282bf5720e83695cd1f8
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now that the lua interpreters include working directories with `./?.lua`
-in LUA_PATH, the current test includes every derivation which quickly
-becomes unreadable and unpractical.
-The test is adapted to add a folder only if it can find lua files in the
-subfolder.
+explain why they are patched in nixpkgs.
 ---
- .../interpreters/lua-5/hooks/setup-hook.sh        | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ doc/languages-frameworks/lua.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-index 7b2d2a4d83d8..3041b7f1c3f7 100644
---- a/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-+++ b/pkgs/development/interpreters/lua-5/hooks/setup-hook.sh
-@@ -13,11 +13,6 @@ nix_debug() {
- addToLuaSearchPathWithCustomDelimiter() {
-   local varName="$1"
-   local absPattern="$2"
--  # delete longest match starting from the lua placeholder '?'
--  local topDir="${absPattern%%\?*}"
--
--  # export only if the folder exists else LUA_PATH/LUA_CPATH grow too large
--  if [[ ! -d "$topDir" ]]; then return; fi
+diff --git a/doc/languages-frameworks/lua.section.md b/doc/languages-frameworks/lua.section.md
+index a6577a56a436..87cd0c4c90d7 100644
+--- a/doc/languages-frameworks/lua.section.md
++++ b/doc/languages-frameworks/lua.section.md
+@@ -17,6 +17,9 @@ The main package set contains aliases to these package sets, e.g.
+ `luaPackages` refers to `lua5_1.pkgs` and `lua52Packages` to
+ `lua5_2.pkgs`.
  
-   # export only if we haven't already got this dir in the search path
-   if [[ ${!varName-} == *"$absPattern"* ]]; then return; fi
-@@ -27,7 +22,15 @@ addToLuaSearchPathWithCustomDelimiter() {
-   # allowing relative modules to be used even when there are system modules.
-   if [[ ! -v "${varName}" ]]; then export "${varName}=;;"; fi
- 
--  export "${varName}=${!varName:+${!varName};}${absPattern}"
-+  # export only if the folder contains lua files
-+  shopt -s globstar
++Note that nixpkgs patches the non-luajit interpreters to avoid referring to
++`/usr` and have `;;` (a [placeholder](https://www.lua.org/manual/5.1/manual.html#pdf-package.path) replaced with the default LUA_PATH) work correctly.
 +
-+  for _file in ${absPattern/\?/\*\*}; do
-+    export "${varName}=${!varName:+${!varName};}${absPattern}"
-+    shopt -u globstar
-+    return;
-+  done
-+  shopt -u globstar
- }
+ ### Installing Lua and packages {#installing-lua-and-packages}
  
- addToLuaPath() {
+ #### Lua environment defined in separate `.nix` file {#lua-environment-defined-in-separate-.nix-file}

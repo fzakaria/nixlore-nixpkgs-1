@@ -1,27 +1,19 @@
-From: "k3d3" <k3d3@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvirt: substitute modules path
-Date: Tue, 06 Feb 2024 16:27:39 +0000
-Message-ID: <286330.rc1480170572@nixpkgs.nixlore.dev>
-In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
-References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-ai-generativelanguage: 0.5.0 -> 0.5.1
+Date: Tue, 06 Feb 2024 16:30:26 +0000
+Message-ID: <286115.r1865780934@nixpkgs.nixlore.dev>
+In-Reply-To: <286115@nixpkgs.nixlore.dev>
+References: <286115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1480170572
-X-GitHub-Login: k3d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286115#pullrequestreview-1865780934
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> +--- a/src/util/virpci.c
-> ++++ b/src/util/virpci.c
-> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
-> +     uname(&unameInfo);
-> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
-> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
-> +-        return -1;
-> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
+Approved.
 
-@jtojnar
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

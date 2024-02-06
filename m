@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: unstable-2024-02-04 -> unstable-2024-02-05
-Date: Tue, 06 Feb 2024 09:31:56 +0000
-Message-ID: <286636.merged.1707211916@nixpkgs.nixlore.dev>
-In-Reply-To: <286636@nixpkgs.nixlore.dev>
-References: <286636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mrboom: unstable-2024-01-23 -> unstable-2024-02-05
+Date: Tue, 06 Feb 2024 09:32:16 +0000
+Message-ID: <286619.r1864670800@nixpkgs.nixlore.dev>
+In-Reply-To: <286619@nixpkgs.nixlore.dev>
+References: <286619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286619#pullrequestreview-1864670800
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d4981b1ce5cf7467df8ef972030f626f8f75a49.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

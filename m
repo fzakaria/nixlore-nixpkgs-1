@@ -1,15 +1,15 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "NeuerUser" <NeuerUser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleport_15: init at 15.2.2, teleport_12: remove
-Date: Tue, 06 Feb 2024 17:46:31 +0000
-Message-ID: <285922.c1930459961@nixpkgs.nixlore.dev>
-In-Reply-To: <285922@nixpkgs.nixlore.dev>
-References: <285922@nixpkgs.nixlore.dev>
+Subject: Re: Kernel regression: keyboard issue with 6.6.13 and higher
+Date: Tue, 06 Feb 2024 18:03:27 +0000
+Message-ID: <286044.c1930486118@nixpkgs.nixlore.dev>
+In-Reply-To: <286044@nixpkgs.nixlore.dev>
+References: <286044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1930459961
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286044#issuecomment-1930486118
+X-GitHub-Login: NeuerUser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the advice @infinisil , I ended up utilizing `callPackages` and the check passes now.
+Bug is fixed upstream.

@@ -1,17 +1,19 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make gnome-keyring PAM module components configurable
-Date: Tue, 06 Feb 2024 16:27:14 +0000
-Message-ID: <284173.c1930240491@nixpkgs.nixlore.dev>
-In-Reply-To: <284173@nixpkgs.nixlore.dev>
-References: <284173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcad: fix build on aarch64-darwin
+Date: Tue, 06 Feb 2024 20:01:21 +0000
+Message-ID: <284316.c1930661479@nixpkgs.nixlore.dev>
+In-Reply-To: <284316@nixpkgs.nixlore.dev>
+References: <284316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173#issuecomment-1930240491
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284316#issuecomment-1930661479
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> however I haven't seen much movement upstream in keyring to do this.
+Result of `nixpkgs-review pr 284316` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Are you sure? https://gitlab.gnome.org/GNOME/gcr/-/merge_requests/67 was merged two months ago. Does that not mean that this is now ready?
+  1 package built:
+
+- qcad

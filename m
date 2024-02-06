@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libpng
-Date: Tue, 06 Feb 2024 10:21:34 +0000
-Message-ID: <278130.c1929201384@nixpkgs.nixlore.dev>
-In-Reply-To: <278130@nixpkgs.nixlore.dev>
-References: <278130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.yasi: use buildPythonPackage, fypp: move python application out of python-modules
+Date: Tue, 06 Feb 2024 11:18:40 +0000
+Message-ID: <278394.r1864895759@nixpkgs.nixlore.dev>
+In-Reply-To: <278394@nixpkgs.nixlore.dev>
+References: <278394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278130#issuecomment-1929201384
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278394#pullrequestreview-1864895759
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔 yes, I suppose such a race might be possible.  `xz` writing all that's needed into the pipe, then `tar` recognizing that it's the whole archive and finishing (and thus closing the pipe between them), then `xz` getting SIGPIPE and failing, even though it perhaps has nothing else to write.  When your CPUs are not fully utilized, `xz` would more likely manage to finish fast enough to avoid the signal.
+Approved.
+
+fypp changes are fine for me :)
+
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

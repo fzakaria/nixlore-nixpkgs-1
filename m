@@ -1,24 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.ldfparser: 0.22.0 -> 0.23.0
-Date: Tue, 06 Feb 2024 09:48:11 +0000
-Message-ID: <286712.c1929141651@nixpkgs.nixlore.dev>
-In-Reply-To: <286712@nixpkgs.nixlore.dev>
-References: <286712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: enable strictDeps
+Date: Tue, 06 Feb 2024 09:48:56 +0000
+Message-ID: <286564.r1864706496@nixpkgs.nixlore.dev>
+In-Reply-To: <286564@nixpkgs.nixlore.dev>
+References: <286564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286712#issuecomment-1929141651
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286564#pullrequestreview-1864706496
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286712` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- python311Packages.canmatrix
-- python311Packages.canmatrix.dist
-- python311Packages.canopen
-- python311Packages.canopen.dist
-- python311Packages.ldfparser
-- python311Packages.ldfparser.dist
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

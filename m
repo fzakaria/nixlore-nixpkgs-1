@@ -1,38 +1,15 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdal: 2.6.2 -> 2.6.3
-Date: Tue, 06 Feb 2024 09:33:58 +0000
-Message-ID: <286713.patch.a911614d00ae@nixpkgs.nixlore.dev>
-In-Reply-To: <286713@nixpkgs.nixlore.dev>
-References: <286713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] page: set meta.mainProgram
+Date: Tue, 06 Feb 2024 09:34:30 +0000
+Message-ID: <286574.merged.1707212070@nixpkgs.nixlore.dev>
+In-Reply-To: <286574@nixpkgs.nixlore.dev>
+References: <286574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286713/commits/a911614d00ae9a767fb5effae90eb960c290f7b4
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286574
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pdal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/pdal/default.nix b/pkgs/development/libraries/pdal/default.nix
-index edb2c866bdc1..83d451080c20 100644
---- a/pkgs/development/libraries/pdal/default.nix
-+++ b/pkgs/development/libraries/pdal/default.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pdal";
--  version = "2.6.2";
-+  version = "2.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "PDAL";
-     repo = "PDAL";
-     rev = finalAttrs.version;
--    sha256 = "sha256-bYTSmrel8MLza+OxO+aOSsnkahjjqRRqUiVwAk23Gxk=";
-+    sha256 = "sha256-wrgEbCYOGW1yrVxyX+UDa5jcUqab3letEGuvWnYvtac=";
-   };
- 
-   patches = [
+Merged into master as 7ac0d3d0603b98d825f4466615c91d5628b2abda.

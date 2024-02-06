@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Tue, 06 Feb 2024 01:36:17 +0000
-Message-ID: <284507.rc1479122958@nixpkgs.nixlore.dev>
-In-Reply-To: <284507.patch.8ba61ebb8acb@nixpkgs.nixlore.dev>
-References: <284507@nixpkgs.nixlore.dev> <284507.patch.8ba61ebb8acb@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 01:36:51 +0000
+Message-ID: <284507.rc1479123246@nixpkgs.nixlore.dev>
+In-Reply-To: <284507.rc1479122958@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev> <284507.rc1479122958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1479122958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1479123246
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -        { assertion = cfg.enableNvidia && pkgs.stdenv.isx86_64 -> config.hardware.opengl.driSupport32Bit or false;
 > +        { assertion = cfg.enableNvidia && pkgs.stdenv.isx86_64 && !cfg.package.supports-cdi -> config.hardware.opengl.driSupport32Bit or false;
 
-`or false`: is it ever not declared?
+won't notice the error if one removes the option later?

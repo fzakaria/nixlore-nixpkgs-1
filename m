@@ -1,17 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minesweep-rs: 6.0.50 -> 6.0.52
-Date: Tue, 06 Feb 2024 15:55:48 +0000
-Message-ID: <286019.c1930107215@nixpkgs.nixlore.dev>
-In-Reply-To: <286019@nixpkgs.nixlore.dev>
-References: <286019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.capnp: init at 3.6.0
+Date: Tue, 06 Feb 2024 15:57:20 +0000
+Message-ID: <285652.rc1480082236@nixpkgs.nixlore.dev>
+In-Reply-To: <285652.rc1479116795@nixpkgs.nixlore.dev>
+References: <285652@nixpkgs.nixlore.dev> <285652.rc1479116795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286019#issuecomment-1930107215
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652#discussion_r1480082236
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You may opt-out of the auto update by adding `# nixpkgs-update: no auto update`
+> diff --git a/pkgs/development/ocaml-modules/capnp/default.nix b/pkgs/development/ocaml-modules/capnp/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    capnproto
+> +  ];
+> +
+> +  buildInputs = [
+> +    result
 
-Is there anything like "if major version changes"?
+Read the `META` file, or run `ocamlfind query -r capnp`, or try to build a program that use this library.

@@ -1,19 +1,29 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch --upgrade` behaviour should be consistent when installing the bootloader fails
-Date: Tue, 06 Feb 2024 07:06:25 +0000
-Message-ID: <286552.c1928902325@nixpkgs.nixlore.dev>
-In-Reply-To: <286552@nixpkgs.nixlore.dev>
-References: <286552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetragon: init at 0.11.0
+Date: Tue, 06 Feb 2024 07:11:47 +0000
+Message-ID: <286147.rc1479309794@nixpkgs.nixlore.dev>
+In-Reply-To: <286147.patch.507aa326d57a@nixpkgs.nixlore.dev>
+References: <286147@nixpkgs.nixlore.dev> <286147.patch.507aa326d57a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286552#issuecomment-1928902325
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286147#discussion_r1479309794
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To clarify, here's what happened.
+> diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +    runHook preBuild
+> +    export HOME=$TMP
+> +    export LOCAL_CLANG=1
+> +    export LOCAL_CLANG_FORMAT=1
+> +    make tetragon
+> +    make tetragon-operator
+> +    make tetra
+> +    NIX_CFLAGS_COMPILE="-fno-stack-protector -Qunused-arguments" make tetragon-bpf
 
-`BOOTX64.EFI` was owned by another boot loader, i.e. not a systemd-boot binary. This caused `bootctl update` to exit non-zero even though it did update `systemd-bootx64.efi`, which terminated `systemd-boot-builder.py` before it was finished. On subsequent rebuilds, `bootctl update` was not invoked at all because `systemd-bootx64.efi` was found with the up-to-date version, so `systemd-boot-builder.py` was able to finish.
+I think this should be at the root of the attribute set, as such:
 
-This inconsistency is problematic, but I'm not sure what to do about it.
+`env.NIX_CFLAGS_COMPILE = "-fno-stack-protector -Qunused-arguments";`

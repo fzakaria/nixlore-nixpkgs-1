@@ -1,29 +1,21 @@
-From: "Raphael Das Gupta" <raphael.dasgupta@ost.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openrefine: set meta.mainProgram
-Date: Tue, 06 Feb 2024 13:02:49 +0000
-Message-ID: <286741.patch.13f691577549@nixpkgs.nixlore.dev>
-In-Reply-To: <286741@nixpkgs.nixlore.dev>
-References: <286741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pyfronius: 0.7.2 -> 0.7.3
+Date: Tue, 06 Feb 2024 13:05:03 +0000
+Message-ID: <286740.c1929501791@nixpkgs.nixlore.dev>
+In-Reply-To: <286740@nixpkgs.nixlore.dev>
+References: <286740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286741/commits/13f691577549b15da69e6c0c631546f4e0531a79
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286740#issuecomment-1929501791
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/openrefine/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 286740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/science/misc/openrefine/default.nix b/pkgs/applications/science/misc/openrefine/default.nix
-index fafdcb03ec03..8e3ea473d113 100644
---- a/pkgs/applications/science/misc/openrefine/default.nix
-+++ b/pkgs/applications/science/misc/openrefine/default.nix
-@@ -132,5 +132,6 @@ in maven'.buildMavenPackage {
-       binaryBytecode  # maven dependencies
-     ];
-     broken = stdenv.isDarwin;  # builds, doesn't run
-+    mainProgram = "refine";
-   };
- }
+  3 packages built:
+
+- home-assistant-component-tests.fronius
+- python311Packages.pyfronius
+- python311Packages.pyfronius.dist

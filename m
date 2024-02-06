@@ -1,50 +1,21 @@
-From: "Edmund Miller" <git@edmundmiller.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nextflow: Use latest openjdk
-Date: Tue, 06 Feb 2024 08:41:45 +0000
-Message-ID: <286701.patch.1a5de2d13f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <286701@nixpkgs.nixlore.dev>
-References: <286701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.plugwise: 0.36.3 -> 0.37.0
+Date: Tue, 06 Feb 2024 08:47:34 +0000
+Message-ID: <286697.c1929036661@nixpkgs.nixlore.dev>
+In-Reply-To: <286697@nixpkgs.nixlore.dev>
+References: <286697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286701/commits/1a5de2d13f7c4cf801a434355e8dd527b536f91f
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286697#issuecomment-1929036661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Think there's some speed ups in 19.
----
- pkgs/development/interpreters/nextflow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 286697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/nextflow/default.nix b/pkgs/development/interpreters/nextflow/default.nix
-index 8c3a3cec4ed3..5c9fcfc5fbbb 100644
---- a/pkgs/development/interpreters/nextflow/default.nix
-+++ b/pkgs/development/interpreters/nextflow/default.nix
-@@ -2,7 +2,7 @@
- , stdenv
- , fetchurl
- , makeWrapper
--, openjdk17
-+, openjdk
- , wget
- , which
- , gnused
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [
-     makeWrapper
--    openjdk17
-+    openjdk
-     wget
-     which
-     gnused
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     wrapProgram $out/bin/nextflow \
-       --prefix PATH : ${lib.makeBinPath nativeBuildInputs} \
--      --set JAVA_HOME ${openjdk17.home}
-+      --set JAVA_HOME ${openjdk.home}
-   '';
- 
-   meta = with lib; {
+  3 packages built:
+
+- home-assistant-component-tests.plugwise
+- python311Packages.plugwise
+- python311Packages.plugwise.dist

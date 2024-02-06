@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "misumisumi" <misumisumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.capnp: init at 3.6.0
-Date: Tue, 06 Feb 2024 01:28:01 +0000
-Message-ID: <285652.r1864122006@nixpkgs.nixlore.dev>
-In-Reply-To: <285652@nixpkgs.nixlore.dev>
-References: <285652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] xppen: init package with nixos module
+Date: Tue, 06 Feb 2024 02:01:22 +0000
+Message-ID: <285660.c1928646794@nixpkgs.nixlore.dev>
+In-Reply-To: <285660@nixpkgs.nixlore.dev>
+References: <285660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285652#pullrequestreview-1864122006
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285660#issuecomment-1928646794
+X-GitHub-Login: misumisumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`res` LGTM, but `capnp` needs a bit of polishing.
+I checked the driver installed on the KDE Neon VM, but I still couldn't find the `PenTabletrc` string. (Need to keep in mind that the tablet is not connected)
+
+I investigated the behavior in various communities, and it seems that at least in older versions, the specification was to write directly to files under `/usr/`. https://www.reddit.com/r/XPpen/comments/12xgoq0/linux_driversutility_the_most_insecure_piece_of/
+
+Anyway, as you say, `buildFHSEnv` is a pain, so I think it's okay to push it here.

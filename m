@@ -1,45 +1,15 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: ocf-resource-agents
-Date: Tue, 06 Feb 2024 14:46:24 +0000
-Message-ID: <286752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.34 -> 1.34.35
+Date: Tue, 06 Feb 2024 14:46:28 +0000
+Message-ID: <286695.merged.1707230788@nixpkgs.nixlore.dev>
+In-Reply-To: <286695@nixpkgs.nixlore.dev>
+References: <286695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286752
-X-GitHub-Login: matt1432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286695
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build pacemaker with ocf-resource-agents
-
-### Build log
-https://hydra.nixos.org/build/247269225/nixlog/3
-
-### Notify maintainers
-@ryantm @astro
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.76, NixOS, 24.05 (Uakari), 24.05.20240205.faf912b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/3qsyy1d9wlxy0zaa5l27nwis7cjf93qs-source`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/286752
+Merged into master as 3a6ff8ac7a3ae6e7326e0aa26b22889906fbe664.

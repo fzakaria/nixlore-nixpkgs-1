@@ -1,17 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] phoc: 0.31.0 -> 0.35.0
-Date: Tue, 06 Feb 2024 08:56:18 +0000
-Message-ID: <285487.c1929051471@nixpkgs.nixlore.dev>
-In-Reply-To: <285487@nixpkgs.nixlore.dev>
-References: <285487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openmpi: split dev into separate output, reduce closure size
+Date: Tue, 06 Feb 2024 10:11:38 +0000
+Message-ID: <285522.r1864755700@nixpkgs.nixlore.dev>
+In-Reply-To: <285522@nixpkgs.nixlore.dev>
+References: <285522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285487#issuecomment-1929051471
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285522#pullrequestreview-1864755700
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured out the reason for missing desktop launchers: My own configuration had broken the `PATH` setting for `sm.puri.Phosh.service`, meaning that only desktop entries with absolute paths in `ExecStart=` were available.
+Approved.
 
-In the process, I realised that we have `XDG_CURRENT_DESKTOP=GNOME` set as a default by `gnome-session`. This is fixed by copying more settings from upstream `phosh.service`.
+Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>

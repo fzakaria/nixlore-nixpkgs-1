@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetragon: init at 0.11.0
-Date: Tue, 06 Feb 2024 18:14:26 +0000
-Message-ID: <286147.c1930504631@nixpkgs.nixlore.dev>
-In-Reply-To: <286147@nixpkgs.nixlore.dev>
-References: <286147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nautilus-open-any-terminal: add to module-list.nix
+Date: Tue, 06 Feb 2024 18:21:49 +0000
+Message-ID: <286069.merged.1707243709@nixpkgs.nixlore.dev>
+In-Reply-To: <286069@nixpkgs.nixlore.dev>
+References: <286069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286147#issuecomment-1930504631
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286069
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286786
+Merged into master as 481c7ffc8e8c3cba594aa021f50e3dc122a4fb2b.

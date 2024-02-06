@@ -1,43 +1,15 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unison-ucm: 0.5.15 -> 0.5.17
-Date: Tue, 06 Feb 2024 22:17:44 +0000
-Message-ID: <286823.patch.cc12ef85673f@nixpkgs.nixlore.dev>
-In-Reply-To: <286823@nixpkgs.nixlore.dev>
-References: <286823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] youtube-music: 3.1.0 -> 3.2.2, little cleanup
+Date: Tue, 06 Feb 2024 22:20:12 +0000
+Message-ID: <286804.c1930859297@nixpkgs.nixlore.dev>
+In-Reply-To: <286804@nixpkgs.nixlore.dev>
+References: <286804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286823/commits/cc12ef85673fe315074f2cac40d72a83abd3d844
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286804#issuecomment-1930859297
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/unison/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
-index 56ca3a0104cf..f9f1934bb566 100644
---- a/pkgs/development/compilers/unison/default.nix
-+++ b/pkgs/development/compilers/unison/default.nix
-@@ -11,17 +11,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unison-code-manager";
--  version = "0.5.15";
-+  version = "0.5.17";
- 
-   src = if stdenv.isDarwin then
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
--      hash = "sha256-Umpu9WQhg6ln6aBb6bPVUZSax1Zeh6vcYHwmQuFRx2Y=";
-+      hash = "sha256-ymnioW+phbwIshs8DZupfe14oPUuunxSsT8rmifh914=";
-     }
-   else
-     fetchurl {
-       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
--      hash = "sha256-cFucBQcyye4F6Vep6O9buENFzqJ96q8/2cVr9NFvHB8=";
-+      hash = "sha256-vaK7dKkjCPCfEb9GvkOiJ3jY/Jxb31sf98de3WTMG/A=";
-     };
- 
-   # The tarball is just the prebuilt binary, in the archive root.
+I am a bit confused why ofborg is suggesting other things than when building locally despite running multiple rebuilds.

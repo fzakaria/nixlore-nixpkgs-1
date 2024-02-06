@@ -1,17 +1,15 @@
-From: "marcofeltmann" <marcofeltmann@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: tinygo
-Date: Tue, 06 Feb 2024 14:18:42 +0000
-Message-ID: <286566.c1929786955@nixpkgs.nixlore.dev>
-In-Reply-To: <286566@nixpkgs.nixlore.dev>
-References: <286566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 23.12.10 -> 24.02.05
+Date: Tue, 06 Feb 2024 14:20:32 +0000
+Message-ID: <286606.merged.1707229232@nixpkgs.nixlore.dev>
+In-Reply-To: <286606@nixpkgs.nixlore.dev>
+References: <286606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286566#issuecomment-1929786955
-X-GitHub-Login: marcofeltmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286606
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa I really appreciate hints on "you're doing it wrong", and it would be very helpful to have some additional "this is one way you can do it right".
-
-If I just merge the referenced commit I still need some advice on verifying it locally.
+Merged into master as 93325a3fc6f6c4e4c77063d7a45870bd80e7b0e6.

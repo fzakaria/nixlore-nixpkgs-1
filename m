@@ -1,47 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] python311Packages.fsspec: 2023.10.0 -> 2024.2.0, python311Packages.gcsfs: 2023.4.0 -> 2024.2.0, python311Packages.dvc-objects: 3.0.6 -> 4.0.1
-Date: Tue, 06 Feb 2024 08:31:32 +0000
-Message-ID: <286700@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] python311Packages.fsspec: 2023.10.0 -> 2024.2.0
+Date: Tue, 06 Feb 2024 08:31:33 +0000
+Message-ID: <286700.patch.edd1690181eb@nixpkgs.nixlore.dev>
+In-Reply-To: <286700@nixpkgs.nixlore.dev>
+References: <286700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286700/commits/edd1690181ebcd2c8e8c2249f652bf3afacdcb64
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/fsspec/filesystem_spec/compare/refs/tags/2023.10.0...2024.2.0
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/fsspec/filesystem_spec/raw/2024.2.0/docs/source/changelog.rst
 ---
+ pkgs/development/python-modules/fsspec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286700
-base-commit: 8cc79aa39bbc6eaedaf286ae655b224c71e02907
+diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+index a90fe66a48cc..008bb5a49842 100644
+--- a/pkgs/development/python-modules/fsspec/default.nix
++++ b/pkgs/development/python-modules/fsspec/default.nix
+@@ -29,7 +29,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fsspec";
+-  version = "2023.10.0";
++  version = "2024.2.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -38,7 +38,7 @@ buildPythonPackage rec {
+     owner = "fsspec";
+     repo = "filesystem_spec";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cLkCQQbb/AakDSz1NTrVlHh8LdgoqtjX8OPT+Nb1NA4=";
++    hash = "sha256-6ixHyfCPfsuCDGZ2X3szbkfD7QXRPar0zE+2ez0ZyQE=";
+   };
+ 
+   propagatedBuildInputs = [

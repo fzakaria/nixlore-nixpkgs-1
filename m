@@ -1,19 +1,40 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] procmail: fix `clang-16` build
-Date: Tue, 06 Feb 2024 20:39:58 +0000
-Message-ID: <286469.r1866276165@nixpkgs.nixlore.dev>
-In-Reply-To: <286469@nixpkgs.nixlore.dev>
-References: <286469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
+Date: Tue, 06 Feb 2024 20:44:02 +0000
+Message-ID: <286172.rc1480517127@nixpkgs.nixlore.dev>
+In-Reply-To: <286172.rc1480392881@nixpkgs.nixlore.dev>
+References: <286172@nixpkgs.nixlore.dev> <286172.rc1480392881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286469#pullrequestreview-1866276165
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#discussion_r1480517127
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/matrix/synapse.nix b/nixos/modules/services/matrix/synapse.nix
+> @@ -1022,15 +1096,26 @@ in {
+>            This is done by default unless you manually configure either of those settings.
+>          '';
+>        }
+> -    ];
+> +    ]
+> +    ++ (map (listener: {
+> +      assertion = listener.path == null || (listener.bind_addresses == null && listener.port == null && listener.tls == null);
 
-`nix build --impure --expr 'with import ./. {}; (procmail.overrideAttrs (oA: {stdenv = clangStdenv;}))'` builds for me
+I'm stuck at fixing the assertion. See the last fixup commit.
 
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+```
+trace: null
+
+[...]
+
+       error:
+       Failed assertions:
+       - Listener configured with UNIX domain socket () ignores the following options:
+         - bind_addresses=127.0.0.1 ::1
+         - port=8448
+         - tls=1
+ ````
+
+The `listener.path` traces as `null`, and the assertion checks for `listener.path != null`.

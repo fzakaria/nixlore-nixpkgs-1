@@ -1,27 +1,19 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-init: 23.4.2 -> 23.4.3
-Date: Tue, 06 Feb 2024 13:21:44 +0000
-Message-ID: <286528.r1865160074@nixpkgs.nixlore.dev>
-In-Reply-To: <286528@nixpkgs.nixlore.dev>
-References: <286528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lx-music-desktop: init at 2.6.0
+Date: Tue, 06 Feb 2024 13:32:46 +0000
+Message-ID: <286446.c1929619474@nixpkgs.nixlore.dev>
+In-Reply-To: <286446@nixpkgs.nixlore.dev>
+References: <286446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286528#pullrequestreview-1865160074
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286446#issuecomment-1929619474
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @oo-infty please reconsider closing this.
+> 
+> you can also set PR to draft @kirillrdy
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/286528
-
-2 packages built:
-cloud-init cloud-init.dist
-```
-
-Tests pass. LGTM.
-
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+Thank you for your guidance and I'm sorry for my delayed reply.  Currently I'm trying to build this package from sources, but unfortunately I encountered some troubles and had no idea. Given that it may take a long time for me to finish a better version, I'll close this pull request anyway.

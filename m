@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
-Date: Tue, 06 Feb 2024 21:41:09 +0000
-Message-ID: <284507.rc1480572116@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 21:47:32 +0000
+Message-ID: <284507.rc1480577650@nixpkgs.nixlore.dev>
 In-Reply-To: <284507.rc1479122163@nixpkgs.nixlore.dev>
 References: <284507@nixpkgs.nixlore.dev> <284507.rc1479122163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1480572116
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1480577650
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,10 @@ Content-Transfer-Encoding: 8bit
 > +      hardware.nvidia-container-toolkit.enable = lib.mkIf
 > +        (cfg.enableNvidia && cfg.package.supports-cdi) true;
 
-I find it confusing that `enableNvidia` must correspond to the dynamic configuration. Maybe we should rename the option? Sorry, you're clearly more aware of the context and I'm probably asking questions that should seem dumb, but I find it important to come to an understanding before we merge
+Yes, you are completely right. The naming is not optimal, I was just trying to not break user NixOS configurations. As of today, we have `virtualisation.podman.enableNvidia` and `virtualisation.docker.enableNvidia`.
+
+This adds the runtime wrappers, but with the CDI introduction, my plan was to not break user configurations, so they don't have to change anything, and this will behind the scenes, generate the right CDI configuration for them, and they can just do `docker run --device=...` or `podman run --device=...`.
+
+I think we can have better names, but I was prioritizing continuity, just connecting that to CDI instead of runtime wrappers, now that runtimes support CDI themselves.
+
+Also, I don't know the deprecation rules for NixOS options if we are going down that route.

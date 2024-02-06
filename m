@@ -1,22 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Tue, 06 Feb 2024 17:31:47 +0000
-Message-ID: <279789.rc1480309918@nixpkgs.nixlore.dev>
-In-Reply-To: <279789@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev>
+Date: Tue, 06 Feb 2024 17:32:09 +0000
+Message-ID: <279789.rc1480310608@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.patch.676a51c41fc8@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.patch.676a51c41fc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1480309918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1480310608
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -323,3 +323,5 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  - QtMultimedia has changed its default backend to `QT_MEDIA_BACKEND=ffmpeg` (previously `gstreamer` on Linux or `darwin` on MacOS).
->    The previous native backends remain available but are now minimally maintained. Refer to [upstream documentation](https://doc.qt.io/qt-6/qtmultimedia-index.html#ffmpeg-as-the-default-backend) for further details about each platform.
->  
-> +- New module `hardware.display` streamlines working with custom display configurations allowing workarounds for misbehaving monitors
+> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
+> @@ -0,0 +1,141 @@
+> +{ config, lib, pkgs, ... }:
+> +let
+> +  cfg = config.hardware.display;
+> +in
+> +{
+> +  ###### interface
 
-Please see the comment under the next headline
+Those are legacy comments and we shouldn't continue to cargo cult them.

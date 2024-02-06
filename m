@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/knot: add support for XDP setups
-Date: Tue, 06 Feb 2024 00:37:37 +0000
-Message-ID: <286596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/knot: add support for XDP setups
+Date: Tue, 06 Feb 2024 00:37:38 +0000
+Message-ID: <286596.patch.d1d8dd3e55ee@nixpkgs.nixlore.dev>
+In-Reply-To: <286596@nixpkgs.nixlore.dev>
+References: <286596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596/commits/d1d8dd3e55ee84f188bc543bf262f29da65dde3e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 The Express Data Path (XDP) is a way to circumvent the traditional Linux
 networking stack and instead run an eBPF program on your NIC, that makes
@@ -30,8 +30,8 @@ up the required capabilities and allow the AF_XDP address family.
 But on top of that, due to our strict hardening, we found two more
 requirements, that were communicated upstream while debugging this.
 
-- There is a requirement on AF_NETLINK, likely to query for and reconfigure
-  the relevant network interfaces
+- There is a requirement on AF_NETLINK, likely to query for and configure
+  the relevant network interface
 - Running eBPF programs requires access to the `bpf` syscall, which we
   deny through the `~@privileged` configuration.
 
@@ -39,37 +39,112 @@ In summary We now conditionally loosen the hardening of the unit once we
 detect that an XDP configuration is wanted. And since we cannot
 introspect arbitrary files from the `settingsFiles` option, we expose XDP
 support through the `enableXDP` toggle option on the module.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/knot.nix | 57 ++++++++++++++++++++--
+ 1 file changed, 52 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/286596
-base-commit: 40a7b182e0a00245d69f6b8c1dfd3ea4bfc6257c
+diff --git a/nixos/modules/services/networking/knot.nix b/nixos/modules/services/networking/knot.nix
+index 94c32586736a..1646e4c491b0 100644
+--- a/nixos/modules/services/networking/knot.nix
++++ b/nixos/modules/services/networking/knot.nix
+@@ -113,8 +113,7 @@ let
+   mkConfigFile = configString: pkgs.writeTextFile {
+     name = "knot.conf";
+     text = (concatMapStringsSep "\n" (file: "include: ${file}") cfg.keyFiles) + "\n" + configString;
+-    # TODO: maybe we could do some checks even when private keys complicate this?
+-    checkPhase = lib.optionalString (cfg.keyFiles == []) ''
++    checkPhase = lib.optionalString cfg.checkConfig ''
+       ${cfg.package}/bin/knotc --config=$out conf-check
+     '';
+   };
+@@ -144,6 +143,39 @@ in {
+     services.knot = {
+       enable = mkEnableOption (lib.mdDoc "Knot authoritative-only DNS server");
+ 
++      enableXDP = mkOption {
++        type = types.bool;
++        default = lib.hasAttrByPath [ "xdp" "listen" ] cfg.settings;
++        defaultText = ''
++          Enabled when the `xdp.listen` setting is configured through `settings`.
++        '';
++        example = true;
++        description = ''
++          Extends the systemd unit with permissions to allow for the use of
++          the eXpress Data Path (XDP).
++
++          ::: {.note}
++            Make sure to read up on functional [limitations](https://www.knot-dns.cz/docs/latest/singlehtml/index.html#mode-xdp-limitations)
++            when running in XDP mode.
++          :::
++        '';
++      };
++
++      checkConfig = mkOption {
++        type = types.bool;
++        # TODO: maybe we could do some checks even when private keys complicate this?
++        # conf-check fails hard on missing IPs/devices with XDP
++        default = cfg.keyFiles == [] && !cfg.enableXDP;
++        defaultText = ''
++          Disabled when the config uses `keyFiles` or `enableXDP`.
++        '';
++        example = false;
++        description = ''
++          Toggles the configuration test at build time. It runs in a
++          sandbox, and therefore cannot be used in all scenarios.
++        '';
++      };
++
+       extraArgs = mkOption {
+         type = types.listOf types.str;
+         default = [];
+@@ -210,7 +242,17 @@ in {
+       wants = [ "network.target" ];
+       after = ["network.target" ];
+ 
+-      serviceConfig = {
++      serviceConfig = let
++        # https://www.knot-dns.cz/docs/3.3/singlehtml/index.html#pre-requisites
++        xdpCapabilities = lib.optionals (cfg.enableXDP) [
++          "CAP_NET_ADMIN"
++          "CAP_NET_RAW"
++          "CAP_SYS_ADMIN"
++          "CAP_IPC_LOCK"
++        ] ++ lib.optionals (lib.versionOlder config.boot.kernelPackages.kernel.version "5.11") [
++          "CAP_SYS_RESOURCE"
++        ];
++      in {
+         Type = "notify";
+         ExecStart = "${cfg.package}/bin/knotd --config=${configFile} --socket=${socketFile} ${concatStringsSep " " cfg.extraArgs}";
+         ExecReload = "${knot-cli-wrappers}/bin/knotc reload";
+@@ -219,10 +261,10 @@ in {
+ 
+         AmbientCapabilities = [
+           "CAP_NET_BIND_SERVICE"
+-        ];
++        ] ++ xdpCapabilities;
+         CapabilityBoundingSet = [
+           "CAP_NET_BIND_SERVICE"
+-        ];
++        ] ++ xdpCapabilities;
+         DeviceAllow = "";
+         DevicePolicy = "closed";
+         LockPersonality = true;
+@@ -247,6 +289,9 @@ in {
+           "AF_INET"
+           "AF_INET6"
+           "AF_UNIX"
++        ] ++ lib.optionals (cfg.enableXDP) [
++          "AF_NETLINK"
++          "AF_XDP"
+         ];
+         RestrictNamespaces = true;
+         RestrictRealtime =true;
+@@ -258,6 +303,8 @@ in {
+         SystemCallFilter = [
+           "@system-service"
+           "~@privileged"
++        ] ++ optionals (cfg.enableXDP) [
++          "bpf"
+         ];
+         UMask = "0077";
+       };

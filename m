@@ -1,15 +1,19 @@
-From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwjs: 0.83.0 -> 0.84.0
-Date: Wed, 07 Feb 2024 20:10:59 +0000
-Message-ID: <286895.closed.1707336659@nixpkgs.nixlore.dev>
-In-Reply-To: <286895@nixpkgs.nixlore.dev>
-References: <286895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240115-3 -> 20240205
+Date: Wed, 07 Feb 2024 20:11:11 +0000
+Message-ID: <286970.c1932788033@nixpkgs.nixlore.dev>
+In-Reply-To: <286970@nixpkgs.nixlore.dev>
+References: <286970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286895
-X-GitHub-Login: MikaelFangel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286970#issuecomment-1932788033
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 286970` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools

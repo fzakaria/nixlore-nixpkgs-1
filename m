@@ -1,24 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apache-airflow: fix build
-Date: Wed, 07 Feb 2024 20:48:06 +0000
-Message-ID: <286828.rc1482072598@nixpkgs.nixlore.dev>
-In-Reply-To: <286828.patch.618c163729f1@nixpkgs.nixlore.dev>
-References: <286828@nixpkgs.nixlore.dev> <286828.patch.618c163729f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wofi: 1.3 -> 1.4
+Date: Wed, 07 Feb 2024 20:57:10 +0000
+Message-ID: <286897.c1932874961@nixpkgs.nixlore.dev>
+In-Reply-To: <286897@nixpkgs.nixlore.dev>
+References: <286897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286828#discussion_r1482072598
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286897#issuecomment-1932874961
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/apache-airflow/python-package.nix b/pkgs/servers/apache-airflow/python-package.nix
-> @@ -332,5 +332,9 @@ buildPythonPackage rec {
->      homepage = "https://airflow.apache.org/";
->      license = licenses.asl20;
->      maintainers = with maintainers; [ bhipple gbpdt ingenieroariel ];
-> +    knownVulnerabilities = [
-> +      "CVE-2023-50943"
-> +      " CVE-2023-50944"
+Result of `nixpkgs-review pr 286897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Typo
+  3 packages built:
+
+- wofi
+- wofi-emoji
+- wofi-pass

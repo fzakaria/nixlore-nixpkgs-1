@@ -1,48 +1,77 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] sourcehut.pagessrht: 0.13.0 -> 0.15.4
-Date: Wed, 07 Feb 2024 13:08:16 +0000
-Message-ID: <286993.patch.16c4501f965f@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] sourcehut.todosrht: 0.74.6 -> 0.75.6
+Date: Wed, 07 Feb 2024 13:08:17 +0000
+Message-ID: <286993.patch.3f35705fae43@nixpkgs.nixlore.dev>
 In-Reply-To: <286993@nixpkgs.nixlore.dev>
 References: <286993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993/commits/16c4501f965f1d0abc128dbc2885239a19d0ed5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993/commits/3f35705fae430ee2aed28c31d1838e0f71a41122
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also refactor it to the same common structure as all other sourcehut
+packages, thus opening the possibility to even further simplify this in
+the future.
+
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- pkgs/applications/version-management/sourcehut/pages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/sourcehut/todo.nix     | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/pages.nix b/pkgs/applications/version-management/sourcehut/pages.nix
-index ca608438687b..7fe3d6254fd5 100644
---- a/pkgs/applications/version-management/sourcehut/pages.nix
-+++ b/pkgs/applications/version-management/sourcehut/pages.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
+index 2fc9c4485fd7..cb446bde9d65 100644
+--- a/pkgs/applications/version-management/sourcehut/todo.nix
++++ b/pkgs/applications/version-management/sourcehut/todo.nix
+@@ -12,31 +12,35 @@
+ , setuptools
+ }:
  
- buildGoModule (rec {
-   pname = "pagessrht";
--  version = "0.13.0";
-+  version = "0.15.4";
+-buildPythonPackage rec {
+-  pname = "todosrht";
+-  version = "0.74.6";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
++let
++  version = "0.75.6";
++  gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.36"; };
  
    src = fetchFromSourcehut {
      owner = "~sircmpwn";
-     repo = "pages.sr.ht";
+     repo = "todo.sr.ht";
      rev = version;
--    sha256 = "sha256-vUN6c6cyhcLI8bKrFYKoxlBQ29VS/bowpSfBRmi47wg=";
-+    hash = "sha256-3kdQVIL7xaIPu2elxj1k+4/y75bd+OKP5+VPSniF7w8=";
+-    sha256 = "sha256-j12pCGfKf6+9R8NOBIrH2V4OuSMuncU6S1AMWFVoHts=";
++    hash = "sha256-BPJ1M9dX+xNIw++VZ0Si/rjnfI9BY95TE2o+u7JRVAU=";
    };
  
-   postPatch = ''
-@@ -20,7 +20,7 @@ buildGoModule (rec {
-       --replace "all: server" ""
-   '';
+-  postPatch = ''
+-    substituteInPlace Makefile \
+-      --replace "all: api" ""
+-  '';
+-
+   todosrht-api = buildGoModule ({
+     inherit src version;
+     pname = "todosrht-api";
+     modRoot = "api";
+-    vendorHash = "sha256-rvfG5F6ez8UM0dYVhKfzwtb7ZEJlaKMBAfKDbo3Aofc=";
+-  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
++    vendorHash = "sha256-vTKIJFE8AFR2eZFwG9ba6FWPW02og3ZVcrsqUnOkJIQ=";
++  } // gqlgen);
++in
++buildPythonPackage rec {
++  inherit src version;
++  pname = "todosrht";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace "all: api" ""
++  '';
  
--  vendorHash = "sha256-GKuHkUqSVBLN3k8YsFtxdmdHFkqKo9YZqDk2GBmbfWo=";
-+  vendorHash = "sha256-DP+6rxjiXzs0RbSuMD20XwO/+v7QXCNgXj2LxZ96lWE=";
- 
-   postInstall = ''
-     mkdir -p $out/share/sql/
+   nativeBuildInputs = [
+     setuptools

@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cmdstanpy: 1.2.0 -> 1.2.1
-Date: Wed, 07 Feb 2024 14:06:07 +0000
-Message-ID: <286861.c1932122675@nixpkgs.nixlore.dev>
-In-Reply-To: <286861@nixpkgs.nixlore.dev>
-References: <286861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.15 -> 1.1.0-rc.16
+Date: Wed, 07 Feb 2024 14:07:13 +0000
+Message-ID: <286943.merged.1707314833@nixpkgs.nixlore.dev>
+In-Reply-To: <286943@nixpkgs.nixlore.dev>
+References: <286943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286861#issuecomment-1932122675
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286943
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286861` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.cmdstanpy
-- python311Packages.cmdstanpy.dist
-- python311Packages.prophet
-- python311Packages.prophet.dist
+Merged into master as a3ed4692b7bb68563541f9886a055b07e8675c3b.

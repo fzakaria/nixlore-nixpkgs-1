@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "junglerobba" <junglerobba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.cf-xarray: 0.8.8 -> 0.9.0
-Date: Wed, 07 Feb 2024 18:36:06 +0000
-Message-ID: <287041.patch.69e3b586a226@nixpkgs.nixlore.dev>
-In-Reply-To: <287041@nixpkgs.nixlore.dev>
-References: <287041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.3.2 -> 0.4.0-unstable-2024-02-06
+Date: Wed, 07 Feb 2024 18:36:25 +0000
+Message-ID: <287038.rc1481922656@nixpkgs.nixlore.dev>
+In-Reply-To: <287038.rc1481919309@nixpkgs.nixlore.dev>
+References: <287038@nixpkgs.nixlore.dev> <287038.rc1481919309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287041/commits/69e3b586a2268b6b56e573330a1ab02efa8379f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287038#discussion_r1481922656
+X-GitHub-Login: junglerobba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cf-xarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+> @@ -19,16 +19,18 @@ in rustPlatform.buildRustPackage {
+> [...]
+> -  cargoHash = "sha256-ZOWoUBna8U0A/sYwXMf4Z7Vi+KqM7VinWhmtO8Q0HtU=";
+> +  cargoHash = "sha256-OFqxZu/It1j+MihN2Mb6yNBf90AZk7PVL82ml2jjjQo=";
+>  
+>    passthru.tests.version = testers.testVersion {
+>      package = tmux-sessionizer;
+>    };
+>  
+> +  OPENSSL_NO_VENDOR = 1;
 
-diff --git a/pkgs/development/python-modules/cf-xarray/default.nix b/pkgs/development/python-modules/cf-xarray/default.nix
-index fcbc6f6f20d5..9dd92914cb63 100644
---- a/pkgs/development/python-modules/cf-xarray/default.nix
-+++ b/pkgs/development/python-modules/cf-xarray/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "cf-xarray";
--  version = "0.8.8";
-+  version = "0.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "xarray-contrib";
-     repo = "cf-xarray";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-memz0VDhxnSHOFaEhFYy/sqRifcu905EGovGduS0YBQ=";
-+    hash = "sha256-MlI5Wx0GOcXPRb/p0sPyAtbf84g3LQKVxCZLBfEIGLo=";
-   };
- 
-   nativeBuildInputs = [
+I did a global search for this env var and a bunch of packages had it already, so I thought this was a common fix, but I can add a comment if you like

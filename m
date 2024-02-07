@@ -1,27 +1,23 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: chameleon
-Date: Wed, 07 Feb 2024 23:25:54 +0000
-Message-ID: <287088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qpsolvers: specify optional dependencies
+Date: Wed, 07 Feb 2024 23:28:44 +0000
+Message-ID: <287076.c1933109907@nixpkgs.nixlore.dev>
+In-Reply-To: <287076@nixpkgs.nixlore.dev>
+References: <287076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287088
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287076#issuecomment-1933109907
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> thanks. the optional-dependencies bit seems more convoluted and copy / paste than it needs to be. before i closed my change i was looking to take an array of solvers, eg: `open_source_solvers` and generate the key / value pairs but needed more time to figure out how to generate an attribute set eg:
+> 
+> ```nix
+> builtins.listToAttrs  (map (f: { name = f.pname; value = f; }) (with python3Packages; [ clarabel cvxopt ]))
+> ```
+> 
+> but that just looked convoluted and using `f.pname` seemed wrong.
 
- 🦎 Theme your linux system to match any image
-
-**Metadata**
-
-* homepage URL: https://github.com/GideonWolfe/Chameleon
-* source URL: https://github.com/GideonWolfe/Chameleon
-* license: [tbd](https://github.com/GideonWolfe/Chameleon/issues/15)
-* platforms: unix, linux, darwin, ...
-
-note that this project appears to be distinct from the [identically named python package we had packaged before](https://github.com/NixOS/nixpkgs/blob/4e64a102394936d095615347c97ac03a96db94ee/pkgs/development/python-modules/chameleon/default.nix#L7).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287088
+That wouldn't work because the keys in the optional-dependencies attrset don't all correspond to the pnames.

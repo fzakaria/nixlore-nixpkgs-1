@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bzmrgonz" <bzmrgonz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtest: 1.12.1 -> 1.14.0
-Date: Wed, 07 Feb 2024 17:21:04 +0000
-Message-ID: <282245.c1932525421@nixpkgs.nixlore.dev>
-In-Reply-To: <282245@nixpkgs.nixlore.dev>
-References: <282245@nixpkgs.nixlore.dev>
+Subject: Re: Stirling PDF
+Date: Wed, 07 Feb 2024 21:47:31 +0000
+Message-ID: <282169.c1932993162@nixpkgs.nixlore.dev>
+In-Reply-To: <282169@nixpkgs.nixlore.dev>
+References: <282169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282245#issuecomment-1932525421
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282169#issuecomment-1932993162
+X-GitHub-Login: bzmrgonz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The release note URLs should go into the commit message.
+Thank you for your help @TomaSajt .  Much appreciated.. sorry for the delay. had a rough week last and it spilled into this one.   Looking forward to using stirling-pdf on nixos.

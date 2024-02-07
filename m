@@ -1,15 +1,22 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appliance-repart-image: use UKI in docs
-Date: Wed, 07 Feb 2024 12:06:51 +0000
-Message-ID: <286717.c1931910657@nixpkgs.nixlore.dev>
-In-Reply-To: <286717@nixpkgs.nixlore.dev>
-References: <286717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.py-dmidecode: 0.1.2 -> 0.1.3
+Date: Wed, 07 Feb 2024 12:11:08 +0000
+Message-ID: <286944.c1931917373@nixpkgs.nixlore.dev>
+In-Reply-To: <286944@nixpkgs.nixlore.dev>
+References: <286944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286717#issuecomment-1931910657
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286944#issuecomment-1931917373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know if it makes sense to keep the non-UKI example around as well?
+Result of `nixpkgs-review pr 286944` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.py-dmidecode
+- python311Packages.py-dmidecode.dist
+- python312Packages.py-dmidecode
+- python312Packages.py-dmidecode.dist

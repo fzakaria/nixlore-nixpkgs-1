@@ -1,95 +1,75 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.pygount: init at 1.6.1
-Date: Wed, 07 Feb 2024 16:16:07 +0000
-Message-ID: <287019.patch.a00dbb5af5b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.edk2-pytool-library: 0.20.0 -> 0.21.2
+Date: Wed, 07 Feb 2024 16:16:08 +0000
+Message-ID: <287019.patch.76398c6de30f@nixpkgs.nixlore.dev>
 In-Reply-To: <287019@nixpkgs.nixlore.dev>
 References: <287019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287019/commits/a00dbb5af5b7456a7b8d3fadbf672b4d5caceeb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287019/commits/76398c6de30f5b5e668f24b4242d418cc712ca68
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pygount/default.nix        | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pygount/default.nix
+Diff: https://github.com/tianocore/edk2-pytool-library/compare/refs/tags/v0.20.0...v0.21.2
 
-diff --git a/pkgs/development/python-modules/pygount/default.nix b/pkgs/development/python-modules/pygount/default.nix
-new file mode 100644
-index 000000000000..6239ac9dd841
---- /dev/null
-+++ b/pkgs/development/python-modules/pygount/default.nix
-@@ -0,0 +1,56 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
-+, chardet
-+, gitpython
-+, pygments
-+, rich
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pygount";
-+  version = "1.6.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "roskakori";
-+    repo = "pygount";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-j+mXIyF/54MCm0yv7Z+ymy/EeZz7iS/a+/5I9lo1+Zo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  propagatedBuildInputs = [
-+    chardet
-+    gitpython
-+    pygments
-+    rich
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # requires network access
-+    "test_can_find_files_from_mixed_cloned_git_remote_url_and_local"
-+    "test_can_extract_and_close_and_find_files_from_cloned_git_remote_url_with_revision"
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pygount"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Count lines of code for hundreds of languages using pygments";
-+    homepage = "https://github.com/roskakori/pygount";
-+    changelog = "https://github.com/roskakori/pygount/blob/${src.rev}/CHANGES.md";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ nickcao ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 03bb52d050b0..42c03c79f7eb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9504,6 +9504,8 @@ self: super: with self; {
+Changelog: https://github.com/tianocore/edk2-pytool-library/releases/tag/v0.21.2
+---
+ .../python-modules/edk2-pytool-library/default.nix  | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/edk2-pytool-library/default.nix b/pkgs/development/python-modules/edk2-pytool-library/default.nix
+index 2f4442161f55..cdfb91d72042 100644
+--- a/pkgs/development/python-modules/edk2-pytool-library/default.nix
++++ b/pkgs/development/python-modules/edk2-pytool-library/default.nix
+@@ -4,19 +4,19 @@
+ , fetchFromGitHub
+ , setuptools
+ , setuptools-scm
+-, pythonRelaxDepsHook
+ , pyasn1
+ , pyasn1-modules
+ , cryptography
+ , joblib
+ , gitpython
+ , sqlalchemy
++, pygount
+ , pytestCheckHook
+ }:
  
-   pygnmi = callPackage ../development/python-modules/pygnmi { };
+ buildPythonPackage rec {
+   pname = "edk2-pytool-library";
+-  version = "0.20.0";
++  version = "0.21.2";
+   pyproject = true;
  
-+  pygount = callPackage ../development/python-modules/pygount { };
-+
-   pygti = callPackage ../development/python-modules/pygti { };
+   disabled = pythonOlder "3.10";
+@@ -25,18 +25,12 @@ buildPythonPackage rec {
+     owner = "tianocore";
+     repo = "edk2-pytool-library";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-uqXQbSk/diyTq4d+J1ubc6ylJpETmJt699vfbSuY290=";
++    hash = "sha256-xJ5OuQXvccgEjzuMqa75+mv3MipgdsiHc9yjrZYoCow=";
+   };
  
-   pyheck = callPackage ../development/python-modules/pyheck { };
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+-    pythonRelaxDepsHook
+-  ];
+-
+-  pythonRelaxDeps = [
+-    "tinydb"
+-    "joblib"
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -46,6 +40,7 @@ buildPythonPackage rec {
+     joblib
+     gitpython
+     sqlalchemy
++    pygount
+   ];
+ 
+   nativeCheckInputs = [

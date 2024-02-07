@@ -1,17 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pg_featureserv: 1.3.0 -> 1.3.1
-Date: Wed, 07 Feb 2024 18:37:13 +0000
-Message-ID: <286925.r1868524131@nixpkgs.nixlore.dev>
-In-Reply-To: <286925@nixpkgs.nixlore.dev>
-References: <286925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.3.2 -> 0.4.0-unstable-2024-02-06
+Date: Wed, 07 Feb 2024 18:37:55 +0000
+Message-ID: <287038.c1932648676@nixpkgs.nixlore.dev>
+In-Reply-To: <287038@nixpkgs.nixlore.dev>
+References: <287038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286925#pullrequestreview-1868524131
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287038#issuecomment-1932648676
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 287038` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+  1 package built:
+
+- tmux-sessionizer

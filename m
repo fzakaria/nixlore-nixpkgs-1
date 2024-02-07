@@ -1,40 +1,32 @@
-From: "nixpkgs-upkeep-bot" <skainsworth@gmail.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.wandb: 0.16.0 -> 0.16.3
-Date: Wed, 07 Feb 2024 00:26:07 +0000
-Message-ID: <286848.patch.ba1a3eca8956@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.wandb: prefer `pyproject = true`
+Date: Wed, 07 Feb 2024 00:26:08 +0000
+Message-ID: <286848.patch.ec752e7ba24e@nixpkgs.nixlore.dev>
 In-Reply-To: <286848@nixpkgs.nixlore.dev>
 References: <286848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286848/commits/ba1a3eca8956eb15f09bc77a06dbd0fa861a1fdc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286848/commits/ec752e7ba24ecc2d1dcf0bc071d3af0305c3c710
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/development/python-modules/wandb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wandb/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index 654d63981a65..f34aab546ada 100644
+index f34aab546ada..13936805122c 100644
 --- a/pkgs/development/python-modules/wandb/default.nix
 +++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -55,7 +55,7 @@
- 
+@@ -56,7 +56,7 @@
  buildPythonPackage rec {
    pname = "wandb";
--  version = "0.16.0";
-+  version = "0.16.3";
-   format = "pyproject";
+   version = "0.16.3";
+-  format = "pyproject";
++  pyproject = true;
  
    disabled = pythonOlder "3.6";
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-XXs9KjiAPzZ932r4UJ87RpM+qhg/bNDWEYsq2Ua6SRw=";
-+    hash = "sha256-YIL/tBUTwt/bkEjlVTRmcWV3XL+l8GZ3TejkPSLcMlM=";
-   };
  
-   patches = [

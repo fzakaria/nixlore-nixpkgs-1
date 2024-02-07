@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astyle: 3.4.11 -> 3.4.12
-Date: Wed, 07 Feb 2024 13:38:09 +0000
-Message-ID: <286894.merged.1707313089@nixpkgs.nixlore.dev>
-In-Reply-To: <286894@nixpkgs.nixlore.dev>
-References: <286894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ignite-cli: 28.1.1 -> 28.2.0
+Date: Wed, 07 Feb 2024 13:38:25 +0000
+Message-ID: <286890.merged.1707313105@nixpkgs.nixlore.dev>
+In-Reply-To: <286890@nixpkgs.nixlore.dev>
+References: <286890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9f1285a3b153cfbf6c2396f7102b84939c05af5.
+Merged into master as 4d444d930320eb71908083eb9de588e0ae1381f0.

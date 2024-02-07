@@ -1,64 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.grpc-interceptor: 0.15.3 -> 0.15.4
-Date: Wed, 07 Feb 2024 06:49:09 +0000
-Message-ID: <286915.patch.ea4a1d1e4946@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.google-cloud-spanner: 3.41.0 -> 3.42.0
+Date: Wed, 07 Feb 2024 06:49:10 +0000
+Message-ID: <286915.patch.99d8d50cd540@nixpkgs.nixlore.dev>
 In-Reply-To: <286915@nixpkgs.nixlore.dev>
 References: <286915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286915/commits/ea4a1d1e494647b715cb69ca01c24ec251ad92a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286915/commits/99d8d50cd5408aab36d91d211c41d3591fb68f7f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/d5h-foss/grpc-interceptor/compare/refs/tags/v0.15.3...v0.15.4
-
-Changelog: https://github.com/d5h-foss/grpc-interceptor/releases/tag/v0.15.4
+Changelog: https://github.com/googleapis/python-spanner/blob/v3.42.0/CHANGELOG.md
 ---
- .../python-modules/grpc-interceptor/default.nix  | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ .../python-modules/google-cloud-spanner/default.nix         | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/grpc-interceptor/default.nix b/pkgs/development/python-modules/grpc-interceptor/default.nix
-index a940aa17de74..0cac6c05106f 100644
---- a/pkgs/development/python-modules/grpc-interceptor/default.nix
-+++ b/pkgs/development/python-modules/grpc-interceptor/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , pythonOlder
- , poetry-core
- , grpcio
-@@ -12,8 +11,8 @@
+diff --git a/pkgs/development/python-modules/google-cloud-spanner/default.nix b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+index ab352fa62569..69cc1914c5ab 100644
+--- a/pkgs/development/python-modules/google-cloud-spanner/default.nix
++++ b/pkgs/development/python-modules/google-cloud-spanner/default.nix
+@@ -6,6 +6,7 @@
+ , google-cloud-core
+ , google-cloud-testutils
+ , grpc-google-iam-v1
++, grpc-interceptor
+ , libcst
+ , mock
+ , proto-plus
+@@ -19,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "grpc-interceptor";
--  version = "0.15.3";
--  format = "pyproject";
-+  version = "0.15.4";
-+  pyproject = true;
+   pname = "google-cloud-spanner";
+-  version = "3.41.0";
++  version = "3.42.0";
+   pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-@@ -21,18 +20,9 @@ buildPythonPackage rec {
-     owner = "d5h-foss";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tTi1X1r7584ZXa12eLp2G/Am8G6Dnd18eE5wF/Lp/EY=";
-+    hash = "sha256-GJkVCslPXShJNDrqhFtCsAK5+VaG8qFJo0RQTsiMIFY=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-jK2hHdYdxwsEmk/aDp7ArXZwZbhEloqIuLJ2ZwMs9YI=";
++    hash = "sha256-E7arqGBZ/QPzbAMsQUMnTWiD054tMr91PgrT0tzQjhI=";
    };
  
--  patches = [
--    # https://github.com/d5h-foss/grpc-interceptor/pull/44
--    (fetchpatch {
--      name = "replace-poetry-with-poetry-core.patch";
--      url = "https://github.com/d5h-foss/grpc-interceptor/commit/916cb394acd8dd7abb4f5edcb4e88aee961a32d0.patch";
--      hash = "sha256-W2SF2zyjusTxgvCxBDLpisD03bofzDug1eyd4FLJmKs=";
--    })
--  ];
--
    nativeBuildInputs = [
-     poetry-core
-   ];
+@@ -38,6 +39,7 @@ buildPythonPackage rec {
+     google-api-core
+     google-cloud-core
+     grpc-google-iam-v1
++    grpc-interceptor
+     proto-plus
+     protobuf
+     sqlparse

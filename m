@@ -1,104 +1,49 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "keirlawson" <keirlawson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.fontparts: refactor, fix tests on 3.12
-Date: Wed, 07 Feb 2024 14:24:48 +0000
-Message-ID: <287001.patch.a77c95fc8e3b@nixpkgs.nixlore.dev>
-In-Reply-To: <287001@nixpkgs.nixlore.dev>
-References: <287001@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metals: 1.2.0 -> 1.2.1
+Date: Wed, 07 Feb 2024 14:24:59 +0000
+Message-ID: <287002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287001/commits/a77c95fc8e3bacba2dea50c87971b49fcc315050
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287002
+X-GitHub-Login: keirlawson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/fontparts/default.nix      | 55 ++++++++++++++-----
- 1 file changed, 41 insertions(+), 14 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/fontparts/default.nix b/pkgs/development/python-modules/fontparts/default.nix
-index 9f042cf1ef46..d543220c4b25 100644
---- a/pkgs/development/python-modules/fontparts/default.nix
-+++ b/pkgs/development/python-modules/fontparts/default.nix
-@@ -1,40 +1,67 @@
--{ lib, buildPythonPackage, fetchPypi, python, pythonOlder
--, fonttools, lxml, fs, unicodedata2
--, defcon, fontpens, fontmath, booleanoperations
--, pytest, setuptools-scm
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, fetchpatch2
-+, pythonOlder
-+
-+# build-system
-+, setuptools
-+, setuptools-scm
-+
-+# dependencies
-+, fonttools
-+, defcon
-+, fontmath
-+, booleanoperations
-+
-+# tests
-+, python
- }:
- 
- buildPythonPackage rec {
--  pname = "fontParts";
-+  pname = "fontparts";
-   version = "0.12.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "fontParts";
-+    inherit version;
-     hash = "sha256-eeU13S1IcC+bsiK3YDlT4rVDeXDGcxx1wY/is8t5pCA=";
-     extension = "zip";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  patches = [
-+    (fetchpatch2 {
-+      # replace remaining usage of assertEquals for Python 3.12 support
-+      # https://github.com/robotools/fontParts/pull/720
-+      url = "https://github.com/robotools/fontParts/commit/d7484cd98051aa1588683136da0bb99eac31523b.patch";
-+      hash = "sha256-maoUgbmXY/RC4TUZI4triA9OIfB4T98qjUaQ94uhsbg=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = [
-     booleanoperations
--    fonttools
--    unicodedata2  # fonttools[unicode] extra
--    lxml          # fonttools[lxml] extra
--    fs            # fonttools[ufo] extra
-     defcon
--    fontpens      # defcon[pens] extra
-     fontmath
--  ];
-+    fonttools
-+  ]
-+  ++ defcon.optional-dependencies.pens
-+  ++ fonttools.optional-dependencies.ufo
-+  ++ fonttools.optional-dependencies.lxml
-+  ++ fonttools.optional-dependencies.unicode;
- 
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} Lib/fontParts/fontshell/test.py
-     runHook postCheck
-   '';
--  nativeCheckInputs = [ pytest ];
- 
-   meta = with lib; {
-     description = "An API for interacting with the parts of fonts during the font development process.";
+https://scalameta.org/metals/blog/2024/02/07/bismuth
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287002
+base-commit: bf576e6b59b9b5d46bf0e32d37cd437a093915c5

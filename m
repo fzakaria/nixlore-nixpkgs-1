@@ -1,21 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hufforguk" <hufforguk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.blebox-uniapi: 2.2.1 -> 2.2.2
-Date: Wed, 07 Feb 2024 02:38:13 +0000
-Message-ID: <286858.c1931158619@nixpkgs.nixlore.dev>
-In-Reply-To: <286858@nixpkgs.nixlore.dev>
-References: <286858@nixpkgs.nixlore.dev>
+Subject: Package request: Stirling-PDF
+Date: Wed, 07 Feb 2024 02:38:59 +0000
+Message-ID: <286869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286858#issuecomment-1931158619
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286869
+X-GitHub-Login: hufforguk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286858` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  3 packages built:
+**Metadata**
 
-- home-assistant-component-tests.blebox
-- python311Packages.blebox-uniapi
-- python311Packages.blebox-uniapi.dist
+* homepage URL: https://github.com/Stirling-Tools/Stirling-PDF
+* source URL: https://github.com/Stirling-Tools/Stirling-PDF
+* license: GPL3
+* platforms: Linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286869

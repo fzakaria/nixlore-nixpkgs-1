@@ -1,15 +1,17 @@
-From: "osnyx" <osnyx@users.noreply.github.com>
+From: "Mastermindaxe" <Mastermindaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.gitlab: loosen the coupling of gitlab services to postgresql and redis
-Date: Wed, 07 Feb 2024 14:00:48 +0000
-Message-ID: <286532.c1932112347@nixpkgs.nixlore.dev>
-In-Reply-To: <286532@nixpkgs.nixlore.dev>
-References: <286532@nixpkgs.nixlore.dev>
+Subject: Re: Bambu-Studio crashes on launch
+Date: Wed, 07 Feb 2024 14:05:08 +0000
+Message-ID: <286485.c1932120654@nixpkgs.nixlore.dev>
+In-Reply-To: <286485@nixpkgs.nixlore.dev>
+References: <286485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286532#issuecomment-1932112347
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286485#issuecomment-1932120654
+X-GitHub-Login: Mastermindaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding release notes, I consider this to just be a change in the under-the-hood mechanics and not worth a mention there.
+Oh I see! Thank you for the support! I'll try the overlay option first since I don't really want to upgrade my system to nightly.
+
+Cheers and have a good day!

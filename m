@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appliance-repart-image: use UKI in docs
-Date: Wed, 07 Feb 2024 21:51:31 +0000
-Message-ID: <286717.merged.1707342691@nixpkgs.nixlore.dev>
-In-Reply-To: <286717@nixpkgs.nixlore.dev>
-References: <286717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: convert tmpfiles rules to settings
+Date: Wed, 07 Feb 2024 22:01:03 +0000
+Message-ID: <287013.r1868882638@nixpkgs.nixlore.dev>
+In-Reply-To: <287013@nixpkgs.nixlore.dev>
+References: <287013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286717
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287013#pullrequestreview-1868882638
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad2dfe1ef433b18ba26166fb6cae720f66bbe48a.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

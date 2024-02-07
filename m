@@ -1,17 +1,129 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "muscaln" <muscaln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitstatus: disable checks for forked libgit2 dep, fix broken build
-Date: Wed, 07 Feb 2024 12:39:01 +0000
-Message-ID: <286983.c1931962914@nixpkgs.nixlore.dev>
-In-Reply-To: <286983@nixpkgs.nixlore.dev>
-References: <286983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Xfce updates 2024-02-06
+Date: Wed, 07 Feb 2024 12:39:35 +0000
+Message-ID: <286738.c1931963783@nixpkgs.nixlore.dev>
+In-Reply-To: <286738@nixpkgs.nixlore.dev>
+References: <286738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286983#issuecomment-1931962914
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286738#issuecomment-1931963783
+X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have decided to target `master` instead of `staging-next` to minimize distractions in the staging workflow, as this only fixes a single broken package there.
+Result of `nixpkgs-review pr 286738` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I did test the patch on top of staging-next (72005706ce62c9ca978f7a5d90d7bfc61116af95) and it does seem to fix the [current breakage](https://hydra.nixos.org/job/nixpkgs/staging-next/gitstatus.x86_64-linux) of gitstatus.
+  3 packages marked as broken and skipped:
+
+- xfce.xfce4-embed-plugin
+- xfce.xfce4-namebar-plugin
+- xmonad_log_applet_xfce
+
+  105 packages built:
+
+- caffeine-ng
+- fastfetch
+- fastfetch.man
+- xfce.catfish
+- xfce.catfish.dist
+- xfce.exo
+- xfce.exo.dev
+- xfce.garcon
+- xfce.garcon.dev
+- xfce.libxfce4ui
+- xfce.libxfce4ui.dev
+- xfce.libxfce4util
+- xfce.libxfce4util.dev
+- xfce.mousepad
+- xfce.mousepad.dev
+- xfce.orage
+- xfce.orage.dev
+- xfce.parole
+- xfce.parole.dev
+- xfce.ristretto
+- xfce.ristretto.dev
+- xfce.thunar
+- xfce.thunar-archive-plugin
+- xfce.thunar-archive-plugin.dev
+- xfce.thunar-dropbox-plugin
+- xfce.thunar-media-tags-plugin
+- xfce.thunar-media-tags-plugin.dev
+- xfce.thunar-volman
+- xfce.thunar-volman.dev
+- xfce.thunar.dev
+- xfce.tumbler
+- xfce.tumbler.dev
+- xfce.xfburn
+- xfce.xfburn.dev
+- xfce.xfce4-appfinder
+- xfce.xfce4-appfinder.dev
+- xfce.xfce4-battery-plugin
+- xfce.xfce4-battery-plugin.dev
+- xfce.xfce4-clipman-plugin
+- xfce.xfce4-clipman-plugin.dev
+- xfce.xfce4-cpufreq-plugin
+- xfce.xfce4-cpufreq-plugin.dev
+- xfce.xfce4-cpugraph-plugin
+- xfce.xfce4-cpugraph-plugin.dev
+- xfce.xfce4-datetime-plugin
+- xfce.xfce4-datetime-plugin.dev
+- xfce.xfce4-dict
+- xfce.xfce4-dict.dev
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4-docklike-plugin
+- xfce.xfce4-docklike-plugin.dev
+- xfce.xfce4-eyes-plugin
+- xfce.xfce4-fsguard-plugin
+- xfce.xfce4-genmon-plugin
+- xfce.xfce4-i3-workspaces-plugin
+- xfce.xfce4-mailwatch-plugin
+- xfce.xfce4-mpc-plugin
+- xfce.xfce4-netload-plugin
+- xfce.xfce4-netload-plugin.dev
+- xfce.xfce4-notes-plugin
+- xfce.xfce4-notifyd
+- xfce.xfce4-notifyd.dev
+- xfce.xfce4-panel
+- xfce.xfce4-panel-profiles
+- xfce.xfce4-panel-profiles.dev
+- xfce.xfce4-panel.dev
+- xfce.xfce4-power-manager
+- xfce.xfce4-power-manager.dev
+- xfce.xfce4-pulseaudio-plugin
+- xfce.xfce4-pulseaudio-plugin.dev
+- xfce.xfce4-screensaver
+- xfce.xfce4-screensaver.dev
+- xfce.xfce4-screenshooter
+- xfce.xfce4-screenshooter.dev
+- xfce.xfce4-sensors-plugin
+- xfce.xfce4-session
+- xfce.xfce4-session.dev
+- xfce.xfce4-settings
+- xfce.xfce4-settings.dev
+- xfce.xfce4-systemload-plugin
+- xfce.xfce4-taskmanager
+- xfce.xfce4-taskmanager.dev
+- xfce.xfce4-terminal
+- xfce.xfce4-terminal.dev
+- xfce.xfce4-time-out-plugin
+- xfce.xfce4-time-out-plugin.dev
+- xfce.xfce4-timer-plugin
+- xfce.xfce4-verve-plugin
+- xfce.xfce4-verve-plugin.dev
+- xfce.xfce4-volumed-pulse
+- xfce.xfce4-volumed-pulse.dev
+- xfce.xfce4-weather-plugin
+- xfce.xfce4-whiskermenu-plugin
+- xfce.xfce4-whiskermenu-plugin.dev
+- xfce.xfce4-windowck-plugin
+- xfce.xfce4-xkb-plugin
+- xfce.xfce4-xkb-plugin.dev
+- xfce.xfconf
+- xfce.xfconf.dev
+- xfce.xfdashboard
+- xfce.xfdashboard.dev
+- xfce.xfdesktop
+- xfce.xfdesktop.dev
+- xfce.xfwm4
+- xfce.xfwm4.dev

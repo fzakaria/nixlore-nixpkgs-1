@@ -1,54 +1,151 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdf-sign: fix version name, simplify installPhase, move to pkgs/by-name
-Date: Wed, 07 Feb 2024 19:13:13 +0000
-Message-ID: <287046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdf-sign: fix version name, simplify installPhase, move to pkgs/by-name
+Date: Wed, 07 Feb 2024 19:13:14 +0000
+Message-ID: <287046.patch.73f6bc2c4e0b@nixpkgs.nixlore.dev>
+In-Reply-To: <287046@nixpkgs.nixlore.dev>
+References: <287046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287046/commits/73f6bc2c4e0b3dbcd82017a4394926121c67a8ee
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR fixes the version name to be according to the naming guidelines. (`version` must start with a number)
-
-I also cleaned up the `installPhase`, as it didn't look very nice.
-I was pretty new to nixpkgs, when I initially packaged this, so I overcomplicated the `installPhase` a bit.
-
-I also moved the package to `pkgs/by-name`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pd/pdf-sign/package.nix     | 50 ++++++++++++++++++++++
+ pkgs/tools/graphics/pdf-sign/default.nix | 54 ------------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 50 insertions(+), 56 deletions(-)
+ create mode 100644 pkgs/by-name/pd/pdf-sign/package.nix
+ delete mode 100644 pkgs/tools/graphics/pdf-sign/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287046
-base-commit: ad7dfa9a3f8614ae19f8687b8e614a5557960f13
+diff --git a/pkgs/by-name/pd/pdf-sign/package.nix b/pkgs/by-name/pd/pdf-sign/package.nix
+new file mode 100644
+index 000000000000..8dd23f5f76d7
+--- /dev/null
++++ b/pkgs/by-name/pd/pdf-sign/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++
++, python3
++, ghostscript
++, pdftk
++, poppler_utils
++, makeBinaryWrapper
++}:
++
++let
++  python = python3.withPackages (ps: with ps; [ tkinter ]);
++  binPath = lib.makeBinPath [ ghostscript pdftk poppler_utils ];
++in
++stdenv.mkDerivation {
++  pname = "pdf-sign";
++  version = "0-unstable-2023-08-08";
++
++  src = fetchFromGitHub {
++    owner = "svenssonaxel";
++    repo = "pdf-sign";
++    rev = "98742c6b12ebe2ca3ba375c695f43b52fe38b362";
++    hash = "sha256-5GRk0T1iLqmvWI8zvZE3OWEHPS0/zN/Ie9brjZiFpqc=";
++  };
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  buildInputs = [ python ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 pdf-sign pdf-create-empty -t $out/bin
++    wrapProgram $out/bin/pdf-sign --prefix PATH : ${binPath}
++    wrapProgram $out/bin/pdf-create-empty --prefix PATH : ${binPath}
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "A tool to visually sign PDF files";
++    homepage = "https://github.com/svenssonaxel/pdf-sign";
++    license = lib.licenses.mit;
++    mainProgram = "pdf-sign";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = lib.platforms.unix;
++  };
++}
++
+diff --git a/pkgs/tools/graphics/pdf-sign/default.nix b/pkgs/tools/graphics/pdf-sign/default.nix
+deleted file mode 100644
+index 32e6a0371a54..000000000000
+--- a/pkgs/tools/graphics/pdf-sign/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-
+-, python3
+-, ghostscript
+-, pdftk
+-, poppler_utils
+-, makeBinaryWrapper
+-}:
+-
+-let
+-  python-env = python3.withPackages (ps: with ps; [ tkinter ]);
+-  binPath = lib.makeBinPath [ ghostscript pdftk poppler_utils ];
+-in
+-stdenv.mkDerivation {
+-  pname = "pdf-sign";
+-  version = "unstable-2023-08-08";
+-
+-  src = fetchFromGitHub {
+-    owner = "svenssonaxel";
+-    repo = "pdf-sign";
+-    rev = "98742c6b12ebe2ca3ba375c695f43b52fe38b362";
+-    hash = "sha256-5GRk0T1iLqmvWI8zvZE3OWEHPS0/zN/Ie9brjZiFpqc=";
+-  };
+-
+-  nativeBuildInputs = [ makeBinaryWrapper ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp pdf-sign pdf-create-empty $out
+-
+-    makeWrapper ${python-env}/bin/python $out/bin/pdf-sign \
+-          --add-flags $out/pdf-sign \
+-          --prefix PATH : ${binPath}
+-    makeWrapper ${python-env}/bin/python $out/bin/pdf-create-empty \
+-          --add-flags $out/pdf-create-empty \
+-          --prefix PATH : ${binPath}
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "A tool to visually sign PDF files";
+-    homepage = "https://github.com/svenssonaxel/pdf-sign";
+-    license = lib.licenses.mit;
+-    mainProgram = "pdf-sign";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+-
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 701ca27a7e13..cfcc4b3b33a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11970,8 +11970,6 @@ with pkgs;
+ 
+   pdf-quench = callPackage ../applications/misc/pdf-quench { };
+ 
+-  pdf-sign = callPackage ../tools/graphics/pdf-sign { };
+-
+   pdfarranger = callPackage ../applications/misc/pdfarranger { };
+ 
+   briss = callPackage ../tools/graphics/briss { };

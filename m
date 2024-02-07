@@ -1,15 +1,19 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/sysupdate: allow lists in sysupdate config
-Date: Wed, 07 Feb 2024 08:01:49 +0000
-Message-ID: <285315.merged.1707292909@nixpkgs.nixlore.dev>
-In-Reply-To: <285315@nixpkgs.nixlore.dev>
-References: <285315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] phoc: 0.31.0 -> 0.35.0
+Date: Wed, 07 Feb 2024 09:09:17 +0000
+Message-ID: <285487.r1867268298@nixpkgs.nixlore.dev>
+In-Reply-To: <285487@nixpkgs.nixlore.dev>
+References: <285487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285315
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285487#pullrequestreview-1867268298
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee9becfdfb418b471b5bdb36f302e9c77a40b44b.
+Approved.
+
+LGTM, great contributions, thanks for that! :)
+
+Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>

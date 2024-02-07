@@ -1,53 +1,271 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] c-blosc2: init at 2.13.2, python3Packages.blosc2: 2.3.2 -> 2.5.1
-Date: Wed, 07 Feb 2024 22:54:16 +0000
-Message-ID: <287081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] c-blosc2: init at 2.13.2
+Date: Wed, 07 Feb 2024 22:54:17 +0000
+Message-ID: <287081.patch.29626cc5ed4b@nixpkgs.nixlore.dev>
+In-Reply-To: <287081@nixpkgs.nixlore.dev>
+References: <287081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287081/commits/29626cc5ed4b53b7e588770dcbc1cd5c4c98ab00
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`c-blosc2` package largely copied from `c-blosc`, however `c-blosc2` is developed under a separate tree and has a different e.g. pkg-config name so probably warrants a separate package as it will likely diverge.
-
-This allows us to switch `python3Packages.blosc2` to use this system `c-blosc2` instead of its own bundled version.
-
-Also built `pkgsStatic`, `pkgsMusl`, `pkgsCross.aarch64-multiplatform`, `pkgsi686Linux` versions of c-blosc2.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+largely copied from c-blosc, however c-blosc2 is developed
+under a separate tree and has a different e.g. pkg-config
+name so probably warrants a separate package as it will
+diverge
 ---
+ pkgs/development/libraries/c-blosc/1.nix      | 69 ++++++++++++++++++
+ pkgs/development/libraries/c-blosc/2.nix      | 71 ++++++++++++++++++
+ .../development/libraries/c-blosc/default.nix | 73 +------------------
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 4 files changed, 146 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/development/libraries/c-blosc/1.nix
+ create mode 100644 pkgs/development/libraries/c-blosc/2.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287081
-base-commit: 1ab54f84dcd5ba80790ae7e9d593285d9b86b958
+diff --git a/pkgs/development/libraries/c-blosc/1.nix b/pkgs/development/libraries/c-blosc/1.nix
+new file mode 100644
+index 000000000000..1060e44af075
+--- /dev/null
++++ b/pkgs/development/libraries/c-blosc/1.nix
+@@ -0,0 +1,69 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, testers
++
++, static ? stdenv.hostPlatform.isStatic
++
++, lz4
++, zlib
++, zstd
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "c-blosc";
++  version = "1.21.5";
++
++  src = fetchFromGitHub {
++    owner = "Blosc";
++    repo = "c-blosc";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-bz922lWiap3vMy8qS9dmXa8zUg5NJlg0bx3+/xz7QAk=";
++  };
++
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    sed -i -E \
++      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
++      blosc.pc.in
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    lz4
++    zlib
++    zstd
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
++    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
++
++    "-DPREFER_EXTERNAL_LZ4=ON"
++    "-DPREFER_EXTERNAL_ZLIB=ON"
++    "-DPREFER_EXTERNAL_ZSTD=ON"
++
++    "-DBUILD_EXAMPLES=OFF"
++    "-DBUILD_BENCHMARKS=OFF"
++    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++  ];
++
++  doCheck = !static;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  meta = with lib; {
++    description = "A blocking, shuffling and loss-less compression library";
++    homepage = "https://www.blosc.org";
++    changelog = "https://github.com/Blosc/c-blosc/releases/tag/v${version}";
++    pkgConfigModules = [
++      "blosc"
++    ];
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ris ];
++  };
++})
+diff --git a/pkgs/development/libraries/c-blosc/2.nix b/pkgs/development/libraries/c-blosc/2.nix
+new file mode 100644
+index 000000000000..a431b7f59a85
+--- /dev/null
++++ b/pkgs/development/libraries/c-blosc/2.nix
+@@ -0,0 +1,71 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, testers
++
++, static ? stdenv.hostPlatform.isStatic
++
++, lz4
++, zlib-ng
++, zstd
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "c-blosc2";
++  version = "2.13.2";
++
++  src = fetchFromGitHub {
++    owner = "Blosc";
++    repo = "c-blosc2";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-RNIvg6p/+brW7oboTDH0bbRfIQDaZwtZbbWFbftfWTk=";
++  };
++
++  # https://github.com/NixOS/nixpkgs/issues/144170
++  postPatch = ''
++    sed -i -E \
++      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
++      blosc2.pc.in
++  '';
++
++  nativeBuildInputs = [ cmake ];
++
++  buildInputs = [
++    lz4
++    zlib-ng
++    zstd
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
++    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
++
++    "-DPREFER_EXTERNAL_LZ4=ON"
++    "-DPREFER_EXTERNAL_ZLIB=ON"
++    "-DPREFER_EXTERNAL_ZSTD=ON"
++
++    "-DBUILD_EXAMPLES=OFF"
++    "-DBUILD_BENCHMARKS=OFF"
++    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
++  ];
++
++  doCheck = !static;
++  # possibly https://github.com/Blosc/c-blosc2/issues/432
++  enableParallelChecking = false;
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  meta = with lib; {
++    description = "A fast, compressed, persistent binary data store library for C";
++    homepage = "https://www.blosc.org";
++    changelog = "https://github.com/Blosc/c-blosc2/releases/tag/v${version}";
++    pkgConfigModules = [
++      "blosc2"
++    ];
++    license = licenses.bsd3;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ris ];
++  };
++})
+diff --git a/pkgs/development/libraries/c-blosc/default.nix b/pkgs/development/libraries/c-blosc/default.nix
+index 1060e44af075..4ebe3622af4c 100644
+--- a/pkgs/development/libraries/c-blosc/default.nix
++++ b/pkgs/development/libraries/c-blosc/default.nix
+@@ -1,69 +1,4 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, testers
+-
+-, static ? stdenv.hostPlatform.isStatic
+-
+-, lz4
+-, zlib
+-, zstd
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "c-blosc";
+-  version = "1.21.5";
+-
+-  src = fetchFromGitHub {
+-    owner = "Blosc";
+-    repo = "c-blosc";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-bz922lWiap3vMy8qS9dmXa8zUg5NJlg0bx3+/xz7QAk=";
+-  };
+-
+-  # https://github.com/NixOS/nixpkgs/issues/144170
+-  postPatch = ''
+-    sed -i -E \
+-      -e '/^libdir[=]/clibdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
+-      -e '/^includedir[=]/cincludedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@' \
+-      blosc.pc.in
+-  '';
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  buildInputs = [
+-    lz4
+-    zlib
+-    zstd
+-  ];
+-
+-  cmakeFlags = [
+-    "-DBUILD_STATIC=${if static then "ON" else "OFF"}"
+-    "-DBUILD_SHARED=${if static then "OFF" else "ON"}"
+-
+-    "-DPREFER_EXTERNAL_LZ4=ON"
+-    "-DPREFER_EXTERNAL_ZLIB=ON"
+-    "-DPREFER_EXTERNAL_ZSTD=ON"
+-
+-    "-DBUILD_EXAMPLES=OFF"
+-    "-DBUILD_BENCHMARKS=OFF"
+-    "-DBUILD_TESTS=${if finalAttrs.finalPackage.doCheck then "ON" else "OFF"}"
+-  ];
+-
+-  doCheck = !static;
+-
+-  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-
+-  meta = with lib; {
+-    description = "A blocking, shuffling and loss-less compression library";
+-    homepage = "https://www.blosc.org";
+-    changelog = "https://github.com/Blosc/c-blosc/releases/tag/v${version}";
+-    pkgConfigModules = [
+-      "blosc"
+-    ];
+-    license = licenses.bsd3;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ ris ];
+-  };
+-})
++{ callPackage }: {
++  c-blosc = callPackage ./1.nix {};
++  c-blosc2 = callPackage ./2.nix {};
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 520115bce7df..ffd61ec95097 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20613,7 +20613,8 @@ with pkgs;
+     withCMake = false;
+   };
+ 
+-  c-blosc = callPackage ../development/libraries/c-blosc { };
++  inherit (callPackages ../development/libraries/c-blosc { })
++    c-blosc c-blosc2;
+ 
+   cachix = lib.getBin haskellPackages.cachix;
+ 

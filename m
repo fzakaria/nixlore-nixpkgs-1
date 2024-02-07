@@ -1,59 +1,35 @@
-From: "BOHverkill" <BOHverkill@users.noreply.github.com>
+From: "BOHverkill" <bohverkill@bohverkill.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: fix package extension links
-Date: Wed, 07 Feb 2024 19:43:05 +0000
-Message-ID: <287054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: fix package extension links
+Date: Wed, 07 Feb 2024 19:43:06 +0000
+Message-ID: <287054.patch.7134b5842175@nixpkgs.nixlore.dev>
+In-Reply-To: <287054@nixpkgs.nixlore.dev>
+References: <287054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287054/commits/7134b584217549a15ffb67317a8201e6e706476c
 X-GitHub-Login: BOHverkill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package extension links point to a blank page, because the package query is set as a path instead of a query parameter.
-
-## Description of changes
-
-Old links:
-
-- https://search.nixos.org/packages/query=passExtensions.pass-otp
-- https://search.nixos.org/packages/query=python310Packages.requests
-
-New links:
-
-- https://search.nixos.org/packages?query=passExtensions.pass-otp
-- https://search.nixos.org/packages?query=python310Packages.requests
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The package extension links point to a blank page, because the package
+query is set as a path instead of a query parameter.
 ---
+ .../doc/manual/configuration/customizing-packages.section.md  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287054
-base-commit: b1669786f1bbfe932f865f188fb9268a55e1000b
+diff --git a/nixos/doc/manual/configuration/customizing-packages.section.md b/nixos/doc/manual/configuration/customizing-packages.section.md
+index 074932b3f110..db7a6c60fade 100644
+--- a/nixos/doc/manual/configuration/customizing-packages.section.md
++++ b/nixos/doc/manual/configuration/customizing-packages.section.md
+@@ -33,8 +33,8 @@ Unfortunately, Nixpkgs currently lacks a way to query available package configur
+ ::: {.note}
+ For example, many packages come with extensions one might add.
+ Examples include:
+-- [`passExtensions.pass-otp`](https://search.nixos.org/packages/query=passExtensions.pass-otp)
+-- [`python310Packages.requests`](https://search.nixos.org/packages/query=python310Packages.requests)
++- [`passExtensions.pass-otp`](https://search.nixos.org/packages?query=passExtensions.pass-otp)
++- [`python312Packages.requests`](https://search.nixos.org/packages?query=python312Packages.requests)
+ 
+ You can use them like this:
+ ```nix

@@ -1,17 +1,33 @@
-From: "UserSv4" <UserSv4@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warp-terminal: 0.2023.12.05.08.02.stable_00 -> 0.2024.01.02.08.02.stable_02; Linux support; add channels
-Date: Wed, 07 Feb 2024 15:19:38 +0000
-Message-ID: <279926.c1932270179@nixpkgs.nixlore.dev>
-In-Reply-To: <279926@nixpkgs.nixlore.dev>
-References: <279926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Wed, 07 Feb 2024 19:31:26 +0000
+Message-ID: <279789.rc1481982525@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.rc1480315544@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.rc1480315544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279926#issuecomment-1932270179
-X-GitHub-Login: UserSv4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1481982525
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why was this closed out of curiosity?
+> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +        and exposed as `edid/<name>.bin` files in initrd.
+> +        See for more information:
+> +        - `hardware.display.edid.packages`
+> +        - https://en.wikipedia.org/wiki/XFree86_Modeline
+> +      '';
+> +      example = lib.literalExpression ''
+> +        {
+> +          "PG278Q_60" = "    241.50   2560 2608 2640 2720   1440 1443 1448 1481   -hsync +vsync";
 
-Warp devs asked me to close this for now.
+> Those lines get rendered on search.nixos.org and I think for that they are bit long.
+
+@SuperSandro2000 I'd rather have properly formatted content which overflows than improperly formatted content.
+
+@nazarewk That said, is there a good reason to have empty space at the beginning of each modeline? We could align them further to the left.
+
+As an aside, would tabs be appropriate to separate the pseudo-columns?

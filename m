@@ -1,15 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Adding HTcondor 23.3.0 and scitoken-cpp 1.1.0
-Date: Wed, 07 Feb 2024 20:08:41 +0000
-Message-ID: <287034.c1932784676@nixpkgs.nixlore.dev>
-In-Reply-To: <287034@nixpkgs.nixlore.dev>
-References: <287034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20240115-3 -> 20240205
+Date: Wed, 07 Feb 2024 20:10:02 +0000
+Message-ID: <286970.c1932786511@nixpkgs.nixlore.dev>
+In-Reply-To: <286970@nixpkgs.nixlore.dev>
+References: <286970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287034#issuecomment-1932784676
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286970#issuecomment-1932786511
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could drop the scitokens package with `-DWITH_SCITOKENS=OFF`
+Result of `nixpkgs-review pr 286970` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools

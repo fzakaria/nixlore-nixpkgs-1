@@ -1,27 +1,22 @@
-From: "nhey" <nhey@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.orbax-checkpoint: init at 0.5.3
-Date: Wed, 07 Feb 2024 16:20:27 +0000
-Message-ID: <266467.rc1481746946@nixpkgs.nixlore.dev>
-In-Reply-To: <266467.rc1452765181@nixpkgs.nixlore.dev>
-References: <266467@nixpkgs.nixlore.dev> <266467.rc1452765181@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 16:31:38 +0000
+Message-ID: <266467.rc1481764169@nixpkgs.nixlore.dev>
+In-Reply-To: <266467.rc1452765065@nixpkgs.nixlore.dev>
+References: <266467@nixpkgs.nixlore.dev> <266467.rc1452765065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#discussion_r1481746946
-X-GitHub-Login: nhey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#discussion_r1481764169
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +let orbax-checkpoint = buildPythonPackage rec {
-> +  pname = "orbax-checkpoint";
-> +  version = "0.4.8";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.9";
-> +
-> +  src = fetchPypi {
+> diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
+> @@ -43,6 +44,7 @@ buildPythonPackage rec {
+>      jax
+>      msgpack
+>      numpy
+> +    orbax-checkpoint
 
-google/orbax#709
+ah ok gotcha!

@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parcel: use fetchYarnDeps
-Date: Wed, 07 Feb 2024 00:40:20 +0000
-Message-ID: <285152.c1931029702@nixpkgs.nixlore.dev>
-In-Reply-To: <285152@nixpkgs.nixlore.dev>
-References: <285152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/espanso: add wayland and package option
+Date: Wed, 07 Feb 2024 01:10:32 +0000
+Message-ID: <285138.rc1480761838@nixpkgs.nixlore.dev>
+In-Reply-To: <285138.rc1478367044@nixpkgs.nixlore.dev>
+References: <285138@nixpkgs.nixlore.dev> <285138.rc1478367044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285152#issuecomment-1931029702
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1480761838
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fix might be to add `stdenv.cc.cc.lib` to the build inputs
+> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
+> @@ -6,19 +6,28 @@ in {
+> [...]
+> +    services.espanso = {
+> +      enable = mkEnableOption (lib.mdDoc "Espanso");
+> +      package = mkPackageOption pkgs "espanso" { };
+> +      wayland = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = lib.mdDoc "Use the Wayland build of Espanso.";
+> +      };
 
-That doesn't fix it.
+So create a `services.espanso.package.wayland` option?

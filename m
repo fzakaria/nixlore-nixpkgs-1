@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "awarrenlove" <awarrenlove@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] phpExtensions.swoole: 5.0.3 -> 5.1.2
-Date: Wed, 07 Feb 2024 19:21:02 +0000
-Message-ID: <275176.c1932714588@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 19:25:22 +0000
+Message-ID: <275176.c1932720979@nixpkgs.nixlore.dev>
 In-Reply-To: <275176@nixpkgs.nixlore.dev>
 References: <275176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275176#issuecomment-1932714588
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275176#issuecomment-1932720979
+X-GitHub-Login: awarrenlove
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build phpExtensions.swoole
+I didn't realize the hash would override the version. I'm learning a lot here. Thank you.

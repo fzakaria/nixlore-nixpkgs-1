@@ -1,50 +1,19 @@
-From: "mrfluffy" <53239525+mrfluffy-dev@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update ani-cli v4.6 -> v4.8
-Date: Wed, 07 Feb 2024 14:41:34 +0000
-Message-ID: <287004.patch.e0b6adf57896@nixpkgs.nixlore.dev>
-In-Reply-To: <287004@nixpkgs.nixlore.dev>
-References: <287004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.23 -> 0.4.24
+Date: Wed, 07 Feb 2024 14:42:09 +0000
+Message-ID: <286948.rc1481581057@nixpkgs.nixlore.dev>
+In-Reply-To: <286948.rc1481541254@nixpkgs.nixlore.dev>
+References: <286948@nixpkgs.nixlore.dev> <286948.rc1481541254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287004/commits/e0b6adf57896ea659dc39d1d2123389273e87e06
-X-GitHub-Login: mrfluffy-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286948#discussion_r1481581057
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version bump for ani-cli from v4.6 -> v4.8
----
- pkgs/applications/video/ani-cli/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
 
-diff --git a/pkgs/applications/video/ani-cli/default.nix b/pkgs/applications/video/ani-cli/default.nix
-index 389d00dc1a41..b5fb737ad164 100644
---- a/pkgs/applications/video/ani-cli/default.nix
-+++ b/pkgs/applications/video/ani-cli/default.nix
-@@ -21,13 +21,13 @@ assert withMpv || withVlc || withIina;
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "ani-cli";
--  version = "4.6";
-+  version = "4.8";
- 
-   src = fetchFromGitHub {
-     owner = "pystardust";
-     repo = "ani-cli";
-     rev = "v${version}";
--    hash = "sha256-ahyCD4QsYyb3xtNK03HITeF0+hJFIHZ+PAjisuS/Kdo=";
-+    hash = "sha256-itjLg+TJxKo/sg+wnkyigv/LChon4xrx497SDBiEtzM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -56,8 +56,9 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://github.com/pystardust/ani-cli";
-     description = "A cli tool to browse and play anime";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ skykanin ];
-+    maintainers = with maintainers; [ skykanin mrfluffy-dev ];
-     platforms = platforms.unix;
-     mainProgram = "ani-cli";
-   };
- }
-+
+Not a regression compared to master:
+- aarch64-darwin has been failing to evaluate: https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.jaxlib.aarch64-darwin
+- x86_64-darwin fails with a dependency: https://hydra.nixos.org/job/nixpkgs/trunk/python311Packages.jaxlib.x86_64-darwin

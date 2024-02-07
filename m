@@ -1,15 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] govee2mqtt: init at 2024.01.21-088d4ca8, nixos/govee2mqtt: init
-Date: Wed, 07 Feb 2024 17:14:05 +0000
-Message-ID: <285298.merged.1707326045@nixpkgs.nixlore.dev>
-In-Reply-To: <285298@nixpkgs.nixlore.dev>
-References: <285298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
+Date: Wed, 07 Feb 2024 17:23:54 +0000
+Message-ID: <285177.rc1481835793@nixpkgs.nixlore.dev>
+In-Reply-To: <285177.rc1481785071@nixpkgs.nixlore.dev>
+References: <285177@nixpkgs.nixlore.dev> <285177.rc1481785071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285298
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#discussion_r1481835793
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7654894a3e856b4a7b2f9791e46932c4a2e7718.
+> diff --git a/pkgs/applications/graphics/krita/wrapper.nix b/pkgs/applications/graphics/krita/wrapper.nix
+> @@ -0,0 +1,26 @@
+> +{ callPackage
+> +, symlinkJoin
+> +, makeWrapper
+> +, krita-unwrapped
+> +, krita-plugin-gmic
+> +, plugins ? [
+
+The plugin comes by default in the flatpak and appimage versions, so I went with that. 
+
+I realize it's easier to add plugins outside of those packaging formats, but it didn't feel right to leave users with a partially functioning program by default. 
+
+Also, gmic used to be included by default in nixpkgs' krita before v5 IIRC.

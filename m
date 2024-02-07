@@ -1,19 +1,15 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aiac: 4.1.0 -> 4.2.0
-Date: Wed, 07 Feb 2024 12:55:09 +0000
-Message-ID: <286901.r1867742858@nixpkgs.nixlore.dev>
-In-Reply-To: <286901@nixpkgs.nixlore.dev>
-References: <286901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Xfce updates 2024-02-06
+Date: Wed, 07 Feb 2024 12:56:59 +0000
+Message-ID: <286738.merged.1707310619@nixpkgs.nixlore.dev>
+In-Reply-To: <286738@nixpkgs.nixlore.dev>
+References: <286738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286901#pullrequestreview-1867742858
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286738
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, Thanks bot !
-
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Merged into master as bf289e4474c4cd5f7cc1d75f1a2bd8dd90968cfb.

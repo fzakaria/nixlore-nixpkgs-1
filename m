@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.lttng: init at 2.13.11
-Date: Wed, 07 Feb 2024 22:40:30 +0000
-Message-ID: <285390.c1933054643@nixpkgs.nixlore.dev>
-In-Reply-To: <285390@nixpkgs.nixlore.dev>
-References: <285390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden-mysql: 1.30.1 -> 1.30.3
+Date: Wed, 07 Feb 2024 23:56:37 +0000
+Message-ID: <285219.closed.1707350197@nixpkgs.nixlore.dev>
+In-Reply-To: <285219@nixpkgs.nixlore.dev>
+References: <285219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285390#issuecomment-1933054643
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285219
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why is putting a build input in nativeBuildInputs "polluting" it? Using those variables seem more complicated to me. Or am I missing something?
-
-Nix treats `nativeBuildInputs` specially for cross-compilation, but in this case, cross-compilation is accounted for explicitly. Using the variables ensures that the platform setup isn't messed with further. It also allows regular Python to be added in the future if it is ever needed.
+Closed without merging.

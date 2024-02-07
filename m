@@ -1,37 +1,19 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mate.engrampa: 1.26.1 -> 1.26.2
-Date: Wed, 07 Feb 2024 13:11:05 +0000
-Message-ID: <286994.patch.9ea3d0ace1f5@nixpkgs.nixlore.dev>
-In-Reply-To: <286994@nixpkgs.nixlore.dev>
-References: <286994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.15 -> 1.1.0-rc.16
+Date: Wed, 07 Feb 2024 13:15:51 +0000
+Message-ID: <286943.c1932029477@nixpkgs.nixlore.dev>
+In-Reply-To: <286943@nixpkgs.nixlore.dev>
+References: <286943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286994/commits/9ea3d0ace1f5a6ddc73a2548d745de32292eccba
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286943#issuecomment-1932029477
+X-GitHub-Login: Tom-Hubrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mate-desktop/engrampa/compare/v1.26.1...v1.26.2
----
- pkgs/desktops/mate/engrampa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Package bumps should always carry the release notes URL in the commit message. Git commits and their messages will likely outlive GitHub.
+> 
+> [`master`/pkgs/README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?rgh-link-date=2024-02-07T13%3A09%3A55Z#commit-conventions)
 
-diff --git a/pkgs/desktops/mate/engrampa/default.nix b/pkgs/desktops/mate/engrampa/default.nix
-index bdac030ed341..8ed6f37fc4d6 100644
---- a/pkgs/desktops/mate/engrampa/default.nix
-+++ b/pkgs/desktops/mate/engrampa/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "engrampa";
--  version = "1.26.1";
-+  version = "1.26.2";
- 
-   src = fetchurl {
-     url = "https://pub.mate-desktop.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "8CJBB6ek6epjCcnniqX6rIAsTPcqSawoOqnnrh6KbEo=";
-+    sha256 = "cx9cR7UfNvyMiWUrbnfbT7K0Zjid6ZkMmFUpo9T/iEw=";
-   };
- 
-   nativeBuildInputs = [
+Done, but as the release notes are stored on GitHub I'm not so sure about the utility :upside_down_face:

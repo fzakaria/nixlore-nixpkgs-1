@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "n3oney" <n3oney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manix: 0.7.1 -> 0.8.0
-Date: Wed, 07 Feb 2024 16:45:36 +0000
-Message-ID: <280617.merged.1707324336@nixpkgs.nixlore.dev>
-In-Reply-To: <280617@nixpkgs.nixlore.dev>
-References: <280617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-hello: init at 0.1.6
+Date: Wed, 07 Feb 2024 17:10:46 +0000
+Message-ID: <280599.r1868361408@nixpkgs.nixlore.dev>
+In-Reply-To: <280599@nixpkgs.nixlore.dev>
+References: <280599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280599#pullrequestreview-1868361408
+X-GitHub-Login: n3oney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6915e80f8584f1766871153bacf553b97a58579c.
+Approved.
+
+Reviewed-by: n3oney <n3oney@users.noreply.github.com>

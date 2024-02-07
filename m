@@ -1,17 +1,20 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ignite-cli: 28.1.1 -> 28.2.0
-Date: Wed, 07 Feb 2024 06:52:47 +0000
-Message-ID: <286890.r1867017988@nixpkgs.nixlore.dev>
-In-Reply-To: <286890@nixpkgs.nixlore.dev>
-References: <286890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spyder: 5.5.0 -> 5.5.1
+Date: Wed, 07 Feb 2024 06:53:10 +0000
+Message-ID: <286910.c1931396740@nixpkgs.nixlore.dev>
+In-Reply-To: <286910@nixpkgs.nixlore.dev>
+References: <286910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286890#pullrequestreview-1867017988
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286910#issuecomment-1931396740
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 286910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+  2 packages built:
+
+- spyder (python311Packages.spyder)
+- spyder.dist (python311Packages.spyder.dist)

@@ -1,19 +1,25 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Xfce updates 2024-02-06
+Subject: guix: ~/.guix-home/profile/etc/profile not sourced
 Date: Wed, 07 Feb 2024 12:52:39 +0000
-Message-ID: <286738.r1867738028@nixpkgs.nixlore.dev>
-In-Reply-To: <286738@nixpkgs.nixlore.dev>
-References: <286738@nixpkgs.nixlore.dev>
+Message-ID: <286990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286738#pullrequestreview-1867738028
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286990
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When using guix home, the file `~/.guix-home/profile/etc/profile` contains important environment variables. But I don't know who is responsible of sourcing this file. Perhaps it could be useful to have it in `environment.extraInit` or somewhere else. 
 
-Tested on VM. lgtm
+### Notify maintainers
+@cafkafk 
+@foo-dogsquared 
 
-Reviewed-by: muscaln <muscaln@users.noreply.github.com>
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286990

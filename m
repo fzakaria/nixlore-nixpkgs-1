@@ -1,13 +1,13 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nhey" <nhey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.orbax-checkpoint: init at 0.5.3
-Date: Wed, 07 Feb 2024 15:58:52 +0000
-Message-ID: <266467.rc1481710945@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 16:11:19 +0000
+Message-ID: <266467.rc1481732821@nixpkgs.nixlore.dev>
 In-Reply-To: <266467.rc1452765065@nixpkgs.nixlore.dev>
 References: <266467@nixpkgs.nixlore.dev> <266467.rc1452765065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#discussion_r1481710945
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#discussion_r1481732821
+X-GitHub-Login: nhey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,13 @@ Content-Transfer-Encoding: 8bit
 >      numpy
 > +    orbax-checkpoint
 
-I guess more precisely my question is: why is this necessary now? We're not changing the version or `src` of flax in any way in this PR. Was it the case that flax was not building successfully prior to this PR?
+Yes. Using a recent master-branch commit the following fails.
+```nix
+{ pkgs ? import (builtins.fetchTarball {
+    # master Feb 07 2024
+    url = "https://github.com/NixOS/nixpkgs/archive/f184fb390100057b21f344aca55ee6d6c8883184.tar.gz";
+  }) {}
+}:
+pkgs.mkShell { buildInputs = [ pkgs.python311 pkgs.python311.pkgs.flax ]; }
+```
+ I haven't looked into what changed. I assume it's something in the python infrastructure.

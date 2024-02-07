@@ -1,53 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python311Packages.proton-vpn-connection: 0.11.0-unstable-2023-09-05 -> 0.11.3
-Date: Wed, 07 Feb 2024 23:15:31 +0000
-Message-ID: <287086.patch.2e255065509f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] protonvpn-gui: 4.1.0-unstable-2023-10-25 -> 4.1.10
+Date: Wed, 07 Feb 2024 23:15:32 +0000
+Message-ID: <287086.patch.47bcf4a4ddd7@nixpkgs.nixlore.dev>
 In-Reply-To: <287086@nixpkgs.nixlore.dev>
 References: <287086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287086/commits/2e255065509f9bc8b6fd5b765242b5c1031bd2dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287086/commits/47bcf4a4ddd7cde063ad3b8c6fcca15de254f951
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ProtonVPN/python-proton-vpn-connection/compare/747ccacb5350ad59f2a09953b8d20c5c161aab54...v0.11.3
+Diff: https://github.com/ProtonVPN/proton-vpn-gtk-app/compare/713324e9e4ee9f030c8115072cae379eb3340c42...v4.1.10
 ---
- .../python-modules/proton-vpn-connection/default.nix   | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/applications/networking/protonvpn-gui/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-connection/default.nix b/pkgs/development/python-modules/proton-vpn-connection/default.nix
-index 7acbb173e8b6..2257130c20e0 100644
---- a/pkgs/development/python-modules/proton-vpn-connection/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-connection/default.nix
-@@ -9,16 +9,16 @@
- , pytestCheckHook
- }:
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index df0afdee4da4..e273a3242739 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -27,14 +27,14 @@
  
--buildPythonPackage {
-+buildPythonPackage rec {
-   pname = "proton-vpn-connection";
--  version = "0.11.0-unstable-2023-09-05";
-+  version = "0.11.3";
+ buildPythonApplication rec {
+   pname = "protonvpn-gui";
+-  version = "4.1.0-unstable-2023-10-25";
++  version = "4.1.10";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ProtonVPN";
-     repo = "python-proton-vpn-connection";
--    rev = "747ccacb5350ad59f2a09953b8d20c5c161aab54";
--    hash = "sha256-WyMG0kmwBKoWc0mHnaop9E0upPAYHFwS/A9I1//WwlY=";
+     repo = "proton-vpn-gtk-app";
+-    rev = "713324e9e4ee9f030c8115072cae379eb3340c42";
+-    hash = "sha256-DfuM4b2cSIA8j9Ux3TzInRCvzQGb9LvJDSwRhfadBPY=";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-RuLnc/olI8S09WFG126N2xZgW4gf+DDpRstcelqMhs4=";
++    hash = "sha256-D06dMMjzFE7gIGFpIH/+0xmVCckqAWLkb3lc2ZmxNZs=";
    };
  
    nativeBuildInputs = [
-@@ -34,7 +34,7 @@ buildPythonPackage {
+@@ -71,7 +71,7 @@ buildPythonApplication rec {
  
    postPatch = ''
      substituteInPlace setup.cfg \
--      --replace "--cov=proton.vpn.connection --cov-report html --cov-report term" ""
-+      --replace-fail "--cov=proton.vpn.connection --cov-report html --cov-report term" ""
+-      --replace "--cov=proton --cov-report=html --cov-report=term" ""
++      --replace-fail "--cov=proton --cov-report=html --cov-report=term" ""
    '';
  
-   pythonImportsCheck = [ "proton.vpn.connection" ];
+   postInstall = ''

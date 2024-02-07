@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lychee: 0.13.0 -> 0.14.2
-Date: Wed, 07 Feb 2024 08:42:09 +0000
-Message-ID: <286450.c1931539466@nixpkgs.nixlore.dev>
-In-Reply-To: <286450@nixpkgs.nixlore.dev>
-References: <286450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Wed, 07 Feb 2024 09:24:25 +0000
+Message-ID: <286522.rc1481161389@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478646278@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478646278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286450#issuecomment-1931539466
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1481161389
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually the fix is easy, just need to add SystemConfiguration something like 
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+> @@ -0,0 +1,263 @@
+> [...]
+> +      # kde.enableKwallet = true;
+> +      kde = {};
+> +      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
+> +      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
+> +    };
+> +
+> +    programs.dconf.enable = true;
+> +    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
 
-af2562d930d7888812f39fc565df5b11084fdaff
+You can find and switch to the Tabs from KRunner, so I call it works :)

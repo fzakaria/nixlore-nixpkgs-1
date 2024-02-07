@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-sign: fix version name, simplify installPhase, move to pkgs/by-name
-Date: Wed, 07 Feb 2024 23:03:51 +0000
-Message-ID: <287046.merged.1707347031@nixpkgs.nixlore.dev>
-In-Reply-To: <287046@nixpkgs.nixlore.dev>
-References: <287046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] putty: add desktop item
+Date: Wed, 07 Feb 2024 23:13:45 +0000
+Message-ID: <287037.rc1482207840@nixpkgs.nixlore.dev>
+In-Reply-To: <287037.rc1481958275@nixpkgs.nixlore.dev>
+References: <287037@nixpkgs.nixlore.dev> <287037.rc1481958275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287046
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287037#discussion_r1482207840
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b634097747f44364837f8f18fef91957bf7ad4d9.
+> diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
+> @@ -14,12 +14,31 @@ stdenv.mkDerivation rec {
+> [...]
+>    buildInputs = lib.optionals stdenv.hostPlatform.isUnix [
+>      gtk3 ncurses
+>    ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.libs.utmp;
+>    enableParallelBuilding = true;
+>  
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "PuTTY SSH Cleit";
+
+yes. fixed.

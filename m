@@ -1,15 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mannp" <mannp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grails: 6.1.0 -> 6.1.2
-Date: Thu, 01 Feb 2024 19:41:43 +0000
-Message-ID: <274474.merged.1706816503@nixpkgs.nixlore.dev>
-In-Reply-To: <274474@nixpkgs.nixlore.dev>
-References: <274474@nixpkgs.nixlore.dev>
+Subject: Re: gtk4 dark theme broken since upgrade to 23.11
+Date: Wed, 07 Feb 2024 09:04:29 +0000
+Message-ID: <274554.c1931576147@nixpkgs.nixlore.dev>
+In-Reply-To: <274554@nixpkgs.nixlore.dev>
+References: <274554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274474
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/274554#issuecomment-1931576147
+X-GitHub-Login: mannp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3ef6a1bb0a4911f7c8e1714d8181ade39bad62.
+For me, both gtk3 and gtk4 settings.ini had the following settings;
+
+```
+[Settings]
+gtk-icon-theme-name=Adwaita
+gtk-theme-name=Adwaita-dark
+gtk-application-prefer-dark-theme=0
+```
+
+changing to;
+
+```
+[Settings]
+gtk-icon-theme-name=Adwaita
+gtk-theme-name=Adwaita
+gtk-application-prefer-dark-theme=1
+```
+
+Made things dark again :)

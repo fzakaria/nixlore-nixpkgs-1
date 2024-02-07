@@ -1,15 +1,17 @@
-From: "mrfluffy-dev" <mrfluffy-dev@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ani-cli: 4.7 -> 4.8
-Date: Wed, 07 Feb 2024 18:18:32 +0000
-Message-ID: <287006.c1932619370@nixpkgs.nixlore.dev>
-In-Reply-To: <287006@nixpkgs.nixlore.dev>
-References: <287006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-23.11] apfsprogs: unstable-2023-06-06 -> unstable-2023-11-30
+Date: Wed, 07 Feb 2024 18:21:39 +0000
+Message-ID: <287025.r1868498206@nixpkgs.nixlore.dev>
+In-Reply-To: <287025@nixpkgs.nixlore.dev>
+References: <287025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287006#issuecomment-1932619370
-X-GitHub-Login: mrfluffy-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287025#pullrequestreview-1868498206
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-had to fix the hash the tar on ani-cli release page still had the old version they fixed that now.
+Approved.
+
+Reviewed-by: Luflosi <Luflosi@users.noreply.github.com>

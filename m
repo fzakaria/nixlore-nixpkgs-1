@@ -1,12 +1,12 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snakemake: 8.3.2 -> 8.4.4
-Date: Tue, 06 Feb 2024 23:59:25 +0000
-Message-ID: <286597.merged.1707263965@nixpkgs.nixlore.dev>
-In-Reply-To: <286597@nixpkgs.nixlore.dev>
-References: <286597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.awkward: 2.6.0 -> 2.6.1
+Date: Wed, 07 Feb 2024 00:01:15 +0000
+Message-ID: <286706.merged.1707264075@nixpkgs.nixlore.dev>
+In-Reply-To: <286706@nixpkgs.nixlore.dev>
+References: <286706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286706
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

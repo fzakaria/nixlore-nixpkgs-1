@@ -1,17 +1,31 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cmdstanpy: 1.2.0 -> 1.2.1
-Date: Wed, 07 Feb 2024 14:07:35 +0000
-Message-ID: <286861.r1867902145@nixpkgs.nixlore.dev>
-In-Reply-To: <286861@nixpkgs.nixlore.dev>
-References: <286861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.mandown: fix build
+Date: Wed, 07 Feb 2024 14:10:14 +0000
+Message-ID: <286914.c1932130127@nixpkgs.nixlore.dev>
+In-Reply-To: <286914@nixpkgs.nixlore.dev>
+References: <286914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286861#pullrequestreview-1867902145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286914#issuecomment-1932130127
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 286914` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- python312Packages.comicon
+- python312Packages.comicon.dist
+- python312Packages.mandown
+- python312Packages.mandown.dist
+
+  6 packages built:
+
+- comic-mandown
+- comic-mandown.dist
+- python311Packages.comicon
+- python311Packages.comicon.dist
+- python311Packages.mandown
+- python311Packages.mandown.dist

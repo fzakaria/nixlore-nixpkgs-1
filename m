@@ -1,19 +1,20 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanidm: 1.1.0-rc.15 -> 1.1.0-rc.16
-Date: Wed, 07 Feb 2024 13:15:51 +0000
-Message-ID: <286943.c1932029477@nixpkgs.nixlore.dev>
-In-Reply-To: <286943@nixpkgs.nixlore.dev>
-References: <286943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-23.11] squid: 5.9 -> 6.6
+Date: Wed, 07 Feb 2024 13:21:41 +0000
+Message-ID: <286995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286943#issuecomment-1932029477
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286995
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Package bumps should always carry the release notes URL in the commit message. Git commits and their messages will likely outlive GitHub.
-> 
-> [`master`/pkgs/README.md#commit-conventions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md?rgh-link-date=2024-02-07T13%3A09%3A55Z#commit-conventions)
+Bot-based backport to `release-23.11`, triggered by a label in #273464.
 
-Done, but as the release notes are stored on GitHub I'm not so sure about the utility :upside_down_face:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/286995
+base-commit: 88d128f5f35be5d405fe874495604f3f29350a5f

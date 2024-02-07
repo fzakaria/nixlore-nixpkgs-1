@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/knot: add support for XDP setups
-Date: Wed, 07 Feb 2024 13:24:41 +0000
-Message-ID: <286596.c1932045166@nixpkgs.nixlore.dev>
-In-Reply-To: <286596@nixpkgs.nixlore.dev>
-References: <286596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: 12.6.7 -> 12.8.0
+Date: Wed, 07 Feb 2024 13:25:10 +0000
+Message-ID: <286883.r1867807421@nixpkgs.nixlore.dev>
+In-Reply-To: <286883@nixpkgs.nixlore.dev>
+References: <286883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286596#issuecomment-1932045166
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286883#pullrequestreview-1867807421
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I do remember from years ago that some Netronome card could do it (reportedly) and maybe it was the only one at that point.
+Approved.
+
+Reviewed-by: juliendehos <juliendehos@users.noreply.github.com>

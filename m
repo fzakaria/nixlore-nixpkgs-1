@@ -1,38 +1,39 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar: 2.20.0 -> 2.20.1
-Date: Wed, 07 Feb 2024 00:35:53 +0000
-Message-ID: <286850.patch.23b89f915bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <286850@nixpkgs.nixlore.dev>
-References: <286850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apache-airflow: fix build
+Date: Wed, 07 Feb 2024 00:36:04 +0000
+Message-ID: <286828.c1931025408@nixpkgs.nixlore.dev>
+In-Reply-To: <286828@nixpkgs.nixlore.dev>
+References: <286828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286850/commits/23b89f915bd63ca9b469f280185daefaa9c3f7c7
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286828#issuecomment-1931025408
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/sketchybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+If we're fixing this again, we're going to have to mark it with `knownVulnerabilities` for CVE-2023-50943 and CVE-2023-50944.
 
-diff --git a/pkgs/os-specific/darwin/sketchybar/default.nix b/pkgs/os-specific/darwin/sketchybar/default.nix
-index 1d10749bf95a..4ac6ef9c13c9 100644
---- a/pkgs/os-specific/darwin/sketchybar/default.nix
-+++ b/pkgs/os-specific/darwin/sketchybar/default.nix
-@@ -22,13 +22,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sketchybar";
--  version = "2.20.0";
-+  version = "2.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "FelixKratz";
-     repo = "SketchyBar";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Nyje2F2OXtojbAGNgGPGdX8SEH75SWWpBKLFULb96n4=";
-+    hash = "sha256-dyo4J3Qszq7SSXdAXmgm7xFhWE5Eqtr7yZpNGmtuphY=";
-   };
- 
-   buildInputs = [
+I have a branch attempting to bump to 2.8.1 (https://github.com/risicle/nixpkgs/tree/ris-airflow-2.8.1) and have got it building but not quite working (after a lot of effort) because they've redesigned their packaging entirely in 2.8.x in a way that makes it tricky to include the core (necessary) providers in the same package. Their "intended" installation method has the airflow package _depend_ on these core provider packages... which must themselves either have an undeclared dependency on airflow or maybe only a build-time one, not sure, but suffice to say installation from anything other than their wheels hasn't really been considered. I didn't really progress past that because I realised the absurdity of trying to maintain such a complex package that I don't actually use, I have no real idea whether it _works_ properly or not.
+
+Note when doing this work I found I had to also bump `swagger-ui-bundle`.
+
+```
+      # a knock-on effect from overriding the connexion version
+      swagger-ui-bundle = pySuper.swagger-ui-bundle.overridePythonAttrs (o: rec {
+        version = "0.0.9";
+        src = fetchPypi {
+          pname = "swagger_ui_bundle";
+          version = version;
+          hash = "sha256-tGKqFGAmF5areP1GY5Yaf280fOAXYPEwO7vfYw8R9RY=";
+        };
+        format = "setuptools";
+        pyproject = null;
+        postPatch = ''
+          substituteInPlace setup.py --replace "setup_requires=['pytest-runner', 'flake8']" "setup_requires=[]"
+        '';
+        nativeBuildInputs = [];
+      });
+```
+
+All that said, I'll review/approve with the `knownVulnerabilties` set.

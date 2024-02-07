@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-directory-connector: init GUI at 2023.10.0
-Date: Wed, 07 Feb 2024 15:13:14 +0000
-Message-ID: <284623.c1932256790@nixpkgs.nixlore.dev>
-In-Reply-To: <284623@nixpkgs.nixlore.dev>
-References: <284623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: clean up, drop old builder
+Date: Wed, 07 Feb 2024 15:23:10 +0000
+Message-ID: <284637.r1868091668@nixpkgs.nixlore.dev>
+In-Reply-To: <284637@nixpkgs.nixlore.dev>
+References: <284637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284623#issuecomment-1932256790
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284637#pullrequestreview-1868091668
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build bitwarden-directory-connector
+Approved.
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>

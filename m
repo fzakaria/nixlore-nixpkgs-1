@@ -1,49 +1,86 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hyprland: 0.34.0 -> 0.35.0
-Date: Wed, 07 Feb 2024 16:22:28 +0000
-Message-ID: <287021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hyprland: 0.34.0 -> 0.35.0
+Date: Wed, 07 Feb 2024 16:22:29 +0000
+Message-ID: <287021.patch.f7b58a95d7c7@nixpkgs.nixlore.dev>
+In-Reply-To: <287021@nixpkgs.nixlore.dev>
+References: <287021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287021/commits/f7b58a95d7c7ec6179236087ab90287e0d03bfd8
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Changelog](https://github.com/hyprwm/Hyprland/releases/tag/v0.35.0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/hyprwm/hyprland/default.nix    | 14 ++++++++------
+ .../window-managers/hyprwm/hyprland/wlroots.nix    |  4 ++--
+ 2 files changed, 10 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287021
-base-commit: 77adc8879ca39b3869243bd6602b4ab928f62c0f
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+index 11928befb4ba..92694db761a4 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/default.nix
+@@ -43,13 +43,13 @@ assert lib.assertMsg (!enableNvidiaPatches) "The option `enableNvidiaPatches` ha
+ assert lib.assertMsg (!hidpiXWayland) "The option `hidpiXWayland` has been removed. Please refer https://wiki.hyprland.org/Configuring/XWayland";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hyprland" + lib.optionalString debug "-debug";
+-  version = "0.34.0";
++  version = "0.35.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = finalAttrs.pname;
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-WSrjBI3k2dM/kGF20At0E6NlrJSB4+pE+WGJ6dFzWEs=";
++    hash = "sha256-dU5m6Cd4+WQZal2ICDVf1kww/dNzo1YUWRxWeCctEig=";
+   };
+ 
+   patches = [
+@@ -67,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace "@HASH@" '${finalAttrs.src.rev}' \
+       --replace "@BRANCH@" "" \
+       --replace "@MESSAGE@" "" \
+-      --replace "@DATE@" "2024-01-01" \
++      --replace "@DATE@" "2024-02-05" \
+       --replace "@TAG@" "" \
+       --replace "@DIRTY@" ""
+   '';
+@@ -114,9 +114,11 @@ stdenv.mkDerivation (finalAttrs: {
+     then "debug"
+     else "release";
+ 
++  mesonAutoFeatures = "disabled";
++
+   mesonFlags = builtins.concatLists [
+-    (lib.optional (!enableXWayland) "-Dxwayland=disabled")
+-    (lib.optional legacyRenderer "-DLEGACY_RENDERER:STRING=true")
++    (lib.optional enableXWayland "-Dxwayland=enabled")
++    (lib.optional legacyRenderer "-Dlegacy_renderer=enabled")
+     (lib.optional withSystemd "-Dsystemd=enabled")
+   ];
+ 
+@@ -124,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ln -s ${wlroots}/include/wlr $dev/include/hyprland/wlroots
+     ${lib.optionalString wrapRuntimeDeps ''
+       wrapProgram $out/bin/Hyprland \
+-        --suffix PATH : ${lib.makeBinPath [binutils pciutils]}
++        --suffix PATH : ${lib.makeBinPath [binutils pciutils stdenv.cc]}
+     ''}
+   '';
+ 
+diff --git a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+index 84c1c79598f9..a2b2f96769d7 100644
+--- a/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
++++ b/pkgs/applications/window-managers/hyprwm/hyprland/wlroots.nix
+@@ -9,8 +9,8 @@ wlroots.overrideAttrs
+       domain = "gitlab.freedesktop.org";
+       owner = "wlroots";
+       repo = "wlroots";
+-      rev = "5d639394f3e83b01596dcd166a44a9a1a2583350";
+-      hash = "sha256-7kvyoA91etzVEl9mkA/EJfB6z/PltxX7Xc4gcr7/xlo=";
++      rev = "00b869c1a96f300a8f25da95d624524895e0ddf2";
++      hash = "sha256-5HUTG0p+nCJv3cn73AmFHRZdfRV5AD5N43g8xAePSKM=";
+     };
+ 
+     patches = [ ]; # don't inherit old.patches

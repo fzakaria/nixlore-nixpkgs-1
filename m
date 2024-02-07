@@ -1,27 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] putty: add desktop item
-Date: Wed, 07 Feb 2024 23:13:45 +0000
-Message-ID: <287037.rc1482207840@nixpkgs.nixlore.dev>
-In-Reply-To: <287037.rc1481958275@nixpkgs.nixlore.dev>
-References: <287037@nixpkgs.nixlore.dev> <287037.rc1481958275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos.gitlab: loosen the coupling of gitlab services to postgresql and redis
+Date: Wed, 07 Feb 2024 23:40:11 +0000
+Message-ID: <287039.c1933120528@nixpkgs.nixlore.dev>
+In-Reply-To: <287039@nixpkgs.nixlore.dev>
+References: <287039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287037#discussion_r1482207840
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287039#issuecomment-1933120528
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/putty/default.nix b/pkgs/applications/networking/remote/putty/default.nix
-> @@ -14,12 +14,31 @@ stdenv.mkDerivation rec {
-> [...]
->    buildInputs = lib.optionals stdenv.hostPlatform.isUnix [
->      gtk3 ncurses
->    ] ++ lib.optional stdenv.isDarwin darwin.apple_sdk.libs.utmp;
->    enableParallelBuilding = true;
->  
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "PuTTY SSH Cleit";
+Tests pass for me, /nix/store/v4y40ibz60zpg0kp7xc4zpva7v7hxgb6-vm-test-run-gitlab.
 
-yes. fixed.
+Regarding backport compatibility, I acknowledge there is a sloght behaviour change that might possibly affect some monitoring choices (disclaimer: citing from memory):
+When a local postgresql had restarted, it pulled down gitlab and resulted in in a 502 Bad Gatewas error behind a reverse proxy.
+Now, gitlab itself stays active but cannot communicate with the db for a short period, throwing a generic 500 response code.
+
+The question is whether that was a stable behavioural contract which we shall not break within a release cycle. I vote for no, as in most cases we even reduce the overall gitlab downtime due to postgresql alone restarting quicker than gitlab.

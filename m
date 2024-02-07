@@ -1,13 +1,13 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 2.24.0 -> 2.24.2
-Date: Wed, 07 Feb 2024 02:46:54 +0000
-Message-ID: <281759.closed.1707274014@nixpkgs.nixlore.dev>
-In-Reply-To: <281759@nixpkgs.nixlore.dev>
-References: <281759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotosocial: 0.13.0 -> 0.13.1
+Date: Wed, 07 Feb 2024 13:33:36 +0000
+Message-ID: <281831.closed.1707312816@nixpkgs.nixlore.dev>
+In-Reply-To: <281831@nixpkgs.nixlore.dev>
+References: <281831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281759
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281831
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

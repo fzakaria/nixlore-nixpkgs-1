@@ -1,76 +1,46 @@
 From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] sourcehut.hgsrht: refactor to align with other sourcehut packages
-Date: Wed, 07 Feb 2024 13:08:18 +0000
-Message-ID: <286993.patch.93d24be6c77e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] sourcehut.{paste,scm}: replace sha256 -> hash
+Date: Wed, 07 Feb 2024 13:08:19 +0000
+Message-ID: <286993.patch.a7f156781537@nixpkgs.nixlore.dev>
 In-Reply-To: <286993@nixpkgs.nixlore.dev>
 References: <286993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993/commits/93d24be6c77ee707b99bc199e9daeafb3e168e4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993/commits/a7f15678153712bfc79f2b2139dfa7f66644667a
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides the same common structure as all other sourcehut packages,
-thus opening the possibility to even further simplify this in the
-future.
-
 Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
- .../version-management/sourcehut/hg.nix       | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/applications/version-management/sourcehut/paste.nix | 2 +-
+ pkgs/applications/version-management/sourcehut/scm.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/hg.nix b/pkgs/applications/version-management/sourcehut/hg.nix
-index ec660981eeb5..fafbb032636f 100644
---- a/pkgs/applications/version-management/sourcehut/hg.nix
-+++ b/pkgs/applications/version-management/sourcehut/hg.nix
-@@ -13,8 +13,7 @@
- , setuptools
- }:
- 
--buildPythonPackage rec {
--  pname = "hgsrht";
-+let
-   version = "0.32.4";
-   gqlgen = import ./fix-gqlgen-trimpath.nix { inherit unzip; gqlgenVersion = "0.17.20"; };
- 
-@@ -26,18 +25,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/applications/version-management/sourcehut/paste.nix b/pkgs/applications/version-management/sourcehut/paste.nix
+index 7f3a50a87f49..9a0976272574 100644
+--- a/pkgs/applications/version-management/sourcehut/paste.nix
++++ b/pkgs/applications/version-management/sourcehut/paste.nix
+@@ -19,7 +19,7 @@ let
      owner = "~sircmpwn";
-     repo = "hg.sr.ht";
+     repo = "paste.sr.ht";
      rev = version;
--    sha256 = "mYkA44c9wy/Iy1h1lXkVpc9gN7rQXFm4T3YBlQ1Dj60=";
-+    hash = "sha256-mYkA44c9wy/Iy1h1lXkVpc9gN7rQXFm4T3YBlQ1Dj60=";
-     vc = "hg";
+-    sha256 = "sha256-ZZzcd14Jbo1MfET7B56X/fl9xWXpCJ8TuKrGVgJwZfQ=";
++    hash = "sha256-ZZzcd14Jbo1MfET7B56X/fl9xWXpCJ8TuKrGVgJwZfQ=";
    };
  
--  postPatch = ''
--    substituteInPlace Makefile \
--      --replace "all: api hgsrht-keys" ""
--
--    substituteInPlace hgsrht-shell \
--      --replace /var/log/hgsrht-shell /var/log/sourcehut/hgsrht-shell
--  '';
--
-   hgsrht-api = buildGoModule ({
-     inherit src version;
-     pname = "hgsrht-api";
-@@ -56,6 +47,18 @@ buildPythonPackage rec {
-         --replace /var/log/hgsrht-keys /var/log/sourcehut/hgsrht-keys
-     '';
+   pastesrht-api = buildGoModule ({
+diff --git a/pkgs/applications/version-management/sourcehut/scm.nix b/pkgs/applications/version-management/sourcehut/scm.nix
+index cadf3d0989b9..18480b610e3f 100644
+--- a/pkgs/applications/version-management/sourcehut/scm.nix
++++ b/pkgs/applications/version-management/sourcehut/scm.nix
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "~sircmpwn";
+     repo = "scm.sr.ht";
+     rev = version;
+-    sha256 = "sha256-058dOEYJDY3jtxH1VkV1CFq5CZTkauSnTWg57DCnNtw=";
++    hash = "sha256-058dOEYJDY3jtxH1VkV1CFq5CZTkauSnTWg57DCnNtw=";
    };
-+in
-+buildPythonPackage rec {
-+  inherit src version;
-+  pname = "hgsrht";
-+
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace "all: api hgsrht-keys" ""
-+
-+    substituteInPlace hgsrht-shell \
-+      --replace /var/log/hgsrht-shell /var/log/sourcehut/hgsrht-shell
-+  '';
  
    nativeBuildInputs = [
-     pip

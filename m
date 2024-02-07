@@ -1,55 +1,148 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smb3-foundry: clean up installPhase, move to pkgs/by-name
-Date: Wed, 07 Feb 2024 19:50:02 +0000
-Message-ID: <287056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smb3-foundry: clean up installPhase, move to pkgs/by-name
+Date: Wed, 07 Feb 2024 19:50:03 +0000
+Message-ID: <287056.patch.3cbc0a7859f9@nixpkgs.nixlore.dev>
+In-Reply-To: <287056@nixpkgs.nixlore.dev>
+References: <287056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287056/commits/3cbc0a7859f9362bd014a8020600bcf7f8c1bd2a
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR does some minor cleanup in the `smb3-foundry` package.
-
-Previously the package used `makeWrapper` to make the executables, now it uses the automatic shebang-patching of the builder.
-
-I changed the main directory from `$out/app` to `$out/share/smb3-foundry` as the former was a bit arbitrary.
-
-I also migrated the package to `pkgs/by-name`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/smb3-foundry/default.nix             | 51 -------------------
+ pkgs/by-name/sm/smb3-foundry/package.nix      | 48 +++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 48 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/misc/smb3-foundry/default.nix
+ create mode 100644 pkgs/by-name/sm/smb3-foundry/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287056
-base-commit: 005f312ae9d7997afc0a4da8684614af1c480d85
+diff --git a/pkgs/applications/misc/smb3-foundry/default.nix b/pkgs/applications/misc/smb3-foundry/default.nix
+deleted file mode 100644
+index c1a896d88e4f..000000000000
+--- a/pkgs/applications/misc/smb3-foundry/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, python3
+-, makeWrapper
+-}:
+-
+-let
+-  pythonEnv = (python3.withPackages (ps: with ps; [
+-    pyside6
+-    py65
+-    qdarkstyle
+-  ]));
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "smb3-foundry";
+-  version = "1.3.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "mchlnix";
+-    repo = "SMB3-Foundry";
+-    rev = "refs/tags/${finalAttrs.version}";
+-    hash = "sha256-8cf7VhvC372Cqi94n2FSHcoCGblpZoZvBXcXq5jU6CY=";
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/app
+-    cp -R smb3parse foundry scribe data doc VERSION smb3-foundry.py smb3-scribe.py $out/app
+-
+-    makeWrapper ${pythonEnv}/bin/python $out/bin/smb3-foundry \
+-          --add-flags "$out/app/smb3-foundry.py"
+-    makeWrapper ${pythonEnv}/bin/python $out/bin/smb3-scribe \
+-          --add-flags "$out/app/smb3-scribe.py"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    changelog = "https://github.com/mchlnix/SMB3-Foundry/releases/tag/${finalAttrs.version}";
+-    description = "A modern Super Mario Bros. 3 Level Editor";
+-    homepage = "https://github.com/mchlnix/SMB3-Foundry";
+-    license = lib.licenses.gpl3Only;
+-    mainProgram = "smb3-foundry";
+-    maintainers = with lib.maintainers; [ tomasajt ];
+-    platforms = lib.platforms.unix;
+-  };
+-})
+diff --git a/pkgs/by-name/sm/smb3-foundry/package.nix b/pkgs/by-name/sm/smb3-foundry/package.nix
+new file mode 100644
+index 000000000000..475bab58ddba
+--- /dev/null
++++ b/pkgs/by-name/sm/smb3-foundry/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++}:
++
++let
++  python = (python3.withPackages (ps: with ps; [
++    pyside6
++    py65
++    qdarkstyle
++  ]));
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "smb3-foundry";
++  version = "1.3.1";
++
++  src = fetchFromGitHub {
++    owner = "mchlnix";
++    repo = "SMB3-Foundry";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-8cf7VhvC372Cqi94n2FSHcoCGblpZoZvBXcXq5jU6CY=";
++  };
++
++  buildInputs = [ python ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/smb3-foundry $out/bin
++    cp -r smb3parse foundry scribe data doc VERSION smb3-foundry.py smb3-scribe.py $out/share/smb3-foundry
++
++    ln -s $out/share/smb3-foundry/smb3-foundry.py $out/bin/smb3-foundry
++    ln -s $out/share/smb3-foundry/smb3-scribe.py $out/bin/smb3-scribe
++
++    runHook postInstall
++  '';
++
++  meta = {
++    changelog = "https://github.com/mchlnix/SMB3-Foundry/releases/tag/${finalAttrs.version}";
++    description = "A modern Super Mario Bros. 3 Level Editor";
++    homepage = "https://github.com/mchlnix/SMB3-Foundry";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "smb3-foundry";
++    maintainers = with lib.maintainers; [ tomasajt ];
++    platforms = lib.platforms.unix;
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 701ca27a7e13..ca79a30f4f57 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2050,10 +2050,6 @@ with pkgs;
+ 
+   sorted-grep = callPackage ../tools/text/sorted-grep { };
+ 
+-  smb3-foundry = callPackage ../applications/misc/smb3-foundry {
+-    python3 = python311;
+-  };
+-
+   smbmap = callPackage ../tools/security/smbmap { };
+ 
+   smbscan = callPackage ../tools/security/smbscan { };

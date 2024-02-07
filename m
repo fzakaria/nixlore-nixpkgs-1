@@ -1,32 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] govee2mqtt: init at 2024.01.21-088d4ca8, nixos/govee2mqtt: init
-Date: Wed, 07 Feb 2024 01:28:38 +0000
-Message-ID: <285298.r1866706548@nixpkgs.nixlore.dev>
-In-Reply-To: <285298@nixpkgs.nixlore.dev>
-References: <285298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: 0.03 -> 0.0.23.post1, add cuda support
+Date: Wed, 07 Feb 2024 02:13:01 +0000
+Message-ID: <285495.r1866754316@nixpkgs.nixlore.dev>
+In-Reply-To: <285495@nixpkgs.nixlore.dev>
+References: <285495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285298#pullrequestreview-1866706548
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285495#pullrequestreview-1866754316
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM.
-
-Result of `nixpkgs-review pr 285298` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  1 package built:
-
-- govee2mqtt
-
-P.S.: is this expected?
-```text
-[nix-shell:~/.cache/nixpkgs-review/pr-285298]$ ./results/govee2mqtt/bin/govee -V
-govee 0.1.0
-```
+Please set `passthru.skipBulkUpdate = true` to prevent this from happening again.

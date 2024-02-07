@@ -1,15 +1,17 @@
-From: "bburdette" <bburdette@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel regression: keyboard issue with 6.6.13 and higher
-Date: Tue, 06 Feb 2024 23:29:47 +0000
-Message-ID: <286044.c1930942788@nixpkgs.nixlore.dev>
-In-Reply-To: <286044@nixpkgs.nixlore.dev>
-References: <286044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] grsync: add wrapGAppsHook
+Date: Wed, 07 Feb 2024 02:20:48 +0000
+Message-ID: <285903.r1866761741@nixpkgs.nixlore.dev>
+In-Reply-To: <285903@nixpkgs.nixlore.dev>
+References: <285903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286044#issuecomment-1930942788
-X-GitHub-Login: bburdette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285903#pullrequestreview-1866761741
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`  boot.kernelPackages = pkgs.pkgs.linuxPackages_6_5;` working for me, FWIW.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

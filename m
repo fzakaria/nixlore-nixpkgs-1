@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halloy: set `meta.mainProgram`
-Date: Wed, 07 Feb 2024 13:52:31 +0000
-Message-ID: <286968.merged.1707313951@nixpkgs.nixlore.dev>
-In-Reply-To: <286968@nixpkgs.nixlore.dev>
-References: <286968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] squid: 5.9 -> 6.6
+Date: Wed, 07 Feb 2024 13:53:25 +0000
+Message-ID: <286995.c1932098833@nixpkgs.nixlore.dev>
+In-Reply-To: <286995@nixpkgs.nixlore.dev>
+References: <286995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286995#issuecomment-1932098833
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d8e75c8bba9d70246a2ac7ba1d478875335e6e8.
+I don't think such a major version bump is eligible for backport.

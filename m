@@ -1,109 +1,67 @@
 From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/system/boot/initrd-ssh: remove scripted initrd support
-Date: Wed, 07 Feb 2024 18:39:47 +0000
-Message-ID: <287043.patch.3dd3f4f89861@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/system/boot/initrd-openvpn: remove scripted initrd support
+Date: Wed, 07 Feb 2024 18:39:48 +0000
+Message-ID: <287043.patch.d8e5324976cb@nixpkgs.nixlore.dev>
 In-Reply-To: <287043@nixpkgs.nixlore.dev>
 References: <287043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043/commits/3dd3f4f8986187fe4828d5b2829e38734b0a58c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043/commits/d8e5324976cbb13ec69ec68ead2b91057cfeb897
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and fixes the systemd stage1 support.
+
 Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
- nixos/modules/system/boot/initrd-ssh.nix | 64 +++---------------------
- 1 file changed, 6 insertions(+), 58 deletions(-)
+ nixos/modules/system/boot/initrd-openvpn.nix | 21 +-------------------
+ 1 file changed, 1 insertion(+), 20 deletions(-)
 
-diff --git a/nixos/modules/system/boot/initrd-ssh.nix b/nixos/modules/system/boot/initrd-ssh.nix
-index 61e61f32bc5e..c0d1d3103ee4 100644
---- a/nixos/modules/system/boot/initrd-ssh.nix
-+++ b/nixos/modules/system/boot/initrd-ssh.nix
-@@ -5,10 +5,9 @@ with lib;
- let
+diff --git a/nixos/modules/system/boot/initrd-openvpn.nix b/nixos/modules/system/boot/initrd-openvpn.nix
+index 2530240628e4..4301af468b23 100644
+--- a/nixos/modules/system/boot/initrd-openvpn.nix
++++ b/nixos/modules/system/boot/initrd-openvpn.nix
+@@ -38,7 +38,7 @@ in
  
-   cfg = config.boot.initrd.network.ssh;
--  shell = if cfg.shell == null then "/bin/ash" else cfg.shell;
-   inherit (config.programs.ssh) package;
+   };
  
--  enabled = let initrd = config.boot.initrd; in (initrd.network.enable || initrd.systemd.network.enable) && cfg.enable;
-+  enabled = let initrd = config.boot.initrd; in initrd.systemd.network.enable && cfg.enable;
+-  config = mkIf (config.boot.initrd.network.enable && cfg.enable) {
++  config = mkIf (config.boot.initrd.systemd.network.enable && cfg.enable) {
+     assertions = [
+       {
+         assertion = cfg.configuration != null;
+@@ -49,16 +49,6 @@ in
+     # Add kernel modules needed for OpenVPN
+     boot.initrd.kernelModules = [ "tun" "tap" ];
  
- in
- 
-@@ -164,68 +163,17 @@ in
-           for instructions.
-         '';
-       }
-+
-+      {
-+        assertion = config.boot.initrd.systemd.enable;
-+        message = "You cannot use sshd in initrd without the systemd initrd, consider enabling `boot.initrd.systemd.enable`.";
-+      }
-     ];
- 
-     warnings = lib.optional (config.boot.initrd.systemd.enable && cfg.shell != null) ''
-       Please set 'boot.initrd.systemd.users.root.shell' instead of 'boot.initrd.network.ssh.shell'
-     '';
- 
+-    # Add openvpn and ip binaries to the initrd
+-    # The shared libraries are required for DNS resolution
 -    boot.initrd.extraUtilsCommands = mkIf (!config.boot.initrd.systemd.enable) ''
--      copy_bin_and_libs ${package}/bin/sshd
--      cp -pv ${pkgs.glibc.out}/lib/libnss_files.so.* $out/lib
+-      copy_bin_and_libs ${pkgs.openvpn}/bin/openvpn
+-      copy_bin_and_libs ${pkgs.iproute2}/bin/ip
+-
+-      cp -pv ${pkgs.glibc}/lib/libresolv.so.2 $out/lib
+-      cp -pv ${pkgs.glibc}/lib/libnss_dns.so.2 $out/lib
 -    '';
 -
+     boot.initrd.systemd.storePaths = [
+       "${pkgs.openvpn}/bin/openvpn"
+       "${pkgs.iproute2}/bin/ip"
+@@ -70,15 +60,6 @@ in
+       "/etc/initrd.ovpn" = cfg.configuration;
+     };
+ 
+-    # openvpn --version would exit with 1 instead of 0
 -    boot.initrd.extraUtilsCommandsTest = mkIf (!config.boot.initrd.systemd.enable) ''
--      # sshd requires a host key to check config, so we pass in the test's
--      tmpkey="$(mktemp initrd-ssh-testkey.XXXXXXXXXX)"
--      cp "${../../../tests/initrd-network-ssh/ssh_host_ed25519_key}" "$tmpkey"
--      # keys from Nix store are world-readable, which sshd doesn't like
--      chmod 600 "$tmpkey"
--      echo -n ${escapeShellArg sshdConfig} |
--        $out/bin/sshd -t -f /dev/stdin \
--        -h "$tmpkey"
--      rm "$tmpkey"
+-      $out/bin/openvpn --show-gateway
 -    '';
 -
 -    boot.initrd.network.postCommands = mkIf (!config.boot.initrd.systemd.enable) ''
--      echo '${shell}' > /etc/shells
--      echo 'root:x:0:0:root:/root:${shell}' > /etc/passwd
--      echo 'sshd:x:1:1:sshd:/var/empty:/bin/nologin' >> /etc/passwd
--      echo 'passwd: files' > /etc/nsswitch.conf
--
--      mkdir -p /var/log /var/empty
--      touch /var/log/lastlog
--
--      mkdir -p /etc/ssh
--      echo -n ${escapeShellArg sshdConfig} > /etc/ssh/sshd_config
--
--      echo "export PATH=$PATH" >> /etc/profile
--      echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH" >> /etc/profile
--
--      mkdir -p /root/.ssh
--      ${concatStrings (map (key: ''
--        echo ${escapeShellArg key} >> /root/.ssh/authorized_keys
--      '') cfg.authorizedKeys)}
--
--      ${flip concatMapStrings cfg.hostKeys (path: ''
--        # keys from Nix store are world-readable, which sshd doesn't like
--        chmod 0600 "${initrdKeyPath path}"
--      '')}
--
--      /bin/sshd -e
+-      openvpn /etc/initrd.ovpn &
 -    '';
 -
--    boot.initrd.postMountCommands = mkIf (!config.boot.initrd.systemd.enable) ''
--      # Stop sshd cleanly before stage 2.
--      #
--      # If you want to keep it around to debug post-mount SSH issues,
--      # run `touch /.keep_sshd` (either from an SSH session or in
--      # another initrd hook like preDeviceCommands).
--      if ! [ -e /.keep_sshd ]; then
--        pkill -x sshd
--      fi
--    '';
--
-     boot.initrd.secrets = listToAttrs
-       (map (path: nameValuePair (initrdKeyPath path) path) cfg.hostKeys);
- 
+     boot.initrd.systemd.services.openvpn = {
+       wantedBy = [ "initrd.target" ];
+       path = [ pkgs.iproute2 ];

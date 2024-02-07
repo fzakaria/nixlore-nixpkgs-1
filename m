@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] turbo: golang code removal
-Date: Wed, 07 Feb 2024 09:22:10 +0000
-Message-ID: <284636.r1867296590@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 09:23:01 +0000
+Message-ID: <284636.merged.1707297781@nixpkgs.nixlore.dev>
 In-Reply-To: <284636@nixpkgs.nixlore.dev>
 References: <284636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284636#pullrequestreview-1867296590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284636
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 8a07e4df2a365aabd9a36372a6f580b5e25e1a6d.

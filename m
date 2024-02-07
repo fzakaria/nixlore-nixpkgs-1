@@ -1,21 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wofi: 1.3 -> 1.4
-Date: Wed, 07 Feb 2024 20:57:10 +0000
-Message-ID: <286897.c1932874961@nixpkgs.nixlore.dev>
-In-Reply-To: <286897@nixpkgs.nixlore.dev>
-References: <286897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-container: 2.39.0 -> 2.40.0
+Date: Wed, 07 Feb 2024 20:58:19 +0000
+Message-ID: <287055.r1868783348@nixpkgs.nixlore.dev>
+In-Reply-To: <287055@nixpkgs.nixlore.dev>
+References: <287055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286897#issuecomment-1932874961
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287055#pullrequestreview-1868783348
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286897` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- wofi
-- wofi-emoji
-- wofi-pass
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

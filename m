@@ -1,30 +1,32 @@
-From: "Jack Kelly" <jack@jackkelly.name>
+From: "cmang" <cmang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hal: Not broken
-Date: Wed, 07 Feb 2024 00:57:55 +0000
-Message-ID: <286855.patch.cab47afd5017@nixpkgs.nixlore.dev>
-In-Reply-To: <286855@nixpkgs.nixlore.dev>
-References: <286855@nixpkgs.nixlore.dev>
+Subject: Package request: Durdraw
+Date: Wed, 07 Feb 2024 01:05:38 +0000
+Message-ID: <286856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286855/commits/cab47afd50170a1b41e77fd5cb054394b79cca27
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286856
+X-GitHub-Login: cmang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index e098567b0e13..63425321a0df 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -2072,7 +2072,6 @@ broken-packages:
-   - hakyll-shortcode # failure in job https://hydra.nixos.org/build/233240216 at 2023-09-02
-   - hakyll-typescript # failure in job https://hydra.nixos.org/build/233218630 at 2023-09-02
-   - HaLeX # failure in job https://hydra.nixos.org/build/233233225 at 2023-09-02
--  - hal # failure in job https://hydra.nixos.org/build/233243847 at 2023-09-02
-   - halfs # failure in job https://hydra.nixos.org/build/233235337 at 2023-09-02
-   - halide-haskell # failure in job https://hydra.nixos.org/build/233244282 at 2023-09-02
-   - halipeto # failure in job https://hydra.nixos.org/build/233223245 at 2023-09-02
+Durdraw is a versatile ASCII and ANSI Art text editor for drawing in the Linux/Unix/macOS terminal, with animation, 256 and 16 colors, Unicode and CP437, mouse support, and customizable themes.
+
+**Metadata**
+
+* homepage URL: https://durdraw.org/
+* source URL: https://github.com/cmang/durdraw
+* license: [ISC](https://github.com/cmang/durdraw/blob/master/LICENSE)
+* platforms: Linux, Unix, FreeBSD, macOS
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286856

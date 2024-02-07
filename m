@@ -1,17 +1,27 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inotify-info: init at unstable-2024-01-05
-Date: Wed, 07 Feb 2024 06:57:43 +0000
-Message-ID: <286538.r1867023711@nixpkgs.nixlore.dev>
-In-Reply-To: <286538@nixpkgs.nixlore.dev>
-References: <286538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Wed, 07 Feb 2024 07:17:33 +0000
+Message-ID: <286522.rc1480991400@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478646278@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478646278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286538#pullrequestreview-1867023711
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1480991400
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+> @@ -0,0 +1,263 @@
+> [...]
+> +      # kde.enableKwallet = true;
+> +      kde = {};
+> +      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
+> +      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
+> +    };
+> +
+> +    programs.dconf.enable = true;
+> +    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+I mean, I don't use Chromium, so I'm not the one to make that call, but it looks OK.

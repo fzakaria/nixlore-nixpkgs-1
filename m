@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "baconpaul" <baconpaul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.google-cloud-container: 2.39.0 -> 2.40.0
-Date: Wed, 07 Feb 2024 19:48:05 +0000
-Message-ID: <287055.patch.b8492fab3d18@nixpkgs.nixlore.dev>
-In-Reply-To: <287055@nixpkgs.nixlore.dev>
-References: <287055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-XT: 1.2.3 -> 1.3.1
+Date: Wed, 07 Feb 2024 19:48:24 +0000
+Message-ID: <286967.c1932755667@nixpkgs.nixlore.dev>
+In-Reply-To: <286967@nixpkgs.nixlore.dev>
+References: <286967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287055/commits/b8492fab3d189c1e0f7420ecf310551d2f97ee29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286967#issuecomment-1932755667
+X-GitHub-Login: baconpaul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index f3f493768860..014d68c19168 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.39.0";
-+  version = "2.40.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qlnKOkdLM34R8Ly01+sElovrYTUk5ksiXcJUDn/GqAw=";
-+    hash = "sha256-4yTrV0OtvCmd9+5rNaTOJBAS/s52hyjwA7O1/lLyFtE=";
-   };
- 
-   nativeBuildInputs = [
+No. We have generally had bad luck with the lv2 in juce 7 though

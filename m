@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 2.2.2 -> 2.2.5
-Date: Wed, 07 Feb 2024 17:12:31 +0000
-Message-ID: <286912.merged.1707325951@nixpkgs.nixlore.dev>
-In-Reply-To: <286912@nixpkgs.nixlore.dev>
-References: <286912@nixpkgs.nixlore.dev>
+Subject: Re: `image.repart` is not reproducible
+Date: Wed, 07 Feb 2024 17:15:17 +0000
+Message-ID: <286969.c1932515150@nixpkgs.nixlore.dev>
+In-Reply-To: <286969@nixpkgs.nixlore.dev>
+References: <286969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286912
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286969#issuecomment-1932515150
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761755b21513537a91689af280b9c8ea2510de90.
+> You mean `systemd-repart` instead of `systemd-dissect`, right?
+
+Oops. Sorry. Seems I got a little too involved with both of the tools when writing this. Corrected.

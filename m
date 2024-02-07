@@ -1,125 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bobrippling" <bobrippling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.23 -> 0.4.24
-Date: Wed, 07 Feb 2024 11:59:33 +0000
-Message-ID: <286948.c1931896994@nixpkgs.nixlore.dev>
-In-Reply-To: <286948@nixpkgs.nixlore.dev>
-References: <286948@nixpkgs.nixlore.dev>
+Subject: zigbee2mqtt service doesn't settle into `active` state
+Date: Wed, 07 Feb 2024 12:01:59 +0000
+Message-ID: <286977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286948#issuecomment-1931896994
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286977
+X-GitHub-Login: bobrippling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  10 packages marked as broken and skipped:
+The `zigbee2mqtt` service won't enter the `active` state.
 
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
-- python311Packages.treeo
-- python311Packages.treeo.dist
-- python311Packages.treex
-- python311Packages.treex.dist
+I instead see (`journalctl -u zigbee2mqtt.service | grep systemd`) logs like this.
+```
+Feb 07 04:46:59 hostname systemd[1]: zigbee2mqtt.service: start operation timed out. Terminating.
+Feb 07 04:46:59 hostname systemd[1]: zigbee2mqtt.service: Failed with result 'timeout'.
+Feb 07 04:46:59 hostname systemd[1]: Failed to start Zigbee2mqtt Service.
+Feb 07 04:46:59 hostname systemd[1]: zigbee2mqtt.service: Consumed 14.707s CPU time, received 527.7K IP traffic, sent 321.5K IP traffic.
+Feb 07 04:46:59 hostname systemd[1]: zigbee2mqtt.service: Scheduled restart job, restart counter is at 1.
+Feb 07 04:46:59 hostname systemd[1]: Starting Zigbee2mqtt Service...
+Feb 07 04:48:30 hostname systemd[1]: zigbee2mqtt.service: start operation timed out. Terminating.
+Feb 07 04:48:30 hostname systemd[1]: zigbee2mqtt.service: Failed with result 'timeout'.
+Feb 07 04:48:30 hostname systemd[1]: Failed to start Zigbee2mqtt Service.
+Feb 07 04:48:30 hostname systemd[1]: zigbee2mqtt.service: Consumed 13.179s CPU time, 516.0K memory peak, no IO, received 524.2K IP traffic, sent>
+Feb 07 04:48:30 hostname systemd[1]: zigbee2mqtt.service: Scheduled restart job, restart counter is at 2.
+Feb 07 04:48:30 hostname systemd[1]: Starting Zigbee2mqtt Service...
+Feb 07 04:50:01 hostname systemd[1]: zigbee2mqtt.service: start operation timed out. Terminating.
+Feb 07 04:50:01 hostname systemd[1]: zigbee2mqtt.service: Failed with result 'timeout'.
+Feb 07 04:50:01 hostname systemd[1]: Failed to start Zigbee2mqtt Service.
+Feb 07 04:50:01 hostname systemd[1]: zigbee2mqtt.service: Consumed 13.198s CPU time, received 524.2K IP traffic, sent 316.5K IP traffic.
+Feb 07 04:50:01 hostname systemd[1]: zigbee2mqtt.service: Scheduled restart job, restart counter is at 3.
+Feb 07 04:50:01 hostname systemd[1]: Starting Zigbee2mqtt Service...
+Feb 07 04:51:31 hostname systemd[1]: zigbee2mqtt.service: start operation timed out. Terminating.
+Feb 07 04:51:32 hostname systemd[1]: zigbee2mqtt.service: Failed with result 'timeout'.
+Feb 07 04:51:32 hostname systemd[1]: Failed to start Zigbee2mqtt Service.
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install & configure `zigbee2mqtt`
+2. Observe the service's state is stuck at `activating`
+3. systemd will continue to restart the service
 
-  44 packages failed to build:
+### Expected behavior
 
-- libretranslate (python311Packages.libretranslate)
-- libretranslate.dist (python311Packages.libretranslate.dist)
-- python311Packages.aeppl
-- python311Packages.aeppl.dist
-- python311Packages.aesara
-- python311Packages.aesara.dist
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.augmax
-- python311Packages.augmax.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.coffea
-- python311Packages.coffea.dist
-- python311Packages.correctionlib
-- python311Packages.correctionlib.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
-- python311Packages.faster-whisper
-- python311Packages.faster-whisper.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.objax
-- python311Packages.objax.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
-- python311Packages.vector
-- python311Packages.vector.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
-- tts
-- tts.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- wyoming-faster-whisper
-- wyoming-faster-whisper.dist
+Service starts up, become `active` and is permitted to continue to run, by systemd.
 
-  47 packages built:
+### Additional context
 
-- python311Packages.argos-translate-files
-- python311Packages.argos-translate-files.dist
-- python311Packages.argostranslate
-- python311Packages.argostranslate.dist
-- python311Packages.awkward
-- python311Packages.awkward.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
-- python311Packages.ctranslate2
-- python311Packages.ctranslate2.dist
-- python311Packages.dask-awkward
-- python311Packages.dask-awkward.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.jax
-- python311Packages.jax.dist
-- python311Packages.jaxlib (python311Packages.jaxlib-build ,python311Packages.jaxlibWithoutCuda)
-- python311Packages.jaxlib-bin
-- python311Packages.jaxlib-bin.dist
-- python311Packages.jaxlib.dist (python311Packages.jaxlib-build.dist ,python311Packages.jaxlibWithoutCuda.dist)
-- python311Packages.jaxlibWithCuda
-- python311Packages.jaxlibWithCuda.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
-- python311Packages.jmp
-- python311Packages.jmp.dist
-- python311Packages.mplhep
-- python311Packages.mplhep.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
-- python311Packages.pytensor
-- python311Packages.pytensor.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.tensorflow-bin
-- python311Packages.tensorflow-bin.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.translatehtml
-- python311Packages.translatehtml.dist
-- python311Packages.uproot
-- python311Packages.uproot.dist
+I believe the problem was introduced in 165326d2ca6, and can fix locally with:
+```nix
+systemd.services.zigbee2mqtt.serviceConfig.Type = lib.mkForce "exec";
+```
+Happy to put in the fix (`Type = "Exec";`) if this is desired.
+
+### Notify maintainers
+
+@mweinelt
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.1.46, NixOS, 24.05 (Uakari), 24.05pre580425.faf912b08657`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286977

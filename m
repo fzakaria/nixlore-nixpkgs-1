@@ -1,20 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spyder: 5.5.0 -> 5.5.1
-Date: Wed, 07 Feb 2024 06:53:10 +0000
-Message-ID: <286910.c1931396740@nixpkgs.nixlore.dev>
-In-Reply-To: <286910@nixpkgs.nixlore.dev>
-References: <286910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21.6 -> 1.21.7
+Date: Wed, 07 Feb 2024 06:54:28 +0000
+Message-ID: <286825.r1867019939@nixpkgs.nixlore.dev>
+In-Reply-To: <286825@nixpkgs.nixlore.dev>
+References: <286825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286910#issuecomment-1931396740
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286825#pullrequestreview-1867019939
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM :)
+Tested on Linux x86_64.
 
-  2 packages built:
+I have a Query about:
+`export GOROOT_FINAL=$out/share/go` [line 123]
 
-- spyder (python311Packages.spyder)
-- spyder.dist (python311Packages.spyder.dist)
+Go 1.21 dropped support for it, so I was wondering if we should keep it or drop it as well :) [Applicable for #286849 as well]
+
+Reference: https://github.com/golang/go/issues/62047

@@ -1,30 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] golangci-lint: add meta.mainProgram
-Date: Wed, 07 Feb 2024 15:06:30 +0000
-Message-ID: <287010.patch.af4f3c8cf698@nixpkgs.nixlore.dev>
-In-Reply-To: <287010@nixpkgs.nixlore.dev>
-References: <287010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-23.11] csharprepl: init at 0.6.6
+Date: Wed, 07 Feb 2024 15:13:34 +0000
+Message-ID: <286815.c1932257479@nixpkgs.nixlore.dev>
+In-Reply-To: <286815@nixpkgs.nixlore.dev>
+References: <286815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287010/commits/af4f3c8cf698cf3a311f4cc66f1addb7b73e13df
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286815#issuecomment-1932257479
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index b30c7894308e..123d12306f8f 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -36,6 +36,7 @@ buildGoModule rec {
-     description = "Fast linters Runner for Go";
-     homepage = "https://golangci-lint.run/";
-     changelog = "https://github.com/golangci/golangci-lint/blob/v${version}/CHANGELOG.md";
-+    mainProgram = "golangci-lint";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ anpryl manveru mic92 ];
-   };
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3401

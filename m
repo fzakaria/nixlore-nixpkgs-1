@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: customization function makeScopeWithSplicing' messes up bash-completion for nix-shell -p
-Date: Wed, 07 Feb 2024 09:26:58 +0000
-Message-ID: <284162.closed.1707298018@nixpkgs.nixlore.dev>
-In-Reply-To: <284162@nixpkgs.nixlore.dev>
-References: <284162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailutils: 3.16 -> 3.17
+Date: Wed, 07 Feb 2024 11:42:01 +0000
+Message-ID: <284210.c1931866330@nixpkgs.nixlore.dev>
+In-Reply-To: <284210@nixpkgs.nixlore.dev>
+References: <284210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284162
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284210#issuecomment-1931866330
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3399

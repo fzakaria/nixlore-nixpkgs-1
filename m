@@ -1,12 +1,12 @@
 From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Wed, 07 Feb 2024 19:05:07 +0000
-Message-ID: <283777.rc1481953509@nixpkgs.nixlore.dev>
-In-Reply-To: <283777.rc1481889010@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev> <283777.rc1481889010@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 19:50:19 +0000
+Message-ID: <283777.rc1482004875@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.rc1477062710@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.rc1477062710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1481953509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1482004875
 X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
 > @@ -129,30 +145,53 @@ stdenv.mkDerivation {
 > [...]
-> +    # NOTE: Magma doesn't provide tests for sparse solvers for ROCm, but it does for CUDA -- we put them both in the same
-> +    # install command to avoid the case where a glob would fail to find any files and cause the install command to fail
-> +    # because it has no files to install.
-> +    + ''
-> +      install -Dm755 ./testing/testing_* ./sparse/testing/testing_* -t "$test/bin/"
-> +      install -Dm755 ./lib/libtester.so ./lib/liblapacktest.so -t "$test/lib/"
-> +    ''
-> +    # All of the test executables and libraries will have a reference to the build directory in their RPATH, which we
+>  
+>    cmakeFlags = [
+> -    "-DGPU_TARGET=${gpuTargetString}"
+> -    (lib.cmakeBool "MAGMA_ENABLE_CUDA" cudaSupport)
+> -    (lib.cmakeBool "MAGMA_ENABLE_HIP" rocmSupport)
+> -  ] ++ lists.optionals static [
+> -    "-DBUILD_SHARED_LIBS=OFF"
+> +    (strings.cmakeFeature "GPU_TARGET" gpuTargetString)
 
-I have no idea why it's like that, but I didn't look too deeply into it :l
+Purely preference -- I despise `lib` being a catch-all which re-exports everything available in its constituent attribute sets.

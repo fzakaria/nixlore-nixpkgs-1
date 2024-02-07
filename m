@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "schnusch" <schnusch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-s3-storage-provider: 1.2.1 -> 1.3.0
-Date: Tue, 06 Feb 2024 23:27:35 +0000
-Message-ID: <282545.merged.1707262055@nixpkgs.nixlore.dev>
-In-Reply-To: <282545@nixpkgs.nixlore.dev>
-References: <282545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: 2.6.10 -> 2.6.11
+Date: Wed, 07 Feb 2024 00:26:33 +0000
+Message-ID: <282390.r1866656141@nixpkgs.nixlore.dev>
+In-Reply-To: <282390@nixpkgs.nixlore.dev>
+References: <282390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282545
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282390#pullrequestreview-1866656141
+X-GitHub-Login: schnusch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f184fb390100057b21f344aca55ee6d6c8883184.
+Approved.
+
+Reviewed-by: schnusch <schnusch@users.noreply.github.com>

@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.flake8-bugbear: 24.1.17 -> 24.2.6
-Date: Wed, 07 Feb 2024 23:10:34 +0000
-Message-ID: <287084.patch.240e7f9e6ced@nixpkgs.nixlore.dev>
-In-Reply-To: <287084@nixpkgs.nixlore.dev>
-References: <287084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qpsolvers: specify optional dependencies
+Date: Wed, 07 Feb 2024 23:13:21 +0000
+Message-ID: <287076.c1933087995@nixpkgs.nixlore.dev>
+In-Reply-To: <287076@nixpkgs.nixlore.dev>
+References: <287076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287084/commits/240e7f9e6ced5e80a4be002bbffb68b0bea20439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287076#issuecomment-1933087995
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 841aac2be571..74319971e9a2 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "24.1.17";
-+  version = "24.2.6";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-dkegdW+yTZVmtDJDo67dSkLvEFaqvOw17FpZA4JgHN0=";
-+    hash = "sha256-9GuHgRCwHD7YP0XdoFip9rWyPtZtVme+c+nHjvBrB8k=";
-   };
- 
-   propagatedBuildInputs = [
+@ofborg build python311Packages.qpsolvers

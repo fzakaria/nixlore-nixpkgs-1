@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Wed, 07 Feb 2024 18:27:50 +0000
-Message-ID: <286522.c1932633441@nixpkgs.nixlore.dev>
-In-Reply-To: <286522@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.gitlab: loosen the coupling of gitlab services to postgresql and redis
+Date: Wed, 07 Feb 2024 18:28:52 +0000
+Message-ID: <286532.r1868510454@nixpkgs.nixlore.dev>
+In-Reply-To: <286532@nixpkgs.nixlore.dev>
+References: <286532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1932633441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286532#pullrequestreview-1868510454
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When pressing Super+P to bring up the screen share settings, I am granted with the following:
+Approved.
 
-![image](https://github.com/NixOS/nixpkgs/assets/7258858/2eca39b1-a29c-460b-a2f9-66883e77057c)
+Reviewed-by: talyz <talyz@users.noreply.github.com>

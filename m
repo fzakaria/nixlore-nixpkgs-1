@@ -1,51 +1,40 @@
-From: "mrkkrp" <mrkkrp@users.noreply.github.com>
+From: "Mark Karpov" <markkarpov92@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Prevent VLC from segfaulting
-Date: Wed, 07 Feb 2024 16:07:35 +0000
-Message-ID: <287016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: use ffmpeg_4 in order to avoid segfaulting
+Date: Wed, 07 Feb 2024 16:07:36 +0000
+Message-ID: <287016.patch.eb5f90a6781c@nixpkgs.nixlore.dev>
+In-Reply-To: <287016@nixpkgs.nixlore.dev>
+References: <287016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287016/commits/eb5f90a6781c3c426fb79b5fc7991ce9ba528a42
 X-GitHub-Login: mrkkrp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Close #283083.
-
-Make VLC depend on `ffmpeg_4` like it used to, since the current definition is making VLC segfault. It is not usable. See #283083.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/vlc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287016
-base-commit: 005f312ae9d7997afc0a4da8684614af1c480d85
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index 2b5c86b0efb2..9e2e6b191403 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -11,7 +11,7 @@
+ , avahi
+ , dbus
+ , faad2
+-, ffmpeg
++, ffmpeg_4
+ , flac
+ , fluidsynth
+ , freefont_ttf
+@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
+     avahi
+     dbus
+     faad2
+-    ffmpeg
++    ffmpeg_4
+     flac
+     fluidsynth
+     fribidi

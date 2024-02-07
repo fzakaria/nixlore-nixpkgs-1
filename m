@@ -1,25 +1,22 @@
-From: "siddarthkay" <siddarthkay@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Wed, 07 Feb 2024 14:42:09 +0000
-Message-ID: <286284.rc1481581075@nixpkgs.nixlore.dev>
-In-Reply-To: <286284.rc1479756063@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev> <286284.rc1479756063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: fix `substituteStream --replace-quiet` deprecation warning
+Date: Wed, 07 Feb 2024 14:50:53 +0000
+Message-ID: <286526.r1868007455@nixpkgs.nixlore.dev>
+In-Reply-To: <286526@nixpkgs.nixlore.dev>
+References: <286526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#discussion_r1481581075
-X-GitHub-Login: siddarthkay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286526#pullrequestreview-1868007455
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20309,6 +20309,8 @@ with pkgs;
->  
->    xcpretty = callPackage ../development/tools/xcpretty { };
->  
-> +  xcbeautify = callPackage ../by-name/xc/xcbeautify/package.nix { stdenv = gcc13Stdenv; };
-> +
+Approved.
 
-so my question to both of you would be where should i place this package then?
-This package is similar to `xcpreety` and hence I at first placed it there, but as the CI complained I moved it to `pkgs/by-name/xc/xcbeautify/package.nix`
-some clarity on next steps would be great :)
+@katrinafyi I don't see how your opinion shouldn't carry much weight because you've clearly had a critical look at the code and made a well substantiated suggestion.
+
+I think we should merge this first to fix the actual bug at hand and do code improvements in another PR.  
+If you're feeling up for turning your draft into something real @katrinafyi, feel free to shoot a PR.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

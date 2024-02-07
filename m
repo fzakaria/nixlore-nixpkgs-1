@@ -1,15 +1,17 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_20: 1.20.13 -> 1.20.14
-Date: Wed, 07 Feb 2024 10:02:26 +0000
-Message-ID: <286824.merged.1707300146@nixpkgs.nixlore.dev>
-In-Reply-To: <286824@nixpkgs.nixlore.dev>
-References: <286824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21.6 -> 1.21.7
+Date: Wed, 07 Feb 2024 10:02:44 +0000
+Message-ID: <286825.c1931691131@nixpkgs.nixlore.dev>
+In-Reply-To: <286825@nixpkgs.nixlore.dev>
+References: <286825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286825#issuecomment-1931691131
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f9d00a45a7757a647f99d165e2800911472b82.
+> Go 1.21 dropped support for it, so I was wondering if we should keep it or drop it as well
+
+I guess we could drop it now but it'll be dropped as part of the distpack changes anyway.

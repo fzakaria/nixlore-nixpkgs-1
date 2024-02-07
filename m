@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.spacy: 3.7.2 -> 3.7.3
-Date: Wed, 07 Feb 2024 10:21:03 +0000
-Message-ID: <286963.patch.75bc0374e021@nixpkgs.nixlore.dev>
-In-Reply-To: <286963@nixpkgs.nixlore.dev>
-References: <286963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_21: 1.21.6 -> 1.21.7
+Date: Wed, 07 Feb 2024 10:21:42 +0000
+Message-ID: <286960.r1867440803@nixpkgs.nixlore.dev>
+In-Reply-To: <286960@nixpkgs.nixlore.dev>
+References: <286960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286963/commits/75bc0374e0216e40e11b97b7d90ffcc8c46a7bbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286960#pullrequestreview-1867440803
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index ccbfef1568e8..406d687bba96 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -38,14 +38,14 @@
- 
- buildPythonPackage rec {
-   pname = "spacy";
--  version = "3.7.2";
-+  version = "3.7.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-zt9JJ78NP+x3OmzkjV0skb2wL+08fV7Ae9uHPxEm8aA=";
-+    hash = "sha256-mSZQKPvcbhIknFMwXkYfeaEDY3sOaGbCivDkY2X3UeE=";
-   };
- 
-   pythonRelaxDeps = [
+Already merged:
+https://github.com/NixOS/nixpkgs/pull/286825

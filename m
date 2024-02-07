@@ -1,39 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-component-tests.anova: fix by pinning anova-wifi
-Date: Wed, 07 Feb 2024 22:10:34 +0000
-Message-ID: <287072.patch.173fcb53b9ab@nixpkgs.nixlore.dev>
-In-Reply-To: <287072@nixpkgs.nixlore.dev>
-References: <287072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heynote: init at 1.6.0
+Date: Wed, 07 Feb 2024 22:15:18 +0000
+Message-ID: <287071.rc1482160913@nixpkgs.nixlore.dev>
+In-Reply-To: <287071.patch.7929252ae15f@nixpkgs.nixlore.dev>
+References: <287071@nixpkgs.nixlore.dev> <287071.patch.7929252ae15f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287072/commits/173fcb53b9ab4cdda477b5320ac233b081fdf3c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287071#discussion_r1482160913
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/by-name/he/heynote/package.nix b/pkgs/by-name/he/heynote/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    mkdir -p  $out/bin $out/share/${pname} $out/share/applications $out/share/pixmaps
+> +    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
+> +    cp -a ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+> +    cp -a ${appimageContents}/usr/share/icons $out/share
+> +    ln -s $out/share/icons/hicolor/0x0/apps/${pname}.png $out/share/pixmaps/${pname}.png
+> +
+> +    substituteInPlace $out/share/applications/${pname}.desktop \
+> +      --replace 'Exec=AppRun' 'Exec=${pname}'
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 9585fa8c600b..df3ed66a40cf 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -140,6 +140,16 @@ let
-         };
-       });
- 
-+      anova-wifi = super.anova-wifi.overridePythonAttrs (old: rec {
-+        version = "0.10.3";
-+        src = fetchFromGitHub {
-+          owner = "Lash-L";
-+          repo = "anova_wifi";
-+          rev = "refs/tags/v${version}";
-+          hash = "sha256-tCmvp29KSCkc+g0w0odcB7vGjtDx6evac7XsHEF0syM=";
-+        };
-+      });
-+
-       astral = super.astral.overridePythonAttrs (oldAttrs: rec {
-         pname = "astral";
-         version = "2.2";
+Please replace `${pname}` with `heynote`. See #277994.

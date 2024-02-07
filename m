@@ -1,50 +1,56 @@
-From: "junglerobba" <junglerobba@users.noreply.github.com>
+From: "Tobias Langendorf" <junglerobba@jngl.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmux-sessionizer: 0.3.2 -> 0.4.0-unstable-2024-02-06
-Date: Wed, 07 Feb 2024 18:05:07 +0000
-Message-ID: <287038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmux-sessionizer: 0.3.2 -> 0.4.0-unstable-2024-02-06
+Date: Wed, 07 Feb 2024 18:05:08 +0000
+Message-ID: <287038.patch.f4d5a7ba63d7@nixpkgs.nixlore.dev>
+In-Reply-To: <287038@nixpkgs.nixlore.dev>
+References: <287038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287038/commits/f4d5a7ba63d715df76ea0fb64f2dec516ea0af66
 X-GitHub-Login: junglerobba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-0.4.1 release was apparently just a quick fix to Cargo.lock, but it was not tagged.
-Openssl is now vendored by default, so I disabled it for this build.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/tmux-sessionizer/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287038
-base-commit: d607d27cb5716360110ff3b6cd1b00015bdc673d
+diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+index 53aeb3982fea..11dedf8e599d 100644
+--- a/pkgs/tools/misc/tmux-sessionizer/default.nix
++++ b/pkgs/tools/misc/tmux-sessionizer/default.nix
+@@ -10,7 +10,8 @@
+ }: let
+ 
+   name = "tmux-sessionizer";
+-  version = "0.3.2";
++  # v0.4.1 is not released yet, but v0.4.0 has version discrepancy between Cargo.toml and Cargo.lock and does not build
++  version = "0.4.0-unstable-2024-02-06";
+ 
+ in rustPlatform.buildRustPackage {
+   pname = name;
+@@ -19,16 +20,20 @@ in rustPlatform.buildRustPackage {
+   src = fetchFromGitHub {
+     owner = "jrmoulton";
+     repo = name;
+-    rev = "v${version}";
+-    hash = "sha256-8RQ67v2Cw681zikxYnq0Pb2ybh26w8mUbHKAC4TjYWA=";
++    rev = "79ab43a4087aa7e4e865cab6a181dfd24c6e7a90";
++    hash = "sha256-gzbCeNZML2ygIy/H3uT9apahqI+4hmrTwgXvcZq4Xog=";
+   };
+ 
+-  cargoHash = "sha256-ZOWoUBna8U0A/sYwXMf4Z7Vi+KqM7VinWhmtO8Q0HtU=";
++  cargoHash = "sha256-Zvr2OH2pKtX60EApUSWhBV4cACMLl750UOiS3nN3J3Q=";
+ 
+   passthru.tests.version = testers.testVersion {
+     package = tmux-sessionizer;
++    version = "0.4.1";
+   };
+ 
++  # Needed to get openssl-sys to use pkg-config.
++  OPENSSL_NO_VENDOR = 1;
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isDarwin [ Security ];
+ 

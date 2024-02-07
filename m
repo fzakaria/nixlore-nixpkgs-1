@@ -1,31 +1,54 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please rename calculix to calculix-ccx in order to distinguish from calculix-cgx
-Date: Wed, 07 Feb 2024 19:37:31 +0000
-Message-ID: <287052@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocf-resource-agents: fix build against `autoconf-2.72`
+Date: Wed, 07 Feb 2024 19:37:56 +0000
+Message-ID: <287053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287052
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287053
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Without the change build fails in` master` as https://hydra.nixos.org/build/247269225:
 
-Calculix nixos package [^1] is a Finite Element library. There are 2 applications it is distributed with: ccx [^2] (aka 'CrunchiX')  and cgx [^3] (aka 'GraphiX') 
+    checking whether gcc supports "-Wunsigned-char"... checking how to run the C preprocessor... gcc -E
+    configure: error: in '/build/source':
+    configure: error: C preprocessor "gcc -E" fails sanity check
+    See 'config.log' for more details
 
-Per the package info in nixpkgs we can see that the calculix packaged is `ccx_$version.src.tar.bz2` 
+## Description of changes
 
-https://github.com/NixOS/nixpkgs/blob/aef7c94e241b5ed09413fdc4a26eb12337b192db/pkgs/applications/science/math/calculix/default.nix#L9-L12
+## Things done
 
-In repology we can see there are 2 different packages 
-https://repology.org/project/calculix-ccx & https://repology.org/project/calculix-cgx
-
-Therefore, I recommend renaming the nixos 'calculix' package to 'calculix-ccx'
-
-[^1]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/science/math/calculix
-[^2]: http://www.dhondt.de/ccx_2.21.pdf
-[^3]: http://www.dhondt.de/cgx_2.21.pdf
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287052
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287053
+base-commit: 3a7268f1907c325a2fd3326eb69a508d0192b40b

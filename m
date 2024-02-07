@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README.md: clarify guidelines for `meta.mainProgram`
-Date: Wed, 07 Feb 2024 08:32:37 +0000
-Message-ID: <281490.r1867197078@nixpkgs.nixlore.dev>
-In-Reply-To: <281490@nixpkgs.nixlore.dev>
-References: <281490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 18.2.0 -> 18.2.1
+Date: Wed, 07 Feb 2024 11:45:21 +0000
+Message-ID: <281474.c1931871645@nixpkgs.nixlore.dev>
+In-Reply-To: <281474@nixpkgs.nixlore.dev>
+References: <281474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281490#pullrequestreview-1867197078
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281474#issuecomment-1931871645
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We should backport this, right?
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+I think so; I added the tag.

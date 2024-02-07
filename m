@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Wed, 07 Feb 2024 21:31:24 +0000
-Message-ID: <283777.rc1482122919@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 21:33:46 +0000
+Message-ID: <283777.rc1482125034@nixpkgs.nixlore.dev>
 In-Reply-To: <283777.rc1481889010@nixpkgs.nixlore.dev>
 References: <283777@nixpkgs.nixlore.dev> <283777.rc1481889010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1482122919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1482125034
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''
 > +    # All of the test executables and libraries will have a reference to the build directory in their RPATH, which we
 
-Do you find `/build`-references in these newly installed files? The tests?
+Actually, yes, you must be, because you're installing them manually, not via CMake. CMake distinguishes between the development/build-time R(UN)PATHS and install-time R(UN)PATHS. If you patch magma to `install(...)` these tests instead, you'll have those cleaned automatically

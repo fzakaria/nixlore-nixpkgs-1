@@ -1,13 +1,13 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/flood: init
-Date: Wed, 07 Feb 2024 07:29:01 +0000
-Message-ID: <269726.rc1481001767@nixpkgs.nixlore.dev>
-In-Reply-To: <269726.patch.aff5b3aa1a95@nixpkgs.nixlore.dev>
-References: <269726@nixpkgs.nixlore.dev> <269726.patch.aff5b3aa1a95@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 09:50:35 +0000
+Message-ID: <269726.rc1481206433@nixpkgs.nixlore.dev>
+In-Reply-To: <269726.rc1439903216@nixpkgs.nixlore.dev>
+References: <269726@nixpkgs.nixlore.dev> <269726.rc1439903216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269726#discussion_r1481001767
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269726#discussion_r1481206433
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          serviceConfig = {
 > +            ExecStart = "${cfg.package}/bin/flood ${lib.concatStringsSep " " args}";
 
-`${lib.getExe cfg.package}` would be nice.
+Actually, I now know that the correct one is `utils.escapeSystemdExecArgs`.

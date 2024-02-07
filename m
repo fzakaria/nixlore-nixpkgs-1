@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwdata: 0.378 -> 0.379
-Date: Wed, 07 Feb 2024 06:35:41 +0000
-Message-ID: <286908.patch.ae3fcc370288@nixpkgs.nixlore.dev>
-In-Reply-To: <286908@nixpkgs.nixlore.dev>
-References: <286908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.botocore-stubs: 1.34.35 -> 1.34.36
+Date: Wed, 07 Feb 2024 06:36:14 +0000
+Message-ID: <286838.c1931379824@nixpkgs.nixlore.dev>
+In-Reply-To: <286838@nixpkgs.nixlore.dev>
+References: <286838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286908/commits/ae3fcc3702888cc48049a7c30b2b824f27810fff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286838#issuecomment-1931379824
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 286838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index a705a9fb5d38..7aeea8a8b59a 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.378";
-+  version = "0.379";
- 
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    hash = "sha256-YCx0b4crg8A7mGXwqk1XQZKsm/3TUE8C2bOYKnb/FSA=";
-+    hash = "sha256-6IMvnXP9uy8kAKRyzV/raZzUnpVCzp7SHnGt8qDUDXY=";
-   };
- 
-   configureFlags = [ "--datadir=${placeholder "out"}/share" ];
+  16 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.dsnap
+- python311Packages.dsnap.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

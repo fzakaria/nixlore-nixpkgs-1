@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: Qt callPackage approach incompatible with pkgs/by-name
-Date: Wed, 07 Feb 2024 16:00:50 +0000
-Message-ID: <287015.c1932361212@nixpkgs.nixlore.dev>
-In-Reply-To: <287015@nixpkgs.nixlore.dev>
-References: <287015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.nccl-tests: 2.13.8 -> 2.13.9
+Date: Wed, 07 Feb 2024 16:01:42 +0000
+Message-ID: <287011.r1868197790@nixpkgs.nixlore.dev>
+In-Reply-To: <287011@nixpkgs.nixlore.dev>
+References: <287011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287015#issuecomment-1932361212
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287011#pullrequestreview-1868197790
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably update the docs, because at this point both `qt5` and `qt6` contain exactly one version and should continue being that way.
+Approved.
+
+diff lgtm but we should check that it actually runs on the gpu correctly
+
+Reviewed-by: samuela <samuela@users.noreply.github.com>

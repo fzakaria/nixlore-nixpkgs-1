@@ -1,17 +1,36 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "3u13r" <3u13r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appliance-repart-image: use UKI in docs
-Date: Wed, 07 Feb 2024 16:49:47 +0000
-Message-ID: <286717.r1868317143@nixpkgs.nixlore.dev>
-In-Reply-To: <286717@nixpkgs.nixlore.dev>
-References: <286717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_envoy_1.27.2_=E2=86=92_1.29.0?=
+Date: Wed, 07 Feb 2024 16:50:30 +0000
+Message-ID: <287027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286717#pullrequestreview-1868317143
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287027
+X-GitHub-Login: 3u13r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+- Package name: envoy
+- Latest released version: v1.29.0
 
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+- Current version on the unstable channel: v1.27.2
+- Current version on the stable/release channel: v1.27.1
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@lukegb
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287027

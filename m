@@ -1,54 +1,73 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "jeschmidt" <jeschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.blebox-uniapi: use pyproject = true
-Date: Wed, 07 Feb 2024 01:23:19 +0000
-Message-ID: <286858.patch.08a263dd2268@nixpkgs.nixlore.dev>
-In-Reply-To: <286858@nixpkgs.nixlore.dev>
-References: <286858@nixpkgs.nixlore.dev>
+Subject: sieve (dovecot/pigeonhole) script fails after updating
+Date: Wed, 07 Feb 2024 01:23:46 +0000
+Message-ID: <286859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286858/commits/08a263dd226831dd09207afd3bd0db3bc324fb9e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286859
+X-GitHub-Login: jeschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/blebox-uniapi/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+### Describe the bug
+Without changing configuration, I ran nixos-rebuild switch --update on my mail server.  Note: I am using the nixos-unstable channel.
 
-diff --git a/pkgs/development/python-modules/blebox-uniapi/default.nix b/pkgs/development/python-modules/blebox-uniapi/default.nix
-index 0c582d11ad4a..e91abe0b8f06 100644
---- a/pkgs/development/python-modules/blebox-uniapi/default.nix
-+++ b/pkgs/development/python-modules/blebox-uniapi/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, setuptools
- , aiohttp
- , semver
- , deepmerge
-@@ -12,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "blebox-uniapi";
-   version = "2.2.2";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -25,9 +26,13 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "pytest-runner" ""
-+      --replace-fail "pytest-runner" ""
-   '';
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     semver
+Most of my 'sieve' configuration was done using services.dovecot2.extraConfig as there wasn't much native nix config for it, which seems to have changed recently.  I had a very basic configuration:
+
+```
+      service managesieve-login {
+        inet_listener sieve {
+          port = 4190
+        }
+      }
+      service managesieve {
+      }
+      protocol lda {
+        mail_plugins = $mail_plugins sieve
+      }
+      protocol lmtp {
+        mail_plugins = $mail_plugins sieve
+      }
+      protocol sieve {
+      }
+      plugin {
+        sieve = file:~/sieve;active=~/.dovecot.sieve
+      }
+```
+
+And the sieve script itself is very basic also, just moving mail into subfolders based on From address.  I won't paste the script for now (it's named "fromfilter" in the below log) but I can if requested.  Here's the error I get in .dovecot.sieve.log when every new mail arrives:
+
+```
+sieve: info: started log at 2024-02-06 17:03:33 -0800.
+fromfilter: line 5: error: require command: unknown Sieve capability `fileinto'.
+fromfilter: line 18: error: unknown command 'fileinto' (only reported once at first occurrence).
+fromfilter: error: validation failed.
+```
+
+Which is weird because 'fileinto' is a basic capability of sieve and not a plugin or extension.
+
+
+### Expected behavior
+Expected sieve protocol to function as it did previously with the same configuration
+
+### Notify maintainers
+@2xsaiko I think this might have to do with your recent changes to dovecot.nix?
+
+
+### Metadata
+
+```
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.69, NixOS, 24.05 (Uakari), 24.05pre580425.faf912b08657`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos"`
+ - channels(jschmidt): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286859

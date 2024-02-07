@@ -1,19 +1,21 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] CoreFoundation: apply hook to correct platform
-Date: Wed, 07 Feb 2024 18:44:11 +0000
-Message-ID: <284706.r1868535678@nixpkgs.nixlore.dev>
-In-Reply-To: <284706@nixpkgs.nixlore.dev>
-References: <284706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
+Date: Wed, 07 Feb 2024 19:27:56 +0000
+Message-ID: <284804.rc1481978774@nixpkgs.nixlore.dev>
+In-Reply-To: <284804@nixpkgs.nixlore.dev>
+References: <284804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284706#pullrequestreview-1868535678
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#discussion_r1481978774
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pa/paper-plane/tdlib.nix b/pkgs/by-name/pa/paper-plane/tdlib.nix
+> @@ -0,0 +1,40 @@
+> +{ fetchFromGitHub, gperf, openssl, readline, zlib, cmake, lib, stdenv }:
 
-LGTM
+this looks like a copy and paste of ./pkgs/development/libraries/tdlib/default.nix
 
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+why not just override the version ?

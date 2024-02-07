@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackett: 0.21.1234 -> 0.21.1468
-Date: Mon, 05 Feb 2024 18:58:05 +0000
-Message-ID: <273699.c1927833049@nixpkgs.nixlore.dev>
-In-Reply-To: <273699@nixpkgs.nixlore.dev>
-References: <273699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] homebox: init at 0.10.2
+Date: Wed, 07 Feb 2024 07:47:12 +0000
+Message-ID: <273639.rc1481018182@nixpkgs.nixlore.dev>
+In-Reply-To: <273639.patch.1be4da08ac1c@nixpkgs.nixlore.dev>
+References: <273639@nixpkgs.nixlore.dev> <273639.patch.1be4da08ac1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273699#issuecomment-1927833049
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273639#discussion_r1481018182
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #286550
+> diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +            HBOX_STORAGE_DATA = "/var/lib/homebox";
+> +            HBOX_STORAGE_SQLITE_URL = "/var/lib/homebox/homebox.db?_fk=1";
+> +          }
+> +        '';
+> +      description = lib.mdDoc "homebox config environment variables, for other options read the [documentation](https://hay-kot.github.io/homebox/quick-start/#env-variables-configuration)";
+> +    };
+> +    environmentFiles = lib.mkOption {
+> +      type = with lib.types; listOf path;
+
+is the use of `with` helpful here? why not just use `type = listOf lib.types.path;`

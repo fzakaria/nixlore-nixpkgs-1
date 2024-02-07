@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arp-scan: 1.9.8 -> 1.10.0
-Date: Wed, 07 Feb 2024 20:29:08 +0000
-Message-ID: <287042.r1868722801@nixpkgs.nixlore.dev>
-In-Reply-To: <287042@nixpkgs.nixlore.dev>
-References: <287042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Adding HTcondor 23.3.0 and scitoken-cpp 1.1.0
+Date: Wed, 07 Feb 2024 20:39:35 +0000
+Message-ID: <287034.c1932830983@nixpkgs.nixlore.dev>
+In-Reply-To: <287034@nixpkgs.nixlore.dev>
+References: <287034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287042#pullrequestreview-1868722801
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287034#issuecomment-1932830983
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 287034` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Builds and runs.
+  2 packages built:
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+- htcondor
+- scitoken-cpp

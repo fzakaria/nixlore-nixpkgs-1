@@ -1,49 +1,40 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "rayanamal" <rayanamal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-bindgen-cli: 0.2.89 -> 0.2.91
-Date: Wed, 07 Feb 2024 11:53:11 +0000
-Message-ID: <286975.patch.654114118be7@nixpkgs.nixlore.dev>
-In-Reply-To: <286975@nixpkgs.nixlore.dev>
-References: <286975@nixpkgs.nixlore.dev>
+Subject: nix-shell regression: shells other than bash do not get the correct $PATH when --pure flag is used
+Date: Wed, 07 Feb 2024 11:56:19 +0000
+Message-ID: <286976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286975/commits/654114118be7ed053139faafc404a4a6583b0692
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286976
+X-GitHub-Login: rayanamal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wasm-bindgen-cli/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+### Describe the bug
+In nix-shell scripts, shells except bash do not inherit the correct $PATH when --pure flag is used. This was not the case in the past, at least - as far as I can remember - on NixOS 23.05.
 
-diff --git a/pkgs/development/tools/wasm-bindgen-cli/default.nix b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-index 63d16bb0c719..afc968a3865f 100644
---- a/pkgs/development/tools/wasm-bindgen-cli/default.nix
-+++ b/pkgs/development/tools/wasm-bindgen-cli/default.nix
-@@ -1,15 +1,16 @@
- { lib
- , rustPlatform
- , fetchCrate
-+, nix-update-script
- , nodejs
- , pkg-config
- , openssl
- , stdenv
- , curl
- , Security
--, version ? "0.2.89"
--, hash ? "sha256-IPxP68xtNSpwJjV2yNMeepAS0anzGl02hYlSTvPocz8="
--, cargoHash ? "sha256-pBeQaG6i65uJrJptZQLuIaCb/WCQMhba1Z1OhYqA8Zc="
-+, version ? "0.2.91"
-+, hash ? "sha256-f/RK6s12ItqKJWJlA2WtOXtwX4Y0qa8bq/JHlLTAS3c="
-+, cargoHash ? "sha256-3vxVI0BhNz/9m59b+P2YEIrwGwlp7K3pyPKt4VqQuHE="
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -36,4 +37,6 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with maintainers; [ rizary ];
-     mainProgram = "wasm-bindgen";
-   };
-+
-+  passthru.updateScript = nix-update-script { };
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Extract and execute the files I uploaded [archive.zip](https://github.com/NixOS/nixpkgs/files/14193342/archive.zip)
+. Only `with-bash.sh` works. Others
+   - Fail to print the same $PATH as bash, and
+   - Do not recognize the packages `git` and `make` which were given to the nix-shell script, as a consequence of the former point.  
+
+### Expected behavior
+No errors printed, all scripts successfully execute the commands `git` and `make`. 
+Specifically in this script, the repository is cloned and built, the binaries `dtlp` and `etlp` are produced in the directory `timelock`. 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.75, NixOS, 23.11 (Tapir), 23.11.3805.53fbe41cf76b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286976

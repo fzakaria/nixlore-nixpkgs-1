@@ -1,17 +1,17 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix `substituteStream --replace-quiet` deprecation warning
-Date: Wed, 07 Feb 2024 18:16:43 +0000
-Message-ID: <286526.r1868490181@nixpkgs.nixlore.dev>
-In-Reply-To: <286526@nixpkgs.nixlore.dev>
-References: <286526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Wed, 07 Feb 2024 18:27:50 +0000
+Message-ID: <286522.c1932633441@nixpkgs.nixlore.dev>
+In-Reply-To: <286522@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286526#pullrequestreview-1868490181
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#issuecomment-1932633441
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+When pressing Super+P to bring up the screen share settings, I am granted with the following:
 
-Reviewed-by: katrinafyi <katrinafyi@users.noreply.github.com>
+![image](https://github.com/NixOS/nixpkgs/assets/7258858/2eca39b1-a29c-460b-a2f9-66883e77057c)

@@ -1,17 +1,26 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Wed, 07 Feb 2024 04:15:52 +0000
-Message-ID: <284135.c1931250918@nixpkgs.nixlore.dev>
-In-Reply-To: <284135@nixpkgs.nixlore.dev>
-References: <284135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] NixOS: Add support for CDI
+Date: Wed, 07 Feb 2024 08:16:56 +0000
+Message-ID: <284507.rc1481054383@nixpkgs.nixlore.dev>
+In-Reply-To: <284507.rc1479122163@nixpkgs.nixlore.dev>
+References: <284507@nixpkgs.nixlore.dev> <284507.rc1479122163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284135#issuecomment-1931250918
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284507#discussion_r1481054383
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, I think those are moreso arguments that it should be user's choice. Because it depends on what the user has those specialisations for. For instance, I use specialisations so that every generation comes with a "rescue mode" with `rescue` in the kernel params (which *must* be done with specialisations when using lanzaboote). I would not want those specialisations to be tried until all the mother generations have been exhausted.
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -170,8 +170,9 @@ in
+>          "net.ipv4.conf.all.forwarding" = mkOverride 98 true;
+>          "net.ipv4.conf.default.forwarding" = mkOverride 98 true;
+>        };
+> -      environment.systemPackages = [ cfg.package ]
+> -        ++ optional cfg.enableNvidia pkgs.nvidia-docker;
+> +      environment.systemPackages = [ cfg.package ];
+> +      hardware.nvidia-container-toolkit.enable = lib.mkIf
+> +        (cfg.enableNvidia && cfg.package.supports-cdi) true;
 
-And if it's user's choice, we're back to https://github.com/NixOS/nixpkgs/pull/283547. In either case, using `sort-key` like it is here is not the right solution, and we actually need to solve https://github.com/systemd/systemd/issues/31215
+This sounds perfect, thank you for the pointer. I'll give it a thought and update the PR.

@@ -1,45 +1,30 @@
-From: "storvik" <petterstorvik@gmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] golangci-lint: 1.56.0 -> 1.56.1
-Date: Wed, 07 Feb 2024 15:06:29 +0000
-Message-ID: <287010.patch.117a84da4255@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] golangci-lint: add meta.mainProgram
+Date: Wed, 07 Feb 2024 15:06:30 +0000
+Message-ID: <287010.patch.af4f3c8cf698@nixpkgs.nixlore.dev>
 In-Reply-To: <287010@nixpkgs.nixlore.dev>
 References: <287010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287010/commits/117a84da4255ecc17bffbfc116ec80bc37efa696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287010/commits/af4f3c8cf698cf3a311f4cc66f1addb7b73e13df
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: golangci/golangci-lint@v1.56.0...v1.56.1
-
-Changelog: https://github.com/golangci/golangci-lint/blob/v1.56.1/CHANGELOG.md
 ---
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/golangci-lint/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 6499b80ba252..b30c7894308e 100644
+index b30c7894308e..123d12306f8f 100644
 --- a/pkgs/development/tools/golangci-lint/default.nix
 +++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.56.0";
-+  version = "1.56.1";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    hash = "sha256-0C47sdYRlWOOuI5NJ2Sn3njmCCBMTzFKIOPEi/sH/m4=";
-+    hash = "sha256-6mwdDi9ltEKpDNa+GPEHiJdQO8csUg6MnuyiKQ02B80=";
+@@ -36,6 +36,7 @@ buildGoModule rec {
+     description = "Fast linters Runner for Go";
+     homepage = "https://golangci-lint.run/";
+     changelog = "https://github.com/golangci/golangci-lint/blob/v${version}/CHANGELOG.md";
++    mainProgram = "golangci-lint";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ anpryl manveru mic92 ];
    };
- 
--  vendorHash = "sha256-JXU7fV2iBv2oix2qUb5fkwjk0kwoyZrh4hwU8/92YdQ=";
-+  vendorHash = "sha256-Y+y3X0pGFYeAMpvRWFgzcWRpHQL+X9J3/ehiO2N2P2o=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 

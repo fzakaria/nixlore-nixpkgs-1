@@ -1,15 +1,15 @@
-From: "3541" <3541@users.noreply.github.com>
+From: "jottr" <jottr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvm-16.0.6
-Date: Wed, 07 Feb 2024 22:41:00 +0000
-Message-ID: <284056.c1933055199@nixpkgs.nixlore.dev>
-In-Reply-To: <284056@nixpkgs.nixlore.dev>
-References: <284056@nixpkgs.nixlore.dev>
+Subject: Re: colord hardcodes FHS paths
+Date: Wed, 07 Feb 2024 22:47:35 +0000
+Message-ID: <284338.c1933061755@nixpkgs.nixlore.dev>
+In-Reply-To: <284338@nixpkgs.nixlore.dev>
+References: <284338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284056#issuecomment-1933055199
-X-GitHub-Login: 3541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284338#issuecomment-1933061755
+X-GitHub-Login: jottr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been able to reliably reproduce the issue on a work machine running Crowdstrike, while it does not appear on my personal laptop.
+Is there already an issue that tracks this upstream?

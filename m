@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.35.2 -> 1.35.3
-Date: Wed, 07 Feb 2024 13:01:23 +0000
-Message-ID: <286988.merged.1707310883@nixpkgs.nixlore.dev>
-In-Reply-To: <286988@nixpkgs.nixlore.dev>
-References: <286988@nixpkgs.nixlore.dev>
+Subject: Re: guix: ~/.guix-home/profile/etc/profile not sourced
+Date: Wed, 07 Feb 2024 13:03:07 +0000
+Message-ID: <286990.c1932006144@nixpkgs.nixlore.dev>
+In-Reply-To: <286990@nixpkgs.nixlore.dev>
+References: <286990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286988
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286990#issuecomment-1932006144
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb5ea69eb7578b5c105c0851b79158f039cdbb5c.
+Nevermind, I understand the problem better:
+
+guix home generates the following file:
+```
+$ cat ~/.profile
+HOME_ENVIRONMENT=$HOME/.guix-home
+. $HOME_ENVIRONMENT/setup-environment
+$HOME_ENVIRONMENT/on-first-login
+```
+
+Which in turn, is somehow sourced by the login process. However, the environment variables returned from the `.` are not propagated, as if you were to do `export FOO=BAR`

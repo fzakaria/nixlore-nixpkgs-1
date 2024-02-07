@@ -1,27 +1,31 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/espanso: add wayland and package option
-Date: Wed, 07 Feb 2024 01:11:04 +0000
-Message-ID: <285138.rc1480762207@nixpkgs.nixlore.dev>
-In-Reply-To: <285138.rc1478366575@nixpkgs.nixlore.dev>
-References: <285138@nixpkgs.nixlore.dev> <285138.rc1478366575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] govee2mqtt: init at 2024.01.21-088d4ca8, nixos/govee2mqtt: init
+Date: Wed, 07 Feb 2024 01:20:55 +0000
+Message-ID: <285298.rc1480769184@nixpkgs.nixlore.dev>
+In-Reply-To: <285298.patch.486222545b31@nixpkgs.nixlore.dev>
+References: <285298@nixpkgs.nixlore.dev> <285298.patch.486222545b31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285138#discussion_r1480762207
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285298#discussion_r1480769184
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktops/espanso.nix b/nixos/modules/services/desktops/espanso.nix
-> @@ -6,19 +6,28 @@ in {
+> diff --git a/pkgs/by-name/go/govee2mqtt/package.nix b/pkgs/by-name/go/govee2mqtt/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
->  
->    config = mkIf cfg.enable {
-> +    services.espanso.package = mkIf cfg.wayland pkgs.espanso-wayland;
->      systemd.user.services.espanso = {
->        description = "Espanso daemon";
->        serviceConfig = {
-> -        ExecStart = "${pkgs.espanso}/bin/espanso daemon";
-> +        ExecStart = "${cfg.package}/bin/espanso daemon";
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/govee2mqtt/
+> +    cp -r assets $out/share/govee2mqtt/
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Govee2MQTT: Connect Govee lights and devices to Home Assistant";
 
-I've added meta.mainProgram to the espanso package to make this work.
+```suggestion
+    description = "Connect Govee lights and devices to Home Assistant";
+```
+
+Self-reference not allowed.

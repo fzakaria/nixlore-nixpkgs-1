@@ -1,27 +1,16 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] spoof: init at 2.0.4
-Date: Wed, 07 Feb 2024 10:01:17 +0000
-Message-ID: <285855.rc1481221663@nixpkgs.nixlore.dev>
-In-Reply-To: <285855.patch.1bd37c817537@nixpkgs.nixlore.dev>
-References: <285855@nixpkgs.nixlore.dev> <285855.patch.1bd37c817537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.gitsigns: add git as a dependency
+Date: Wed, 07 Feb 2024 10:09:44 +0000
+Message-ID: <285747.c1931705175@nixpkgs.nixlore.dev>
+In-Reply-To: <285747@nixpkgs.nixlore.dev>
+References: <285747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285855#discussion_r1481221663
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285747#issuecomment-1931705175
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoof/package.nix b/pkgs/by-name/sp/spoof/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  dontNpmBuild = true;
-> +
-> +  meta = {
-> +    description = "Easily spoof your MAC address in OS X & Linux";
-> +    homepage = "https://github.com/feross/spoof";
-> +    license = lib.licenses.mit;
-> +    mainProgram = "spoof";
-> +    maintainers = with lib.maintainers; [ ];
-
-I think you should add yourself here
+It is unsure whereas the binary will be correctly propagated.
+Also, adding this could lead to collisions. Hence, I drop this PR.

@@ -1,76 +1,49 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pysol.py crashes with "module 'PIL.Image' has no attribute 'ANTIALIAS'"
-Date: Wed, 07 Feb 2024 07:51:03 +0000
-Message-ID: <286931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pex: 2.1.159 -> 2.1.162
+Date: Wed, 07 Feb 2024 07:53:11 +0000
+Message-ID: <286932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286931
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286932
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Changelog: https://github.com/pantsbuild/pex/releases/tag/v2.1.162
 
-As above.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run `nix-shell -p pysolfc`
-2. Run `pysol.py`
+## Things done
 
-### Expected behavior
-
-The application should start.
-
-### Additional context
-Full log:
-```
-❯ pysol.py 
-Traceback (most recent call last):
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/bin/.pysol.py-wrapped", line 37, in <module>
-    from pysollib.main import main  # noqa: E402,I202
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/main.py", line 30, in <module>
-    from pysollib.app import Application
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/app.py", line 32, in <module>
-    from pysollib.actions import PysolMenubar
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/actions.py", line 28, in <module>
-    from pysollib.help import help_about, help_html
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/help.py", line 29, in <module>
-    from pysollib.pysoltk import HTMLViewer
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/pysoltk.py", line 28, in <module>
-    from pysollib.ui.tktile.tkutil import *  # noqa: F401,F403
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/ui/tktile/tkutil.py", line 250, in <module>
-    class PIL_Image(ImageTk.PhotoImage):
-  File "/nix/store/4imqpk91g8w6m27533gcbp2d3cqrw24m-PySolFC-2.20.1/lib/python3.11/site-packages/pysollib/ui/tktile/tkutil.py", line 291, in PIL_Image
-    def resize(self, xf, yf, resample=Image.ANTIALIAS):
-                                      ^^^^^^^^^^^^^^^
-AttributeError: module 'PIL.Image' has no attribute 'ANTIALIAS'
-```
-Running nixos-unstable.
-
-### Notify maintainers
-
-@kierdavis
-
-### Metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.75, NixOS, 24.05 (Uakari), 24.05pre577948.97b17f32362e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos, nixos-hardware"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/286931
+GitHub: https://github.com/NixOS/nixpkgs/pull/286932
+base-commit: d5917b14b367fe517070503f6a93881991424961

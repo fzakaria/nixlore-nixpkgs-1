@@ -1,42 +1,56 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yazi: 0.2.2 -> 0.2.3
-Date: Wed, 07 Feb 2024 06:21:10 +0000
-Message-ID: <286902.patch.09c27fe4b2a1@nixpkgs.nixlore.dev>
-In-Reply-To: <286902@nixpkgs.nixlore.dev>
-References: <286902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fpdf2: 2.7.6 -> 2.7.7
+Date: Wed, 07 Feb 2024 06:21:15 +0000
+Message-ID: <286870.c1931365962@nixpkgs.nixlore.dev>
+In-Reply-To: <286870@nixpkgs.nixlore.dev>
+References: <286870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286902/commits/09c27fe4b2a143a0b37c8129356b5a49296b7ec1
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286870#issuecomment-1931365962
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/file-managers/yazi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 286870` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/file-managers/yazi/default.nix b/pkgs/applications/file-managers/yazi/default.nix
-index b559f8886572..c59827f3191f 100644
---- a/pkgs/applications/file-managers/yazi/default.nix
-+++ b/pkgs/applications/file-managers/yazi/default.nix
-@@ -31,16 +31,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "yazi";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "sxyazi";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-XF5zCFXiViFsRPqI6p1Z7093NSWrGmcoyWcGEagIoEA=";
-+    hash = "sha256-2AiaJs6xY8hsB1DBxpPwdZtc8IZvsoCGWBOFVMf4dvk=";
-   };
- 
--  cargoHash = "sha256-9fXHpq5lXG9Gup1dZPlXiNilbP79fJ3Jp3+ZD7mAzP4=";
-+  cargoHash = "sha256-fRUmXv27sHYz8z0cc795JCPLHDQGgTV4wAWAtQ/pbg4=";
- 
-   env.YAZI_GEN_COMPLETIONS = true;
- 
+  11 packages marked as broken and skipped:
+
+- python312Packages.camelot
+- python312Packages.camelot.dist
+- python312Packages.comicon
+- python312Packages.comicon.dist
+- python312Packages.fpdf2
+- python312Packages.fpdf2.dist
+- python312Packages.mandown
+- python312Packages.mandown.dist
+- python312Packages.pypdf
+- python312Packages.pypdf.dist
+- python312Packages.pypdf.doc
+
+  12 packages failed to build:
+
+- comic-mandown
+- comic-mandown.dist
+- maigret
+- maigret.dist
+- python311Packages.comicon
+- python311Packages.comicon.dist
+- python311Packages.mandown
+- python311Packages.mandown.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- sasview
+- sasview.dist
+
+  9 packages built:
+
+- calibre-web
+- calibre-web.dist
+- python311Packages.camelot
+- python311Packages.camelot.dist
+- python311Packages.fpdf2
+- python311Packages.fpdf2.dist
+- python311Packages.pypdf
+- python311Packages.pypdf.dist
+- python311Packages.pypdf.doc

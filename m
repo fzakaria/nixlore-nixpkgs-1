@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godns: 3.0.6 -> 3.0.7
-Date: Wed, 07 Feb 2024 18:46:09 +0000
-Message-ID: <286773.merged.1707331569@nixpkgs.nixlore.dev>
-In-Reply-To: <286773@nixpkgs.nixlore.dev>
-References: <286773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-sessionizer: 0.3.2 -> 0.4.0-unstable-2024-02-06
+Date: Wed, 07 Feb 2024 18:52:46 +0000
+Message-ID: <287038.rc1481940218@nixpkgs.nixlore.dev>
+In-Reply-To: <287038.rc1481919309@nixpkgs.nixlore.dev>
+References: <287038@nixpkgs.nixlore.dev> <287038.rc1481919309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286773
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287038#discussion_r1481940218
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3767a143e11491eed7401d5f5abf4f9150dc3c8.
+> diff --git a/pkgs/tools/misc/tmux-sessionizer/default.nix b/pkgs/tools/misc/tmux-sessionizer/default.nix
+> @@ -19,16 +19,18 @@ in rustPlatform.buildRustPackage {
+> [...]
+> -  cargoHash = "sha256-ZOWoUBna8U0A/sYwXMf4Z7Vi+KqM7VinWhmtO8Q0HtU=";
+> +  cargoHash = "sha256-OFqxZu/It1j+MihN2Mb6yNBf90AZk7PVL82ml2jjjQo=";
+>  
+>    passthru.tests.version = testers.testVersion {
+>      package = tmux-sessionizer;
+>    };
+>  
+> +  OPENSSL_NO_VENDOR = 1;
+
+Not blocking on this, just a suggestion 🙂

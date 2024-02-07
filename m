@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Wed, 07 Feb 2024 18:05:07 +0000
-Message-ID: <283777.rc1481889010@nixpkgs.nixlore.dev>
-In-Reply-To: <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev> <283777.patch.4327d0aead1c@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 19:05:07 +0000
+Message-ID: <283777.rc1481953509@nixpkgs.nixlore.dev>
+In-Reply-To: <283777.rc1481889010@nixpkgs.nixlore.dev>
+References: <283777@nixpkgs.nixlore.dev> <283777.rc1481889010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1481889010
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#discussion_r1481953509
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ''
 > +    # All of the test executables and libraries will have a reference to the build directory in their RPATH, which we
 
-Ah I see now what this is about. But that is very odd, because CMake's default is to clear the RUNPATHs prior to installation?!
+I have no idea why it's like that, but I didn't look too deeply into it :l

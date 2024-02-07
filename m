@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Wed, 07 Feb 2024 15:01:00 +0000
-Message-ID: <274052.rc1481610899@nixpkgs.nixlore.dev>
+Date: Wed, 07 Feb 2024 15:07:24 +0000
+Message-ID: <274052.rc1481620627@nixpkgs.nixlore.dev>
 In-Reply-To: <274052.rc1481415883@nixpkgs.nixlore.dev>
 References: <274052@nixpkgs.nixlore.dev> <274052.rc1481415883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1481610899
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1481620627
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            "pantalaimon_password:${cfg.pantalaimon.passwordFile}"
 > +          ];
 
-I think you do. Because you are configuring another module as part of this modules config. The other module gets the passwordFile and needs to take care of how it accesses it by itself.
+Right. Makes sense, I'll remove it from the list then.

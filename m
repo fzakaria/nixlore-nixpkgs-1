@@ -1,15 +1,28 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnomeExtensions.systemd-manager outdated and crashes in Gnome 45.2 Wayland
-Date: Tue, 06 Feb 2024 23:48:58 +0000
-Message-ID: <279638.c1930963532@nixpkgs.nixlore.dev>
-In-Reply-To: <279638@nixpkgs.nixlore.dev>
-References: <279638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Wed, 07 Feb 2024 07:57:36 +0000
+Message-ID: <279789.rc1481028821@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.rc1480314279@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.rc1480314279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279638#issuecomment-1930963532
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1481028821
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-piegamesde was only the maintainer of the original extension package because they're the [default maintainer of automatically packaged extensions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome/extensions/buildGnomeExtension.nix#L58). Manually packaged extensions go in [this list](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome/extensions/manuallyPackaged.nix) and generally have a maintainer attribute set.
+> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
+> @@ -0,0 +1,141 @@
+> [...]
+> +        parameter as `edid/<filename>`.
+> +      '';
+> +      example = lib.literalExpression ''
+> +        [
+> +          (pkgs.runCommand "edid-custom" {} '''
+> +            mkdir -p "$out/lib/firmware/edid"
+> +            base64 -d > "$out/lib/firmware/edid/custom1.bin" <<'EOF'
+> +            <insert your base64 encoded EDID file here `base64 < /sys/class/drm/card0-.../edid`>
+
+I've submitted a whole package doing just that: https://github.com/NixOS/nixpkgs/pull/195815
+Would have to test and revive it.

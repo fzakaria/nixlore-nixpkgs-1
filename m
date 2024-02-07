@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfilezilla: 0.45.0 -> 0.46.0
-Date: Wed, 07 Feb 2024 05:51:43 +0000
-Message-ID: <286892.patch.880adcbadce9@nixpkgs.nixlore.dev>
-In-Reply-To: <286892@nixpkgs.nixlore.dev>
-References: <286892@nixpkgs.nixlore.dev>
+Subject: Build failure: `haskell-language-server` with GHC 9.6.4
+Date: Wed, 07 Feb 2024 05:53:30 +0000
+Message-ID: <286893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286892/commits/880adcbadce91e640849030aa11e9837fddd55b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286893
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libfilezilla/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/libfilezilla/default.nix b/pkgs/development/libraries/libfilezilla/default.nix
-index 99a3351d56ee..7e90a05fb5b0 100644
---- a/pkgs/development/libraries/libfilezilla/default.nix
-+++ b/pkgs/development/libraries/libfilezilla/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libfilezilla";
--  version = "0.45.0";
-+  version = "0.46.0";
- 
-   src = fetchurl {
-     url = "https://download.filezilla-project.org/${pname}/${pname}-${version}.tar.xz";
--    hash = "sha256-PBRUvBWG0Xd29ix1BdQ6BtOr0uLjVkLMpHf6IvJ9mC8=";
-+    hash = "sha256-OHr1xNSENIKl+/GD0B3ZYZtLha+g1olcXuyzpgEvrCE=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Steps to reproduce the behavior:
+1. build `haskell-language-server.override { supportedGhcVersions = ["964"]; }`
+
+### Build log
+
+https://gist.github.com/thomasjm/935a80ee52744222b33c51cb84aad26b
+
+### Notify maintainers
+
+@maralorn
+@NixOS/haskell  
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.72, NixOS, 23.11 (Tapir), 23.11pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/286893

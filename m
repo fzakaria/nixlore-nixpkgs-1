@@ -1,19 +1,33 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "sss123next" <sss123next@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-02-06 -> 2024-02-07
-Date: Wed, 07 Feb 2024 16:57:03 +0000
-Message-ID: <287028.c1932481707@nixpkgs.nixlore.dev>
-In-Reply-To: <287028@nixpkgs.nixlore.dev>
-References: <287028@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild failure
+Date: Wed, 07 Feb 2024 16:59:59 +0000
+Message-ID: <286670.c1932487225@nixpkgs.nixlore.dev>
+In-Reply-To: <286670@nixpkgs.nixlore.dev>
+References: <286670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287028#issuecomment-1932481707
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286670#issuecomment-1932487225
+X-GitHub-Login: sss123next
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287028` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> @sss123next You should post the relevant parts of your configuration.
 
-  1 package built:
-
-- exploitdb
+```
+   boot = {
+    loader = {
+    systemd-boot = {
+    enable = true;
+    configurationLimit = 5;
+#        memtest86.enable = true;
+};
+efi.canTouchEfiVariables = true;
+timeout = 10;
+};
+initrd = {
+compressor = "xz";
+};
+consoleLogLevel = 5;
+};
+```

@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pysol.py crashes with "module 'PIL.Image' has no attribute 'ANTIALIAS'"
-Date: Wed, 07 Feb 2024 08:02:39 +0000
-Message-ID: <286931.c1931479983@nixpkgs.nixlore.dev>
-In-Reply-To: <286931@nixpkgs.nixlore.dev>
-References: <286931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pex: 2.1.159 -> 2.1.162
+Date: Wed, 07 Feb 2024 08:03:07 +0000
+Message-ID: <286932.c1931480630@nixpkgs.nixlore.dev>
+In-Reply-To: <286932@nixpkgs.nixlore.dev>
+References: <286932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286931#issuecomment-1931479983
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286932#issuecomment-1931480630
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed by a simple update: https://github.com/shlomif/PySolFC/issues/323
+Result of `nixpkgs-review pr 286932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.pex
+- python311Packages.pex.dist
+- python312Packages.pex
+- python312Packages.pex.dist

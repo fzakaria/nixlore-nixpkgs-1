@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gpgme: fix build
-Date: Tue, 06 Feb 2024 16:12:46 +0000
-Message-ID: <281135.merged.1707235966@nixpkgs.nixlore.dev>
-In-Reply-To: <281135@nixpkgs.nixlore.dev>
-References: <281135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 18.2.0 -> 18.2.1
+Date: Wed, 07 Feb 2024 07:27:12 +0000
+Message-ID: <281474.c1931434660@nixpkgs.nixlore.dev>
+In-Reply-To: <281474@nixpkgs.nixlore.dev>
+References: <281474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281135
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281474#issuecomment-1931434660
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5c19561c878febee54e0e7c4cf6e51f27173d668.
+We should backport this, right?

@@ -1,15 +1,18 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pkosel" <pkosel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-container-toolkit: 1.9.0 -> 1.15.0-rc.3
-Date: Wed, 07 Feb 2024 18:17:19 +0000
-Message-ID: <278969.r1868491173@nixpkgs.nixlore.dev>
-In-Reply-To: <278969@nixpkgs.nixlore.dev>
-References: <278969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bootspec: do not render initrd secrets needlessly
+Date: Wed, 07 Feb 2024 22:40:47 +0000
+Message-ID: <278609.c1933054938@nixpkgs.nixlore.dev>
+In-Reply-To: <278609@nixpkgs.nixlore.dev>
+References: <278609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278969#pullrequestreview-1868491173
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278609#issuecomment-1933054938
+X-GitHub-Login: pkosel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aside from ldflags, I suppose this is ready?
+Somehow, I'm facing the problem described above. Is there a workaround for regular users?
+
+@kirillrdy Can you please elaborate on how I would be able to do that?
+> If you still want to do that what you can do is indeed delete all generations from after that change.

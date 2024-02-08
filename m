@@ -1,21 +1,34 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Thu, 08 Feb 2024 17:10:50 +0000
-Message-ID: <284736.c1934570874@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 18:06:02 +0000
+Message-ID: <284736.c1934674906@nixpkgs.nixlore.dev>
 In-Reply-To: <284736@nixpkgs.nixlore.dev>
 References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1934570874
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1934674906
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry. That was my fault.
+There are many ways... First if you just want to build it, you can just do:
 
-I looked at [the nixpkgs pr tracker](https://nixpk.gs/pr-tracker.html?pr=285982) and saw that your fix was already live on unstable, so I just collected garbage and ran `nixos-rebuild switch --upgrade` and thought that this would update the package to the fixed version. It seems that I was wrong. I looked at the launch script of mathematica and found there were no "dbus" mentioned.
+`NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/unstable#mathematica`
 
-I then ran `NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:herberteuler/nixpkgs/446a6771a60a44d39fb832ea206ad1b2fef1757d#mathematica`, it built the fixed version and I got it run successfully without any tweaking.
+or even
 
-How exactly can I rebuild mathematica from unstable, though?
+`NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:nixos/nixpkgs/master#mathematica`
+
+if that was the case.
+
+Now, if you want to *install* it, you have some options.
+
+First, if your nixos config is a flake, you can add nixpkgs-unstable as an input and install specific packages from it, like mathematica. If not, you can add nixos-unstable as a chnnale. But, because of how mathematica works, it is one of the few packages that I personally install with `nix-env`. I'm not sure how to use flakes with `nix-env`, so what I do is:
+
+```sh
+git clone https://github.com/NixOS/nixpkgs
+cd nixpkgs
+# git switch nixos-unstable if you wish 
+nix-env -f . -iA mathematica
+```

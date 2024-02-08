@@ -1,15 +1,16 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos github-runner service - broken backwards compatibility with older pkgs.github-runner versions
-Date: Thu, 08 Feb 2024 15:20:14 +0000
-Message-ID: <286059.closed.1707405614@nixpkgs.nixlore.dev>
-In-Reply-To: <286059@nixpkgs.nixlore.dev>
-References: <286059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: only override pkg if it has a `nodeRuntimes` arg
+Date: Thu, 08 Feb 2024 15:20:42 +0000
+Message-ID: <286063.c1934354624@nixpkgs.nixlore.dev>
+In-Reply-To: <286063@nixpkgs.nixlore.dev>
+References: <286063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286059
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286063#issuecomment-1934354624
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-23.11`:
+- #287264

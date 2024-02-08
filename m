@@ -1,39 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.boto3-stubs: 1.34.36 -> 1.34.37
-Date: Thu, 08 Feb 2024 07:44:07 +0000
-Message-ID: <287185.patch.565250fbfa28@nixpkgs.nixlore.dev>
-In-Reply-To: <287185@nixpkgs.nixlore.dev>
-References: <287185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: refresh
+Date: Thu, 08 Feb 2024 07:45:32 +0000
+Message-ID: <287169.rc1482539996@nixpkgs.nixlore.dev>
+In-Reply-To: <287169.rc1482522995@nixpkgs.nixlore.dev>
+References: <287169@nixpkgs.nixlore.dev> <287169.rc1482522995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287185/commits/565250fbfa2838149299889e4b6f09a7009e3d22
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482539996
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -11,23 +11,20 @@ pure and explicit at build-time, at the cost of introducing an extra indirection
+> [...]
+> -It is important to import Qt modules directly, that is: `qtbase`, `qtdeclarative`, etc. *Do not* import Qt package sets such as `qt5` because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
+> -
+> -Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
+> +Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+> -`pkgs.callPackage` does not provide injections for `qtbase` or the like.
+> -Instead you want to either use `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
+> +If your package can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (`qtbase`, `qtdeclarative` etc.), and then instantiate the package with `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 858fb617c8b6..a934c9e312bb 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -365,14 +365,14 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.34.36";
-+  version = "1.34.37";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-AvhzNyVC7Seap0a5kIX5UyAyhUeyp7A0R7bZAMZ5XtI=";
-+    hash = "sha256-xmGMcSa6wDN8BeFh6cQo/rxX1qJNf/Yt5G5ndh9ALFc=";
-   };
- 
-   nativeBuildInputs = [
+Is it possible to use syntax like this:
+```nix
+{
+  # in all-packages.nix
+  a = callPackage ./... { }; # not needed in by-name though
+  a-qt5 = callPackage ./... { qt6 = qt5; };
+}
+```
+Or if we can't make the two Qt sets consistent:
+
+```nix
+{ lib
+, something
+, qt6
+, libsForQt5
+, qtVersion? "6"
+, ...
+}:
+
+something.makePackage {
+  ...
+  buildInputs = [
+     ...
+  ] ++ lib.optionals (qtVersion == "6") [
+    ...
+  ] ++ lib.optionals (qtVersion == "5") [
+    ...
+  ];
+}
+```

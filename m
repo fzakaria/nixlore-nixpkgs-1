@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnquery: 10.1.4 -> 10.2.0
-Date: Thu, 08 Feb 2024 23:16:14 +0000
-Message-ID: <287329.patch.7cc902eb5cdc@nixpkgs.nixlore.dev>
-In-Reply-To: <287329@nixpkgs.nixlore.dev>
-References: <287329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c-blosc2: init at 2.13.2, python3Packages.blosc2: 2.3.2 -> 2.5.1
+Date: Thu, 08 Feb 2024 23:17:18 +0000
+Message-ID: <287081.c1935082009@nixpkgs.nixlore.dev>
+In-Reply-To: <287081@nixpkgs.nixlore.dev>
+References: <287081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287329/commits/7cc902eb5cdc61af998d1b610080353274e4753d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287081#issuecomment-1935082009
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnquery/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/cnquery/default.nix b/pkgs/tools/security/cnquery/default.nix
-index bc008a877e56..b418d4a79a04 100644
---- a/pkgs/tools/security/cnquery/default.nix
-+++ b/pkgs/tools/security/cnquery/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "cnquery";
--  version = "10.1.4";
-+  version = "10.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnquery";
-     rev = "v${version}";
--    hash = "sha256-JQg1tQs+WojtSweA+tP37LqKH8l+CkTEwvoTjKwg3S0=";
-+    hash = "sha256-bz4a4+mgssrRBthkN87aYxlZV6as2uocFvBKrKLmy8A=";
-   };
- 
-   subPackages = [ "apps/cnquery" ];
- 
--  vendorHash = "sha256-+tKz2Zy+tmqOVj9NoYe5lfqmzgBxVkNJOh4/9o9XfmY=";
-+  vendorHash = "sha256-vq6R2FgvoET8SLTpktGLoFzZHqnmizDp0fWU7kqlLgU=";
- 
-   meta = with lib; {
-     description = "cloud-native, graph-based asset inventory";
+@risicle Yeah i wouldn't separate it in that way. Check out https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1925940231 for my recommendation

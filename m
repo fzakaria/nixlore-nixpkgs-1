@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] c-blosc2: init at 2.13.2, python3Packages.blosc2: 2.3.2 -> 2.5.1
-Date: Thu, 08 Feb 2024 23:17:18 +0000
-Message-ID: <287081.c1935082009@nixpkgs.nixlore.dev>
-In-Reply-To: <287081@nixpkgs.nixlore.dev>
-References: <287081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigi: 3.6.1 -> 3.6.3
+Date: Thu, 08 Feb 2024 23:26:16 +0000
+Message-ID: <287165.rc1483701979@nixpkgs.nixlore.dev>
+In-Reply-To: <287165.rc1482702269@nixpkgs.nixlore.dev>
+References: <287165@nixpkgs.nixlore.dev> <287165.rc1482702269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287081#issuecomment-1935082009
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287165#discussion_r1483701979
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Yeah i wouldn't separate it in that way. Check out https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1925940231 for my recommendation
+> diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+> @@ -2,14 +2,14 @@
+> [...]
+>    src = fetchCrate {
+>      inherit pname version;
+> -    sha256 = "sha256-UL4V/5XvqaqO4R2ievw379D/rzHf/ITgvG3BcSbMeTQ=";
+> +    sha256 = "sha256-JGQ9UbkS3Q1ohy6vtiUlPijuffH4Gb99cZCKreGqE/U=";
+>    };
+>  
+> -  cargoSha256 = "sha256-wzTUK4AvJmBK7LX7CLCAeAXLDxMJA/3qs/KT1+pMaoI=";
+> +  cargoSha256 = "sha256-W/ekk4tsYxG7FXzJW5i0Ii7nLgDHCSCjO3couN+/sMk=";
+
+I'm not quite sure I understand the benefits or preference from the docs... but I'm all for trying it out. Updated with this

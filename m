@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gmni: disable `fortify3` to fix `gcc-13` build
-Date: Thu, 08 Feb 2024 10:43:51 +0000
-Message-ID: <287220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gmni: disable `fortify3` to fix `gcc-13` build
+Date: Thu, 08 Feb 2024 10:43:52 +0000
+Message-ID: <287220.patch.f6015bee6ca5@nixpkgs.nixlore.dev>
+In-Reply-To: <287220@nixpkgs.nixlore.dev>
+References: <287220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287220/commits/f6015bee6ca55efeb86deec03214a64c2256306d
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not masking a real overflow, but inhibits invalid `snprintf()` buffer size bassed. Without the change build fails on `master` as:
+It's not masking a real overflow, but inhibits invalid `snprintf()`
+buffer size bassed. Without the change build fails on `master` as:
 
     In function 'snprintf',
         inlined from 'xt_end_chain' at src/tofu.c:82:3,
@@ -23,40 +26,28 @@ It's not masking a real overflow, but inhibits invalid `snprintf()` buffer size 
        56 |                                    __va_arg_pack ());
           |                                    ~~~~~~~~~~~~~~~~~
 
-As the project is not maintained anymore let's just disable the `fortify3` that puts an extra check into `snprintf()` buffer.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As the project is not maintained anymore let's just disable the
+`fortify3` that puts an extra check into `snprintf()` buffer.
 ---
+ pkgs/applications/networking/browsers/gmni/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287220
-base-commit: a56430be1ee1b01e15b1975b5af2569ca39d3e4f
+diff --git a/pkgs/applications/networking/browsers/gmni/default.nix b/pkgs/applications/networking/browsers/gmni/default.nix
+index 4bc4e360120f..51dc9a3df53d 100644
+--- a/pkgs/applications/networking/browsers/gmni/default.nix
++++ b/pkgs/applications/networking/browsers/gmni/default.nix
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ scdoc ];
+   buildInputs = [ bearssl ];
+ 
++  # Fix build on `gcc-13`:
++  #       inlined from 'xt_end_chain' at src/tofu.c:82:3,
++  #   ...-glibc-2.38-27-dev/include/bits/stdio2.h:54:10: error: '__builtin___snprintf_chk' specified bound 4 exceeds destination size 3 [-Werror=stringop-overflow]
++  #
++  # The overflow will not happen in practice, but `snprintf()` gets
++  # passed one more byte than available.
++  hardeningDisable = [ "fortify3" ];
++
+   meta = with lib; {
+     description = "A Gemini client";
+     homepage = "https://git.sr.ht/~sircmpwn/gmni";

@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp: 1.4.0 -> 1.4.1
-Date: Thu, 08 Feb 2024 11:25:44 +0000
-Message-ID: <286979.merged.1707391544@nixpkgs.nixlore.dev>
-In-Reply-To: <286979@nixpkgs.nixlore.dev>
-References: <286979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytt: 0.47.0 -> 0.48.0
+Date: Thu, 08 Feb 2024 11:26:55 +0000
+Message-ID: <286900.merged.1707391615@nixpkgs.nixlore.dev>
+In-Reply-To: <286900@nixpkgs.nixlore.dev>
+References: <286900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286900
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15ca5aa3104b6f9be683f05270530a51a066669f.
+Merged into master as 40a9ccf2d4bbd4e2be5421352e4565dce37e20fe.

@@ -1,50 +1,48 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] octoprint.python.pkgs.obico: init at 2.4.10
-Date: Thu, 08 Feb 2024 00:40:45 +0000
-Message-ID: <287098.patch.893f3dd59036@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] octoprint.python.pkgs.octopod: init at 0.3.16
+Date: Thu, 08 Feb 2024 00:40:46 +0000
+Message-ID: <287098.patch.6606700f1e5b@nixpkgs.nixlore.dev>
 In-Reply-To: <287098@nixpkgs.nixlore.dev>
 References: <287098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287098/commits/893f3dd59036308b6c1279d4a6cfd766884f8e1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287098/commits/6606700f1e5bfeedc0fd22d49622ba55eed80c55
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 24 ++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 22 ++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index eccc8e8da415..16aa80dd19bb 100644
+index 16aa80dd19bb..c62da2cd6c6f 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -307,6 +307,30 @@ in
+@@ -331,6 +331,28 @@ in
      };
    };
  
-+  obico = buildPlugin rec {
-+    pname = "obico";
-+    version = "2.4.10";
++  octopod = buildPlugin rec {
++    pname = "octopod";
++    version = "0.3.16";
 +
 +    src = fetchFromGitHub {
-+      owner = "TheSpaghettiDetective";
-+      repo = "OctoPrint-Obico";
++      owner = "gdombiak";
++      repo = "OctoPrint-OctoPod";
 +      rev = version;
-+      sha256 = "sha256-1i6c8b1sksh8GLiOT5RjCsIwd9aF9u+k4Kuiz+kG/30=";
++      sha256 = "sha256-9QKC1MsYO3XihOTAijJUv5i20iMSQHOHPfLiYPV5y8s=";
 +    };
 +
 +    propagatedBuildInputs = with super; [
-+      backoff
-+      entry-sdk
-+      bson
++      pillow
 +    ];
 +
 +    meta = with lib; {
-+      description = "Securely monitor and control your OctoPrint-connected printer from anywhere for free with Obico. Get unlimited live webcam streaming, full OctoPrint remote access, printer status notifications, and a free companion mobile app for iOS and Android. The best part? AI-powered failure detection watches your prints so you don’t have to.";
-+      homepage = "https://www.obico.io/";
-+      license = licenses.agpl3;
++      description = "OctoPod extension for OctoPrint";
++      homepage = "https://github.com/gdombiak/OctoPrint-OctoPod";
++      license = licenses.asl20;
 +    };
 +  };
 +

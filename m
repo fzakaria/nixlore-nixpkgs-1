@@ -1,38 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] buildpack: 0.33.0 -> 0.33.1
-Date: Thu, 08 Feb 2024 16:08:19 +0000
-Message-ID: <287267.patch.7ecad5ecd208@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/40] python312Packages.sphinx-thebe: 0.3.0 -> 0.3.1
+Date: Thu, 08 Feb 2024 16:08:20 +0000
+Message-ID: <287267.patch.49c19b0702c3@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/7ecad5ecd208e95df8eff72007de9f684c0d9024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/49c19b0702c3e2865c1930dcd83efc6ca19849f9
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/buildpack/default.nix | 4 ++--
+ pkgs/development/python-modules/sphinx-thebe/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/buildpack/default.nix b/pkgs/development/tools/buildpack/default.nix
-index 57d10c8f1865..6cfe8ba348ea 100644
---- a/pkgs/development/tools/buildpack/default.nix
-+++ b/pkgs/development/tools/buildpack/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/sphinx-thebe/default.nix b/pkgs/development/python-modules/sphinx-thebe/default.nix
+index d6d150d6e92b..9b8e3246af32 100644
+--- a/pkgs/development/python-modules/sphinx-thebe/default.nix
++++ b/pkgs/development/python-modules/sphinx-thebe/default.nix
+@@ -9,7 +9,7 @@
  
- buildGoModule rec {
-   pname = "pack";
--  version = "0.33.0";
-+  version = "0.33.1";
+ buildPythonPackage rec {
+   pname = "sphinx-thebe";
+-  version = "0.3.0";
++  version = "0.3.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-c/8pKuFO4lii/Z32mYbTHiEedxDzB3wb6lQGOrLQfYM=";
-+    hash = "sha256-5pQ51T9QO0Lt2XFM8L2liFckxI+Y1x+S73lMF8Vv3A4=";
+   disabled = pythonOlder "3.8";
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     inherit version;
+     pname = "sphinx_thebe";
+-    hash = "sha256-xg2rG1m5LWouq41xGeh8BzBHDaYvPIS/bKdWkEh9BQU=";
++    hash = "sha256-V2BH9FVg6C9kql8VIAsesJTc/hxbj1MaimW9II4lpJM=";
    };
  
-   vendorHash = "sha256-UCNpKBsdwWmllgIi/3Dr6lWJLOh6okYwOHmRfRW0iAQ=";
+   nativeBuildInputs = [

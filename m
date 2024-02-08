@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Lein Matsumaru" <applePrincess@applePrincess.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] python311Packages.google-cloud-container: 2.39.0 -> 2.40.0
-Date: Thu, 08 Feb 2024 16:08:06 +0000
-Message-ID: <287267.patch.96f8b26575c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] exploitdb: 2024-02-06 -> 2024-02-07
+Date: Thu, 08 Feb 2024 16:08:07 +0000
+Message-ID: <287267.patch.109af6a79ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/96f8b26575c406c6202dd742e974ba183ff2ce23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/109af6a79ab67374ab1700dac4fa14541e983677
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-container/default.nix         | 4 ++--
+ pkgs/tools/security/exploitdb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index f3f493768860..014d68c19168 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+index 93f037998681..cb42c4ae8ae7 100644
+--- a/pkgs/tools/security/exploitdb/default.nix
++++ b/pkgs/tools/security/exploitdb/default.nix
+@@ -6,13 +6,13 @@
  
- buildPythonPackage rec {
-   pname = "google-cloud-container";
--  version = "2.39.0";
-+  version = "2.40.0";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "exploitdb";
+-  version = "2024-02-06";
++  version = "2024-02-07";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-qlnKOkdLM34R8Ly01+sElovrYTUk5ksiXcJUDn/GqAw=";
-+    hash = "sha256-4yTrV0OtvCmd9+5rNaTOJBAS/s52hyjwA7O1/lLyFtE=";
+   src = fetchFromGitLab {
+     owner = "exploit-database";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2PYRGW5NJ4H4bZyKH0o+t7ek/Jz40AfzY5L3rEWaKAc=";
++    hash = "sha256-yDFsIImcV49vbyXIJK8HPidEaTrlGPvlJmaB1wTnr7M=";
    };
  
    nativeBuildInputs = [

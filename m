@@ -1,15 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "hughobrien" <hughobrien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
-Date: Thu, 08 Feb 2024 21:52:18 +0000
-Message-ID: <286172.c1934991230@nixpkgs.nixlore.dev>
-In-Reply-To: <286172@nixpkgs.nixlore.dev>
-References: <286172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 1.9 -> 1.11
+Date: Thu, 08 Feb 2024 22:00:00 +0000
+Message-ID: <286273.c1935000404@nixpkgs.nixlore.dev>
+In-Reply-To: <286273@nixpkgs.nixlore.dev>
+References: <286273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#issuecomment-1934991230
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273#issuecomment-1935000404
+X-GitHub-Login: hughobrien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The script has no support for UNIX domain sockets. It would need to be extended with https://github.com/msabramo/requests-unixsocket to support the `http+unix://` proto.
+Result of `nixpkgs-review pr 286273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- ameba
+- collision
+- crystalline
+- rtfm
+
+  18 packages built:
+
+- amqpcat
+- blahaj
+- crystal
+- crystal.bin
+- crystal.lib
+- crystal2nix
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- scry
+- shards (shards_0_17)
+- thicket
+- tijolo
+- tmuxPlugins.fingers

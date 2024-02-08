@@ -1,17 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The UI of Spotify doesn't work (it shows a black screen)
-Date: Thu, 08 Feb 2024 12:03:16 +0000
-Message-ID: <285629.c1933972333@nixpkgs.nixlore.dev>
-In-Reply-To: <285629@nixpkgs.nixlore.dev>
-References: <285629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cryptography: 41.0.7 -> 42.0.2
+Date: Thu, 08 Feb 2024 14:33:30 +0000
+Message-ID: <285847.c1934248713@nixpkgs.nixlore.dev>
+In-Reply-To: <285847@nixpkgs.nixlore.dev>
+References: <285847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/285629#issuecomment-1933972333
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285847#issuecomment-1934248713
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't use Wayland and had the same problem. Deleting the `.cache/spotify` directory worked for me, so it's definitely not a Wayland problem.
+https://github.com/pyca/cryptography/issues/10364
 
-Can confirm. I don't use Wayland either. But deleting the `.cache/spotify` folder fixed the issue.
+Looks like disabling the test is the way to go.

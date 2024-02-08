@@ -1,17 +1,17 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.kiss-headers: fix format to pyproject
-Date: Thu, 08 Feb 2024 19:16:15 +0000
-Message-ID: <285534.c1934784266@nixpkgs.nixlore.dev>
-In-Reply-To: <285534@nixpkgs.nixlore.dev>
-References: <285534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 1.6.1 -> 1.6.2
+Date: Thu, 08 Feb 2024 20:08:45 +0000
+Message-ID: <285209.r1871169293@nixpkgs.nixlore.dev>
+In-Reply-To: <285209@nixpkgs.nixlore.dev>
+References: <285209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285534#issuecomment-1934784266
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285209#pullrequestreview-1871169293
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff LGTM, commit message checks out.
+Approved.
 
-Many thanks. Much appreciated!
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>

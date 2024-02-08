@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/qt: refresh
-Date: Thu, 08 Feb 2024 07:52:50 +0000
-Message-ID: <287169.rc1482546638@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 07:54:18 +0000
+Message-ID: <287169.rc1482547999@nixpkgs.nixlore.dev>
 In-Reply-To: <287169.rc1482522995@nixpkgs.nixlore.dev>
 References: <287169@nixpkgs.nixlore.dev> <287169.rc1482522995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482546638
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482547999
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -Instead you want to either use `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
 > +If your package can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (`qtbase`, `qtdeclarative` etc.), and then instantiate the package with `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
 
-> In the old structure, at least for now.
-
-As far as I'm concerned, we shouldn't depend on the old structure from now on. If it belongs to a package set or scope or has special dependencies, there may be exceptions, but there are too many applications that support both qt5 and qt6. For packages already in Nixpkgs, we should also make treewide changes after the automatic migration is completed, so that they can be migrated to the by-name directory structure.
+Are there really that many? And do we really need to shove them all into by-name?

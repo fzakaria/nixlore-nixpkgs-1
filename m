@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-redis: 2.15.0 -> 2.15.1
-Date: Thu, 08 Feb 2024 16:50:27 +0000
-Message-ID: <287228.merged.1707411027@nixpkgs.nixlore.dev>
-In-Reply-To: <287228@nixpkgs.nixlore.dev>
-References: <287228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
+Date: Thu, 08 Feb 2024 16:53:40 +0000
+Message-ID: <287270.rc1483298875@nixpkgs.nixlore.dev>
+In-Reply-To: <287270.rc1483287200@nixpkgs.nixlore.dev>
+References: <287270@nixpkgs.nixlore.dev> <287270.rc1483287200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287228
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#discussion_r1483298875
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03bd6ed720261ab38c6e2c9445f2d3d5d328c0a2.
+> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
+> @@ -14,7 +14,18 @@
+>      ];
+>  
+>    networking.useDHCP = false;
+> -  networking.interfaces.eth0.useDHCP = true;
+> +
+> +  systemd.network = {
+
+No, we should not `useNetworkd`, which maps `networking.interfaces` options to `networkd`. We should instead use `systemd.networkd` options directly, because it is less surprising.
+
+DNSSEC validation is [disabled by default](https://search.nixos.org/options?channel=unstable&show=services.resolved.dnssec&from=0&size=50&sort=relevance&type=packages&query=resolved) on resolved.

@@ -1,38 +1,45 @@
-From: "Lein Matsumaru" <applePrincess@applePrincess.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/40] exploitdb: 2024-02-06 -> 2024-02-07
-Date: Thu, 08 Feb 2024 16:08:07 +0000
-Message-ID: <287267.patch.109af6a79ab6@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/40] oil: 0.19.0 -> 0.20.0
+Date: Thu, 08 Feb 2024 16:08:08 +0000
+Message-ID: <287267.patch.57800b42f43f@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/109af6a79ab67374ab1700dac4fa14541e983677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/57800b42f43f006cd00e3a68ad9e2caebf245e38
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/shells/oil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index 93f037998681..cb42c4ae8ae7 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -6,13 +6,13 @@
- 
+diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
+index d4cae2e71ef8..de3116c19949 100644
+--- a/pkgs/shells/oil/default.nix
++++ b/pkgs/shells/oil/default.nix
+@@ -7,11 +7,11 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2024-02-06";
-+  version = "2024-02-07";
+   pname = "oil";
+-  version = "0.19.0";
++  version = "0.20.0";
  
-   src = fetchFromGitLab {
-     owner = "exploit-database";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-2PYRGW5NJ4H4bZyKH0o+t7ek/Jz40AfzY5L3rEWaKAc=";
-+    hash = "sha256-yDFsIImcV49vbyXIJK8HPidEaTrlGPvlJmaB1wTnr7M=";
+   src = fetchurl {
+     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
+-    hash = "sha256-iCoEFudFqxjYZerhOe7u6bPzN5EUOpwSpWCbTzUmF8U=";
++    hash = "sha256-QrhfUru6Sju44W8j/DlMQwK8/ZY48GfwHDfSPy7kSaA=";
    };
  
-   nativeBuildInputs = [
+   postPatch = ''
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+   buildInputs = lib.optional withReadline readline;
+-  # As of 0.19.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
++  # As of 0.20.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
+   # whereas running it outside of Nix with clang version 15.0.0 generates just a warning. The shell seems to
+   # work just fine though, so we disable the error here.
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";

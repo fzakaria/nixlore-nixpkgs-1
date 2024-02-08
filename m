@@ -1,32 +1,15 @@
-From: "OakleyCord" <OakleyCord@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rose-pine-cursor
-Date: Thu, 08 Feb 2024 03:59:56 +0000
-Message-ID: <287123@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rclip
+Date: Thu, 08 Feb 2024 04:02:07 +0000
+Message-ID: <287113.c1933327619@nixpkgs.nixlore.dev>
+In-Reply-To: <287113@nixpkgs.nixlore.dev>
+References: <287113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287123
-X-GitHub-Login: OakleyCord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287113#issuecomment-1933327619
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-"Soho vibes for Cursors"
-
-Rose Pine themed cursors, recently was created (last month) 
-
-**Metadata**
-
-* homepage URL: https://rosepinetheme.com/
-* source URL: https://github.com/rose-pine/cursor
-* license: gpl3
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287123
+This should be fixed in #281048, which was merged yesterday. :smile:

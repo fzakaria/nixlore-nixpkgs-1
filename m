@@ -1,56 +1,52 @@
-From: "annalee" <150648636+a-n-n-a-l-e-e@users.noreply.github.com>
+From: "Elserjo" <Elserjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parallel-disk-usage: ignore broken test
-Date: Thu, 08 Feb 2024 17:43:26 +0000
-Message-ID: <287277.patch.39c7ce531131@nixpkgs.nixlore.dev>
-In-Reply-To: <287277@nixpkgs.nixlore.dev>
-References: <287277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geeqie: 2.1 -> 2.2
+Date: Thu, 08 Feb 2024 17:44:52 +0000
+Message-ID: <287278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287277/commits/39c7ce531131e0d4f3cc33f0c96617db1c35fa00
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287278
+X-GitHub-Login: Elserjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8bb910da0d4692df3934f124a65734d5d370ea35)
----
- pkgs/by-name/pa/parallel-disk-usage/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/pa/parallel-disk-usage/package.nix b/pkgs/by-name/pa/parallel-disk-usage/package.nix
-index b3fa104bbfbf..0b6f06e52fbc 100644
---- a/pkgs/by-name/pa/parallel-disk-usage/package.nix
-+++ b/pkgs/by-name/pa/parallel-disk-usage/package.nix
-@@ -1,8 +1,6 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  stdenv,
-+{ lib
-+, fetchFromGitHub
-+, rustPlatform
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "parallel-disk-usage";
-@@ -17,14 +15,17 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-Jk9sNvApq4t/FoEzfjlDT2Td5sr38Jbdo6RoaOVQJK8=";
- 
-+  checkFlags = [
-+    # test example is ordered wrong on some systems
-+    # https://github.com/KSXGitHub/parallel-disk-usage/issues/251
-+    "--skip=multiple_names"
-+  ];
-+
-   meta = with lib; {
-     description = "Highly parallelized, blazing fast directory tree analyzer";
-     homepage = "https://github.com/KSXGitHub/parallel-disk-usage";
-     license = licenses.asl20;
-     maintainers = [maintainers.peret];
-     mainProgram = "pdu";
--    # broken due to unit test failure
--    # https://github.com/KSXGitHub/parallel-disk-usage/issues/251
--    broken = stdenv.isLinux && stdenv.isAarch64;
-   };
- }
+In this version bump i have made several things:
+1. Removed 3 old patches, that have been already merged in 2.2;
+2. Added additional dependicies for geeqie plugins and have set missing bin path for some another plugins. As a result new dependicies are: gphoto2, imagemagick, yad, exiftool, gnome.zenity, libnotify;
+3. Added two new patches: one from Debian (it removes changelog from menu) another for fixing missing execute  persmissions on geocode-parametres.awk plugin.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287278
+base-commit: a5d28c9bffb49868ca5688e5767d0782a995163b

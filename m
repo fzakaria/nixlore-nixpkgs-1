@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.btrees: 5.1 -> 5.2
-Date: Thu, 08 Feb 2024 05:23:20 +0000
-Message-ID: <287137.patch.7d962a94e42e@nixpkgs.nixlore.dev>
-In-Reply-To: <287137@nixpkgs.nixlore.dev>
-References: <287137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.qpsolvers: specify optional dependencies
+Date: Thu, 08 Feb 2024 05:27:04 +0000
+Message-ID: <287076.c1933387244@nixpkgs.nixlore.dev>
+In-Reply-To: <287076@nixpkgs.nixlore.dev>
+References: <287076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287137/commits/7d962a94e42e1b033afd5e1d51023bd431f1e83d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287076#issuecomment-1933387244
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/btrees/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > thanks. the optional-dependencies bit seems more convoluted and copy / paste than it needs to be. before i closed my change i was looking to take an array of solvers, eg: `open_source_solvers` and generate the key / value pairs but needed more time to figure out how to generate an attribute set eg:
+> > ```nix
+> > builtins.listToAttrs  (map (f: { name = f.pname; value = f; }) (with python3Packages; [ clarabel cvxopt ]))
+> > ```
+> > 
+> > 
+> >     
+> >       
+> >     
+> > 
+> >       
+> >     
+> > 
+> >     
+> >   
+> > but that just looked convoluted and using `f.pname` seemed wrong.
+> 
+> That wouldn't work because the keys in the optional-dependencies attrset don't all correspond to the pnames.
 
-diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
-index 232a7f62f44f..bc61188b5902 100644
---- a/pkgs/development/python-modules/btrees/default.nix
-+++ b/pkgs/development/python-modules/btrees/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "btrees";
--  version = "5.1";
-+  version = "5.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "BTrees";
-     inherit version;
--    hash = "sha256-raDzHpMloEeV0dJOAn7ZsrZdpNZqz/i4eVWzUo1/w2k=";
-+    hash = "sha256-bkoK8BpLvslan5Mbr1xUWXn0NBoTp2Yf+KSXr089g4E=";
-   };
- 
-   propagatedBuildInputs = [
+they should. i think the one that doesn't is gurobipy and that is named wrong and should be renamed gurobi. also, if it is gurobipy in nixpkgs python it is not clear to me that it is correct to use `gurobi = [ gurobipy ]` in the optional-dependencies.  then again i stepped away from this change because convention around the optional-dependencies seems  ambiguous (to me).

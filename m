@@ -1,51 +1,19 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd-container-image: set mode of configuration.nix
-Date: Thu, 08 Feb 2024 00:53:26 +0000
-Message-ID: <287100.patch.2ce33c60cf74@nixpkgs.nixlore.dev>
-In-Reply-To: <287100@nixpkgs.nixlore.dev>
-References: <287100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden: 2024.1.0 -> 2024.2.0
+Date: Thu, 08 Feb 2024 01:00:12 +0000
+Message-ID: <287091.r1869096451@nixpkgs.nixlore.dev>
+In-Reply-To: <287091@nixpkgs.nixlore.dev>
+References: <287091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287100/commits/2ce33c60cf74e50d118520fbe2407a7b73f98dec
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287091#pullrequestreview-1869096451
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-before:
-```
-[root@nixos:~]# ls -la /etc/nixos
-total 16
-drwxr-xr-x  2 root root 4096 Feb  8 00:51 .
-drwxr-xr-x 16 root root 4096 Feb  8 00:51 ..
--r--r--r--  1 root root  605 Feb  8 00:51 configuration.nix
--rw-r--r--  1 root root  150 Feb  8 00:51 lxd.nix
-```
+Approved.
 
-after:
-```
-[root@nixos:~]# ls -la /etc/nixos
-total 16
-drwxr-xr-x  2 root root 4096 Feb  8 00:50 .
-drwxr-xr-x 16 root root 4096 Feb  8 00:50 ..
--rw-r--r--  1 root root  605 Feb  8 00:50 configuration.nix
--rw-r--r--  1 root root  149 Feb  8 00:50 lxd.nix
-```
----
- nixos/maintainers/scripts/lxd/lxd-container-image.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Tested build on x86_64-linux, tested basic func, copying to clipboard. Notably, seems they changed something with the state, got logged-out and then when running the old version it says `logged in as … on __$2__` on the unlock screen. So probably downgrading would be non-trivial.
 
-diff --git a/nixos/maintainers/scripts/lxd/lxd-container-image.nix b/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-index b77f9f5aabe0..f1a178542117 100644
---- a/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-+++ b/nixos/maintainers/scripts/lxd/lxd-container-image.nix
-@@ -20,8 +20,7 @@
-     };
-   in ''
-     if [ ! -e /etc/nixos/configuration.nix ]; then
--      mkdir -p /etc/nixos
--      cp ${config} /etc/nixos/configuration.nix
-+      install -m 644 -D ${config} /etc/nixos/configuration.nix
-     fi
-   '';
- 
+Reviewed-by: amarshall <amarshall@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: update environment helpers in dockerTools docs, add fakeNss section
-Date: Thu, 08 Feb 2024 15:54:50 +0000
-Message-ID: <285223.c1934424859@nixpkgs.nixlore.dev>
-In-Reply-To: <285223@nixpkgs.nixlore.dev>
-References: <285223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amber: 2022-04-21 -> 2023-09-02
+Date: Thu, 08 Feb 2024 15:57:28 +0000
+Message-ID: <285311.c1934430159@nixpkgs.nixlore.dev>
+In-Reply-To: <285311@nixpkgs.nixlore.dev>
+References: <285311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285223#issuecomment-1934424859
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285311#issuecomment-1934430159
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 285311` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/2024-02-08-documentation-team-meeting-notes-108/39492/1
+  1 package built:
+
+- google-amber

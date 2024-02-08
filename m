@@ -2,14 +2,14 @@ From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minesweep-rs: 6.0.52 -> 6.0.53
 Date: Thu, 08 Feb 2024 08:30:13 +0000
-Message-ID: <287187.c1933581657@nixpkgs.nixlore.dev>
+Message-ID: <287187.closed.1707381013@nixpkgs.nixlore.dev>
 In-Reply-To: <287187@nixpkgs.nixlore.dev>
 References: <287187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287187#issuecomment-1933581657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287187
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bye.
+Closed without merging.

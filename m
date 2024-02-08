@@ -1,27 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Thu, 08 Feb 2024 09:58:19 +0000
-Message-ID: <277531.rc1482705120@nixpkgs.nixlore.dev>
-In-Reply-To: <277531.rc1477365679@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev> <277531.rc1477365679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lite-xl: 2.1.1 -> 2.1.3
+Date: Thu, 08 Feb 2024 10:08:05 +0000
+Message-ID: <277493.rc1482716968@nixpkgs.nixlore.dev>
+In-Reply-To: <277493.patch.14d722d5672b@nixpkgs.nixlore.dev>
+References: <277493@nixpkgs.nixlore.dev> <277493.patch.14d722d5672b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531#discussion_r1482705120
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277493#discussion_r1482716968
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/pkgs/applications/editors/lite-xl/default.nix b/pkgs/applications/editors/lite-xl/default.nix
+> @@ -15,13 +15,13 @@
 > [...]
-> +    wayland
-> +    wayland-protocols
-> +  ];
-> +
-> +  mesonFlags = [
-> +    (lib.mesonOption "sd-bus-provider" "libsystemd")
-> +  ];
-> +
+> +  version = "2.1.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "lite-xl";
+>      repo = "lite-xl";
+>      rev = "v${version}";
+> -    sha256 = "sha256-tZ9bCazs4ygNl5RKFNUtxboaMcG8a7mIz2FuiExX1d4=";
+> +    sha256 = "sha256-kl3vgBP+ExgZfdyOlqAEhUdR+kG8dAjyvVSm2I4e9yg=";
 
-Might need to rebase onto newer revision of Nixpkgs. It was only introduced recently: https://github.com/NixOS/nixpkgs/pull/260776
+```suggestion
+    hash = "sha256-kl3vgBP+ExgZfdyOlqAEhUdR+kG8dAjyvVSm2I4e9yg=";
+```

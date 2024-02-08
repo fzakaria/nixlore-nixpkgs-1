@@ -1,43 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/40] python311Packages.pyunifiprotect: 4.23.2 -> 4.23.3
-Date: Thu, 08 Feb 2024 16:08:40 +0000
-Message-ID: <287267.patch.3bcd85ddb8d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/40] mokutil: 0.6.0 -> 0.7.0
+Date: Thu, 08 Feb 2024 16:08:41 +0000
+Message-ID: <287267.patch.7a4241300a30@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/3bcd85ddb8d6b0039dae570e9b62db5a85c293a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/7a4241300a303295c633748d9d8977abd7013bb9
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/briis/pyunifiprotect/compare/refs/tags/v4.23.2...v4.23.3
-
-Changelog: https://github.com/AngellusMortis/pyunifiprotect/releases/tag/v4.23.3
 ---
- pkgs/development/python-modules/pyunifiprotect/default.nix | 4 ++--
+ pkgs/tools/security/mokutil/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyunifiprotect/default.nix b/pkgs/development/python-modules/pyunifiprotect/default.nix
-index d25f8fa2775a..cc846a024d8e 100644
---- a/pkgs/development/python-modules/pyunifiprotect/default.nix
-+++ b/pkgs/development/python-modules/pyunifiprotect/default.nix
-@@ -32,7 +32,7 @@
+diff --git a/pkgs/tools/security/mokutil/default.nix b/pkgs/tools/security/mokutil/default.nix
+index 5a597b73a7ce..bc38be4cd3e6 100644
+--- a/pkgs/tools/security/mokutil/default.nix
++++ b/pkgs/tools/security/mokutil/default.nix
+@@ -11,13 +11,13 @@
  
- buildPythonPackage rec {
-   pname = "pyunifiprotect";
--  version = "4.23.2";
-+  version = "4.23.3";
-   pyproject = true;
+ stdenv.mkDerivation rec {
+   pname = "mokutil";
+-  version = "0.6.0";
++  version = "0.7.0";
  
-   disabled = pythonOlder "3.9";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-     owner = "briis";
-     repo = "pyunifiprotect";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-X4LRi2hNpKgnmk3GeoI+ziboBKIosSZye5lPWaBPL1s=";
-+    hash = "sha256-QWIiBuKDhSNYVyEm45QV4a2UxADDrBdiCBeJI+a6v7c=";
+   src = fetchFromGitHub {
+     owner = "lcp";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-qwSEv14mMpaKmm6RM882JzEnBQG3loqsoglg4qTFWUg=";
++    sha256 = "sha256-PB/VwOJD0DxAioPDYfk2ZDzcN+pSXfUC86hGq2kYhts=";
    };
  
-   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;
+   nativeBuildInputs = [

@@ -1,85 +1,65 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.mlflow: use pyproject format
-Date: Thu, 08 Feb 2024 00:42:22 +0000
-Message-ID: <287099.patch.f51256cc653c@nixpkgs.nixlore.dev>
-In-Reply-To: <287099@nixpkgs.nixlore.dev>
-References: <287099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxd-container-image: set mode of configuration.nix
+Date: Thu, 08 Feb 2024 00:53:25 +0000
+Message-ID: <287100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287099/commits/f51256cc653ce13d174addbd032fbd014972a81f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287100
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mlflow/default.nix         | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+before:
+```
+[root@nixos:~]# ls -la /etc/nixos
+total 16
+drwxr-xr-x  2 root root 4096 Feb  8 00:51 .
+drwxr-xr-x 16 root root 4096 Feb  8 00:51 ..
+-r--r--r--  1 root root  605 Feb  8 00:51 configuration.nix
+-rw-r--r--  1 root root  150 Feb  8 00:51 lxd.nix
+```
+after:
+```
+[root@nixos:~]# ls -la /etc/nixos
+total 16
+drwxr-xr-x  2 root root 4096 Feb  8 00:50 .
+drwxr-xr-x 16 root root 4096 Feb  8 00:50 ..
+-rw-r--r--  1 root root  605 Feb  8 00:50 configuration.nix
+-rw-r--r--  1 root root  149 Feb  8 00:50 lxd.nix
+```
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
-index 9b0f8e2538e6..1bed42479c8a 100644
---- a/pkgs/development/python-modules/mlflow/default.nix
-+++ b/pkgs/development/python-modules/mlflow/default.nix
-@@ -6,11 +6,11 @@
- , databricks-cli
- , docker
- , entrypoints
--, fetchpatch
- , fetchPypi
- , flask
- , gitpython
- , gorilla
-+, graphene
- , gunicorn
- , importlib-metadata
- , markdown
-@@ -28,9 +28,9 @@
- , pyyaml
- , querystring-parser
- , requests
-+, setuptools
- , scikit-learn
- , scipy
--, shap
- , simplejson
- , sqlalchemy
- , sqlparse
-@@ -39,24 +39,22 @@
- buildPythonPackage rec {
-   pname = "mlflow";
-   version = "2.11.1";
--  format = "setuptools";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-ouwp7oYvGZVSCPuOBeUeXp0u3HF143zxNtlDuYGoJOk=";
-   };
- 
--  postPatch = ''
--    substituteInPlace requirements/core-requirements.txt \
--      --replace "gunicorn<21" "gunicorn"
--  '';
--
-   # Remove currently broken dependency `shap`, a model explainability package.
-   # This seems quite unprincipled especially with tests not being enabled,
-   # but not mlflow has a 'skinny' install option which does not require `shap`.
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+    setuptools
-+  ];
-   pythonRemoveDeps = [ "shap" ];
-   pythonRelaxDeps = [ "pytz" "pyarrow" ];
- 
-@@ -70,6 +68,7 @@ buildPythonPackage rec {
-     flask
-     gitpython
-     gorilla
-+    graphene
-     gunicorn
-     importlib-metadata
-     markdown
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287100
+base-commit: d6ed78b53c149c5b3dfea8aefb6ecb8795a05790

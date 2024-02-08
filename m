@@ -1,17 +1,15 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
-Date: Thu, 08 Feb 2024 11:23:12 +0000
-Message-ID: <287043.c1933872623@nixpkgs.nixlore.dev>
-In-Reply-To: <287043@nixpkgs.nixlore.dev>
-References: <287043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: 1.4.0 -> 1.4.1
+Date: Thu, 08 Feb 2024 11:25:44 +0000
+Message-ID: <286979.merged.1707391544@nixpkgs.nixlore.dev>
+In-Reply-To: <286979@nixpkgs.nixlore.dev>
+References: <286979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-1933872623
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286979
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @polygon `boot.initrd.systemd.enable = true;` will enable the systemd-based initrd, which _does_ work with the `boot.initrd.network` options; in fact, initrd networking with systemd initrd has seemed significantly more reliable.
-
-No, I need to use scripted networking because that machine needs to be in a specific VLAN which seems impossible without `postCommands`. But now that we seem to get a proper deprecation period, all is well that ends well and there is sufficient time to migrate this to `networkd`.
+Merged into master as 15ca5aa3104b6f9be683f05270530a51a066669f.

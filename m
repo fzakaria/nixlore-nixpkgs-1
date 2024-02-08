@@ -1,17 +1,20 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pianoteq.standard-8: 8.1.1 -> 8.2.0
-Date: Thu, 08 Feb 2024 20:17:04 +0000
-Message-ID: <284721.r1871182807@nixpkgs.nixlore.dev>
-In-Reply-To: <284721@nixpkgs.nixlore.dev>
-References: <284721@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Thu, 08 Feb 2024 21:12:18 +0000
+Message-ID: <284736.c1934940537@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284721#pullrequestreview-1871182807
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1934940537
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+What I did was:
+- Add `https://github.com/NixOS/nixpkgs/archive/master.tar.gz` as a channel.
+- Collect garbage and ensure that there is no mathematica in /nix/store.
+- Add mathematica from that channel to configuration.nix and run `nixos-rebuild switch --upgrade` (this command should have refetched the channel).
 
-Reviewed-by: mausch <mausch@users.noreply.github.com>
+And yet the package installed seems to be still the old one.

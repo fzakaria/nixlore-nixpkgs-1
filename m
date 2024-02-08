@@ -1,20 +1,19 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "wfdewith" <wfdewith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 17.0.0 -> 17.0.1
-Date: Thu, 08 Feb 2024 08:49:07 +0000
-Message-ID: <287178.c1933610777@nixpkgs.nixlore.dev>
-In-Reply-To: <287178@nixpkgs.nixlore.dev>
-References: <287178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 6.22.2 -> 24.2.0
+Date: Thu, 08 Feb 2024 08:49:44 +0000
+Message-ID: <287070.r1869571511@nixpkgs.nixlore.dev>
+In-Reply-To: <287070@nixpkgs.nixlore.dev>
+References: <287070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287178#issuecomment-1933610777
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287070#pullrequestreview-1869571511
+X-GitHub-Login: wfdewith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287178` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+I've tested this on my Ansible repositories and it works as expected.
 
-- wasmtime
-- wasmtime.dev
+Reviewed-by: wfdewith <wfdewith@users.noreply.github.com>

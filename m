@@ -1,19 +1,43 @@
-From: "iwanb" <iwanb@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcribe: 9.30.2 -> 9.40.0
-Date: Thu, 08 Feb 2024 20:01:55 +0000
-Message-ID: <286414.r1871157294@nixpkgs.nixlore.dev>
-In-Reply-To: <286414@nixpkgs.nixlore.dev>
-References: <286414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] crystal: 1.9 -> 1.11
+Date: Thu, 08 Feb 2024 20:40:38 +0000
+Message-ID: <286273.c1934900252@nixpkgs.nixlore.dev>
+In-Reply-To: <286273@nixpkgs.nixlore.dev>
+References: <286273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286414#pullrequestreview-1871157294
-X-GitHub-Login: iwanb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273#issuecomment-1934900252
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 286273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested the new version, works as expected.
+  4 packages failed to build:
 
-Reviewed-by: iwanb <iwanb@users.noreply.github.com>
+- ameba
+- collision
+- crystalline
+- rtfm
+
+  18 packages built:
+
+- amqpcat
+- blahaj
+- crystal
+- crystal.bin
+- crystal.lib
+- crystal2nix
+- gi-crystal
+- icr
+- invidious
+- kakoune-cr
+- lucky-cli
+- mint
+- oq
+- scry
+- shards (shards_0_17)
+- thicket
+- tijolo
+- tmuxPlugins.fingers

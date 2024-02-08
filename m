@@ -1,32 +1,31 @@
-From: "Connor Brewster" <cbrewster@hey.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/by-name/he/hermitcli/package.nix
-Date: Thu, 08 Feb 2024 22:10:47 +0000
-Message-ID: <287322.patch.b877cf77e1f2@nixpkgs.nixlore.dev>
-In-Reply-To: <287322@nixpkgs.nixlore.dev>
-References: <287322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermitcli: init at 0.28.2
+Date: Thu, 08 Feb 2024 22:12:51 +0000
+Message-ID: <287322.rc1483650194@nixpkgs.nixlore.dev>
+In-Reply-To: <287322.patch.b877cf77e1f2@nixpkgs.nixlore.dev>
+References: <287322@nixpkgs.nixlore.dev> <287322.patch.b877cf77e1f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287322/commits/b877cf77e1f2236026fdc82c68af8a3c88e3573a
-X-GitHub-Login: cbrewster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287322#discussion_r1483650194
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
----
- pkgs/by-name/he/hermitcli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  subPackages = [ "cmd/hermit" ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://cashapp.github.io/hermit";
+> +    description = "Hermit manages isolated, self-bootstrapping sets of tools in software projects.";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ cbrewster ];
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
-index c977f07fe836..02437daec92e 100644
---- a/pkgs/by-name/he/hermitcli/package.nix
-+++ b/pkgs/by-name/he/hermitcli/package.nix
-@@ -25,7 +25,7 @@ buildGoModule rec {
- 
-   meta = with lib; {
-     homepage = "https://cashapp.github.io/hermit";
--    description = "Hermit manages isolated, self-bootstrapping sets of tools in software projects.";
-+    description = "Manages isolated, self-bootstrapping sets of tools in software projects.";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ cbrewster ];
-     platforms = platforms.unix;
+```suggestion
+    meta.mainProgram = "hermit";
+    platforms = platforms.all;
+```
+This will help `nix run` work.

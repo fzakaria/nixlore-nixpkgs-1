@@ -1,15 +1,19 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "polarmutex" <polarmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/appliance-repart-image: enhance reproducibility of VFAT ESP
-Date: Thu, 08 Feb 2024 12:33:48 +0000
-Message-ID: <287237.c1934023655@nixpkgs.nixlore.dev>
-In-Reply-To: <287237@nixpkgs.nixlore.dev>
-References: <287237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python311Packages.mdformat-*: propagate dependencies
+Date: Thu, 08 Feb 2024 12:36:48 +0000
+Message-ID: <287103.r1870108475@nixpkgs.nixlore.dev>
+In-Reply-To: <287103@nixpkgs.nixlore.dev>
+References: <287103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287237#issuecomment-1934023655
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103#pullrequestreview-1870108475
+X-GitHub-Login: polarmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test appliance-repart-image
+Approved.
+
+looks good to me
+
+Reviewed-by: polarmutex <polarmutex@users.noreply.github.com>

@@ -1,24 +1,42 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
-Date: Thu, 08 Feb 2024 17:11:26 +0000
-Message-ID: <287270.rc1483321082@nixpkgs.nixlore.dev>
-In-Reply-To: <287270.rc1483287200@nixpkgs.nixlore.dev>
-References: <287270@nixpkgs.nixlore.dev> <287270.rc1483287200@nixpkgs.nixlore.dev>
+Subject: gnomeExtensions.lunar-calendar: ImportError: lunarcal: could not load Lunar Calendar back-end: No JS module 'ChineseCalendar' found in search path
+Date: Thu, 08 Feb 2024 17:13:46 +0000
+Message-ID: <287274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#discussion_r1483321082
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287274
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
-> @@ -14,7 +14,18 @@
->      ];
->  
->    networking.useDHCP = false;
-> -  networking.interfaces.eth0.useDHCP = true;
-> +
-> +  systemd.network = {
+### Describe the bug
+`gnomeExtensions.lunar-calendar` is a GNOME extension that require extra tweaking to work. Specifically, it needs installing JS modules from [this repo](https://gitlab.gnome.org/Nei/ChineseCalendar/).
 
-dnssec enabled as a default is quite problematic, since in regular networks you often don't get a fully dnssec compliant dns resolver. dns hijacking (for captive portals, etc) and simply missing/partial dnssec are common and resolved will refuse to use the resolver if it detects anything like that, therefore breaking dns. given TLS exists the security argument here doesn't weigh too much.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install `gnomeExtensions.lunar-calendar` and reload GNOME shell.
+2. Try to enable this GNOME extension and the error shows: `ImportError: lunarcal: could not load Lunar Calendar back-end: No JS module 'ChineseCalendar' found in search path`
+
+### Notify maintainers
+
+@piegamesde 
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.76, NixOS, 23.11 (Tapir), 23.11.4030.9f2ee8c91ac4`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287274

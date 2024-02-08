@@ -1,27 +1,36 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/qt: refresh
+Subject: [PATCH 1/1] ddcutil: 2.1.2 -> 2.1.3
 Date: Thu, 08 Feb 2024 07:39:11 +0000
-Message-ID: <287169.rc1482526797@nixpkgs.nixlore.dev>
-In-Reply-To: <287169.rc1482522995@nixpkgs.nixlore.dev>
-References: <287169@nixpkgs.nixlore.dev> <287169.rc1482522995@nixpkgs.nixlore.dev>
+Message-ID: <287182.patch.cbe02b66a313@nixpkgs.nixlore.dev>
+In-Reply-To: <287182@nixpkgs.nixlore.dev>
+References: <287182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482526797
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287182/commits/cbe02b66a31365559af65264fc1baa69cb2b99e2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-> @@ -11,23 +11,20 @@ pure and explicit at build-time, at the cost of introducing an extra indirection
-> [...]
-> -It is important to import Qt modules directly, that is: `qtbase`, `qtdeclarative`, etc. *Do not* import Qt package sets such as `qt5` because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
-> -
-> -Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
-> +Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
->  
-> -`pkgs.callPackage` does not provide injections for `qtbase` or the like.
-> -Instead you want to either use `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
-> +If your package can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (`qtbase`, `qtdeclarative` etc.), and then instantiate the package with `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
+---
+ pkgs/tools/misc/ddcutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-In the old structure, at least for now.
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index 45b34333b7fc..c8e009569cd5 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -14,11 +14,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ddcutil";
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchurl {
+     url = "https://www.ddcutil.com/tarballs/ddcutil-${version}.tar.gz";
+-    hash = "sha256-2SYH+8sEeCY55T8aNO3UJ8NN4g2dfzsv3DlTS2p22/s=";
++    hash = "sha256-l6C9cJ0MfffzULuH9DIoNzGKqp7o4cwpbDrbC93yc/g=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];

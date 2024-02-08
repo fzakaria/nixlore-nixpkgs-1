@@ -1,45 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] python311Packages.mdformat-frontmatter: propagate dependencies
-Date: Thu, 08 Feb 2024 01:13:08 +0000
-Message-ID: <287103.patch.f83bb37a0bbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] python311Packages.mdformat-gfm: propagate dependencies
+Date: Thu, 08 Feb 2024 01:13:09 +0000
+Message-ID: <287103.patch.fb5f409d2dc7@nixpkgs.nixlore.dev>
 In-Reply-To: <287103@nixpkgs.nixlore.dev>
 References: <287103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/f83bb37a0bbb729f4c8e0eb9031d071a3c008e37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/fb5f409d2dc78dc3bf9de5fb3cb5778058551255
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mdformat-frontmatter/default.nix        | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/mdformat-gfm/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-frontmatter/default.nix b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-index 333cb5651130..ee2fe29693b2 100644
---- a/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-+++ b/pkgs/development/python-modules/mdformat-frontmatter/default.nix
-@@ -28,12 +28,9 @@ buildPythonPackage rec {
-     flit-core
+diff --git a/pkgs/development/python-modules/mdformat-gfm/default.nix b/pkgs/development/python-modules/mdformat-gfm/default.nix
+index 90cb3b357841..15a79eb0f4ca 100644
+--- a/pkgs/development/python-modules/mdformat-gfm/default.nix
++++ b/pkgs/development/python-modules/mdformat-gfm/default.nix
+@@ -29,14 +29,11 @@ buildPythonPackage rec {
+     poetry-core
    ];
  
 -  buildInputs = [
-+  propagatedBuildInputs = [
-     mdformat
-     mdit-py-plugins
+-    mdformat
+-    markdown-it-py
+-    mdit-py-plugins
 -  ];
 -
--  propagatedBuildInputs = [
-     ruamel-yaml
+   propagatedBuildInputs = [
++    markdown-it-py
++    mdformat
+     mdformat-tables
++    mdit-py-plugins
+     linkify-it-py
    ];
  
-@@ -42,7 +39,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "mdformat plugin to ensure frontmatter is respected";
-+    description = "Mdformat plugin to ensure frontmatter is respected";
-     homepage = "https://github.com/butler54/mdformat-frontmatter";
-     changelog = "https://github.com/butler54/mdformat-frontmatter/blob/v{version}/CHANGELOG.md";
-     license = licenses.mit;

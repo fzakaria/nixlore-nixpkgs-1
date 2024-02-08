@@ -1,55 +1,36 @@
-From: "Wim de With" <wf@dewith.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] python311Packages.ansible-core: generate missing man pages
-Date: Thu, 08 Feb 2024 16:08:17 +0000
-Message-ID: <287267.patch.63b367f9b544@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] ddcutil: 2.1.2 -> 2.1.3
+Date: Thu, 08 Feb 2024 16:08:18 +0000
+Message-ID: <287267.patch.4d5be06686b8@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/63b367f9b544bb97c723039bb57b45450069d6da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/4d5be06686b80d56ed71c11836d2d9451e8378dc
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible/core.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/ddcutil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/core.nix b/pkgs/development/python-modules/ansible/core.nix
-index dec3ad21bdeb..9001fd9e8f62 100644
---- a/pkgs/development/python-modules/ansible/core.nix
-+++ b/pkgs/development/python-modules/ansible/core.nix
-@@ -4,6 +4,7 @@
- , pythonOlder
- , pythonRelaxDepsHook
- , installShellFiles
-+, docutils
- , ansible
- , cryptography
- , importlib-resources
-@@ -41,10 +42,13 @@ buildPythonPackage rec {
-   postPatch = ''
-     substituteInPlace lib/ansible/executor/task_executor.py \
-       --replace "[python," "["
-+
-+    patchShebangs --build packaging/cli-doc/build.py
-   '';
+diff --git a/pkgs/tools/misc/ddcutil/default.nix b/pkgs/tools/misc/ddcutil/default.nix
+index 45b34333b7fc..c8e009569cd5 100644
+--- a/pkgs/tools/misc/ddcutil/default.nix
++++ b/pkgs/tools/misc/ddcutil/default.nix
+@@ -14,11 +14,11 @@
  
-   nativeBuildInputs = [
-     installShellFiles
-+    docutils
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     pythonRelaxDepsHook
-   ];
-@@ -82,7 +86,9 @@ buildPythonPackage rec {
-   ];
+ stdenv.mkDerivation rec {
+   pname = "ddcutil";
+-  version = "2.1.2";
++  version = "2.1.3";
  
-   postInstall = ''
--    installManPage docs/man/man1/*.1
-+    export HOME="$(mktemp -d)"
-+    packaging/cli-doc/build.py man --output-dir=man
-+    installManPage man/*
-   '';
+   src = fetchurl {
+     url = "https://www.ddcutil.com/tarballs/ddcutil-${version}.tar.gz";
+-    hash = "sha256-2SYH+8sEeCY55T8aNO3UJ8NN4g2dfzsv3DlTS2p22/s=";
++    hash = "sha256-l6C9cJ0MfffzULuH9DIoNzGKqp7o4cwpbDrbC93yc/g=";
+   };
  
-   # internal import errors, missing dependencies
+   nativeBuildInputs = [ autoreconfHook pkg-config ];

@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: check validity of config file
-Date: Thu, 08 Feb 2024 21:48:21 +0000
-Message-ID: <287299.rc1483629676@nixpkgs.nixlore.dev>
-In-Reply-To: <287299.rc1483539530@nixpkgs.nixlore.dev>
-References: <287299@nixpkgs.nixlore.dev> <287299.rc1483539530@nixpkgs.nixlore.dev>
+Subject: Re: Gnome Window Maximize and Tile Broken
+Date: Thu, 08 Feb 2024 21:51:41 +0000
+Message-ID: <287206.c1934990492@nixpkgs.nixlore.dev>
+In-Reply-To: <287206@nixpkgs.nixlore.dev>
+References: <287206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287299#discussion_r1483629676
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287206#issuecomment-1934990492
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -24,12 +24,22 @@ let
-> [...]
-> +    cp ${confFileUnchecked} unbound.conf
-> +    # fake stateDir which is not accesible in the sandbox
-> +    mkdir -p $PWD/state
-> +    sed -i unbound.conf \
-> +      -e '/auto-trust-anchor-file/d' \
-> +      -e "s|${cfg.stateDir}|$PWD/state|"
-> +    ${cfg.package}/bin/unbound-checkconf unbound.conf
-> +    touch $out
-
-yes 🤦🏼
+I believe this is a setting and it might have been switched off by default. You can find it in `Settings -> Multitasking -> Active Screen Edges` and turn it on. Here's a screenshot:
+![Screenshot from 2024-02-08 19-32-09](https://github.com/NixOS/nixpkgs/assets/771193/9fd2d6e7-2c36-43b1-8be7-22767efa7576)

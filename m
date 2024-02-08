@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angband: add meta.platforms, use finalAttrs pattern
-Date: Wed, 07 Feb 2024 23:09:08 +0000
-Message-ID: <283592.merged.1707347348@nixpkgs.nixlore.dev>
-In-Reply-To: <283592@nixpkgs.nixlore.dev>
-References: <283592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: add desktop entry and logo
+Date: Thu, 08 Feb 2024 00:15:02 +0000
+Message-ID: <283945.closed.1707351302@nixpkgs.nixlore.dev>
+In-Reply-To: <283945@nixpkgs.nixlore.dev>
+References: <283945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283592
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283945
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e69c429b032528b8443f96b6296d7e2abd95486.
+Closed without merging.

@@ -1,68 +1,50 @@
-From: "Krzysztof Nazarewski" <gpg@kdn.im>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/netbird: update docs & release notes
-Date: Thu, 08 Feb 2024 12:25:42 +0000
-Message-ID: <287236.patch.5e9af4a3d09a@nixpkgs.nixlore.dev>
-In-Reply-To: <287236@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/appliance-repart-image: enhance reproducibility of VFAT ESP
+Date: Thu, 08 Feb 2024 12:32:52 +0000
+Message-ID: <287237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236/commits/5e9af4a3d09a6655386264aa1274acea1cfda758
-X-GitHub-Login: nazarewk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287237
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/redirects.json                   | 6 ++++++
- nixos/doc/manual/release-notes/rl-2505.section.md | 3 +++
- nixos/modules/services/networking/netbird.md      | 4 ++--
- 3 files changed, 11 insertions(+), 2 deletions(-)
+## Description of changes
+`systemd-repart` uses [`mcopy`](https://github.com/systemd/systemd/blob/e2382ef0053a8bf09d4cd43e30fc90e6d377986e/src/shared/mkfs-util.c#L104) to create VFAT filesystems, which preserves mtimes from the files that are copied into the image. It also creates parent directories in the local tree ad-hoc if they don't exist, causing undeterministic mtimes on these directories. This causes irreproducible VFAT partitions, but can be fixed by creating the files in a separate derivation, allowing Nix to normalise their timestamps. This PR applies this fix for both the NixOS test as well as the corresponding documentation bits.
 
-diff --git a/nixos/doc/manual/redirects.json b/nixos/doc/manual/redirects.json
-index 443cc445ad69..a103e8bd5cff 100644
---- a/nixos/doc/manual/redirects.json
-+++ b/nixos/doc/manual/redirects.json
-@@ -836,6 +836,12 @@
-   "module-services-netbird-multiple-connections": [
-     "index.html#module-services-netbird-multiple-connections"
-   ],
-+  "module-services-netbird-firewall": [
-+    "index.html#module-services-netbird-firewall"
-+  ],
-+  "module-services-netbird-customization": [
-+    "index.html#module-services-netbird-customization"
-+  ],
-   "module-services-mosquitto": [
-     "index.html#module-services-mosquitto"
-   ],
-diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-index d510c0773b6f..9a882717be57 100644
---- a/nixos/doc/manual/release-notes/rl-2505.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2505.section.md
-@@ -370,6 +370,9 @@
-   as before, you can use plugins like `python3Packages.jax-cuda12-plugin`.
- 
- 
-+- `services.netbird.tunnels` was renamed to [`services.netbird.clients`](#opt-services.netbird.clients),
-+  hardened (using dedicated less-privileged users) and significantly extended.
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- ## Other Notable Changes {#sec-release-25.05-notable-changes}
-diff --git a/nixos/modules/services/networking/netbird.md b/nixos/modules/services/networking/netbird.md
-index 435c2b16cc15..876c27cb0d22 100644
---- a/nixos/modules/services/networking/netbird.md
-+++ b/nixos/modules/services/networking/netbird.md
-@@ -17,10 +17,10 @@ Which is equivalent to:
- 
- ```nix
- {
--  services.netbird.clients.default = {
-+  services.netbird.clients.wt0 = {
-     port = 51820;
--    interface = "wt0";
-     name = "netbird";
-+    interface = "wt0";
-     hardened = false;
-   };
- }
+Related to #286969
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287237
+base-commit: c0b7a892fb042ede583bdaecbbdc804acb85eabe

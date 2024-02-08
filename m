@@ -1,43 +1,51 @@
-From: "head-gardener" <head-gardener@users.noreply.github.com>
+From: "Head Gardener" <trashbin2019np@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dmenu: add conf option
-Date: Thu, 08 Feb 2024 21:39:51 +0000
-Message-ID: <287317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dmenu: add conf option
+Date: Thu, 08 Feb 2024 21:39:52 +0000
+Message-ID: <287317.patch.90b209079a68@nixpkgs.nixlore.dev>
+In-Reply-To: <287317@nixpkgs.nixlore.dev>
+References: <287317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287317/commits/90b209079a68bdcbbc7f9b48728a32eec4549327
 X-GitHub-Login: head-gardener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Allow users to set their own config.h file, similarly to dwm.
-See [here](https://github.com/head-gardener/config/blob/a6667527d9e02eea8173b50b6ec343cbbd776084/overlays/dmenu/default.nix#L28) for a usage example.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Allows users to set their own config.h file, similarly to dwm.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/287317
-base-commit: 45ce960bf8332536fa02dd32afc23fb1f14f1aec
+ pkgs/applications/misc/dmenu/default.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+index b53fab409b04..7db91ec767cf 100644
+--- a/pkgs/applications/misc/dmenu/default.nix
++++ b/pkgs/applications/misc/dmenu/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? null }:
++{ lib, stdenv, fetchurl, libX11, libXinerama, libXft, zlib, patches ? null, conf ? null }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "dmenu";
+@@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
+ 
+   inherit patches;
+ 
+-  postPatch = ''
+-    sed -ri -e 's!\<(dmenu|dmenu_path|stest)\>!'"$out/bin"'/&!g' dmenu_run
+-    sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
+-  '';
++  postPatch =
++    let
++      # Allow users to set the config.def.h file containing the configuration
++      configFile =
++        if lib.isDerivation conf || builtins.isPath conf
++        then conf else lib.writeText "config.def.h" conf;
++    in
++    ''
++      sed -ri -e 's!\<(dmenu|dmenu_path|stest)\>!'"$out/bin"'/&!g' dmenu_run
++      sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
++    '' + lib.optionalString (conf != null) "cp ${configFile} config.def.h";
+ 
+   preConfigure = ''
+     sed -i "s@PREFIX = /usr/local@PREFIX = $out@g" config.mk

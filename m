@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 121.0.6167.139-1 -> 121.0.6167.160-1
-Date: Thu, 08 Feb 2024 20:17:54 +0000
-Message-ID: <287279.c1934869315@nixpkgs.nixlore.dev>
-In-Reply-To: <287279@nixpkgs.nixlore.dev>
-References: <287279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] discord-development: 0.0.11 -> 0.0.13
+Date: Thu, 08 Feb 2024 20:21:21 +0000
+Message-ID: <287297.merged.1707423681@nixpkgs.nixlore.dev>
+In-Reply-To: <287297@nixpkgs.nixlore.dev>
+References: <287297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287279#issuecomment-1934869315
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287297
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #287303
+Merged into release-23.11 as 770ac298239f9fef2cbe31dd8485d59468e71426.

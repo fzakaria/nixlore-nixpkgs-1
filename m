@@ -1,27 +1,47 @@
-From: "AxiteYT" <AxiteYT@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: OpenSearch-Dashboards
-Date: Thu, 08 Feb 2024 00:29:10 +0000
-Message-ID: <287096@nixpkgs.nixlore.dev>
+Subject: boot.initrd.systemd.enable = true; breaks lxd container
+Date: Thu, 08 Feb 2024 00:40:39 +0000
+Message-ID: <287097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287096
-X-GitHub-Login: AxiteYT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287097
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+### Describe the bug
+with the option set the container wont start properly
 
-Currently NixOS contains a package/service for [OpenSearch](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/search/opensearch.nix) however it is missing one for the Dashboards data visualization tool.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. incus launch images:nixos/unstable test-nixos -c security.nesting=true
+2. incus exec test-nixos bash (opens shell in container, below commands should be typed in the spawned shell)
+3. add boot.initrd.systemd.enable = true;  to /etc/nixos/configuration.nix
+4. nixos-rebuild switch
+5. reboot
 
-I'm not certain if this would be better suited as it's own Nix package, or if it would be better suited under a mkOption for the existing service/package.
+### Expected behavior
+container boots properly
+### Screenshots
 
-**Metadata**
+### Additional context
+/run/current-system missing, seems like activation didn't run properly
 
-* homepage URL: https://opensearch.org/docs/latest/dashboards/
-* source URL: https://github.com/opensearch-project/OpenSearch-Dashboards/
-* license: Apache-2.0 license
-* platforms: linux
+running /nix/var/nix/profiles/system/activate manually fixes the issue
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.15, NixOS, 24.05 (Uakari), 24.05pre580425.faf912b08657`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-24.05pre580425.faf912b08657"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
 
@@ -31,4 +51,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287096
+GitHub: https://github.com/NixOS/nixpkgs/issues/287097

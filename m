@@ -1,26 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
-Date: Thu, 08 Feb 2024 16:53:40 +0000
-Message-ID: <287270.rc1483298875@nixpkgs.nixlore.dev>
-In-Reply-To: <287270.rc1483287200@nixpkgs.nixlore.dev>
-References: <287270@nixpkgs.nixlore.dev> <287270.rc1483287200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.deebot-client: 5.1.0 -> 5.1.1
+Date: Thu, 08 Feb 2024 16:54:23 +0000
+Message-ID: <287272.c1934540844@nixpkgs.nixlore.dev>
+In-Reply-To: <287272@nixpkgs.nixlore.dev>
+References: <287272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#discussion_r1483298875
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287272#issuecomment-1934540844
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
-> @@ -14,7 +14,18 @@
->      ];
->  
->    networking.useDHCP = false;
-> -  networking.interfaces.eth0.useDHCP = true;
-> +
-> +  systemd.network = {
+Result of `nixpkgs-review pr 287272` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-No, we should not `useNetworkd`, which maps `networking.interfaces` options to `networkd`. We should instead use `systemd.networkd` options directly, because it is less surprising.
+  2 packages built:
 
-DNSSEC validation is [disabled by default](https://search.nixos.org/options?channel=unstable&show=services.resolved.dnssec&from=0&size=50&sort=relevance&type=packages&query=resolved) on resolved.
+- python311Packages.deebot-client
+- python311Packages.deebot-client.dist

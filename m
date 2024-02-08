@@ -1,17 +1,19 @@
-From: "baconpaul" <baconpaul@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surge-XT: 1.2.3 -> 1.3.1
-Date: Thu, 08 Feb 2024 12:46:01 +0000
-Message-ID: <286967.c1934047551@nixpkgs.nixlore.dev>
-In-Reply-To: <286967@nixpkgs.nixlore.dev>
-References: <286967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos: drop scripted initrd networking
+Date: Thu, 08 Feb 2024 12:46:13 +0000
+Message-ID: <287043.c1934048149@nixpkgs.nixlore.dev>
+In-Reply-To: <287043@nixpkgs.nixlore.dev>
+References: <287043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286967#issuecomment-1934047551
-X-GitHub-Login: baconpaul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287043#issuecomment-1934048149
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works in some hosts
+> > @polygon `boot.initrd.systemd.enable = true;` will enable the systemd-based initrd, which _does_ work with the `boot.initrd.network` options; in fact, initrd networking with systemd initrd has seemed significantly more reliable.
+> 
+> No, I need to use scripted networking because that machine needs to be in a specific VLAN which seems impossible without `postCommands`. But now that we seem to get a proper deprecation period, all is well that ends well and there is sufficient time to migrate this to `networkd`.
 
-we had dropped the lv2 for 130 for this reason and Linux users were sad so we put it back in our 131 even though it works imperfectly
+Have you tried what we suggested? Tagged VLAN support is built-in... Even VXLAN is possible with that.

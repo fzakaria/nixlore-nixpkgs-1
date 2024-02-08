@@ -1,53 +1,42 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] virtualbox: use fewer vendored libraries
-Date: Thu, 08 Feb 2024 19:09:01 +0000
-Message-ID: <287295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] virtualbox: use less vendored libraries
+Date: Thu, 08 Feb 2024 19:09:02 +0000
+Message-ID: <287295.patch.c0674aafc784@nixpkgs.nixlore.dev>
+In-Reply-To: <287295@nixpkgs.nixlore.dev>
+References: <287295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287295/commits/c0674aafc7841fb33157f1f9c37e9ca0b6050ee4
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR prevents VirtualBox from building against its own source of `liblzma` and `libtpms` by providing `xz` and `libtpms` as inputs. This cuts down build times and also allows central patching of these libraries.
-
-See the initial configure output to see that VBox actually uses the provided libraries instead of its own.
-
-While I was here, I also added an option to provide extra configure flags. This will [come in handy](https://github.com/cyberus-technology/virtualbox-kvm) later...
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287295
-base-commit: e09e20ad790550a97c003ed3866235a712584ee7
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 9ccda28cfa73..20fbb3eb4d09 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -1,8 +1,8 @@
+ { config, stdenv, fetchurl, lib, acpica-tools, dev86, pam, libxslt, libxml2, wrapQtAppsHook
+ , libX11, xorgproto, libXext, libXcursor, libXmu, libIDL, SDL2, libcap, libGL, libGLU
+-, libpng, glib, lvm2, libXrandr, libXinerama, libopus, qtbase, qtx11extras
++, libpng, glib, lvm2, libXrandr, libXinerama, libopus, libtpms, qtbase, qtx11extras
+ , qttools, qtsvg, qtwayland, pkg-config, which, docbook_xsl, docbook_xml_dtd_43
+-, alsa-lib, curl, libvpx, nettools, dbus, substituteAll, gsoap, zlib
++, alsa-lib, curl, libvpx, nettools, dbus, substituteAll, gsoap, zlib, xz
+ , yasm, glslang
+ , linuxPackages
+ # If open-watcom-bin is not passed, VirtualBox will fall back to use
+@@ -46,7 +46,7 @@ in stdenv.mkDerivation {
+   buildInputs = [
+     acpica-tools dev86 libxslt libxml2 xorgproto libX11 libXext libXcursor libIDL
+     libcap glib lvm2 alsa-lib curl libvpx pam makeself perl
+-    libXmu libXrandr libpng libopus python3 ]
++    libXmu libXrandr libpng libopus libtpms python3 xz ]
+     ++ optional javaBindings jdk
+     ++ optional pythonBindings python3 # Python is needed even when not building bindings
+     ++ optional pulseSupport libpulseaudio

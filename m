@@ -1,40 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python311Packages.mdformat-gfm: propagate dependencies
-Date: Thu, 08 Feb 2024 01:13:09 +0000
-Message-ID: <287103.patch.fb5f409d2dc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python311Packages.mdformat-mkdocs: propagate dependencies
+Date: Thu, 08 Feb 2024 01:13:10 +0000
+Message-ID: <287103.patch.699f0073d340@nixpkgs.nixlore.dev>
 In-Reply-To: <287103@nixpkgs.nixlore.dev>
 References: <287103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/fb5f409d2dc78dc3bf9de5fb3cb5778058551255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/699f0073d340ecfcb356851f387dab74351a2f56
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mdformat-gfm/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/mdformat-mkdocs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-gfm/default.nix b/pkgs/development/python-modules/mdformat-gfm/default.nix
-index 90cb3b357841..15a79eb0f4ca 100644
---- a/pkgs/development/python-modules/mdformat-gfm/default.nix
-+++ b/pkgs/development/python-modules/mdformat-gfm/default.nix
-@@ -29,14 +29,11 @@ buildPythonPackage rec {
-     poetry-core
+diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+index b35a1eb348b5..52ad5f97b20e 100644
+--- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
++++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     flit-core
    ];
  
 -  buildInputs = [
--    mdformat
--    markdown-it-py
--    mdit-py-plugins
--  ];
--
-   propagatedBuildInputs = [
-+    markdown-it-py
-+    mdformat
-     mdformat-tables
-+    mdit-py-plugins
-     linkify-it-py
++  propagatedBuildInputs = [
+     mdformat
+     mdformat-gfm
+     mdit-py-plugins
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
    ];
  
+   meta = with lib; {
+-    description = "mdformat plugin for MkDocs";
++    description = "Mdformat plugin for MkDocs";
+     homepage = "https://github.com/KyleKing/mdformat-mkdocs";
+     changelog = "https://github.com/KyleKing/mdformat-mkdocs/releases/tag/v${version}";
+     license = licenses.mit;

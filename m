@@ -1,27 +1,27 @@
 From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Thu, 08 Feb 2024 03:27:27 +0000
-Message-ID: <279789.rc1482368961@nixpkgs.nixlore.dev>
-In-Reply-To: <279789.rc1482004953@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev> <279789.rc1482004953@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 03:36:40 +0000
+Message-ID: <279789.rc1482374364@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.rc1481993356@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.rc1481993356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1482368961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1482374364
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh b/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
-> @@ -0,0 +1,94 @@
+> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
+> @@ -0,0 +1,165 @@
 > [...]
-> +  fi
+> +        };
+> +    };
 > +
-> +  repo="${repo:-"$PWD"}"
-> +
-> +  if [[ -d "$1" ]]; then
-> +    repo="$1"
-> +    shift
-> +  fi
+> +    hardware.display.edid.linuxhw = lib.mkOption {
+> +      type = with lib.types; attrsOf (listOf str);
+> +      default = { };
+> +      description = lib.mdDoc ''
+> +        Exposes EDID files from https://github.com/linuxhw/EDID
 
-counting arguments definitely does not make sense in here as the search can have arbitrary number of arguments depending on the specific device. I actually expected `PG278Q` to be enough for mine, but it turns out there are over 10 flavors right now (used to be ~4 when I originally written the script)
+I'm pretty sure the link contains enough background information, but I can add some practical information to the docs.

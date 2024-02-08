@@ -1,24 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
-Date: Thu, 08 Feb 2024 17:17:18 +0000
-Message-ID: <287270.rc1483329865@nixpkgs.nixlore.dev>
-In-Reply-To: <287270.rc1483287200@nixpkgs.nixlore.dev>
-References: <287270@nixpkgs.nixlore.dev> <287270.rc1483287200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-websecurityscanner: 1.14.0 -> 1.14.1
+Date: Thu, 08 Feb 2024 17:17:42 +0000
+Message-ID: <287233.c1934584909@nixpkgs.nixlore.dev>
+In-Reply-To: <287233@nixpkgs.nixlore.dev>
+References: <287233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#discussion_r1483329865
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287233#issuecomment-1934584909
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
-> @@ -14,7 +14,18 @@
->      ];
->  
->    networking.useDHCP = false;
-> -  networking.interfaces.eth0.useDHCP = true;
-> +
-> +  systemd.network = {
+Result of `nixpkgs-review pr 287233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For reference 4f461f7b7788d9aafc6021f1384423dabe605ad0
+  2 packages built:
+
+- python311Packages.google-cloud-websecurityscanner
+- python311Packages.google-cloud-websecurityscanner.dist

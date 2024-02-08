@@ -1,17 +1,22 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw32 support qtbase
-Date: Thu, 08 Feb 2024 03:21:03 +0000
-Message-ID: <287077.c1933302076@nixpkgs.nixlore.dev>
-In-Reply-To: <287077@nixpkgs.nixlore.dev>
-References: <287077@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.package-version: Not broken
+Date: Thu, 08 Feb 2024 03:30:56 +0000
+Message-ID: <287119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287077#issuecomment-1933302076
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287119
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~@ofborg build pkgsCross.mingw32.qt6.qtbase~~
+This PR is for merging into the `haskell-updates` branch (PR #279413). cc @sternenseemann.
 
-edit: need to rerun this once the commit it depends on reaches master
+Tested with:
+```
+nix build .#haskell.packages.ghc9{4,6,8}.package-version
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287119
+base-commit: 1e13dfffc62853d8f038b97ffe6383b0aad02836

@@ -1,19 +1,15 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mautrix-discord: init
-Date: Thu, 08 Feb 2024 07:39:41 +0000
-Message-ID: <284421.r1869446835@nixpkgs.nixlore.dev>
-In-Reply-To: <284421@nixpkgs.nixlore.dev>
-References: <284421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imath: 3.1.9 -> 3.1.10
+Date: Thu, 08 Feb 2024 07:45:34 +0000
+Message-ID: <284245.merged.1707378334@nixpkgs.nixlore.dev>
+In-Reply-To: <284245@nixpkgs.nixlore.dev>
+References: <284245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284421#pullrequestreview-1869446835
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284245
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me, thanks!
-
-Reviewed-by: fsnkty <fsnkty@users.noreply.github.com>
+Merged into staging as a3b9416bea21b0d9f02d0581b6709ab19c8a8bba.

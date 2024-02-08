@@ -1,27 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elmPackages.elm-i18next-gen: init at 1.1.0
-Date: Wed, 07 Feb 2024 18:22:50 +0000
-Message-ID: <267454.rc1481908291@nixpkgs.nixlore.dev>
-In-Reply-To: <267454.rc1446621997@nixpkgs.nixlore.dev>
-References: <267454@nixpkgs.nixlore.dev> <267454.rc1446621997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netproxrc: init at 1.1.0
+Date: Thu, 08 Feb 2024 05:54:36 +0000
+Message-ID: <267413.c1933408353@nixpkgs.nixlore.dev>
+In-Reply-To: <267413@nixpkgs.nixlore.dev>
+References: <267413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267454#discussion_r1481908291
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267413#issuecomment-1933408353
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/elm/packages/elm-i18next-gen.nix b/pkgs/development/compilers/elm/packages/elm-i18next-gen.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +
-> +buildNpmPackage rec {
-> +  pname = "elm-i18next-gen";
-> +  version = "1.1.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "yonigibbs";
-> +    repo = pname;
-
-Thanks!
+/cc @SuperSandro2000 since you seem to have touched some other HTTP proxy code, not sure how to get this PR moving...

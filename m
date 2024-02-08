@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos-generate-config: generate networkd profiles; networking: disable useDHCP by default
-Date: Thu, 08 Feb 2024 01:22:18 +0000
-Message-ID: <287105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-generate-config: replace useDHCP with networkd profiles
+Date: Thu, 08 Feb 2024 01:22:19 +0000
+Message-ID: <287105.patch.6c0ddb0bd2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <287105@nixpkgs.nixlore.dev>
+References: <287105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287105/commits/6c0ddb0bd2dc5f90160b0ad97011c26a09fc37d8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,63 +22,86 @@ accept Router Advertisements on Ethernet and WLAN interfaces.
 Networkd processes profiles alphanumerically and one interface can only
 ever be matched to a single profile. Creating more specific profiles with
 lower numbering will therefore supersede these profiles.
-
-#### Is this controversial?
-Hopefully not. We ship with `systemd-networkd` on every system anyway, and it receives far better maintenance than our very own `networking` module stack.
-
-#### Is this finished?
-Highly unlikely.
-
-- What is the consensus about the default network configuration?
-  - Did I replicate that correctly?
-  - How many comments should it contain?
-  - What documentation can we reference?
-- Disabling `useDHCP` can't possible be this simple.
-  - How do we get network on the ISOs?
-  - Which tests implicitely rely on `useDHCP`?
-  - This is most probably a breaking change and needs a broader announcement
-
-#### Is this tested?
-Nope, not yet.
-
-- Running the installer tests right now
-
-#### Open questions
-- Can the nixos-generate-config changes be landed without the `useDHCP` changes?
-  - in which case we'd probably have to ship with `networking.useDHCP = false;` for some time
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../installer/tools/nixos-generate-config.pl  | 52 +++++++++++++------
+ 1 file changed, 35 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287105
-base-commit: 1dd2e80175799da69a7d791382e77c2c74dba7b6
+diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+index cf4173638b1a..29f3c8d806e7 100644
+--- a/nixos/modules/installer/tools/nixos-generate-config.pl
++++ b/nixos/modules/installer/tools/nixos-generate-config.pl
+@@ -589,7 +589,7 @@ if (!$noFilesystems) {
+     $fsAndSwap .= "swapDevices =" . multiLineList("    ", @swapDevices) . ";\n";
+ }
+ 
+-my $networkingDhcpConfig = generateNetworkingDhcpConfig();
++my $networkingDhcpConfig = generateNetworkingConfig();
+ 
+ my $hwConfig = <<EOF;
+ # Do not modify this file!  It was generated by ‘nixos-generate-config’
+@@ -609,23 +609,41 @@ $networkingDhcpConfig
+ ${\join "", (map { "  $_\n" } (uniq @attrs))}}
+ EOF
+ 
+-sub generateNetworkingDhcpConfig {
+-    # FIXME disable networking.useDHCP by default when switching to networkd.
++# Interface configurations based on
++# - https://github.com/systemd/systemd/blob/main/network/89-ethernet.network.example
++# - https://github.com/systemd/systemd/blob/main/network/80-wifi-station.network.example
++sub generateNetworkingConfig {
+     my $config = <<EOF;
+-  # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
+-  # (the default) this is the recommended approach. When using systemd-networkd it's
+-  # still possible to use this option, but it's recommended to use it in conjunction
+-  # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
+-  networking.useDHCP = lib.mkDefault true;
++  # Use systemd-networkd to enable dynamic network configuration using
++  # DHCP, DHCPv6 and Router Advertisements on every physical ethernet and
++  # wireless client interface.
++  systemd.network = {
++    enable = true;
++    networks = {
++      # Use lower indices for additional profiles, since networkd
++      # only ever applies the first matching configuration profile
++      # to an interface.
++      "99-autoconfig-ether" = {
++        matchConfig = {
++          Kind = "!*";
++          Type = "ether";
++        };
++        networkConfig = {
++          DHCP = "yes";
++        };
++      };
++      "99-autoconfig-wlan" = {
++        matchConfig = {
++          Type = "wlan";
++          WLANInterfaceType = "station";
++        };
++        networkConfig = {
++          DHCP = "yes";
++        };
++      };
++    };
++  };
+ EOF
+-
+-    foreach my $path (glob "/sys/class/net/*") {
+-        my $dev = basename($path);
+-        if ($dev ne "lo") {
+-            $config .= "  # networking.interfaces.$dev.useDHCP = lib.mkDefault true;\n";
+-        }
+-    }
+-
+     return $config;
+ }
+ 
+@@ -692,7 +710,7 @@ EOF
+ EOF
+         }
+ 
+-        my $networkingDhcpConfig = generateNetworkingDhcpConfig();
++        my $networkingConfig = generateNetworkingConfig();
+ 
+         my $xserverConfig = generateXserverConfig();
+ 

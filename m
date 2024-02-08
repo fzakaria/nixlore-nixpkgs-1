@@ -1,20 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/github-runners: remove single runner module, rework default name, add `noDefaultLabels`
-Date: Thu, 08 Feb 2024 15:18:08 +0000
-Message-ID: <284814.c1934344274@nixpkgs.nixlore.dev>
-In-Reply-To: <284814@nixpkgs.nixlore.dev>
-References: <284814@nixpkgs.nixlore.dev>
+Subject: Re: mathematica: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
+Date: Thu, 08 Feb 2024 17:10:50 +0000
+Message-ID: <284736.c1934570874@nixpkgs.nixlore.dev>
+In-Reply-To: <284736@nixpkgs.nixlore.dev>
+References: <284736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284814#issuecomment-1934344274
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284736#issuecomment-1934570874
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unfortunate for me... but this PR breaks my workflow :disappointed:
+Sorry. That was my fault.
 
-the `systemd` hardening in this module just doesn't work for my usage and there isn't an easy way to undo it with this PR
-currently [this](https://github.com/aanderse/nix/blob/main/nixos/modules/github-runner/default.nix) is what i'm doing... though what i would really love is a way to simply strip out the `systemd` hardening in this module and then i wouldn't need to resort to the hacks i use in the link provided
+I looked at [the nixpkgs pr tracker](https://nixpk.gs/pr-tracker.html?pr=285982) and saw that your fix was already live on unstable, so I just collected garbage and ran `nixos-rebuild switch --upgrade` and thought that this would update the package to the fixed version. It seems that I was wrong. I looked at the launch script of mathematica and found there were no "dbus" mentioned.
 
-@veehaitch given the direction this PR is taking the module is there anything you can recommend for me? :bowing_man:
+I then ran `NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:herberteuler/nixpkgs/446a6771a60a44d39fb832ea206ad1b2fef1757d#mathematica`, it built the fixed version and I got it run successfully without any tweaking.
+
+How exactly can I rebuild mathematica from unstable, though?

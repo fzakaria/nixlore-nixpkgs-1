@@ -1,38 +1,33 @@
-From: "Vincent Haupert" <vincent@yaxi.tech>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.312.0 -> 2.313.0
-Date: Thu, 08 Feb 2024 08:03:46 +0000
-Message-ID: <287190.patch.5cdef1dbc771@nixpkgs.nixlore.dev>
-In-Reply-To: <287190@nixpkgs.nixlore.dev>
-References: <287190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: refresh
+Date: Thu, 08 Feb 2024 08:05:19 +0000
+Message-ID: <287169.rc1482558232@nixpkgs.nixlore.dev>
+In-Reply-To: <287169.rc1482522995@nixpkgs.nixlore.dev>
+References: <287169@nixpkgs.nixlore.dev> <287169.rc1482522995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287190/commits/5cdef1dbc7716b94fc1a453d7b52cef3d666554a
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482558232
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -11,23 +11,20 @@ pure and explicit at build-time, at the cost of introducing an extra indirection
+> [...]
+> -It is important to import Qt modules directly, that is: `qtbase`, `qtdeclarative`, etc. *Do not* import Qt package sets such as `qt5` because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
+> -
+> -Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
+> +Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+> -`pkgs.callPackage` does not provide injections for `qtbase` or the like.
+> -Instead you want to either use `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
+> +If your package can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (`qtbase`, `qtdeclarative` etc.), and then instantiate the package with `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 04dde366d8ad..69b018eaea3c 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -23,13 +23,13 @@ assert builtins.all (x: builtins.elem x [ "node20" ]) nodeRuntimes;
- 
- buildDotnetModule rec {
-   pname = "github-runner";
--  version = "2.312.0";
-+  version = "2.313.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     rev = "v${version}";
--    hash = "sha256-gSxo73o/5B6RsR5fNQ8pCv/adXrZdVPwFK4Sjwa3ZIQ=";
-+    hash = "sha256-0CclkbJ8AfffdfVNXacnpgFOS+ONk6eP1LTyFa12xU4=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+> Are there really that many? 
+
+It seems that not many of them already support qt5 and qt6 in nixpkgs, but there may be many that "should support" but don't.
+
+> And do we really need to shove them all into by-name?
+
+Maybe ask @infinisil. The RFC and the guide don't say that it must be placed in by-name, but perhaps we should still try to minimize this.

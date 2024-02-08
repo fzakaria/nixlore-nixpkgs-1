@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/qt: refresh
-Date: Thu, 08 Feb 2024 08:14:04 +0000
-Message-ID: <287169.rc1482572018@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 08:16:29 +0000
+Message-ID: <287169.rc1482574647@nixpkgs.nixlore.dev>
 In-Reply-To: <287169.rc1482570553@nixpkgs.nixlore.dev>
 References: <287169@nixpkgs.nixlore.dev> <287169.rc1482570553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482572018
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482574647
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
 > +Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
 
-qtbase should generally not need to be added manually, as it's a dependency anyway. qtwayland should probably be added back.
+Maybe we can write the qtwayland reminder in the documentation first and remove it when the Qt6 problem is properly solved?

@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] atuin 17.1.0 -> 17.2.1
-Date: Wed, 07 Feb 2024 18:10:16 +0000
-Message-ID: <278496.c1932606792@nixpkgs.nixlore.dev>
-In-Reply-To: <278496@nixpkgs.nixlore.dev>
-References: <278496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-critic: init at 0.11.0
+Date: Thu, 08 Feb 2024 14:33:53 +0000
+Message-ID: <278450.c1934249411@nixpkgs.nixlore.dev>
+In-Reply-To: <278450@nixpkgs.nixlore.dev>
+References: <278450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278496#issuecomment-1932606792
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278450#issuecomment-1934249411
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0x4A6F IMO https://github.com/NixOS/nixpkgs/pull/273427 and this PR should be backported to release-23.11, what do you think?
+@kirillrdy could you merge this?

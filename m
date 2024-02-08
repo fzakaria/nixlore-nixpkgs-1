@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Babeltrace updates and Python modules
-Date: Wed, 07 Feb 2024 23:08:27 +0000
-Message-ID: <285681.c1933083358@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 00:09:56 +0000
+Message-ID: <285681.c1933147292@nixpkgs.nixlore.dev>
 In-Reply-To: <285681@nixpkgs.nixlore.dev>
 References: <285681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-1933083358
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285681#issuecomment-1933147292
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't use pkgs/by-name and create something like pkgs.babeltraceVersions instead, alias the versions into all-packages.nix
-
-I have attempted to do this, but it doesn't seem to be passing?
+Ahh yeah sorry, I forgot to mention that the CI check has a false positive! It will be fixed once https://github.com/NixOS/nixpkgs/pull/285089 is used in CI, but for now you can just ignore the failing CI. It looks fine as is!

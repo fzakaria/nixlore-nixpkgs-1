@@ -1,17 +1,15 @@
-From: "centromere" <centromere@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.coinmetrics-api-client: 2024.1.17.17 -> 2024.2.6.16
-Date: Thu, 08 Feb 2024 00:44:24 +0000
-Message-ID: <286144.r1869078650@nixpkgs.nixlore.dev>
-In-Reply-To: <286144@nixpkgs.nixlore.dev>
-References: <286144@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: code-server
+Date: Thu, 08 Feb 2024 01:20:50 +0000
+Message-ID: <286166.c1933216130@nixpkgs.nixlore.dev>
+In-Reply-To: <286166@nixpkgs.nixlore.dev>
+References: <286166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286144#pullrequestreview-1869078650
-X-GitHub-Login: centromere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286166#issuecomment-1933216130
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: centromere <centromere@users.noreply.github.com>
+Looks a bit like the build command was oomed. Can you take a look at the memory usage during the build?

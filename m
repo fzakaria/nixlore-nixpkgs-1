@@ -1,36 +1,43 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_37/40]_ocamlPackages.dune=5F3:_3.13.0_=E2=86=92_3.13.1?=
-Date: Thu, 08 Feb 2024 16:08:39 +0000
-Message-ID: <287267.patch.d968314b572b@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/40] python311Packages.pyunifiprotect: 4.23.2 -> 4.23.3
+Date: Thu, 08 Feb 2024 16:08:40 +0000
+Message-ID: <287267.patch.3bcd85ddb8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/d968314b572bf48aaf5f423fa5c35a2b4f85eaf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/3bcd85ddb8d6b0039dae570e9b62db5a85c293a4
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/briis/pyunifiprotect/compare/refs/tags/v4.23.2...v4.23.3
+
+Changelog: https://github.com/AngellusMortis/pyunifiprotect/releases/tag/v4.23.3
 ---
- pkgs/development/tools/ocaml/dune/3.nix | 4 ++--
+ pkgs/development/python-modules/pyunifiprotect/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index 1d6ed89d7697..5f4816c79896 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -6,11 +6,11 @@ else
+diff --git a/pkgs/development/python-modules/pyunifiprotect/default.nix b/pkgs/development/python-modules/pyunifiprotect/default.nix
+index d25f8fa2775a..cc846a024d8e 100644
+--- a/pkgs/development/python-modules/pyunifiprotect/default.nix
++++ b/pkgs/development/python-modules/pyunifiprotect/default.nix
+@@ -32,7 +32,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "3.13.0";
-+  version = "3.13.1";
+ buildPythonPackage rec {
+   pname = "pyunifiprotect";
+-  version = "4.23.2";
++  version = "4.23.3";
+   pyproject = true;
  
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    hash = "sha256-8YASV+AchGvXEBfsXUsrdf0xsgoNWXm5M7N8yEU2eN4=";
-+    hash = "sha256-L+CvG0z5hknHVVtVXZ9PgdXe2HcYqJ30mI4hSlbIqRY=";
+   disabled = pythonOlder "3.9";
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "briis";
+     repo = "pyunifiprotect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-X4LRi2hNpKgnmk3GeoI+ziboBKIosSZye5lPWaBPL1s=";
++    hash = "sha256-QWIiBuKDhSNYVyEm45QV4a2UxADDrBdiCBeJI+a6v7c=";
    };
  
-   nativeBuildInputs = [ ocaml findlib ];
+   env.SETUPTOOLS_SCM_PRETEND_VERSION = version;

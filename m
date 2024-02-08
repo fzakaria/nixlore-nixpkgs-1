@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upbound: 0.24.0 -> 0.24.1
-Date: Thu, 08 Feb 2024 07:48:36 +0000
-Message-ID: <287188.patch.da37f192e510@nixpkgs.nixlore.dev>
-In-Reply-To: <287188@nixpkgs.nixlore.dev>
-References: <287188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: refresh
+Date: Thu, 08 Feb 2024 07:52:50 +0000
+Message-ID: <287169.rc1482546638@nixpkgs.nixlore.dev>
+In-Reply-To: <287169.rc1482522995@nixpkgs.nixlore.dev>
+References: <287169@nixpkgs.nixlore.dev> <287169.rc1482522995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287188/commits/da37f192e510a88d735af38088d25aaa0fffca7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1482546638
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/upbound/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -11,23 +11,20 @@ pure and explicit at build-time, at the cost of introducing an extra indirection
+> [...]
+> -It is important to import Qt modules directly, that is: `qtbase`, `qtdeclarative`, etc. *Do not* import Qt package sets such as `qt5` because the Qt versions of dependencies may not be coherent, causing build and runtime failures.
+> -
+> -Additionally all Qt packages must include `wrapQtAppsHook` in `nativeBuildInputs`, or you must explicitly set `dontWrapQtApps`.
+> +Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+> -`pkgs.callPackage` does not provide injections for `qtbase` or the like.
+> -Instead you want to either use `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
+> +If your package can be built with multiple Qt versions, you may want to take Qt modules as separate arguments (`qtbase`, `qtdeclarative` etc.), and then instantiate the package with `pkgs.libsForQt5.callPackage`, or `pkgs.qt6Packages.callPackage`, depending on the Qt version you want to use.
 
-diff --git a/pkgs/development/tools/upbound/default.nix b/pkgs/development/tools/upbound/default.nix
-index cfb667d55842..c1ac7b1a19b0 100644
---- a/pkgs/development/tools/upbound/default.nix
-+++ b/pkgs/development/tools/upbound/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "upbound";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = "up";
-     rev = "v${version}";
--    sha256 = "sha256-AtaO4O9UbA44OnZl5ARQkyPHoBYnuwdFd91DEZPN+Co=";
-+    sha256 = "sha256-1WSkNL1XpgnkWeL4tDiOxoKX6N5LYepD3DU0109pWC4=";
-   };
- 
-   vendorHash = "sha256-jHVwI5fQbS/FhRptRXtNezG1djaZKHJgpPJfuEH/zO0=";
+> In the old structure, at least for now.
+
+As far as I'm concerned, we shouldn't depend on the old structure from now on. If it belongs to a package set or scope or has special dependencies, there may be exceptions, but there are too many applications that support both qt5 and qt6. For packages already in Nixpkgs, we should also make treewide changes after the automatic migration is completed, so that they can be migrated to the by-name directory structure.

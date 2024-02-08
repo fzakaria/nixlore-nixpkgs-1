@@ -1,17 +1,17 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtree: 1.10.7 -> 1.10.8
-Date: Thu, 08 Feb 2024 03:48:29 +0000
-Message-ID: <287033.r1869223938@nixpkgs.nixlore.dev>
-In-Reply-To: <287033@nixpkgs.nixlore.dev>
-References: <287033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httplib: 0.15.2 -> 0.15.3
+Date: Thu, 08 Feb 2024 04:53:23 +0000
+Message-ID: <286853.r1869267313@nixpkgs.nixlore.dev>
+In-Reply-To: <286853@nixpkgs.nixlore.dev>
+References: <286853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287033#pullrequestreview-1869223938
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286853#pullrequestreview-1869267313
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+Reviewed-by: aidalgol <aidalgol@users.noreply.github.com>

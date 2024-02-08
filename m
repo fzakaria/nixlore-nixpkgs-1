@@ -1,26 +1,17 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Thu, 08 Feb 2024 22:35:08 +0000
-Message-ID: <286284.rc1483667540@nixpkgs.nixlore.dev>
-In-Reply-To: <286284.patch.fb5603461839@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev> <286284.patch.fb5603461839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Thu, 08 Feb 2024 22:40:54 +0000
+Message-ID: <286176.r1871388486@nixpkgs.nixlore.dev>
+In-Reply-To: <286176@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#discussion_r1483667540
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#pullrequestreview-1871388486
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-> @@ -0,0 +1,32 @@
-> +{ stdenv, fetchurl, unzip, lib }:
-> +
-> +let
-> +  inherit (lib) getAttr;
-> +in
+Approved.
 
-```suggestion
-```
-
-nitpick: having this here does not help readability in my opinion
+Reviewed-by: ElvishJerricco <ElvishJerricco@users.noreply.github.com>

@@ -1,43 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] crystal: 1.9 -> 1.11
-Date: Thu, 08 Feb 2024 20:40:38 +0000
-Message-ID: <286273.c1934900252@nixpkgs.nixlore.dev>
-In-Reply-To: <286273@nixpkgs.nixlore.dev>
-References: <286273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odin: fix not including base library
+Date: Thu, 08 Feb 2024 20:43:16 +0000
+Message-ID: <286444.r1871224032@nixpkgs.nixlore.dev>
+In-Reply-To: <286444@nixpkgs.nixlore.dev>
+References: <286444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286273#issuecomment-1934900252
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286444#pullrequestreview-1871224032
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 286273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages failed to build:
-
-- ameba
-- collision
-- crystalline
-- rtfm
-
-  18 packages built:
-
-- amqpcat
-- blahaj
-- crystal
-- crystal.bin
-- crystal.lib
-- crystal2nix
-- gi-crystal
-- icr
-- invidious
-- kakoune-cr
-- lucky-cli
-- mint
-- oq
-- scry
-- shards (shards_0_17)
-- thicket
-- tijolo
-- tmuxPlugins.fingers
+Reviewed-by: IogaMaster <IogaMaster@users.noreply.github.com>

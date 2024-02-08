@@ -1,15 +1,17 @@
-From: "romanzdk" <romanzdk@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is linting a build error in writers.writePython3?
-Date: Thu, 08 Feb 2024 15:14:35 +0000
-Message-ID: <269811.c1934331004@nixpkgs.nixlore.dev>
-In-Reply-To: <269811@nixpkgs.nixlore.dev>
-References: <269811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildMozillaMach: addon signing and sideloading fixes
+Date: Thu, 08 Feb 2024 21:18:01 +0000
+Message-ID: <269817.c1934947926@nixpkgs.nixlore.dev>
+In-Reply-To: <269817@nixpkgs.nixlore.dev>
+References: <269817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/269811#issuecomment-1934331004
-X-GitHub-Login: romanzdk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269817#issuecomment-1934947926
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium Is it possible to somehow ignore _all_ of the flakes?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3402

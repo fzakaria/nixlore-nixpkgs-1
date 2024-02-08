@@ -1,51 +1,47 @@
 From: "tri-ler" <tylerh689@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] octoprint.python.pkgs.resource-monitor: init at 0.3.15
-Date: Thu, 08 Feb 2024 00:40:47 +0000
-Message-ID: <287098.patch.120cd01949a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] octoprint.python.pkgs.timelapsepurger: init at 0.1.4
+Date: Thu, 08 Feb 2024 00:40:48 +0000
+Message-ID: <287098.patch.2290cc60f351@nixpkgs.nixlore.dev>
 In-Reply-To: <287098@nixpkgs.nixlore.dev>
 References: <287098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287098/commits/120cd01949a7e36527351691ac5b798c6181ab55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287098/commits/2290cc60f351767a882f9e41f93881a89bd397ac
 X-GitHub-Login: tri-ler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/plugins.nix | 22 ++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/applications/misc/octoprint/plugins.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/applications/misc/octoprint/plugins.nix b/pkgs/applications/misc/octoprint/plugins.nix
-index c62da2cd6c6f..62a8d1b825c3 100644
+index 62a8d1b825c3..6a79d99030a5 100644
 --- a/pkgs/applications/misc/octoprint/plugins.nix
 +++ b/pkgs/applications/misc/octoprint/plugins.nix
-@@ -411,6 +411,28 @@ in
+@@ -511,6 +511,24 @@ in
      };
    };
  
-+  resource-monitor = buildPlugin rec {
-+    pname = "resource-monitor";
-+    version = "0.3.15";
++  timelapsepurger = buildPlugin rec {
++    pname = "timelapsepurger";
++    version = "0.1.4";
 +
 +    src = fetchFromGitHub {
-+      owner = "Renaud11232";
-+      repo = "OctoPrint-Resource-Monitor";
++      owner = "jneilliii";
++      repo = "OctoPrint-TimelapsePurger";
 +      rev = version;
-+      sha256 = "sha256-7/xYcWiGTF089JshybYTF6cViFAkR59939FCZ4gPh7w=";
++      sha256 = "sha256-XS4m4KByScGTPfVE4kuRLw829gNE2CdM0RyhRqGGxyw=";
 +    };
 +
-+    propagatedBuildInputs = with super; [
-+      psutil
-+    ];
-+
 +    meta = with lib; {
-+      description = "A plugin to view the current CPU and RAM usage on your system";
-+      homepage = "https://github.com/Renaud11232/OctoPrint-Resource-Monitor";
-+      license = licenses.mit;
++      description = "Automatically deletes timelapses that are older than configured timeframe.";
++      homepage = "https://github.com/jneilliii/OctoPrint-TimelapsePurger";
++      license = licenses.agpl3;
 +    };
 +  };
 +
-   simpleemergencystop = buildPlugin rec {
-     pname = "simpleemergencystop";
-     version = "1.0.5";
+   titlestatus = buildPlugin rec {
+     pname = "titlestatus";
+     version = "0.0.5";

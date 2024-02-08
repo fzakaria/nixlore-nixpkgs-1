@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] magma: general fixups
-Date: Thu, 08 Feb 2024 19:59:52 +0000
-Message-ID: <283777.c1934844820@nixpkgs.nixlore.dev>
-In-Reply-To: <283777@nixpkgs.nixlore.dev>
-References: <283777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] binutils: 2.40 -> 2.41
+Date: Thu, 08 Feb 2024 22:54:21 +0000
+Message-ID: <283732.c1935060792@nixpkgs.nixlore.dev>
+In-Reply-To: <283732@nixpkgs.nixlore.dev>
+References: <283732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283777#issuecomment-1934844820
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732#issuecomment-1935060792
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to get this merged -- @SomeoneSerge would you take another look?
+Built my system from this branch successfully, booted into it and checked that `firefox` runs sucessfully. Ready for review.

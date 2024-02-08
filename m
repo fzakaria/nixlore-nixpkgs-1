@@ -1,32 +1,23 @@
-From: "Aleksey Zhukov" <353748+alezkv@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/misc/sheldon/default.nix
-Date: Thu, 08 Feb 2024 13:21:44 +0000
-Message-ID: <287249.patch.84b1a1eb05ce@nixpkgs.nixlore.dev>
-In-Reply-To: <287249@nixpkgs.nixlore.dev>
-References: <287249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dae: 0.4.0 -> 0.6.0rc2
+Date: Thu, 08 Feb 2024 13:24:37 +0000
+Message-ID: <287239.c1934119972@nixpkgs.nixlore.dev>
+In-Reply-To: <287239@nixpkgs.nixlore.dev>
+References: <287239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249/commits/84b1a1eb05ce4a1867746f21b2fa2e8cb224b474
-X-GitHub-Login: alezkv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287239#issuecomment-1934119972
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nikolay Korotkiy <sikmir@disroot.org>
----
- pkgs/tools/misc/sheldon/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > Does this version function properly on your device?
+>
+> Yes, I had deployed `0.5.1` on one of my proxmox vm for more than a week, without any issues.
+>
+> > it fails to filter connections effectively.
+>
+> Did you means the [routing](https://github.com/daeuniverse/dae/blob/main/docs/zh/configuration/routing.md) config will not works for you? If so, will try to reproduce on my vm (Seems also works fine for me).
 
-diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
-index eb26e9f0c3ff..946d1971085a 100644
---- a/pkgs/tools/misc/sheldon/default.nix
-+++ b/pkgs/tools/misc/sheldon/default.nix
-@@ -16,7 +16,7 @@ rustPlatform.buildRustPackage rec {
-   src = fetchFromGitHub {
-     owner = "rossmacarthur";
-     repo = pname;
--    rev = "9a56dcfc79c6e9f9bcf8480c162c50db013bb172";
-+    rev = version;
-     hash = "sha256-foIC60cD2U8/w40CVEgloa6lPKq/+dml70rBroY5p7Q=";
-   };
- 
+The manifestation is a connectivity check failure, as well as unsuccessful curl requests, it is unable to capture any connections from the host. Not only me find this issue. I'm trying to bisect commits. May need to add module options if there are changes that affect compatibility. FWIW the log of testing dae main HEAD: <https://pb.nyaw.xyz/pleasing-crayfish.txt> and my config file <https://pb.nyaw.xyz/climbing-seahorse.txt>.

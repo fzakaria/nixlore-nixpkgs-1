@@ -1,60 +1,48 @@
-From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: REGRESSION: Package request: nmap_graphical
-Date: Thu, 08 Feb 2024 18:49:52 +0000
-Message-ID: <287288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graylog-5_1: 5.1.7 -> 5.1.11
+Date: Thu, 08 Feb 2024 18:58:47 +0000
+Message-ID: <287289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287288
-X-GitHub-Login: kennystrawnmusic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287289
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+## Description of changes
 
-The `nmap_graphical` package (which installs `zenmap`, the official graphical frontend to `nmap`) was previously removed from nixpkgs due to it still depending on Python 2 back in 2020, however, Python 3 support has since been added as of 2024 and I've managed to get it working properly using `overrideAttrs` with the following changes to my `/etc/nixos/configuration.nix` file:
+## Things done
+fixes CVE-2024-24824
 
-```
-...
-environment.systemPackages = with pkgs; [
-  ...
-  (nmap.overrideAttrs(old: rec {
-    nativeBuildInputs = old.nativeBuildInputs ++ [
-      gobject-introspection
-      (python3.withPackages(pypkgs: [
-        pypkgs.pygobject3
-      ]))
-      wrapGAppsHook
-    ];
-
-    buildInputs = old.buildInputs ++ [ gtk3 ];
-
-    configureFlags = lib.remove "--without-zenmap" (lib.flatten old.configureFlags);
-
-    installPhase = ''
-      cd zenmap
-      python setup.py install --prefix=$out
-      sed -i "58a sys.path.append(\"$out/lib/python${python3.sourceVersion.major}.${python3.sourceVersion.minor}/site-packages/\")" $out/bin/zenmap
-    '';
-  }))
-  ...
-];
-```
-Although this hacky solution does work for getting Zenmap to work properly for those who are looking for a workaround to this issue, it would be helpful for other users who may not know what they're doing to either document this on a wiki page or, better yet, reintroduce the package that was removed while incorporating these overrides into the reintroduction.
-
-**Metadata**
-
-* homepage URL: https://nmap.org
-* source URL: https://github.com/nmap/nmap
-* license: npsl
-* platforms: unix, linux, darwin, ...
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287288
+GitHub: https://github.com/NixOS/nixpkgs/pull/287289
+base-commit: e09e20ad790550a97c003ed3866235a712584ee7

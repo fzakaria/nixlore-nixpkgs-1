@@ -1,57 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python311Packages.mdformat-nix-alejandra: hardcode path to alejandra
-Date: Thu, 08 Feb 2024 01:13:16 +0000
-Message-ID: <287103.patch.414ddac8a4b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python311Packages.mdformat-admon: run tests
+Date: Thu, 08 Feb 2024 01:13:17 +0000
+Message-ID: <287103.patch.97cbadde8a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <287103@nixpkgs.nixlore.dev>
 References: <287103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/414ddac8a4b74ed0da8fb9e68127362fddfbffb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103/commits/97cbadde8a3b7c81f00f0c1d1715045051690ed9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../mdformat-nix-alejandra/default.nix            | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ .../python-modules/mdformat-admon/default.nix            | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
-index a5688b2a3afe..d59e09f999e0 100644
---- a/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
-+++ b/pkgs/development/python-modules/mdformat-nix-alejandra/default.nix
-@@ -1,8 +1,10 @@
- { lib
-+, alejandra
- , buildPythonPackage
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/mdformat-admon/default.nix b/pkgs/development/python-modules/mdformat-admon/default.nix
+index 6c02ef8266dd..3db893042d88 100644
+--- a/pkgs/development/python-modules/mdformat-admon/default.nix
++++ b/pkgs/development/python-modules/mdformat-admon/default.nix
+@@ -4,6 +4,7 @@
+ , flit-core
  , mdformat
- , poetry-core
+ , mdit-py-plugins
 +, pytestCheckHook
  , pythonOlder
  }:
  
-@@ -15,11 +17,16 @@ buildPythonPackage rec {
+@@ -12,11 +13,11 @@ buildPythonPackage rec {
+   version = "1.0.2";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
    src = fetchFromGitHub {
-     owner = "aldoborrero";
+     owner = "KyleKing";
 -    repo = pname;
--    rev = "${version}";
-+    repo = "mdformat-nix-alejandra";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-jUXApGsxCA+pRm4m4ZiHWlxmVkqCPx3A46oQdtyKz5g=";
++    repo = "mdformat-admon";
+     rev = "v${version}";
+     hash = "sha256-33Q3Re/axnoOHZ9XYA32mmK+efsSelJXW8sD7C1M/jU=";
    };
- 
-+  postPatch = ''
-+    substituteInPlace mdformat_nix_alejandra/__init__.py \
-+      --replace-fail '"alejandra"' '"${lib.getExe alejandra}"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -32,6 +39,10 @@ buildPythonPackage rec {
-     "mdformat_nix_alejandra"
+@@ -30,6 +31,10 @@ buildPythonPackage rec {
+     mdit-py-plugins
    ];
  
 +  nativeCheckInputs = [
@@ -59,5 +51,5 @@ index a5688b2a3afe..d59e09f999e0 100644
 +  ];
 +
    meta = with lib; {
-     description = "Mdformat plugin format Nix code blocks with alejandra";
-     homepage = "https://github.com/aldoborrero/mdformat-nix-alejandra";
+     description = "Mdformat plugin for admonitions";
+     homepage = "https://github.com/KyleKing/mdformat-admon";

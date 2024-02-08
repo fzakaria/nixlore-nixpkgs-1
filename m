@@ -1,45 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/40] qovery-cli: 0.82.1 -> 0.83.0
-Date: Thu, 08 Feb 2024 16:08:23 +0000
-Message-ID: <287267.patch.0b9d55e84950@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/40] oh-my-posh: 19.8.2 -> 19.8.3
+Date: Thu, 08 Feb 2024 16:08:24 +0000
+Message-ID: <287267.patch.564fe5230512@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/0b9d55e84950982f244bbff6b491cee397a62ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/564fe523051225d837590316616ecaec0203932e
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Qovery/qovery-cli/compare/refs/tags/v0.82.1...v0.83.0
-
-Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v0.83.0
 ---
- pkgs/tools/admin/qovery-cli/default.nix | 6 +++---
+ pkgs/development/tools/oh-my-posh/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/admin/qovery-cli/default.nix b/pkgs/tools/admin/qovery-cli/default.nix
-index 44bcf0c9cde2..c3323e599ec1 100644
---- a/pkgs/tools/admin/qovery-cli/default.nix
-+++ b/pkgs/tools/admin/qovery-cli/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/tools/oh-my-posh/default.nix b/pkgs/development/tools/oh-my-posh/default.nix
+index ce6d63c418f0..afbba2d7d4b1 100644
+--- a/pkgs/development/tools/oh-my-posh/default.nix
++++ b/pkgs/development/tools/oh-my-posh/default.nix
+@@ -6,16 +6,16 @@
  
  buildGoModule rec {
-   pname = "qovery-cli";
--  version = "0.82.1";
-+  version = "0.83.0";
+   pname = "oh-my-posh";
+-  version = "19.8.2";
++  version = "19.8.3";
  
    src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
+     owner = "jandedobbeleer";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-a0SthZRXGoQ7t9TO/s0h4CmYH4EJFl8Ixge8gIWo1Nw=";
-+    hash = "sha256-S2Is+fzPnn2OD10J73r5DZRIVksCfEKb/c4K3Qe2P2M=";
+-    hash = "sha256-Gc8pz+DFP0Wze6YC4hzhgZiSGi61j7Lzak/o3LhdcfI=";
++    hash = "sha256-sYXg/t8U+uu1kYtEH6j7s/dCQJGuG880ruQFrvB5GS8=";
    };
  
--  vendorHash = "sha256-IDKJaWnQsOtghpCh7UyO6RzWgSZS0S0jdF5hVV7xVbs=";
-+  vendorHash = "sha256-HwDdThBUH2k7OodohJTt4zLArAxFh4p3xRZS3zhzidM=";
+-  vendorHash = "sha256-8ZupQe4b3uCX79Q0oYqggMWZE9CfX5OSFdLIrxT8CHY=";
++  vendorHash = "sha256-jJVqIH0Qa9otp2lnYKa7ypqeE01BynR/e852wuhuLuA=";
  
-   nativeBuildInputs = [
-     installShellFiles
+   sourceRoot = "${src.name}/src";
+ 

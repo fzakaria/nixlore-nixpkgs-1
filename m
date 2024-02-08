@@ -1,42 +1,45 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/40] errcheck: 1.6.3 -> 1.7.0
-Date: Thu, 08 Feb 2024 16:08:31 +0000
-Message-ID: <287267.patch.5e4a085f458e@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/40] wasmtime: 17.0.0 -> 17.0.1
+Date: Thu, 08 Feb 2024 16:08:32 +0000
+Message-ID: <287267.patch.46f5c5ee446d@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/5e4a085f458ecbb71a7225bd73343675601df82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/46f5c5ee446dd3f92e79a67d685ff2d8fcc75a9d
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/errcheck/default.nix | 6 +++---
+ pkgs/development/interpreters/wasmtime/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/errcheck/default.nix b/pkgs/development/tools/errcheck/default.nix
-index 63e4e8b62cc3..4ebcb8169527 100644
---- a/pkgs/development/tools/errcheck/default.nix
-+++ b/pkgs/development/tools/errcheck/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index 3d97167d64dc..330f4bfba6b6 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -2,19 +2,19 @@
  
- buildGoModule rec {
-   pname = "errcheck";
--  version = "1.6.3";
-+  version = "1.7.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "17.0.0";
++  version = "17.0.1";
  
    src = fetchFromGitHub {
-     owner = "kisielk";
-     repo = "errcheck";
+     owner = "bytecodealliance";
+     repo = pname;
      rev = "v${version}";
--    hash = "sha256-t5ValY4I3RzsomJP7mJjJSN9wU1HLQrajxpqmrri/oU=";
-+    hash = "sha256-hl1EbAO4okfTahl+1WDsFuVgm6Ba98Ji0hxqVe7jGbk=";
+-    hash = "sha256-HGs82LMDJJZl1bPaFsVetpMR7ytBgGmOkH1tt7xmUMA=";
++    hash = "sha256-a1i6tYc6qMk0tNIo5BsC+ZaJyLaupmBhIIm6UVjD1U8=";
+     fetchSubmodules = true;
    };
  
--  vendorHash = "sha256-96+927gNuUMovR4Ru/8BwsgEByNq2EPX7wXWS7+kSL8=";
-+  vendorHash = "sha256-rO2FoFksN3OdKXwlJBuISs6FmCtepc4FDLdOa5AHvC4=";
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-bNGpBgAhLN4s90saQqIgFb6hXtfC9NIjOfy+hvkRJ6E=";
++  cargoHash = "sha256-PcN/cdezjjwC0Rk/QlNthNt5M3jRjxcCEd31GTVNHnU=";
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
  
-   subPackages = [ "." ];
- 
+   outputs = [ "out" "dev" ];

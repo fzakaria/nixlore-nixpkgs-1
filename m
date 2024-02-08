@@ -1,15 +1,17 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rclip
-Date: Thu, 08 Feb 2024 04:02:07 +0000
-Message-ID: <287113.c1933327619@nixpkgs.nixlore.dev>
-In-Reply-To: <287113@nixpkgs.nixlore.dev>
-References: <287113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.3.3_=E2=86=92_3.3.4?=
+Date: Thu, 08 Feb 2024 04:04:38 +0000
+Message-ID: <287066.r1869233146@nixpkgs.nixlore.dev>
+In-Reply-To: <287066@nixpkgs.nixlore.dev>
+References: <287066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287113#issuecomment-1933327619
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287066#pullrequestreview-1869233146
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed in #281048, which was merged yesterday. :smile:
+Approved.
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

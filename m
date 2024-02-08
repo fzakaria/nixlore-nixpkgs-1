@@ -1,27 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.orbax-checkpoint: init at 0.5.3
-Date: Wed, 07 Feb 2024 16:32:05 +0000
-Message-ID: <266467.rc1481765013@nixpkgs.nixlore.dev>
-In-Reply-To: <266467.rc1452765181@nixpkgs.nixlore.dev>
-References: <266467@nixpkgs.nixlore.dev> <266467.rc1452765181@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mlxtend_0.22.0_=E2=86=92_0.23.0?=
+Date: Thu, 08 Feb 2024 15:51:52 +0000
+Message-ID: <266238.c1934418758@nixpkgs.nixlore.dev>
+In-Reply-To: <266238@nixpkgs.nixlore.dev>
+References: <266238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266467#discussion_r1481765013
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266238#issuecomment-1934418758
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +let orbax-checkpoint = buildPythonPackage rec {
-> +  pname = "orbax-checkpoint";
-> +  version = "0.4.8";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.9";
-> +
-> +  src = fetchPypi {
 
-thanks @nhey!
+    Current version on the unstable channel: 0.23.0
+    Current version on the stable/release channel: 0.22.0

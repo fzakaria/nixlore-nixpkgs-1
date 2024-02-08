@@ -1,53 +1,17 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] sourcehut: update all components
-Date: Thu, 08 Feb 2024 02:16:03 +0000
-Message-ID: <286993.r1869153822@nixpkgs.nixlore.dev>
-In-Reply-To: <286993@nixpkgs.nixlore.dev>
-References: <286993@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: Qt callPackage approach incompatible with pkgs/by-name
+Date: Thu, 08 Feb 2024 02:22:20 +0000
+Message-ID: <287015.c1933263766@nixpkgs.nixlore.dev>
+In-Reply-To: <287015@nixpkgs.nixlore.dev>
+References: <287015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993#pullrequestreview-1869153822
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287015#issuecomment-1933263766
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thank you for taking on maintainership and keeping track of upstream changes! All those `gqlgen` dependencies always make me so nervous...
-
-+1 for the intention of factoring common parts more rationally, all these versions and hashes scattered around make version bumps so very tedious.
-
-I also tested compilation on an AArch64 box; results follow.
-
-Result of `nixpkgs-review pr 286993` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package blacklisted:
-
-- nixos-install-tools
-
-  21 packages built:
-
-- sourcehut.buildsrht
-- sourcehut.buildsrht.dist
-- sourcehut.coresrht
-- sourcehut.coresrht.dist
-- sourcehut.gitsrht
-- sourcehut.gitsrht.dist
-- sourcehut.hgsrht
-- sourcehut.hgsrht.dist
-- sourcehut.hubsrht
-- sourcehut.hubsrht.dist
-- sourcehut.listssrht
-- sourcehut.listssrht.dist
-- sourcehut.mansrht
-- sourcehut.mansrht.dist
-- sourcehut.metasrht
-- sourcehut.metasrht.dist
-- sourcehut.pagessrht
-- sourcehut.pastesrht
-- sourcehut.pastesrht.dist
-- sourcehut.todosrht
-- sourcehut.todosrht.dist
-
-Reviewed-by: nessdoor <nessdoor@users.noreply.github.com>
+https://discourse.nixos.org/t/ci-will-soon-enforce-pkgs-by-name-for-new-packages/38098/6

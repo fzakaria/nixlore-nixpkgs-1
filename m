@@ -1,19 +1,27 @@
-From: "camilosampedro" <camilosampedro@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
-Date: Thu, 08 Feb 2024 00:20:19 +0000
-Message-ID: <279716.c1933159168@nixpkgs.nixlore.dev>
-In-Reply-To: <279716@nixpkgs.nixlore.dev>
-References: <279716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
+Date: Thu, 08 Feb 2024 02:53:53 +0000
+Message-ID: <279789.rc1482353347@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.rc1482004953@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.rc1482004953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#issuecomment-1933159168
-X-GitHub-Login: camilosampedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1482353347
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nu-nu-ko Thank you for working on those changes, and sorry I've been absent these past days.
+> diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh b/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
+> @@ -0,0 +1,94 @@
+> [...]
+> +  fi
+> +
+> +  repo="${repo:-"$PWD"}"
+> +
+> +  if [[ -d "$1" ]]; then
+> +    repo="$1"
+> +    shift
+> +  fi
 
-I'd be ok with you opening your PR, using that as the actual PR that introduces this service, and I can help testing it on my machine.
-
-Let me know and I'll close this PR.
+I actually intend it to default to `${src}` for a package, but also want it to make sense on it's own (outside Nix).

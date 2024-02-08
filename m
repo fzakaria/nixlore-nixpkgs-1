@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: fix buils against `openssl-3.0.13`
-Date: Thu, 08 Feb 2024 16:59:38 +0000
-Message-ID: <287266.c1934551541@nixpkgs.nixlore.dev>
-In-Reply-To: <287266@nixpkgs.nixlore.dev>
-References: <287266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
+Date: Thu, 08 Feb 2024 17:01:11 +0000
+Message-ID: <287270.rc1483308617@nixpkgs.nixlore.dev>
+In-Reply-To: <287270.rc1483283330@nixpkgs.nixlore.dev>
+References: <287270@nixpkgs.nixlore.dev> <287270.rc1483283330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287266#issuecomment-1934551541
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#discussion_r1483308617
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test incus.virtual-machine
+> diff --git a/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix b/nixos/maintainers/scripts/lxd/lxd-virtual-machine-image-inner.nix
+> @@ -14,7 +14,18 @@
+> [...]
+> -  networking.interfaces.eth0.useDHCP = true;
+> +
+> +  systemd.network = {
+> +    enable = true;
+> +    networks."50-eth0" = {
+> +      matchConfig.Name = "eth0";
+> +      networkConfig = {
+> +        DHCP = "ipv4";
+
+ah, ok. that should be sufficient.

@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcm: init at 1.0.2
-Date: Thu, 08 Feb 2024 20:08:47 +0000
-Message-ID: <287210.rc1483537219@nixpkgs.nixlore.dev>
-In-Reply-To: <287210.patch.4e0e303fec66@nixpkgs.nixlore.dev>
-References: <287210@nixpkgs.nixlore.dev> <287210.patch.4e0e303fec66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: check validity of config file
+Date: Thu, 08 Feb 2024 20:11:10 +0000
+Message-ID: <287299.rc1483539530@nixpkgs.nixlore.dev>
+In-Reply-To: <287299.patch.80e79ded15d1@nixpkgs.nixlore.dev>
+References: <287299@nixpkgs.nixlore.dev> <287299.patch.80e79ded15d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287210#discussion_r1483537219
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287299#discussion_r1483539530
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qc/qcm/package.nix b/pkgs/by-name/qc/qcm/package.nix
-> @@ -0,0 +1,57 @@
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -24,12 +24,22 @@ let
 > [...]
-> +
-> +  qtWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath cubeb.passthru.backendLibs}"
-> +  ];
-> +
-> +  postInstall = ''
-> +    rm -r $out/{include,lib/cmake}
-> +  '';
+> +    cp ${confFileUnchecked} unbound.conf
+> +    # fake stateDir which is not accesible in the sandbox
+> +    mkdir -p $PWD/state
+> +    sed -i unbound.conf \
+> +      -e '/auto-trust-anchor-file/d' \
+> +      -e "s|${cfg.stateDir}|$PWD/state|"
+> +    ${cfg.package}/bin/unbound-checkconf unbound.conf
+> +    touch $out
 
-What's this for?
+Isn't $out the final config being used by the actual daemon, and isn't $out empty here?

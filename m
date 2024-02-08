@@ -1,15 +1,19 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
-Date: Thu, 08 Feb 2024 18:05:38 +0000
-Message-ID: <285941.c1934674255@nixpkgs.nixlore.dev>
-In-Reply-To: <285941@nixpkgs.nixlore.dev>
-References: <285941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 1.10.0 -> 1.11.1
+Date: Thu, 08 Feb 2024 19:19:46 +0000
+Message-ID: <286025.r1871083536@nixpkgs.nixlore.dev>
+In-Reply-To: <286025@nixpkgs.nixlore.dev>
+References: <286025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#issuecomment-1934674255
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286025#pullrequestreview-1871083536
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+Approved.
+
+LGTM.
+
+Reviewed-by: malob <malob@users.noreply.github.com>

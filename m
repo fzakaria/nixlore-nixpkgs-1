@@ -1,27 +1,26 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "phijor" <phijor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/stub-ld: init module"
-Date: Thu, 08 Feb 2024 13:14:46 +0000
-Message-ID: <287246.c1934103299@nixpkgs.nixlore.dev>
-In-Reply-To: <287246@nixpkgs.nixlore.dev>
-References: <287246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] python311Packages.mdformat-*: propagate dependencies
+Date: Thu, 08 Feb 2024 13:15:59 +0000
+Message-ID: <287103.c1934105382@nixpkgs.nixlore.dev>
+In-Reply-To: <287103@nixpkgs.nixlore.dev>
+References: <287103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287246#issuecomment-1934103299
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287103#issuecomment-1934105382
+X-GitHub-Login: phijor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reverting seems extreme. Problems appear to be rather rare, and do have solutions for those having them, even if they aren't particularly ergonomic. If nothing else, this is always an option:
+I can confirm that this works. I adjusted the MWE shell to call `pkgs.mdformat.withPlugins` directly, and now the plugin works fine (no more wrapping in `python.withPackages` necessary):
+
 ```nix
-{ lib, modulesPath, ... }:
-{
-  disabledModules = [ (modulesPath + "/config/ldso.nix") ];
-  options.environment.ldso = lib.mkOption { type = lib.types.unspecified; };
-  options.environment.ldso32 = lib.mkOption { type = lib.types.unspecified; };
-}
+let
+  pkgs = import (fetchTarball "https://github.com/nixos/nixpkgs/archive/97cbadde8a3b7c81f00f0c1d1715045051690ed9.tar.gz") {};
+in
+  pkgs.mkShell {
+    packages = [
+      (pkgs.mdformat.withPlugins (p: [p.mdformat-footnote]))
+    ];
+  }
 ```
-
-Also, keep in mind that reverting would break the config of anyone who explicitly disabled it when it came out, since the option would cease to exist.
-
-Finally, this isn't even the right commit to revert. It's the `ldso.nix` module that has created issues.

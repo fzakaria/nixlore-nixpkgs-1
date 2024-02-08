@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.google-cloud-container: 2.39.0 -> 2.40.0
-Date: Thu, 08 Feb 2024 08:55:33 +0000
-Message-ID: <287055.merged.1707382533@nixpkgs.nixlore.dev>
-In-Reply-To: <287055@nixpkgs.nixlore.dev>
-References: <287055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2024-02-06 -> 2024-02-07
+Date: Thu, 08 Feb 2024 08:58:07 +0000
+Message-ID: <287028.r1869586436@nixpkgs.nixlore.dev>
+In-Reply-To: <287028@nixpkgs.nixlore.dev>
+References: <287028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287028#pullrequestreview-1869586436
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8b16528fb7a7b0a163679162d7180b690b42ab4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

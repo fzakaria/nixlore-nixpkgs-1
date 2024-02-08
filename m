@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] [Backport release-23.11]: Cargo tools updates
-Date: Thu, 08 Feb 2024 08:50:23 +0000
-Message-ID: <286757.c1933612503@nixpkgs.nixlore.dev>
-In-Reply-To: <286757@nixpkgs.nixlore.dev>
-References: <286757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-container: 2.39.0 -> 2.40.0
+Date: Thu, 08 Feb 2024 08:55:28 +0000
+Message-ID: <287055.r1869581520@nixpkgs.nixlore.dev>
+In-Reply-To: <287055@nixpkgs.nixlore.dev>
+References: <287055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286757#issuecomment-1933612503
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287055#pullrequestreview-1869581520
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @RaitoBezarius as well (as the role of a release maintainer for 23.11) :smile:
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

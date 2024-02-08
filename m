@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oil: 0.19.0 -> 0.20.0
-Date: Thu, 08 Feb 2024 06:00:16 +0000
-Message-ID: <287146.patch.bfb224ecdfa5@nixpkgs.nixlore.dev>
-In-Reply-To: <287146@nixpkgs.nixlore.dev>
-References: <287146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 1.7.2 -> 1.7.3
+Date: Thu, 08 Feb 2024 06:00:34 +0000
+Message-ID: <287125.merged.1707372034@nixpkgs.nixlore.dev>
+In-Reply-To: <287125@nixpkgs.nixlore.dev>
+References: <287125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287146/commits/bfb224ecdfa5fe545e93ac9aa52d608f4ffd19f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287125
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/oil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/shells/oil/default.nix b/pkgs/shells/oil/default.nix
-index d4cae2e71ef8..de3116c19949 100644
---- a/pkgs/shells/oil/default.nix
-+++ b/pkgs/shells/oil/default.nix
-@@ -7,11 +7,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "oil";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchurl {
-     url = "https://www.oilshell.org/download/oil-${version}.tar.xz";
--    hash = "sha256-iCoEFudFqxjYZerhOe7u6bPzN5EUOpwSpWCbTzUmF8U=";
-+    hash = "sha256-QrhfUru6Sju44W8j/DlMQwK8/ZY48GfwHDfSPy7kSaA=";
-   };
- 
-   postPatch = ''
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
-   buildInputs = lib.optional withReadline readline;
--  # As of 0.19.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
-+  # As of 0.20.0 the build generates an error on MacOS (using clang version 16.0.6 in the builder),
-   # whereas running it outside of Nix with clang version 15.0.0 generates just a warning. The shell seems to
-   # work just fine though, so we disable the error here.
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=incompatible-function-pointer-types";
+Merged into master as 0302e47841653952b496fbe1a8be6fb2ebb1c8c4.

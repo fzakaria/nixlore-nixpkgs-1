@@ -1,57 +1,61 @@
-From: "kennystrawnmusic" <kennystrawnmusic@users.noreply.github.com>
+From: "Kenny Strawn" <Kenny.Strawn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Fix #287288
-Date: Thu, 08 Feb 2024 19:17:34 +0000
-Message-ID: <287296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Fix #287288
+Date: Thu, 08 Feb 2024 19:17:35 +0000
+Message-ID: <287296.patch.3bf12b5d0b58@nixpkgs.nixlore.dev>
+In-Reply-To: <287296@nixpkgs.nixlore.dev>
+References: <287296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287296/commits/3bf12b5d0b587c2987171c70f74fa3c1f44d64eb
 X-GitHub-Login: kennystrawnmusic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Incorporate changes to the nmap package that result in zenmap working properly
-
-## Description of changes
-
-Getting zenmap to work properly involves the following:
-1. Remove the `--without-zenmap` configure flag
-2. Add `gobject-introspection`, PyGObject, and `wrapGAppsHook` to the `nativeBuildInputs` since these are all dependencies of zenmap
-3. Add `gtk3` to the `buildInputs` to ensure that the `wrapGAppsHook` works properly
-4. Update the install phase to add the Python packages installed along with zenmap to the Python module search path to avoid import errors
-
-It took me a day and a half, but I got it working and am now ready to share the fix with the world.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/nmap/default.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287296
-base-commit: c9491ed90f5a6c3891fff434e17a84260c875956
+diff --git a/pkgs/tools/security/nmap/default.nix b/pkgs/tools/security/nmap/default.nix
+index 64dcd4f220bd..87e3a8b2f3b9 100644
+--- a/pkgs/tools/security/nmap/default.nix
++++ b/pkgs/tools/security/nmap/default.nix
+@@ -23,7 +23,6 @@ stdenv.mkDerivation rec {
+     (if withLua then "--with-liblua=${lua5_4}" else "--without-liblua")
+     "--with-liblinear=included"
+     "--without-ndiff"
+-    "--without-zenmap"
+   ];
+ 
+   postInstall = ''
+@@ -36,13 +35,27 @@ stdenv.mkDerivation rec {
+     "CC=${stdenv.cc.targetPrefix}gcc"
+   ];
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ pcre libssh2 libpcap openssl ];
++  nativeBuildInputs = [
++    pkg-config
++    gobject-introspection
++    (python3.withPackages(pypkgs: [
++      pypkgs.pygobject3
++    ]))
++    wrapGAppsHook
++  ];
++
++  buildInputs = [ pcre libssh2 libpcap openssl gtk3 ];
+ 
+   enableParallelBuilding = true;
+ 
+   doCheck = false; # fails 3 tests, probably needs the net
+ 
++  installPhase = ''
++    cd zenmap
++    python setup.py install --prefix=$out
++    sed -i "58a sys.path.append(\"$out/lib/python${python3.sourceVersion.major}.${python3.sourceVersion.minor}/site-packages/\")" $out/bin/zenmap
++  '';
++
+   meta = with lib; {
+     description = "A free and open source utility for network discovery and security auditing";
+     homepage    = "http://www.nmap.org";

@@ -1,44 +1,36 @@
-From: "Bob van der Linden" <bobvanderlinden@gmail.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flameshot: enable wayland clipboard
-Date: Thu, 08 Feb 2024 20:36:47 +0000
-Message-ID: <287307.patch.00d6265f186d@nixpkgs.nixlore.dev>
-In-Reply-To: <287307@nixpkgs.nixlore.dev>
-References: <287307@nixpkgs.nixlore.dev>
+Subject: [Tracking Issue] Sunset scripted initrd and scripted networking
+Date: Thu, 08 Feb 2024 20:37:37 +0000
+Message-ID: <287308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307/commits/00d6265f186da2b0c788709d97b0d4613fa5a83f
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287308
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/flameshot/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This is about sunsetting our code for scripted initrd and scripted networking, including scripted initrd networking.
 
-diff --git a/pkgs/tools/misc/flameshot/default.nix b/pkgs/tools/misc/flameshot/default.nix
-index 937e23fe596c..7b7b58381e9c 100644
---- a/pkgs/tools/misc/flameshot/default.nix
-+++ b/pkgs/tools/misc/flameshot/default.nix
-@@ -7,6 +7,7 @@
- , qtsvg
- , nix-update-script
- , fetchpatch
-+, kguiaddons
- }:
- 
- mkDerivation rec {
-@@ -33,8 +34,12 @@ mkDerivation rec {
-     updateScript = nix-update-script { };
-   };
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "USE_WAYLAND_CLIPBOARD" true)
-+  ];
-+
-   nativeBuildInputs = [ cmake qttools qtsvg ];
--  buildInputs = [ qtbase ];
-+  buildInputs = [ qtbase kguiaddons ];
- 
-   meta = with lib; {
-     description = "Powerful yet simple to use screenshot software";
+### Plan
+
+- [ ] ~Switch the NixOS ISO to systemd initrd (#291750)~
+- [ ] ~Generate new NixOS installs with systemd-networkd: https://github.com/NixOS/nixpkgs/pull/287105~
+- [ ] ~Enable systemd initrd by default: Include fallbacks to automatically disable when unsupported features are used.~
+- [ ] Warn about the usage of scripted initrd networking in 24.05
+- [ ] Warn about the usage of scripted initrd in 24.05
+- [ ] Warn about the usage of scripted networking in 24.11
+- [ ] Warn about usage of `fileSystems.<name>.encrypted` in 24.05, for removal with scripted initrd
+- [ ] Remove scripted initrd networking in 24.11
+- [ ] Remove scripted initrd in 25.05
+- [ ] Remove scripted networking in 25.11
+
+### Requirements
+
+- [ ] Documentation to replace systemd-networkd for various usecases
+   - [ ] In initrd scenarios: unattended decryption
+
+Involved in the operations: @ElvishJerricco (systemd stage / scripted initrd) @mweinelt (networkd) @RaitoBezarius (doing too many things as always…)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287308

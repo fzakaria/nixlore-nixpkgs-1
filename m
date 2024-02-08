@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-dash: 3.12.0 -> 3.13.0
-Date: Thu, 08 Feb 2024 13:58:20 +0000
-Message-ID: <287163.merged.1707400700@nixpkgs.nixlore.dev>
-In-Reply-To: <287163@nixpkgs.nixlore.dev>
-References: <287163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.courlan: 0.9.5 -> 1.0.0
+Date: Thu, 08 Feb 2024 13:59:10 +0000
+Message-ID: <287159.r1870295255@nixpkgs.nixlore.dev>
+In-Reply-To: <287159@nixpkgs.nixlore.dev>
+References: <287159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287159#pullrequestreview-1870295255
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f797f0b05a746d4e0f5500444a7022c9079a4b41.
+Changes requested.
+
+license changed to Apache-2.0

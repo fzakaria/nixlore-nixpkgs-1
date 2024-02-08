@@ -1,15 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] chromium: 121.0.6167.139 -> 121.0.6167.160
-Date: Thu, 08 Feb 2024 11:24:52 +0000
-Message-ID: <287075.merged.1707391492@nixpkgs.nixlore.dev>
-In-Reply-To: <287075@nixpkgs.nixlore.dev>
-References: <287075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime: 17.0.0 -> 17.0.1
+Date: Thu, 08 Feb 2024 11:24:55 +0000
+Message-ID: <287178.merged.1707391495@nixpkgs.nixlore.dev>
+In-Reply-To: <287178@nixpkgs.nixlore.dev>
+References: <287178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287075
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287178
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as bc6cb3d59b7aab88e967264254f8c1aa4c0284e9.
+Merged into master as a0c9b009e043f7be4b225be3b19941e005eb0b41.

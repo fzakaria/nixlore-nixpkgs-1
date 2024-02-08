@@ -1,27 +1,27 @@
 From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/hardware.display: init module
-Date: Thu, 08 Feb 2024 02:53:53 +0000
-Message-ID: <279789.rc1482353347@nixpkgs.nixlore.dev>
-In-Reply-To: <279789.rc1482004953@nixpkgs.nixlore.dev>
-References: <279789@nixpkgs.nixlore.dev> <279789.rc1482004953@nixpkgs.nixlore.dev>
+Date: Thu, 08 Feb 2024 02:55:42 +0000
+Message-ID: <279789.rc1482354303@nixpkgs.nixlore.dev>
+In-Reply-To: <279789.rc1481994944@nixpkgs.nixlore.dev>
+References: <279789@nixpkgs.nixlore.dev> <279789.rc1481994944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1482353347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279789#discussion_r1482354303
 X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh b/pkgs/by-name/li/linuxhw-edid-fetcher/linuxhw-edid-fetch.sh
-> @@ -0,0 +1,94 @@
+> diff --git a/nixos/modules/services/hardware/display.nix b/nixos/modules/services/hardware/display.nix
+> @@ -0,0 +1,165 @@
 > [...]
-> +  fi
+> +                 <xres>x<yres>[M][R][-<bpp>][@<refresh>][i][m][eDd]
 > +
-> +  repo="${repo:-"$PWD"}"
-> +
-> +  if [[ -d "$1" ]]; then
-> +    repo="$1"
-> +    shift
-> +  fi
+> +              See for more information:
+> +              - https://docs.kernel.org/fb/modedb.html
+> +              - https://wiki.archlinux.org/title/Kernel_mode_setting#Forcing_modes
+> +            '';
+> +            example = lib.literalExpression ''
+> +              "e"
 
-I actually intend it to default to `${src}` for a package, but also want it to make sense on it's own (outside Nix).
+I never used it outside "e" and don't actually know what else is it useful for. I'm pretty sure EDID always covered the use cases.

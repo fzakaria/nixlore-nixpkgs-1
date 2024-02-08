@@ -1,37 +1,48 @@
-From: "Lucas Satabin" <lucas.satabin@gnieh.org>
+From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.waveform: fix data directory
-Date: Thu, 08 Feb 2024 21:15:27 +0000
-Message-ID: <287312.patch.b4338acf4ce9@nixpkgs.nixlore.dev>
-In-Reply-To: <287312@nixpkgs.nixlore.dev>
-References: <287312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdfstudioviewer/pdfstudio2023: 2023.0.3->2023.0.4
+Date: Thu, 08 Feb 2024 21:17:31 +0000
+Message-ID: <287313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287312/commits/b4338acf4ce90a08d44437e41cdb1419c4a55ed2
-X-GitHub-Login: satabin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287313
+X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing the plugin requires data to be in
-$out/share/obs/obs-plugins/waveform for OBS to find locales and shader
-files.
----
- .../video/obs-studio/plugins/waveform/default.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Upgrades pdfstudioviewer and pdfstudio2023 to the latest version (2023.0.4). Note that download links of both are unstable, and the previous links do not work anymore.
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/waveform/default.nix b/pkgs/applications/video/obs-studio/plugins/waveform/default.nix
-index ff5c52380de7..8556b3b9c25b 100644
---- a/pkgs/applications/video/obs-studio/plugins/waveform/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/waveform/default.nix
-@@ -22,9 +22,9 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake pkg-config ];
- 
-   postFixup = ''
--    mkdir $out/lib $out/share
-+    mkdir -p $out/lib $out/share/obs/obs-plugins
-     mv $out/${pname}/bin/64bit $out/lib/obs-plugins
--    mv $out/${pname}/data $out/share/obs
-+    mv $out/${pname}/data $out/share/obs/obs-plugins/${pname}
-     rm -rf $out/${pname}
-   '';
- 
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287313
+base-commit: 0ffb1491304dd9d982277e7d4fb14927de80c744

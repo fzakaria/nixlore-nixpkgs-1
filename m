@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bruno Rodrigues" <bruno@brodrigues.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] mokutil: 0.6.0 -> 0.7.0
-Date: Thu, 08 Feb 2024 16:08:41 +0000
-Message-ID: <287267.patch.7a4241300a30@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/40] rPackages.excursions: added dependency
+Date: Thu, 08 Feb 2024 16:08:42 +0000
+Message-ID: <287267.patch.b981c136ce6b@nixpkgs.nixlore.dev>
 In-Reply-To: <287267@nixpkgs.nixlore.dev>
 References: <287267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/7a4241300a303295c633748d9d8977abd7013bb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287267/commits/b981c136ce6bdaad3f0769c20857c067f3ec2481
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/mokutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/r-modules/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/mokutil/default.nix b/pkgs/tools/security/mokutil/default.nix
-index 5a597b73a7ce..bc38be4cd3e6 100644
---- a/pkgs/tools/security/mokutil/default.nix
-+++ b/pkgs/tools/security/mokutil/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mokutil";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "lcp";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-qwSEv14mMpaKmm6RM882JzEnBQG3loqsoglg4qTFWUg=";
-+    sha256 = "sha256-PB/VwOJD0DxAioPDYfk2ZDzcN+pSXfUC86hGq2kYhts=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 8170f1b957db..fbd4abc969d6 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -321,6 +321,7 @@ let
+     BiocCheck = [ pkgs.which ];
+     Biostrings = [ pkgs.zlib ];
+     bnpmr = [ pkgs.gsl ];
++    excursions = [ pkgs.gsl ];
+     cairoDevice = [ pkgs.gtk2.dev ];
+     Cairo = with pkgs; [ libtiff libjpeg cairo.dev xorg.libXt.dev fontconfig.lib ];
+     Cardinal = [ pkgs.which ];

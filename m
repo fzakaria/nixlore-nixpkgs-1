@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imath: 3.1.9 -> 3.1.10
-Date: Thu, 08 Feb 2024 07:45:34 +0000
-Message-ID: <284245.merged.1707378334@nixpkgs.nixlore.dev>
-In-Reply-To: <284245@nixpkgs.nixlore.dev>
-References: <284245@nixpkgs.nixlore.dev>
+Subject: Re: libafs.ko module fails to load on AARCH64 with 'unsupported RELA relocation: 311'
+Date: Thu, 08 Feb 2024 09:34:26 +0000
+Message-ID: <284501.c1933684073@nixpkgs.nixlore.dev>
+In-Reply-To: <284501@nixpkgs.nixlore.dev>
+References: <284501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284245
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284501#issuecomment-1933684073
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a3b9416bea21b0d9f02d0581b6709ab19c8a8bba.
+PIC is already disabled in `pkgs/servers/openafs/1.8/module.nix`. I can only guess that there are some hard-coded flags in the make files.

@@ -1,15 +1,16 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] pythonPackages.molecule-plugins: 23.5.0 -> 23.5.3
-Date: Fri, 09 Feb 2024 11:44:50 +0000
-Message-ID: <287470.merged.1707479090@nixpkgs.nixlore.dev>
-In-Reply-To: <287470@nixpkgs.nixlore.dev>
-References: <287470@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_postman_10.18.6_=E2=86=92_10.22?=
+Date: Fri, 09 Feb 2024 11:45:17 +0000
+Message-ID: <287401.c1935783618@nixpkgs.nixlore.dev>
+In-Reply-To: <287401@nixpkgs.nixlore.dev>
+References: <287401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287470
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287401#issuecomment-1935783618
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as c1a3b4e3ddda756916b9bd86f55557c07f476911.
+You might want to see this thread here:
+https://github.com/NixOS/nixpkgs/issues/259147

@@ -1,17 +1,24 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libjxl: 0.8.2 -> 0.9.1, libaom: remove butteraugli support
-Date: Fri, 09 Feb 2024 17:33:23 +0000
-Message-ID: <282472.c1936319160@nixpkgs.nixlore.dev>
-In-Reply-To: <282472@nixpkgs.nixlore.dev>
-References: <282472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] svndumpsanitizer: init at 2.0.7
+Date: Fri, 09 Feb 2024 20:59:57 +0000
+Message-ID: <282398.rc1484797548@nixpkgs.nixlore.dev>
+In-Reply-To: <282398.rc1460689459@nixpkgs.nixlore.dev>
+References: <282398@nixpkgs.nixlore.dev> <282398.rc1460689459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282472#issuecomment-1936319160
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282398#discussion_r1484797548
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this is what broke the build of krita
+> diff --git a/pkgs/by-name/sv/svndumpsanitizer/package.nix b/pkgs/by-name/sv/svndumpsanitizer/package.nix
+> @@ -0,0 +1,32 @@
+> +{ lib
+> +, gccStdenv
+> +, fetchFromGitHub
+> +}:
+> +
+> +gccStdenv.mkDerivation {
 
-Opened #287532
+Maybe you could put it back to `stdenv`, set `meta.platforms = platforms.unix`, and let ofborg have a go at building it?

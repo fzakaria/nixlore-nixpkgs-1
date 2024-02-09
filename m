@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] autobrr: add package/module/test for autobrr
-Date: Fri, 09 Feb 2024 22:34:16 +0000
-Message-ID: <283389.c1936692191@nixpkgs.nixlore.dev>
-In-Reply-To: <283389@nixpkgs.nixlore.dev>
-References: <283389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fuzzdb: init at 0-unstable-2020-02-26
+Date: Fri, 09 Feb 2024 23:55:17 +0000
+Message-ID: <283290.c1936751006@nixpkgs.nixlore.dev>
+In-Reply-To: <283290@nixpkgs.nixlore.dev>
+References: <283290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283389#issuecomment-1936692191
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#issuecomment-1936751006
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@av-gal in the future, just (force) push your (rebased) changes directly, GitHub handles it well enough
+> I moved the stuff to `share/wordlists` as discussed, let's follow this convention.
+
+Hmm, I'm not entirely convinced we should follow this convention after all. But I guess we can do a treewide PR if we find a convention that works better at a later time.

@@ -1,15 +1,26 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffuse: fix missing icons and use absolute path to macos bundle in the diffuse CLI wrapper for macos
-Date: Fri, 09 Feb 2024 18:31:04 +0000
-Message-ID: <285617.c1936414881@nixpkgs.nixlore.dev>
-In-Reply-To: <285617@nixpkgs.nixlore.dev>
-References: <285617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.google-cloud-vision: 3.5.0 -> 3.6.0, python311Packages.pandas-stubs: 2.0.3.230814 -> 2.1.4.231227
+Date: Fri, 09 Feb 2024 18:49:21 +0000
+Message-ID: <285636.c1936437823@nixpkgs.nixlore.dev>
+In-Reply-To: <285636@nixpkgs.nixlore.dev>
+References: <285636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285617#issuecomment-1936414881
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285636#issuecomment-1936437823
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have a mac, so I can't really verify whether this is good or not, but the diff looks good on the surface :)
+Result of `nixpkgs-review pr 285636` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.google-cloud-vision
+- python311Packages.google-cloud-vision.dist
+- python311Packages.layoutparser
+- python311Packages.layoutparser.dist
+- python311Packages.pandas-stubs
+- python311Packages.pandas-stubs.dist
+- python311Packages.pdfplumber
+- python311Packages.pdfplumber.dist

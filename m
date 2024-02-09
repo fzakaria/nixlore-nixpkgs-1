@@ -1,68 +1,50 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/amazon-image: Take over maintainership
-Date: Fri, 09 Feb 2024 17:03:10 +0000
-Message-ID: <287528.patch.a1232992ac16@nixpkgs.nixlore.dev>
-In-Reply-To: <287528@nixpkgs.nixlore.dev>
-References: <287528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libadwaita: 1.4.2 -> 1.4.3
+Date: Fri, 09 Feb 2024 17:13:39 +0000
+Message-ID: <287529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287528/commits/a1232992ac16a1c9b094895cc3ad677bf34ee450
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am actively working on bringing back Amazon Images for 24.05.
-Please track progress in https://github.com/nixos/amis
----
- nixos/maintainers/scripts/ec2/README.md        | 7 +++++++
- nixos/maintainers/scripts/ec2/amazon-image.nix | 2 ++
- nixos/modules/virtualisation/amazon-image.nix  | 1 +
- nixos/modules/virtualisation/amazon-init.nix   | 1 +
- 4 files changed, 11 insertions(+)
- create mode 100644 nixos/maintainers/scripts/ec2/README.md
+## Description of changes
+Diff: https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.4.2...1.4.3
 
-diff --git a/nixos/maintainers/scripts/ec2/README.md b/nixos/maintainers/scripts/ec2/README.md
-new file mode 100644
-index 000000000000..1328109d464a
---- /dev/null
-+++ b/nixos/maintainers/scripts/ec2/README.md
-@@ -0,0 +1,7 @@
-+# Amazon images
-+
-+* The `create-amis.sh` script will be replaced by https://github.com/NixOS/amis which will regularly upload AMIs per NixOS channel bump.
-+
-+* @arianvp is planning to drop zfs support
-+* @arianvp is planning to rewrite the image builder to use the repart-based image builder.
-+
-diff --git a/nixos/maintainers/scripts/ec2/amazon-image.nix b/nixos/maintainers/scripts/ec2/amazon-image.nix
-index d12339bca1f8..055d44ba6576 100644
---- a/nixos/maintainers/scripts/ec2/amazon-image.nix
-+++ b/nixos/maintainers/scripts/ec2/amazon-image.nix
-@@ -157,4 +157,6 @@ in {
-       '';
-     };
-   in if config.ec2.zfs.enable then zfsBuilder else extBuilder;
-+
-+  meta.maintainers = with maintainers; [ arianvp ];
- }
-diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-index f0d9b95f81f6..c7fe1bed5159 100644
---- a/nixos/modules/virtualisation/amazon-image.nix
-+++ b/nixos/modules/virtualisation/amazon-image.nix
-@@ -103,4 +103,5 @@ in
-     # (e.g. it depends on GTK).
-     services.udisks2.enable = false;
-   };
-+  meta.maintainers = with maintainers; [ arianvp ];
- }
-diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
-index 8b98f2e32dd5..8475097df07c 100644
---- a/nixos/modules/virtualisation/amazon-init.nix
-+++ b/nixos/modules/virtualisation/amazon-init.nix
-@@ -84,4 +84,5 @@ in {
-       };
-     };
-   };
-+  meta.maintainers = with maintainers; [ arianvp ];
- }
+Changelog: https://gitlab.gnome.org/GNOME/libadwaita/-/blob/1.4.3/NEWS
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287529
+base-commit: 2b8f6caf140acef803b06cd0b18ebe5f7d4e5680

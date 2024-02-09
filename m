@@ -1,26 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.37 -> 1.34.38
-Date: Fri, 09 Feb 2024 08:28:38 +0000
-Message-ID: <287413.c1935514383@nixpkgs.nixlore.dev>
-In-Reply-To: <287413@nixpkgs.nixlore.dev>
-References: <287413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.1.5 -> 24.2.0
+Date: Fri, 09 Feb 2024 08:29:26 +0000
+Message-ID: <287409.r1871877661@nixpkgs.nixlore.dev>
+In-Reply-To: <287409@nixpkgs.nixlore.dev>
+References: <287409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287413#issuecomment-1935514383
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287409#pullrequestreview-1871877661
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287413` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  8 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.dsnap
-- python311Packages.dsnap.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
+Reviewed-by: pbek <pbek@users.noreply.github.com>

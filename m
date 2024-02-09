@@ -1,69 +1,55 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python3Packages.pyscaffold: init at 4.5
-Date: Fri, 09 Feb 2024 22:29:43 +0000
-Message-ID: <287595.patch.08da8d7768da@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python3Packages.pyscaffoldext-cookiecutter: init at 0.1
+Date: Fri, 09 Feb 2024 22:29:44 +0000
+Message-ID: <287595.patch.d5af0d414f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/08da8d7768da504d940a9f4530cf7fdb0c37062a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/d5af0d414f0c7ae6d31cbaaf102c385852c17b7c
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyscaffold/default.nix     | 108 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscaffold/default.nix
+ .../pyscaffoldext-cookiecutter/default.nix    | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscaffold/default.nix b/pkgs/development/python-modules/pyscaffold/default.nix
+diff --git a/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix b/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
 new file mode 100644
-index 000000000000..ae7d7d5fff9c
+index 000000000000..88027434e195
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscaffold/default.nix
-@@ -0,0 +1,108 @@
++++ b/pkgs/development/python-modules/pyscaffoldext-cookiecutter/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
 +, setuptools-scm
 +, wheel
-+, colorama
-+, configupdater
++, cookiecutter
 +, importlib-metadata
-+, packaging
-+, platformdirs
-+, tomlkit
++, pyscaffold
++, configupdater
 +, pre-commit
-+, pyscaffoldext-cookiecutter
-+, pyscaffoldext-custom-extension
-+, pyscaffoldext-django
-+, pyscaffoldext-dsproject
-+, pyscaffoldext-markdown
-+, pyscaffoldext-travis
-+, virtualenv
-+, build
-+, certifi
-+, flake8
 +, pytest
 +, pytest-cov
-+, pytest-randomly
 +, pytest-xdist
-+, sphinx
 +, tox
++, virtualenv
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscaffold";
-+  version = "4.5";
++  pname = "pyscaffoldext-cookiecutter";
++  version = "0.1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "PyScaffold";
-+    inherit version;
-+    hash = "sha256-2En5ouFb3PFl4Z+Wg18LF+Gi1Z1MVhxEW4J6CB3m0mI=";
++    inherit pname version;
++    hash = "sha256-H++p/kPASs3IWk39fCXzq20QmMPGkG0bDTnVAm773cU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -72,75 +58,43 @@ index 000000000000..ae7d7d5fff9c
 +    wheel
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.cfg --replace "platformdirs>=2,<4" "platformdirs"
-+  '';
-+
 +  propagatedBuildInputs = [
-+    colorama
-+    configupdater
++    cookiecutter
 +    importlib-metadata
-+    packaging
-+    platformdirs
-+    setuptools
-+    setuptools-scm
-+    tomlkit
++    pyscaffold
 +  ];
 +
 +  passthru.optional-dependencies = {
-+    all = [
-+      pre-commit
-+      pyscaffoldext-cookiecutter
-+      pyscaffoldext-custom-extension
-+      pyscaffoldext-django
-+      pyscaffoldext-dsproject
-+      pyscaffoldext-markdown
-+      pyscaffoldext-travis
-+      virtualenv
-+    ];
-+    ds = [
-+      pyscaffoldext-dsproject
-+    ];
-+    md = [
-+      pyscaffoldext-markdown
-+    ];
 +    testing = [
-+      build
-+      certifi
-+      flake8
++      configupdater
 +      pre-commit
 +      pytest
 +      pytest-cov
-+      pytest-randomly
 +      pytest-xdist
-+      setuptools
 +      setuptools-scm
-+      sphinx
-+      tomlkit
 +      tox
 +      virtualenv
-+      wheel
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "pyscaffold" ];
++  pythonImportsCheck = [ "pyscaffoldext.cookiecutter" ];
 +
 +  meta = with lib; {
-+    description = "Template tool for putting up the scaffold of a Python project";
-+    homepage = "https://pypi.org/project/PyScaffold/";
++    description = "Integration of Cookiecutter project templates into PyScaffold (see: https://github.com/cookiecutter/cookiecutter";
++    homepage = "https://pypi.org/project/pyscaffoldext-cookiecutter/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ matthewcroughan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3bb8bc2d66ef..04f1d9d0b287 100644
+index 04f1d9d0b287..6799321f6e9e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11245,6 +11245,8 @@ self: super: with self; {
-     inherit (pkgs.darwin.apple_sdk.frameworks) PCSC;
-   };
+@@ -11247,6 +11247,8 @@ self: super: with self; {
  
-+  pyscaffold = callPackage ../development/python-modules/pyscaffold { };
+   pyscaffold = callPackage ../development/python-modules/pyscaffold { };
+ 
++  pyscaffoldext-cookiecutter = callPackage ../development/python-modules/pyscaffoldext-cookiecutter { };
 +
    pyscf = callPackage ../development/python-modules/pyscf { };
  

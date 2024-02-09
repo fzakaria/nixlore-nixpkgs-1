@@ -1,25 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
-Date: Fri, 09 Feb 2024 15:47:07 +0000
-Message-ID: <285249.rc1484498751@nixpkgs.nixlore.dev>
-In-Reply-To: <285249.rc1483147532@nixpkgs.nixlore.dev>
-References: <285249@nixpkgs.nixlore.dev> <285249.rc1483147532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
+Date: Fri, 09 Feb 2024 15:50:13 +0000
+Message-ID: <285295.c1936166960@nixpkgs.nixlore.dev>
+In-Reply-To: <285295@nixpkgs.nixlore.dev>
+References: <285295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#discussion_r1484498751
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#issuecomment-1936166960
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -247,6 +248,9 @@ in buildPythonPackage rec {
->    # Also avoids pytorch exporting the headers of pybind11
->    USE_SYSTEM_PYBIND11 = true;
->  
-> +  # NB technical debt: building without NNPACK as workaround for missing `six`
-> +  USE_NNPACK = 0;
+Same error with:
 
-> Agreed, I suspect NNPACK is not the headlining feature for most users, myself also included. I think it makes for this to not be a blocker to merging.
+```nix
+NIX_CFLAGS_COMPILE = lib.optionalString (pslSupport && stdenv.hostPlatform.isStatic)
+  "-I${lib.getDev libpsl}/include -I${lib.getDev libunistring}/include -I${lib.getDev libidn2}/include";
+NIX_LDFLAGS = lib.optionalString (pslSupport && stdenv.hostPlatform.isStatic)
+  "-L${lib.getLib libpsl}/lib -L${lib.getLib libunistring}/lib -L${lib.getLib libidn2}/lib -lunistring -lidn2";
+```
 
-I agree. I will then mark this comment as resolved.
+> Do you have any insight into how likely things from the curl TODO are to end up being done?
+
+It looks like things are regularly removed from the TODO, because they've gotten implemented. I do not have a timeline or an idea how long this could take. I agree that this situation is less than ideal.
+
+The alternative would be to skip libpsl on static builds for now.

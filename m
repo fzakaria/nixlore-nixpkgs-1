@@ -1,61 +1,130 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/31] python311Packages.knx-frontend:
-Date: Fri, 09 Feb 2024 12:49:04 +0000
-Message-ID: <287480.patch.1df12b67e8a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/31] python311Packages.matrix-nio: 0.22.1 -> 0.24.0
+Date: Fri, 09 Feb 2024 12:49:05 +0000
+Message-ID: <287480.patch.830041e0cd8d@nixpkgs.nixlore.dev>
 In-Reply-To: <287480@nixpkgs.nixlore.dev>
 References: <287480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/1df12b67e8a9aa2a38f7acdef0e3ec3e4debe16f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/830041e0cd8d63096c8c974deea487edd80babba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/knx-frontend/releases/tag/2024.1.20.105944
+https://github.com/poljar/matrix-nio/blob/0.24.0/CHANGELOG.md
 ---
- .../python-modules/knx-frontend/default.nix      | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ .../python-modules/matrix-nio/default.nix     | 59 ++++++++++---------
+ 1 file changed, 30 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 47b9fa4d8357..6b6a1cff6700 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -1,35 +1,23 @@
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index db6b13b0fcc3..821b33b804f1 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -1,54 +1,57 @@
  { lib
  , buildPythonPackage
--, fetchpatch
- , fetchPypi
- , setuptools
--, wheel
+ , fetchFromGitHub
+-, logbook
++
++# build-system
++, poetry-core
++
++# dependencies
+ , aiofiles
+ , aiohttp
+ , aiohttp-socks
+-, aioresponses
+-, atomicwrites
+-, attrs
+-, cachetools
+-, faker
+-, future
+-, git
+ , h11
+ , h2
+-, hypothesis
+ , jsonschema
+-, peewee
+-, poetry-core
+-, py
+ , pycryptodome
++, unpaddedbase64
++
++# optional-dependencies
++, atomicwrites
++, cachetools
++, peewee
++, python-olm
++
++# tests
++, aioresponses
++, faker
++, hpack
++, hyperframe
++, hypothesis
+ , pytest-aiohttp
+ , pytest-benchmark
+ , pytestCheckHook
+-, python-olm
+-, unpaddedbase64
++
++# passthru tests
++, nixosTests
++, opsdroid
++, pantalaimon
++, weechatScripts
++, zulip
  }:
  
  buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2023.6.23.191712";
-+  version = "2024.1.20.105944";
+   pname = "matrix-nio";
+-  version = "0.22.1";
++  version = "0.24.0";
    format = "pyproject";
  
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-MeurZ6731qjeBK6HTwXYLVs6+nXF9Hf1p8/NNwxmae4=";
-+    hash = "sha256-5u+BaZjbGpIpQd3k+u5NC099TQuiwGKdE/EoIWny01I=";
+   src = fetchFromGitHub {
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    hash = "sha256-hFSS2Nys95YJgBNED8SBan24iRo2q/UOr6pqUPAF5Ms=";
++    hash = "sha256-XlswVHLvKOi1qr+I7Mbm4IBjn1DG7glgDsNY48NA5Ew=";
    };
  
--  patches = [
--    # https://github.com/XKNX/knx-frontend/pull/96
--    (fetchpatch {
--      name = "relax-setuptools-dependency.patch";
--      url = "https://github.com/XKNX/knx-frontend/commit/72ac6dc42eeeb488992b0709ee58ea4a79287817.patch";
--      hash = "sha256-EpfgEq4pIx7ahqJZalzo30ruj8NlZYHcKHxFXCGL98w=";
--    })
--  ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace 'aiofiles = "^0.6.0"' 'aiofiles = "*"' \
+-      --replace 'h11 = "^0.12.0"' 'h11 = "*"' \
+-      --replace 'cachetools = { version = "^4.2.1", optional = true }' 'cachetools = { version = "*", optional = true }' \
+-      --replace 'aiohttp-socks = "^0.7.0"' 'aiohttp-socks = "*"'
+-  '';
 -
    nativeBuildInputs = [
-     setuptools
--    wheel
+-    git
+     poetry-core
    ];
  
-   pythonImportsCheck = [
+@@ -56,12 +59,9 @@ buildPythonPackage rec {
+     aiofiles
+     aiohttp
+     aiohttp-socks
+-    attrs
+-    future
+     h11
+     h2
+     jsonschema
+-    logbook
+     pycryptodome
+     unpaddedbase64
+   ];
+@@ -78,8 +78,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aioresponses
+     faker
++    hpack
++    hyperframe
+     hypothesis
+-    py
+     pytest-aiohttp
+     pytest-benchmark
+     pytestCheckHook

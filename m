@@ -1,15 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/77] Merge staging-next-23.11 into staging-23.11
-Date: Fri, 09 Feb 2024 09:43:04 +0000
-Message-ID: <287448.patch.fd74daeb6e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/77] python3Packages.pillow: 10.1.0 -> 10.2.0
+Date: Fri, 09 Feb 2024 09:43:05 +0000
+Message-ID: <287448.patch.8093a679dabb@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/fd74daeb6e3c39189159491504a8e9f38a43cc42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/8093a679dabbe9f8e2845b1d863a78aef625a4a2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit fd74daeb6e3c39189159491504a8e9f38a43cc42 is a merge and has no patch of its own.]
+note pypi package name has been lowercased
+
+(cherry picked from commit e35a2e2fe339efdeb9493fc6e4b29f39992afe0c)
+---
+ pkgs/development/python-modules/pillow/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 3b5dffb42cf0..968b36b737b1 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -12,15 +12,15 @@
+ 
+ import ./generic.nix (rec {
+   pname = "pillow";
+-  version = "10.1.0";
++  version = "10.2.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+-    pname = "Pillow";
++    pname = "pillow";
+     inherit version;
+-    hash = "sha256-5r+N5sNu2WyG6jtuHVJzxT9G71GKBiRkzX713Sz5Ljg=";
++    hash = "sha256-6H8LLHgVfhLXaGsn1jwHD9ZdmU6N2ubzKODc9KDNAH4=";
+   };
+ 
+   passthru.tests = {

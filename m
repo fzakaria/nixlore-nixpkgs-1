@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport staging-23.11] python311: 3.11.6 -> 3.11.8
-Date: Fri, 09 Feb 2024 08:08:28 +0000
-Message-ID: <273802.c1935491620@nixpkgs.nixlore.dev>
-In-Reply-To: <273802@nixpkgs.nixlore.dev>
-References: <273802@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: grafana on aarch64-darwin
+Date: Fri, 09 Feb 2024 16:53:52 +0000
+Message-ID: <273998.c1936265519@nixpkgs.nixlore.dev>
+In-Reply-To: <273998@nixpkgs.nixlore.dev>
+References: <273998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273802#issuecomment-1935491620
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273998#issuecomment-1936265519
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤔 looking at [description](https://github.com/python/cpython/issues/113659) of that security bug and considering past experience with python's patch-version updates, I think I'd rather wait with this after it gets through `staging-next`.
+@tel so I got around to taking a first look (sorry that it took me so long!)
+
+One question: when you do `nix-build -A grafana.goModules`, do you also have a directory called `github.com/microsoft~nix~case~hack~1` in your `result` directory? That's most likely the explanation for that.
+
+Please confirm that I'm not off chasing a different issue. But if that's the case, then we probably found a Nix bug that needs to be reported upstream.

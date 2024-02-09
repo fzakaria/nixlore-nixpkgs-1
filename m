@@ -1,67 +1,55 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/31] python311Packages.aioshelly: 7.1.0 -> 8.0.1 (#282557)
-Date: Fri, 09 Feb 2024 12:48:56 +0000
-Message-ID: <287480.patch.0adaa393a088@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/31] python311Packages.aiounifi: 69 -> 70 (#285806)
+Date: Fri, 09 Feb 2024 12:48:57 +0000
+Message-ID: <287480.patch.014a1dedd169@nixpkgs.nixlore.dev>
 In-Reply-To: <287480@nixpkgs.nixlore.dev>
 References: <287480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/0adaa393a0884744e462214aafa4d4ce8bfacbb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/014a1dedd169fbe1c559b4c1a2bc4f65d02e2a16
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aioshelly/compare/refs/tags/7.1.0...8.0.1
-https://github.com/home-assistant-libs/aioshelly/releases/tag/8.0.0
-https://github.com/home-assistant-libs/aioshelly/releases/tag/8.0.1
----
- .../python-modules/aioshelly/default.nix        | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+* python311Packages.aiounifi: 69 -> 70
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index 832bd768a8bd..4e77bc9c6509 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -3,28 +3,37 @@
- , bluetooth-data-tools
- , buildPythonPackage
- , fetchFromGitHub
-+, habluetooth
- , orjson
- , pythonOlder
-+, setuptools
-+, yarl
- }:
+* Remove maintainer
+
+---------
+
+Co-authored-by: Peter Hoeg <peter@hoeg.com>
+---
+ pkgs/development/python-modules/aiounifi/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index cf1615734d20..886c0e4d4c1e 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "7.1.0";
--  format = "setuptools";
-+  version = "8.0.1";
-+  pyproject = true;
+   pname = "aiounifi";
+-  version = "69";
++  version = "70";
+   pyproject = true;
  
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-W8oAJ7q4cAWq+RF4Hwd8cuPkEZQorsBnjmos5tVSBzc=";
-+    hash = "sha256-3W5XfSOaKCCBjDHJh8IP/5I48py3j6i2O3FfhbcQzbY=";
+   disabled = pythonOlder "3.11";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
+     repo = "aiounifi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-XYwdnG3OprHRZm3zQgoPw4VOzvvVflsQzi7+XQiASAU=";
++    hash = "sha256-yLqGqRWzuMqymGqGR1mA4oQb+tWt58lA7C/kXC5bYz8=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     bluetooth-data-tools
-+    habluetooth
-     orjson
-+    yarl
-   ];
- 
-   # Project has no test
+   postPatch = ''
+@@ -66,6 +66,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/Kane610/aiounifi";
+     changelog = "https://github.com/Kane610/aiounifi/releases/tag/v${version}";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ peterhoeg ];
++    maintainers = with maintainers; [ ];
+   };
+ }

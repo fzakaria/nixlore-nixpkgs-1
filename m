@@ -1,44 +1,39 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/77] python3Packages.pillow: 10.1.0 -> 10.2.0
-Date: Fri, 09 Feb 2024 09:43:05 +0000
-Message-ID: <287448.patch.8093a679dabb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/77]_glib:_2.78.3_=E2=86=92_2.78.4?=
+Date: Fri, 09 Feb 2024 09:43:06 +0000
+Message-ID: <287448.patch.fe810e97b2ef@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/8093a679dabbe9f8e2845b1d863a78aef625a4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/fe810e97b2ef8122c0086ab03ed3117bae18257b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-note pypi package name has been lowercased
-
-(cherry picked from commit e35a2e2fe339efdeb9493fc6e4b29f39992afe0c)
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.78.3...2.78.4
+https://gitlab.gnome.org/GNOME/glib/-/blob/2.78.4/NEWS
+(cherry picked from commit c65c8255a1964aee7702c30a2ee23fd35a8b38aa)
 ---
- pkgs/development/python-modules/pillow/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/glib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 3b5dffb42cf0..968b36b737b1 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -12,15 +12,15 @@
+diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
+index 35560613b4f2..fa3936386ed9 100644
+--- a/pkgs/development/libraries/glib/default.nix
++++ b/pkgs/development/libraries/glib/default.nix
+@@ -50,11 +50,11 @@ in
  
- import ./generic.nix (rec {
-   pname = "pillow";
--  version = "10.1.0";
-+  version = "10.2.0";
-   format = "pyproject";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glib";
+-  version = "2.78.3";
++  version = "2.78.4";
  
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    pname = "Pillow";
-+    pname = "pillow";
-     inherit version;
--    hash = "sha256-5r+N5sNu2WyG6jtuHVJzxT9G71GKBiRkzX713Sz5Ljg=";
-+    hash = "sha256-6H8LLHgVfhLXaGsn1jwHD9ZdmU6N2ubzKODc9KDNAH4=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
+-    sha256 = "YJgB3Tc3luUVlyv5X8Cy2qRFRUge4vRlxPIE0iSyvCE=";
++    sha256 = "sha256-JLjgZy3KEgzDLTlLzLhYROcy4E/nXRi7BXOy28dUj2M=";
    };
  
-   passthru.tests = {
+   patches = lib.optionals stdenv.isDarwin [

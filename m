@@ -1,125 +1,53 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/postgresql: drop ensurePermissions option
-Date: Fri, 09 Feb 2024 22:53:08 +0000
-Message-ID: <287602.patch.d363f526259b@nixpkgs.nixlore.dev>
-In-Reply-To: <287602@nixpkgs.nixlore.dev>
-References: <287602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubevpn: fix source hash
+Date: Fri, 09 Feb 2024 22:54:00 +0000
+Message-ID: <287603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287602/commits/d363f526259bb22416d885e244c89061515d0b23
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287603
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...effectively what was planned already in #266270, but it was too late
-because the branches were restricted and didn't allow any breaking
-changes anymore.
+Without the change build fails as:
 
-It also suffers from the same issue that we already had when discussing
-this the last time[1] when `ensureDBOwnership` was ultimately introduced
-as band-aid fix: newly created users don't get CREATE permission on
-the `public` schema anymore (since psql 15), even with `ALL PRIVILEGES`.
+    error: hash mismatch in fixed-output derivation '/nix/store/x9481hd8x9ln221m2f6c2dl508cy3xsk-source.drv':
+         specified: sha256-/WXJmqgfA2hG+1y62uvTMLbPWbamUObfGpgEBUJwgE4=
+            got:    sha256-inGqkkzXPjg2VHtPZEPWDTuioPchrf/kiLGjvgXpcI4=
 
-If one's use-case is more sophisticated than having a single owner, it's
-questionable anyways if this module is the correct tool since
-permissions aren't dropped on a change to this option or a removal which
-is pretty surprising in the context of NixOS.
+## Description of changes
 
-[1] https://github.com/NixOS/nixpkgs/pull/266270
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../manual/release-notes/rl-2405.section.md   |  5 +++
- .../modules/services/databases/postgresql.nix | 43 -------------------
- 2 files changed, 5 insertions(+), 43 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index bbe59b002003..e2569f4d937c 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -91,6 +91,11 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
-   [v0.31](https://github.com/derailed/k9s/releases/tag/v0.31.0) for details. It is recommended
-   to back up your current configuration and let k9s recreate the new base configuration.
- 
-+- The option `services.postgresql.ensureUsers._.ensurePermissions` has been removed as it's
-+  not declarative and is broken with newer postgresql versions. Consider using
-+  [](#opt-services.postgresql.ensureUsers._.ensureDBOwnership)
-+  instead or a tool that's more suited for managing the data inside a postgresql database.
-+
- - `idris2` was updated to v0.7.0. This version introduces breaking changes. Check out the [changelog](https://github.com/idris-lang/Idris2/blob/v0.7.0/CHANGELOG.md#v070) for details.
- 
- - `neo4j` has been updated to 5, you may want to read the [release notes for Neo4j 5](https://neo4j.com/release-notes/database/neo4j-5/)
-diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index ed5915735730..c4e76c82ba5c 100644
---- a/nixos/modules/services/databases/postgresql.nix
-+++ b/nixos/modules/services/databases/postgresql.nix
-@@ -161,33 +161,6 @@ in
-               '';
-             };
- 
--            ensurePermissions = mkOption {
--              type = types.attrsOf types.str;
--              default = {};
--              visible = false; # This option has been deprecated.
--              description = lib.mdDoc ''
--                This option is DEPRECATED and should not be used in nixpkgs anymore,
--                use `ensureDBOwnership` instead. It can also break with newer
--                versions of PostgreSQL (≥ 15).
--
--                Permissions to ensure for the user, specified as an attribute set.
--                The attribute names specify the database and tables to grant the permissions for.
--                The attribute values specify the permissions to grant. You may specify one or
--                multiple comma-separated SQL privileges here.
--
--                For more information on how to specify the target
--                and on which privileges exist, see the
--                [GRANT syntax](https://www.postgresql.org/docs/current/sql-grant.html).
--                The attributes are used as `GRANT ''${attrValue} ON ''${attrName}`.
--              '';
--              example = literalExpression ''
--                {
--                  "DATABASE \"nextcloud\"" = "ALL PRIVILEGES";
--                  "ALL TABLES IN SCHEMA public" = "ALL PRIVILEGES";
--                }
--              '';
--            };
--
-             ensureDBOwnership = mkOption {
-               type = types.bool;
-               default = false;
-@@ -460,16 +433,6 @@ in
-         Offender: ${name} has not been found among databases.
-       '';
-     }) cfg.ensureUsers;
--    # `ensurePermissions` is now deprecated, let's avoid it.
--    warnings = lib.optional (any ({ ensurePermissions, ... }: ensurePermissions != {}) cfg.ensureUsers) "
--      `services.postgresql.ensureUsers.*.ensurePermissions` is used in your expressions,
--      this option is known to be broken with newer PostgreSQL versions,
--      consider migrating to `services.postgresql.ensureUsers.*.ensureDBOwnership` or
--      consult the release notes or manual for more migration guidelines.
--
--      This option will be removed in NixOS 24.05 unless it sees significant
--      maintenance improvements.
--    ";
- 
-     services.postgresql.settings =
-       {
-@@ -583,11 +546,6 @@ in
-               concatMapStrings
-               (user:
-               let
--                  userPermissions = concatStringsSep "\n"
--                    (mapAttrsToList
--                      (database: permission: ''$PSQL -tAc 'GRANT ${permission} ON ${database} TO "${user.name}"' '')
--                      user.ensurePermissions
--                    );
-                   dbOwnershipStmt = optionalString
-                     user.ensureDBOwnership
-                     ''$PSQL -tAc 'ALTER DATABASE "${user.name}" OWNER TO "${user.name}";' '';
-@@ -599,7 +557,6 @@ in
-                   userClauses = ''$PSQL -tAc 'ALTER ROLE "${user.name}" ${concatStringsSep " " clauseSqlStatements}' '';
-                 in ''
-                   $PSQL -tAc "SELECT 1 FROM pg_roles WHERE rolname='${user.name}'" | grep -q 1 || $PSQL -tAc 'CREATE USER "${user.name}"'
--                  ${userPermissions}
-                   ${userClauses}
- 
-                   ${dbOwnershipStmt}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287603
+base-commit: f97db0076776db83382483a1c9d9abcf998860c8

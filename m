@@ -1,39 +1,39 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.pyscaffoldext-custom-extension: init at 0.6.3
-Date: Fri, 09 Feb 2024 22:29:45 +0000
-Message-ID: <287595.patch.6d54556d2520@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.pyscaffoldext-dsproject: init at 0.7.2
+Date: Fri, 09 Feb 2024 22:29:46 +0000
+Message-ID: <287595.patch.7f85c3a690ae@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/6d54556d252066d5d3437ba989ebafbf6e2b1b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/7f85c3a690aef6e5a98dc286de71dc0c82295b5f
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 63 +++++++++++++++++++
+ .../pyscaffoldext-dsproject/default.nix       | 62 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix b/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
+diff --git a/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
 new file mode 100644
-index 000000000000..9d47769bdf02
+index 000000000000..e85bcc3b8e0e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscaffoldext-custom-extension/default.nix
-@@ -0,0 +1,63 @@
++++ b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
+@@ -0,0 +1,62 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
 +, setuptools
 +, setuptools-scm
 +, wheel
-+, configupdater
 +, importlib-metadata
-+, packaging
 +, pyscaffold
++, pyscaffoldext-markdown
++, configupdater
 +, pre-commit
 +, pytest
 +, pytest-cov
@@ -43,13 +43,13 @@ index 000000000000..9d47769bdf02
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscaffoldext-custom-extension";
-+  version = "0.6.3";
++  pname = "pyscaffoldext-dsproject";
++  version = "0.7.2";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-xHtKNqLSCTlbbXubADfLYjD3/53WfM65rRuh9RsyeN4=";
++    hash = "sha256-SF99noD6C31p4LWlwVAwArPYeNspF+ARK8Dzl5B1T9g=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -59,10 +59,9 @@ index 000000000000..9d47769bdf02
 +  ];
 +
 +  propagatedBuildInputs = [
-+    configupdater
 +    importlib-metadata
-+    packaging
 +    pyscaffold
++    pyscaffoldext-markdown
 +  ];
 +
 +  passthru.optional-dependencies = {
@@ -78,24 +77,24 @@ index 000000000000..9d47769bdf02
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "pyscaffoldext.custom_extension" ];
++  pythonImportsCheck = [ "pyscaffoldext.dsproject" ];
 +
 +  meta = with lib; {
-+    description = "PyScaffold extension to create a custom PyScaffold extension";
-+    homepage = "https://pypi.org/project/pyscaffoldext-custom-extension/";
++    description = "PyScaffold extension for Data Science projects";
++    homepage = "https://pypi.org/project/pyscaffoldext-dsproject/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ matthewcroughan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6799321f6e9e..9960f17badf0 100644
+index 9960f17badf0..a2ae156fd1bf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11249,6 +11249,8 @@ self: super: with self; {
+@@ -11251,6 +11251,8 @@ self: super: with self; {
  
-   pyscaffoldext-cookiecutter = callPackage ../development/python-modules/pyscaffoldext-cookiecutter { };
+   pyscaffoldext-custom-extension = callPackage ../development/python-modules/pyscaffoldext-custom-extension { };
  
-+  pyscaffoldext-custom-extension = callPackage ../development/python-modules/pyscaffoldext-custom-extension { };
++  pyscaffoldext-dsproject = callPackage ../development/python-modules/pyscaffoldext-dsproject { };
 +
    pyscf = callPackage ../development/python-modules/pyscf { };
  

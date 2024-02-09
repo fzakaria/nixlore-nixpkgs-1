@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-02-01
-Date: Fri, 09 Feb 2024 00:35:28 +0000
-Message-ID: <285969.merged.1707438928@nixpkgs.nixlore.dev>
-In-Reply-To: <285969@nixpkgs.nixlore.dev>
-References: <285969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2024-02-03
+Date: Fri, 09 Feb 2024 00:38:16 +0000
+Message-ID: <285983.c1935149851@nixpkgs.nixlore.dev>
+In-Reply-To: <285983@nixpkgs.nixlore.dev>
+References: <285983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285969
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285983#issuecomment-1935149851
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75fb7bbc294a633638b17d89657def14951a63e6.
+Have been unable to debug a build hang of samba for i686: https://github.com/NixOS/nixpkgs/issues/287339
+
+UnU

@@ -1,17 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ml21" <ml21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-stage-1: Remove systemd-gpt-auto-generator
-Date: Fri, 09 Feb 2024 17:12:55 +0000
-Message-ID: <277703.c1936292489@nixpkgs.nixlore.dev>
-In-Reply-To: <277703@nixpkgs.nixlore.dev>
-References: <277703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildDotnetModule: Set NuGet.config path explicitly
+Date: Fri, 09 Feb 2024 21:02:58 +0000
+Message-ID: <277713.c1936598508@nixpkgs.nixlore.dev>
+In-Reply-To: <277713@nixpkgs.nixlore.dev>
+References: <277713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277703#issuecomment-1936292489
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277713#issuecomment-1936598508
+X-GitHub-Login: ml21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like https://github.com/NixOS/nixpkgs/pull/282022 substantially more than this one, for what it's worth. 🔢 
+> > Please, merge this pr...
+> > @Prunkles thank you, I really need this feature (I use own isoliated baget server)
+> 
+> @ml21 Didn't you confuse this PR with #277702? The baget issues are fixed by it, not by this PR
 
-Does this PR also belong on the "Systemd in Stage 1" board?
+Probably I don’t (but I’m newbie in nix and can be wrong) - I have isolated baget server and nuget.config in dotnet project. And when I use buildDotnetModule, it tries to restore from nuget.org instead my baget.

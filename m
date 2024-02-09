@@ -1,15 +1,15 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoundmeter: init at 1.3
-Date: Fri, 09 Feb 2024 21:26:07 +0000
-Message-ID: <287443.r1873219876@nixpkgs.nixlore.dev>
-In-Reply-To: <287443@nixpkgs.nixlore.dev>
-References: <287443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar: fix impure dependency on /bin/sh
+Date: Fri, 09 Feb 2024 21:30:49 +0000
+Message-ID: <287550.c1936629923@nixpkgs.nixlore.dev>
+In-Reply-To: <287550@nixpkgs.nixlore.dev>
+References: <287550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287443#pullrequestreview-1873219876
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287550#issuecomment-1936629923
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The default symlink is merely a compromise; not every system has `/bin/sh`. Why would we _intentionally_ leave in impurity in the case of waybar?

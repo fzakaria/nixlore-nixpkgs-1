@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cbrewster" <cbrewster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.qdrant-client: 1.7.2 -> 1.7.3
-Date: Fri, 09 Feb 2024 00:41:23 +0000
-Message-ID: <287343.patch.f2397e2ef8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <287343@nixpkgs.nixlore.dev>
-References: <287343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermitcli: init at 0.28.2
+Date: Fri, 09 Feb 2024 00:43:24 +0000
+Message-ID: <287322.rc1483742666@nixpkgs.nixlore.dev>
+In-Reply-To: <287322.rc1483735656@nixpkgs.nixlore.dev>
+References: <287322@nixpkgs.nixlore.dev> <287322.rc1483735656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287343/commits/f2397e2ef8b7cfe01e956516bf1cc6ab2d1b6d4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287322#discussion_r1483742666
+X-GitHub-Login: cbrewster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/qdrant-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://cashapp.github.io/hermit";
+> +    description = "Hermit manages isolated, self-bootstrapping sets of tools in software projects.";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ cbrewster ];
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/development/python-modules/qdrant-client/default.nix b/pkgs/development/python-modules/qdrant-client/default.nix
-index 8913cc5d64db..27b453c497dc 100644
---- a/pkgs/development/python-modules/qdrant-client/default.nix
-+++ b/pkgs/development/python-modules/qdrant-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "qdrant-client";
--  version = "1.7.2";
-+  version = "1.7.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "qdrant";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-nGZV8ORThVxH+Q1xfpqUwPGw6LUoTZXj4KgfTLCvUEc=";
-+    hash = "sha256-VU2/kK7zpiuHbPtt1Qh8pdgen4KoIIKsyC479LATO84=";
-   };
- 
-   nativeBuildInputs = [
+I see many Go packages don't set platforms at all, is that a reasonable default here?

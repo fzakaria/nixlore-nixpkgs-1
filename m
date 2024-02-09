@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.boto3-stubs: 1.34.37 -> 1.34.38
-Date: Fri, 09 Feb 2024 09:29:35 +0000
-Message-ID: <287413.merged.1707470975@nixpkgs.nixlore.dev>
-In-Reply-To: <287413@nixpkgs.nixlore.dev>
-References: <287413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] postgresql: 12.17 -> 12.18, 13.13 -> 13.14, 14.10 -> 14.11, 15.5 -> 15.6, 16.1 -> 16.2
+Date: Fri, 09 Feb 2024 09:30:19 +0000
+Message-ID: <287353.c1935594391@nixpkgs.nixlore.dev>
+In-Reply-To: <287353@nixpkgs.nixlore.dev>
+References: <287353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287413
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287353#issuecomment-1935594391
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba1cd08e572f9c126cbf9dd94e0ea21325dfe693.
+Ah now, that revert was the culprit probably.  Anyway, picked everything by ff1b47eefd42

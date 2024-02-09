@@ -1,12 +1,12 @@
 From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 7.4.0 -> 7.5.1
-Date: Fri, 09 Feb 2024 19:29:51 +0000
-Message-ID: <287520.r1873068992@nixpkgs.nixlore.dev>
-In-Reply-To: <287520@nixpkgs.nixlore.dev>
-References: <287520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyberchef: 10.6.0 -> 10.7.0
+Date: Fri, 09 Feb 2024 19:32:48 +0000
+Message-ID: <287428.r1873072973@nixpkgs.nixlore.dev>
+In-Reply-To: <287428@nixpkgs.nixlore.dev>
+References: <287428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287520#pullrequestreview-1873068992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287428#pullrequestreview-1873072973
 X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

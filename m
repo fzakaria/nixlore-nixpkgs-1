@@ -1,45 +1,15 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfxr: fix segfault
-Date: Fri, 09 Feb 2024 10:27:48 +0000
-Message-ID: <287460.patch.9f17995b4177@nixpkgs.nixlore.dev>
-In-Reply-To: <287460@nixpkgs.nixlore.dev>
-References: <287460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlJitPackages.timescaledb: 2.13.1 -> 2.14.0
+Date: Fri, 09 Feb 2024 10:28:45 +0000
+Message-ID: <287377.closed.1707474525@nixpkgs.nixlore.dev>
+In-Reply-To: <287377@nixpkgs.nixlore.dev>
+References: <287377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287460/commits/9f17995b41779ca94c7edb55f7ab6153c0300180
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287377
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #165010
----
- pkgs/applications/audio/sfxr/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/pkgs/applications/audio/sfxr/default.nix b/pkgs/applications/audio/sfxr/default.nix
-index 1a35fe8830f4..caef7fdd19a0 100644
---- a/pkgs/applications/audio/sfxr/default.nix
-+++ b/pkgs/applications/audio/sfxr/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchurl
-+, fetchpatch
- , pkg-config
- , desktop-file-utils
- , SDL
-@@ -17,6 +18,14 @@ stdenv.mkDerivation rec {
-     sha256 = "0dfqgid6wzzyyhc0ha94prxax59wx79hqr25r6if6by9cj4vx4ya";
-   };
- 
-+  patches = [
-+    # Fix segfault
-+    (fetchpatch {
-+      url = "https://src.fedoraproject.org/rpms/sfxr/raw/223e58e68857c2018ced635e8209bb44f3616bf8/f/sfxr-sdl-gcc8x.patch";
-+      hash = "sha256-etn4AutkNrhEDH9Ep8MhH9JSJEd7V/JXwjQua5uhAmg=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace Makefile --replace "usr/" ""
-     substituteInPlace sdlkit.h --replace \
+Closed without merging.

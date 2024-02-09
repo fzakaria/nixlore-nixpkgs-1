@@ -1,12 +1,12 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] lib.attrsets: Remove unneeded polyfills
-Date: Fri, 09 Feb 2024 04:42:45 +0000
-Message-ID: <287369.patch.31d23ba418c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] lib.lists: Remove unneeded polyfills
+Date: Fri, 09 Feb 2024 04:42:46 +0000
+Message-ID: <287369.patch.46fd25dda92b@nixpkgs.nixlore.dev>
 In-Reply-To: <287369@nixpkgs.nixlore.dev>
 References: <287369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369/commits/31d23ba418c16c2c5c81439182ac41dca6fd323d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369/commits/46fd25dda92b6bcd1baafb0df806f4fc18305305
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,83 @@ Content-Transfer-Encoding: 8bit
 
 Nix 2.3 (the minimum version needed to evaluate Nixpkgs) supports these, so no need to keep them around.
 ---
- lib/attrsets.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ lib/lists.nix | 31 +++++--------------------------
+ 1 file changed, 5 insertions(+), 26 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 0e896a93156d..4f7d795c397f 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -2,10 +2,10 @@
- { lib }:
- 
- let
--  inherit (builtins) head tail length;
--  inherit (lib.trivial) id mergeAttrs warn;
-+  inherit (builtins) head length;
-+  inherit (lib.trivial) mergeAttrs warn;
-   inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
--  inherit (lib.lists) foldr foldl' concatMap concatLists elemAt all partition groupBy take foldl;
-+  inherit (lib.lists) foldr foldl' concatMap elemAt all partition groupBy take foldl;
+diff --git a/lib/lists.nix b/lib/lists.nix
+index b612bc16697e..05216c1a66eb 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -4,7 +4,6 @@ let
+   inherit (lib.strings) toInt;
+   inherit (lib.trivial) compare min id warn;
+   inherit (lib.attrsets) mapAttrs;
+-  inherit (lib.lists) sort;
  in
- 
  rec {
-@@ -369,7 +369,7 @@ rec {
-      Type:
-        attrValues :: AttrSet -> [Any]
+ 
+@@ -172,7 +171,7 @@ rec {
+        concatMap (x: [x] ++ ["z"]) ["a" "b"]
+        => [ "a" "z" "b" "z" ]
    */
--  attrValues = builtins.attrValues or (attrs: attrVals (attrNames attrs) attrs);
-+  attrValues = builtins.attrValues;
+-  concatMap = builtins.concatMap or (f: list: concatLists (map f list));
++  concatMap = builtins.concatMap;
  
- 
-   /* Given a set of attribute names, return the set of the corresponding
-@@ -398,8 +398,7 @@ rec {
-      Type:
-        catAttrs :: String -> [AttrSet] -> [Any]
+   /* Flatten the argument into a single list; that is, nested lists are
+      spliced into the top-level lists.
+@@ -316,7 +315,7 @@ rec {
+        any isString [ 1 { } ]
+        => false
    */
--  catAttrs = builtins.catAttrs or
--    (attr: l: concatLists (map (s: if s ? ${attr} then [s.${attr}] else []) l));
-+  catAttrs = builtins.catAttrs;
+-  any = builtins.any or (pred: foldr (x: y: if pred x then true else y) false);
++  any = builtins.any;
  
- 
-   /* Filter an attribute set by removing all attributes for which the
-@@ -608,9 +607,7 @@ rec {
-      Type:
-        mapAttrs :: (String -> Any -> Any) -> AttrSet -> AttrSet
+   /* Return true if function `pred` returns true for all elements of
+      `list`.
+@@ -329,7 +328,7 @@ rec {
+        all (x: x < 3) [ 1 2 3 ]
+        => false
    */
--  mapAttrs = builtins.mapAttrs or
--    (f: set:
--      listToAttrs (map (attr: { name = attr; value = f attr set.${attr}; }) (attrNames set)));
-+  mapAttrs = builtins.mapAttrs;
+-  all = builtins.all or (pred: foldr (x: y: if pred x then y else false) true);
++  all = builtins.all;
  
+   /* Count how many elements of `list` match the supplied predicate
+      function.
+@@ -428,12 +427,7 @@ rec {
+        partition (x: x > 2) [ 5 1 2 3 4 ]
+        => { right = [ 5 3 4 ]; wrong = [ 1 2 ]; }
+   */
+-  partition = builtins.partition or (pred:
+-    foldr (h: t:
+-      if pred h
+-      then { right = [h] ++ t.right; wrong = t.wrong; }
+-      else { right = t.right; wrong = [h] ++ t.wrong; }
+-    ) { right = []; wrong = []; });
++  partition = builtins.partition;
  
-   /* Like `mapAttrs`, but allows the name of each attribute to be
+   /* Splits the elements of a list into many lists, using the return value of a predicate.
+      Predicate should return a string which becomes keys of attrset `groupBy` returns.
+@@ -602,22 +596,7 @@ rec {
+      Type:
+        sort :: (a -> a -> Bool) -> [a] -> [a]
+   */
+-  sort = builtins.sort or (
+-    strictLess: list:
+-    let
+-      len = length list;
+-      first = head list;
+-      pivot' = n: acc@{ left, right }: let el = elemAt list n; next = pivot' (n + 1); in
+-        if n == len
+-          then acc
+-        else if strictLess first el
+-          then next { inherit left; right = [ el ] ++ right; }
+-        else
+-          next { left = [ el ] ++ left; inherit right; };
+-      pivot = pivot' 1 { left = []; right = []; };
+-    in
+-      if len < 2 then list
+-      else (sort strictLess pivot.left) ++  [ first ] ++  (sort strictLess pivot.right));
++  sort = builtins.sort;
+ 
+   /*
+     Sort a list based on the default comparison of a derived property `b`.

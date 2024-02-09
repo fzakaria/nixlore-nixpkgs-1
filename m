@@ -1,29 +1,39 @@
-From: "Tom-Hubrecht" <Tom-Hubrecht@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/netbird: harden and extend options
-Date: Fri, 09 Feb 2024 17:06:03 +0000
-Message-ID: <287236.rc1484588809@nixpkgs.nixlore.dev>
-In-Reply-To: <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
-References: <287236@nixpkgs.nixlore.dev> <287236.patch.57cad5cb7274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
+Date: Fri, 09 Feb 2024 17:08:19 +0000
+Message-ID: <287249.r1872850785@nixpkgs.nixlore.dev>
+In-Reply-To: <287249@nixpkgs.nixlore.dev>
+References: <287249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287236#discussion_r1484588809
-X-GitHub-Login: Tom-Hubrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#pullrequestreview-1872850785
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird.nix b/nixos/modules/services/networking/netbird.nix
-> @@ -1,171 +1,383 @@
-> [...]
->              options = {
->                port = mkOption {
->                  type = port;
-> -                default = 51820;
-> +                example = literalExpression "51820";
->                  description = ''
-> -                  Port for the ${name} netbird interface.
-> +                  A Wireguard port this client listens on.
+Changes requested.
 
-```suggestion
-                  Port the netbird client listens on.
+Result of `nixpkgs-review pr 287249` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- sheldon
+```
+       > failures:
+       >     deprecated_directories
+       >     lock_and_source_deprecated_get_filter
+       >
+       > test result: FAILED. 7 passed; 2 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.02s
+```
+Result of `nixpkgs-review pr 287249` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- sheldon
+```
+       > failures:
+       >     deprecated_directories
+       >
+       > test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 12 filtered out; finished in 2.72s
 ```

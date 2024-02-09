@@ -1,99 +1,126 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] python3Packages.pyscaffoldext-django: init at 0.2
-Date: Fri, 09 Feb 2024 22:29:50 +0000
-Message-ID: <287595.patch.de98f2bad1ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] python3Packages.pyannote-audio: init at 3.1.1
+Date: Fri, 09 Feb 2024 22:29:51 +0000
+Message-ID: <287595.patch.59c189f3bb5f@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/de98f2bad1ec604ddf950ed7139cfd913e088d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/59c189f3bb5f0f58848c7d6fbfc500bce830dad5
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyscaffoldext-django/default.nix          | 60 +++++++++++++++++++
+ .../python-modules/pyannote-audio/default.nix | 87 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscaffoldext-django/default.nix
+ 2 files changed, 89 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyannote-audio/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscaffoldext-django/default.nix b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
+diff --git a/pkgs/development/python-modules/pyannote-audio/default.nix b/pkgs/development/python-modules/pyannote-audio/default.nix
 new file mode 100644
-index 000000000000..9a7725ad3244
+index 000000000000..1a9403493eac
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/pyannote-audio/default.nix
+@@ -0,0 +1,87 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, setuptools
-+, setuptools-scm
 +, wheel
-+, django
++, asteroid-filterbanks
++, einops
++, huggingface-hub
++, pytorch-lightning
++, omegaconf
++, pyannote-core
++, pyannote-database
++, pyannote-metrics
++, pyannote-pipeline
++, pytorch-metric-learning
++, rich
++, semver
++, soundfile
++, speechbrain
++, tensorboardx
++, torch
++, torch-audiomentations
++, torchaudio
++, torchmetrics
++, numpy
 +, pyscaffold
-+, configupdater
-+, pre-commit
-+, pytest
-+, pytest-cov
-+, pytest-xdist
-+, tox
-+, virtualenv
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscaffoldext-django";
-+  version = "0.2";
++  pname = "pyannote-audio";
++  version = "3.1.1";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-5yzF3VK/9VlCSrRsRJWX4arr9n34G2R6O5A51jTpLhg=";
++  src = fetchFromGitHub {
++    owner = "pyannote";
++    repo = "pyannote-audio";
++    rev = version;
++    hash = "sha256-BxmEJE6v+QkEaAJ2oB2LwDQIoRajv6F9SRc8lP9iRLM=";
++    fetchSubmodules = true;
 +  };
 +
 +  nativeBuildInputs = [
++    pyscaffold
 +    setuptools
-+    setuptools-scm
 +    wheel
 +  ];
 +
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "pyscaffold>=3.2a0,<3.3a0" "pyscaffold"
++    substituteInPlace requirements.txt \
++      --replace "lightning" "pytorch-lightning"
++  '';
++
 +  propagatedBuildInputs = [
-+    django
-+    pyscaffold
++    asteroid-filterbanks
++    einops
++    huggingface-hub
++    omegaconf
++    pyannote-core
++    pyannote-database
++    pyannote-metrics
++    pyannote-pipeline
++    pytorch-metric-learning
++    rich
++    semver
++    soundfile
++    speechbrain
++    tensorboardx
++    torch
++    torch-audiomentations
++    torchaudio
++    torchmetrics
++    numpy
++    pytorch-lightning
 +  ];
 +
-+  passthru.optional-dependencies = {
-+    testing = [
-+      configupdater
-+      pre-commit
-+      pytest
-+      pytest-cov
-+      pytest-xdist
-+      setuptools-scm
-+      tox
-+      virtualenv
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "pyscaffoldext.django" ];
++  pythonImportsCheck = [ "pyannote.audio" ];
 +
 +  meta = with lib; {
-+    description = "Integration of django builtin scaffold cli (django-admin) into PyScaffold";
-+    homepage = "https://pypi.org/project/pyscaffoldext-django/";
++    description = "Neural building blocks for speaker diarization: speech activity detection, speaker change detection, overlapped speech detection, speaker embedding";
++    homepage = "https://github.com/pyannote/pyannote-audio";
++    changelog = "https://github.com/pyannote/pyannote-audio/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 96b37f3a8999..22b49daa8dcf 100644
+index 22b49daa8dcf..017265bdd7ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11251,6 +11251,8 @@ self: super: with self; {
+@@ -10110,6 +10110,8 @@ self: super: with self; {
  
-   pyscaffoldext-custom-extension = callPackage ../development/python-modules/pyscaffoldext-custom-extension { };
+   pyannotate = callPackage ../development/python-modules/pyannotate { };
  
-+  pyscaffoldext-django = callPackage ../development/python-modules/pyscaffoldext-django { };
++  pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };
 +
-   pyscaffoldext-dsproject = callPackage ../development/python-modules/pyscaffoldext-dsproject { };
+   pyarlo = callPackage ../development/python-modules/pyarlo { };
  
-   pyscaffoldext-markdown = callPackage ../development/python-modules/pyscaffoldext-markdown { };
+   pyarr = callPackage ../development/python-modules/pyarr { };

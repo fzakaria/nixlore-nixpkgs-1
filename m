@@ -1,37 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.dvc-ssh: 3.0.0 -> 4.0.0
-Date: Fri, 09 Feb 2024 22:36:59 +0000
-Message-ID: <287599.patch.54620200108e@nixpkgs.nixlore.dev>
-In-Reply-To: <287599@nixpkgs.nixlore.dev>
-References: <287599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinecone: init at 0.11.0-unstable-2023-08-10
+Date: Fri, 09 Feb 2024 22:38:34 +0000
+Message-ID: <287589.rc1484865777@nixpkgs.nixlore.dev>
+In-Reply-To: <287589.patch.7e4138598b8b@nixpkgs.nixlore.dev>
+References: <287589@nixpkgs.nixlore.dev> <287589.patch.7e4138598b8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287599/commits/54620200108e33ed001f049b4cf0247fb2966232
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287589#discussion_r1484865777
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dvc-ssh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/pi/pinecone/package.nix b/pkgs/by-name/pi/pinecone/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +  pname = "pinecone";
+> +  version = "0.11.0-unstable-2023-08-10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "matrix-org";
+> +    repo = "pinecone";
+> +    rev = "ea4c33717fd74ef7d6f49490625a0fa10e3f5bbc";
+> +    sha256 = "sha256-q4EFWXSkQJ2n+xAWuBxdP7nrtv3eFql9LoavWo10dfs=";
 
-diff --git a/pkgs/development/python-modules/dvc-ssh/default.nix b/pkgs/development/python-modules/dvc-ssh/default.nix
-index eaee2a6a579e..3dd39273307f 100644
---- a/pkgs/development/python-modules/dvc-ssh/default.nix
-+++ b/pkgs/development/python-modules/dvc-ssh/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "dvc-ssh";
--  version = "3.0.0";
-+  version = "4.0.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Xlbav0mk+8/VTgS1MCide76QW8WhlflzNXQ7YM4N4iw=";
-+    hash = "sha256-WaWcoWKXauNHZRFDt+MnqpFWjxzya+yAo0TRNQURViA=";
-   };
- 
-   pythonRemoveDeps = [
+```suggestion
+    hash = "sha256-q4EFWXSkQJ2n+xAWuBxdP7nrtv3eFql9LoavWo10dfs=";
+```

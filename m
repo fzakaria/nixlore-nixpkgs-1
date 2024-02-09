@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "alezkv" <alezkv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.2.3-unstable-2024-01-26_?= =?utf-8?q?=E2=86=92_2.2.3-unstable-2024-01-29?=
-Date: Fri, 09 Feb 2024 13:51:33 +0000
-Message-ID: <287191.r1872456713@nixpkgs.nixlore.dev>
-In-Reply-To: <287191@nixpkgs.nixlore.dev>
-References: <287191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
+Date: Fri, 09 Feb 2024 13:59:34 +0000
+Message-ID: <287249.rc1484356554@nixpkgs.nixlore.dev>
+In-Reply-To: <287249.rc1483592350@nixpkgs.nixlore.dev>
+References: <287249@nixpkgs.nixlore.dev> <287249.rc1483592350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287191#pullrequestreview-1872456713
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#discussion_r1484356554
+X-GitHub-Login: alezkv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
+> @@ -11,16 +11,16 @@
+> [...]
+> +  version = "0.7.4";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rossmacarthur";
+>      repo = pname;
+> -    rev = version;
+> -    hash = "sha256-vGFR8NL3bOCUuNr0KQuAbjQMxvFbN/T9aVmf7Wxt9JU=";
+> +    rev = "9a56dcfc79c6e9f9bcf8480c162c50db013bb172";
 
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+@sikmir @seqizz I thought that having "more stable" variable like a hash here is better. Do I miss smt here?

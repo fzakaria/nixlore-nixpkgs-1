@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "hexclover" <hexclover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.86.0 -> 1.86.1
-Date: Fri, 09 Feb 2024 04:10:08 +0000
-Message-ID: <287336.merged.1707451808@nixpkgs.nixlore.dev>
-In-Reply-To: <287336@nixpkgs.nixlore.dev>
-References: <287336@nixpkgs.nixlore.dev>
+Subject: Re: `man install` reports corrupt index cache
+Date: Fri, 09 Feb 2024 04:19:18 +0000
+Message-ID: <287316.c1935311450@nixpkgs.nixlore.dev>
+In-Reply-To: <287316@nixpkgs.nixlore.dev>
+References: <287316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287336
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287316#issuecomment-1935311450
+X-GitHub-Login: hexclover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 442d407992384ed9c0e6d352de75b69079904e4e.
+Maybe this is related?
+
+https://gitlab.com/man-db/man-db/-/issues/33

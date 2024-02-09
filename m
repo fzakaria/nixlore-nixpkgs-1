@@ -1,56 +1,54 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/31] wyoming-faster-whisper: 1.1.0 -> 1.1.0
-Date: Fri, 09 Feb 2024 12:49:13 +0000
-Message-ID: <287480.patch.4d5609ff427c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/31] python311Packages.zigpy: 0.60.2 -> 0.62.3
+Date: Fri, 09 Feb 2024 12:49:14 +0000
+Message-ID: <287480.patch.f91aee1fe3d1@nixpkgs.nixlore.dev>
 In-Reply-To: <287480@nixpkgs.nixlore.dev>
 References: <287480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/4d5609ff427c3ff8888f075fa6e67601d7474461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/f91aee1fe3d1b5c7380502505b899ba9d7f55f23
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rhasspy/wyoming-faster-whisper/compare/refs/tags/v1.1.0...v1.1.0
----
- pkgs/tools/audio/wyoming/faster-whisper.nix | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.60.2...0.62.3
 
-diff --git a/pkgs/tools/audio/wyoming/faster-whisper.nix b/pkgs/tools/audio/wyoming/faster-whisper.nix
-index e7eecd18350d..cd1a9def0189 100644
---- a/pkgs/tools/audio/wyoming/faster-whisper.nix
-+++ b/pkgs/tools/audio/wyoming/faster-whisper.nix
-@@ -6,27 +6,21 @@
+Changelog: https://github.com/zigpy/zigpy/releases/tag/0.60.3
+           https://github.com/zigpy/zigpy/releases/tag/0.60.4
+           https://github.com/zigpy/zigpy/releases/tag/0.60.5
+           https://github.com/zigpy/zigpy/releases/tag/0.60.6
+           https://github.com/zigpy/zigpy/releases/tag/0.60.7
+           https://github.com/zigpy/zigpy/releases/tag/0.61.0
+           https://github.com/zigpy/zigpy/releases/tag/0.62.0
+           https://github.com/zigpy/zigpy/releases/tag/0.62.1
+           https://github.com/zigpy/zigpy/releases/tag/0.62.2
+           https://github.com/zigpy/zigpy/releases/tag/0.62.3
+---
+ pkgs/development/python-modules/zigpy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index c3f1c2b5d43e..9038d29222d5 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -18,8 +18,8 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "wyoming-faster-whisper";
--  version = "1.0.2";
-+  version = "1.1.0";
-   pyproject = true;
+ buildPythonPackage rec {
+   pname = "zigpy";
+-  version = "0.60.2";
+-  format = "pyproject";
++  version = "0.62.3";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "rhasspy";
-     repo = "wyoming-faster-whisper";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mKnWab3i6lEnCBbO3ucNmWIxaaWwQagzfDhaD1U3qow=";
-+    hash = "sha256-RD6J/Q7kvd+sgTpR6ERyV+D8gpm0fF38L3U/Jp7gOgk=";
+   disabled = pythonOlder "3.8";
+ 
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-3hYgb2uvyFQmtfdVKBorGhTgVt/Dq1roXTu7xvE7SHY=";
++    hash = "sha256-LMcyYDUH/jGrDW8sjrT9kHdIWQ20fOOcOJRhUpKMGi8=";
    };
  
-   patches = [
--    # add wyoming-faster-whisper executable
-     (fetchpatch {
--      url = "https://github.com/rhasspy/wyoming-faster-whisper/commit/a5715197abab34253d2864ed8cf406210834b4ec.patch";
--      hash = "sha256-a9gmXMngwXo9ZJDbxl/pPzm6WSy5XeGbz/Xncj7bOog=";
--    })
--
--    # fix model retrieval on python3.11+
--    (fetchpatch {
--      url = "https://github.com/rhasspy/wyoming-faster-whisper/commit/d5229df2c3af536013bc931c1ed7cc239b618208.patch";
--      hash = "sha256-CMpOJ1qSPcdtX2h2ecGmQ/haus/gaSH8r/PCFsMChRY=";
-+      # fix setup.py
-+      url = "https://github.com/rhasspy/wyoming-faster-whisper/commit/cdd1536997a091dcf9054da9ff424a2603067755.patch";
-+      hash = "sha256-LGYo21FhKGXcAN9DjXzwIRqkOzTz3suXiQdgGrJSDBw=";
-     })
-   ];
- 
+   postPatch = ''

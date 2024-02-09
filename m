@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: check validity of config file
-Date: Fri, 09 Feb 2024 00:50:21 +0000
-Message-ID: <287299.r1871499822@nixpkgs.nixlore.dev>
-In-Reply-To: <287299@nixpkgs.nixlore.dev>
-References: <287299@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_libremidi_4.2.4_=E2=86=92_4.4.0?=
+Date: Fri, 09 Feb 2024 00:52:25 +0000
+Message-ID: <287254.c1935161971@nixpkgs.nixlore.dev>
+In-Reply-To: <287254@nixpkgs.nixlore.dev>
+References: <287254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287299#pullrequestreview-1871499822
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287254#issuecomment-1935161971
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Then this package has no maintainer and should be reflected in search.nixos.org
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+It is: https://search.nixos.org/packages?channel=unstable&show=libremidi

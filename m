@@ -1,17 +1,19 @@
-From: "jecaro" <jecaro@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slimserver: 8.3.1 -> 8.4.0
-Date: Fri, 09 Feb 2024 07:20:05 +0000
-Message-ID: <287381.r1871786340@nixpkgs.nixlore.dev>
-In-Reply-To: <287381@nixpkgs.nixlore.dev>
-References: <287381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.meilisearch: 0.29.0 -> 0.30.0
+Date: Fri, 09 Feb 2024 07:24:47 +0000
+Message-ID: <287360.r1871792802@nixpkgs.nixlore.dev>
+In-Reply-To: <287360@nixpkgs.nixlore.dev>
+References: <287360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287381#pullrequestreview-1871786340
-X-GitHub-Login: jecaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287360#pullrequestreview-1871792802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jecaro <jecaro@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

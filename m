@@ -1,89 +1,43 @@
 From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_29/77]_gtk4:_4.12.4_=E2=86=92_4.12.5?=
-Date: Fri, 09 Feb 2024 09:43:32 +0000
-Message-ID: <287448.patch.5e786cb1e8cf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_30/77]_gtk3:_3.24.39_=E2=86=92_3.24.41?=
+Date: Fri, 09 Feb 2024 09:43:33 +0000
+Message-ID: <287448.patch.35071c7dc1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/5e786cb1e8cfbd088aad9b4dbf4ba1bbdd232c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/35071c7dc1bce5ae7ae9054abc99f3bf43716095
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gtk/-/compare/4.12.4...4.12.5
-https://gitlab.gnome.org/GNOME/gtk/-/blob/4.12.5/NEWS
-(cherry picked from commit ac193f068461eab2bac2e4c52f5fe73e08cf406e)
+https://gitlab.gnome.org/GNOME/gtk/-/compare/3.24.39...3.24.41
+https://gitlab.gnome.org/GNOME/gtk/-/blob/3.24.41/NEWS
+(cherry picked from commit 34239032617857582a5d8f24bb5bb45c373d6e0b)
 ---
- pkgs/development/libraries/gtk/4.x.nix        |  9 ++----
- .../gtk/patches/4.0-fix-darwin-build.patch    | 31 -------------------
- 2 files changed, 2 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/libraries/gtk/patches/4.0-fix-darwin-build.patch
+ pkgs/development/libraries/gtk/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gtk/4.x.nix b/pkgs/development/libraries/gtk/4.x.nix
-index 2d14823accf4..bd3b1165ef0b 100644
---- a/pkgs/development/libraries/gtk/4.x.nix
-+++ b/pkgs/development/libraries/gtk/4.x.nix
-@@ -68,7 +68,7 @@ in
+diff --git a/pkgs/development/libraries/gtk/3.x.nix b/pkgs/development/libraries/gtk/3.x.nix
+index c244414c5508..4692bbc97126 100644
+--- a/pkgs/development/libraries/gtk/3.x.nix
++++ b/pkgs/development/libraries/gtk/3.x.nix
+@@ -64,7 +64,7 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "gtk4";
--  version = "4.12.4";
-+  version = "4.12.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtk+3";
+-  version = "3.24.39";
++  version = "3.24.41";
  
-   outputs = [ "out" "dev" ] ++ lib.optionals x11Support [ "devdoc" ];
+   outputs = [ "out" "dev" ] ++ lib.optional withIntrospection "devdoc";
    outputBin = "dev";
-@@ -80,14 +80,9 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gtk/${lib.versions.majorMinor version}/gtk-${version}.tar.xz";
--    sha256 = "umfGSY5Vmfko7a+54IoyCt+qUKsvDab8arIlL8LVdSA=";
-+    sha256 = "KLNW1ZDuaO9ibi75ggst0hRBSEqaBCpaPwxA6d/E9Pg=";
+@@ -78,7 +78,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) version;
+   in fetchurl {
+     url = "mirror://gnome/sources/gtk+/${lib.versions.majorMinor version}/gtk+-${version}.tar.xz";
+-    sha256 = "sha256-HKw+VmubLzZTpFjAjC3N/cqfkIA3rAPJ2FZLQpV3jXk=";
++    sha256 = "sha256-R9phSHrzCHqUvEkpb9AlygvAL5bvBsVW58iYi9ZRtvo=";
    };
  
--  patches = [
--    # https://github.com/NixOS/nixpkgs/pull/218143#issuecomment-1501059486
--    ./patches/4.0-fix-darwin-build.patch
--  ];
--
-   depsBuildBuild = [
-     pkg-config
-   ];
-diff --git a/pkgs/development/libraries/gtk/patches/4.0-fix-darwin-build.patch b/pkgs/development/libraries/gtk/patches/4.0-fix-darwin-build.patch
-deleted file mode 100644
-index 01f4377aa0a7..000000000000
---- a/pkgs/development/libraries/gtk/patches/4.0-fix-darwin-build.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/gdk/macos/gdkmacospasteboard-private.h b/gdk/macos/gdkmacospasteboard-private.h
--index fdeb936..c4b8666 100644
----- a/gdk/macos/gdkmacospasteboard-private.h
--+++ b/gdk/macos/gdkmacospasteboard-private.h
--@@ -27,6 +27,10 @@
-- 
-- G_BEGIN_DECLS
-- 
--+#ifndef AVAILABLE_MAC_OS_X_VERSION_10_13_AND_LATER
--+typedef NSString *NSPasteboardType;
--+#endif
--+
-- @interface GdkMacosPasteboardItemDataProvider : NSObject <NSPasteboardItemDataProvider>
-- {
--   GdkContentProvider *_contentProvider;
--diff --git a/gdk/macos/gdkmacospasteboard.c b/gdk/macos/gdkmacospasteboard.c
--index 66b3c9f..b9e0d8a 100644
----- a/gdk/macos/gdkmacospasteboard.c
--+++ b/gdk/macos/gdkmacospasteboard.c
--@@ -400,7 +400,11 @@ _gdk_macos_pasteboard_register_drag_types (NSWindow *window)
--       gdk_content_formats_get_gtypes (formats, &n_gtypes);
-- 
--       if (n_gtypes)
--+#ifdef AVAILABLE_MAC_OS_X_VERSION_10_13_AND_LATER
--         [ret addObject:NSPasteboardTypeURL];
--+#else
--+        [ret addObject:[[NSString alloc] initWithUTF8String:"public.url"]];
--+#endif
-- 
--       gdk_content_formats_unref (formats);
--     }
+   patches = [

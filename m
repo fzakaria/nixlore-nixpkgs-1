@@ -1,184 +1,55 @@
-From: "blinry" <mail@blinry.org>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] tic-80: init at 1.1.2837
-Date: Fri, 09 Feb 2024 05:55:23 +0000
-Message-ID: <287384.patch.e6841d032ed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] bun: 1.0.35 -> 1.0.36
+Date: Fri, 09 Feb 2024 05:55:24 +0000
+Message-ID: <287384.patch.33f2f671bb4f@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/e6841d032ed6d5f7de90987f612c6773d38097aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/33f2f671bb4fcd406eb579dcb451b9003b41cdc2
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ti/tic-80/package.nix | 159 +++++++++++++++++++++++++++++
- 1 file changed, 159 insertions(+)
- create mode 100644 pkgs/by-name/ti/tic-80/package.nix
+ pkgs/development/web/bun/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ti/tic-80/package.nix b/pkgs/by-name/ti/tic-80/package.nix
-new file mode 100644
-index 000000000000..27fcb0ebcfc8
---- /dev/null
-+++ b/pkgs/by-name/ti/tic-80/package.nix
-@@ -0,0 +1,159 @@
-+{ lib
-+, stdenv
-+, cmake
-+, pkg-config
-+, python3
-+, ruby
-+, rake
-+, git
-+, curl
-+, fetchFromGitHub
-+, libGL
-+, libGLU
-+, alsa-lib
-+, libX11
-+, xorgproto
-+, libICE
-+, libXi
-+, libXScrnSaver
-+, libXcursor
-+, libXinerama
-+, libXext
-+, libXxf86vm
-+, libXrandr
-+, libxkbcommon
-+, wayland
-+, wayland-protocols
-+, wayland-scanner
-+, dbus
-+, udev
-+, libdecor
-+, pipewire
-+, libpulseaudio
-+, libiconv
-+# Whether to build TIC-80's "Pro" version, which is an incentive to support the project financially,
-+# that enables some additional features. It is, however, fully open source.
-+, withPro ? false
-+}:
-+let
-+  major = "1";
-+  minor = "1";
-+  revision = "2837";
-+  year = "2023";
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "tic-80";
-+  version = "${major}.${minor}.${revision}";
-+
-+  src = fetchFromGitHub {
-+    owner = "nesbox";
-+    repo = "TIC-80";
-+    rev = "v" + version;
-+    sha256 = "sha256-p7OyuD/4KxAzylQDlXW681TvEZwKYDD4zq2KDRkcv48=";
-+    # TIC-80 vendors its dependencies as submodules, so to use its current build system,
-+    # we need to fetch them. Managing the dependencies ourselves would require a lot of
-+    # changes in the build system, which doesn't seem worth it right now. In future versions,
-+    # TIC-80 is switching to more modular CMake files, at which point we can reconsider.
-+    fetchSubmodules = true;
-+  };
-+
-+  # TIC-80 tries to determine the revision part of the version using its Git history.
-+  # Because using leaveDotGit tends be non-reproducible with submodules, we just
-+  # hardcode it.
-+  # To avoid the awkward copyright range of "2017-1980", which would be caused by the
-+  # sandbox environment, hardcode the year of the release.
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'set(VERSION_REVISION 0)' 'set(VERSION_REVISION ${revision})' \
-+      --replace-fail 'string(TIMESTAMP VERSION_YEAR "%Y")' 'set(VERSION_YEAR "${year}")'
-+  '';
-+
-+  # Taken from pkgs/development/compilers/mruby; necessary so it uses `gcc` instead of `ld` for linking.
-+  # https://github.com/mruby/mruby/blob/e502fd88b988b0a8d9f31b928eb322eae269c45a/tasks/toolchains/gcc.rake#L30
-+  preBuild = ''
-+    unset LD
-+  '';
-+
-+  cmakeFlags = lib.optionals withPro [ "-DBUILD_PRO=On" ] ++ [ "-DBUILD_SDLGPU=On" ];
-+  nativeBuildInputs = [
-+    cmake
-+    curl
-+    pkg-config
-+    python3
-+    rake
-+  ];
-+  buildInputs = [
-+    alsa-lib
-+    dbus
-+    libdecor
-+    libGL
-+    libGLU
-+    libICE
-+    libpulseaudio
-+    libX11
-+    libXcursor
-+    libXext
-+    libXi
-+    libXinerama
-+    libxkbcommon
-+    libXrandr
-+    libXScrnSaver
-+    libXxf86vm
-+    pipewire
-+    udev
-+    wayland
-+    wayland-protocols
-+    wayland-scanner
-+  ];
-+
-+  # This package borrows heavily from pkgs/development/libraries/SDL2/default.nix
-+  # because TIC-80 vendors SDL2, which means we need to take care and implement
-+  # a similar environment in TIC-80's vendored copy of SDL2.
-+  #
-+  # SDL is weird in that instead of just dynamically linking with
-+  # libraries when you `--enable-*` (or when `configure` finds) them
-+  # it `dlopen`s them at runtime. In principle, this means it can
-+  # ignore any missing optional dependencies like alsa, pulseaudio,
-+  # some x11 libs, wayland, etc if they are missing on the system
-+  # and/or work with wide array of versions of said libraries. In
-+  # nixpkgs, however, we don't need any of that. Moreover, since we
-+  # don't have a global ld-cache we have to stuff all the propagated
-+  # libraries into rpath by hand or else some applications that use
-+  # SDL API that requires said libraries will fail to start.
-+  #
-+  # You can grep SDL sources with `grep -rE 'SDL_(NAME|.*_SYM)'` to
-+  # list the symbols used in this way.
-+  postFixup =
-+    let
-+      rpath = lib.makeLibraryPath buildInputs;
-+    in
-+    ''
-+      patchelf --set-rpath "$(patchelf --print-rpath $out/bin/tic80):${rpath}" "$out/bin/tic80"
-+    '';
-+
-+  meta = with lib; {
-+    description =
-+      "A free and open source fantasy computer for making, playing and sharing tiny games";
-+    longDescription = ''
-+      TIC-80 is a free and open source fantasy computer for making, playing and
-+      sharing tiny games.
-+
-+      There are built-in tools for development: code, sprites, maps, sound
-+      editors and the command line, which is enough to create a mini retro
-+      game. At the exit you will get a cartridge file, which can be stored and
-+      played on the website.
-+
-+      Also, the game can be packed into a player that works on all popular
-+      platforms and distribute as you wish. To make a retro styled game the
-+      whole process of creation takes place under some technical limitations:
-+      240x136 pixels display, 16 color palette, 256 8x8 color sprites, 4
-+      channel sound and etc.
-+    '';
-+    homepage = "https://github.com/nesbox/TIC-80";
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+    mainProgram = "tic80";
-+    maintainers = with maintainers; [ blinry ];
-+  };
-+}
+diff --git a/pkgs/development/web/bun/default.nix b/pkgs/development/web/bun/default.nix
+index dc7003376813..dc91e8c6939b 100644
+--- a/pkgs/development/web/bun/default.nix
++++ b/pkgs/development/web/bun/default.nix
+@@ -12,7 +12,7 @@
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+-  version = "1.0.35";
++  version = "1.0.36";
+   pname = "bun";
+ 
+   src = passthru.sources.${stdenvNoCC.hostPlatform.system} or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+@@ -51,19 +51,19 @@ stdenvNoCC.mkDerivation rec {
+     sources = {
+       "aarch64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
+-        hash = "sha256-QuCd2l5PNz2pJzKrzy5Zvd9MbAsTu9HzdBulyBvSUok=";
++        hash = "sha256-NYsCwYdYL8cw5uPaViCA+fcaP1znNzvRCJuhnFixx84=";
+       };
+       "aarch64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-aarch64.zip";
+-        hash = "sha256-rxXkCViPgJiSNhlaNQMGcurONhXXK7shrLD0Zk1pLmw=";
++        hash = "sha256-ztRE4MxrAkSvORTGU5veDj5qhchYbsY4BxP6duZLeoQ=";
+       };
+       "x86_64-darwin" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-x64.zip";
+-        hash = "sha256-eS9s6acf1AxzFkeb/RskuJ1pXdiv52WpP7cEKTEXPEo=";
++        hash = "sha256-p8YqXW1iShvTX2bB0UrD9yh5PMpcaoiUJ5ZfCrEZmsI=";
+       };
+       "x86_64-linux" = fetchurl {
+         url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-x64.zip";
+-        hash = "sha256-I7fqIhMs/2N9pcxJf5ED4p0kq+rQPnfYGOciAd+6mXU=";
++        hash = "sha256-+AR0EYOVOgvElDzQjCtlCg5oZFBtLfdEmrL1jFWDAfQ=";
+       };
+     };
+     updateScript = writeShellScript "update-bun" ''

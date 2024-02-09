@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bkcrack: 1.6.0 -> 1.6.1
-Date: Fri, 09 Feb 2024 09:03:00 +0000
-Message-ID: <283158.merged.1707469380@nixpkgs.nixlore.dev>
-In-Reply-To: <283158@nixpkgs.nixlore.dev>
-References: <283158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hatch: 1.9.0 -> 1.9.4
+Date: Fri, 09 Feb 2024 10:48:56 +0000
+Message-ID: <283065.c1935702102@nixpkgs.nixlore.dev>
+In-Reply-To: <283065@nixpkgs.nixlore.dev>
+References: <283065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283158
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283065#issuecomment-1935702102
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98f6d2d5c43f4318ab89c9db676aa2856c56bdf0.
+FWIW the tests were already failing on 1.9.0 https://github.com/NixOS/nixpkgs/issues/287216

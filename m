@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libvirt: substitute modules path
-Date: Fri, 09 Feb 2024 19:21:27 +0000
-Message-ID: <286330.rc1484716767@nixpkgs.nixlore.dev>
-In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
-References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gokey: init at 0.1.2-unstable-2023-11-16
+Date: Fri, 09 Feb 2024 20:19:18 +0000
+Message-ID: <286320.merged.1707509958@nixpkgs.nixlore.dev>
+In-Reply-To: <286320@nixpkgs.nixlore.dev>
+References: <286320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1484716767
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286320
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
-> @@ -0,0 +1,15 @@
-> [...]
-> +--- a/src/util/virpci.c
-> ++++ b/src/util/virpci.c
-> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
-> +     uname(&unameInfo);
-> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
-> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
-> +-        return -1;
-> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
-
-Patch looks okay to me now.
+Merged into master as 9fadd15f4d9ea731fcfa15fcd540619d7155862a.

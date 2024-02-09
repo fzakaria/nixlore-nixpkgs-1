@@ -1,315 +1,127 @@
 From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/pingvin-share: init at 0.29.0
-Date: Fri, 09 Feb 2024 20:04:38 +0000
-Message-ID: <287565.patch.924437f5de26@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/pingvin-share: add nixos test
+Date: Fri, 09 Feb 2024 20:04:39 +0000
+Message-ID: <287565.patch.712a04c693f2@nixpkgs.nixlore.dev>
 In-Reply-To: <287565@nixpkgs.nixlore.dev>
 References: <287565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565/commits/924437f5de26032fed5b22491e267a28d05f1fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565/commits/712a04c693f202b1d7e7ea61e6926d4d4a7b3280
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |   1 +
- .../services/web-apps/pingvin-share.md        |  43 ++++
- .../services/web-apps/pingvin-share.nix       | 226 ++++++++++++++++++
- 3 files changed, 270 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/pingvin-share.md
- create mode 100644 nixos/modules/services/web-apps/pingvin-share.nix
+ nixos/tests/all-tests.nix               |  1 +
+ nixos/tests/pingvin-share.nix           | 40 ++++++++++++++-----------
+ pkgs/servers/pingvin-share/backend.nix  |  5 ++++
+ pkgs/servers/pingvin-share/frontend.nix |  5 ++++
+ 4 files changed, 34 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 0ea9b57336bc..3f535910eab2 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1459,6 +1459,7 @@
-   ./services/web-apps/phylactery.nix
-   ./services/web-apps/photoprism.nix
-   ./services/web-apps/pict-rs.nix
-+  ./services/web-apps/pingvin-share.nix
-   ./services/web-apps/plantuml-server.nix
-   ./services/web-apps/plausible.nix
-   ./services/web-apps/powerdns-admin.nix
-diff --git a/nixos/modules/services/web-apps/pingvin-share.md b/nixos/modules/services/web-apps/pingvin-share.md
-new file mode 100644
-index 000000000000..4c9ab901ee53
---- /dev/null
-+++ b/nixos/modules/services/web-apps/pingvin-share.md
-@@ -0,0 +1,43 @@
-+# Pingvin Share {#module-services-pingvin-share}
-+
-+A self-hosted file sharing platform and an alternative for WeTransfer.
-+
-+## Configuration {#module-services-pingvin-share-basic-usage}
-+
-+By default, the module will execute Pingvin Share backend and frontend on the ports 8080 and 3000.
-+
-+I will run two systemd services named `pingvin-share-backend` and `pingvin-share-frontend` in the specified data directory.
-+
-+Here is a basic configuration:
-+
-+```nix
-+{
-+  services-pingvin-share = {
-+    enable = true;
-+
-+    openFirewall = true;
-+
-+    backend.port = 9010;
-+    frontend.port = 9011;
-+  };
-+}
-+```
-+
-+## Reverse proxy configuration {#module-services-pingvin-share-reverse-proxy-configuration}
-+
-+The prefered method to run this service is behind a reverse proxy not to expose an open port. This, you can configure Nginx such like this:
-+
-+```nix
-+{
-+  services-pingvin-share = {
-+    enable = true;
-+
-+    hostname = "pingvin-share.domain.tld";
-+    https = true;
-+
-+    nginx.enable = true;
-+  };
-+}
-+```
-+
-+Furthermore, you can increase the maximal size of an uploaded file with the option [services.nginx.clientMaxBodySize](#opt-services.nginx.clientMaxBodySize).
-diff --git a/nixos/modules/services/web-apps/pingvin-share.nix b/nixos/modules/services/web-apps/pingvin-share.nix
-new file mode 100644
-index 000000000000..2d637a82ba8e
---- /dev/null
-+++ b/nixos/modules/services/web-apps/pingvin-share.nix
-@@ -0,0 +1,226 @@
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
-+
-+let
-+  cfg = config.services.pingvin-share;
-+  inherit (lib)
-+    mkOption
-+    mkEnableOption
-+    mkIf
-+    mkPackageOption
-+    types
-+    ;
-+in
-+
-+{
-+  options = {
-+    services.pingvin-share = {
-+      enable = mkEnableOption "Pingvin Share, a self-hosted file sharing platform";
-+
-+      user = mkOption {
-+        type = types.str;
-+        default = "pingvin";
-+        description = ''
-+          User account under which Pingvin Share runs.
-+        '';
-+      };
-+
-+      group = mkOption {
-+        type = types.str;
-+        default = "pingvin";
-+        description = ''
-+          Group under which Pingvin Share runs.
-+        '';
-+      };
-+
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to open the firewall for the port in {option}`services.pingvin-share.frontend.port`.
-+        '';
-+      };
-+
-+      dataDir = mkOption {
-+        type = types.path;
-+        default = "/var/lib/pingvin-share";
-+        example = "/var/lib/pingvin";
-+        description = ''
-+          The path to the data directory in which Pingvin Share will store its data.
-+        '';
-+      };
-+
-+      hostname = mkOption {
-+        type = types.str;
-+        default = "localhost:${toString cfg.backend.port}";
-+        defaultText = lib.literalExpression "localhost:\${options.services.pingvin-share.backend.port}";
-+        example = "pingvin-share.domain.tdl";
-+        description = ''
-+          The domain name of your instance. If null, the redirections will be made to localhost.
-+        '';
-+      };
-+
-+      https = mkOption {
-+        type = types.bool;
-+        default = false;
-+        example = true;
-+        description = ''
-+          Whether to enable HTTPS for the domain.
-+        '';
-+      };
-+
-+      backend = {
-+        package = mkPackageOption pkgs [
-+          "pingvin-share"
-+          "backend"
-+        ] { };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 8080;
-+          example = 9000;
-+          description = ''
-+            The port that the backend service of Pingvin Share will listen to.
-+          '';
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1fade3d88a7b..f1ecd44a1f99 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -763,6 +763,7 @@ in {
+   php83 = handleTest ./php { php = pkgs.php83; };
+   phylactery = handleTest ./web-apps/phylactery.nix {};
+   pict-rs = handleTest ./pict-rs.nix {};
++  pingvin-share = handleTest ./pingvin-share.nix {} ;
+   pinnwand = handleTest ./pinnwand.nix {};
+   plantuml-server = handleTest ./plantuml-server.nix {};
+   plasma-bigscreen = handleTest ./plasma-bigscreen.nix {};
+diff --git a/nixos/tests/pingvin-share.nix b/nixos/tests/pingvin-share.nix
+index beb2005f49d2..5b1ec55add20 100644
+--- a/nixos/tests/pingvin-share.nix
++++ b/nixos/tests/pingvin-share.nix
+@@ -1,20 +1,26 @@
+-import ./make-test-python.nix ({ lib, pkgs, ... }: {
+-  name = "pingvin-share";
+-  meta.maintainers = with lib.maintainers; [ ratcornu ];
++import ./make-test-python.nix (
++  { lib, ... }:
++  {
++    name = "pingvin-share";
++    meta.maintainers = with lib.maintainers; [ ratcornu ];
+ 
+-  nodes.machine = { pkgs, ... }: {
+-    services.pingvin-share = {
+-      enable = true;
++    nodes.machine =
++      { ... }:
++      {
++        services.pingvin-share = {
++          enable = true;
+ 
+-      backend.port = 9010;
+-      frontend.port = 9011;
+-    };
+-  };
++          backend.port = 9010;
++          frontend.port = 9011;
 +        };
 +      };
-+
-+      frontend = {
-+        package = mkPackageOption pkgs [
-+          "pingvin-share"
-+          "frontend"
-+        ] { };
-+
-+        port = mkOption {
-+          type = types.port;
-+          default = 3000;
-+          example = 8000;
-+          description = ''
-+            The port that the frontend service of Pingvin Share will listen to.
-+          '';
-+        };
-+      };
-+
-+      nginx = {
-+        enable = mkEnableOption "a Nginx reverse proxy for Pingvin Share.";
-+      };
-+    };
+ 
+-  testScript = ''
+-    machine.wait_for_unit("pingvin-share-frontend.service")
+-    machine.wait_for_open_port(9011)
+-    machine.succeed("curl --fail http://127.0.0.1:9010/")
+-    machine.succeed("curl --fail http://127.0.0.1:9011/")
+-  '';
+-})
++    testScript = ''
++      machine.wait_for_unit("pingvin-share-frontend.service")
++      machine.wait_for_open_port(9010)
++      machine.wait_for_open_port(9011)
++      machine.succeed("curl --fail http://127.0.0.1:9010/api/configs")
++      machine.succeed("curl --fail http://127.0.0.1:9011/")
++    '';
++  }
++)
+diff --git a/pkgs/servers/pingvin-share/backend.nix b/pkgs/servers/pingvin-share/backend.nix
+index 3715a653aed6..47baa5d1a48d 100644
+--- a/pkgs/servers/pingvin-share/backend.nix
++++ b/pkgs/servers/pingvin-share/backend.nix
+@@ -6,6 +6,7 @@
+   nodePackages,
+   src,
+   version,
++  nixosTests,
+ }:
+ 
+ buildNpmPackage {
+@@ -34,6 +35,10 @@ buildNpmPackage {
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
++  passthru.tests = {
++    pingvin-share = nixosTests.pingvin-share;
 +  };
 +
-+  config = mkIf cfg.enable {
-+
-+    users.groups = mkIf (cfg.group == "pingvin") { pingvin = { }; };
-+
-+    users.users = mkIf (cfg.user == "pingvin") {
-+      pingvin = {
-+        group = cfg.group;
-+        description = "Pingvin Share daemon user";
-+        isSystemUser = true;
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.frontend.port ];
-+
-+    systemd.services.pingvin-share-backend = {
-+      description = "Backend service of Pingvin Share, a self-hosted file sharing platform.";
-+
-+      wantedBy = [
-+        "multi-user.target"
-+        "pingvin-share-frontend.service"
-+      ];
-+      before = [ "pingvin-share-frontend.service" ];
-+      after = [
-+        "network.target"
-+        "network-online.target"
-+      ];
-+      wants = [ "network-online.target" ];
-+
-+      environment = {
-+        PRISMA_SCHEMA_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/schema-engine";
-+        PRISMA_QUERY_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/query-engine";
-+        PRISMA_QUERY_ENGINE_LIBRARY = "${pkgs.prisma-engines}/lib/libquery_engine.node";
-+        PRISMA_INTROSPECTION_ENGINE_BINARY = "${pkgs.prisma-engines}/bin/introspection-engine";
-+        PRISMA_FMT_BINARY = "${pkgs.prisma-engines}/bin/prisma-fmt";
-+        PORT = toString cfg.backend.port;
-+        DATABASE_URL = "file:${cfg.dataDir}/pingvin-share.db?connection_limit=1";
-+        DATA_DIRECTORY = cfg.dataDir;
-+      };
-+
-+      path = with pkgs; [
-+        cfg.backend.package
-+        openssl
-+        prisma-engines
-+      ];
-+
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Type = "simple";
-+        Restart = "on-failure";
-+        ExecStartPre = [
-+          "${cfg.backend.package}/node_modules/.bin/prisma migrate deploy"
-+          "${cfg.backend.package}/node_modules/.bin/prisma db seed"
-+        ];
-+        ExecStart = "${cfg.backend.package}/node_modules/.bin/ts-node dist/src/main";
-+        StateDirectory = mkIf (cfg.dataDir == "/var/lib/pingvin-share") "pingvin-share";
-+        WorkingDirectory = cfg.backend.package;
-+      };
-+    };
-+
-+    systemd.services.pingvin-share-frontend = {
-+      description = "Frontend service of Pingvin Share, a self-hosted file sharing platform.";
-+
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [
-+        "network-online.target"
-+        "pingvin-share-backend.service"
-+      ];
-+      after = [
-+        "network-online.target"
-+        "pingvin-share-backend.service"
-+      ];
-+
-+      environment = {
-+        PORT = toString cfg.frontend.port;
-+        API_URL = "${if cfg.https then "https" else "http"}://${cfg.hostname}";
-+      };
-+      path = [ cfg.frontend.package ];
-+
-+      serviceConfig = {
-+        User = cfg.user;
-+        Group = cfg.group;
-+        Type = "simple";
-+        Restart = "on-failure";
-+        ExecStart = "${cfg.frontend.package}/node_modules/.bin/next start";
-+        StateDirectory = mkIf (cfg.dataDir == "/var/lib/pingvin-share") "pingvin-share";
-+        WorkingDirectory = cfg.frontend.package;
-+      };
-+    };
-+
-+    services.nginx = mkIf cfg.nginx.enable {
-+      enable = lib.mkDefault true;
-+      virtualHosts."${cfg.hostname}" = {
-+        enableACME = cfg.https;
-+        forceSSL = cfg.https;
-+
-+        locations."/" = {
-+          proxyPass = "http://localhost:${toString cfg.frontend.port}";
-+          recommendedProxySettings = true;
-+        };
-+        locations."/api" = {
-+          proxyPass = "http://localhost:${toString cfg.backend.port}";
-+          recommendedProxySettings = true;
-+        };
-+      };
-+    };
+   meta = with lib; {
+     description = "Backend of pingvin-share, a self-hosted file sharing platform";
+     homepage = "https://github.com/stonith404/pingvin-share";
+diff --git a/pkgs/servers/pingvin-share/frontend.nix b/pkgs/servers/pingvin-share/frontend.nix
+index ff817506f8d8..eaddc1f6f01e 100644
+--- a/pkgs/servers/pingvin-share/frontend.nix
++++ b/pkgs/servers/pingvin-share/frontend.nix
+@@ -5,6 +5,7 @@
+   pkg-config,
+   src,
+   version,
++  nixosTests,
+ }:
+ 
+ buildNpmPackage {
+@@ -26,6 +27,10 @@ buildNpmPackage {
+   makeCacheWritable = true;
+   npmFlags = [ "--legacy-peer-deps" ];
+ 
++  passthru.tests = {
++    pingvin-share = nixosTests.pingvin-share;
 +  };
 +
-+  meta = {
-+    maintainers = with lib.maintainers; [ ratcornu ];
-+    doc = ./pingvin-share.md;
-+  };
-+}
+   meta = with lib; {
+     description = "Frontend of pingvin-share, a self-hosted file sharing platform";
+     homepage = "https://github.com/stonith404/pingvin-share";

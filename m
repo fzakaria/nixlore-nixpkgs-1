@@ -1,23 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "head-gardener" <head-gardener@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libuv: 1.47.0 -> 1.48.0
-Date: Fri, 09 Feb 2024 09:08:08 +0000
-Message-ID: <287226.c1935564202@nixpkgs.nixlore.dev>
-In-Reply-To: <287226@nixpkgs.nixlore.dev>
-References: <287226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu: add conf option
+Date: Fri, 09 Feb 2024 09:15:51 +0000
+Message-ID: <287317.rc1484055208@nixpkgs.nixlore.dev>
+In-Reply-To: <287317.rc1483766892@nixpkgs.nixlore.dev>
+References: <287317@nixpkgs.nixlore.dev> <287317.rc1483766892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287226#issuecomment-1935564202
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287317#discussion_r1484055208
+X-GitHub-Login: head-gardener
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A test fails for me on x86_64 NixOS:
-```
-not ok 336 - thread_priority
-# exit code 134
-# Output from process `thread_priority`:
-# Assertion failed in test/test-thread-priority.c on line 95: `priority == (0 - UV_THREAD_PRIORITY_LOWEST * 2)`
- (0 == 4)
-```
-(I picked this to `master` and also `staging-next-23.11`, same result)
+> diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+> @@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
+> -  '';
+> +  postPatch =
+> +    let
+> +      # Allow users to set the config.def.h file containing the configuration
+> +      configFile =
+> +        if lib.isDerivation conf || builtins.isPath conf
+> +        then conf else lib.writeText "config.def.h" conf;
+
+Why though? Formatter doesn't seem to care.

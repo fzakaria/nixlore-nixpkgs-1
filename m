@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add mingw32 support libtheora
-Date: Fri, 09 Feb 2024 22:34:24 +0000
-Message-ID: <287300.c1936692300@nixpkgs.nixlore.dev>
-In-Reply-To: <287300@nixpkgs.nixlore.dev>
-References: <287300@nixpkgs.nixlore.dev>
+Subject: Re: scala-cli fails to build projects when using the --jvm argument
+Date: Fri, 09 Feb 2024 22:43:00 +0000
+Message-ID: <287268.c1936700167@nixpkgs.nixlore.dev>
+In-Reply-To: <287268@nixpkgs.nixlore.dev>
+References: <287268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287300#issuecomment-1936692300
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287268#issuecomment-1936700167
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is [exactly what MSYS2 does](https://github.com/msys2/MINGW-packages/blob/c36052a370fe048a18d04d3a7f6209c0a751c413/mingw-w64-libtheora/PKGBUILD#L29-L30). Without it, the build fails with
+Sorry, I don't know much about the implementation of scala-cli so I won't be able to assist that easily.
 
-```
-/nix/store/fkvahdxdgk0s8576ww08wbb5ffmiws75-x86_64-w64-mingw32-binutils-2.40/bin/x86_64-w64-mingw32-ld: .libs/libtheoradec-1.dll.def:3: syntax error
-/nix/store/fkvahdxdgk0s8576ww08wbb5ffmiws75-x86_64-w64-mingw32-binutils-2.40/bin/x86_64-w64-mingw32-ld:.libs/libtheoradec-1.dll.def: file format not recognized; treating as linker script
-/nix/store/fkvahdxdgk0s8576ww08wbb5ffmiws75-x86_64-w64-mingw32-binutils-2.40/bin/x86_64-w64-mingw32-ld:.libs/libtheoradec-1.dll.def:2: syntax error
-collect2: error: ld returned 1 exit status
-make[2]: *** [Makefile:687: libtheoradec.la] Error 1
-```
-
-I think the patch can be upstreamed, since it's needed for MSYS2 as well and only touches files in `win32/xmingw32`, but upstream doesn't seem to be active: https://github.com/xiph/theora
+I would suggest that you try to do this on a non-Nix install (perhaps in Docker or a VM) and see if it's a scala-cli issue. If it works, we'll have to look into how exactly it prepares that path and why it's missing in a Nix install.

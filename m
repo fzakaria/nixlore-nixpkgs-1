@@ -1,56 +1,39 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "Travis A. Everett" <travis.a.everett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] resholve/oildev: disable libc tests failing w/ musl
-Date: Fri, 09 Feb 2024 15:14:39 +0000
-Message-ID: <287507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oildev: disable libc tests failing w/ musl
+Date: Fri, 09 Feb 2024 15:14:40 +0000
+Message-ID: <287507.patch.5e8647fb58af@nixpkgs.nixlore.dev>
+In-Reply-To: <287507@nixpkgs.nixlore.dev>
+References: <287507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287507/commits/5e8647fb58af4b3fd239f0e8a84fe06e0caf8547
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This test suite depends on some glibc assumptions.
 
-This test suite depends on some glibc assumptions that are causing trouble w/ musl. Disabling beyond gnu/darwin.
-
-I'll likely come back and make this unconditional later, but for now we're trying to minimize rebuilds.
+I'll likely come back and make this unconditional later, but for now
+we're trying to minimize rebuilds.
 
 Reported in:
 https://github.com/NixOS/nixpkgs/pull/285233#issuecomment-1935890672
-
-cc @alyssais
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (but note: nothing to be built since this condition doesn't include darwin)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/misc/resholve/oildev.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287507
-base-commit: e385b36a323c434942a2e82da1ba208e63892c8e
+diff --git a/pkgs/development/misc/resholve/oildev.nix b/pkgs/development/misc/resholve/oildev.nix
+index 92c3828abfc1..4e7cdb5e6043 100644
+--- a/pkgs/development/misc/resholve/oildev.nix
++++ b/pkgs/development/misc/resholve/oildev.nix
+@@ -120,6 +120,9 @@ rec {
+       rm cpp/stdlib.h # keep modules from finding the wrong stdlib?
+       # work around hard parse failure documented in oilshell/oil#1468
+       substituteInPlace osh/cmd_parse.py --replace 'elif self.c_id == Id.Op_LParen' 'elif False'
++    '' + lib.optionalString (!stdenv.hostPlatform.isGnu && !stdenv.hostPlatform.isDarwin) ''
++      # disable fragile libc tests
++      substituteInPlace build/py.sh --replace "py-ext-test pyext/libc_test.py" "#py-ext-test pyext/libc_test.py"
+     '';
+ 
+     # See earlier note on glibcLocales TODO: verify needed?

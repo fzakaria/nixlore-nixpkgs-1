@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/31] python311Packages.thermopro-ble: 0.8.0 -> 0.9.0
-Date: Fri, 09 Feb 2024 12:49:08 +0000
-Message-ID: <287480.patch.161ff44579ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/31] python311Packages.wyoming: 1.4.0 -> 1.5.2
+Date: Fri, 09 Feb 2024 12:49:09 +0000
+Message-ID: <287480.patch.bdefd6c7f511@nixpkgs.nixlore.dev>
 In-Reply-To: <287480@nixpkgs.nixlore.dev>
 References: <287480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/161ff44579cec79de3403f30effa2bb64a99844b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/bdefd6c7f51191f2699e8f440ec1b7b461667432
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/thermopro-ble/blob/v0.9.0/CHANGELOG.md
+https://github.com/rhasspy/wyoming/releases/tag/1.5.2
 ---
- pkgs/development/python-modules/thermopro-ble/default.nix | 4 ++--
+ pkgs/development/python-modules/wyoming/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thermopro-ble/default.nix b/pkgs/development/python-modules/thermopro-ble/default.nix
-index 3cf2170ed084..b6680af0d2fb 100644
---- a/pkgs/development/python-modules/thermopro-ble/default.nix
-+++ b/pkgs/development/python-modules/thermopro-ble/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/wyoming/default.nix b/pkgs/development/python-modules/wyoming/default.nix
+index 715c20b842ac..debc6ad7bba1 100644
+--- a/pkgs/development/python-modules/wyoming/default.nix
++++ b/pkgs/development/python-modules/wyoming/default.nix
+@@ -16,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "thermopro-ble";
--  version = "0.8.0";
-+  version = "0.9.0";
-   format = "pyproject";
+   pname = "wyoming";
+-  version = "1.4.0";
++  version = "1.5.2";
+   pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "bluetooth-devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ENzFX0rD97hCnllFKjcSGbAbEksqln/Hj0MuDVOKGDo=";
-+    hash = "sha256-x/eO+LNJ98ThrQD5c9S54cPRnupN21UkpF7uR3+WwSU=";
+   src = fetchFromGitHub {
+     owner = "rhasspy";
+     repo = "wyoming";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-59/6tRHHAu31VFuKhj2LCEUqkdVi81fu5POuGJmw9bw=";
++    hash = "sha256-2bc5coKL5KlTeL9fdghPmRF66NXfimHOKGtE2yPXgrA=";
    };
  
    nativeBuildInputs = [

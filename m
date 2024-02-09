@@ -1,24 +1,21 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "mrene" <mrene@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] krita: wrap with plugins, krita-plugin-gmic init at 3.2.4.1
-Date: Fri, 09 Feb 2024 17:57:00 +0000
-Message-ID: <285177.rc1484641223@nixpkgs.nixlore.dev>
-In-Reply-To: <285177.patch.1816172445bb@nixpkgs.nixlore.dev>
-References: <285177@nixpkgs.nixlore.dev> <285177.patch.1816172445bb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glasskube: init at 0.0.4
+Date: Fri, 09 Feb 2024 18:11:24 +0000
+Message-ID: <285513.c1936388599@nixpkgs.nixlore.dev>
+In-Reply-To: <285513@nixpkgs.nixlore.dev>
+References: <285513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285177#discussion_r1484641223
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285513#issuecomment-1936388599
+X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/krita.section.md b/doc/packages/krita.section.md
-> @@ -0,0 +1,27 @@
-> +# Krita {#sec-krita}
-> +
-> +## Installing binary plugins {#krita-install-plugins}
-> +
-> +You can choose what plugins are added to Krita by overriding the
-> +`plugins` attribute.
+Result of `nixpkgs-review pr 285513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm fine with this new `plugins` attribute, but maybe it is an overkill? I'm not aware of anything "native plugin" other than GMIC. It might be simpler if we always build krita with GMIC plugin
+  1 package built:
+
+- glasskube
+
+it appears that 0.0.2 is already available as of a few hours ago

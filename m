@@ -1,29 +1,17 @@
-From: "a-kenji" <aks.kenji@protonmail.com>
+From: "ScatteredRay" <ScatteredRay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waypipe: set `meta.mainProgram`
-Date: Fri, 09 Feb 2024 20:08:14 +0000
-Message-ID: <287567.patch.357a3961ae84@nixpkgs.nixlore.dev>
-In-Reply-To: <287567@nixpkgs.nixlore.dev>
-References: <287567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djv: Adding OpenEXR Support
+Date: Fri, 09 Feb 2024 20:11:31 +0000
+Message-ID: <287566.c1936540089@nixpkgs.nixlore.dev>
+In-Reply-To: <287566@nixpkgs.nixlore.dev>
+References: <287566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287567/commits/357a3961ae84adec0261ca1f4e716cad52bdc45b
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287566#issuecomment-1936540089
+X-GitHub-Login: ScatteredRay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/remote/waypipe/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Ran: nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD". seemed to succeed..
 
-diff --git a/pkgs/applications/networking/remote/waypipe/default.nix b/pkgs/applications/networking/remote/waypipe/default.nix
-index 85862c56357a..306f31f0628d 100644
---- a/pkgs/applications/networking/remote/waypipe/default.nix
-+++ b/pkgs/applications/networking/remote/waypipe/default.nix
-@@ -35,5 +35,6 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ primeos ];
-+    mainProgram = "waypipe";
-   };
- }
+It says 1 package built, so I'm assuming no packages depend on djv, That would make sense from what I understand of the package.

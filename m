@@ -1,15 +1,19 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sigtop: 0.8.0 -> 0.9.0
-Date: Fri, 09 Feb 2024 08:16:21 +0000
-Message-ID: <287410.merged.1707466581@nixpkgs.nixlore.dev>
-In-Reply-To: <287410@nixpkgs.nixlore.dev>
-References: <287410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.pubnub: 7.3.2 -> 7.4.0
+Date: Fri, 09 Feb 2024 08:18:07 +0000
+Message-ID: <287361.r1871861154@nixpkgs.nixlore.dev>
+In-Reply-To: <287361@nixpkgs.nixlore.dev>
+References: <287361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287410
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287361#pullrequestreview-1871861154
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10a48545ad00e54c92840bbc4c46e5ceddcd84e6.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

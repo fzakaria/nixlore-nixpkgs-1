@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.24.0 -> 0.25.1
-Date: Tue, 06 Feb 2024 16:16:35 +0000
-Message-ID: <274306.c1930201593@nixpkgs.nixlore.dev>
-In-Reply-To: <274306@nixpkgs.nixlore.dev>
-References: <274306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hyprland-autoname-workspaces: 1.1.11 -> 1.1.12
+Date: Fri, 09 Feb 2024 04:58:55 +0000
+Message-ID: <274122.c1935334559@nixpkgs.nixlore.dev>
+In-Reply-To: <274122@nixpkgs.nixlore.dev>
+References: <274122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274306#issuecomment-1930201593
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274122#issuecomment-1935334559
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #286767
+Superseded by https://github.com/NixOS/nixpkgs/pull/286610

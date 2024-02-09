@@ -1,15 +1,15 @@
-From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davinci-resolve-studio: Automatically create license dir
-Date: Fri, 09 Feb 2024 08:16:31 +0000
-Message-ID: <278738.merged.1707466591@nixpkgs.nixlore.dev>
-In-Reply-To: <278738@nixpkgs.nixlore.dev>
-References: <278738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmd-wrapped: init at 0.1.1
+Date: Fri, 09 Feb 2024 15:15:47 +0000
+Message-ID: <278998.merged.1707491747@nixpkgs.nixlore.dev>
+In-Reply-To: <278998@nixpkgs.nixlore.dev>
+References: <278998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278738
-X-GitHub-Login: orivej-nixos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 055d5323413359d55d549b7358b82e70d66d0a84.
+Merged into master as 6ddcfabd593bb199843f6f5fb534f57627557760.

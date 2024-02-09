@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pymicrobot: 0.0.10 -> 0.0.12
-Date: Fri, 09 Feb 2024 09:25:17 +0000
-Message-ID: <287426.c1935587583@nixpkgs.nixlore.dev>
-In-Reply-To: <287426@nixpkgs.nixlore.dev>
-References: <287426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] doc: expand on parameters passed to QEMU VMs
+Date: Fri, 09 Feb 2024 09:25:29 +0000
+Message-ID: <287445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287426#issuecomment-1935587583
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287445
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287426` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Add a :+1: [reaction] to [pull requests you find important].
 
-  3 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-- home-assistant-component-tests.keymitt_ble
-- python311Packages.pymicrobot
-- python311Packages.pymicrobot.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287445
+base-commit: 985e20cefee1c3707322b86301f4e135add316c5

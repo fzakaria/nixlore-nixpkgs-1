@@ -1,31 +1,36 @@
 From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/pingvin-share: add release note
-Date: Fri, 09 Feb 2024 20:04:40 +0000
-Message-ID: <287565.patch.109219f36987@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] maintainers: update RatCornu infos
+Date: Fri, 09 Feb 2024 20:04:41 +0000
+Message-ID: <287565.patch.edf938b9aa05@nixpkgs.nixlore.dev>
 In-Reply-To: <287565@nixpkgs.nixlore.dev>
 References: <287565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565/commits/109219f36987ddaf83640a9660126a4e43a7a727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287565/commits/edf938b9aa059c2c9307072817d52377f11cb9de
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 4a4dba0fdafb..f4ea09d181bd 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -50,6 +50,8 @@
- 
- - [wg-access-server](https://github.com/freifunkMUC/wg-access-server/), an all-in-one WireGuard VPN solution with a web ui for connecting devices. Available at [services.wg-access-server](#opt-services.wg-access-server.enable).
- 
-+- [Pingvin Share](https://github.com/stonith404/pingvin-share), a self-hosted file sharing platform and an alternative for WeTransfer. Available as [services.pingvin-share](#opt-services.pingvin-share.enable).
-+
- - [Envision](https://gitlab.com/gabmus/envision), a UI for building, configuring and running Monado, the open source OpenXR runtime. Available as [programs.envision](#opt-programs.envision.enable).
- 
- - [Localsend](https://localsend.org/), an open source cross-platform alternative to AirDrop. Available as [programs.localsend](#opt-programs.localsend.enable).
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 26e72ef2bc1f..0ca609ac56d9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16972,11 +16972,11 @@
+     name = "Szymon Scholz";
+   };
+   ratcornu = {
+-    email = "ratcornu@skaven.org";
++    email = "ratcornu+programmation@skaven.org";
+     github = "RatCornu";
+     githubId = 98173832;
+     name = "Balthazar Patiachvili";
+-    matrix = "@ratcornu:skweel.skaven.org";
++    matrix = "@ratcornu:skaven.org";
+     keys = [ { fingerprint = "1B91 F087 3D06 1319 D3D0  7F91 FA47 BDA2 6048 9ADA"; } ];
+   };
+   ratsclub = {

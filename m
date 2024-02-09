@@ -1,34 +1,46 @@
 From: "Benjamin Hajdukiewicz" <70604257+katanallama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] maintainers: add katanallama
-Date: Fri, 09 Feb 2024 05:55:19 +0000
-Message-ID: <287384.patch.b9ed80128945@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] vscode-extensions.ms-toolsai.datawrangler: init at 0.29.6
+Date: Fri, 09 Feb 2024 05:55:20 +0000
+Message-ID: <287384.patch.286f8f239e50@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/b9ed801289458dac53e33a679fb8081fec7c01a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/286f8f239e5064e2a715778855f68f3e925252cc
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a2d0586d1699..9891026580b9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10107,6 +10107,11 @@
-     githubId = 15855440;
-     name = "Keanu Ashwell";
-   };
-+  katanallama = {
-+    github = "katanallama";
-+    githubId = 70604257;
-+    name = "katanallama";
-+  };
-   katexochen = {
-     github = "katexochen";
-     githubId = 49727155;
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 560c64e96104..c274f1c14050 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2951,6 +2951,23 @@ let
+         };
+       };
+ 
++      ms-toolsai.datawrangler = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "datawrangler";
++          publisher = "ms-toolsai";
++          version = "0.29.6";
++          sha256 = "sha256-9MR2+hb9YdjIGDfUkdLW41HOxhjeS/San49C8QRZ/YY=";
++        };
++
++        meta = {
++          description = "Data viewing, cleaning and preparation for tabular datasets";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-toolsai.datawrangler";
++          homepage = "https://github.com/microsoft/vscode-data-wrangler";
++          license = lib.licenses.mit;
++          maintainers = [ lib.maintainers.katanallama ];
++        };
++      };
++
+       ms-toolsai.jupyter = callPackage ./ms-toolsai.jupyter { };
+ 
+       ms-toolsai.jupyter-keymap = buildVscodeMarketplaceExtension {

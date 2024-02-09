@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: 0-unstable-2024-02-01 -> unstable-2024-02-05
-Date: Fri, 09 Feb 2024 06:18:56 +0000
-Message-ID: <286660.merged.1707459536@nixpkgs.nixlore.dev>
-In-Reply-To: <286660@nixpkgs.nixlore.dev>
-References: <286660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kafka: versions cleanup and drop older
+Date: Fri, 09 Feb 2024 06:37:35 +0000
+Message-ID: <287036.c1935407359@nixpkgs.nixlore.dev>
+In-Reply-To: <287036@nixpkgs.nixlore.dev>
+References: <287036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286660
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287036#issuecomment-1935407359
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98da79e034868a0136f4d851da0ec9193eebabbe.
+> Please don't! Check out [#285922 (comment)](https://github.com/NixOS/nixpkgs/pull/285922#issuecomment-1925940231) for my recommendation on what to do
+
+No problem and thanks for the advice. How does it look to you now? :)

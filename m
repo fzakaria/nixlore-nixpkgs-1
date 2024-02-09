@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] nixos.gitlab: loosen the coupling of gitlab services to postgresql and redis
-Date: Fri, 09 Feb 2024 17:57:38 +0000
-Message-ID: <287039.merged.1707501458@nixpkgs.nixlore.dev>
-In-Reply-To: <287039@nixpkgs.nixlore.dev>
-References: <287039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix hardcoded modules path
+Date: Fri, 09 Feb 2024 18:00:01 +0000
+Message-ID: <286985.c1936368766@nixpkgs.nixlore.dev>
+In-Reply-To: <286985@nixpkgs.nixlore.dev>
+References: <286985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287039
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286985#issuecomment-1936368766
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as adcc1f16b7c3054d345fe55d641a0bcf6cec5e29.
+Does not this suffer from the same issue initial version of the other PR did – not working on non-NixOS Linux?

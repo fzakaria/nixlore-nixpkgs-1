@@ -1,69 +1,57 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/17] python3Packages.pyannote-metrics: init at 3.2.1
-Date: Fri, 09 Feb 2024 22:29:54 +0000
-Message-ID: <287595.patch.b0731ea97f36@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/17] python3Packages.pyannote-database: init at 5.0.1
+Date: Fri, 09 Feb 2024 22:29:55 +0000
+Message-ID: <287595.patch.4b0c1176579d@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/b0731ea97f36296879fc665c2af4d64a2eda15e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/4b0c1176579d99465e6e2a2231c22e10108f6db9
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyannote-metrics/default.nix              | 56 +++++++++++++++++++
+ .../pyannote-database/default.nix             | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyannote-metrics/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyannote-database/default.nix
 
-diff --git a/pkgs/development/python-modules/pyannote-metrics/default.nix b/pkgs/development/python-modules/pyannote-metrics/default.nix
+diff --git a/pkgs/development/python-modules/pyannote-database/default.nix b/pkgs/development/python-modules/pyannote-database/default.nix
 new file mode 100644
-index 000000000000..e5c26d3d410a
+index 000000000000..0b90e9ce224b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyannote-metrics/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/pyannote-database/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools
 +, wheel
 +, pyannote-core
-+, pyannote-database
++, pyyaml
 +, pandas
-+, scipy
-+, scikit-learn
-+, docopt
-+, tabulate
-+, matplotlib
-+, sympy
-+, numpy
++, typer
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyannote-metrics";
-+  version = "3.2.1";
++  pname = "pyannote-database";
++  version = "5.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pyannote";
-+    repo = "pyannote-metrics";
++    repo = "pyannote-database";
 +    rev = version;
-+    hash = "sha256-V4qyaCaFsoikfFILm2sccf6m7lqJSDTdLxS1sr/LXAY=";
++    hash = "sha256-A7Xr24O8OvVAlURrR+SDCh8Uv9Yz3AUJSFDyDShVVjA=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    pyannote-core
-+    pyannote-database
++    pyyaml
 +    pandas
-+    scipy
-+    scikit-learn
-+    docopt
-+    tabulate
-+    matplotlib
-+    sympy
-+    numpy
++    typer
 +  ];
 +
 +  nativeBuildInputs = [
@@ -71,24 +59,24 @@ index 000000000000..e5c26d3d410a
 +    wheel
 +  ];
 +
-+  pythonImportsCheck = [ "pyannote.metrics" ];
++  pythonImportsCheck = [ "pyannote.database" ];
 +
 +  meta = with lib; {
-+    description = "A toolkit for reproducible evaluation, diagnostic, and error analysis of speaker diarization systems";
-+    homepage = "https://github.com/pyannote/pyannote-metrics";
++    description = "Reproducible experimental protocols for multimedia (audio, video, text) database";
++    homepage = "https://github.com/pyannote/pyannote-database";
 +    license = licenses.mit;
-+    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ matthewcroughan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d11df6e767a2..7c3b7f6bddb4 100644
+index 7c3b7f6bddb4..ad7f4b59e737 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10114,6 +10114,8 @@ self: super: with self; {
+@@ -10116,6 +10116,8 @@ self: super: with self; {
  
-   pyannote-pipeline = callPackage ../development/python-modules/pyannote-pipeline { };
+   pyannote-metrics = callPackage ../development/python-modules/pyannote-metrics { };
  
-+  pyannote-metrics = callPackage ../development/python-modules/pyannote-metrics { };
++  pyannote-database = callPackage ../development/python-modules/pyannote-database { };
 +
    pyannote-core = callPackage ../development/python-modules/pyannote-core { };
  

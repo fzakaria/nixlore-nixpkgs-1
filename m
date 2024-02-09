@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python311Packages.aioshelly: 7.1.0 -> 8.0.1
-Date: Fri, 09 Feb 2024 13:45:32 +0000
-Message-ID: <282557.merged.1707486332@nixpkgs.nixlore.dev>
-In-Reply-To: <282557@nixpkgs.nixlore.dev>
-References: <282557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restya-board: drop
+Date: Fri, 09 Feb 2024 17:58:50 +0000
+Message-ID: <282971.c1936365607@nixpkgs.nixlore.dev>
+In-Reply-To: <282971@nixpkgs.nixlore.dev>
+References: <282971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282557
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282971#issuecomment-1936365607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3407

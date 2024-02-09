@@ -1,37 +1,50 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] llama-cpp: use pkgs.autoAddDriverRunpath
-Date: Fri, 09 Feb 2024 05:55:46 +0000
-Message-ID: <287384.patch.65c4c21a2b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.torch*: use pkgs.autoAddDriverRunpath
+Date: Fri, 09 Feb 2024 05:55:47 +0000
+Message-ID: <287384.patch.7cd68c3dc826@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/65c4c21a2b3a1277e4e95ca91475b1360f1bd0d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/7cd68c3dc8260a107a32f532a648e5ec32fbfe75
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/torch/bin.nix     | 3 ++-
+ pkgs/development/python-modules/torch/default.nix | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index 74be7dc68541..4851a5e68098 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -1,4 +1,5 @@
- { lib
+diff --git a/pkgs/development/python-modules/torch/bin.nix b/pkgs/development/python-modules/torch/bin.nix
+index bee32b616345..bc0e36ba553c 100644
+--- a/pkgs/development/python-modules/torch/bin.nix
++++ b/pkgs/development/python-modules/torch/bin.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , buildPythonPackage
 +, autoAddDriverRunpath
- , cmake
- , darwin
- , fetchFromGitHub
-@@ -88,7 +89,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ninja pkg-config git ]
-     ++ optionals cudaSupport [
-     cudaPackages.cuda_nvcc
+ , fetchurl
+ , python
+ , pythonAtLeast
+@@ -40,7 +41,7 @@ in buildPythonPackage {
+   nativeBuildInputs = lib.optionals stdenv.isLinux [
+     addOpenGLRunpath
+     autoPatchelfHook
 -    cudaPackages.autoAddDriverRunpath
 +    autoAddDriverRunpath
    ];
  
-   buildInputs = optionals effectiveStdenv.isDarwin darwinBuildInputs
+   buildInputs = lib.optionals stdenv.isLinux (with cudaPackages; [
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 82ad61a19167..620b8a3581e4 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, lib, fetchFromGitHub, fetchpatch, buildPythonPackage, python,
+   config, cudaSupport ? config.cudaSupport, cudaPackages,
++  autoAddDriverRunpath,
+   effectiveMagma ?
+   if cudaSupport then magma-cuda-static
+   else if rocmSupport then magma-hip

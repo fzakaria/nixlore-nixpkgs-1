@@ -1,29 +1,29 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] python3Packages.pyscaffoldext-dsproject: init at 0.7.2
-Date: Fri, 09 Feb 2024 22:29:46 +0000
-Message-ID: <287595.patch.7f85c3a690ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] python3Packages.pyscaffoldext-markdown: init at 0.5
+Date: Fri, 09 Feb 2024 22:29:47 +0000
+Message-ID: <287595.patch.6110db175723@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/7f85c3a690aef6e5a98dc286de71dc0c82295b5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/6110db175723c54a1df225aeee122d9cdf764223
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyscaffoldext-dsproject/default.nix       | 62 +++++++++++++++++++
+ .../pyscaffoldext-markdown/default.nix        | 65 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
+diff --git a/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix b/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
 new file mode 100644
-index 000000000000..e85bcc3b8e0e
+index 000000000000..d0330a38f314
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscaffoldext-dsproject/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/pyscaffoldext-markdown/default.nix
+@@ -0,0 +1,65 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
@@ -31,25 +31,26 @@ index 000000000000..e85bcc3b8e0e
 +, setuptools-scm
 +, wheel
 +, importlib-metadata
++, myst-parser
 +, pyscaffold
-+, pyscaffoldext-markdown
 +, configupdater
 +, pre-commit
 +, pytest
 +, pytest-cov
 +, pytest-xdist
 +, tox
++, twine
 +, virtualenv
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscaffoldext-dsproject";
-+  version = "0.7.2";
++  pname = "pyscaffoldext-markdown";
++  version = "0.5";
 +  pyproject = true;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    hash = "sha256-SF99noD6C31p4LWlwVAwArPYeNspF+ARK8Dzl5B1T9g=";
++    hash = "sha256-fycTscq9rjUNFidWyeoH4QwedthdCdqqjXDO9DC4tds=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -60,8 +61,9 @@ index 000000000000..e85bcc3b8e0e
 +
 +  propagatedBuildInputs = [
 +    importlib-metadata
++    myst-parser
 +    pyscaffold
-+    pyscaffoldext-markdown
++    wheel
 +  ];
 +
 +  passthru.optional-dependencies = {
@@ -73,28 +75,29 @@ index 000000000000..e85bcc3b8e0e
 +      pytest-xdist
 +      setuptools-scm
 +      tox
++      twine
 +      virtualenv
 +    ];
 +  };
 +
-+  pythonImportsCheck = [ "pyscaffoldext.dsproject" ];
++  pythonImportsCheck = [ "pyscaffoldext.markdown" ];
 +
 +  meta = with lib; {
-+    description = "PyScaffold extension for Data Science projects";
-+    homepage = "https://pypi.org/project/pyscaffoldext-dsproject/";
++    description = "PyScaffold extension which uses Markdown instead of reStructuredText";
++    homepage = "https://pypi.org/project/pyscaffoldext-markdown/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ matthewcroughan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9960f17badf0..a2ae156fd1bf 100644
+index a2ae156fd1bf..9245b28bf85f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11251,6 +11251,8 @@ self: super: with self; {
+@@ -11253,6 +11253,8 @@ self: super: with self; {
  
-   pyscaffoldext-custom-extension = callPackage ../development/python-modules/pyscaffoldext-custom-extension { };
+   pyscaffoldext-dsproject = callPackage ../development/python-modules/pyscaffoldext-dsproject { };
  
-+  pyscaffoldext-dsproject = callPackage ../development/python-modules/pyscaffoldext-dsproject { };
++  pyscaffoldext-markdown = callPackage ../development/python-modules/pyscaffoldext-markdown { };
 +
    pyscf = callPackage ../development/python-modules/pyscf { };
  

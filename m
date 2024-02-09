@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphia: 3.2 -> 4.2
-Date: Fri, 09 Feb 2024 06:51:35 +0000
-Message-ID: <287403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphia: 3.2 -> 4.2
+Date: Fri, 09 Feb 2024 06:51:36 +0000
+Message-ID: <287403.patch.e0064454203f@nixpkgs.nixlore.dev>
+In-Reply-To: <287403@nixpkgs.nixlore.dev>
+References: <287403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287403/commits/e0064454203fdd45fe35b34c5921844514311c88
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,39 +23,95 @@ Changes:
 - https://github.com/graphia-app/graphia/releases/tag/4.0
 - https://github.com/graphia-app/graphia/releases/tag/4.1
 - https://github.com/graphia-app/graphia/releases/tag/4.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/misc/graphia/default.nix          | 29 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 16 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287403
-base-commit: 251c69b73037f0a1b961c6216cb45872615f0a2a
+diff --git a/pkgs/applications/science/misc/graphia/default.nix b/pkgs/applications/science/misc/graphia/default.nix
+index b06cfaae66b5..b24d5375ef9b 100644
+--- a/pkgs/applications/science/misc/graphia/default.nix
++++ b/pkgs/applications/science/misc/graphia/default.nix
+@@ -1,47 +1,47 @@
+ { stdenv
+ , lib
+ , cmake
++, git
+ , fetchFromGitHub
+ , fetchpatch
+ , wrapQtAppsHook
+ , qtbase
+-, qtquickcontrols2
+-, qtgraphicaleffects
++, qtdeclarative
++, qtsvg
++, qtwebengine
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "graphia";
+-  version = "3.2";
++  version = "4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "graphia-app";
+     repo = "graphia";
+     rev = version;
+-    sha256 = "sha256-9kohXLXF4F/qoHm8qmvPM1y9ak0Thb4xvgKJlVuOPTg=";
++    sha256 = "sha256-8+tlQbTr6BGx+/gjviuNrQQWcxC/j6dJ+PxwB4fYmqQ=";
+   };
+ 
+   patches = [
+-    # Fix for a breakpad incompatibility with glibc>2.33
+-    # https://github.com/pytorch/pytorch/issues/70297
+-    # https://github.com/google/breakpad/commit/605c51ed96ad44b34c457bbca320e74e194c317e
+-    ./breakpad-sigstksz.patch
+-
+-    # FIXME: backport patch fixing build with Qt 5.15, remove for next release
++    # Fix gcc-13 build:
+     (fetchpatch {
+-      url = "https://github.com/graphia-app/graphia/commit/4b51bb8d465afa7ed0b2b30cb1c5e1c6af95976f.patch";
+-      hash = "sha256-GDJAFLxQlRWKvcOgqqPYV/aVTRM7+KDjW7Zp9l7SuyM=";
++      name = "gcc-13.patch";
++      url = "https://github.com/graphia-app/graphia/commit/78fb55a4d73f96e9a182de433c7da60330bd5b5e.patch";
++      hash = "sha256-waI2ur3gOKMQvqB2Qnyz7oMOMConl3jLMVKKmOmTpJs=";
+     })
+   ];
+ 
+   nativeBuildInputs = [
+     cmake
++    git # needs to define some hash as a version
+     wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+     qtbase
+-    qtquickcontrols2
+-    qtgraphicaleffects
++    qtdeclarative
++    qtsvg
++    qtwebengine
+   ];
+ 
+   meta = with lib; {
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     description = "A visualisation tool for the creation and analysis of graphs.";
+     homepage = "https://graphia.app";
+     license = licenses.gpl3Only;
++    mainProgram = "Graphia";
+     maintainers = [ maintainers.bgamari ];
+     platforms = platforms.all;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index eab696390f33..63d3cfe3fcd4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21389,7 +21389,7 @@ with pkgs;
+     stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
+   };
+ 
+-  graphia = libsForQt5.callPackage ../applications/science/misc/graphia { };
++  graphia = qt6Packages.callPackage ../applications/science/misc/graphia { };
+ 
+   graphinder = callPackage ../tools/security/graphinder { };
+ 

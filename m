@@ -1,17 +1,24 @@
-From: "filips123" <filips123@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefoxpwa: init at 2.11.1
-Date: Tue, 06 Feb 2024 19:00:38 +0000
-Message-ID: <263404.r1866105456@nixpkgs.nixlore.dev>
-In-Reply-To: <263404@nixpkgs.nixlore.dev>
-References: <263404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: 1.3.450 -> 1.4.550
+Date: Fri, 09 Feb 2024 11:10:37 +0000
+Message-ID: <263108.c1935730290@nixpkgs.nixlore.dev>
+In-Reply-To: <263108@nixpkgs.nixlore.dev>
+References: <263108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263404#pullrequestreview-1866105456
-X-GitHub-Login: filips123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263108#issuecomment-1935730290
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is the patch file really necessary? The `/bin/quarto` script is using `QUARTO_DENO` env var if existent, so we could just modify the wrapper:
+> 
+> ```
+>     wrapProgram $out/bin/quarto \
+>       --prefix QUARTO_DENO : ${deno}/bin/deno \
+>       --prefix QUARTO_PANDOC : ${pandoc}/bin/pandoc \
+>       ...
+> ```
 
-Reviewed-by: filips123 <filips123@users.noreply.github.com>
+Hi, I don’t have strong opinions on this. I’ll let @minijackson @camillemndn and @MrTarantoga decide if we should get rid of the patch?

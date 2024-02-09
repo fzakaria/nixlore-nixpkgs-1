@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages: don't use pydantic_1
-Date: Fri, 09 Feb 2024 18:32:39 +0000
-Message-ID: <287534.c1936416861@nixpkgs.nixlore.dev>
-In-Reply-To: <287534@nixpkgs.nixlore.dev>
-References: <287534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: fix build with libjxl >= 0.9.0
+Date: Fri, 09 Feb 2024 18:37:04 +0000
+Message-ID: <287532.merged.1707503824@nixpkgs.nixlore.dev>
+In-Reply-To: <287532@nixpkgs.nixlore.dev>
+References: <287532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287534#issuecomment-1936416861
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287532
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pydantic v2 support for stravalib: https://github.com/stravalib/stravalib/pull/459
+Merged into staging-next as 4dbe7f81b48132229826091693cf57d3d246283e.

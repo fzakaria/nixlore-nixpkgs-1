@@ -1,55 +1,17 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dmitry: init at 1.3a-unstable-2020-06-22
-Date: Fri, 09 Feb 2024 21:32:52 +0000
-Message-ID: <287585.patch.2d20430493d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmitry: init at 1.3a-unstable-2020-06-22
+Date: Fri, 09 Feb 2024 21:35:12 +0000
+Message-ID: <287585.c1936635045@nixpkgs.nixlore.dev>
 In-Reply-To: <287585@nixpkgs.nixlore.dev>
 References: <287585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287585/commits/2d20430493d543038ff97190ef6954a52dcbd972
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287585#issuecomment-1936635045
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dm/dmitry/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/dm/dmitry/package.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/dm/dmitry/package.nix b/pkgs/by-name/dm/dmitry/package.nix
-new file mode 100644
-index 000000000000..49e986db03e5
---- /dev/null
-+++ b/pkgs/by-name/dm/dmitry/package.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, autoreconfHook
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "dmitry";
-+  version = "1.3a-unstable-2020-06-22";
-+
-+  src = fetchFromGitHub {
-+    owner = "jaygreig86";
-+    repo = "dmitry";
-+    rev = "f3ae08d4242e3e178271c827b86ff0d655972280";
-+    hash = "sha256-cYFeBM8xFMaLXYk6Rg+5JvfbbIJI9F3mefzCX3+XbB0=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  env.NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
-+
-+  meta = with lib; {
-+    description = "Deepmagic Information Gathering Tool";
-+    mainProgram = "dmitry";
-+    homepage = "https://github.com/jaygreig86/dmitry";
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl2Plus;
-+  };
-+}
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3410

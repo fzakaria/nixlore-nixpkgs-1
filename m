@@ -1,38 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] invoiceplane: fix source hash
-Date: Fri, 09 Feb 2024 20:55:08 +0000
-Message-ID: <287572.patch.9f89f93f5287@nixpkgs.nixlore.dev>
-In-Reply-To: <287572@nixpkgs.nixlore.dev>
-References: <287572@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_=5F1password-gui-beta:_8.1?= =?utf-8?q?0.24-6_=E2=86=92_8.10.24-35?=
+Date: Fri, 09 Feb 2024 20:57:45 +0000
+Message-ID: <287573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287572/commits/9f89f93f52878971273cce82d751e61140334006
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287573
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change source fetch fails as:
+Bot-based backport to `release-23.11`, triggered by a label in #281646.
 
-    error: hash mismatch in fixed-output derivation '/nix/store/v3wg0ivrglq81zli3b7lybwsmkp9y8w4-v1.6.1.zip.drv':
-             specified: sha256-QSl/9hnAd9QxQm0xyZJ4ElIQDSOVStSzWa+fq3AJHjw=
-                got:    sha256-66vXxE4pTUMkmPalLgJrCt2pl2BSWOJ3tiJ5K5wspYY=
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Co-authored-by: Robert Schütz <github@dotlambda.de>
 ---
- pkgs/servers/web-apps/invoiceplane/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/web-apps/invoiceplane/default.nix b/pkgs/servers/web-apps/invoiceplane/default.nix
-index 596992d10a59..8f4265cbd10b 100644
---- a/pkgs/servers/web-apps/invoiceplane/default.nix
-+++ b/pkgs/servers/web-apps/invoiceplane/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://github.com/InvoicePlane/InvoicePlane/releases/download/v${version}/v${version}.zip";
--    sha256 = "sha256-QSl/9hnAd9QxQm0xyZJ4ElIQDSOVStSzWa+fq3AJHjw=";
-+    hash = "sha256-66vXxE4pTUMkmPalLgJrCt2pl2BSWOJ3tiJ5K5wspYY=";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/287573
+base-commit: 752534dbde8b2a22f67aed4f152e7621f76d85a6

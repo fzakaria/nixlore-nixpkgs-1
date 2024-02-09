@@ -1,17 +1,27 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] coqPackages.mathcomp-analysis: 0.6.6 -> 1.0.0
-Date: Fri, 09 Feb 2024 12:41:26 +0000
-Message-ID: <285276.c1935861646@nixpkgs.nixlore.dev>
-In-Reply-To: <285276@nixpkgs.nixlore.dev>
-References: <285276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lzip: 1.23 -> 1.24
+Date: Fri, 09 Feb 2024 12:45:33 +0000
+Message-ID: <285341.rc1484272827@nixpkgs.nixlore.dev>
+In-Reply-To: <285341.rc1473446042@nixpkgs.nixlore.dev>
+References: <285341@nixpkgs.nixlore.dev> <285341.rc1473446042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285276#issuecomment-1935861646
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285341#discussion_r1484272827
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sertel those tow commits https://github.com/proux01/nixpkgs/commits/update_analysis/ seem to work (successfully tested on https://github.com/coq-community/coq-nix-toolbox/pull/200 ), feel free to cherry pick them here
+> diff --git a/pkgs/by-name/lz/lzip/package.nix b/pkgs/by-name/lz/lzip/package.nix
+> @@ -7,12 +7,13 @@
+> [...]
+> +  version = "1.24";
+>    outputs = [ "out" "man" "info" ];
+>  
+>    src = fetchurl {
+>      url = "mirror://savannah/lzip/${pname}-${version}.tar.gz";
+> -    sha256 = "sha256-R5LAR93xXvKdVbqOaKGiHgy3aS2H7N9yBEGYZFgvKA0=";
+> +    sha256 = "d42659229b10e066eeb6e81eb673cdd893b672e512d26719c2d95975556ca56c";
+> +    # hash from release announcement
 
-Sorry about that, we thought with @CohenCyril that it would be easy to add the new release of analysis, but apparently the reverse dependency infotheo made it more complicated (with a new dependency to mathcomp-algebra in its last version), also maybe another takeaway: sometimes lower bounds might seem suboptimal but they may be there for some reason and it's better not to touch them and only update upper bounds.
+Seriously though, having providence information is better than "nix build gave me this hash".

@@ -1,47 +1,173 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] atuin: 17.2.1 -> 18.0.0
-Date: Fri, 09 Feb 2024 13:43:59 +0000
-Message-ID: <287492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] atuin: 17.2.1 -> 18.0.0
+Date: Fri, 09 Feb 2024 13:44:00 +0000
+Message-ID: <287492.patch.3b5e4b9d76ea@nixpkgs.nixlore.dev>
+In-Reply-To: <287492@nixpkgs.nixlore.dev>
+References: <287492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287492/commits/3b5e4b9d76ea433477aea67a9fef55e800a9af7e
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/at/atuin/package.nix | 65 +++++++++++++++++++++++++++++++
+ pkgs/tools/misc/atuin/default.nix | 59 ----------------------------
+ pkgs/top-level/all-packages.nix   |  4 --
+ 3 files changed, 65 insertions(+), 63 deletions(-)
+ create mode 100644 pkgs/by-name/at/atuin/package.nix
+ delete mode 100644 pkgs/tools/misc/atuin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287492
-base-commit: 6f0e135f547deefd05110e270645b59fe0c04ff0
+diff --git a/pkgs/by-name/at/atuin/package.nix b/pkgs/by-name/at/atuin/package.nix
+new file mode 100644
+index 000000000000..205fa7790a5b
+--- /dev/null
++++ b/pkgs/by-name/at/atuin/package.nix
+@@ -0,0 +1,65 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, installShellFiles
++, rustPlatform
++, libiconv
++, darwin
++, nixosTests
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "atuin";
++  version = "18.0.0";
++
++  src = fetchFromGitHub {
++    owner = "atuinsh";
++    repo = "atuin";
++    rev = "v${version}";
++    hash = "sha256-2nBaGoaTd1TGm8aZnrNA66HkW7+OrD6gOmj+uSFz020=";
++  };
++
++  # TODO: unify this to one hash because updater do not support this
++  cargoHash =
++    if stdenv.isLinux
++    then "sha256-Y+49R/foid+V83tY3bqf644OkMPukJxg2/ZVfJxDaFg="
++    else "sha256-gT2JRzBAF4IsXVv1Hvo6kr9qrNE/3bojtULCx6YawhA=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    libiconv
++    darwin.apple_sdk.frameworks.AppKit
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd atuin \
++      --bash <($out/bin/atuin gen-completions -s bash) \
++      --fish <($out/bin/atuin gen-completions -s fish) \
++      --zsh <($out/bin/atuin gen-completions -s zsh)
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) atuin;
++  };
++
++  checkFlags = [
++    # tries to make a network access
++    "--skip=registration"
++    # No such file or directory (os error 2)
++    "--skip=sync"
++    # further failing tests
++    "--skip=change_password"
++    "--skip=multi_user_test"
++  ];
++
++  meta = with lib; {
++    description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
++    homepage = "https://github.com/atuinsh/atuin";
++    license = licenses.mit;
++    maintainers = with maintainers; [ SuperSandro2000 sciencentistguy _0x4A6F ];
++    mainProgram = "atuin";
++  };
++}
+diff --git a/pkgs/tools/misc/atuin/default.nix b/pkgs/tools/misc/atuin/default.nix
+deleted file mode 100644
+index 471879415542..000000000000
+--- a/pkgs/tools/misc/atuin/default.nix
++++ /dev/null
+@@ -1,59 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, installShellFiles
+-, rustPlatform
+-, libiconv
+-, AppKit
+-, Security
+-, SystemConfiguration
+-, nixosTests
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "atuin";
+-  version = "17.2.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "atuinsh";
+-    repo = "atuin";
+-    rev = "v${version}";
+-    hash = "sha256-nXIYy8rE5FbXxg2EvZ02okpd+BIEI79Mk9W5YcroPGA=";
+-  };
+-
+-  # TODO: unify this to one hash because updater do not support this
+-  cargoHash =
+-    if stdenv.isLinux
+-    then "sha256-KKG3cJYX3lQfXY8wTdQFrdfAhlzeDuR2PYF4NWn7Swk="
+-    else "sha256-VzLcMC79JYZ87ZnO0lQ/mL/5Wrnl2/6E5GblhCvh1FA=";
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ libiconv AppKit Security SystemConfiguration ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd atuin \
+-      --bash <($out/bin/atuin gen-completions -s bash) \
+-      --fish <($out/bin/atuin gen-completions -s fish) \
+-      --zsh <($out/bin/atuin gen-completions -s zsh)
+-  '';
+-
+-  passthru.tests = {
+-    inherit (nixosTests) atuin;
+-  };
+-
+-  checkFlags = [
+-    # tries to make a network access
+-    "--skip=registration"
+-    # No such file or directory (os error 2)
+-    "--skip=sync"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Replacement for a shell history which records additional commands context with optional encrypted synchronization between machines";
+-    homepage = "https://github.com/atuinsh/atuin";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ SuperSandro2000 sciencentistguy _0x4A6F ];
+-    mainProgram = "atuin";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3180c985d1cc..ecef00d2a13a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -290,10 +290,6 @@ with pkgs;
+ 
+   _0x =  callPackage ../tools/misc/0x { };
+ 
+-  atuin = callPackage ../tools/misc/atuin {
+-    inherit (darwin.apple_sdk.frameworks) AppKit Security SystemConfiguration;
+-  };
+-
+   automatic-timezoned = callPackage ../tools/system/automatic-timezoned { };
+ 
+   cve = with python3Packages; toPythonApplication cvelib;

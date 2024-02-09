@@ -1,15 +1,17 @@
-From: "Ten0" <Ten0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh/ohMyZsh: Allow disabling loading oh-my-zsh on a per-user basis
-Date: Fri, 09 Feb 2024 19:18:08 +0000
-Message-ID: <287535.reopened.1707506288@nixpkgs.nixlore.dev>
-In-Reply-To: <287535@nixpkgs.nixlore.dev>
-References: <287535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsStatic.curl: fix build
+Date: Fri, 09 Feb 2024 19:18:58 +0000
+Message-ID: <287515.r1873053378@nixpkgs.nixlore.dev>
+In-Reply-To: <287515@nixpkgs.nixlore.dev>
+References: <287515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287535
-X-GitHub-Login: Ten0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287515#pullrequestreview-1873053378
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

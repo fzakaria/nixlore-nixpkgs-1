@@ -1,66 +1,56 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <github@dotlambda.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python311Packages.py-aosmith: 1.0.6 -> 1.0.8"
-Date: Fri, 09 Feb 2024 09:59:55 +0000
-Message-ID: <287453.patch.5d18c5fbcea2@nixpkgs.nixlore.dev>
-In-Reply-To: <287453@nixpkgs.nixlore.dev>
-References: <287453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx17: fix `withWebKit = true` build
+Date: Fri, 09 Feb 2024 10:01:57 +0000
+Message-ID: <287454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287453/commits/5d18c5fbcea2e8b7062b1befad495d00c8a86b37
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287454
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/py-aosmith/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+Without the change build of `openjfx` (`greenfoot` depend) fails as https://hydra.nixos.org/build/247689718:
 
-diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
-index b21cdda8f662..28faca5e96fb 100644
---- a/pkgs/development/python-modules/py-aosmith/default.nix
-+++ b/pkgs/development/python-modules/py-aosmith/default.nix
-@@ -1,15 +1,14 @@
- { lib
--, aiohttp
- , buildPythonPackage
-+, pythonOlder
- , fetchFromGitHub
- , poetry-core
--, pythonOlder
--, tenacity
-+, aiohttp
- }:
- 
- buildPythonPackage rec {
-   pname = "py-aosmith";
--  version = "1.0.8";
-+  version = "1.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -18,7 +17,7 @@ buildPythonPackage rec {
-     owner = "bdr99";
-     repo = "py-aosmith";
-     rev = "refs/tags/${version}";
--    hash = "sha256-TjBjyWxBPrZEY/o1DZ+GiFTHTW37WwFN0oyJSyGru28=";
-+    hash = "sha256-4KODe+urqYMbN0+tNwQnvO3A9Zc/Xdo4uhJErn3BYS4=";
-   };
- 
-   nativeBuildInputs = [
-@@ -27,7 +26,6 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [
-     aiohttp
--    tenacity
-   ];
- 
-   pythonImportsCheck = [ "py_aosmith" ];
-@@ -38,7 +36,6 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python client library for A. O. Smith water heaters";
-     homepage = "https://github.com/bdr99/py-aosmith";
--    changelog = "https://github.com/bdr99/py-aosmith/releases/tag/${version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
+    $ nix build --no-link --impure --expr "with import ./. {}; openjfx17.override { withWebKit  = true; }"
+    ...
+    /build/source/modules/javafx.web/src/main/native/Source/bmalloc/bmalloc/Heap.cpp:108:5: error: 'fprintf' was not declared in this scope; did you mean 'wprintf'?
+      108 |     fprintf(stderr, "%s: %zu (%zd) %s\n", label, value, amount, note);
+          |     ^~~~~~~
+          |     wprintf
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287454
+base-commit: 985e20cefee1c3707322b86301f4e135add316c5

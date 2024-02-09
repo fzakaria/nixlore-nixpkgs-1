@@ -1,27 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
-Date: Fri, 09 Feb 2024 12:08:35 +0000
-Message-ID: <287467.rc1484238130@nixpkgs.nixlore.dev>
-In-Reply-To: <287467.rc1484208579@nixpkgs.nixlore.dev>
-References: <287467@nixpkgs.nixlore.dev> <287467.rc1484208579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: set `meta.mainProgram` and `ozone` platform hints
+Date: Fri, 09 Feb 2024 12:09:49 +0000
+Message-ID: <287462.c1935817202@nixpkgs.nixlore.dev>
+In-Reply-To: <287462@nixpkgs.nixlore.dev>
+References: <287462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#discussion_r1484238130
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287462#issuecomment-1935817202
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    hash = "sha256-Co8JN0WEc1I08My9m7iyAshtEO4aszN8/sCvoGFJv2A=";
-> +  };
-> +
-> +  vendorHash = "sha256-34D9fQnmKnOyUqshduLmFiVgcVKi7mDKBs3X5ZQxsuw=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # Fix unaligned table when running this program under a CJK environment
-
-lgtm
+do you set the magic `NIXOS_OZONE_WL` flag? 
+https://nixos.wiki/wiki/Wayland

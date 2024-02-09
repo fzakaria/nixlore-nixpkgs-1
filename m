@@ -1,17 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] signal-desktop: 6.45.1 -> 6.46.0
-Date: Fri, 09 Feb 2024 13:19:03 +0000
-Message-ID: <287486.r1872367056@nixpkgs.nixlore.dev>
-In-Reply-To: <287486@nixpkgs.nixlore.dev>
-References: <287486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
+Date: Fri, 09 Feb 2024 13:19:47 +0000
+Message-ID: <287467.c1935916328@nixpkgs.nixlore.dev>
+In-Reply-To: <287467@nixpkgs.nixlore.dev>
+References: <287467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287486#pullrequestreview-1872367056
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#issuecomment-1935916328
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+My concern is more about the quality of the ugm project.

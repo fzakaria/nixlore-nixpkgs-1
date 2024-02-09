@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinecone: init at 0.11.0-unstable-2023-08-10
-Date: Fri, 09 Feb 2024 22:38:34 +0000
-Message-ID: <287589.rc1484865777@nixpkgs.nixlore.dev>
-In-Reply-To: <287589.patch.7e4138598b8b@nixpkgs.nixlore.dev>
-References: <287589@nixpkgs.nixlore.dev> <287589.patch.7e4138598b8b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmitry: init at 1.3a-unstable-2020-06-22
+Date: Fri, 09 Feb 2024 22:40:55 +0000
+Message-ID: <287585.rc1484867084@nixpkgs.nixlore.dev>
+In-Reply-To: <287585.patch.2d20430493d5@nixpkgs.nixlore.dev>
+References: <287585@nixpkgs.nixlore.dev> <287585.patch.2d20430493d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287589#discussion_r1484865777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287585#discussion_r1484867084
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinecone/package.nix b/pkgs/by-name/pi/pinecone/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  pname = "pinecone";
-> +  version = "0.11.0-unstable-2023-08-10";
+> diff --git a/pkgs/by-name/dm/dmitry/package.nix b/pkgs/by-name/dm/dmitry/package.nix
+> @@ -0,0 +1,30 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, autoreconfHook
+> +}:
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "matrix-org";
-> +    repo = "pinecone";
-> +    rev = "ea4c33717fd74ef7d6f49490625a0fa10e3f5bbc";
-> +    sha256 = "sha256-q4EFWXSkQJ2n+xAWuBxdP7nrtv3eFql9LoavWo10dfs=";
+> +stdenv.mkDerivation rec {
 
 ```suggestion
-    hash = "sha256-q4EFWXSkQJ2n+xAWuBxdP7nrtv3eFql9LoavWo10dfs=";
+stdenv.mkDerivation (finalAttrs: {
 ```

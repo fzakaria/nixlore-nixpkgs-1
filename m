@@ -1,27 +1,15 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
-Date: Fri, 09 Feb 2024 10:12:53 +0000
-Message-ID: <287249.rc1484117740@nixpkgs.nixlore.dev>
-In-Reply-To: <287249.rc1483592350@nixpkgs.nixlore.dev>
-References: <287249@nixpkgs.nixlore.dev> <287249.rc1483592350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virtualbox: use fewer vendored libraries
+Date: Fri, 09 Feb 2024 10:18:25 +0000
+Message-ID: <287295.c1935662777@nixpkgs.nixlore.dev>
+In-Reply-To: <287295@nixpkgs.nixlore.dev>
+References: <287295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#discussion_r1484117740
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287295#issuecomment-1935662777
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
-> @@ -11,16 +11,16 @@
-> [...]
-> +  version = "0.7.4";
->  
->    src = fetchFromGitHub {
->      owner = "rossmacarthur";
->      repo = pname;
-> -    rev = version;
-> -    hash = "sha256-vGFR8NL3bOCUuNr0KQuAbjQMxvFbN/T9aVmf7Wxt9JU=";
-> +    rev = "9a56dcfc79c6e9f9bcf8480c162c50db013bb172";
-
-Oops missed, thx
+The failing build for the hardened kernel modules are unrelated to this change. They are already broken on master.

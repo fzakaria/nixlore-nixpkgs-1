@@ -1,19 +1,22 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 1.0.11 -> 1.0.12
-Date: Fri, 09 Feb 2024 14:49:26 +0000
-Message-ID: <287439.c1936066609@nixpkgs.nixlore.dev>
-In-Reply-To: <287439@nixpkgs.nixlore.dev>
-References: <287439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.py-aosmith: 1.0.6 -> 1.0.8
+Date: Fri, 09 Feb 2024 15:07:03 +0000
+Message-ID: <287424.rc1484445090@nixpkgs.nixlore.dev>
+In-Reply-To: <287424.rc1484103117@nixpkgs.nixlore.dev>
+References: <287424@nixpkgs.nixlore.dev> <287424.rc1484103117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287439#issuecomment-1936066609
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287424#discussion_r1484445090
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287439` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/py-aosmith/default.nix b/pkgs/development/python-modules/py-aosmith/default.nix
+> @@ -36,6 +38,7 @@ buildPythonPackage rec {
+>    meta = {
+>      description = "Python client library for A. O. Smith water heaters";
+>      homepage = "https://github.com/bdr99/py-aosmith";
+> +    changelog = "https://github.com/bdr99/py-aosmith/releases/tag/${version}";
 
-  1 package built:
-
-- fheroes2
+Well, it is not our task (or is it?) to educate upstream about how to create their changelog and question their decisions about the content.

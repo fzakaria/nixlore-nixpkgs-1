@@ -1,12 +1,12 @@
 From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib.lists: Remove unneeded polyfills
-Date: Fri, 09 Feb 2024 04:42:46 +0000
-Message-ID: <287369.patch.46fd25dda92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib.strings: Remove unneeded polyfill
+Date: Fri, 09 Feb 2024 04:42:47 +0000
+Message-ID: <287369.patch.f2c837700d25@nixpkgs.nixlore.dev>
 In-Reply-To: <287369@nixpkgs.nixlore.dev>
 References: <287369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369/commits/46fd25dda92b6bcd1baafb0df806f4fc18305305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369/commits/f2c837700d25999cad451e9167d2823981669676
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,83 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Nix 2.3 (the minimum version needed to evaluate Nixpkgs) supports these, so no need to keep them around.
 ---
- lib/lists.nix | 31 +++++--------------------------
- 1 file changed, 5 insertions(+), 26 deletions(-)
+ lib/strings.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/lib/lists.nix b/lib/lists.nix
-index b612bc16697e..05216c1a66eb 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -4,7 +4,6 @@ let
-   inherit (lib.strings) toInt;
-   inherit (lib.trivial) compare min id warn;
-   inherit (lib.attrsets) mapAttrs;
--  inherit (lib.lists) sort;
- in
- rec {
- 
-@@ -172,7 +171,7 @@ rec {
-        concatMap (x: [x] ++ ["z"]) ["a" "b"]
-        => [ "a" "z" "b" "z" ]
+diff --git a/lib/strings.nix b/lib/strings.nix
+index 7083576dd529..47ee095f1b68 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -95,8 +95,7 @@ rec {
+         concatStringsSep "/" ["usr" "local" "bin"]
+         => "usr/local/bin"
    */
--  concatMap = builtins.concatMap or (f: list: concatLists (map f list));
-+  concatMap = builtins.concatMap;
+-  concatStringsSep = builtins.concatStringsSep or (separator: list:
+-    lib.foldl' (x: y: x + y) "" (intersperse separator list));
++  concatStringsSep = builtins.concatStringsSep;
  
-   /* Flatten the argument into a single list; that is, nested lists are
-      spliced into the top-level lists.
-@@ -316,7 +315,7 @@ rec {
-        any isString [ 1 { } ]
-        => false
-   */
--  any = builtins.any or (pred: foldr (x: y: if pred x then true else y) false);
-+  any = builtins.any;
- 
-   /* Return true if function `pred` returns true for all elements of
-      `list`.
-@@ -329,7 +328,7 @@ rec {
-        all (x: x < 3) [ 1 2 3 ]
-        => false
-   */
--  all = builtins.all or (pred: foldr (x: y: if pred x then y else false) true);
-+  all = builtins.all;
- 
-   /* Count how many elements of `list` match the supplied predicate
-      function.
-@@ -428,12 +427,7 @@ rec {
-        partition (x: x > 2) [ 5 1 2 3 4 ]
-        => { right = [ 5 3 4 ]; wrong = [ 1 2 ]; }
-   */
--  partition = builtins.partition or (pred:
--    foldr (h: t:
--      if pred h
--      then { right = [h] ++ t.right; wrong = t.wrong; }
--      else { right = t.right; wrong = [h] ++ t.wrong; }
--    ) { right = []; wrong = []; });
-+  partition = builtins.partition;
- 
-   /* Splits the elements of a list into many lists, using the return value of a predicate.
-      Predicate should return a string which becomes keys of attrset `groupBy` returns.
-@@ -602,22 +596,7 @@ rec {
-      Type:
-        sort :: (a -> a -> Bool) -> [a] -> [a]
-   */
--  sort = builtins.sort or (
--    strictLess: list:
--    let
--      len = length list;
--      first = head list;
--      pivot' = n: acc@{ left, right }: let el = elemAt list n; next = pivot' (n + 1); in
--        if n == len
--          then acc
--        else if strictLess first el
--          then next { inherit left; right = [ el ] ++ right; }
--        else
--          next { left = [ el ] ++ left; inherit right; };
--      pivot = pivot' 1 { left = []; right = []; };
--    in
--      if len < 2 then list
--      else (sort strictLess pivot.left) ++  [ first ] ++  (sort strictLess pivot.right));
-+  sort = builtins.sort;
- 
-   /*
-     Sort a list based on the default comparison of a derived property `b`.
+   /* Maps a function over a list of strings and then concatenates the
+      result with the specified separator interspersed between

@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libsForQt5.{mapbox-gl-native,maplibre-gl-native}: fix build with gcc 13
-Date: Fri, 09 Feb 2024 23:18:55 +0000
-Message-ID: <284574.c1936729166@nixpkgs.nixlore.dev>
-In-Reply-To: <284574@nixpkgs.nixlore.dev>
-References: <284574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-black-colors: init at 0-unstable-2020-12-17
+Date: Fri, 09 Feb 2024 23:26:46 +0000
+Message-ID: <284580.merged.1707521206@nixpkgs.nixlore.dev>
+In-Reply-To: <284580@nixpkgs.nixlore.dev>
+References: <284580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284574#issuecomment-1936729166
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284580
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed package marking as `broken` before it gets removed as https://github.com/NixOS/nixpkgs/pull/287607
+Merged into master as e9b728e4fdbd2efee1eebad2e6e591b253e7b2f8.

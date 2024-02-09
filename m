@@ -1,23 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tor: disabled tests on aarch32
-Date: Fri, 09 Feb 2024 14:30:50 +0000
-Message-ID: <286792.c1936036947@nixpkgs.nixlore.dev>
-In-Reply-To: <286792@nixpkgs.nixlore.dev>
-References: <286792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.23 -> 0.4.24
+Date: Fri, 09 Feb 2024 14:34:42 +0000
+Message-ID: <286948.rc1484404172@nixpkgs.nixlore.dev>
+In-Reply-To: <286948.rc1484374643@nixpkgs.nixlore.dev>
+References: <286948@nixpkgs.nixlore.dev> <286948.rc1484374643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286792#issuecomment-1936036947
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286948#discussion_r1484404172
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you recheck the darwin/aarch64 build without `doCheck` disabled?
+> diff --git a/pkgs/development/python-modules/jaxlib/bin.nix b/pkgs/development/python-modules/jaxlib/bin.nix
+> @@ -130,19 +130,19 @@ let
+> [...]
+>      };
+>      "cuda12.2-3.12" = fetchurl {
+>        url = "https://storage.googleapis.com/jax-releases/cuda12/jaxlib-${version}+cuda12.cudnn89-cp312-cp312-manylinux2014_x86_64.whl";
+> -      hash = "sha256-kXJ6bUwX+QybqYPV9Kpwv+lhdoGEFRr4+1T0vfXoWRo=";
+> +      hash = "sha256-LSnZHaUga/8Z65iKXWBnZDk4yUpNykFTu3vukCchO6Q=";
+>      };
+>      "cuda11.8-3.9" = fetchurl {
+>        url = "https://storage.googleapis.com/jax-releases/cuda11/jaxlib-${version}+cuda11.cudnn86-cp39-cp39-manylinux2014_x86_64.whl";
 
-I just tried it and darwin/aarch64 issues are gone. You can remove the related comment and use only:
-
-```
-doCheck = !(stdenv.isLinux && stdenv.isAarch32);
-```
-
-There is another issue (dependency torsocks being broken on darwin), but I will address that in another PR.
+Done :)

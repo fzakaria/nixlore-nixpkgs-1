@@ -1,34 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mariadb_1011: 10.11.6 -> 10.11.7
-Date: Fri, 09 Feb 2024 08:55:26 +0000
-Message-ID: <287437.patch.e4b0e7e24aad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mariadb_106: 10.6.16 -> 10.6.17
+Date: Fri, 09 Feb 2024 08:55:27 +0000
+Message-ID: <287437.patch.835ee7c6ec1e@nixpkgs.nixlore.dev>
 In-Reply-To: <287437@nixpkgs.nixlore.dev>
 References: <287437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287437/commits/e4b0e7e24aadb9530382bb8e820c5582ec2a9d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287437/commits/835ee7c6ec1e97c733130307ba0404905f82db80
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://mariadb.com/kb/en/mariadb-10-11-7-release-notes/
+https://mariadb.com/kb/en/mariadb-10-6-17-release-notes/
 ---
  pkgs/servers/sql/mariadb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 653c59697abc..335fd68cd3fe 100644
+index 335fd68cd3fe..b74ca2e7cde3 100644
 --- a/pkgs/servers/sql/mariadb/default.nix
 +++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -262,8 +262,8 @@ in
+@@ -255,8 +255,8 @@ in
      };
-     mariadb_1011 = self.callPackage generic {
-       # Supported until 2028-02-16
--      version = "10.11.6";
--      hash = "sha256-HAFjRj6Y1x9HgHQWEaQJge7ivETTkmAcpJu/lI0E3Wc=";
-+      version = "10.11.7";
-+      hash = "sha256-UjmiRe2QUX6WOWYFzQHM2Pc810QtGzB2tv/iWBEOUVc=";
+     mariadb_106 = self.callPackage generic {
+       # Supported until 2026-07-06
+-      version = "10.6.16";
+-      hash = "sha256-Xvg4Q+eW3Nqa6keyRpDd9thI9D9D4R+dmgzCHHj7uc8=";
++      version = "10.6.17";
++      hash = "sha256-+0GwcCBZwEaDLWAThzOstz5MDloaBoEGFwnSVZHksIY=";
        inherit (self.darwin) cctools;
        inherit (self.darwin.apple_sdk.frameworks) CoreServices;
      };

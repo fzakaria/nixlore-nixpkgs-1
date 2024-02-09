@@ -1,37 +1,41 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/77] [staging] gnupg 2.4.3 -> 2.4.4
-Date: Fri, 09 Feb 2024 09:43:30 +0000
-Message-ID: <287448.patch.9da64e0492ce@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_28/77]_libxml2:_2.11.5_=E2=86=92_2.11.7?=
+Date: Fri, 09 Feb 2024 09:43:31 +0000
+Message-ID: <287448.patch.be7cfaa0f8d2@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/9da64e0492ceb59f7d95d6c18369533afd44a458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/be7cfaa0f8d2f5b98cc1ceba189252ec3097115a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b42437fd010c561ea90df63c88eb78d5a186947e)
+https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.11.5...v2.11.7
 ---
- pkgs/tools/security/gnupg/24.nix | 4 ++--
+ pkgs/development/libraries/libxml2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 5a175c13d0e2..3d5d1cd56a07 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -13,11 +13,11 @@ assert guiSupport -> enableMinimal == false;
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 1d01abf1b7cf..a99c363d4170 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -34,7 +34,7 @@ in
+ let
+ libxml = stdenv.mkDerivation rec {
+   pname = "libxml2";
+-  version = "2.11.5";
++  version = "2.11.7";
  
- stdenv.mkDerivation rec {
-   pname = "gnupg";
--  version = "2.4.3";
-+  version = "2.4.4";
+   outputs = [ "bin" "dev" "out" "doc" ]
+     ++ lib.optional pythonSupport "py"
+@@ -43,7 +43,7 @@ libxml = stdenv.mkDerivation rec {
  
    src = fetchurl {
-     url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
--    hash = "sha256-onGubXMvb02AwlitnuiN2clMj9wzw+RTKMTXwSa9IZ0=";
-+    hash = "sha256-Z+vgFsqQ+naIzmejh+vYLGJh6ViX23sj3yT/M1voW8Y=";
+     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor version}/libxml2-${version}.tar.xz";
+-    sha256 = "NyeweMNg7Gn6hp3hS9b3XX7o02mHsHHmko1HIKKN86Y=";
++    sha256 = "+ydyDiXq9Ff5T9PXGJvPJibG3M9CAVU7yIdNUONWAWI=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   strictDeps = true;

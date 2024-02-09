@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/matrix-synapse: Add UNIX domain socket listener support
-Date: Fri, 09 Feb 2024 15:40:55 +0000
-Message-ID: <286172.r1872684700@nixpkgs.nixlore.dev>
-In-Reply-To: <286172@nixpkgs.nixlore.dev>
-References: <286172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/filesystems: init overlayfs
+Date: Fri, 09 Feb 2024 16:26:50 +0000
+Message-ID: <286176.c1936224828@nixpkgs.nixlore.dev>
+In-Reply-To: <286176@nixpkgs.nixlore.dev>
+References: <286176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286172#pullrequestreview-1872684700
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286176#issuecomment-1936224828
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+See #287523 for the dependency issue

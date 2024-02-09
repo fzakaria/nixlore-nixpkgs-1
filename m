@@ -1,57 +1,65 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] python3Packages.pyannote-core: init at 5.0.0
-Date: Fri, 09 Feb 2024 22:29:52 +0000
-Message-ID: <287595.patch.c4246b7d1232@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] python3Packages.pyannote-pipeline: init at 3.0.1
+Date: Fri, 09 Feb 2024 22:29:53 +0000
+Message-ID: <287595.patch.c87442f67b54@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/c4246b7d1232095121c86227adea2a3f29c18e4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/c87442f67b54610ef5c63d9ec98e2002baa27442
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyannote-core/default.nix  | 44 +++++++++++++++++++
+ .../pyannote-pipeline/default.nix             | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyannote-core/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyannote-pipeline/default.nix
 
-diff --git a/pkgs/development/python-modules/pyannote-core/default.nix b/pkgs/development/python-modules/pyannote-core/default.nix
+diff --git a/pkgs/development/python-modules/pyannote-pipeline/default.nix b/pkgs/development/python-modules/pyannote-pipeline/default.nix
 new file mode 100644
-index 000000000000..453bb0c4d60d
+index 000000000000..52e96b05ed14
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyannote-core/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/pyannote-pipeline/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
 +, setuptools
 +, wheel
-+, sortedcontainers
-+, numpy
-+, scipy
-+, typing-extensions
++, pyannote-core
++, pyannote-database
++, pyyaml
++, optuna
++, tqdm
++, docopt
++, filelock
++, scikit-learn
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyannote-core";
-+  version = "5.0.0";
++  pname = "pyannote-pipeline";
++  version = "3.0.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pyannote";
-+    repo = "pyannote-core";
++    repo = "pyannote-pipeline";
 +    rev = version;
-+    hash = "sha256-XQVEMy60LkfFr2TKXTeg6cGHRx5BUZ5qDgzIdKy/19Y=";
++    hash = "sha256-0wSgy6kbKi9Wa5dimOz34IV5/8fSwaHDMUpaBW7tm2Y=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    sortedcontainers
-+    numpy
-+    scipy
-+    typing-extensions
++    pyannote-core
++    pyannote-database
++    pyyaml
++    optuna
++    tqdm
++    docopt
++    filelock
++    scikit-learn
 +  ];
 +
 +  nativeBuildInputs = [
@@ -59,25 +67,25 @@ index 000000000000..453bb0c4d60d
 +    wheel
 +  ];
 +
-+  pythonImportsCheck = [ "pyannote.core" ];
++  pythonImportsCheck = [ "pyannote.pipeline" ];
 +
 +  meta = with lib; {
-+    description = "Advanced data structures for handling temporal segments with attached labels";
-+    homepage = "https://github.com/pyannote/pyannote-core";
++    description = "Tunable pipelines";
++    homepage = "https://github.com/pyannote/pyannote-pipeline";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 017265bdd7ed..d27edac46395 100644
+index d27edac46395..d11df6e767a2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -10112,6 +10112,8 @@ self: super: with self; {
  
    pyannote-audio = callPackage ../development/python-modules/pyannote-audio { };
  
-+  pyannote-core = callPackage ../development/python-modules/pyannote-core { };
++  pyannote-pipeline = callPackage ../development/python-modules/pyannote-pipeline { };
 +
-   pyarlo = callPackage ../development/python-modules/pyarlo { };
+   pyannote-core = callPackage ../development/python-modules/pyannote-core { };
  
-   pyarr = callPackage ../development/python-modules/pyarr { };
+   pyarlo = callPackage ../development/python-modules/pyarlo { };

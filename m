@@ -1,17 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clipit: set meta.mainProgram
-Date: Fri, 09 Feb 2024 08:20:10 +0000
-Message-ID: <286829.r1871863946@nixpkgs.nixlore.dev>
-In-Reply-To: <286829@nixpkgs.nixlore.dev>
-References: <286829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python311Packages.{jax,jaxlib,jaxlib-bin}: 0.4.23 -> 0.4.24
+Date: Fri, 09 Feb 2024 09:13:59 +0000
+Message-ID: <286948.c1935572202@nixpkgs.nixlore.dev>
+In-Reply-To: <286948@nixpkgs.nixlore.dev>
+References: <286948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286829#pullrequestreview-1871863946
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286948#issuecomment-1935572202
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+@samuela I switched to using `src.rev` for `--jaxlib_git_hash`.
+Everything still builds fine.

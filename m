@@ -1,121 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <github@dotlambda.de>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "python311Packages.pycfmodel: 0.21.2 -> 0.22.0, cfripper: 1.15.2 -> 1.15.3"
-Date: Fri, 09 Feb 2024 10:22:40 +0000
-Message-ID: <287459.patch.5a130074e19e@nixpkgs.nixlore.dev>
-In-Reply-To: <287459@nixpkgs.nixlore.dev>
-References: <287459@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfxr: fix segfault
+Date: Fri, 09 Feb 2024 10:27:47 +0000
+Message-ID: <287460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287459/commits/5a130074e19e4b5ef3f6c49521578a3041c84eb9
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287460
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pycfmodel/default.nix      |  9 +++----
- pkgs/tools/security/cfripper/default.nix      | 24 ++++++++-----------
- 2 files changed, 15 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycfmodel/default.nix b/pkgs/development/python-modules/pycfmodel/default.nix
-index cd847241f60c..f169f91b1a47 100644
---- a/pkgs/development/python-modules/pycfmodel/default.nix
-+++ b/pkgs/development/python-modules/pycfmodel/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchFromGitHub
- , httpx
--, pydantic_1
-+, pydantic
- , pytestCheckHook
- , pythonOlder
- , setuptools
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycfmodel";
--  version = "0.22.0";
-+  version = "0.21.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "Skyscanner";
-     repo = "pycfmodel";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NLi94W99LhrBXNFItMfJczV9EZlgvmvkavrfDQJs0YU=";
-+    hash = "sha256-nQIZ9fwk8CdqJawYsU5qiu9xxhi9X0IxhlPohHUDTL8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-   ];
- 
-   propagatedBuildInputs = [
--    pydantic_1
-+    pydantic
-   ];
- 
-   nativeCheckInputs = [
-@@ -54,5 +54,6 @@ buildPythonPackage rec {
-     changelog = "https://github.com/Skyscanner/pycfmodel/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-+    broken = versionAtLeast pydantic.version "2";
-   };
- }
-diff --git a/pkgs/tools/security/cfripper/default.nix b/pkgs/tools/security/cfripper/default.nix
-index 5e13a2df14c8..080fc8ae3e32 100644
---- a/pkgs/tools/security/cfripper/default.nix
-+++ b/pkgs/tools/security/cfripper/default.nix
-@@ -5,25 +5,15 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cfripper";
--  version = "1.15.3";
--  pyproject = true;
-+  version = "1.15.2";
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
--    repo = "cfripper";
--    rev = "refs/tags/v${version}";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-SmD3Dq5LicPRe3lWFsq4zqM/yDZ1LsgRwSUA5/RbN9I=";
-   };
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "pluggy~=0.13.1" "pluggy" \
--  '';
--
--  nativeBuildInputs = with python3.pkgs; [
--    setuptools
--  ];
--
-   propagatedBuildInputs = with python3.pkgs; [
-     boto3
-     cfn-flip
-@@ -40,6 +30,13 @@ python3.pkgs.buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "click~=7.1.1" "click" \
-+      --replace "pluggy~=0.13.1" "pluggy" \
-+      --replace "pydash~=4.7.6" "pydash"
-+  '';
-+
-   disabledTestPaths = [
-     # Tests are failing
-     "tests/test_boto3_client.py"
-@@ -58,7 +55,6 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Tool for analysing CloudFormation templates";
-     homepage = "https://github.com/Skyscanner/cfripper";
--    changelog = "https://github.com/Skyscanner/cfripper/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+## Description of changes
+
+Fixes #165010
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287460
+base-commit: 985e20cefee1c3707322b86301f4e135add316c5

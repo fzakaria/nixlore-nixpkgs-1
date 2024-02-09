@@ -1,15 +1,24 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Make gnome-keyring PAM module components configurable
-Date: Fri, 09 Feb 2024 15:19:52 +0000
-Message-ID: <284173.c1936116335@nixpkgs.nixlore.dev>
-In-Reply-To: <284173@nixpkgs.nixlore.dev>
-References: <284173@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=5F1password-gui:_8.10.23_=E2=86=92_8.10.24,_8.?= =?utf-8?q?10.24-35_=E2=86=92_8.10.26-1?=
+Date: Fri, 09 Feb 2024 20:55:16 +0000
+Message-ID: <284106.c1936590227@nixpkgs.nixlore.dev>
+In-Reply-To: <284106@nixpkgs.nixlore.dev>
+References: <284106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284173#issuecomment-1936116335
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284106#issuecomment-1936590227
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tested this and it works? I tried to test it by importing the pam module in my config and overriding gnome-keyring but that did not fix the issue. It's entirely possible that I didn't do it properly though. If I override gnome-keyring to completely disable the ssh-agent as described in https://discourse.nixos.org/t/disable-ssh-agent-from-gnome-keyring-on-gnome/28176/5, then it works for me. But I need to have this configurable as I want the gnome-keyring ssh-agent on one machine but not on another. If you say it works for you, then I will attempt to test this by using this branch of Nixpkgs directly.
+Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-23.11
+git worktree add -d .worktree/backport-284106-to-release-23.11 origin/release-23.11
+cd .worktree/backport-284106-to-release-23.11
+git switch --create backport-284106-to-release-23.11
+git cherry-pick -x 76ad039bc3afeb2096d58c166b0e7730f0ad45bd
+```

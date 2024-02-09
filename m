@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] trippy: 0.9.0 -> 0.10.0
-Date: Fri, 09 Feb 2024 05:55:17 +0000
-Message-ID: <287384.patch.b40afca06241@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] cudaPackages.saxpy: use pkgs.autoAddDriverRunpath
+Date: Fri, 09 Feb 2024 05:55:18 +0000
+Message-ID: <287384.patch.0de1457fe3c1@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/b40afca062415dbaf4440cea4794dad47a26719a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/0de1457fe3c1ea2ad9036742cfe39724e7b872ae
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/trippy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/cuda-modules/saxpy/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/networking/trippy/default.nix b/pkgs/tools/networking/trippy/default.nix
-index 933150aebb9f..e45122d53de0 100644
---- a/pkgs/tools/networking/trippy/default.nix
-+++ b/pkgs/tools/networking/trippy/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "trippy";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "fujiapple852";
-     repo = "trippy";
-     rev = version;
--    hash = "sha256-Q5WPpCm1RNLlNX8G1U160O2wJz+y+KMScApjx6gIBCg=";
-+    hash = "sha256-IKGtnWRjrVof+2cq41TPfjhFrkn10yhY6j63dYwTzPA=";
-   };
- 
--  cargoHash = "sha256-brvfAZZ3L0loZQowcRfkS7o7ZYQB9hr5o1rgMSWaljU=";
-+  cargoHash = "sha256-OCbrg1uSot0uNFx7uSlN5Bh6bl34ng9xO6lo9wks6nY=";
- 
-   meta = with lib; {
-     description = "A network diagnostic tool";
+diff --git a/pkgs/development/cuda-modules/saxpy/default.nix b/pkgs/development/cuda-modules/saxpy/default.nix
+index bc299dea006f..399493d43b07 100644
+--- a/pkgs/development/cuda-modules/saxpy/default.nix
++++ b/pkgs/development/cuda-modules/saxpy/default.nix
+@@ -1,11 +1,11 @@
+ {
++  autoAddDriverRunpath,
+   cmake,
+   cudaPackages,
+   lib,
+ }:
+ let
+   inherit (cudaPackages)
+-    autoAddDriverRunpath
+     backendStdenv
+     cuda_cccl
+     cuda_cudart

@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: 12.17 -> 12.18, 13.13 -> 13.14, 14.10 -> 14.11, 15.5 -> 15.6, 16.1 -> 16.2
-Date: Fri, 09 Feb 2024 09:28:35 +0000
-Message-ID: <287353.c1935591890@nixpkgs.nixlore.dev>
-In-Reply-To: <287353@nixpkgs.nixlore.dev>
-References: <287353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.evohome-async: 0.4.17 -> 0.4.18
+Date: Fri, 09 Feb 2024 09:28:47 +0000
+Message-ID: <287417.merged.1707470927@nixpkgs.nixlore.dev>
+In-Reply-To: <287417@nixpkgs.nixlore.dev>
+References: <287417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287353#issuecomment-1935591890
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287417
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, 1-minute race I guess.
+Merged into master as 11e1661a1bd08f33e00696b804a3d7ac22aa1820.

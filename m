@@ -1,32 +1,27 @@
-From: "frafra" <frafra@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rio-tiler
-Date: Fri, 09 Feb 2024 12:14:11 +0000
-Message-ID: <287477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
+Date: Fri, 09 Feb 2024 12:14:46 +0000
+Message-ID: <287467.rc1484243814@nixpkgs.nixlore.dev>
+In-Reply-To: <287467.rc1484207976@nixpkgs.nixlore.dev>
+References: <287467@nixpkgs.nixlore.dev> <287467.rc1484207976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287477
-X-GitHub-Login: frafra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#discussion_r1484243814
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +buildGoModule rec {
+> +  pname = "ugm";
+> +  version = "1.4.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ariasmn";
+> +    repo = pname;
 
-User friendly Rasterio plugin to read raster datasets. 
-
-**Metadata**
-
-* homepage URL: https://cogeotiff.github.io/rio-tiler/
-* source URL: https://github.com/cogeotiff/rio-tiler
-* license: bsd
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287477
+Fixed.

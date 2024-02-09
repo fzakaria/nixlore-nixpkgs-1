@@ -1,68 +1,49 @@
-From: "gngram" <gngram@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PAM Password quality] change password allowed using wrong credentials
-Date: Fri, 09 Feb 2024 08:01:12 +0000
-Message-ID: <287420@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dnf-plugins-core: 4.4.4 -> 4.5.0
+Date: Fri, 09 Feb 2024 08:02:55 +0000
+Message-ID: <287421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287420
-X-GitHub-Login: gngram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287421
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am using following rules to enforce strong password. Though it enforces strong password but it allows me to change the password using wrong current password.
+## Description of changes
 
-```
-security.pam.services.passwd.rules.password.pwquality = {
-        control = "required"; 
-        modulePath = "${pkgs.libpwquality.lib}/lib/security/pam_pwquality.so"; 
-        # order BEFORE pam_unix.so
-        order =  config.security.pam.services.passwd.rules.password.unix.order - 10;
-        settings = {
-          retry = 3;
-          minlen = 8;
-          difok = 6;
-          dcredit = -1;
-          ucredit = 1;
-          ocredit = -1;
-          lcredit = 1;
-          enforce_for_root = true;
-        }; 
-      };
+Changelog: https://github.com/rpm-software-management/dnf-plugins-core/releases/tag/4.5.0
 
-```
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Use above configuration
-2. Run passwd command
-3. Enter wrong current password
-4. Enter new password
-Password changed successfully.
-
-### Expected behavior
-I should not be allowed to change password using wrong current password.
-
-### Metadata
-
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3085.2ab91c8d65c0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.13.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287420
+GitHub: https://github.com/NixOS/nixpkgs/pull/287421
+base-commit: 0b24a053a865b2356cc7ee38a48123064f09377e

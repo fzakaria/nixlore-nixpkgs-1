@@ -1,28 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autobrr: init at 1.57.0
-Date: Fri, 09 Feb 2024 22:29:19 +0000
-Message-ID: <287593.rc1484861056@nixpkgs.nixlore.dev>
-In-Reply-To: <287593.patch.445d7f2f8252@nixpkgs.nixlore.dev>
-References: <287593@nixpkgs.nixlore.dev> <287593.patch.445d7f2f8252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.plugin-git: 0.1 -> 0.2
+Date: Fri, 09 Feb 2024 22:29:26 +0000
+Message-ID: <287591.c1936688035@nixpkgs.nixlore.dev>
+In-Reply-To: <287591@nixpkgs.nixlore.dev>
+References: <287591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287593#discussion_r1484861056
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287591#issuecomment-1936688035
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +    owner = "autobrr";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    hash = "sha256-HQuiREj84nTv9EpKaFKNmCLLmHRko3QR4qoa6ICWwHY=";
-> +  };
-> +
-> +  autobrr-web = stdenvNoCC.mkDerivation {
-> +
+> done! https://github.com/jhillyerd/plugin-git/releases/tag/v0.2
 
-```suggestion
-```
+That was fast ! Thanks :)

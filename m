@@ -1,73 +1,36 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Soispha" <soispha@vhack.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] asciinema-automation: init at 0.2.0
-Date: Fri, 09 Feb 2024 05:56:14 +0000
-Message-ID: <287384.patch.932751fa9fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nixos/libreddit: Don't hard code binary name in `ExecStart`
+Date: Fri, 09 Feb 2024 05:56:15 +0000
+Message-ID: <287384.patch.90e5e88c74f8@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/932751fa9fb1282e9a0186f30b44b0038ce049b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/90e5e88c74f88dcf9cebf8d36924f64fe60d0cbc
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Hard coding the name to `libreddit` makes it impossible to use
+this module to run `redlib` (a continued fork of `libreddit`).
+As `libreddit` has the `mainProgram` meta attribute set, changing
+this to `lib.getExe` should not change the module for `libreddit`,
+but allows it to work with the `redlib` package.
 ---
- .../as/asciinema-automation/package.nix       | 48 +++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/as/asciinema-automation/package.nix
+ nixos/modules/services/misc/libreddit.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/as/asciinema-automation/package.nix b/pkgs/by-name/as/asciinema-automation/package.nix
-new file mode 100644
-index 000000000000..339ec370a96f
---- /dev/null
-+++ b/pkgs/by-name/as/asciinema-automation/package.nix
-@@ -0,0 +1,48 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, asciinema
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "asciinema-automation";
-+  version = "0.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "PierreMarchand20";
-+    repo = "asciinema_automation";
-+    rev = "v${version}";
-+    hash = "sha256-SjUsPrhoNz2NTPAkmUH0Csv6hbDc6nyKdckGqV5S3GY=";
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.setuptools
-+    python3.pkgs.wheel
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    asciinema
-+    pexpect
-+  ];
-+
-+  passthru.optional-dependencies = with python3.pkgs; {
-+    dev = [
-+      mypy
-+      pytest
-+      ruff
-+      types-pexpect
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "asciinema_automation" ];
-+
-+  meta = {
-+    changelog = "https://github.com/PierreMarchand20/asciinema_automation/blob/${src.rev}/CHANGELOG.md";
-+    description = "CLI utility to automate asciinema recordings";
-+    homepage = "https://github.com/PierreMarchand20/asciinema_automation";
-+    license = lib.licenses.mit;
-+    mainProgram = "asciinema-automation";
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
+diff --git a/nixos/modules/services/misc/libreddit.nix b/nixos/modules/services/misc/libreddit.nix
+index 02d71c198e78..e125d975d7e2 100644
+--- a/nixos/modules/services/misc/libreddit.nix
++++ b/nixos/modules/services/misc/libreddit.nix
+@@ -47,7 +47,7 @@ in
+         after = [ "network.target" ];
+         serviceConfig = {
+           DynamicUser = true;
+-          ExecStart = "${cfg.package}/bin/libreddit ${args}";
++          ExecStart = "${lib.getExe cfg.package} ${args}";
+           AmbientCapabilities = lib.mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
+           Restart = "on-failure";
+           RestartSec = "2s";

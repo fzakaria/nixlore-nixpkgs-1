@@ -1,26 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/77] staging-next-23.11 iteration 4 - 2024-02-09
-Date: Fri, 09 Feb 2024 09:43:03 +0000
-Message-ID: <287448@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/77] Merge staging-next-23.11 into staging-23.11
+Date: Fri, 09 Feb 2024 09:43:04 +0000
+Message-ID: <287448.patch.fd74daeb6e3c@nixpkgs.nixlore.dev>
+In-Reply-To: <287448@nixpkgs.nixlore.dev>
+References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/fd74daeb6e3c39189159491504a8e9f38a43cc42
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
-  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-23.11 PR: https://github.com/NixOS/nixpkgs/pull/284049
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287448
-base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26
+[nixlore: commit fd74daeb6e3c39189159491504a8e9f38a43cc42 is a merge and has no patch of its own.]

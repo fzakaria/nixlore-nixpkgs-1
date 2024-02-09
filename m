@@ -1,103 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/prometheus-fastly-exporter: fix runtime environment
-Date: Fri, 09 Feb 2024 01:30:56 +0000
-Message-ID: <287348.patch.a43d9cd69a2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prometheus-fastly-exporter: refactor
+Date: Fri, 09 Feb 2024 01:30:57 +0000
+Message-ID: <287348.patch.d679c69737ff@nixpkgs.nixlore.dev>
 In-Reply-To: <287348@nixpkgs.nixlore.dev>
 References: <287348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287348/commits/a43d9cd69a2d02561217b56415edc95a9366a09e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287348/commits/d679c69737ffc14b8d00339fa52ec45ae5fce9cb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Make the token a required option
-- Drop the proto from the listen parameter
-- Use systemd credentials to pass the token file
-- Drop debug flag, use extraArgs instead
-- Actually hook up extraArgs
-- Escape shell arguments
-- Drop overly broad `with lib` statement
+- Update source repo, it was migrated to fastly
+- Hook up the NixOS test
+- Add meta.mainProgram
 ---
- .../prometheus/exporters/fastly.nix           | 51 ++++++++++++-------
- 1 file changed, 32 insertions(+), 19 deletions(-)
+ .../monitoring/prometheus/fastly-exporter.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-index 36409caccf2e..2a8b7fc0818d 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/fastly.nix
-@@ -1,41 +1,54 @@
--{ config, lib, pkgs, options }:
-+{ config
-+, lib
-+, pkgs
-+, options
+diff --git a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
+index 0659ead43ccc..ba2d5217e344 100644
+--- a/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/fastly-exporter.nix
+@@ -1,22 +1,31 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, nixosTests
 +}:
  
--with lib;
-+let
-+  inherit (lib)
-+    escapeShellArgs
-+    mkOption
-+    optionals
-+    types
-+  ;
+ buildGoModule rec {
+   pname = "fastly-exporter";
+   version = "7.6.1";
  
--let cfg = config.services.prometheus.exporters.fastly;
-+  cfg = config.services.prometheus.exporters.fastly;
- in
- {
-   port = 9118;
--  extraOpts = {
--    debug = mkEnableOption (lib.mdDoc "Debug logging mode for fastly-exporter");
--
-+  extraOpts = with types; {
-     configFile = mkOption {
--      type = types.nullOr types.path;
-+      type = nullOr path;
-       default = null;
--      description = lib.mdDoc ''
-+      example = "./fastly-exporter-config.txt";
-+      description = ''
-         Path to a fastly-exporter configuration file.
-         Example one can be generated with `fastly-exporter --config-file-example`.
-       '';
--      example = "./fastly-exporter-config.txt";
-     };
- 
-     tokenPath = mkOption {
--      type = types.nullOr types.path;
--      apply = final: if final == null then null else toString final;
--      description = lib.mdDoc ''
-+      type = path;
-+      description = ''
-         A run-time path to the token file, which is supposed to be provisioned
-         outside of Nix store.
-       '';
-     };
+   src = fetchFromGitHub {
+-    owner = "peterbourgon";
+-    repo = pname;
++    owner = "fastly";
++    repo = "fastly-exporter";
+     rev = "v${version}";
+-    sha256 = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
++    hash = "sha256-JUbjWAJ70iq0RCr6U2thbtZ3nmCic9wGtSf2ArRy4uA=";
    };
-   serviceOpts = {
--    script = ''
--      ${optionalString (cfg.tokenPath != null)
--      "export FASTLY_API_TOKEN=$(cat ${toString cfg.tokenPath})"}
--      ${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter \
--        -listen http://${cfg.listenAddress}:${toString cfg.port}
--        ${optionalString cfg.debug "-debug true"} \
--        ${optionalString (cfg.configFile != null) "-config-file ${cfg.configFile}"}
-+    serviceConfig = {
-+      LoadCredential = "fastly-api-token:${cfg.tokenPath}";
-+    };
-+    script = let
-+      call = escapeShellArgs ([
-+        "${pkgs.prometheus-fastly-exporter}/bin/fastly-exporter"
-+        "-listen" "${cfg.listenAddress}:${toString cfg.port}"
-+      ] ++ optionals (cfg.configFile != null) [
-+        "--config-file" cfg.configFile
-+      ] ++ cfg.extraFlags);
-+    in ''
-+      export FASTLY_API_TOKEN="$(cat $CREDENTIALS_DIRECTORY/fastly-api-token)"
-+      ${call}
-     '';
+ 
+   vendorHash = "sha256-lEaMhJL/sKNOXx0W+QHMG4QUUE6Pc4AqulhgyCMQQNY=";
+ 
++  passthru.tests = {
++    inherit (nixosTests.prometheus-exporters) fastly;
++  };
++
+   meta = with lib; {
+     description = "Prometheus exporter for the Fastly Real-time Analytics API";
+-    homepage = "https://github.com/peterbourgon/fastly-exporter";
++    homepage = "https://github.com/fastly/fastly-exporter";
+     license = licenses.asl20;
+     maintainers = teams.deshaw.members;
++    mainProgram = "fastly-exporter";
    };
  }

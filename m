@@ -1,30 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "orivej-nixos" <orivej-nixos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.neoteroi-mkdocs: init at 1.0.4
-Date: Fri, 09 Feb 2024 05:51:49 +0000
-Message-ID: <285561.rc1483890352@nixpkgs.nixlore.dev>
-In-Reply-To: <285561@nixpkgs.nixlore.dev>
-References: <285561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-fhs-user-env: add compatibility for pipewire alsa emulation
+Date: Fri, 09 Feb 2024 08:17:38 +0000
+Message-ID: <285964.merged.1707466658@nixpkgs.nixlore.dev>
+In-Reply-To: <285964@nixpkgs.nixlore.dev>
+References: <285964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285561#discussion_r1483890352
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285964
+X-GitHub-Login: orivej-nixos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-plugins/default.nix b/pkgs/development/python-modules/mkdocs-plugins/default.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +    setuptools
-> +    hatchling
-> +  ];
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pythonImportsCheckHook
-> +    flask
-
-```suggestion
-    flask
-    setuptools
-```
+Merged into master as a1c419360062a0f7ab1fa5df90eda6320a775e0b.

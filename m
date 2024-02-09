@@ -1,28 +1,20 @@
-From: "Emery Hemingway" <ehmry@posteo.net>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] editorconfig.yml: remove sarcastic tone from promotional error
-Date: Fri, 09 Feb 2024 13:19:58 +0000
-Message-ID: <287487.patch.ea4048451233@nixpkgs.nixlore.dev>
-In-Reply-To: <287487@nixpkgs.nixlore.dev>
-References: <287487@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-23.11]_=5F1password-gui:_8.10.20_?= =?utf-8?q?=E2=86=92_8.10.23,_8.10.22-21_=E2=86=92_8.10.24-6?=
+Date: Fri, 09 Feb 2024 13:22:58 +0000
+Message-ID: <287488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287487/commits/ea40484512338a7f6b537ae218c01119d82d6d45
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287488
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/editorconfig.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-23.11`, triggered by a label in #279026.
 
-diff --git a/.github/workflows/editorconfig.yml b/.github/workflows/editorconfig.yml
-index 6b151d45be2a..946b03c46137 100644
---- a/.github/workflows/editorconfig.yml
-+++ b/.github/workflows/editorconfig.yml
-@@ -38,4 +38,4 @@ jobs:
-         cat "$HOME/changed_files" | nix-shell -p editorconfig-checker --run 'xargs -r editorconfig-checker -disable-indent-size'
-     - if: ${{ failure() }}
-       run: |
--        echo "::error :: Hey! It looks like your changes don't follow our editorconfig settings. Read https://editorconfig.org/#download to configure your editor so you never see this error again."
-+        echo "::error :: Your changes do not follow editorconfig settings."
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287488
+base-commit: c1a3b4e3ddda756916b9bd86f55557c07f476911

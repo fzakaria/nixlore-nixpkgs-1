@@ -1,47 +1,62 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgsMusl.ffado: fix build
-Date: Fri, 09 Feb 2024 11:13:58 +0000
-Message-ID: <287468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgsMusl.ffado: fix build
+Date: Fri, 09 Feb 2024 11:13:59 +0000
+Message-ID: <287468.patch.4b8bdbc8bd47@nixpkgs.nixlore.dev>
+In-Reply-To: <287468@nixpkgs.nixlore.dev>
+References: <287468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287468/commits/4b8bdbc8bd474753cb3fa2e739b4fbad0c89ba06
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/ffado/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287468
-base-commit: c5373bf5ed3a9e6982fbcd75059a020ecd5c7a5c
+diff --git a/pkgs/os-specific/linux/ffado/default.nix b/pkgs/os-specific/linux/ffado/default.nix
+index d1e78a312e05..dfa974e3e683 100644
+--- a/pkgs/os-specific/linux/ffado/default.nix
++++ b/pkgs/os-specific/linux/ffado/default.nix
+@@ -1,9 +1,12 @@
+ { lib
++, stdenv
+ , mkDerivation
++, argp-standalone
+ , dbus
+ , dbus_cplusplus
+ , desktop-file-utils
+ , fetchurl
++, fetchpatch
+ , glibmm
+ , kernel
+ , libavc1394
+@@ -41,6 +44,13 @@ mkDerivation rec {
+   patches = [
+     # fix installing metainfo file
+     ./fix-build.patch
++
++    (fetchpatch {
++      name = "musl.patch";
++      url = "http://subversion.ffado.org/changeset?format=diff&new=2846&old=2845";
++      stripLen = 2;
++      hash = "sha256-iWeYnb5J69Uvo1lftc7MWg7WrLa+CGZyOwJPOe8/PKg=";
++    })
+   ];
+ 
+   outputs = [ "out" "bin" "dev" ];
+@@ -79,8 +89,12 @@ mkDerivation rec {
+     libraw1394
+     libxmlxx3
+     python
++  ] ++ lib.optionals (!stdenv.hostPlatform.isGnu) [
++    argp-standalone
+   ];
+ 
++  NIX_LDFLAGS = lib.optionalString (!stdenv.hostPlatform.isGnu) "-largp";
++
+   enableParallelBuilding = true;
+   dontWrapQtApps = true;
+ 

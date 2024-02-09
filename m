@@ -1,17 +1,29 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scala-cli fails to build projects when using the --jvm argument
-Date: Fri, 09 Feb 2024 22:43:00 +0000
-Message-ID: <287268.c1936700167@nixpkgs.nixlore.dev>
-In-Reply-To: <287268@nixpkgs.nixlore.dev>
-References: <287268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hermitcli: init at 0.28.2
+Date: Fri, 09 Feb 2024 23:46:52 +0000
+Message-ID: <287322.rc1484896502@nixpkgs.nixlore.dev>
+In-Reply-To: <287322.patch.b877cf77e1f2@nixpkgs.nixlore.dev>
+References: <287322@nixpkgs.nixlore.dev> <287322.patch.b877cf77e1f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287268#issuecomment-1936700167
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287322#discussion_r1484896502
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I don't know much about the implementation of scala-cli so I won't be able to assist that easily.
+> diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  ldflags = [
+> +    "-X main.version=${version}"
+> +    "-X main.channel=stable"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://cashapp.github.io/hermit";
+> +    description = "Hermit manages isolated, self-bootstrapping sets of tools in software projects.";
 
-I would suggest that you try to do this on a non-Nix install (perhaps in Docker or a VM) and see if it's a scala-cli issue. If it works, we'll have to look into how exactly it prepares that path and why it's missing in a Nix install.
+```suggestion
+    description = "Manages isolated, self-bootstrapping sets of tools in software projects.";
+```

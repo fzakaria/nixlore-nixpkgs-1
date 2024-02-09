@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moar: 1.23.0 -> 1.23.4
-Date: Fri, 09 Feb 2024 21:14:51 +0000
-Message-ID: <285670.merged.1707513291@nixpkgs.nixlore.dev>
-In-Reply-To: <285670@nixpkgs.nixlore.dev>
-References: <285670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openai: 1.10.0 -> 1.11.1
+Date: Fri, 09 Feb 2024 21:48:07 +0000
+Message-ID: <286025.merged.1707515287@nixpkgs.nixlore.dev>
+In-Reply-To: <286025@nixpkgs.nixlore.dev>
+References: <286025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285670
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286025
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 859c99cd4889ca2d2e0277b243127778a73ce189.
+Merged into master as 02dd6d3d7066ebc97f31886233db5fa79f8f8d1e.

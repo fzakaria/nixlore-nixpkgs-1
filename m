@@ -1,19 +1,24 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] binutils: 2.40 -> 2.41
-Date: Fri, 09 Feb 2024 21:00:59 +0000
-Message-ID: <283732.r1873188267@nixpkgs.nixlore.dev>
-In-Reply-To: <283732@nixpkgs.nixlore.dev>
-References: <283732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: init at 0.129.1
+Date: Fri, 09 Feb 2024 22:38:48 +0000
+Message-ID: <284010.c1936696215@nixpkgs.nixlore.dev>
+In-Reply-To: <284010@nixpkgs.nixlore.dev>
+References: <284010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283732#pullrequestreview-1873188267
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284010#issuecomment-1936696215
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Now failing with:
+```
+error: failed to run custom build command for `live_kit_client v0.1.0 (/private/tmp/nix-build-zed-0.121.7.drv-0/source/crates/live_kit_client)`
 
-I did a few test builds (`systemd`, `qemu`) on `x86_64` and everything's 🚀 .
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+Caused by:
+  process didn't exit successfully: `/private/tmp/nix-build-zed-0.121.7.drv-0/source/target/release/build/live_kit_client-b9ceac52c5899801/build-script-build` >
+  --- stderr
+  thread 'main' panicked at crates/live_kit_client/build.rs:130:10:
+  called `Result::unwrap()` on an `Err` value: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+```

@@ -1,68 +1,48 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "dev-nis" <dev-nis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] packet-sd: backport outfile racyness/permission bugfix
-Date: Fri, 09 Feb 2024 14:00:35 +0000
-Message-ID: <287496.patch.0dc0529d09b4@nixpkgs.nixlore.dev>
-In-Reply-To: <287496@nixpkgs.nixlore.dev>
-References: <287496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Fri, 09 Feb 2024 14:00:52 +0000
+Message-ID: <287497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287496/commits/0dc0529d09b4ab0a85061538f578090618a68595
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497
+X-GitHub-Login: dev-nis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The packet-sd exporter in version 0.0.3 creates a temporary file, moves
-it to the target location and chmods it there. This creates a race
-condition, in which Prometheus can be unable to read the file.
+## Description of changes
+Add the new application "NIS One-Click-Backup" to nixpkgs. It is a simple program to backup folders to an external location by copying them. The source code can be found [here](https://gitlab.com/dev-nis/nis-one-click-backup-qt)
 
-Additionally the outfile was created with too wide permissions (group-
-and world-writable).
+## Things done
 
-Both issues are resolved upstream, but not yet released.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-(cherry picked from commit a9e9cb8cc686746e5c7d7741844f99c7afbcc263)
 ---
- pkgs/development/tools/packet-sd/default.nix | 23 ++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/packet-sd/default.nix b/pkgs/development/tools/packet-sd/default.nix
-index 5f61b584489c..a1418df2cc3a 100644
---- a/pkgs/development/tools/packet-sd/default.nix
-+++ b/pkgs/development/tools/packet-sd/default.nix
-@@ -1,4 +1,9 @@
--{ buildGoModule, fetchFromGitHub, lib }:
-+{ buildGoModule
-+, fetchFromGitHub
-+, fetchpatch2
-+, lib
-+}:
-+
- buildGoModule rec {
-   pname = "prometheus-packet-sd";
-   version = "0.0.3";
-@@ -7,9 +12,23 @@ buildGoModule rec {
-     owner = "packethost";
-     repo = "prometheus-packet-sd";
-     rev = "v${version}";
--    sha256 = "sha256-2k8AsmyhQNNZCzpVt6JdgvI8IFb5pRi4ic6Yn2NqHMM=";
-+    hash = "sha256-2k8AsmyhQNNZCzpVt6JdgvI8IFb5pRi4ic6Yn2NqHMM=";
-   };
- 
-+  patches = [
-+    (fetchpatch2 {
-+      # fix racy permissions on outfile
-+      # https://github.com/packethost/prometheus-packet-sd/issues/15
-+      url = "https://github.com/packethost/prometheus-packet-sd/commit/bf0ed3a1da4d0f797bd29e4a1857ac65a1d04750.patch";
-+      hash = "sha256-ZLV9lyqZxpIQ1Cmzy/nY/85b4QWF5Ou0XcdrZXxck2E=";
-+    })
-+    (fetchpatch2 {
-+      # restrict outfile to not be world/group writable
-+      url = "https://github.com/packethost/prometheus-packet-sd/commit/a0afc2a4c3f49dc234d0d2c4901df25b4110b3ec.patch";
-+      hash = "sha256-M5133+r77z21/Ulnbz+9sGbbuY5UpU1+22iY464UVAU=";
-+    })
-+  ];
-+
-   vendorHash = null;
- 
-   subPackages = [ "." ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287497
+base-commit: 591f9cbebeef5dfdcb24997a3069d7f29c365ab9

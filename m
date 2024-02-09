@@ -1,17 +1,19 @@
-From: "felixalbrigtsen" <felixalbrigtsen@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update netsurf.browser and netsurf.lib*, fix on darwin
-Date: Fri, 09 Feb 2024 14:02:53 +0000
-Message-ID: <285118.c1935988298@nixpkgs.nixlore.dev>
-In-Reply-To: <285118@nixpkgs.nixlore.dev>
-References: <285118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] add pkgConfigModules metadata to some dependencies of gtk
+Date: Fri, 09 Feb 2024 14:04:46 +0000
+Message-ID: <285125.c1935991058@nixpkgs.nixlore.dev>
+In-Reply-To: <285125@nixpkgs.nixlore.dev>
+References: <285125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118#issuecomment-1935988298
-X-GitHub-Login: felixalbrigtsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125#issuecomment-1935991058
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have not undrafted it yet as it still breaks `imv` and `toppler`, should that be ignored? I haven't quite figured out why they break yet. Also, the results from @wegank are a bit surprising as it builds fine on my aarch64-darwin machine.
+I believe there are a few dependencies of gtk which need `meta.pkgConfigModules`, see eldritch-cookie/nixpkgs#1.
 
-On aarch64-darwin, there are also some missing text strings in the preferences pane.
+Here is the dependency chart I got from pkgconf:
+
+![pc-gtk4](https://github.com/NixOS/nixpkgs/assets/1019641/12b3b858-d93a-460c-982f-8287a7b1d370)

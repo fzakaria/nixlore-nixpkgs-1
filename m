@@ -1,15 +1,17 @@
-From: "jhillyerd" <jhillyerd@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fishPlugins.plugin-git: 0.1 -> 0.2
-Date: Fri, 09 Feb 2024 22:17:23 +0000
-Message-ID: <287591.c1936677103@nixpkgs.nixlore.dev>
-In-Reply-To: <287591@nixpkgs.nixlore.dev>
-References: <287591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] remnote: 1.13.34 -> 1.13.52
+Date: Fri, 09 Feb 2024 22:17:34 +0000
+Message-ID: <287580.r1873276805@nixpkgs.nixlore.dev>
+In-Reply-To: <287580@nixpkgs.nixlore.dev>
+References: <287580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287591#issuecomment-1936677103
-X-GitHub-Login: jhillyerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287580#pullrequestreview-1873276805
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done! https://github.com/jhillyerd/plugin-git/releases/tag/v0.2
+Approved.
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

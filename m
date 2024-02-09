@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.smtcoq: expand to more supported versions
-Date: Fri, 09 Feb 2024 22:50:54 +0000
-Message-ID: <286807.c1936706904@nixpkgs.nixlore.dev>
-In-Reply-To: <286807@nixpkgs.nixlore.dev>
-References: <286807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libunwind: remove incorrect badPlatforms
+Date: Fri, 09 Feb 2024 23:43:17 +0000
+Message-ID: <286560.merged.1707522197@nixpkgs.nixlore.dev>
+In-Reply-To: <286560@nixpkgs.nixlore.dev>
+References: <286560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286807#issuecomment-1936706904
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286560
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix build github:siraben/nixpkgs/smtcoq-versions#coqPackages_8_1{3,4,6}.smtcoq` finished on aarch64-darwin without error
-
-Looking good! Is `pkgs/development/coq-modules/smtcoq/minisat-fenv.patch` still needed?
+Merged into master as b2b2c220167c6073c9f4aec32d74044dd384762d.

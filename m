@@ -1,35 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2003-plus: unstable-2024-02-03 -> unstable-2024-02-09
-Date: Fri, 09 Feb 2024 17:58:08 +0000
-Message-ID: <287538.patch.958778f7fe88@nixpkgs.nixlore.dev>
-In-Reply-To: <287538@nixpkgs.nixlore.dev>
-References: <287538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.furo: 2023.9.10 -> 2024.1.29
+Date: Fri, 09 Feb 2024 18:00:14 +0000
+Message-ID: <287539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287538/commits/958778f7fe8862823da7b7dc88eec64992da3ee2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287539
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+https://github.com/pradyunsg/furo/releases/tag/2024.01.29
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 22661e561838..31340f17a8a1 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -298,9 +298,9 @@
-     "mame2003-plus": {
-         "owner": "libretro",
-         "repo": "mame2003-plus-libretro",
--        "rev": "53c6083a2044c3529a436b51c5206cd9a896d12c",
--        "hash": "sha256-k4jl3cN18HQya3F4DXHN/Hoq7UXKVmJg5Lgp08n6M/M=",
--        "date": "unstable-2024-02-03"
-+        "rev": "debcb547ea7ae197433142810e99e1313c58cb14",
-+        "hash": "sha256-l9YmDiUJ+CQP4i8O8W+E9uTLPZZgLqLR9v7e5hFgJhE=",
-+        "date": "unstable-2024-02-09"
-     },
-     "mame2010": {
-         "owner": "libretro",
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287539
+base-commit: 61950db5f823519e6440ee9e7d829a856c6dd8fa

@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensoundmeter: init at 1.3
-Date: Fri, 09 Feb 2024 23:46:31 +0000
-Message-ID: <287443.c1936746485@nixpkgs.nixlore.dev>
-In-Reply-To: <287443@nixpkgs.nixlore.dev>
-References: <287443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
+Date: Fri, 09 Feb 2024 23:48:14 +0000
+Message-ID: <287467.c1936747372@nixpkgs.nixlore.dev>
+In-Reply-To: <287467@nixpkgs.nixlore.dev>
+References: <287467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287443#issuecomment-1936746485
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#issuecomment-1936747372
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved the package to by-name, added `mainProgram`, and added `qtgraphicaleffects` to `buildInputs` so now its starts in an empty env.
+The diffs are not good. Fix this.

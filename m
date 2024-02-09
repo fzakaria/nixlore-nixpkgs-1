@@ -1,26 +1,32 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: add link to Nix manual
-Date: Fri, 09 Feb 2024 09:47:34 +0000
-Message-ID: <287449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: add link to Nix manual
+Date: Fri, 09 Feb 2024 09:47:35 +0000
+Message-ID: <287449.patch.b1f6e081777d@nixpkgs.nixlore.dev>
+In-Reply-To: <287449@nixpkgs.nixlore.dev>
+References: <287449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287449/commits/b1f6e081777d7b601771a3cf0c40ca41b9b215c7
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/282884
-
-@langfingaz thanks for reporting!
-
 ---
+ nixos/modules/services/misc/nix-gc.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287449
-base-commit: 89b57cd1828e12fadbb4b0025f98dc442283d030
+diff --git a/nixos/modules/services/misc/nix-gc.nix b/nixos/modules/services/misc/nix-gc.nix
+index de6bd76c7eb9..656cbad81373 100644
+--- a/nixos/modules/services/misc/nix-gc.nix
++++ b/nixos/modules/services/misc/nix-gc.nix
+@@ -64,8 +64,7 @@ in
+         example = "--max-freed $((64 * 1024**3))";
+         type = lib.types.singleLineStr;
+         description = lib.mdDoc ''
+-          Options given to {file}`nix-collect-garbage` when the
+-          garbage collector is run automatically.
++          Options given to [`nix-collect-garbage`](https://nixos.org/manual/nix/stable/command-ref/nix-collect-garbage) when the garbage collector is run automatically.
+         '';
+       };
+ 

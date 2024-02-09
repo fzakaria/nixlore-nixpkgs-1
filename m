@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yosys: 0.37 -> 0.38
-Date: Fri, 09 Feb 2024 10:11:30 +0000
-Message-ID: <287458.patch.c1545cd14508@nixpkgs.nixlore.dev>
-In-Reply-To: <287458@nixpkgs.nixlore.dev>
-References: <287458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pymicrobot: 0.0.10 -> 0.0.12
+Date: Fri, 09 Feb 2024 10:17:17 +0000
+Message-ID: <287426.rc1484122443@nixpkgs.nixlore.dev>
+In-Reply-To: <287426.patch.bffdd5bcf58d@nixpkgs.nixlore.dev>
+References: <287426@nixpkgs.nixlore.dev> <287426.patch.bffdd5bcf58d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287458/commits/c1545cd145081b3fc7e647676fa149049d3632fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287426#discussion_r1484122443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/yosys/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pymicrobot/default.nix b/pkgs/development/python-modules/pymicrobot/default.nix
+> @@ -9,15 +9,15 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pymicrobot";
+> -  version = "0.0.10";
+> +  version = "0.0.12";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.9";
 
-diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
-index 850e02dc6e67..94fba9c44025 100644
---- a/pkgs/development/compilers/yosys/default.nix
-+++ b/pkgs/development/compilers/yosys/default.nix
-@@ -77,13 +77,13 @@ let
- 
- in stdenv.mkDerivation (finalAttrs: {
-   pname   = "yosys";
--  version = "0.37";
-+  version = "0.38";
- 
-   src = fetchFromGitHub {
-     owner = "YosysHQ";
-     repo  = "yosys";
-     rev   = "refs/tags/${finalAttrs.pname}-${finalAttrs.version}";
--    hash  = "sha256-JRztXMZMBFhdZMeVHkRxFulRrFzyuNaLzcRlmgAz6Gc=";
-+    hash  = "sha256-mzMBhnIEgToez6mGFOvO7zBA+rNivZ9OnLQsjBBDamA=";
-   };
- 
-   enableParallelBuilding = true;
+Where did you get the information from?

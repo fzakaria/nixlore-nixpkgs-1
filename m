@@ -1,88 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metasploit: 6.3.53 -> 6.3.54
-Date: Fri, 09 Feb 2024 13:55:59 +0000
-Message-ID: <287493.patch.b6e054d84e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <287493@nixpkgs.nixlore.dev>
-References: <287493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zfs: Default autoscrub interval to monthly
+Date: Fri, 09 Feb 2024 13:56:08 +0000
+Message-ID: <287494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287493/commits/b6e054d84e5d051b897e2d377819f4c6db5b22c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287494
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/metasploit/Gemfile      | 2 +-
- pkgs/tools/security/metasploit/Gemfile.lock | 6 +++---
- pkgs/tools/security/metasploit/default.nix  | 4 ++--
- pkgs/tools/security/metasploit/gemset.nix   | 6 +++---
- 4 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/metasploit/Gemfile b/pkgs/tools/security/metasploit/Gemfile
-index 7475d019a7be..557d26ab38c5 100644
---- a/pkgs/tools/security/metasploit/Gemfile
-+++ b/pkgs/tools/security/metasploit/Gemfile
-@@ -1,4 +1,4 @@
- # frozen_string_literal: true
- source "https://rubygems.org"
- 
--gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.54"
-+gem "metasploit-framework", git: "https://github.com/rapid7/metasploit-framework", ref: "refs/tags/6.3.55"
-diff --git a/pkgs/tools/security/metasploit/Gemfile.lock b/pkgs/tools/security/metasploit/Gemfile.lock
-index d25c247fad96..a0f10b1a203a 100644
---- a/pkgs/tools/security/metasploit/Gemfile.lock
-+++ b/pkgs/tools/security/metasploit/Gemfile.lock
-@@ -1,9 +1,9 @@
- GIT
-   remote: https://github.com/rapid7/metasploit-framework
--  revision: 038a5b20f97601ac1f73edcc4642f1add35ef08f
--  ref: refs/tags/6.3.54
-+  revision: 59122f9afd18c1e41a2a66870f1d986896f05216
-+  ref: refs/tags/6.3.55
-   specs:
--    metasploit-framework (6.3.54)
-+    metasploit-framework (6.3.55)
-       actionpack (~> 7.0.0)
-       activerecord (~> 7.0.0)
-       activesupport (~> 7.0.0)
-diff --git a/pkgs/tools/security/metasploit/default.nix b/pkgs/tools/security/metasploit/default.nix
-index d86b14b46d25..f828b47891f0 100644
---- a/pkgs/tools/security/metasploit/default.nix
-+++ b/pkgs/tools/security/metasploit/default.nix
-@@ -15,13 +15,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "metasploit-framework";
--  version = "6.3.54";
-+  version = "6.3.55";
- 
-   src = fetchFromGitHub {
-     owner = "rapid7";
-     repo = "metasploit-framework";
-     rev = "refs/tags/${version}";
--    hash = "sha256-LGAvqtmtrEuhC61LohEgFBSSLR52orHVSnJqcl60yjs=";
-+    hash = "sha256-443sNaqGizvrJh7aEtarK+jix9+KYzkEZJg8k0QGskM=";
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/tools/security/metasploit/gemset.nix b/pkgs/tools/security/metasploit/gemset.nix
-index c614fa81f15c..4f2478a12fc3 100644
---- a/pkgs/tools/security/metasploit/gemset.nix
-+++ b/pkgs/tools/security/metasploit/gemset.nix
-@@ -664,12 +664,12 @@
-     platforms = [];
-     source = {
-       fetchSubmodules = false;
--      rev = "038a5b20f97601ac1f73edcc4642f1add35ef08f";
--      sha256 = "0fyanig74skj9bav38kn3qnr450l408s4jxd1fhlpb5dv6m2yq1c";
-+      rev = "59122f9afd18c1e41a2a66870f1d986896f05216";
-+      sha256 = "0hxj0r296g4qch23jqwavz3y5s1bmgb15nhy4vmkp2w6m8syr3g3";
-       type = "git";
-       url = "https://github.com/rapid7/metasploit-framework";
-     };
--    version = "6.3.54";
-+    version = "6.3.55";
-   };
-   metasploit-model = {
-     groups = ["default"];
+Changed this default to something that's more aligned with best practise: https://www.45drives.com/community/articles/zfs-best-practices/ (quarterly is what's suggested for home systems).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287494
+base-commit: 41b70c6a33fea95a88fc9fd3ca0adbbbf84b3cf5

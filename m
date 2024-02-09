@@ -1,50 +1,52 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: =?utf-8?q?Jan_Kundr=C3=A1t?= <jkt@kde.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qt5.qtwebkit: fix build with GCC13 and libxml 2.12
-Date: Fri, 09 Feb 2024 08:13:01 +0000
-Message-ID: <287423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qt5.qtwebkit: fix build with GCC 13
+Date: Fri, 09 Feb 2024 08:13:02 +0000
+Message-ID: <287423.patch.61c4f91c19e4@nixpkgs.nixlore.dev>
+In-Reply-To: <287423@nixpkgs.nixlore.dev>
+References: <287423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287423/commits/61c4f91c19e43a8cac382bc8af841e4ec4c01a0c
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Apply a patch from Fedora and Arch which solves a build failure on GCC 13.
 
-This is #281422 with the suggested change to use fetchpatch instead of copying the patch.
-@jktjkt is kept as the author of the changes in the git commit headers.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Url: https://src.fedoraproject.org/rpms/qt5-qtwebkit/raw/rawhide/f/qtwebkit-cstdint.patch
 ---
+ pkgs/development/libraries/qt-5/5.15/default.nix      |  1 +
+ .../libraries/qt-5/5.15/qtwebkit-cstdint.patch        | 11 +++++++++++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/libraries/qt-5/5.15/qtwebkit-cstdint.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287423
-base-commit: ae8019da57c4867bf6a16690c347ce85c5f98657
+diff --git a/pkgs/development/libraries/qt-5/5.15/default.nix b/pkgs/development/libraries/qt-5/5.15/default.nix
+index b0e92290fe5b..ec3e3c634fb2 100644
+--- a/pkgs/development/libraries/qt-5/5.15/default.nix
++++ b/pkgs/development/libraries/qt-5/5.15/default.nix
+@@ -213,6 +213,7 @@ let
+       })
+       ./qtwebkit.patch
+       ./qtwebkit-icu68.patch
++      ./qtwebkit-cstdint.patch
+     ] ++ lib.optionals stdenv.isDarwin [
+       ./qtwebkit-darwin-no-readline.patch
+       ./qtwebkit-darwin-no-qos-classes.patch
+diff --git a/pkgs/development/libraries/qt-5/5.15/qtwebkit-cstdint.patch b/pkgs/development/libraries/qt-5/5.15/qtwebkit-cstdint.patch
+new file mode 100644
+index 000000000000..6ef551575e12
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.15/qtwebkit-cstdint.patch
+@@ -0,0 +1,11 @@
++diff -up qtwebkit-5.212.0-alpha4/Source/ThirdParty/ANGLE/src/common/mathutil.h.me qtwebkit-5.212.0-alpha4/Source/ThirdParty/ANGLE/src/common/mathutil.h
++--- qtwebkit-5.212.0-alpha4/Source/ThirdParty/ANGLE/src/common/mathutil.h.me	2023-02-20 15:40:04.045911245 +0100
+++++ qtwebkit-5.212.0-alpha4/Source/ThirdParty/ANGLE/src/common/mathutil.h	2023-02-20 15:40:39.038549787 +0100
++@@ -16,6 +16,7 @@
++ #include <algorithm>
++ #include <string.h>
++ #include <stdlib.h>
+++#include <cstdint>
++ 
++ namespace gl
++ {

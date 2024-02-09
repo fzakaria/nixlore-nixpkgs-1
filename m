@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: rename from du-dust
-Date: Fri, 09 Feb 2024 04:01:42 +0000
-Message-ID: <282233.merged.1707451302@nixpkgs.nixlore.dev>
-In-Reply-To: <282233@nixpkgs.nixlore.dev>
-References: <282233@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: openvino
+Date: Fri, 09 Feb 2024 04:25:28 +0000
+Message-ID: <282124.c1935314704@nixpkgs.nixlore.dev>
+In-Reply-To: <282124@nixpkgs.nixlore.dev>
+References: <282124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282233
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282124#issuecomment-1935314704
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 235cf95360e4241939a23af6ecfe3b38a7333e38.
+Closed by #285536.

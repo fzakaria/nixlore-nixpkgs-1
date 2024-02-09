@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rflink: 0.0.65 -> 0.0.66
-Date: Fri, 09 Feb 2024 09:07:49 +0000
-Message-ID: <287382.merged.1707469669@nixpkgs.nixlore.dev>
-In-Reply-To: <287382@nixpkgs.nixlore.dev>
-References: <287382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: 2074 -> 2105
+Date: Fri, 09 Feb 2024 09:08:17 +0000
+Message-ID: <287359.c1935564402@nixpkgs.nixlore.dev>
+In-Reply-To: <287359@nixpkgs.nixlore.dev>
+References: <287359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287382
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287359#issuecomment-1935564402
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4906e446dd7a3e433f7edfe484bd3ab54722208.
+llama-cpp has now an optional dependency on Vulkan-sdk, which improves the performance considerably, if available, could it be added as well? See https://github.com/ggerganov/llama.cpp?tab=readme-ov-file#vulkan

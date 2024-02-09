@@ -1,31 +1,15 @@
-From: "aleksana" <me@aleksana.moe>
+From: "itslychee" <itslychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] waylyrics: add aleksana as maintainer
-Date: Fri, 09 Feb 2024 12:02:50 +0000
-Message-ID: <287475.patch.7b1506bb9b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <287475@nixpkgs.nixlore.dev>
-References: <287475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cider: set `meta.mainProgram` and `ozone` platform hints
+Date: Fri, 09 Feb 2024 12:06:11 +0000
+Message-ID: <287462.c1935812310@nixpkgs.nixlore.dev>
+In-Reply-To: <287462@nixpkgs.nixlore.dev>
+References: <287462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287475/commits/7b1506bb9b7e7b560e5786ec07a61ad92beba99e
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287462#issuecomment-1935812310
+X-GitHub-Login: itslychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/waylyrics/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/waylyrics/default.nix b/pkgs/applications/audio/waylyrics/default.nix
-index e1432ee8e793..6cacebede392 100644
---- a/pkgs/applications/audio/waylyrics/default.nix
-+++ b/pkgs/applications/audio/waylyrics/default.nix
-@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Desktop lyrics with QQ and NetEase Music source";
-     homepage = "https://github.com/poly000/waylyrics";
-     license = with licenses; [ mit cc-by-40 ];
--    maintainers = [ maintainers.shadowrz ];
-+    maintainers = with maintainers; [ shadowrz aleksana ];
-     platforms = platforms.linux;
-   };
- }
+It seemed to build & run fine without the flag wrapping, and I'm using sway as my window manager if that provides any context.

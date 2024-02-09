@@ -1,36 +1,48 @@
-From: "Curtis John" <admin@curtisrayjohn.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] docs(maintainers): add crutonjohn
-Date: Fri, 09 Feb 2024 17:33:14 +0000
-Message-ID: <287533.patch.31ccadf96c95@nixpkgs.nixlore.dev>
-In-Reply-To: <287533@nixpkgs.nixlore.dev>
-References: <287533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python3Packages: don't use pydantic_1
+Date: Fri, 09 Feb 2024 17:42:21 +0000
+Message-ID: <287534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287533/commits/31ccadf96c954d14fbbc2cea6d2e07c6a42e9552
-X-GitHub-Login: crutonjohn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287534
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-initial commit
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
+We can't use different versions of a module inside `python3Packages`.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d5a505a4dc23..4e755dfa7127 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3970,6 +3970,12 @@
-       fingerprint = "2017 E152 BB81 5C16 955C  E612 45BC C1E2 709B 1788";
-     }];
-   };
-+  crutonjohn = {
-+    email = "crutonjohn+nixos@pm.me";
-+    github = "crutonjohn";
-+    githubId = 19677342;
-+    name = "Curtis John";
-+  };
-   Cryolitia = {
-     name = "Beiyan Cryolitia";
-     email = "Cryolitia@gmail.com";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287534
+base-commit: 83a141e1f82c5789b18f4a2529804c0cfe8e528d

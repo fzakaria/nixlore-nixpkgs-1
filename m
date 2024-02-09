@@ -1,81 +1,56 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/users-groups: warn on ambiguous password settings
-Date: Fri, 09 Feb 2024 15:14:15 +0000
-Message-ID: <287506.patch.f6954309e8f0@nixpkgs.nixlore.dev>
-In-Reply-To: <287506@nixpkgs.nixlore.dev>
-References: <287506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] resholve/oildev: disable libc tests failing w/ musl
+Date: Fri, 09 Feb 2024 15:14:39 +0000
+Message-ID: <287507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287506/commits/f6954309e8f0193ad5904cf787bbcfe47b63fa54
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287507
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After 4b128008c5d9fde881ce1b0a25e60ae0415a14d5 it took me a while in a
-test setup to find out why `root` didn't have the password anymore I
-declared in my config.
+## Description of changes
 
-Because of that I got reminded how the order of preference works for the
-password options:
+This test suite depends on some glibc assumptions that are causing trouble w/ musl. Disabling beyond gnu/darwin.
 
-    hashedPassword > password > hashedPasswordFile
+I'll likely come back and make this unconditional later, but for now we're trying to minimize rebuilds.
 
-If the user is new, initialPassword & initialHashedPassword are also
-relevant. Also, the override is silent in contrast to any other
-conflicting definition in NixOS.
+Reported in:
+https://github.com/NixOS/nixpkgs/pull/285233#issuecomment-1935890672
 
-To make this less surprising I decided to warn in such a case -
-assertions would probably break too much that technically works as
-intended.
+cc @alyssais
 
-Also removed the `initialHashedPassword` for `root`. This would cause a
-warning whenever you set something in your own config and a `!` is added
-automatically by `users-groups.pl`.
+## Things done
 
-`systemd-sysusers` also seems to implement these precedence rules, so
-having the warning for that case also seems useful.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (but note: nothing to be built since this condition doesn't include darwin)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/config/users-groups.nix | 22 ++++++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 967ad0846d75..dd34771c0b42 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -649,7 +649,6 @@ in {
-         home = "/root";
-         shell = mkDefault cfg.defaultUserShell;
-         group = "root";
--        initialHashedPassword = mkDefault "!";
-       };
-       nobody = {
-         uid = ids.uids.nobody;
-@@ -897,7 +896,26 @@ in {
-     ));
- 
-     warnings =
--      builtins.filter (x: x != null) (
-+      flip concatMap (attrValues cfg.users) (user: let
-+        unambiguousPasswordConfiguration = 1 >= length (filter (x: x != null) ([
-+          user.hashedPassword
-+          user.hashedPasswordFile
-+          user.password
-+        ] ++ optionals cfg.mutableUsers [
-+          # For immutable users, initialHashedPassword is set to hashedPassword,
-+          # so using these options would always trigger the assertion.
-+          user.initialHashedPassword
-+          user.initialPassword
-+        ]));
-+      in optional (!unambiguousPasswordConfiguration) ''
-+        The user '${user.name}' has multiple of the options
-+        `hashedPassword`, `password`, `hashedPasswordFile`, `initialPassword`
-+        & `initialHashedPassword` set to a non-null value.
-+        The options silently discard others by the order of precedence
-+        given above which can lead to surprising results. To resolve this warning,
-+        set at most one of the options above to a non-`null` value.
-+      '')
-+      ++ builtins.filter (x: x != null) (
-         flip mapAttrsToList cfg.users (_: user:
-         # This regex matches a subset of the Modular Crypto Format (MCF)[1]
-         # informal standard. Since this depends largely on the OS or the
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287507
+base-commit: e385b36a323c434942a2e82da1ba208e63892c8e

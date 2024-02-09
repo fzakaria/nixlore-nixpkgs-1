@@ -1,72 +1,48 @@
-From: "Guibi-dev" <Guibi-dev@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Swayosd service file and dbus is broken
-Date: Fri, 09 Feb 2024 21:13:31 +0000
-Message-ID: <287578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipmicfg: update src url
+Date: Fri, 09 Feb 2024 21:13:33 +0000
+Message-ID: <287579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287578
-X-GitHub-Login: Guibi-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287579
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+fixes https://github.com/NixOS/nixpkgs/issues/287509
 
-I set `services.swayosd.enable = true;` on home manager and the service doesn't work.
+## Things done
 
-### Steps To Reproduce
-
-1. Enable `services.swayosd.enable = true;` in the Home Manager config.
-2. Run `systemctl --user start swayosd.service` or reboot.
-3. The service doesn't work (see logs).
-
-### Expected behavior
-
-The service should start `swayosd-libinput-backend` and `swayosd-server`.
-
-### Screenshots
-Here is the current service file and the binaries installed but `pkgs.swayosd`:
-
-```console
-❯ cat /home/guibi/.config/systemd/user/swayosd.service
-[Install]
-WantedBy=graphical-session.target
-
-[Service]
-ExecStart=/nix/store/pfd2gmchr0986xkhj9ayf5hqfxw9gm07-swayosd-unstable-2023-09-26/bin/swayosd
-Restart=always
-Type=simple
-
-[Unit]
-After=graphical-session.target
-ConditionEnvironment=WAYLAND_DISPLAY
-Description=Volume/backlight OSD indicator
-Documentation=man:swayosd(1)
-PartOf=graphical-session.target
-❯ ls /nix/store/pfd2gmchr0986xkhj9ayf5hqfxw9gm07-swayosd-unstable-2023-09-26/bin
-swayosd-client  swayosd-libinput-backend  swayosd-server
-```
-
-### Additional context
-
-I run Hyprland on NixOS with Home Manager.
-
-### Notify maintainers
-
-@Aleksanaa @barab-i 
-
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.1.72, NixOS, 24.05 (Uakari), 24.05pre571036.9b19f5e77dd9`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287578
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287579
+base-commit: f89e84789b2c9b1ed604f551a5124257303f73af

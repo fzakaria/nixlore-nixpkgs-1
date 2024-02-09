@@ -1,76 +1,68 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cfripper: 1.15.2 -> 1.15.3
-Date: Fri, 09 Feb 2024 07:48:18 +0000
-Message-ID: <287419.patch.c6e46679703f@nixpkgs.nixlore.dev>
-In-Reply-To: <287419@nixpkgs.nixlore.dev>
-References: <287419@nixpkgs.nixlore.dev>
+Subject: [PAM Password quality] change password allowed using wrong credentials
+Date: Fri, 09 Feb 2024 08:01:12 +0000
+Message-ID: <287420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287419/commits/c6e46679703f4072ff46c0d1cdba2c7a0b2a05f3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287420
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Skyscanner/cfripper/compare/refs/tags/v1.15.2...v1.15.3
+### Describe the bug
+I am using following rules to enforce strong password. Though it enforces strong password but it allows me to change the password using wrong current password.
 
-Changelog: https://github.com/Skyscanner/cfripper/releases/tag/v1.15.3
+```
+security.pam.services.passwd.rules.password.pwquality = {
+        control = "required"; 
+        modulePath = "${pkgs.libpwquality.lib}/lib/security/pam_pwquality.so"; 
+        # order BEFORE pam_unix.so
+        order =  config.security.pam.services.passwd.rules.password.unix.order - 10;
+        settings = {
+          retry = 3;
+          minlen = 8;
+          difok = 6;
+          dcredit = -1;
+          ucredit = 1;
+          ocredit = -1;
+          lcredit = 1;
+          enforce_for_root = true;
+        }; 
+      };
+
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use above configuration
+2. Run passwd command
+3. Enter wrong current password
+4. Enter new password
+Password changed successfully.
+
+### Expected behavior
+I should not be allowed to change password using wrong current password.
+
+### Metadata
+
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.47, NixOS, 23.05 (Stoat), 23.05.3085.2ab91c8d65c0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.13.5`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
 ---
- pkgs/tools/security/cfripper/default.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/tools/security/cfripper/default.nix b/pkgs/tools/security/cfripper/default.nix
-index 080fc8ae3e32..5e13a2df14c8 100644
---- a/pkgs/tools/security/cfripper/default.nix
-+++ b/pkgs/tools/security/cfripper/default.nix
-@@ -5,15 +5,25 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cfripper";
--  version = "1.15.2";
-+  version = "1.15.3";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Skyscanner";
--    repo = pname;
--    rev = "refs/tags/${version}";
-+    repo = "cfripper";
-+    rev = "refs/tags/v${version}";
-     hash = "sha256-SmD3Dq5LicPRe3lWFsq4zqM/yDZ1LsgRwSUA5/RbN9I=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pluggy~=0.13.1" "pluggy" \
-+  '';
-+
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = with python3.pkgs; [
-     boto3
-     cfn-flip
-@@ -30,13 +40,6 @@ python3.pkgs.buildPythonApplication rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "click~=7.1.1" "click" \
--      --replace "pluggy~=0.13.1" "pluggy" \
--      --replace "pydash~=4.7.6" "pydash"
--  '';
--
-   disabledTestPaths = [
-     # Tests are failing
-     "tests/test_boto3_client.py"
-@@ -55,6 +58,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Tool for analysing CloudFormation templates";
-     homepage = "https://github.com/Skyscanner/cfripper";
-+    changelog = "https://github.com/Skyscanner/cfripper/releases/tag/v${version}";
-     license = with licenses; [ asl20 ];
-     maintainers = with maintainers; [ fab ];
-   };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287420

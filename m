@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{16,17,git}: reenable LLVMgold plugin
-Date: Thu, 08 Feb 2024 22:21:07 +0000
-Message-ID: <273788.c1935025377@nixpkgs.nixlore.dev>
-In-Reply-To: <273788@nixpkgs.nixlore.dev>
-References: <273788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-23.11] python311: 3.11.6 -> 3.11.8
+Date: Fri, 09 Feb 2024 08:08:28 +0000
+Message-ID: <273802.c1935491620@nixpkgs.nixlore.dev>
+In-Reply-To: <273802@nixpkgs.nixlore.dev>
+References: <273802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273788#issuecomment-1935025377
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273802#issuecomment-1935491620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-23.11`:
-- #287324
+🤔 looking at [description](https://github.com/python/cpython/issues/113659) of that security bug and considering past experience with python's patch-version updates, I think I'd rather wait with this after it gets through `staging-next`.

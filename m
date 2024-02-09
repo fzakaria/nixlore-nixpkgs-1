@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metal-cli: 0.21.0 -> 0.22.0
-Date: Fri, 09 Feb 2024 11:31:01 +0000
-Message-ID: <287472.patch.18c7beef24c4@nixpkgs.nixlore.dev>
-In-Reply-To: <287472@nixpkgs.nixlore.dev>
-References: <287472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
+Date: Fri, 09 Feb 2024 11:41:58 +0000
+Message-ID: <287467.rc1484207413@nixpkgs.nixlore.dev>
+In-Reply-To: <287467.patch.8794795cb905@nixpkgs.nixlore.dev>
+References: <287467@nixpkgs.nixlore.dev> <287467.patch.8794795cb905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287472/commits/18c7beef24c4e16b5865af82fb6682163c50070a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#discussion_r1484207413
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metal-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A terminal based UNIX user and group browser";
+> +    homepage = "https://github.com/ariasmn/ugm";
+> +    license = licenses.mit;
+> +    mainProgram = "ugm";
+> +    platforms = platforms.unix;
 
-diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-index 97097a047d81..e11a580ffb26 100644
---- a/pkgs/development/tools/metal-cli/default.nix
-+++ b/pkgs/development/tools/metal-cli/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "metal-cli";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "equinix";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-CGuPlDuYmBXEbYBCChR8rEh/aj0rN5SfLPqASut8Tcg=";
-+    hash = "sha256-jnBD1MYQ3Tq/YzPEpCu5sifEUAI0cw59/NCbDLisEDo=";
-   };
- 
--  vendorHash = "sha256-FJ68j41Nb6KqiZPJE/u0TYDkXt43810Nx0p/JQDopn8=";
-+  vendorHash = "sha256-dIZyBhoY6GkkMY4NQrDjVxKaOOPIdxGGRBFlTkyeFdo=";
- 
-   ldflags = [
-     "-s"
+```suggestion
+    platforms = platforms.linux;
+```

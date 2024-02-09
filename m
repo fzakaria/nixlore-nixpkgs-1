@@ -1,27 +1,15 @@
-From: "cbrewster" <cbrewster@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hermitcli: init at 0.28.2
-Date: Fri, 09 Feb 2024 00:47:17 +0000
-Message-ID: <287322.rc1483744510@nixpkgs.nixlore.dev>
-In-Reply-To: <287322.rc1483735656@nixpkgs.nixlore.dev>
-References: <287322@nixpkgs.nixlore.dev> <287322.rc1483735656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigi: 3.6.1 -> 3.6.3
+Date: Fri, 09 Feb 2024 00:47:41 +0000
+Message-ID: <287165.merged.1707439661@nixpkgs.nixlore.dev>
+In-Reply-To: <287165@nixpkgs.nixlore.dev>
+References: <287165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287322#discussion_r1483744510
-X-GitHub-Login: cbrewster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287165
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/hermitcli/package.nix b/pkgs/by-name/he/hermitcli/package.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://cashapp.github.io/hermit";
-> +    description = "Hermit manages isolated, self-bootstrapping sets of tools in software projects.";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ cbrewster ];
-> +    platforms = platforms.all;
-
-Set it to `unix` since that seems reasonable
+Merged into master as ad2200abfe4e863c775b5d5df746d5dfb0b30a54.

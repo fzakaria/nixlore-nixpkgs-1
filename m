@@ -1,48 +1,59 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages: don't use pydantic_1
-Date: Fri, 09 Feb 2024 17:42:21 +0000
-Message-ID: <287534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.stravalib: don't pin pydantic
+Date: Fri, 09 Feb 2024 17:42:22 +0000
+Message-ID: <287534.patch.3c60f44d330d@nixpkgs.nixlore.dev>
+In-Reply-To: <287534@nixpkgs.nixlore.dev>
+References: <287534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287534/commits/3c60f44d330d74e33141db89b5eefb0d278daf71
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-We can't use different versions of a module inside `python3Packages`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/stravalib/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287534
-base-commit: 83a141e1f82c5789b18f4a2529804c0cfe8e528d
+diff --git a/pkgs/development/python-modules/stravalib/default.nix b/pkgs/development/python-modules/stravalib/default.nix
+index a87f18b929e4..8f9898657b65 100644
+--- a/pkgs/development/python-modules/stravalib/default.nix
++++ b/pkgs/development/python-modules/stravalib/default.nix
+@@ -3,7 +3,7 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pint
+-, pydantic_1 # use pydantic 2 on next release
++, pydantic
+ , pythonOlder
+ , pytz
+ , requests
+@@ -26,11 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-U+QlSrijvT77/m+yjhFxbcVTQe51J+PR4Kc8N+qG+wI=";
+   };
+ 
+-  postPatch = ''
+-    # Remove on next release
+-    sed -i 's/pydantic==1.10.9/pydantic/' pyproject.toml
+-  '';
+-
+   nativeBuildInputs = [
+     setuptools
+     setuptools-scm
+@@ -39,7 +34,7 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     arrow
+     pint
+-    pydantic_1
++    pydantic
+     pytz
+     requests
+     responses
+@@ -58,5 +53,6 @@ buildPythonPackage rec {
+     changelog = "https://github.com/stravalib/stravalib/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ sikmir ];
++    broken = lib.versionAtLeast pydantic.version "2";
+   };
+ }

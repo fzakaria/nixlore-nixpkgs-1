@@ -1,40 +1,42 @@
-From: "Sebastian Gabriel Trzpiot" <dev@trzpiot.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] vscode-extensions.ms-azuretools.vscode-docker: 1.24.0 -> 1.29.0
-Date: Fri, 09 Feb 2024 05:55:16 +0000
-Message-ID: <287384.patch.081607dfcfe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] trippy: 0.9.0 -> 0.10.0
+Date: Fri, 09 Feb 2024 05:55:17 +0000
+Message-ID: <287384.patch.b40afca06241@nixpkgs.nixlore.dev>
 In-Reply-To: <287384@nixpkgs.nixlore.dev>
 References: <287384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/081607dfcfe6edb9258e453c4779b82e899e5732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287384/commits/b40afca062415dbaf4440cea4794dad47a26719a
 X-GitHub-Login: jrhawley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/microsoft/vscode-docker/releases/tag/v1.29.0
-- https://github.com/microsoft/vscode-docker/compare/v1.24.0...v1.29.0
 ---
- pkgs/applications/editors/vscode/extensions/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/trippy/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 316e38e20dfd..560c64e96104 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2852,10 +2852,13 @@ let
-         mktplcRef = {
-           name = "vscode-docker";
-           publisher = "ms-azuretools";
--          version = "1.24.0";
--          sha256 = "sha256-zZ34KQrRPqVbfGdpYACuLMiMj4ZIWSnJIPac1yXD87k=";
-+          version = "1.29.0";
-+          sha256 = "sha256-mVRsVsolXj31WhbWnt3Xml+NnIq7Q2uHhUUd1zgW42c=";
-         };
-         meta = {
-+          description = "Docker Extension for Visual Studio Code";
-+          homepage = "https://github.com/microsoft/vscode-docker";
-+          changelog = "https://marketplace.visualstudio.com/items/ms-azuretools.vscode-docker/changelog";
-           license = lib.licenses.mit;
-         };
-       };
+diff --git a/pkgs/tools/networking/trippy/default.nix b/pkgs/tools/networking/trippy/default.nix
+index 933150aebb9f..e45122d53de0 100644
+--- a/pkgs/tools/networking/trippy/default.nix
++++ b/pkgs/tools/networking/trippy/default.nix
+@@ -5,16 +5,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "trippy";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "fujiapple852";
+     repo = "trippy";
+     rev = version;
+-    hash = "sha256-Q5WPpCm1RNLlNX8G1U160O2wJz+y+KMScApjx6gIBCg=";
++    hash = "sha256-IKGtnWRjrVof+2cq41TPfjhFrkn10yhY6j63dYwTzPA=";
+   };
+ 
+-  cargoHash = "sha256-brvfAZZ3L0loZQowcRfkS7o7ZYQB9hr5o1rgMSWaljU=";
++  cargoHash = "sha256-OCbrg1uSot0uNFx7uSlN5Bh6bl34ng9xO6lo9wks6nY=";
+ 
+   meta = with lib; {
+     description = "A network diagnostic tool";

@@ -1,27 +1,77 @@
-From: "StarryReverie" <StarryReverie@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ugm: init at 1.4.0
-Date: Fri, 09 Feb 2024 12:00:30 +0000
-Message-ID: <287467.rc1484230480@nixpkgs.nixlore.dev>
-In-Reply-To: <287467.rc1484208579@nixpkgs.nixlore.dev>
-References: <287467@nixpkgs.nixlore.dev> <287467.rc1484208579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] waylyrics: unstable-2023-05-14 -> 0.2.4
+Date: Fri, 09 Feb 2024 12:02:48 +0000
+Message-ID: <287475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287467#discussion_r1484230480
-X-GitHub-Login: StarryReverie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287475
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ug/ugm/package.nix b/pkgs/by-name/ug/ugm/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    hash = "sha256-Co8JN0WEc1I08My9m7iyAshtEO4aszN8/sCvoGFJv2A=";
-> +  };
-> +
-> +  vendorHash = "sha256-34D9fQnmKnOyUqshduLmFiVgcVKi7mDKBs3X5ZQxsuw=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  # Fix unaligned table when running this program under a CJK environment
+## Description of changes
 
-This environment variable is necessary for those who work with locale set to zh_CN.UTF-8 or jp_JP.UTF-8, e.g. to prevent broken table outputs. For users who aren't in such environments, this variable is likely to have no impact, since CJK characters rarely appear in their environment. In addition, users and group information almost never contains CJK characters.
+$out structure:
+```
+./result
+├── bin
+│   ├── waylyrics
+│   └── .waylyrics-wrapped
+└── share
+    ├── applications
+    │   └── io.poly000.waylyrics.desktop
+    ├── gsettings-schemas
+    │   └── waylyrics-0.2.1
+    │       └── glib-2.0
+    │           └── schemas
+    │               ├── gschemas.compiled
+    │               └── io.poly000.waylyrics.gschema.xml
+    ├── icons
+    │   └── hicolor
+    │       └── scalable
+    │           └── apps
+    │               └── io.poly000.waylyrics.svg
+    └── waylyrics
+        └── themes
+            ├── default.css
+            └── default-dark.css
+
+```
+Screenshot:
+
+![2024-02-09T19:50:31,520070370+08:00](https://github.com/NixOS/nixpkgs/assets/42209822/60383778-2f80-4a51-b145-d9a184ee6cec)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287475
+base-commit: a1ff35c63891ec9e4df75189427a5d81b5882bb9

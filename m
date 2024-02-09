@@ -1,15 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl: 8.5.0 -> 8.6.0, build with libpsl
-Date: Fri, 09 Feb 2024 13:58:44 +0000
-Message-ID: <285295.c1935981967@nixpkgs.nixlore.dev>
-In-Reply-To: <285295@nixpkgs.nixlore.dev>
-References: <285295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
+Date: Fri, 09 Feb 2024 14:08:54 +0000
+Message-ID: <285249.rc1484369441@nixpkgs.nixlore.dev>
+In-Reply-To: <285249.rc1483147532@nixpkgs.nixlore.dev>
+References: <285249@nixpkgs.nixlore.dev> <285249.rc1483147532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285295#issuecomment-1935981967
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#discussion_r1484369441
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libpsl depends on libunistring and libidn2.  Static libraries don't embed dependency information, so you have to use some out-of-band mechanism to find their dependencies; usually libtool or pkg-config.  curl is not using pkg-config to find libpsl, so it doesn't pick up the dependencies.
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -247,6 +248,9 @@ in buildPythonPackage rec {
+>    # Also avoids pytorch exporting the headers of pybind11
+>    USE_SYSTEM_PYBIND11 = true;
+>  
+> +  # NB technical debt: building without NNPACK as workaround for missing `six`
+> +  USE_NNPACK = 0;
+
+Agreed, I suspect NNPACK is not the headlining feature for most users, myself also included. I think it makes for this to not be a blocker to merging.

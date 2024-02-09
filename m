@@ -1,15 +1,17 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_k3s:_k3s=5F1=5F27_=E2=86=92_k3s=5F1=5F28?=
-Date: Fri, 09 Feb 2024 03:57:06 +0000
-Message-ID: <287344.c1935297582@nixpkgs.nixlore.dev>
-In-Reply-To: <287344@nixpkgs.nixlore.dev>
-References: <287344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvswitch: 3.2.1 -> 3.2.2; openvswitch-lts: 2.17.8 -> 2.17.9
+Date: Fri, 09 Feb 2024 04:00:28 +0000
+Message-ID: <287337.r1871619968@nixpkgs.nixlore.dev>
+In-Reply-To: <287337@nixpkgs.nixlore.dev>
+References: <287337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287344#issuecomment-1935297582
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287337#pullrequestreview-1871619968
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we just missed the window to make `k3s = k3s_1_28` for NixOS 23.11, I don't think there is any reason we could not go with `k3s = k3s_1_29` for current unstable, but I know that has implications for anyone running a cluster currently as they will suddenly jump two major versions with potential breaking changes.
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>

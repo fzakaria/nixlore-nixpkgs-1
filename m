@@ -1,17 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qownnotes: 24.1.5 -> 24.2.0
-Date: Fri, 09 Feb 2024 08:29:26 +0000
-Message-ID: <287409.r1871877661@nixpkgs.nixlore.dev>
-In-Reply-To: <287409@nixpkgs.nixlore.dev>
-References: <287409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.geoalchemy2: 0.14.3 -> 0.14.4
+Date: Fri, 09 Feb 2024 08:30:53 +0000
+Message-ID: <287380.closed.1707467453@nixpkgs.nixlore.dev>
+In-Reply-To: <287380@nixpkgs.nixlore.dev>
+References: <287380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287409#pullrequestreview-1871877661
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287380
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbek <pbek@users.noreply.github.com>
+Closed without merging.

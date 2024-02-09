@@ -1,15 +1,15 @@
 From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rss-bridge: 2023-09-24 -> 2024-02-02
-Date: Fri, 09 Feb 2024 21:12:17 +0000
-Message-ID: <286392.merged.1707513137@nixpkgs.nixlore.dev>
-In-Reply-To: <286392@nixpkgs.nixlore.dev>
-References: <286392@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_hid-tools:_0.4_=E2=86=92_0.7?=
+Date: Fri, 09 Feb 2024 21:12:36 +0000
+Message-ID: <286311.merged.1707513156@nixpkgs.nixlore.dev>
+In-Reply-To: <286311@nixpkgs.nixlore.dev>
+References: <286311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286311
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd9ca5192b0cb0a88abc72e742014cc1888b327f.
+Merged into master as e0c76fce84923c2177c5d0f2a05072c9c2e4d04b.

@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/31] python311Packages.home-assistant-chip-core: 2023.12.0 -> 2024.1.0
-Date: Fri, 09 Feb 2024 12:49:10 +0000
-Message-ID: <287480.patch.cd3791547a9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/31] python311Packages.home-assistant-chip-clusters: 2023.12.0 -> 2024.1.0
+Date: Fri, 09 Feb 2024 12:49:11 +0000
+Message-ID: <287480.patch.2feaab4a240b@nixpkgs.nixlore.dev>
 In-Reply-To: <287480@nixpkgs.nixlore.dev>
 References: <287480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/cd3791547a9b2a0253951ac1d184758cc774ba9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/2feaab4a240b23f8c9de0c5c836bb3bea68a8410
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/home-assistant-libs/chip-wheels/releases/tag/2024.1.0
 ---
- .../python-modules/home-assistant-chip-core/default.nix       | 4 ++--
+ .../python-modules/home-assistant-chip-clusters/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-index 5f437a150d82..3ed3b1729de9 100644
---- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-@@ -28,7 +28,7 @@
+diff --git a/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
+index 8787a8da31e8..44fb32e25c2d 100644
+--- a/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
++++ b/pkgs/development/python-modules/home-assistant-chip-clusters/default.nix
+@@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "home-assistant-chip-core";
+   pname = "home-assistant-chip-clusters";
 -  version = "2023.12.0";
 +  version = "2024.1.0";
    format = "wheel";
  
-   disabled = pythonOlder "3.7";
-@@ -41,7 +41,7 @@ buildPythonPackage rec {
-       };
-       "x86_64-linux" = {
-         name = "x86_64";
--        hash = "sha256-wRJWgT+uycCwNKMgHaiACv1y+AvOLrPOpcm2I8hVAxk=";
-+        hash = "sha256-/+gegUMd2n7MpJvdilS5VWefXc0tuRcLrXBBXSH35b0=";
-       };
-     }.${stdenv.system} or (throw "Unsupported system");
-   in fetchPypi {
+   src = fetchPypi {
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_chip_clusters";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-4yAfbQBqHMEXWMwJ0kSDs0We/AsHweJ+Tc8aZiWi90w=";
++    hash = "sha256-4btkqAHbwAsyGV1LjngEoeTT5qyI8dtqFVTp0lIFwmg=";
+   };
+ 
+   propagatedBuildInputs = [

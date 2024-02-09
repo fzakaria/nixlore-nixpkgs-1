@@ -1,15 +1,22 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-alerts: add meta.mainProgram
-Date: Fri, 09 Feb 2024 08:20:46 +0000
-Message-ID: <287314.c1935505172@nixpkgs.nixlore.dev>
-In-Reply-To: <287314@nixpkgs.nixlore.dev>
-References: <287314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.flask-marshmallow: 1.1.0 -> 1.2.0
+Date: Fri, 09 Feb 2024 08:25:17 +0000
+Message-ID: <287291.c1935510189@nixpkgs.nixlore.dev>
+In-Reply-To: <287291@nixpkgs.nixlore.dev>
+References: <287291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287314#issuecomment-1935505172
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287291#issuecomment-1935510189
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should this be backported to 23.11?
+Result of `nixpkgs-review pr 287291` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.flask-marshmallow
+- python311Packages.flask-marshmallow.dist
+- python312Packages.flask-marshmallow
+- python312Packages.flask-marshmallow.dist

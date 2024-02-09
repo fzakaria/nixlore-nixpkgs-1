@@ -1,33 +1,28 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] openvswitch*: enable parallel tests and rechecking of failures
-Date: Fri, 09 Feb 2024 04:39:14 +0000
-Message-ID: <287368.patch.bb36c7a38d82@nixpkgs.nixlore.dev>
-In-Reply-To: <287368@nixpkgs.nixlore.dev>
-References: <287368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] `lib`: Remove unneeded polyfills
+Date: Fri, 09 Feb 2024 04:42:43 +0000
+Message-ID: <287369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287368/commits/bb36c7a38d82ed9d7e8b08c2e75cbe928764e82c
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287369
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing in parallel can allow openvswitch to build in minutes instead of
-an hour.
----
- pkgs/os-specific/linux/openvswitch/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/openvswitch/generic.nix b/pkgs/os-specific/linux/openvswitch/generic.nix
-index be4bc90fe428..70a005a3945d 100644
---- a/pkgs/os-specific/linux/openvswitch/generic.nix
-+++ b/pkgs/os-specific/linux/openvswitch/generic.nix
-@@ -94,6 +94,8 @@ in stdenv.mkDerivation rec {
- 
-   doCheck = true;
-   preCheck = ''
-+    export TESTSUITEFLAGS="-j$NIX_BUILD_CORES"
-+    export RECHECK=yes
-     patchShebangs tests/
-   '';
- 
+Nix 2.3 (the minimum version needed to evaluate Nixpkgs) supports these, so no need to keep them around.
+
+Ping @roberth 
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287369
+base-commit: 442d407992384ed9c0e6d352de75b69079904e4e

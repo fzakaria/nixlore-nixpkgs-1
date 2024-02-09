@@ -1,99 +1,85 @@
 From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] python3Packages.pyscaffoldext-travis: init at 0.3
-Date: Fri, 09 Feb 2024 22:29:48 +0000
-Message-ID: <287595.patch.7409b53f3c0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] python3Packages.torch-audiomentations: init at 0.11.0
+Date: Fri, 09 Feb 2024 22:29:49 +0000
+Message-ID: <287595.patch.215a62f5348c@nixpkgs.nixlore.dev>
 In-Reply-To: <287595@nixpkgs.nixlore.dev>
 References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/7409b53f3c0cc0d5ba737b511785adf53960bef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/215a62f5348cf83e308c8f0291ade99602644e12
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyscaffoldext-travis/default.nix          | 60 +++++++++++++++++++
+ .../torch-audiomentations/default.nix         | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyscaffoldext-travis/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/torch-audiomentations/default.nix
 
-diff --git a/pkgs/development/python-modules/pyscaffoldext-travis/default.nix b/pkgs/development/python-modules/pyscaffoldext-travis/default.nix
+diff --git a/pkgs/development/python-modules/torch-audiomentations/default.nix b/pkgs/development/python-modules/torch-audiomentations/default.nix
 new file mode 100644
-index 000000000000..3d5ba4aa33e0
+index 000000000000..3d2ea51aa62d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyscaffoldext-travis/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/torch-audiomentations/default.nix
+@@ -0,0 +1,46 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
++, fetchFromGitHub
 +, setuptools
-+, setuptools-scm
 +, wheel
-+, importlib-metadata
-+, pyscaffold
-+, configupdater
-+, pre-commit
-+, pytest
-+, pytest-cov
-+, pytest-xdist
-+, tox
-+, virtualenv
++, julius
++, librosa
++, torch
++, torchaudio
++, torch-pitch-shift
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyscaffoldext-travis";
-+  version = "0.3";
++  pname = "torch-audiomentations";
++  version = "0.11.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-ztAhA/2ctCHz5kggOAaXd3ed903ClTlhCfaGTl344zI=";
++  src = fetchFromGitHub {
++    owner = "asteroid-team";
++    repo = "torch-audiomentations";
++    rev = "v${version}";
++    hash = "sha256-r3J8yo3+jjuD4qqpC5Ax3TFPL9pGUNc0EksTkCTJKbU=";
 +  };
++
++  propagatedBuildInputs = [
++    julius
++    librosa
++    torch
++    torchaudio
++    torch-pitch-shift
++  ];
 +
 +  nativeBuildInputs = [
 +    setuptools
-+    setuptools-scm
 +    wheel
 +  ];
 +
-+  propagatedBuildInputs = [
-+    importlib-metadata
-+    pyscaffold
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    testing = [
-+      configupdater
-+      pre-commit
-+      pytest
-+      pytest-cov
-+      pytest-xdist
-+      setuptools-scm
-+      tox
-+      virtualenv
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "pyscaffoldext.travis" ];
++  pythonImportsCheck = [ "torch_audiomentations" ];
 +
 +  meta = with lib; {
-+    description = "Travis CI configurations for PyScaffold";
-+    homepage = "https://pypi.org/project/pyscaffoldext-travis/";
++    description = "Fast audio data augmentation in PyTorch. Inspired by audiomentations. Useful for deep learning";
++    homepage = "https://github.com/asteroid-team/torch-audiomentations";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ matthewcroughan ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9245b28bf85f..3fc2137a488e 100644
+index 3fc2137a488e..96b37f3a8999 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11255,6 +11255,8 @@ self: super: with self; {
+@@ -14581,6 +14581,8 @@ self: super: with self; {
+     inherit (pkgs.darwin) libobjc;
+   };
  
-   pyscaffoldext-markdown = callPackage ../development/python-modules/pyscaffoldext-markdown { };
- 
-+  pyscaffoldext-travis = callPackage ../development/python-modules/pyscaffoldext-travis { };
++  torch-audiomentations = callPackage ../development/python-modules/torch-audiomentations { };
 +
-   pyscf = callPackage ../development/python-modules/pyscf { };
+   torch-pitch-shift = callPackage ../development/python-modules/torch-pitch-shift { };
  
-   pyschedule = callPackage ../development/python-modules/pyschedule { };
+   torch-bin = callPackage ../development/python-modules/torch/bin.nix {

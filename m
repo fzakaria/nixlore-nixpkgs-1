@@ -1,15 +1,27 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] libvirt: substitute modules path
-Date: Fri, 09 Feb 2024 18:30:29 +0000
-Message-ID: <286330.c1936414084@nixpkgs.nixlore.dev>
-In-Reply-To: <286330@nixpkgs.nixlore.dev>
-References: <286330@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2024 19:21:27 +0000
+Message-ID: <286330.rc1484716767@nixpkgs.nixlore.dev>
+In-Reply-To: <286330.rc1477425896@nixpkgs.nixlore.dev>
+References: <286330@nixpkgs.nixlore.dev> <286330.rc1477425896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#issuecomment-1936414084
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286330#discussion_r1484716767
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO, this is still worth pursing, because non-NixOS is still broken. The other PR that was merged also broke NixOS in some cases, which was fixed here. Opened a PR for that specifically https://github.com/NixOS/nixpkgs/pull/287544
+> diff --git a/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch b/pkgs/development/libraries/libvirt/0003-substitute-modules-path.patch
+> @@ -0,0 +1,15 @@
+> [...]
+> +--- a/src/util/virpci.c
+> ++++ b/src/util/virpci.c
+> +@@ -1461,7 +1461,9 @@ virPCIDeviceFindBestVFIOVariant(virPCIDevice *dev,
+> +     uname(&unameInfo);
+> +     modulesAliasPath = g_strdup_printf("/lib/modules/%s/modules.alias", unameInfo.release);
+> +     if (virFileReadAll(modulesAliasPath, 8 * 1024 * 1024, &modulesAliasContent) < 0)
+> +-        return -1;
+> ++        modulesAliasPath = g_strdup_printf("/run/booted-system/kernel-modules/lib/modules/%s/modules.alias", unameInfo.release);
+
+Patch looks okay to me now.

@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossfire-server: fix build due to missing `cstdint` include
-Date: Fri, 09 Feb 2024 00:37:04 +0000
-Message-ID: <284134.merged.1707439024@nixpkgs.nixlore.dev>
-In-Reply-To: <284134@nixpkgs.nixlore.dev>
-References: <284134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micro: fix clipboard issue
+Date: Fri, 09 Feb 2024 06:34:24 +0000
+Message-ID: <284202.c1935405012@nixpkgs.nixlore.dev>
+In-Reply-To: <284202@nixpkgs.nixlore.dev>
+References: <284202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284134
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284202#issuecomment-1935405012
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1f689a8e8cec16394a26b1f4dda0e6bc3859bbe.
+closure size went up from 45Mb to 53Mb
+
+I am sure we can undo this if @dtzWill objects

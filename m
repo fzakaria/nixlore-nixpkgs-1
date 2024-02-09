@@ -1,15 +1,22 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] unstableGitUpdater: Use stableVersion, update to new format, offer hardcoded 0 version
-Date: Thu, 08 Feb 2024 10:14:42 +0000
-Message-ID: <280501.c1933756447@nixpkgs.nixlore.dev>
-In-Reply-To: <280501@nixpkgs.nixlore.dev>
-References: <280501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pkgs.formats: Add HOCON format generator
+Date: Fri, 09 Feb 2024 17:17:48 +0000
+Message-ID: <280322.rc1484601107@nixpkgs.nixlore.dev>
+In-Reply-To: <280322.rc1473482991@nixpkgs.nixlore.dev>
+References: <280322@nixpkgs.nixlore.dev> <280322.rc1473482991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280501#issuecomment-1933756447
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280322#discussion_r1484601107
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-5939aa6a9ca3f3478129a364452a4a3875dcc24f upgrades the shallow clone to a full clone in a last attempt to find a tag, then it gives up and goes with 0. For repos with unsuitable tags, `hardcodeZeroVersion` is still being used on a per-package basis.
+> diff --git a/pkgs/pkgs-lib/formats/hocon/test/default.nix b/pkgs/pkgs-lib/formats/hocon/test/default.nix
+> @@ -0,0 +1,5 @@
+> +{ pkgs, ... }:
+> +{
+> +  comprehensive = pkgs.callPackage ./comprehensive { };
+> +  backwards-compatibility = pkgs.callPackage ./backwards-compatibility { };
+
+This doesn't work, and I'm having a hard time figuring out why. Could it be that the `lib` used for `callPackage` is already captured in a closure somewhere? (ftr, I've also tried directly overriding `lib.warn` without going through `lib.trivial`, but it yields the same result)

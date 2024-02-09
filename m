@@ -1,41 +1,61 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Gustavo Coutinho de Souza" <dev@onemoresuza.mailer.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/31] python311Packages.hassil: 1.5.1 -> 1.6.1
+Subject: [PATCH 1/1] hare: remove `passthru.updateScript` from it and harec
 Date: Fri, 09 Feb 2024 12:49:01 +0000
-Message-ID: <287480.patch.928f879fdd9e@nixpkgs.nixlore.dev>
-In-Reply-To: <287480@nixpkgs.nixlore.dev>
-References: <287480@nixpkgs.nixlore.dev>
+Message-ID: <287481.patch.64a7c978a589@nixpkgs.nixlore.dev>
+In-Reply-To: <287481@nixpkgs.nixlore.dev>
+References: <287481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287480/commits/928f879fdd9ef20abfad63eac103ce0964c59de5
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287481/commits/64a7c978a589d0652f986d7efdf760d1bbecbc1e
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/blob/v1.6.1/CHANGELOG.md
+Since it must be updated together with `harec`, the r-ryantm update
+workflow does not work, since it creates two different PRs.
 ---
- pkgs/development/python-modules/hassil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ha/hare/package.nix  | 2 --
+ pkgs/by-name/ha/harec/package.nix | 2 --
+ 2 files changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 65b97fd7c485..229abe5f4a52 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
+index a60b72ed60ea..01e4fe7a5aef 100644
+--- a/pkgs/by-name/ha/hare/package.nix
++++ b/pkgs/by-name/ha/hare/package.nix
+@@ -8,7 +8,6 @@
+ , scdoc
+ , tzdata
+ , substituteAll
+-, unstableGitUpdater
+ , callPackage
+ , enableCrossCompilation ? (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.is64bit)
+ , pkgsCross
+@@ -133,7 +132,6 @@ stdenv.mkDerivation (finalAttrs: {
+   setupHook = ./setup-hook.sh;
  
+   passthru = {
+-    updateScript = unstableGitUpdater { };
+     tests = lib.optionalAttrs enableCrossCompilation {
+       crossCompilation = callPackage ./cross-compilation-tests.nix {
+         hare = finalAttrs.finalPackage;
+diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
+index a19861570c0d..cd288162bb65 100644
+--- a/pkgs/by-name/ha/harec/package.nix
++++ b/pkgs/by-name/ha/harec/package.nix
+@@ -3,7 +3,6 @@
+ , fetchFromSourcehut
+ , qbe
+ , fetchgit
+-, unstableGitUpdater
+ }:
  let
-   pname = "hassil";
--  version = "1.5.1";
-+  version = "1.6.1";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -23,7 +23,7 @@ buildPythonPackage {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-GLvDT8BUBvEzgiqKaXokF912g3fOH+KsXnmeOXIwe9U=";
-+    hash = "sha256-jkPo02Jy6UqyC5YvwMw+DDkT8rG5Xe4EiNVED/JHzKc=";
+   # harec needs the dbgfile and dbgloc features implemented up to this commit.
+@@ -59,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # We create this attribute so that the `hare` package can access the
+     # overwritten `qbe`.
+     qbeUnstable = qbe';
+-    updateScript = unstableGitUpdater { };
    };
  
-   propagatedBuildInputs = [
+   meta = {

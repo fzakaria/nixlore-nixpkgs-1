@@ -1,41 +1,49 @@
-From: "ajs124" <git@ajs124.de>
+From: "jsparkes" <jsparkes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apparmor: 3.1.6 -> 3.1.7
-Date: Fri, 09 Feb 2024 09:14:45 +0000
-Message-ID: <287441.patch.635e64ed1780@nixpkgs.nixlore.dev>
-In-Reply-To: <287441@nixpkgs.nixlore.dev>
-References: <287441@nixpkgs.nixlore.dev>
+Subject: sbclPackages.qlot missing qlot shell script
+Date: Fri, 09 Feb 2024 09:16:19 +0000
+Message-ID: <287442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287441/commits/635e64ed17800f86dea79fc253f3926f1d05f389
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287442
+X-GitHub-Login: jsparkes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/apparmor/apparmor/-/wikis/Release_Notes_3.1.7
----
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+If I build the qlot package myself, it installs a shell script in /usr/local/bin/qlot.  This script
+is used in Makefiles to run qlot to install dependencies.   I don't see the script in my ~/.nix-profile/bin.
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index 99c1000f0e4c..97fb7f0a6190 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -22,7 +22,7 @@
- }:
- 
- let
--  apparmor-version = "3.1.6";
-+  apparmor-version = "3.1.7";
- 
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -36,7 +36,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-VPgRmmQv+kgLduc6RTu9gotyjT6OImUXsPeatgG7m9E=";
-+    hash = "sha256-AzY05bcpNYXix2GL4Rhc9d3RBA1pd2fwOa7yoiwc2nQ=";
-   };
- 
-   aa-teardown = writeShellScript "aa-teardown" ''
+The contents of the script from my local install:
+```
+#!/bin/sh
+export QLOT_SETUP_FILE=/home/nixos/quicklisp/local-projects/qlot/.qlot/setup.lisp
+exec /home/nixos/quicklisp/local-projects/qlot/scripts/run.sh "$@"
+```
+This obviously needs to be updated for Nix, but is beyond my current capabilities.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install sbclPackages.qlot
+2. ls ~/.nix-profile/bin/qlot fails
+
+### Expected behavior
+A working shell script named "qlot" is created.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[nixos lem]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.133.1-microsoft-standard-WSL2, NixOS, 23.11 (Tapir), 23.11.4117.6832d0d99649`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11, nixos-wsl"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287442

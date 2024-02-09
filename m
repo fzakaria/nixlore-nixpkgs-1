@@ -1,27 +1,17 @@
-From: "alezkv" <alezkv@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
-Date: Fri, 09 Feb 2024 15:00:02 +0000
-Message-ID: <287249.rc1484436517@nixpkgs.nixlore.dev>
-In-Reply-To: <287249.rc1483592350@nixpkgs.nixlore.dev>
-References: <287249@nixpkgs.nixlore.dev> <287249.rc1483592350@nixpkgs.nixlore.dev>
+Date: Fri, 09 Feb 2024 15:07:39 +0000
+Message-ID: <287249.r1872610029@nixpkgs.nixlore.dev>
+In-Reply-To: <287249@nixpkgs.nixlore.dev>
+References: <287249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#discussion_r1484436517
-X-GitHub-Login: alezkv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#pullrequestreview-1872610029
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
-> @@ -11,16 +11,16 @@
-> [...]
-> +  version = "0.7.4";
->  
->    src = fetchFromGitHub {
->      owner = "rossmacarthur";
->      repo = pname;
-> -    rev = version;
-> -    hash = "sha256-vGFR8NL3bOCUuNr0KQuAbjQMxvFbN/T9aVmf7Wxt9JU=";
-> +    rev = "9a56dcfc79c6e9f9bcf8480c162c50db013bb172";
+Approved.
 
-never mind, hash will cover this case
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

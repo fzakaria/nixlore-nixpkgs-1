@@ -1,17 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jujutsu: 0.13.0 -> 0.14.0
-Date: Fri, 09 Feb 2024 13:25:05 +0000
-Message-ID: <287148.r1872386683@nixpkgs.nixlore.dev>
-In-Reply-To: <287148@nixpkgs.nixlore.dev>
-References: <287148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu: add conf option
+Date: Fri, 09 Feb 2024 13:34:25 +0000
+Message-ID: <287317.rc1484324057@nixpkgs.nixlore.dev>
+In-Reply-To: <287317.rc1483766892@nixpkgs.nixlore.dev>
+References: <287317@nixpkgs.nixlore.dev> <287317.rc1483766892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287148#pullrequestreview-1872386683
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287317#discussion_r1484324057
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/dmenu/default.nix b/pkgs/applications/misc/dmenu/default.nix
+> @@ -13,10 +13,17 @@ stdenv.mkDerivation rec {
+> [...]
+> -    sed -ri -e 's!\<stest\>!'"$out/bin"'/&!g' dmenu_path
+> -  '';
+> +  postPatch =
+> +    let
+> +      # Allow users to set the config.def.h file containing the configuration
+> +      configFile =
+> +        if lib.isDerivation conf || builtins.isPath conf
+> +        then conf else lib.writeText "config.def.h" conf;
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+OK.

@@ -1,15 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogmouth: use same xdg package as upstream
-Date: Fri, 09 Feb 2024 17:30:23 +0000
-Message-ID: <281901.c1936315906@nixpkgs.nixlore.dev>
-In-Reply-To: <281901@nixpkgs.nixlore.dev>
-References: <281901@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_=5F1password-gui-beta:_8.10.24-6_=E2=86=92_8.10?= =?utf-8?q?.24-35?=
+Date: Fri, 09 Feb 2024 20:57:46 +0000
+Message-ID: <281646.c1936592827@nixpkgs.nixlore.dev>
+In-Reply-To: <281646@nixpkgs.nixlore.dev>
+References: <281646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281901#issuecomment-1936315906
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281646#issuecomment-1936592827
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for working to fix this build break, btw @mfrischknecht!
+Successfully created backport PR for `release-23.11`:
+- #287573

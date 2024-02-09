@@ -1,49 +1,93 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/17] python3Packages.pyannote-audio: init at 3.1.1 (+16 Dependencies)
-Date: Fri, 09 Feb 2024 22:29:38 +0000
-Message-ID: <287595@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/17] python3Packages.asteroid-filterbanks: init at 0.4.0
+Date: Fri, 09 Feb 2024 22:29:39 +0000
+Message-ID: <287595.patch.0f9ebda1ec17@nixpkgs.nixlore.dev>
+In-Reply-To: <287595@nixpkgs.nixlore.dev>
+References: <287595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287595/commits/0f9ebda1ec179ac412cce297534110dc48b2bf5a
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds pyannote-audio to Nixpkgs, a dependency of a lot of text to speech projects to Nixpkgs, including its dependency chain of 16 other packages.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../asteroid-filterbanks/default.nix          | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/asteroid-filterbanks/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287595
-base-commit: 440117328b114fbbb76c6b91233af2d0519cbf6c
+diff --git a/pkgs/development/python-modules/asteroid-filterbanks/default.nix b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+new file mode 100644
+index 000000000000..3a22c0fb5132
+--- /dev/null
++++ b/pkgs/development/python-modules/asteroid-filterbanks/default.nix
+@@ -0,0 +1,54 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
++, black
++, codecov
++, coverage
++, librosa
++, numpy
++, pre-commit
++, pytest
++, scipy
++, torch
++}:
++
++buildPythonPackage rec {
++  pname = "asteroid-filterbanks";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "asteroid-team";
++    repo = "asteroid-filterbanks";
++    rev = "v${version}";
++    hash = "sha256-Z5M2Xgj83lzqov9kCw/rkjJ5KXbjuP+FHYCjhi5nYFE=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    black
++    codecov
++    coverage
++    librosa
++    numpy
++    pre-commit
++    pytest
++    scipy
++    torch
++  ];
++
++  pythonImportsCheck = [ "asteroid_filterbanks" ];
++
++  meta = with lib; {
++    description = "The PyTorch-based audio source separation toolkit for researchers";
++    homepage = "https://github.com/asteroid-team/asteroid-filterbanks";
++    license = licenses.mit;
++    maintainers = with maintainers; [ matthewcroughan ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ed2c7959002c..76b21fc60de3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -793,6 +793,8 @@ self: super: with self; {
+ 
+   asterisk-mbox = callPackage ../development/python-modules/asterisk-mbox { };
+ 
++  asteroid-filterbanks = callPackage ../development/python-modules/asteroid-filterbanks { };
++
+   asteval = callPackage ../development/python-modules/asteval { };
+ 
+   astor = callPackage ../development/python-modules/astor { };

@@ -1,48 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.pubnub: refactor
-Date: Fri, 09 Feb 2024 03:36:26 +0000
-Message-ID: <287361.patch.669c40f60184@nixpkgs.nixlore.dev>
-In-Reply-To: <287361@nixpkgs.nixlore.dev>
-References: <287361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinnamon.cinnamon-session: 6.0.3 -> 6.0.4
+Date: Fri, 09 Feb 2024 03:47:11 +0000
+Message-ID: <287362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287361/commits/669c40f60184cd59bfec96aeaa5ce42049f07945
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287362
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pubnub/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+https://github.com/linuxmint/cinnamon-session/compare/6.0.3...6.0.4
 
-diff --git a/pkgs/development/python-modules/pubnub/default.nix b/pkgs/development/python-modules/pubnub/default.nix
-index bcf34af7728b..4ffe4f45b3e8 100644
---- a/pkgs/development/python-modules/pubnub/default.nix
-+++ b/pkgs/development/python-modules/pubnub/default.nix
-@@ -10,12 +10,13 @@
- , pytest-asyncio
- , requests
- , pythonOlder
-+, setuptools
- }:
- 
- buildPythonPackage rec {
-   pname = "pubnub";
-   version = "7.4.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -26,6 +27,10 @@ buildPythonPackage rec {
-     hash = "sha256-XYovKAk2GEMi7GE/DVtLjMbww7guGkZzDOHC7Z6ZpJo=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     aiohttp
-     cbor2
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287362
+base-commit: 9b5d456802b2322b36b69dca65b04095877495ad

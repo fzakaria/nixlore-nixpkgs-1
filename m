@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python312Packages.fpdf2_2.7.6_=E2=86=92_2.7?= =?utf-8?q?.7?=
-Date: Fri, 09 Feb 2024 21:49:24 +0000
-Message-ID: <286843.closed.1707515364@nixpkgs.nixlore.dev>
-In-Reply-To: <286843@nixpkgs.nixlore.dev>
-References: <286843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pcbnew-transition: 0.3.4 -> 0.4.0
+Date: Fri, 09 Feb 2024 21:49:40 +0000
+Message-ID: <286845.merged.1707515380@nixpkgs.nixlore.dev>
+In-Reply-To: <286845@nixpkgs.nixlore.dev>
+References: <286845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286843
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286845
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 47c70b09b7a6261413980934ff87e607b9da28b9.

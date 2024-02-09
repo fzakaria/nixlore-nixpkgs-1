@@ -1,23 +1,26 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_postman_10.18.6_=E2=86=92_10.22?=
-Date: Fri, 09 Feb 2024 09:41:54 +0000
-Message-ID: <287401.c1935609550@nixpkgs.nixlore.dev>
-In-Reply-To: <287401@nixpkgs.nixlore.dev>
-References: <287401@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/77] staging-next-23.11 iteration 4 - 2024-02-09
+Date: Fri, 09 Feb 2024 09:43:03 +0000
+Message-ID: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287401#issuecomment-1935609550
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation has sha256 hash inside each platform (linux.nix & darwin.nix). It would be wise to put architecture, OS, and sha256 dist matrix on the default.nix isn't it? So that everyone can overwrite easily.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-23.11/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-23.11
+  https://hydra.nixos.org/jobset/nixos/staging-next-23.11-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-23.11 PR: https://github.com/NixOS/nixpkgs/pull/284049
+- - - 
+##### Significant breakages
+(will be edited based on progress)
 
-By the way, this is the hash for x86 linux binary:
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/wak9126605j70rpsxvc50vjqjysv2cfr-postman-10.22.0.tar.gz.drv':
-         specified: sha256-R6mejxuxSZv37nyjnt/oGvgqCw1pULCHCWnlw+pq8iY=
-            got:    sha256-Ii6ScBPuYxyzH2cGSTuDlUFG3nS1rTLTGqXqVbz5Epo=
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287448
+base-commit: 1d1817869c47682a6bee85b5b0a6537b6c0fba26

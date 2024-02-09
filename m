@@ -1,31 +1,39 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/77] libuv: disable a problematic test
-Date: Fri, 09 Feb 2024 09:44:02 +0000
-Message-ID: <287448.patch.fd2a444bf19a@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/77] postgresql_15: 15.5 -> 15.6
+Date: Fri, 09 Feb 2024 09:44:03 +0000
+Message-ID: <287448.patch.8d2af1ef40da@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/fd2a444bf19ae4e0e251de767f9f038b84e824e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/8d2af1ef40da5b8d407a74d85f84e31e1a84c89c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libuv/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Changelog: https://www.postgresql.org/docs/release/15.6/
 
-diff --git a/pkgs/development/libraries/libuv/default.nix b/pkgs/development/libraries/libuv/default.nix
-index 9f5b5a75adbb..029e1a7c386f 100644
---- a/pkgs/development/libraries/libuv/default.nix
-+++ b/pkgs/development/libraries/libuv/default.nix
-@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
-       # Assertion failed in test/test-tcp-bind6-error.c on line 60: r == UV_EADDRINUSE
-       # Assertion failed in test/test-tcp-bind-error.c on line 99: r == UV_EADDRINUSE
-       "tcp_bind6_error_addrinuse" "tcp_bind_error_addrinuse_listen"
-+      # https://github.com/libuv/libuv/pull/4075#issuecomment-1935572237
-+      "thread_priority"
-     ] ++ lib.optionals stdenv.isDarwin [
-         # Sometimes: timeout (no output), failed uv_listen. Someone
-         # should report these failures to libuv team. There tests should
+(cherry picked from commit 2ad23c3f31409d01f from PR #287353)
+I think _15 is the only version causing a mass rebuild,
+so let's stage it early for 23.11.
+---
+ pkgs/servers/sql/postgresql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index ec2f95f5bd55..52c1ac1da4cc 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -373,9 +373,9 @@ let
+     };
+ 
+     postgresql_15 = self.callPackage generic {
+-      version = "15.5";
++      version = "15.6";
+       psqlSchema = "15";
+-      hash = "sha256-j1OqldeOuOglNupGtoGHeTtCu6O09lqjQvVAsjybEKY=";
++      hash = "sha256-hFUUbtnGnJOlfelUrq0DAsr60DXCskIXXWqh4X68svs=";
+       this = self.postgresql_15;
+       thisAttr = "postgresql_15";
+       inherit self;

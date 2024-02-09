@@ -1,70 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.faraday-agent-parameters-types: 1.3.1 -> 1.4.0
-Date: Fri, 09 Feb 2024 07:34:30 +0000
-Message-ID: <287414.patch.c35329435287@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.faraday-plugins: 1.15.1 -> 1.16.0
+Date: Fri, 09 Feb 2024 07:34:31 +0000
+Message-ID: <287414.patch.5c966ddcc6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <287414@nixpkgs.nixlore.dev>
 References: <287414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287414/commits/c35329435287a0b9a0e77e0d07cd7f14a353e92b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287414/commits/5c966ddcc6f4d4496033d488755f041b93d521c8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/infobyte/faraday_agent_parameters_types/blob/1.4.0/CHANGELOG.md
----
- .../default.nix                               | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Diff: https://github.com/infobyte/faraday_plugins/compare/refs/tags/1.15.1...1.16.0
 
-diff --git a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-index 7e7624020d5f..ca7a90aa647a 100644
---- a/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-+++ b/pkgs/development/python-modules/faraday-agent-parameters-types/default.nix
-@@ -5,21 +5,31 @@
- , packaging
- , pytestCheckHook
+Changelog: https://github.com/infobyte/faraday_plugins/releases/tag/1.16.0
+---
+ .../python-modules/faraday-plugins/default.nix      | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/faraday-plugins/default.nix b/pkgs/development/python-modules/faraday-plugins/default.nix
+index e3c96089cefe..c1c5dbac14fe 100644
+--- a/pkgs/development/python-modules/faraday-plugins/default.nix
++++ b/pkgs/development/python-modules/faraday-plugins/default.nix
+@@ -12,14 +12,15 @@
  , pythonOlder
+ , pytz
+ , requests
 +, setuptools
+ , simplejson
+ , tabulate
  }:
  
  buildPythonPackage rec {
-   pname = "faraday-agent-parameters-types";
--  version = "1.3.1";
+   pname = "faraday-plugins";
+-  version = "1.15.1";
 -  format = "setuptools";
-+  version = "1.4.0";
++  version = "1.16.0";
 +  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     pname = "faraday_agent_parameters_types";
-     inherit version;
--    hash = "sha256-yWDZPa9+DZh2Bj9IIeIVFpAt9nhQOk2tTZh02difsCs=";
-+    hash = "sha256-pene97VKOX8mZEQgHkOBDu72Dpww2D9nDjA94s5F9rM=";
+@@ -27,14 +28,18 @@ buildPythonPackage rec {
+     owner = "infobyte";
+     repo = "faraday_plugins";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cJ7gFE8zTN+7fp4EY8ZRwjS8i0r+8WaIH/EdY89nZew=";
++    hash = "sha256-1haWRuWK9WCgdR4geT2w3E95+CapBYDohGowUmnJ2H4=";
    };
  
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-warn '"pytest-runner",' ""
-+  '';
-+
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "version=version," "version='${version}',"
++      --replace-warn "version=version," "version='${version}',"
+   '';
+ 
 +  nativeBuildInputs = [
 +    setuptools
 +  ];
 +
    propagatedBuildInputs = [
-     marshmallow
-     packaging
-@@ -29,11 +39,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace '"pytest-runner",' ""
--  '';
--
-   pythonImportsCheck = [
-     "faraday_agent_parameters_types"
-     "faraday_agent_parameters_types.utils"
+     beautifulsoup4
+     click

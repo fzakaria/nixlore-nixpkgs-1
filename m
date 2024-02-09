@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] sigi: 3.6.1 -> 3.6.3
-Date: Fri, 09 Feb 2024 00:48:09 +0000
-Message-ID: <287345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigi: 3.6.1 -> 3.6.3
+Date: Fri, 09 Feb 2024 00:48:10 +0000
+Message-ID: <287165.c1935158814@nixpkgs.nixlore.dev>
+In-Reply-To: <287165@nixpkgs.nixlore.dev>
+References: <287165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287165#issuecomment-1935158814
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-23.11`, triggered by a label in #287165.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287345
-base-commit: 09c03537849683e80e2fa9e413e466d33a467cbb
+Successfully created backport PR for `release-23.11`:
+- #287345

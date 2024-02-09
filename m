@@ -1,23 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
-Date: Fri, 09 Feb 2024 14:08:54 +0000
-Message-ID: <285249.rc1484369441@nixpkgs.nixlore.dev>
-In-Reply-To: <285249.rc1483147532@nixpkgs.nixlore.dev>
-References: <285249@nixpkgs.nixlore.dev> <285249.rc1483147532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: unstable-2022-11-06 -> 1.2.0, resholve
+Date: Fri, 09 Feb 2024 14:14:12 +0000
+Message-ID: <285233.c1936005678@nixpkgs.nixlore.dev>
+In-Reply-To: <285233@nixpkgs.nixlore.dev>
+References: <285233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#discussion_r1484369441
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285233#issuecomment-1936005678
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-> @@ -247,6 +248,9 @@ in buildPythonPackage rec {
->    # Also avoids pytorch exporting the headers of pybind11
->    USE_SYSTEM_PYBIND11 = true;
->  
-> +  # NB technical debt: building without NNPACK as workaround for missing `six`
-> +  USE_NNPACK = 0;
-
-Agreed, I suspect NNPACK is not the headlining feature for most users, myself also included. I think it makes for this to not be a blocker to merging.
+https://github.com/NixOS/nixpkgs/pull/287499

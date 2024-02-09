@@ -1,24 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "alezkv" <alezkv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hydra: use set-default in hydra-env wrapper package
-Date: Fri, 09 Feb 2024 14:48:41 +0000
-Message-ID: <287257.rc1484421963@nixpkgs.nixlore.dev>
-In-Reply-To: <287257.patch.b670443f42e5@nixpkgs.nixlore.dev>
-References: <287257@nixpkgs.nixlore.dev> <287257.patch.b670443f42e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sheldon: 0.7.3 -> 0.7.4
+Date: Fri, 09 Feb 2024 15:00:02 +0000
+Message-ID: <287249.rc1484436517@nixpkgs.nixlore.dev>
+In-Reply-To: <287249.rc1483592350@nixpkgs.nixlore.dev>
+References: <287249@nixpkgs.nixlore.dev> <287249.rc1483592350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287257#discussion_r1484421963
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287249#discussion_r1484436517
+X-GitHub-Login: alezkv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
-> @@ -37,36 +37,6 @@ let
+> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
+> @@ -11,16 +11,16 @@
+> [...]
+> +  version = "0.7.4";
 >  
->    haveLocalDB = cfg.dbi == localDB;
->  
-> -  hydra-package =
-> -  let
-> -    makeWrapperArgs = concatStringsSep " " (mapAttrsToList (key: value: "--set \"${key}\" \"${value}\"") hydraEnv);
+>    src = fetchFromGitHub {
+>      owner = "rossmacarthur";
+>      repo = pname;
+> -    rev = version;
+> -    hash = "sha256-vGFR8NL3bOCUuNr0KQuAbjQMxvFbN/T9aVmf7Wxt9JU=";
+> +    rev = "9a56dcfc79c6e9f9bcf8480c162c50db013bb172";
 
-`--set-default` will allow it to work outside a service and inside.
+never mind, hash will cover this case

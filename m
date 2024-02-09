@@ -1,59 +1,44 @@
-From: =?utf-8?q?Jan_Kundr=C3=A1t?= <jkt@kde.org>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/77] zip: fix buffer overflow on Unicode path names
-Date: Fri, 09 Feb 2024 09:43:25 +0000
-Message-ID: <287448.patch.4b8997d43d1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/77] tzdata: 2023c -> 2024a
+Date: Fri, 09 Feb 2024 09:43:26 +0000
+Message-ID: <287448.patch.cf21f50f03bf@nixpkgs.nixlore.dev>
 In-Reply-To: <287448@nixpkgs.nixlore.dev>
 References: <287448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/4b8997d43d1ef94ca6d617798bc3cc53606c8c9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287448/commits/cf21f50f03bfa853701c181220921522f88be874
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When creating ZIP files with non-ASCII names (such as some European
-accent chars), something was detecting a buffer overflow and bailing
-out. It turns out that this has been already fixed earlier this year in
-Fedora, so let's reuse their patch as-is.
-
-Bug: https://bugzilla.redhat.com/show_bug.cgi?id=2165653
-(cherry picked from commit dc0f09a49f590b825e93bfd9e0ea94b4b5701fc4)
+https://mm.icann.org/pipermail/tz-announce/2024-February/000081.html
+(cherry picked from commit e81e82cdccfc40966f4905aafb5f2d19cdc0f4c0)
 ---
- .../zip/buffer-overflow-on-utf8-rh-bug-2165653.patch | 12 ++++++++++++
- pkgs/tools/archivers/zip/default.nix                 |  3 +++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/tools/archivers/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/archivers/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch b/pkgs/tools/archivers/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch
-new file mode 100644
-index 000000000000..2ee3fff0db54
---- /dev/null
-+++ b/pkgs/tools/archivers/zip/buffer-overflow-on-utf8-rh-bug-2165653.patch
-@@ -0,0 +1,12 @@
-+diff -urp zip30/fileio.c zip30/fileio.c
-+--- zip30/fileio.c	2008-05-29 03:13:24.000000000 +0300
-++++ zip30/fileio.c	2023-05-02 12:19:50.488314853 +0300
-+@@ -3502,7 +3502,7 @@ zwchar *local_to_wide_string(local_strin
-+   if ((wc_string = (wchar_t *)malloc((wsize + 1) * sizeof(wchar_t))) == NULL) {
-+     ZIPERR(ZE_MEM, "local_to_wide_string");
-+   }
-+-  wsize = mbstowcs(wc_string, local_string, strlen(local_string) + 1);
-++  wsize = mbstowcs(wc_string, local_string, wsize + 1);
-+   wc_string[wsize] = (wchar_t) 0;
-+ 
-+   /* in case wchar_t is not zwchar */
-diff --git a/pkgs/tools/archivers/zip/default.nix b/pkgs/tools/archivers/zip/default.nix
-index 1ac615a3d90f..1d75040c7784 100644
---- a/pkgs/tools/archivers/zip/default.nix
-+++ b/pkgs/tools/archivers/zip/default.nix
-@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
-     ./fix-memset-detection.patch
-     # Implicit declaration of `closedir` and `opendir` cause dirent detection to fail with clang 16.
-     ./fix-implicit-declarations.patch
-+    # Buffer overflow on Unicode characters in path names
-+    # https://bugzilla.redhat.com/show_bug.cgi?id=2165653
-+    ./buffer-overflow-on-utf8-rh-bug-2165653.patch
-   ] ++ lib.optionals (enableNLS && !stdenv.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 98aeb7638e12..6937e6f7ab5f 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
  
-   buildInputs = lib.optional enableNLS libnatspec
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2023c";
++  version = "2024a";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-      hash = "sha256-P1ELXRtK6bs45IWqMCp3azF/s2N722QExK33tsrdllw=";
++      hash = "sha256-DQQ0RZrL0gWaeo2h8zBKhKhlkfbtacYkj/+lArbt/+M=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-      hash = "sha256-RtF/K7Ga1zKQ8DogMAYVLg+g17EeW3FGfEqCOBGyFOc=";
++      hash = "sha256-gAcolK3/WkWPHRQ+FuTKHYsqEiycU5naSCy2jLpqH/g=";
+     })
+   ];
+ 

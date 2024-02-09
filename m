@@ -1,39 +1,33 @@
 From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] slimserver: 8.3.1 -> 8.4.0
-Date: Fri, 09 Feb 2024 05:37:40 +0000
-Message-ID: <287381.patch.31f129d2edc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slimserver: add changelog
+Date: Fri, 09 Feb 2024 05:37:41 +0000
+Message-ID: <287381.patch.79893e0d5fca@nixpkgs.nixlore.dev>
 In-Reply-To: <287381@nixpkgs.nixlore.dev>
 References: <287381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287381/commits/31f129d2edc5da658a3e6d4b8d747458c089a981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287381/commits/79893e0d5fca977bb8920cbab0058233e0a11504
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Logitech/slimserver/blob/8.4.0/Changelog8.html
 ---
- pkgs/servers/slimserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/slimserver/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index c340ee1d9d21..8675944327d0 100644
+index 8675944327d0..1703c03dee26 100644
 --- a/pkgs/servers/slimserver/default.nix
 +++ b/pkgs/servers/slimserver/default.nix
-@@ -22,13 +22,13 @@ let
- in
- perlPackages.buildPerlPackage rec {
-   pname = "slimserver";
--  version = "8.3.1";
-+  version = "8.4.0";
+@@ -150,8 +150,9 @@ perlPackages.buildPerlPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "Logitech";
-     repo = "slimserver";
-     rev = version;
--    hash = "sha256-yMFOwh/oPiJnUsKWBGvd/GZLjkWocMAUK0r+Hx/SUPo=";
-+    hash = "sha256-92mKchgAWRIrNOeK/zXUYRqIAk6THdtz1zQe3fg2kE0=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+   meta = with lib; {
+     homepage = "https://github.com/Logitech/slimserver";
++    changelog = "https://github.com/Logitech/slimserver/blob/${version}/Changelog${lib.versions.major version}.html";
+     description = "Server for Logitech Squeezebox players. This server is also called Logitech Media Server";
+-    # the firmware is not under a free license, but not included in the default package
++    # the firmware is not under a free license, so we do not include firmware in the default package
+     # https://github.com/Logitech/slimserver/blob/public/8.3/License.txt
+     license = if enableUnfreeFirmware then licenses.unfree else licenses.gpl2Only;
+     mainProgram = "slimserver";

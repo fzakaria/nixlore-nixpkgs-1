@@ -1,37 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/8]_evolution:_3.50.3_=E2=86=92_3.50.4?=
-Date: Sat, 10 Feb 2024 13:11:45 +0000
-Message-ID: <287766.patch.85bb533a97d8@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/8]_evolution-data-server:_3.50.3_=E2=86=92_3.50.4?=
+Date: Sat, 10 Feb 2024 13:11:46 +0000
+Message-ID: <287766.patch.5f0daae6c0f0@nixpkgs.nixlore.dev>
 In-Reply-To: <287766@nixpkgs.nixlore.dev>
 References: <287766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/85bb533a97d8280b415cab625f9dcfbc616f7ee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/5f0daae6c0f0c787ba69aaf51b080e0b448f2a12
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution/-/compare/3.50.3...3.50.4
+https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.50.3...3.50.4
 ---
- .../networking/mailreaders/evolution/evolution/default.nix    | 4 ++--
+ pkgs/desktops/gnome/core/evolution-data-server/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-index c6736980c3d9..a92f7b86c00b 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution/default.nix
-@@ -44,11 +44,11 @@
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+index a6fccb8713b3..286f79938249 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+@@ -50,13 +50,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution";
+   pname = "evolution-data-server";
 -  version = "3.50.3";
 +  version = "3.50.4";
  
+   outputs = [ "out" "dev" ];
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-s1SjsFzRmWSjya2k7m4RsCzI25JtiB7ww30FmzAd/KQ=";
-+    sha256 = "sha256-4PlVyhTfsbLhaC/PoYFqA8EUuBYZmPls+daBpqOEJpg=";
+     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-Il1wtqQCaPIlwqxCjuXrUtWm/aJgKVXVCiSXBSb+JFI=";
++    sha256 = "sha256-1+3/vgOgu87L7mc5MhS4McexjNiVuExNv+E4d3biV8U=";
    };
  
-   nativeBuildInputs = [
+   patches = [

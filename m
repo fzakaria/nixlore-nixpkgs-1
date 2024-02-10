@@ -1,51 +1,46 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openmw-tes3mp: fix `gcc-13` build
-Date: Sat, 10 Feb 2024 17:34:43 +0000
-Message-ID: <287827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openmw-tes3mp: fix `raknet` depend build on `gcc-13`
+Date: Sat, 10 Feb 2024 17:34:44 +0000
+Message-ID: <287827.patch.bbe42235c838@nixpkgs.nixlore.dev>
+In-Reply-To: <287827@nixpkgs.nixlore.dev>
+References: <287827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287827/commits/bbe42235c8388053c93723e41b6c40db12ec317c
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Without the change build fails on `master` as
+https://cache.nixos.org/log/hhs17z23wxncxpbcgy1w98w5zh6xh8qw-raknet-unstable-2020-01-19.drv:
 
-Two changes here:
-- openmw-tes3mp: fix `raknet` depend build on `gcc-13`
-- openmw-tes3mp: fix `gcc-13` build
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+    In file included from /build/source/Source/Utils/_FindFirst.cpp:7:
+    /build/source/Source/Utils/_FindFirst.h:50:15: error: 'intptr_t' was not declared in this scope
+       50 | int _findnext(intptr_t h, _finddata_t *f);
+          |               ^~~~~~~~
 ---
+ pkgs/games/openmw/tes3mp.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287827
-base-commit: bc86c058a53696b06f5559ff9a0d472b4ea2649c
+diff --git a/pkgs/games/openmw/tes3mp.nix b/pkgs/games/openmw/tes3mp.nix
+index 5662f2356833..5922b7214c51 100644
+--- a/pkgs/games/openmw/tes3mp.nix
++++ b/pkgs/games/openmw/tes3mp.nix
+@@ -27,6 +27,16 @@ let
+       sha256 = "WIaJkSQnoOm9T7GoAwmWl7fNg79coIo/ILUsWcbH+lA=";
+     };
+ 
++    patches = [
++      # gcc-13 build fix:
++      #   https://github.com/TES3MP/CrabNet/pull/18
++      (fetchpatch {
++        name = "gcc-13.patch";
++        url = "https://github.com/TES3MP/CrabNet/commit/3ec9a338a7cefd5cc751c9d29095cafa4c73be20.patch";
++        hash = "sha256-zE87icjX9GSnApgKQXj0K4IjlrReV/upFLjVgNYkNfM=";
++      })
++    ];
++
+     cmakeFlags = [
+       "-DCRABNET_ENABLE_DLL=OFF"
+     ];

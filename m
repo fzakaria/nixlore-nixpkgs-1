@@ -1,29 +1,29 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "k3a" <k3a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ludtwig: 0.8.0 -> 0.8.2
-Date: Sat, 10 Feb 2024 16:58:50 +0000
-Message-ID: <285799.rc1485200373@nixpkgs.nixlore.dev>
-In-Reply-To: <285799.patch.9f51aec09c6a@nixpkgs.nixlore.dev>
-References: <285799@nixpkgs.nixlore.dev> <285799.patch.9f51aec09c6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffuse: fix missing icons and use absolute path to macos bundle in the diffuse CLI wrapper for macos
+Date: Sat, 10 Feb 2024 18:29:00 +0000
+Message-ID: <285617.rc1485212899@nixpkgs.nixlore.dev>
+In-Reply-To: <285617.rc1484856281@nixpkgs.nixlore.dev>
+References: <285617@nixpkgs.nixlore.dev> <285617.rc1484856281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285799#discussion_r1485200373
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285617#discussion_r1485212899
+X-GitHub-Login: k3a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/ludtwig/package.nix b/pkgs/by-name/lu/ludtwig/package.nix
-> @@ -2,23 +2,23 @@
-> [...]
-> -    hash = "sha256-WF3tEf3SuXiH35Ny4RGLzvEW7yMsFcnVTX52e5qvK5g=";
-> +    hash = "sha256-iDJvPgBmlca0hJnLrQcGJwlBeX8U1AX4D56gz13ieGg=";
->    };
+> diff --git a/pkgs/applications/misc/diffuse/default.nix b/pkgs/applications/misc/diffuse/default.nix
+> @@ -57,6 +58,10 @@ python3.pkgs.buildPythonApplication rec {
+>    # to avoid running gtk-update-icon-cache, update-desktop-database and glib-compile-schemas
+>    DESTDIR = "/";
 >  
->    checkType = "debug";
->  
-> -  cargoHash = "sha256-AbT8Jv6v7EVPX5mIplKaBkGrVonA8YWlMvo46coFMzk=";
-> +  cargoHash = "sha256-f3QNK0YAihOJnCHL34GLpDXl1yt3nCTcyYfM2RocGug=";
+> +  makeWrapperArgs = [
+> +      "--prefix XDG_DATA_DIRS : ${hicolor-icon-theme}/share"
+> +  ];
 
-```suggestion
-  cargoHash = "sha256-Utho/foZOPz5K3WrOZjAkxvw7+J0RtbW0xvw/Txu/xk=";
-```
+This is what I initially tried, and it did not work. Adding it to nativeBuildInputs did not work either. It would compile, but a couple of icons on the toolbar would be missing:
+
+`(.diffuse_impl-wrapped:94355): Gtk-WARNING **: 20:21:23.105: Could not find the icon 'new-2way-merge-symbolic-ltr'. The 'hicolor' theme
+was not found either, perhaps you need to install it.`
+
+What truly works is to use makeWrapperArgs and change the env variable. I'm not sure whether it's usual. However, I discovered that several other packages in inxpkgs do the same thing.

@@ -1,39 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/8]_evolution-data-server:_3.50.3_=E2=86=92_3.50.4?=
-Date: Sat, 10 Feb 2024 13:11:46 +0000
-Message-ID: <287766.patch.5f0daae6c0f0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/8]_gnome.gnome-bluetooth:_42.7_=E2=86=92_42.8?=
+Date: Sat, 10 Feb 2024 13:11:47 +0000
+Message-ID: <287766.patch.f62b86fc4605@nixpkgs.nixlore.dev>
 In-Reply-To: <287766@nixpkgs.nixlore.dev>
 References: <287766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/5f0daae6c0f0c787ba69aaf51b080e0b448f2a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/f62b86fc4605eaded0829d30fc3f78d41fe31105
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.50.3...3.50.4
+https://gitlab.gnome.org/GNOME/gnome-bluetooth/-/compare/42.7...42.8
 ---
- pkgs/desktops/gnome/core/evolution-data-server/default.nix | 4 ++--
+ pkgs/desktops/gnome/core/gnome-bluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-index a6fccb8713b3..286f79938249 100644
---- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-+++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-@@ -50,13 +50,13 @@
+diff --git a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
+index 7c80f475e564..6482ba231f77 100644
+--- a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
+@@ -27,14 +27,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
--  version = "3.50.3";
-+  version = "3.50.4";
+   pname = "gnome-bluetooth";
+-  version = "42.7";
++  version = "42.8";
  
-   outputs = [ "out" "dev" ];
+   # TODO: split out "lib"
+   outputs = [ "out" "dev" "devdoc" "man" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-Il1wtqQCaPIlwqxCjuXrUtWm/aJgKVXVCiSXBSb+JFI=";
-+    sha256 = "sha256-1+3/vgOgu87L7mc5MhS4McexjNiVuExNv+E4d3biV8U=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "lN8XKdvsO7EF5Yjq9TEru6oFxJ6nMyAqENw/dTK9+Gk=";
++    sha256 = "dsJB6MosmxA1NkU1yiYIT4n8XA4YKVEPiQlYMRX8wts=";
    };
  
-   patches = [
+   nativeBuildInputs = [

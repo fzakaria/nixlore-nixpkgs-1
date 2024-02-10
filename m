@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313.pkgs.installer: Fix build
-Date: Sat, 10 Feb 2024 15:16:25 +0000
-Message-ID: <287761.c1937040675@nixpkgs.nixlore.dev>
-In-Reply-To: <287761@nixpkgs.nixlore.dev>
-References: <287761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libserdes: 7.5.3 -> 7.6.0
+Date: Sat, 10 Feb 2024 15:17:57 +0000
+Message-ID: <287627.r1873728294@nixpkgs.nixlore.dev>
+In-Reply-To: <287627@nixpkgs.nixlore.dev>
+References: <287627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287761#issuecomment-1937040675
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287627#pullrequestreview-1873728294
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, you just didn't commit the patch.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

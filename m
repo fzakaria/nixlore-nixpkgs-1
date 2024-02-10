@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird-ui: 0.25.6 -> 0.25.7
-Date: Sat, 10 Feb 2024 13:49:25 +0000
-Message-ID: <287776.patch.7576ecd9cc71@nixpkgs.nixlore.dev>
-In-Reply-To: <287776@nixpkgs.nixlore.dev>
-References: <287776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unix-privesc-check: init at 1.4
+Date: Sat, 10 Feb 2024 13:49:33 +0000
+Message-ID: <287629.rc1485116293@nixpkgs.nixlore.dev>
+In-Reply-To: <287629.rc1485109956@nixpkgs.nixlore.dev>
+References: <287629@nixpkgs.nixlore.dev> <287629.rc1485109956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287776/commits/7576ecd9cc7185705ecb078bd706282c91938091
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287629#discussion_r1485116293
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 57429cf2004e63d8124320f0019f9f3a86e54090)
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/un/unix-privesc-check/package.nix b/pkgs/by-name/un/unix-privesc-check/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "unix-privesc-check";
+> +  version = "1.4";
+> +
+> +  src = fetchurl {
+> +    url = "http://pentestmonkey.net/tools/unix-privesc-check/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index 5dcffb88ea5b..98500277fdd2 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -31,13 +31,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.25.6";
-+  version = "0.25.7";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-eGTyH+IjCNvqRwUQa+z2Xp1JRXrgaSQuV8SE1dxL+Mg=";
-+    hash = "sha256-DclCqXNGXFTbJTD6zllCUfSR3twnnS4rfXMuRtWQpeQ=";
-   };
- 
-   vendorHash = "sha256-61i/QqUFuKXbOGBJVDRi5BdUxB/k18RM8dvgQwiHb/k=";
+Fixed

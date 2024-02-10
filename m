@@ -1,53 +1,171 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libretro: improve update_cores.py script
-Date: Sat, 10 Feb 2024 16:06:35 +0000
-Message-ID: <287812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libretro: improve update_cores.py script
+Date: Sat, 10 Feb 2024 16:06:36 +0000
+Message-ID: <287812.patch.e5c0985730dd@nixpkgs.nixlore.dev>
+In-Reply-To: <287812@nixpkgs.nixlore.dev>
+References: <287812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287812/commits/e5c0985730dd7c9484c0d7db11bcd9396745e8b0
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Add support for multiple fetchers (for now `fetchFromGitHub` is still the only supported one)
+- Add support for multiple fetchers (for now `fetchFromGitHub` is still
+  the only supported one)
 - Use `--meta` from `nix-prefetch-github` to extract the date
 - Show errors in `nix-prefetch-github` if they occur
-
-This PR will stay in draft until https://github.com/seppeljordan/nix-prefetch-github/pull/64 is released and `nix-prefetch-github` derivation is updated, so we can avoid needing to call GitHub twice for each core CC @seppeljordan.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emulators/retroarch/cores.nix             | 16 +++--
+ .../emulators/retroarch/update_cores.py       | 68 +++++++------------
+ 2 files changed, 35 insertions(+), 49 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287812
-base-commit: f9d40ef7bc5072c3a4d6fe13b144db70ce831099
+diff --git a/pkgs/applications/emulators/retroarch/cores.nix b/pkgs/applications/emulators/retroarch/cores.nix
+index 5f0585401235..c981f07114ab 100644
+--- a/pkgs/applications/emulators/retroarch/cores.nix
++++ b/pkgs/applications/emulators/retroarch/cores.nix
+@@ -48,13 +48,15 @@ let
+   getCore = repo: (lib.getAttr repo hashesFile);
+ 
+   getCoreSrc = repo:
+-    (lib.pipe repo [
+-      getCore
+-      (x: builtins.removeAttrs x [ "date" ])
+-      fetchFromGitHub
+-    ]);
++    let
++      inherit (getCore repo) src fetcher;
++      fetcherFn = {
++        inherit fetchFromGitHub;
++      }.${fetcher} or (throw "Unknown fetcher: ${fetcher}");
++    in
++    fetcherFn src;
+ 
+-  getCoreDate = repo: (getCore repo).date or "unstable-1970-01-01";
++  getCoreVersion = repo: (getCore repo).version;
+ 
+   mkLibretroCore =
+     # Sometimes core name != repo name, so you may need to set them differently
+@@ -67,7 +69,7 @@ let
+     { core
+     , repo ? core
+     , src ? (getCoreSrc repo)
+-    , version ? (getCoreDate repo)
++    , version ? (getCoreVersion repo)
+     , ...
+     }@args:
+     import ./mkLibretroCore.nix ({
+diff --git a/pkgs/applications/emulators/retroarch/update_cores.py b/pkgs/applications/emulators/retroarch/update_cores.py
+index 981fe5377c5d..1795c0f70edc 100755
+--- a/pkgs/applications/emulators/retroarch/update_cores.py
++++ b/pkgs/applications/emulators/retroarch/update_cores.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env nix-shell
+-#!nix-shell -I nixpkgs=./ -i python3 -p "python3.withPackages (ps: with ps; [ requests ])" -p git -p nix-prefetch-github
++#!nix-shell -I nixpkgs=./ -i python3 -p "python3.withPackages (ps: with ps; [ ])" -p git -p nix-prefetch-github -p nix-prefetch-scripts
+ 
+ import json
+ import os
+@@ -8,8 +8,6 @@ import sys
+ from concurrent.futures import ThreadPoolExecutor
+ from pathlib import Path
+ 
+-import requests
+-
+ SCRIPT_PATH = Path(__file__).absolute().parent
+ HASHES_PATH = SCRIPT_PATH / "hashes.json"
+ GET_REPO_THREADS = int(os.environ.get("GET_REPO_THREADS", 8))
+@@ -19,10 +17,13 @@ GET_REPO_THREADS = int(os.environ.get("GET_REPO_THREADS", 8))
+ # You may set `deep_clone`, `fetch_submodules` or `leave_dot_git` options to
+ # `True` and they're similar to `fetchgit` options. Also if for some reason you
+ # need to pin a specific revision, set `rev` to a commit.
+-# To generate the hash file for your new core, you can run `update_cores.py
+-# <core>`. The script needs to be run from the root of your `nixpkgs` clone.
+-# Do not forget to add your core to `cores.nix` file with the proper overrides
+-# so the core can be build.
++# There is also a `fetcher` option that for now only supports `fetchFromGitHub`
++# (see `get_repo_hash()`), but it may be extended in the future if there is a
++# need to support fetchers from other source hubs.
++# To generate the hash file for your new core, you can run
++# `<nixpkgs>/pkgs/applications/emulators/retroarch/update_cores.py <core>`. Do
++# not forget to add your core to `cores.nix` file with the proper overrides so
++# the core can be build.
+ CORES = {
+     "2048": {"repo": "libretro-2048"},
+     "atari800": {"repo": "libretro-atari800"},
+@@ -128,30 +129,6 @@ def info(*msg):
+     print(*msg, file=sys.stderr)
+ 
+ 
+-def get_rev_date_fetchFromGitHub(repo, owner, rev):
+-    # https://docs.github.com/en/rest/commits/commits?apiVersion=2022-11-28#get-a-commit
+-    url = f"https://api.github.com/repos/{owner}/{repo}/commits/{rev}"
+-    headers = {
+-        "Accept": "application/vnd.github+json",
+-        "X-GitHub-Api-Version": "2022-11-28",
+-    }
+-    if token := os.environ.get("GITHUB_TOKEN"):
+-        headers["Authorization"] = f"Bearer {token}"
+-    r = requests.get(url, headers=headers)
+-
+-    try:
+-        j = r.json()
+-    except requests.exceptions.JSONDecodeError:
+-        return None
+-
+-    date = j.get("commit", {}).get("committer", {}).get("date")
+-    if date:
+-        # Date format returned by API: 2023-01-30T06:29:13Z
+-        return f"unstable-{date[:10]}"
+-    else:
+-        return None
+-
+-
+ def get_repo_hash_fetchFromGitHub(
+     repo,
+     owner="libretro",
+@@ -176,18 +153,24 @@ def get_repo_hash_fetchFromGitHub(
+     if rev:
+         extra_args.append("--rev")
+         extra_args.append(rev)
+-    result = subprocess.run(
+-        ["nix-prefetch-github", owner, repo, *extra_args],
+-        check=True,
+-        capture_output=True,
+-        text=True,
+-    )
++    try:
++        result = subprocess.run(
++            ["nix-prefetch-github", owner, repo, "--meta", *extra_args],
++            check=True,
++            capture_output=True,
++            text=True,
++        )
++    except subprocess.CalledProcessError as ex:
++        info(f"Error while updating {owner}/{repo}:", ex.stderr)
++        raise ex
++
+     j = json.loads(result.stdout)
+-    date = get_rev_date_fetchFromGitHub(repo, owner, j["rev"])
+-    if date:
+-        j["date"] = date
+-    # Remove False values
+-    return {k: v for k, v in j.items() if v}
++    return {
++        "fetcher": "fetchFromGitHub",
++        # Remove False values
++        "src": {k: v for k, v in j["src"].items() if v},
++        "version": f"unstable-{j['meta']['commitDate']}",
++    }
+ 
+ 
+ def get_repo_hash(fetcher="fetchFromGitHub", **kwargs):
+@@ -229,6 +212,7 @@ def main():
+ 
+     cores = {core: repo for core, repo in CORES.items() if core in cores_to_update}
+     repo_hashes = get_repo_hashes(cores)
++    repo_hashes["!comment"] = "Generated with update_cores.py script, do not edit!"
+     info(f"Generating '{HASHES_PATH}'...")
+     with open(HASHES_PATH, "w") as f:
+         f.write(json.dumps(dict(sorted(repo_hashes.items())), indent=4))

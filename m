@@ -1,27 +1,54 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
-Date: Sat, 10 Feb 2024 16:22:09 +0000
-Message-ID: <287796.rc1485188323@nixpkgs.nixlore.dev>
-In-Reply-To: <287796.rc1485187446@nixpkgs.nixlore.dev>
-References: <287796@nixpkgs.nixlore.dev> <287796.rc1485187446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openboardview: fix `gcc-13` build failure
+Date: Sat, 10 Feb 2024 16:24:27 +0000
+Message-ID: <287814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485188323
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287814
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mimikatz/package.nix b/pkgs/by-name/mi/mimikatz/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/gentilkiwi/mimikatz";
-> +    description = "A little tool to play with Windows security";
-> +    mainProgram = "mimikatz";
-> +    license = with lib.licenses; [ cc-by-40 ];
-> +    maintainers = with lib.maintainers; [ d3vil0p3r ];
-> +    platforms = lib.platforms.all;
+Without the change build fails on `master` as
+https://hydra.nixos.org/build/247580552:
 
-I prefer to leave as `all` because it is used for pentesting, so, if I have a pentesting OS Nix-based, I need to have these .exe files to infiltrate inside a Windows target machine. This is done mostly during pentesting or red teaming activities.
+    /build/source/src/openboardview/FileFormats/FZFile.h:69:40: error: 'uint32_t' has not been declared
+       69 |         FZFile(std::vector<char> &buf, uint32_t fzkey[44]);
+          |                                        ^~~~~~~~
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287814
+base-commit: 94f9cd20cfe39c5ae9242ec1c00ac12c8afe1dd3

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudfox: 1.13.2 -> 1.13.3
-Date: Sat, 10 Feb 2024 03:33:03 +0000
-Message-ID: <287643.patch.cc42691bdb2c@nixpkgs.nixlore.dev>
-In-Reply-To: <287643@nixpkgs.nixlore.dev>
-References: <287643@nixpkgs.nixlore.dev>
+Subject: Package request: cockpit-machines
+Date: Sat, 10 Feb 2024 03:34:54 +0000
+Message-ID: <287644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287643/commits/cc42691bdb2c1bf797f85e7bd8d92a14212f5025
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287644
+X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cloudfox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/security/cloudfox/default.nix b/pkgs/tools/security/cloudfox/default.nix
-index 07b6a546dc2f..48d28257d9f4 100644
---- a/pkgs/tools/security/cloudfox/default.nix
-+++ b/pkgs/tools/security/cloudfox/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "cloudfox";
--  version = "1.13.2";
-+  version = "1.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "BishopFox";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-kklFn8HDMwsOjS0KDrWznGazE7RZtk0crxYEE3RuH8s=";
-+    hash = "sha256-Sq3ARcAK1EFbK6Y+pSCg8ayhVmnEmVQWF0eAiVhJNPs=";
-   };
- 
-   vendorHash = "sha256-qPIMmyKTmZEmxlLLftRMnBXvo22WFROYlCAAsAb7jDg=";
+As a follow up to this ticket https://github.com/NixOS/nixpkgs/issues/38161 we need this package to be able to control and create libvirtd VMs.
+
+**Metadata**
+
+* homepage URL: https://cockpit-project.org/
+* source URL: https://github.com/cockpit-project/cockpit-machines
+* license: [LGPL-2.1 license](https://github.com/cockpit-project/cockpit-machines?tab=LGPL-2.1-1-ov-file#)
+* platforms: linux
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287644

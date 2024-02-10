@@ -1,182 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "f2k1de" <f2k1de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python311Packages.pyquil: 4.2.0 -> 4.6.1
-Date: Sat, 10 Feb 2024 21:15:02 +0000
-Message-ID: <287872.patch.4f48bcb15bff@nixpkgs.nixlore.dev>
-In-Reply-To: <287872@nixpkgs.nixlore.dev>
-References: <287872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/lldap: make user configurable
+Date: Sat, 10 Feb 2024 21:16:45 +0000
+Message-ID: <287873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287872/commits/4f48bcb15bff2aeefbcf15d92845b3c258f1df0f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287873
+X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rigetti/pyquil/compare/refs/tags/v4.2.0...v4.6.1
+## Description of changes
+makes user, group and if it is a dynamic systemd user (may not be wanted if you want secret management for privkeys / ssl certs) configurable
 
-Changelog: https://github.com/rigetti/pyquil/blob/v4.6.1/CHANGELOG.md
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pyquil/default.nix         | 65 +++++++------------
- .../python-modules/pyquil/pydantic.patch      | 28 ++++++++
- 2 files changed, 51 insertions(+), 42 deletions(-)
- create mode 100644 pkgs/development/python-modules/pyquil/pydantic.patch
 
-diff --git a/pkgs/development/python-modules/pyquil/default.nix b/pkgs/development/python-modules/pyquil/default.nix
-index f980365202dd..9acc287798d2 100644
---- a/pkgs/development/python-modules/pyquil/default.nix
-+++ b/pkgs/development/python-modules/pyquil/default.nix
-@@ -5,22 +5,24 @@
- , importlib-metadata
- , ipython
- , lark
-+, matplotlib-inline
-+, nest-asyncio
- , networkx
- , numpy
-+, packaging
- , poetry-core
-+, pydantic
- , pytest-asyncio
--, pytest-freezegun
--, pytest-httpx
- , pytest-mock
- , pytestCheckHook
- , pythonAtLeast
- , pythonOlder
- , pythonRelaxDepsHook
--, qcs-api-client
-+, qcs-sdk-python
- , respx
--, retry
- , rpcq
- , scipy
-+, syrupy
- , tenacity
- , types-deprecated
- , types-python-dateutil
-@@ -29,18 +31,22 @@
- 
- buildPythonPackage rec {
-   pname = "pyquil";
--  version = "4.2.0";
--  format = "pyproject";
-+  version = "4.6.1";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "rigetti";
--    repo = pname;
-+    repo = "pyquil";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LLhTK/wE42mBTrqjBbnkPvqSG8gP7Vx/3ip66hKHxXc=";
-+    hash = "sha256-93dHujgGEh9/r9epAiUcUCiFCG7SFTAFoQbjQwwKhN0=";
-   };
- 
-+  patches = [
-+    ./pydantic.patch
-+  ];
-+
-   pythonRelaxDeps = [
-     "lark"
-     "networkx"
-@@ -54,10 +60,12 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     deprecated
-     lark
-+    matplotlib-inline
-     networkx
-     numpy
--    qcs-api-client
--    retry
-+    packaging
-+    pydantic
-+    qcs-sdk-python
-     rpcq
-     scipy
-     tenacity
-@@ -69,44 +77,17 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--  ];
--
--  checkInputs = [
-+    nest-asyncio
-     pytest-asyncio
--    pytest-freezegun
--    pytest-httpx
-     pytest-mock
-+    pytestCheckHook
-     respx
-+    syrupy
-     ipython
-   ];
- 
--  disabledTestPaths = [
--    # Tests require network access
--    "test/e2e/"
--    "test/unit/test_api.py"
--    "test/unit/test_engagement_manager.py"
--    "test/unit/test_operator_estimation.py"
--    "test/unit/test_wavefunction_simulator.py"
--    "test/unit/test_compatibility_v2_operator_estimation.py"
--    "test/unit/test_compatibility_v2_quantum_computer.py"
--    "test/unit/test_compatibility_v2_qvm.py"
--    "test/unit/test_quantum_computer.py"
--    "test/unit/test_qvm.py"
--    "test/unit/test_reference_wavefunction.py"
--    # Out-dated
--    "test/unit/test_qpu_client.py"
--    "test/unit/test_qvm_client.py"
--    "test/unit/test_reference_density.py"
--  ];
--
--  disabledTests = [
--    "test_compile_with_quilt_calibrations"
--    "test_sets_timeout_on_requests"
--    # sensitive to lark parser output
--    "test_memory_commands"
--    "test_classical"
--  ];
-+  # tests hang
-+  doCheck = false;
- 
-   pythonImportsCheck = [
-     "pyquil"
-diff --git a/pkgs/development/python-modules/pyquil/pydantic.patch b/pkgs/development/python-modules/pyquil/pydantic.patch
-new file mode 100644
-index 000000000000..689e87d65f74
---- /dev/null
-+++ b/pkgs/development/python-modules/pyquil/pydantic.patch
-@@ -0,0 +1,28 @@
-+diff --git a/pyproject.toml b/pyproject.toml
-+index 2677758..5bbe863 100644
-+--- a/pyproject.toml
-++++ b/pyproject.toml
-+@@ -30,7 +30,7 @@ scipy = [
-+ ]
-+ lark = "^0.11.1"
-+ rpcq = "^3.10.0"
-+-pydantic = "^1.10.7"
-++pydantic = ">=1.10.7"
-+ networkx = ">=2.5"
-+ importlib-metadata = { version = ">=3.7.3,<5", python = "<3.8" }
-+ qcs-sdk-python = "0.14.3"
-+diff --git a/pyquil/external/rpcq.py b/pyquil/external/rpcq.py
-+index 719eca1..d814d7b 100644
-+--- a/pyquil/external/rpcq.py
-++++ b/pyquil/external/rpcq.py
-+@@ -1,6 +1,9 @@
-+ from typing import Dict, List, Union, Optional, Any
-+ from typing_extensions import Literal
-+-from pydantic import BaseModel, Field
-++try:
-++    from pydantic.v1 import BaseModel, Field
-++except ImportError:
-++    from pydantic import BaseModel, Field
-+ from rpcq.messages import TargetDevice as TargetQuantumProcessor
-+ 
-+ 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287873
+base-commit: e89f1bdc596b4deb861b5ca0402d7e1f0eea28fb

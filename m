@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dovecot_fts_xapian: 1.5.9 -> 1.6.0
-Date: Sat, 10 Feb 2024 15:38:13 +0000
-Message-ID: <287466.merged.1707579493@nixpkgs.nixlore.dev>
-In-Reply-To: <287466@nixpkgs.nixlore.dev>
-References: <287466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trunk: 0.18.7 -> 0.18.8
+Date: Sat, 10 Feb 2024 15:38:42 +0000
+Message-ID: <287457.merged.1707579522@nixpkgs.nixlore.dev>
+In-Reply-To: <287457@nixpkgs.nixlore.dev>
+References: <287457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287457
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca8ef909502b94c8d67b0833ecfbeb1fd4389db4.
+Merged into master as a18b9054c3a397757e5e10a40737799699a97b21.

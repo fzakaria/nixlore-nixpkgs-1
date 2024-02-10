@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: unstable-2023-07-08 -> 1.5.0
-Date: Sat, 10 Feb 2024 15:45:25 +0000
-Message-ID: <287501.c1937047551@nixpkgs.nixlore.dev>
-In-Reply-To: <287501@nixpkgs.nixlore.dev>
-References: <287501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metal-cli: 0.21.0 -> 0.22.0
+Date: Sat, 10 Feb 2024 15:47:16 +0000
+Message-ID: <287472.merged.1707580036@nixpkgs.nixlore.dev>
+In-Reply-To: <287472@nixpkgs.nixlore.dev>
+References: <287472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287501#issuecomment-1937047551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287472
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/pull/283783
+Merged into master as 249d59b404c714fdb6a9b25d0f65450b0796ce6d.

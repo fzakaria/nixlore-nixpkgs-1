@@ -1,27 +1,44 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ysfx: init at 0-unstable-2022-07-31
-Date: Sat, 10 Feb 2024 19:31:10 +0000
-Message-ID: <287446.rc1485222468@nixpkgs.nixlore.dev>
-In-Reply-To: <287446.patch.8a516b832451@nixpkgs.nixlore.dev>
-References: <287446@nixpkgs.nixlore.dev> <287446.patch.8a516b832451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages: don't use pydantic_1
+Date: Sat, 10 Feb 2024 19:32:00 +0000
+Message-ID: <287534.c1937102720@nixpkgs.nixlore.dev>
+In-Reply-To: <287534@nixpkgs.nixlore.dev>
+References: <287534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287446#discussion_r1485222468
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287534#issuecomment-1937102720
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ys/ysfx/package.nix b/pkgs/by-name/ys/ysfx/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    rev = "e4a7765e598e9e54dc0f520b7e4416359bee80cc";
-> +    hash = "sha256-rWabyCP47vd+EfibBWy6iQY/nFN/OXPNhkuOTSboJaU=";
-> +  };
-> +
-> +  prePatch = ''
-> +    rmdir thirdparty/dr_libs
-> +    ln -s ${dr_libs} thirdparty/dr_libs
-> +  '';
+Result of `nixpkgs-review pr 287534` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I see it's provided in `ysfx` repo as submodule, it's safe to use newer libs than main program here? Why not `fetchSubmodules = true` on `ysfx` repo?
+  12 packages failed to build:
+
+- python311Packages.cirq
+- python311Packages.cirq-rigetti
+- python311Packages.cirq-rigetti.dist
+- python311Packages.cirq.dist
+- python311Packages.pycfmodel
+- python311Packages.pycfmodel.dist
+- python311Packages.pyquil
+- python311Packages.pyquil.dist
+- python311Packages.stravalib
+- python311Packages.stravalib.dist
+- python312Packages.pycfmodel
+- python312Packages.pycfmodel.dist
+
+  11 packages built:
+
+- cfripper
+- cfripper.dist
+- home-assistant-component-tests.openexchangerates
+- python311Packages.aioopenexchangerates
+- python311Packages.aioopenexchangerates.dist
+- python311Packages.qcs-api-client
+- python311Packages.qcs-api-client.dist
+- python312Packages.aioopenexchangerates
+- python312Packages.aioopenexchangerates.dist
+- python312Packages.qcs-api-client
+- python312Packages.qcs-api-client.dist

@@ -1,37 +1,56 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] maintainers/scripts/haskell: ignore self-dependencies
-Date: Sat, 10 Feb 2024 17:14:58 +0000
-Message-ID: <287823.patch.afb843b80f9b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] maintainers/scripts/haskell: optimise `calculateReverseDependencies`
+Date: Sat, 10 Feb 2024 17:14:59 +0000
+Message-ID: <287823.patch.18456d10ef0a@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/afb843b80f9be2b27374bb131283e68bff532136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/18456d10ef0a568229cd5c6d6ae78ec09693c3e4
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These create trivial loops in the dependency graph, which make the
-transitive closure computation loop.
+Use an IntMap rather than a list for the fixpoint computation.
 ---
- maintainers/scripts/haskell/dependencies.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ maintainers/scripts/haskell/hydra-report.hs | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/maintainers/scripts/haskell/dependencies.nix b/maintainers/scripts/haskell/dependencies.nix
-index fd8338c0029a..5965b1ba1828 100644
---- a/maintainers/scripts/haskell/dependencies.nix
-+++ b/maintainers/scripts/haskell/dependencies.nix
-@@ -2,8 +2,10 @@
- let
-   pkgs = import ../../.. {};
-   inherit (pkgs) lib;
--  getDeps = _: pkg: {
--    deps = builtins.filter (x: x != null) (map (x: x.pname or null) (pkg.propagatedBuildInputs or []));
-+  getDeps = _: pkg: let
-+    pname = pkg.pname or null;
-+  in {
-+    deps = builtins.filter (x: x != null && x != pname) (map (x: x.pname or null) (pkg.propagatedBuildInputs or []));
-     broken = (pkg.meta.hydraPlatforms or [null]) == [];
-   };
- in
+diff --git a/maintainers/scripts/haskell/hydra-report.hs b/maintainers/scripts/haskell/hydra-report.hs
+index 8b4f798cc543..e911830e8b3e 100755
+--- a/maintainers/scripts/haskell/hydra-report.hs
++++ b/maintainers/scripts/haskell/hydra-report.hs
+@@ -83,7 +83,7 @@ import Prelude hiding (id)
+ import Data.List (sortOn)
+ import Control.Concurrent.Async (concurrently)
+ import Control.Exception (evaluate)
+-import qualified Data.IntMap.Strict as IntMap
++import qualified Data.IntMap.Lazy as IntMap
+ import qualified Data.IntSet as IntSet
+ import Data.Bifunctor (second)
+ import Data.Data (Proxy)
+@@ -299,7 +299,7 @@ calculateReverseDependencies depMap =
+    Map.fromDistinctAscList $ zip keys (zip (rdepMap False) (rdepMap True))
+  where
+     -- This code tries to efficiently invert the dependency map and calculate
+-    -- it’s transitive closure by internally identifying every pkg with it’s index
++    -- its transitive closure by internally identifying every pkg with its index
+     -- in the package list and then using memoization.
+     keys :: [PkgName]
+     keys = Map.keys depMap
+@@ -317,11 +317,11 @@ calculateReverseDependencies depMap =
+     intDeps :: [(Int, (Bool, [Int]))]
+     intDeps = zip [0..] (fmap depInfoToIdx depInfos)
+ 
+-    rdepMap onlyUnbroken = IntSet.size <$> resultList
++    rdepMap onlyUnbroken = IntSet.size <$> IntMap.elems resultList
+      where
+-       resultList = go <$> [0..]
++       resultList = IntMap.fromDistinctAscList [(i, go i) | i <- [0..length keys - 1]]
+        oneStepMap = IntMap.fromListWith IntSet.union $ (\(key,(_,deps)) -> (,IntSet.singleton key) <$> deps) <=< filter (\(_, (broken,_)) -> not (broken && onlyUnbroken)) $ intDeps
+-       go pkg = IntSet.unions (oneStep:((resultList !!) <$> IntSet.toList oneStep))
++       go pkg = IntSet.unions (oneStep:((resultList IntMap.!) <$> IntSet.toList oneStep))
+         where oneStep = IntMap.findWithDefault mempty pkg oneStepMap
+ 
+ -- | Generate a mapping of Hydra job names to maintainer GitHub handles. Calls

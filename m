@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gmpc: add missing desktop file
-Date: Sat, 10 Feb 2024 00:08:35 +0000
-Message-ID: <287596.r1873346492@nixpkgs.nixlore.dev>
-In-Reply-To: <287596@nixpkgs.nixlore.dev>
-References: <287596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fishPlugins.plugin-git: 0.1 -> 0.2
+Date: Sat, 10 Feb 2024 00:14:35 +0000
+Message-ID: <287591.r1873349801@nixpkgs.nixlore.dev>
+In-Reply-To: <287591@nixpkgs.nixlore.dev>
+References: <287591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287596#pullrequestreview-1873346492
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287591#pullrequestreview-1873349801
+X-GitHub-Login: UnsolvedCypher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Reviewed-by: UnsolvedCypher <UnsolvedCypher@users.noreply.github.com>

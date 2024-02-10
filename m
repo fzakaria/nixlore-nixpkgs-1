@@ -1,19 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xdg-desktop-portal: Use custom variable for finding portals
-Date: Wed, 07 Feb 2024 16:40:41 +0000
-Message-ID: <268197.r1868296099@nixpkgs.nixlore.dev>
-In-Reply-To: <268197@nixpkgs.nixlore.dev>
-References: <268197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.gremlinpython: 3.6.4 -> 3.7.1
+Date: Sat, 10 Feb 2024 15:24:48 +0000
+Message-ID: <268309.rc1485168075@nixpkgs.nixlore.dev>
+In-Reply-To: <268309.patch.e374cddcbecc@nixpkgs.nixlore.dev>
+References: <268309@nixpkgs.nixlore.dev> <268309.patch.e374cddcbecc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268197#pullrequestreview-1868296099
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268309#discussion_r1485168075
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/gremlinpython/default.nix b/pkgs/development/python-modules/gremlinpython/default.nix
+> @@ -33,13 +35,14 @@ buildPythonPackage rec {
+>      sed -i '/pytest-runner/d' setup.py
+> 
+>      substituteInPlace setup.py \
+> -      --replace 'importlib-metadata<5.0.0' 'importlib-metadata' \
+> -      --replace "os.getenv('VERSION', '?').replace('-SNAPSHOT', '.dev-%d' % timestamp)" '"${version}"'
+> +      --replace-fail 'importlib-metadata<5.0.0' 'importlib-metadata' \
 
-LGTM
-
-Reviewed-by: K900 <K900@users.noreply.github.com>
+This could benefit from the `pythonRelaxDepsHook`.

@@ -1,51 +1,82 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <max@ine.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python311Packages.tpm2-pytss:_2.1.0_=E2=86=92_2.2.0?=
-Date: Sat, 10 Feb 2024 10:01:12 +0000
-Message-ID: <287717@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_python311Packages.tpm2-pytss:_2.1.0_=E2=86=92_2.2.0?=
+Date: Sat, 10 Feb 2024 10:01:13 +0000
+Message-ID: <287717.patch.bc1852969ac2@nixpkgs.nixlore.dev>
+In-Reply-To: <287717@nixpkgs.nixlore.dev>
+References: <287717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287717
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287717/commits/bc1852969ac2102bf39d5074f7918ebf392c5ef1
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This doesn't build since 457e32ecef99f0ca220dd4dede97f8180e0a3ab9. There's a need to pull in an additional fix until presumably 2.2.1 is out.
-
-Switched to fetching from GitHub as this version will skip pypi due to some CI problems: https://github.com/tpm2-software/tpm2-pytss/issues/563
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+2.2.0 isn't published to pypi
 ---
+ .../python-modules/tpm2-pytss/default.nix     | 37 ++++++-------------
+ 1 file changed, 12 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287717
-base-commit: d6531984bd8d6f08f382bb2a6a11fcf2b466aa74
+diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+index 4b0f9adba51b..5f0fb9c170b8 100644
+--- a/pkgs/development/python-modules/tpm2-pytss/default.nix
++++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , fetchpatch
+ , pythonOlder
+ , asn1crypto
+@@ -20,39 +20,26 @@
+ 
+ buildPythonPackage rec {
+   pname = "tpm2-pytss";
+-  version = "2.1.0";
++  version = "2.2.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-W1tLFFb9wa7vPSw5cL6qB4yPfyZIyXppvPYMWi+VyJc=";
++  src = fetchFromGitHub {
++    owner = "tpm2-software";
++    repo = pname;
++    rev = version;
++    hash = "sha256-lX7FZNjvacSLowdL/5lu+wg/WIsCiofwBtsy2Lel75Y=";
+   };
+ 
+   patches = [
+-    # This patches the call to the C preprocessor not to include types
+-    # pycparser does not handle.
+-    # `hardeningDisable = [ "fortify" ]` would have the same effect but
+-    # would also disable hardening from generated FFI objects.
++    # Fix building with cryptography>=42.0.1
++    # Can be removed when 2.2.1 is out
+     #
+-    # backport of https://github.com/tpm2-software/tpm2-pytss/pull/523
++    # partial backport of https://github.com/tpm2-software/tpm2-pytss/pull/562
+     (fetchpatch {
+-      url = "https://github.com/baloo/tpm2-pytss/commit/099c069f28cfcd0a3019adebfeafa976f9395221.patch";
+-      sha256 = "sha256-wU2WfLYFDmkhGzYornZ386tB3zb3GYfGOTc+/QOFb1o=";
+-    })
+-
+-    # Lookup tcti via getinfo not system's ld_library_path
+-    # https://github.com/tpm2-software/tpm2-pytss/pull/525
+-    (fetchpatch {
+-      url = "https://github.com/tpm2-software/tpm2-pytss/commit/97289a08ddf44f7bdccdd122d6055c69e12dc584.patch";
+-      sha256 = "sha256-VFq3Hv4I8U8ifP/aSjyu0BiW/4jfPlRDKqRcqUGw6UQ=";
+-    })
+-
+-    (fetchpatch {
+-      name = "test-new-cryptography.patch";
+-      url = "https://github.com/tpm2-software/tpm2-pytss/commit/e4006e6066c015d9ed55befa9b98247fbdcafd7d.diff";
+-      sha256 = "sha256-Wxe9u7Cvv2vKMGTcK3X8W1Mq/nCt70zrzWUKA+83Sas=";
++      url = "https://github.com/tpm2-software/tpm2-pytss/commit/0fbb9d099370c0a7031dd13990986538f586836a.patch";
++      hash = "sha256-xnQIr4/iJra0+rn5estVqSvG8pXcuwWykmmayBpCzgw=";
+     })
+ 
+     # Fix hardcoded `fapi-config.json` configuration path

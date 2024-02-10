@@ -1,17 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinecone: init at 0.11.0-unstable-2023-08-10
-Date: Sat, 10 Feb 2024 20:14:52 +0000
-Message-ID: <287589.r1874174313@nixpkgs.nixlore.dev>
-In-Reply-To: <287589@nixpkgs.nixlore.dev>
-References: <287589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] glibc: 2.38-44 -> 2.39-5
+Date: Sat, 10 Feb 2024 20:40:05 +0000
+Message-ID: <287594.c1937115654@nixpkgs.nixlore.dev>
+In-Reply-To: <287594@nixpkgs.nixlore.dev>
+References: <287594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287589#pullrequestreview-1874174313
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287594#issuecomment-1937115654
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+- For the jobset and doing comparisons, isn't it better to base the branch on some commit that's known to be relatively good?  I see some commits there that are only present on `staging` so far.
+- I assume you'll prefer `x86_64-linux` for the jobset, right?  (Starting fixes with just one platform seems the best approach.)

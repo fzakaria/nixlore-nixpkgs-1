@@ -2,14 +2,14 @@ From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] minesweep-rs: disable r-ryantm auto update
 Date: Sat, 10 Feb 2024 14:01:37 +0000
-Message-ID: <287201.c1937014895@nixpkgs.nixlore.dev>
+Message-ID: <287201.closed.1707573697@nixpkgs.nixlore.dev>
 In-Reply-To: <287201@nixpkgs.nixlore.dev>
 References: <287201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287201#issuecomment-1937014895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287201
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your assistance!
+Closed without merging.

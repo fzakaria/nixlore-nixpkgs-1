@@ -1,43 +1,44 @@
-From: "Dennis Gosnell" <cdep.illabout@gmail.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] haskellPackages.tcod-haskell: mark as only supported on linux
-Date: Sat, 10 Feb 2024 17:15:19 +0000
-Message-ID: <287823.patch.fa2376a0b903@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] bv-little builds
+Date: Sat, 10 Feb 2024 17:15:20 +0000
+Message-ID: <287823.patch.bc98a9a450ad@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/fa2376a0b903227770320f0edf1313e3fc4e878f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/bc98a9a450ad9aa1499b3a0cac5fb580fd5f6fd6
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
- 2 files changed, 2 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 2754c3a3119e..452bf58f3736 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -770,6 +770,7 @@ supported-platforms:
-   swisstable:                                   [ platforms.x86_64 ] # Needs AVX2
-   systemd-api:                                  [ platforms.linux ]
-   tasty-papi:                                   [ platforms.linux ] # limited by pkgs.papi
-+  tcod-haskell:                                 [ platforms.linux ] # limited by pkgs.libtcod
-   udev:                                         [ platforms.linux ]
-   vty-windows:                                  [ platforms.windows ] # depends on Win32
-   Win32-console:                                [ platforms.windows ]
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index c0d8dbe177e2..d9c9b7f303d1 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -543,7 +543,6 @@ broken-packages:
+   - Buster # failure in job https://hydra.nixos.org/build/233214182 at 2023-09-02
+   - butter # failure in job https://hydra.nixos.org/build/233212117 at 2023-09-02
+   - buttplug-hs-core # failure in job https://hydra.nixos.org/build/233223928 at 2023-09-02
+-  - bv-little # failure in job https://hydra.nixos.org/build/233253839 at 2023-09-02
+   - bv-sized-lens # failure in job https://hydra.nixos.org/build/233237486 at 2023-09-02
+   - byline # failure in job https://hydra.nixos.org/build/233231017 at 2023-09-02
+   - bytearray-parsing # failure in job https://hydra.nixos.org/build/233244355 at 2023-09-02
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index dceba355c09d..35bcee4b5881 100644
+index 35bcee4b5881..5df9c42ef9e5 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -293932,6 +293932,7 @@ self: {
-        libraryPkgconfigDepends = [ libtcod ];
-        description = "Bindings to libtcod roguelike engine";
+@@ -55159,8 +55159,6 @@ self: {
+        doHaddock = false;
+        description = "Efficient little-endian bit vector library";
         license = lib.licenses.bsd3;
-+       platforms = lib.platforms.linux;
-      }) {inherit (pkgs) libtcod;};
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
-   "tconfig" = callPackage
+   "bv-sized" = callPackage

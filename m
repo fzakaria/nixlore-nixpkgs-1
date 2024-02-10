@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.27.8 -> 3.28.2
-Date: Sat, 10 Feb 2024 17:11:56 +0000
-Message-ID: <285472.r1873788183@nixpkgs.nixlore.dev>
-In-Reply-To: <285472@nixpkgs.nixlore.dev>
-References: <285472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmodsecurity: 3.0.11 -> 3.0.12
+Date: Sat, 10 Feb 2024 21:09:09 +0000
+Message-ID: <285170.c1937150546@nixpkgs.nixlore.dev>
+In-Reply-To: <285170@nixpkgs.nixlore.dev>
+References: <285170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285472#pullrequestreview-1873788183
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285170#issuecomment-1937150546
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixes CVE-2024-1019.
 
-Reviewed-by: raboof <raboof@users.noreply.github.com>
+https://github.com/owasp-modsecurity/ModSecurity/releases/tag/v3.0.12

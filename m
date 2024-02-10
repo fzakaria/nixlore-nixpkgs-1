@@ -1,13 +1,13 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] afterglow-cursors-recolored: init at 0-unstable-2023-10-04
-Date: Sat, 10 Feb 2024 15:23:16 +0000
-Message-ID: <284617.rc1485167547@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 15:40:39 +0000
+Message-ID: <284617.rc1485174076@nixpkgs.nixlore.dev>
 In-Reply-To: <284617.rc1470090080@nixpkgs.nixlore.dev>
 References: <284617@nixpkgs.nixlore.dev> <284617.rc1470090080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284617#discussion_r1485167547
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284617#discussion_r1485174076
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  };
 > +}
 
-> Even with the `mkdir` removed?
-
-Without `mkdir` it produces error.
+I think it should be fine if you run `mkdir -p "$out/share/icons"` before creating the symlinks.

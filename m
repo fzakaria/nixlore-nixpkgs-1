@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fuzzdb: init at 0-unstable-2020-02-26
-Date: Sat, 10 Feb 2024 00:04:15 +0000
-Message-ID: <283290.rc1484902263@nixpkgs.nixlore.dev>
-In-Reply-To: <283290.patch.06872dc0879d@nixpkgs.nixlore.dev>
-References: <283290@nixpkgs.nixlore.dev> <283290.patch.06872dc0879d@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 12:40:28 +0000
+Message-ID: <283290.rc1485093934@nixpkgs.nixlore.dev>
+In-Reply-To: <283290.rc1484902263@nixpkgs.nixlore.dev>
+References: <283290@nixpkgs.nixlore.dev> <283290.rc1484902263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#discussion_r1484902263
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283290#discussion_r1485093934
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/share/wordlists/fuzzdb
 > +    cp -a * $out/share/wordlists/fuzzdb
 
-Let's maybe keep `docs` and `web-backdoors` in another directory. It's still a bit grainy with some docs laying around here and there, but it's at least an attempt at separating the wordlists from the rest.
+@h7x4 not sure about moving web backdoors, as this is supposed to be more of a mix of both.
+Preferred would be to either have both wordlists and payloads from fuzzdb in the same directory, or to seperate them logically via `payloads` and `wordlists`.
 
-```suggestion
-    mkdir -p $out/share/{fuzzdb,wordlists/fuzzdb}
-    mv docs web-backdoors $out/share/fuzzdb
-    mv */ $out/share/wordlists/fuzzdb
-```
+For the docs, makes sense.
+
+I'm hesitant about the structure, I'd say, we should keep them in `/share/` for now, the wordlist is pretty big and I think that dispatching different folders to either `wordlists` or `payloads` would take a significant amount of time and may not be useful if this isn't spread across other wordlists/payloads in nixpkgs. 
+
+Let me know what you think about this - thanks.

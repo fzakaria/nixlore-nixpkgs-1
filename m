@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripes: 2.2.6 -> 2.2.6-unstable-2024-01-02
-Date: Sat, 10 Feb 2024 22:52:57 +0000
-Message-ID: <287889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ripes: 2.2.6 -> 2.2.6-unstable-2024-01-02
+Date: Sat, 10 Feb 2024 22:52:58 +0000
+Message-ID: <287889.patch.c218341c52e5@nixpkgs.nixlore.dev>
+In-Reply-To: <287889@nixpkgs.nixlore.dev>
+References: <287889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287889/commits/c218341c52e5847dde6abfeafb54219509364d55
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,40 +20,76 @@ https://hydra.nixos.org/build/247694706:
        31 |     void writeTime(uint64_t time);
           |                    ^~~~~~~~
 
-As the fix was done in one of the external modules it seemed easier to pull unstable `master` version. Switched to `qt6` and checked if it starts.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As the fix was done in one of the external modules it seemed easier to
+pull unstable `master` version. Switched to `qt6` and checked if it
+starts.
 ---
+ pkgs/applications/emulators/ripes/default.nix | 16 ++++++++++------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287889
-base-commit: abeda07c6363b6fa86c7733a0bae104431f014f8
+diff --git a/pkgs/applications/emulators/ripes/default.nix b/pkgs/applications/emulators/ripes/default.nix
+index b3e58658b44f..e1438b1d0a80 100644
+--- a/pkgs/applications/emulators/ripes/default.nix
++++ b/pkgs/applications/emulators/ripes/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, mkDerivation
++, stdenv
+ , fetchFromGitHub
+ , pkg-config
+ , qtbase
+@@ -8,19 +8,20 @@
+ , wrapQtAppsHook
+ , cmake
+ , python3
+-, stdenv
++, unstableGitUpdater
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "ripes";
+-  version = "2.2.6";
++  # Pulling unstable version as latest stable does not build against gcc-13.
++  version = "2.2.6-unstable-2024-01-02";
+ 
+   src = fetchFromGitHub {
+     owner = "mortbopet";
+     repo = "Ripes";
+-    rev = "v${version}";
++    rev = "0faf41b669a93a1944707cd7d111a5e9241425fe";
+     fetchSubmodules = true;
+-    sha256 = "sha256-fRkab0G2zjK1VYzH21yhL7Cr0rS4I8ir8gwH9ALy60A=";
++    hash = "sha256-3+jibS1mGYBy9jmucytc7GvB1ZKRfh7aXtDty77hA3k=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -49,11 +50,14 @@ mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     description = "A graphical processor simulator and assembly editor for the RISC-V ISA";
+     homepage = "https://github.com/mortbopet/Ripes";
+     license = licenses.mit;
+     platforms = platforms.unix;
++    mainProgram = "Ripes";
+     maintainers = with maintainers; [ rewine ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 869b115d5a1f..907b3c6cfc30 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2802,7 +2802,7 @@ with pkgs;
+ 
+   retrofe = callPackage ../applications/emulators/retrofe { };
+ 
+-  ripes = libsForQt5.callPackage ../applications/emulators/ripes { };
++  ripes = qt6Packages.callPackage ../applications/emulators/ripes { };
+ 
+   rpcemu = callPackage ../applications/emulators/rpcemu { };
+ 

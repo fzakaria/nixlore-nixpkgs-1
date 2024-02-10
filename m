@@ -1,17 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-flamegraph: 0.6.4 -> 0.6.5
-Date: Sat, 10 Feb 2024 07:04:45 +0000
-Message-ID: <287575.r1873489024@nixpkgs.nixlore.dev>
-In-Reply-To: <287575@nixpkgs.nixlore.dev>
-References: <287575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-ui: 0.25.6 -> 0.25.7
+Date: Sat, 10 Feb 2024 07:42:36 +0000
+Message-ID: <287560.r1873492576@nixpkgs.nixlore.dev>
+In-Reply-To: <287560@nixpkgs.nixlore.dev>
+References: <287560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287575#pullrequestreview-1873489024
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287560#pullrequestreview-1873492576
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

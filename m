@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optimism: 1.5.0 -> 1.5.1
-Date: Sat, 10 Feb 2024 12:16:18 +0000
-Message-ID: <287754.patch.3119dc361851@nixpkgs.nixlore.dev>
-In-Reply-To: <287754@nixpkgs.nixlore.dev>
-References: <287754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: add support for upholds and upheldBy
+Date: Sat, 10 Feb 2024 12:17:57 +0000
+Message-ID: <287743.c1936993172@nixpkgs.nixlore.dev>
+In-Reply-To: <287743@nixpkgs.nixlore.dev>
+References: <287743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287754/commits/3119dc361851517f7ffbf55be8f01a65277feee9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287743#issuecomment-1936993172
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/optimism/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Could you add an entry to the 24.05 release notes? I think it's worthy of mentioning.
 
-diff --git a/pkgs/applications/blockchains/optimism/default.nix b/pkgs/applications/blockchains/optimism/default.nix
-index 1c794cfb1e1a..40f5c0ceb2e7 100644
---- a/pkgs/applications/blockchains/optimism/default.nix
-+++ b/pkgs/applications/blockchains/optimism/default.nix
-@@ -6,19 +6,19 @@
- 
- buildGoModule rec {
-   pname = "optimism";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "ethereum-optimism";
-     repo = "optimism";
-     rev = "op-node/v${version}";
--    hash = "sha256-fg63J1qgsQOTCLHgEWSI6ZxNf9XIPq+aYCumJ/FEx/s=";
-+    hash = "sha256-oVrm1mK2yw5IF7WZCwDQ1U/JdYvUPKJY/kzRSp6Pzwo=";
-     fetchSubmodules = true;
-   };
- 
-   subPackages = [ "op-node/cmd" "op-proposer/cmd" "op-batcher/cmd" ];
- 
--  vendorHash = "sha256-9mLS44wzPslPfa+QwBg05+QSL6F0c8fcev1VOI9VPE4=";
-+  vendorHash = "sha256-QDpCGfykTUIgPQxHH8qIfmOsQrcQfZ3/vwjsuvUo1Fo=";
- 
-   buildInputs = [
-     libpcap
+I don't know if we need a test for this. The code is basically the same as for `wants` and `requires` and looks very obviously correct to me.

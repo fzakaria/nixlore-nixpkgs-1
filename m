@@ -1,19 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Sat, 10 Feb 2024 12:35:17 +0000
-Message-ID: <284874.c1936996702@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] afterglow-cursors-recolored: init at 0-unstable-2023-10-04
+Date: Sat, 10 Feb 2024 14:28:55 +0000
+Message-ID: <284617.rc1485134568@nixpkgs.nixlore.dev>
+In-Reply-To: <284617.rc1470090080@nixpkgs.nixlore.dev>
+References: <284617@nixpkgs.nixlore.dev> <284617.rc1470090080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1936996702
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284617#discussion_r1485134568
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @adamcstephens Can I merge this?
+> diff --git a/pkgs/by-name/af/afterglow-cursors-recolored/package.nix b/pkgs/by-name/af/afterglow-cursors-recolored/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Recolors of the original Afterglow Cursors";
+> +    homepage = "https://github.com/TeddyBearKilla/Afterglow-Cursors-Recolored";
+> +    maintainers = with maintainers; [ d3vil0p3r ];
+> +    platforms = platforms.all;
+> +    license = licenses.gpl3Plus;
+> +  };
+> +}
 
-You have no approvals on this PR yet and no confirmation from the others in this thread that their concerns have been fully resolved. So, no I’d prefer if you did not merge this change yet. As a maintainer of this package I’d also like to have my own opportunity to fully review and test the changes before approving a merge. 
-
-I’d ask that you please be patient. I understand the desire to get things done, but this will need some more time.
+Okay, how about this - we symlink the directories from `$src` instead?

@@ -1,79 +1,79 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] formats.envvars: init
-Date: Sat, 10 Feb 2024 02:10:29 +0000
-Message-ID: <287633.patch.2424bb7de8ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] formats.envvars: add tests
+Date: Sat, 10 Feb 2024 02:10:30 +0000
+Message-ID: <287633.patch.bca4b42d0828@nixpkgs.nixlore.dev>
 In-Reply-To: <287633@nixpkgs.nixlore.dev>
 References: <287633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287633/commits/2424bb7de8ef70c9b98f0967d9f12560d4e0a741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287633/commits/bca4b42d082836b19970398092d540e40e3ccc9e
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/pkgs-lib/formats.nix | 52 +++++++++++++++++++++++++++++++++++++++
+ pkgs/pkgs-lib/tests/formats.nix | 52 +++++++++++++++++++++++++++++++++
  1 file changed, 52 insertions(+)
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 950547c4f001..a8e2fb6b57d3 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -473,4 +473,56 @@ rec {
-     '') {};
+diff --git a/pkgs/pkgs-lib/tests/formats.nix b/pkgs/pkgs-lib/tests/formats.nix
+index b7e100dd73bc..cfd210bd1138 100644
+--- a/pkgs/pkgs-lib/tests/formats.nix
++++ b/pkgs/pkgs-lib/tests/formats.nix
+@@ -250,4 +250,56 @@ in runBuildTests {
+       \u0627\u0644\u062c\u0628\u0631 = \u0623\u0643\u062b\u0631 \u0645\u0646 \u0645\u062c\u0631\u062f \u0623\u0631\u0642\u0627\u0645
+     '';
    };
- 
-+  envvars = {
-+    export ? false
-+  , listToStringSep ? ","
-+  , listToStringFn ? lib.concatStringsSep listToStringSep
-+  , boolToStringFn ? lib.boolToString
-+  }: {
-+    type = with lib.types; let
-+      unescapedType = addCheck (attrsOf str) (attrs: (lib.attrNames attrs) == [ "_type" "value" ] && attrs._type == "unescaped");
-+      valueType = nullOr (oneOf [
-+        bool
-+        float
-+        int
-+        path
-+        str
-+        unescapedType
-+      ]);
-+      valueType' = (either valueType (listOf valueType)) // {
-+        description = "Environment variable";
-+      };
-+    in attrsOf valueType';
 +
-+    lib = {
-+      mkUnescaped = value: {
-+        _type = "unescaped";
-+        inherit value;
-+      };
++  testEnvvars = {
++    drv = evalFormat formats.envvars {} {
++      A = 1;
++      B = "two";
++      C = 3.14;
++      D = [ "a" "b" "c" ];
++      E = null;
++      F = true;
++      G = false;
++      H = (formats.envvars {}).lib.mkUnescaped "$(\"ls\")";
++      I = [ "a" 2 ((formats.envvars {}).lib.mkUnescaped "$(\"ls\")") ];
 +    };
++    expected = ''
++      A='1'
++      B='two'
++      C='3.140000'
++      D='a,b,c'
++      F='true'
++      G='false'
++      H="$("ls")"
++      I="a,2,$("ls")"
++    '';
++  };
 +
-+    generate = name: value: let
-+      valueToString = v: let
-+        innerListValues = replaceChar: v':
-+          if lib.isAttrs v'
-+            then v'.value
-+          else lib.replaceStrings [ replaceChar ] [ "\\${replaceChar}" ] (
-+            if lib.isBool v'
-+              then boolToStringFn v'
-+            else toString v');
-+      in if lib.isList v
-+        then if lib.any lib.isAttrs v
-+          then ''"${listToStringFn (map (innerListValues "\"") v)}"''
-+        else "'${listToStringFn (map (innerListValues "\'") v)}'"
-+      else if lib.isAttrs v
-+        then ''"${v.value}"''
-+      else "'${if lib.isBool v then boolToStringFn v else toString v}'";
-+    in pkgs.writeText name (lib.pipe value [
-+      (lib.filterAttrs (_: v: v != null))
-+      (lib.mapAttrsToList (n: v: "${n}=${valueToString v}"))
-+      (xs: if export then (map (s: "export " + s)) xs else xs)
-+      (map (s: s + "\n"))
-+      lib.concatStrings
-+    ]);
++  testEnvvarsAlternative = {
++    drv = evalFormat formats.envvars {
++      export = true;
++      listToStringSep = ":";
++      boolToStringFn = b: if b then "1" else "0";
++    } {
++      A = 1;
++      B = "two";
++      C = 3.14;
++      D = [ "a" "b" "c" ];
++      E = null;
++      F = true;
++      G = false;
++      H = (formats.envvars {}).lib.mkUnescaped "$(\"ls\")";
++      I = [ "a" 2 ((formats.envvars {}).lib.mkUnescaped "$(\"ls\")") ];
++    };
++    expected = ''
++      export A='1'
++      export B='two'
++      export C='3.140000'
++      export D='a:b:c'
++      export F='1'
++      export G='0'
++      export H="$("ls")"
++      export I="a:2:$("ls")"
++    '';
 +  };
  }

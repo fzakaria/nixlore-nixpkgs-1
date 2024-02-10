@@ -1,41 +1,27 @@
-From: "Patka" <patka@patka.dev>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.testbook: fix build
-Date: Sat, 10 Feb 2024 20:24:50 +0000
-Message-ID: <287859.patch.33cb7d53874d@nixpkgs.nixlore.dev>
-In-Reply-To: <287859@nixpkgs.nixlore.dev>
-References: <287859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd: add support for upholds and upheldBy
+Date: Sat, 10 Feb 2024 20:27:11 +0000
+Message-ID: <287743.rc1485252814@nixpkgs.nixlore.dev>
+In-Reply-To: <287743.rc1485208609@nixpkgs.nixlore.dev>
+References: <287743@nixpkgs.nixlore.dev> <287743.rc1485208609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287859/commits/33cb7d53874dc0621500ee393a0a4dc83592b9f7
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287743#discussion_r1485252814
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/testbook/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+> @@ -147,6 +156,20 @@ in rec {
+> [...]
+> +          Configures dependencies similar to Wants=, but as long as this unit is up, all units
+> +          listed in Upholds= are started whenever found to be inactive or failed, and no job is
+> +          queued for them. While a Wants= dependency on another unit has a one-time effect when
+> +          this units started, a Upholds= dependency on it has a continuous effect, constantly
+> +          restarting the unit if necessary. This is an alternative to the Restart= setting of
+> +          service units, to ensure they are kept running whatever happens. The restart happens
+> +          without delay, and usual per-unit rate-limit applies.
+> +        '';
 
-diff --git a/pkgs/development/python-modules/testbook/default.nix b/pkgs/development/python-modules/testbook/default.nix
-index 4b49755bf891..331a7b61160c 100644
---- a/pkgs/development/python-modules/testbook/default.nix
-+++ b/pkgs/development/python-modules/testbook/default.nix
-@@ -7,6 +7,7 @@
- , ipykernel
- , pandas
- , pytestCheckHook
-+, setuptools
- , traitlets
- }:
- 
-@@ -29,6 +30,10 @@ buildPythonPackage rec {
-     nbformat
-   ];
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   nativeCheckInputs = [
-     ipykernel
-     pandas
+Addressed, I think. Replaced the blurb with a shorter summary and I imagine if people are looking at these options, they can figure out to check the upstream document, just like they are able to for `wants` and `requires`.

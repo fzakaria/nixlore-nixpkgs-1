@@ -1,50 +1,68 @@
-From: "Ligthiago" <Ligthiago@users.noreply.github.com>
+From: "Andrey Donets" <donets.andre@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sttr: init at 0.2.18
-Date: Sat, 10 Feb 2024 12:22:29 +0000
-Message-ID: <287757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sttr: init at 0.2.18
+Date: Sat, 10 Feb 2024 12:22:30 +0000
+Message-ID: <287757.patch.b9d5aac45b40@nixpkgs.nixlore.dev>
+In-Reply-To: <287757@nixpkgs.nixlore.dev>
+References: <287757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287757/commits/b9d5aac45b40e9c88a9b308f13c5f589db3d8733
 X-GitHub-Login: Ligthiago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New package: sttr
-https://github.com/abhimanyu003/sttr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/sttr/package.nix | 43 ++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/st/sttr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287757
-base-commit: 2253eb356824637e3aa49bb399f546336efeaad1
+diff --git a/pkgs/by-name/st/sttr/package.nix b/pkgs/by-name/st/sttr/package.nix
+new file mode 100644
+index 000000000000..bc0c3a419a88
+--- /dev/null
++++ b/pkgs/by-name/st/sttr/package.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, installShellFiles
++}:
++
++buildGoModule rec {
++  pname = "sttr";
++  version = "0.2.18";
++
++  src = fetchFromGitHub {
++    owner = "abhimanyu003";
++    repo = "sttr";
++    rev = "v${version}";
++    hash = "sha256-zZ9zrKUbrRaYQrlUtjOZLfEuiaqp/yyXpOlDspBJbSQ=";
++  };
++
++  vendorHash = "sha256-io56WqF3cAyNK7Auhdq2iB26B6wjcVnq9cr3NS/4Z0w=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X=main.version=${version}"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd sttr \
++      --bash <($out/bin/sttr completion bash) \
++      --fish <($out/bin/sttr completion fish) \
++      --zsh <($out/bin/sttr completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "Cross-platform cli tool to perform various operations on string";
++    homepage = "https://github.com/abhimanyu003/sttr";
++    changelog = "https://github.com/abhimanyu003/sttr/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Ligthiago ];
++    mainProgram = "sttr";
++  };
++}

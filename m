@@ -1,105 +1,49 @@
-From: "lychee" <itslychee@protonmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.jishaku: init at 2.5.2
-Date: Sat, 10 Feb 2024 20:46:31 +0000
-Message-ID: <287864.patch.267ec7909fb5@nixpkgs.nixlore.dev>
-In-Reply-To: <287864@nixpkgs.nixlore.dev>
-References: <287864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jogl: refactor
+Date: Sat, 10 Feb 2024 20:47:37 +0000
+Message-ID: <287865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287864/commits/267ec7909fb58134da081d4192bd673c7112c664
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287865
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jishaku/default.nix        | 66 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 68 insertions(+)
- create mode 100644 pkgs/development/python-modules/jishaku/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/jishaku/default.nix b/pkgs/development/python-modules/jishaku/default.nix
-new file mode 100644
-index 000000000000..e758f4c691eb
---- /dev/null
-+++ b/pkgs/development/python-modules/jishaku/default.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch,
-+  setuptools,
-+  discordpy,
-+  click,
-+  braceexpand,
-+  import-expression,
-+  tabulate,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  youtube-dl
-+}:
-+buildPythonPackage rec {
-+  pname = "jishaku";
-+  version = "2.5.2";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Gorialis";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-BWnuk6h80cKwRECyTuRvnYnTC78219oraeTNoqWDd1c=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      # add entrypoint for install script
-+      url = "https://github.com/Gorialis/jishaku/commit/b96cd55a1c2fd154c548f08019ccd6f7be9c7f90.patch";
-+      hash = "sha256-laPoupwCC1Zthib8G+c1BXqTwZK0Z6up1DKVkhFicJ0=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [ setuptools ];
-+
-+  propagatedBuildInputs = [
-+    discordpy
-+    click
-+    braceexpand
-+    tabulate
-+    import-expression
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    youtube-dl
-+  ];
-+
-+  pythonImportsCheck = [
-+    "jishaku"
-+    "jishaku.repl"
-+    "jishaku.features"
-+  ];
-+
-+  meta = {
-+    description = "A debugging and testing cog for discord.py bots";
-+    homepage = "https://jishaku.readthedocs.io/en/latest";
-+    changelog = "https://github.com/Gorialis/jishaku/releases/tag/${version}";
-+    maintainers = with lib.maintainers; [ lychee ];
-+    mainProgram = "jishaku";
-+    license = lib.licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 31453e22038e..a281e75d928b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5861,6 +5861,8 @@ self: super: with self; {
- 
-   jira = callPackage ../development/python-modules/jira { };
- 
-+  jishaku = callPackage ../development/python-modules/jishaku { };
-+
-   jiwer = callPackage ../development/python-modules/jiwer { };
- 
-   jmespath = callPackage ../development/python-modules/jmespath { };
+The goal of this PR is to establish a clear `patchPhase`/`buildPhase` separation. Also fixes building on darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287865
+base-commit: 1e3a05d84674afac6e21f5c7ad7f1ac8bc507efd

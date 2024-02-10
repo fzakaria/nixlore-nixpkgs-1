@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openboardview: fix `gcc-13` build failure
-Date: Sat, 10 Feb 2024 20:36:37 +0000
-Message-ID: <287814.merged.1707597397@nixpkgs.nixlore.dev>
-In-Reply-To: <287814@nixpkgs.nixlore.dev>
-References: <287814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.testbook: fix build
+Date: Sat, 10 Feb 2024 20:37:48 +0000
+Message-ID: <287859.rc1485261485@nixpkgs.nixlore.dev>
+In-Reply-To: <287859.patch.33cb7d53874d@nixpkgs.nixlore.dev>
+References: <287859@nixpkgs.nixlore.dev> <287859.patch.33cb7d53874d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287814
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287859#discussion_r1485261485
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c00ace12ae50ead6c5ae4e21146336277827910b.
+> diff --git a/pkgs/development/python-modules/testbook/default.nix b/pkgs/development/python-modules/testbook/default.nix
+> @@ -27,6 +28,7 @@ buildPythonPackage rec {
+>    propagatedBuildInputs = [
+>      nbclient
+>      nbformat
+> +    setuptools
+
+Build time dependencies go into `nativeBuildInputs`.

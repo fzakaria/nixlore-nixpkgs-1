@@ -1,66 +1,47 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "kip93" <kip93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Proxies to Bypass Censorship
-Date: Sat, 10 Feb 2024 13:18:00 +0000
-Message-ID: <287770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pycyphal: 1.15.4 -> 1.18.0
+Date: Sat, 10 Feb 2024 13:27:07 +0000
+Message-ID: <287771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287770
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287771
+X-GitHub-Login: kip93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Proxies to Bypass Censorship
+## Description of changes
 
-This often represents proxy software with traffic encryption and obfuscation features, which are employed to bypass network restrictions and safeguard privacy. Unlike typical proxy/VPN services, software of this kind strives to disguise the traffic it proxies as normal traffic, aiming to evade detection by various packet inspection technologies.
+## Things done
 
-Note: Although some packages have been added, related modules may still be missing.
-
-## Core (Protocol Implementation)
-- [x] [xray-core](https://github.com/XTLS/Xray-core)
-- [x] [clash-meta](https://github.com/MetaCubeX/Clash.Meta)
-- [x] [sing-box](https://sing-box.sagernet.org/)
-- [ ] [trojan-go](https://github.com/p4gefau1t/trojan-go)
-- [ ] [naiveproxy](https://github.com/klzgrad/naiveproxy)
-- [x] [moproxy](https://github.com/sorz/moproxy) https://github.com/NixOS/nixpkgs/pull/295233
-- [x] [bepass](https://github.com/bepass-org/bepass) https://github.com/NixOS/nixpkgs/pull/295227
-- [x] [tuic](https://github.com/EAimTY/tuic/tree/dev) (archived, finding another fork)
-- [x] [gost](https://github.com/ginuerzh/gost)
-- [x] [hysteria](https://github.com/apernet/hysteria)
-
-## Clients:
-- [x] [shadowsocks-rust](https://github.com/shadowsocks/shadowsocks-rust)
-- [ ] [hiddify-next](https://github.com/hiddify/hiddify-next) https://github.com/NixOS/nixpkgs/pull/303085
-- [ ] [outline-client](https://github.com/Jigsaw-Code/outline-client)
-- [ ] [shadowsocksr-native](https://github.com/ShadowsocksR-Live/shadowsocksr-native)
-- [ ] [v2ray-desktop](https://github.com/Dr-Incognito/V2Ray-Desktop)
-- [x] [qv2ray](https://github.com/Qv2ray/Qv2ray)
-- [x] [v2raya](https://github.com/v2rayA/v2rayA)
-- [x] [nekoray](https://github.com/Matsuridayo/nekoray) https://github.com/NixOS/nixpkgs/pull/300794
-- [ ] [xray-knife](https://github.com/lilendian0x00/xray-knife)
-- [x] [dae](https://github.com/daeuniverse/dae)
-- [ ] [daed](https://github.com/daeuniverse/daed)
-- [x] [clash-verge](https://github.com/zzzgydi/clash-verge)
-- [ ] [clash-for-flutter](https://github.com/mapleafgo/clash-for-flutter)
-- [x] [clash-nyanpasu](https://github.com/keiko233/clash-nyanpasu) https://github.com/NixOS/nixpkgs/pull/281360
-- [x] [gg](https://github.com/mzz2017/gg) https://github.com/NixOS/nixpkgs/pull/295222
-- [ ] [furious](https://github.com/LorenEteval/Furious)
-
-## Servers:
-- [ ] [outline-server](https://github.com/Jigsaw-Code/outline-server)
-- [ ] [xray-ui](https://github.com/qist/xray-ui)
-- [ ] [x-ui](https://github.com/alireza0/x-ui)
-- [x] [prometheus-v2ray-exporter](prometheus-v2ray-exporter)
-- [ ] [trojan (webui)](https://github.com/Jrohy/trojan)
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux (cross compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-If you have similar projects that should be added to this table, feel free to comment below.
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287770
+GitHub: https://github.com/NixOS/nixpkgs/pull/287771
+base-commit: 8d00a777e8207a8fbb46d86fe7bd9d251e40ba08

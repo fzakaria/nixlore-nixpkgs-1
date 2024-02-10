@@ -1,43 +1,27 @@
-From: "Patka" <patka@patka.dev>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.grumphp 2.4.0 -> 2.5.0
-Date: Sat, 10 Feb 2024 10:55:42 +0000
-Message-ID: <287728.patch.dd1d04d4ccfa@nixpkgs.nixlore.dev>
-In-Reply-To: <287728@nixpkgs.nixlore.dev>
-References: <287728@nixpkgs.nixlore.dev>
+Subject: Re: hello: "`GLIBC_2.38' not found" when using LD_PRELOAD with the host system's libstdc++ (higher than nixpkgs')
+Date: Sat, 10 Feb 2024 10:56:44 +0000
+Message-ID: <287764.c1937002674@nixpkgs.nixlore.dev>
+In-Reply-To: <287764@nixpkgs.nixlore.dev>
+References: <287764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287728/commits/dd1d04d4ccfa0d57d1b96f0fe46db7c395b36b20
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287764#issuecomment-1937002674
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/phpro/grumphp/releases/tag/v2.5.0
----
- pkgs/development/php-packages/grumphp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+>      I used set it in .zshrc with export LD_PRELOAD=/usr/lib/libstdc++.so.6.
 
-diff --git a/pkgs/development/php-packages/grumphp/default.nix b/pkgs/development/php-packages/grumphp/default.nix
-index 4e3795e425e3..4d1b2438950c 100644
---- a/pkgs/development/php-packages/grumphp/default.nix
-+++ b/pkgs/development/php-packages/grumphp/default.nix
-@@ -5,16 +5,16 @@
- 
- php.buildComposerProject (finalAttrs: {
-   pname = "grumphp";
--  version = "2.4.0";
-+  version = "2.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "phpro";
-     repo = "grumphp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-htddnBQ6VkVlZ+d5UYu2kyzrbfACRCZRdYtdGGaZ+FE=";
-+    hash = "sha256-STTMqOzWE6c+EXA7PGoJTGVCyB3PtNVj5wSZ6igudro=";
-   };
- 
--  vendorHash = "sha256-UJsWZ5dYW8sEft/i122x7bJJ33TVjEp5CU65rW/tHhk=";
-+  vendorHash = "sha256-CrcDJb5SfTBxVkFPTLq0PSzqNtkZWDPkH0IW7Crr4Pw=";
- 
-   meta = {
-     changelog = "https://github.com/phpro/grumphp/releases/tag/v${finalAttrs.version}";
+Ok, so it wasn't a Nixpkgs issue, and it wasn't an Archlinux issue either. Thanks for expounding this! The resolution is that `LD_PRELOAD` used this way isn't supported, because it overrides the linker's normal behaviour and force-loads the wrong libstdc++. Btw it probably would've worked if you preloaded libc too (bc in the original description you had the nixpkgs' older libc with archlinux's newer libstdc++)
+
+I think we can close this now.
+
+> so in your case, it isn't even able to detect system's shared object, let alone Nix, I presume? But then, since you're on Arch, your system's and Nix's shared object must have a small version gap? 
+
+The gaps don't matter, what matters is that one must load libstdc++ at least as new as the one used at build/link time
+
+> What you're doing is still not a fix - it's merely a workaround
+
+I'd say there's nothing to work around. `LD_PRELOAD` force-loads the wrong libstdc++ without a compatible libc, so it explicitly breaks the program deployed by nix.

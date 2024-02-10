@@ -1,67 +1,49 @@
-From: "Ahmad Fatoum" <ahmad@a3f.at>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nfs-ganesha: add tools output for mount.9P helper
-Date: Sat, 10 Feb 2024 09:14:10 +0000
-Message-ID: <287706.patch.7ea8d2b2bef1@nixpkgs.nixlore.dev>
-In-Reply-To: <287706@nixpkgs.nixlore.dev>
-References: <287706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpstan: 1.10.44 -> 1.10.57
+Date: Sat, 10 Feb 2024 09:18:26 +0000
+Message-ID: <287707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287706/commits/7ea8d2b2bef1a1e315dd618bf7edc5c0dff546ca
-X-GitHub-Login: a3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287707
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nfs-ganesha mount.9P helper is a standalone shell script that makes
-some aspects of mounting a 9P filesystem easier, e.g. instead of:
+## Description of changes
 
-  mount -t 9p 192.168.10.2 /mnt -oaname=/home
+Diff: https://github.com/phpstan/phpstan/compare/1.10.44...1.10.57
 
-it allows the familiar syntax:
+## Things done
 
-  mount -t 9P 192.168.10.2:/home /mnt
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-As the mount helper is independent of the server, it's added as
-separate output.
 ---
- pkgs/servers/nfs-ganesha/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/servers/nfs-ganesha/default.nix b/pkgs/servers/nfs-ganesha/default.nix
-index 5f32437970c9..54f0cdbd4857 100644
---- a/pkgs/servers/nfs-ganesha/default.nix
-+++ b/pkgs/servers/nfs-ganesha/default.nix
-@@ -6,6 +6,7 @@
- stdenv.mkDerivation rec {
-   pname = "nfs-ganesha";
-   version = "5.7";
-+  outputs = [ "out" "tools" ];
- 
-   src = fetchFromGitHub {
-     owner = "nfs-ganesha";
-@@ -43,10 +44,18 @@ stdenv.mkDerivation rec {
-     nfs-utils
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace src/tools/mount.9P --replace "/bin/mount" "/usr/bin/env mount"
-+  '';
-+
-   postFixup = ''
-     patchelf --add-rpath $out/lib $out/bin/ganesha.nfsd
-   '';
- 
-+  postInstall = ''
-+    install -Dm755 $src/src/tools/mount.9P $tools/bin/mount.9P
-+  '';
-+
-   meta = with lib; {
-     description = "NFS server that runs in user space";
-     homepage = "https://github.com/nfs-ganesha/nfs-ganesha/wiki";
-@@ -54,5 +63,6 @@ stdenv.mkDerivation rec {
-     platforms = platforms.linux;
-     license = licenses.lgpl3Plus;
-     mainProgram = "ganesha.nfsd";
-+    outputsToInstall = [ "out" "tools" ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287707
+base-commit: 8b5f49b12ffa70ad37a25a4c597646c6048cfec9

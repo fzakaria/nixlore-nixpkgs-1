@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
-Date: Sat, 10 Feb 2024 16:31:25 +0000
-Message-ID: <287796.rc1485191311@nixpkgs.nixlore.dev>
-In-Reply-To: <287796.rc1485187446@nixpkgs.nixlore.dev>
-References: <287796@nixpkgs.nixlore.dev> <287796.rc1485187446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] percona-server_8_0: 8.0.34 -> 8.0.35
+Date: Sat, 10 Feb 2024 16:31:59 +0000
+Message-ID: <287769.r1873737563@nixpkgs.nixlore.dev>
+In-Reply-To: <287769@nixpkgs.nixlore.dev>
+References: <287769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485191311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287769#pullrequestreview-1873737563
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mimikatz/package.nix b/pkgs/by-name/mi/mimikatz/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +  meta = {
-> +    homepage = "https://github.com/gentilkiwi/mimikatz";
-> +    description = "A little tool to play with Windows security";
-> +    mainProgram = "mimikatz";
-> +    license = with lib.licenses; [ cc-by-40 ];
-> +    maintainers = with lib.maintainers; [ d3vil0p3r ];
-> +    platforms = lib.platforms.all;
+Approved.
 
-Alright, let's drop `mainProgram` then.
+Reviewed-by: shyim <shyim@users.noreply.github.com>

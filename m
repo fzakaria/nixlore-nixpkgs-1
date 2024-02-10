@@ -1,23 +1,17 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s: k3s_1_27 -> k3s_1_28
-Date: Sat, 10 Feb 2024 15:15:34 +0000
-Message-ID: <287782.r1873727794@nixpkgs.nixlore.dev>
-In-Reply-To: <287782@nixpkgs.nixlore.dev>
-References: <287782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
+Date: Sat, 10 Feb 2024 15:15:59 +0000
+Message-ID: <287796.c1937040582@nixpkgs.nixlore.dev>
+In-Reply-To: <287796@nixpkgs.nixlore.dev>
+References: <287796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287782#pullrequestreview-1873727794
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#issuecomment-1937040582
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Looks like this package does nothing but copy the sources into `$out/share/mimikatz`? I was hoping to see some binaries after building `pkgsCross.mingwW64.mimikatz`.
 
-Upgrade notes for moving from k3s 1.27 -> 1.28: [1.28 Change Log](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.28.md#changelog-since-v1270). 
-
-Mostly a few deprecations and a behavior change to be aware of for those that upgrade. 
-
-Otherwise, LGTM.
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Now I updated the correct binary source. Fixed.

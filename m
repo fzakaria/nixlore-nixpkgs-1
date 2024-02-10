@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.psalm 5.15.0 -> 5.21.1
-Date: Sat, 10 Feb 2024 15:26:44 +0000
-Message-ID: <287736.c1937043653@nixpkgs.nixlore.dev>
-In-Reply-To: <287736@nixpkgs.nixlore.dev>
-References: <287736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
+Date: Sat, 10 Feb 2024 15:28:01 +0000
+Message-ID: <287796.rc1485169384@nixpkgs.nixlore.dev>
+In-Reply-To: <287796.rc1485159384@nixpkgs.nixlore.dev>
+References: <287796@nixpkgs.nixlore.dev> <287796.rc1485159384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287736#issuecomment-1937043653
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485169384
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a duplicate of https://github.com/NixOS/nixpkgs/pull/285828
+> diff --git a/pkgs/by-name/mi/mimikatz/package.nix b/pkgs/by-name/mi/mimikatz/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/mimikatz
+> +    cp -a * $out/share/mimikatz
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+
+Fixed

@@ -1,52 +1,59 @@
-From: "deinferno" <14363193+deinferno@users.noreply.github.com>
+From: "a3f" <a3f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantum-driver: 1.1.84 -> 1.1.106
-Date: Sat, 10 Feb 2024 09:10:50 +0000
-Message-ID: <287705.patch.7fc7fafa4fe5@nixpkgs.nixlore.dev>
-In-Reply-To: <287705@nixpkgs.nixlore.dev>
-References: <287705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nfs-ganesha: add tools output for mount.9P helper
+Date: Sat, 10 Feb 2024 09:14:09 +0000
+Message-ID: <287706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287705/commits/7fc7fafa4fe5d768bc40bf1b743d1c011b85f93c
-X-GitHub-Login: deinferno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287706
+X-GitHub-Login: a3f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/pantum-driver/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/misc/drivers/pantum-driver/default.nix b/pkgs/misc/drivers/pantum-driver/default.nix
-index fdb54c53fdf6..78a09f969325 100644
---- a/pkgs/misc/drivers/pantum-driver/default.nix
-+++ b/pkgs/misc/drivers/pantum-driver/default.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "pantum-driver";
--  version = "1.1.84";
-+  version = "1.1.106";
- 
-   src = fetchzip {
--    url = "https://drivers.pantum.com/Pantum_Ubuntu_Driver_V${version}_1.zip";
--    sha256 = "sha256-UJzYBsGj/TMhQoMourx7UPGBpN0MPi4pEN8m1sXLw/g=";
-+    url = "https://drivers.pantum.com/userfiles/files/download/drive/Pantum%20Ubuntu%20Driver%20V1_1_106.zip";
-+    hash = "sha256-FzR/wC73dJ4+rqFT+JvTduxzcozJIAs6jADNbmJby+M=";
-   };
- 
-   buildInputs = [ libusb1 libjpeg8 cups ];
-@@ -43,11 +43,12 @@ stdenv.mkDerivation rec {
-     ln -s $out/lib/libqpdf.so $out/lib/libqpdf.so.21
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Pantum universal driver";
-     homepage = "https://global.pantum.com/";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.unfree;
-     platforms = [ "i686-linux" "x86_64-linux" ];
-+    maintainers = with maintainers; [ deinferno ];
-   };
- }
+The nfs-ganesha mount.9P helper is a standalone shell script that makes
+some aspects of mounting a 9P filesystem easier, e.g. instead of:
+```
+  mount -t 9p 192.168.10.2 /mnt -oaname=/home
+```
+it allows the familiar syntax:
+```
+  mount -t 9P 192.168.10.2:/home /mnt
+```
+As the mount helper is independent of the server, it's added here
+separately from it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287706
+base-commit: a91bcc62f505966f01e9e470a7edb60166971b59

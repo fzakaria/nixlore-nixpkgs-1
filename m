@@ -1,53 +1,95 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Simonas Kazlauskas" <git@kazlauskas.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: add support for upholds and upheldBy
-Date: Sat, 10 Feb 2024 11:47:20 +0000
-Message-ID: <287743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: add support for upholds and upheldBy
+Date: Sat, 10 Feb 2024 11:47:21 +0000
+Message-ID: <287743.patch.74eeb75af1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <287743@nixpkgs.nixlore.dev>
+References: <287743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287743/commits/74eeb75af1ea94c2f639a843172ee2fc82f5cf54
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-systemd supports `Upholds` and `UpheldBy` options in order to enforce Wants/WantedBy dependency continuously. Add support for this.
-
-This was added in version 249.
-
-I don't have a clue how to best test this, so I didn't. Honestly, if there are major issues with how this PR looks like, I would appreciate it if somebody picks this up and drives it to completion.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/systemd-lib.nix          | 10 +++++++++-
+ nixos/lib/systemd-unit-options.nix | 23 +++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287743
-base-commit: 2ac3b6e1db5066850a382b12e0c1a900cc63d7f2
+diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
+index 347ee7303936..c9cca619ed70 100644
+--- a/nixos/lib/systemd-lib.nix
++++ b/nixos/lib/systemd-lib.nix
+@@ -242,7 +242,7 @@ in rec {
+             ln -sfn '${name}' $out/'${name2}'
+           '') (unit.aliases or [])) units)}
+ 
+-      # Create .wants and .requires symlinks from the wantedBy and
++      # Create .wants, .upholds and .requires symlinks from the wantedBy, upheldBy and
+       # requiredBy options.
+       ${concatStrings (mapAttrsToList (name: unit:
+           concatMapStrings (name2: ''
+@@ -250,6 +250,12 @@ in rec {
+             ln -sfn '../${name}' $out/'${name2}.wants'/
+           '') (unit.wantedBy or [])) units)}
+ 
++      ${concatStrings (mapAttrsToList (name: unit:
++          concatMapStrings (name2: ''
++            mkdir -p $out/'${name2}.upholds'
++            ln -sfn '../${name}' $out/'${name2}.upholds'/
++          '') (unit.upheldBy or [])) units)}
++
+       ${concatStrings (mapAttrsToList (name: unit:
+           concatMapStrings (name2: ''
+             mkdir -p $out/'${name2}.requires'
+@@ -289,6 +295,8 @@ in rec {
+           { Requires = toString config.requires; }
+         // optionalAttrs (config.wants != [])
+           { Wants = toString config.wants; }
++        // optionalAttrs (config.upholds != [])
++          { Upholds = toString config.upholds; }
+         // optionalAttrs (config.after != [])
+           { After = toString config.after; }
+         // optionalAttrs (config.before != [])
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 9c69bda471bb..9a0fedeb0b2d 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -74,6 +74,15 @@ in rec {
+       '';
+     };
+ 
++    upheldBy = mkOption {
++      default = [];
++      type = types.listOf unitNameType;
++      description = lib.mdDoc ''
++        Keep this unit running as long as the listed units are running. This is a continuously
++        enforced version of wantedBy.
++      '';
++    };
++
+     wantedBy = mkOption {
+       default = [];
+       type = types.listOf unitNameType;
+@@ -147,6 +156,20 @@ in rec {
+         '';
+       };
+ 
++      upholds = mkOption {
++        default = [];
++        type = types.listOf unitNameType;
++        description = lib.mdDoc ''
++          Configures dependencies similar to Wants=, but as long as this unit is up, all units
++          listed in Upholds= are started whenever found to be inactive or failed, and no job is
++          queued for them. While a Wants= dependency on another unit has a one-time effect when
++          this units started, a Upholds= dependency on it has a continuous effect, constantly
++          restarting the unit if necessary. This is an alternative to the Restart= setting of
++          service units, to ensure they are kept running whatever happens. The restart happens
++          without delay, and usual per-unit rate-limit applies.
++        '';
++      };
++
+       after = mkOption {
+         default = [];
+         type = types.listOf unitNameType;

@@ -1,22 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.twilio: 8.12.0 -> 8.13.0
-Date: Sat, 10 Feb 2024 10:53:19 +0000
-Message-ID: <287693.c1936971590@nixpkgs.nixlore.dev>
-In-Reply-To: <287693@nixpkgs.nixlore.dev>
-References: <287693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.yalexs: 1.11.0 -> 1.11.2
+Date: Sat, 10 Feb 2024 10:53:23 +0000
+Message-ID: <287692.c1936971609@nixpkgs.nixlore.dev>
+In-Reply-To: <287692@nixpkgs.nixlore.dev>
+References: <287692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287693#issuecomment-1936971590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287692#issuecomment-1936971609
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287693` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 287692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages built:
+  3 packages built:
 
-- authentik
-- home-assistant-component-tests.twilio
-- python311Packages.twilio
-- python311Packages.twilio.dist
+- home-assistant-component-tests.august
+- python311Packages.yalexs
+- python311Packages.yalexs.dist

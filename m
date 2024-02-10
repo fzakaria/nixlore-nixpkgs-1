@@ -1,36 +1,81 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "anthr76" <anthr76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-notifyd: 0.9.3 -> 0.9.4
-Date: Sat, 10 Feb 2024 04:04:37 +0000
-Message-ID: <287645.patch.28d4417e7d61@nixpkgs.nixlore.dev>
-In-Reply-To: <287645@nixpkgs.nixlore.dev>
-References: <287645@nixpkgs.nixlore.dev>
+Subject: SDDM: Can't login into plasma wayland sessions / sddm-helper exited with 1
+Date: Sat, 10 Feb 2024 04:10:05 +0000
+Message-ID: <287646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287645/commits/28d4417e7d61fecfa6553207942acd53ed881c11
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287646
+X-GitHub-Login: anthr76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-notifyd/-/compare/xfce4-notifyd-0.9.3...xfce4-notifyd-0.9.4
----
- pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-index b3f1537a8ac8..0c1e255cdb2d 100644
---- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-@@ -17,10 +17,10 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-notifyd";
--  version = "0.9.3";
-+  version = "0.9.4";
-   odd-unstable = false;
- 
--  sha256 = "sha256-kgTKJAUB/w/6vtNm2Ewb2v62t0kFK+T8e5Q3/nKwrMg=";
-+  sha256 = "sha256-oDvP2xE/KvIKl7D5hAwROxhqpli7G/UNd51YCdT7Dv4=";
- 
-   buildInputs = [
-     dbus
+I think this may be related: https://github.com/sddm/sddm/issues/1391
+
+### Steps To Reproduce
+
+I honestly have no idea how to re-produce this?
+
+Maybe
+```nix
+  services = {
+    xserver = {
+      enable = true;
+      desktopManager.plasma5 = {
+        enable = true;
+      };
+      displayManager.sddm = {
+        enable = true;
+        wayland.enable = false;
+      };
+    };
+  };
+}
+
+```
+When my computer boots I'm dropped into SDDM, once I log in the SDDM freezes though I can switch TTYs.
+
+### Additional context
+```
+Feb 09 23:03:59 e39 sddm[1471]: Session started true
+Feb 09 23:03:59 e39 sddm-helper[1856]: [PAM] Closing session
+Feb 09 23:03:59 e39 sddm-helper[1856]: pam_unix(sddm:session): session closed for user anthony
+Feb 09 23:03:59 e39 sddm-helper[1856]: pam_kwallet5(sddm:session): pam_kwallet5: pam_sm_close_session
+Feb 09 23:03:59 e39 sddm-helper[1856]: pam_kwallet5(sddm:setcred): pam_kwallet5: pam_sm_setcred
+Feb 09 23:03:59 e39 sddm-helper[1856]: [PAM] Ended.
+Feb 09 23:03:59 e39 sddm[1471]: Auth: sddm-helper exited with 1
+```
+```
+cat ~/.local/share/sddm/wayland-session.log
+/tmp/xsess-env-plmGqS: line 47: UID: readonly variable
+```
+### Notify maintainers
+
+@K900
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.7.4, NixOS, 23.11 (Tapir), 23.11.20240207.6832d0d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/l6ymqz1y4fiy57xh6f3y23zwp0i9lr4f-source`
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287646

@@ -1,57 +1,33 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] tests.haskell.shellFor: change from using linear to cereal
-Date: Sat, 10 Feb 2024 17:15:06 +0000
-Message-ID: <287823.patch.9cc4b19ee67c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] haskellPackages.brick: disable tests
+Date: Sat, 10 Feb 2024 17:15:07 +0000
+Message-ID: <287823.patch.2721b4501461@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/9cc4b19ee67ccf6a7137d2570fc788f8cad8382b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/2721b450146183d0e53279a9386b4c4a4896353a
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current version of linear (1.22) has incorrect constraints in its
-cabal file (which has been corrected in a revision), so it is causing
-this test to fail.
-
-This commit just switches to another arbitrary package (cereal) for the
-tests.
 ---
- pkgs/test/haskell/shellFor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/test/haskell/shellFor/default.nix b/pkgs/test/haskell/shellFor/default.nix
-index 83daf079cc0f..82cd9e38e731 100644
---- a/pkgs/test/haskell/shellFor/default.nix
-+++ b/pkgs/test/haskell/shellFor/default.nix
-@@ -1,7 +1,7 @@
- { lib, writeText, haskellPackages, cabal-install }:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 7d8ad48419e0..147c234c04c1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -279,6 +279,10 @@ self: super: {
+   # 2023-04-17: https://gitlab.haskell.org/ghc/ghc-debug/-/issues/20
+   ghc-debug-brick = doJailbreak super.ghc-debug-brick;
  
- (haskellPackages.shellFor {
--  packages = p: [ p.constraints p.linear ];
-+  packages = p: [ p.constraints p.cereal ];
-   # WARNING: When updating this, make sure that the libraries passed to
-   # `extraDependencies` are not actually transitive dependencies of libraries in
-   # `packages` above.  We explicitly want to test that it is possible to specify
-@@ -14,8 +14,8 @@
-     mkdir -p "$sourceRoot"
-     cd "$sourceRoot"
-     tar -xf ${haskellPackages.constraints.src}
--    tar -xf ${haskellPackages.linear.src}
--    cp ${writeText "cabal.project" "packages: constraints* linear*"} cabal.project
-+    tar -xf ${haskellPackages.cereal.src}
-+    cp ${writeText "cabal.project" "packages: constraints* cereal*"} cabal.project
-   '';
-   buildPhase = ''
-     export HOME=$(mktemp -d)
-@@ -37,7 +37,7 @@
-     fi
++  # Test failure.  Tests also disabled in Stackage:
++  # https://github.com/jtdaugherty/brick/issues/499
++  brick = dontCheck super.brick;
++
+   # Needs older QuickCheck version
+   attoparsec-varword = dontCheck super.attoparsec-varword;
  
-     # Check packages arg
--    cabal v2-build --offline --verbose constraints linear --ghc-options="-O0 -j$NIX_BUILD_CORES"
-+    cabal v2-build --offline --verbose constraints cereal --ghc-options="-O0 -j$NIX_BUILD_CORES"
-   '';
-   installPhase = ''
-     touch $out

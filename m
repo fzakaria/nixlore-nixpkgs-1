@@ -1,17 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update netsurf.browser and netsurf.lib*, fix on darwin
-Date: Sat, 10 Feb 2024 00:06:36 +0000
-Message-ID: <285118.c1936757356@nixpkgs.nixlore.dev>
-In-Reply-To: <285118@nixpkgs.nixlore.dev>
-References: <285118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] add pkgConfigModules metadata to some dependencies of gtk
+Date: Sat, 10 Feb 2024 07:54:10 +0000
+Message-ID: <285125.rc1485002475@nixpkgs.nixlore.dev>
+In-Reply-To: <285125.patch.c8052997aee2@nixpkgs.nixlore.dev>
+References: <285125@nixpkgs.nixlore.dev> <285125.patch.c8052997aee2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285118#issuecomment-1936757356
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285125#discussion_r1485002475
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably drop libnsgif from `withBackends` in imv? I don't see a patch for https://bugs.gentoo.org/922496 in other distros, most of them just pass `-Dlibnsgif=disabled`.
+> diff --git a/pkgs/development/libraries/fribidi/default.nix b/pkgs/development/libraries/fribidi/default.nix
+> @@ -32,10 +33,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +    };
+> +  };
+>    meta = with lib; {
+>      homepage = "https://github.com/fribidi/fribidi";
+>      description = "GNU implementation of the Unicode Bidirectional Algorithm (bidi)";
+>      license = licenses.lgpl21;
+>      platforms = platforms.unix;
+> +    pkgConfigModules = ["fribidi"];
 
-Also, toppler isn't a regression of this PR. It already fails on master.
+Try to follow the existing style with whitespace. Usually nix list are padded with spaces.

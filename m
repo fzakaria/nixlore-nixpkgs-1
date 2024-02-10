@@ -1,27 +1,25 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "andrevmatos" <andrevmatos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] abduco: add bug/feature patches, add mirror
-Date: Sat, 10 Feb 2024 15:13:11 +0000
-Message-ID: <286124.rc1485162094@nixpkgs.nixlore.dev>
-In-Reply-To: <286124.rc1485110899@nixpkgs.nixlore.dev>
-References: <286124@nixpkgs.nixlore.dev> <286124.rc1485110899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Sat, 10 Feb 2024 15:49:41 +0000
+Message-ID: <286522.rc1485177691@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.patch.8be79e54c597@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.patch.8be79e54c597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286124#discussion_r1485162094
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1485177691
+X-GitHub-Login: andrevmatos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/abduco/default.nix b/pkgs/tools/misc/abduco/default.nix
-> @@ -1,14 +1,20 @@
-> [...]
-> -    owner = "martanne";
-> -    repo = "abduco";
-> -    rev = "8c32909a159aaa9484c82b71f05b7a73321eb491";
-> -    sha256 = "0a3p8xljhpk7zh203s75248blfir15smgw5jmszwbmdpy4mqzd53";
-> +  src = fetchzip {
-> +    urls = [
-> +      "https://github.com/${owner}/${name}/archive/${rev}.tar.gz"
-> +      "https://git.sr.ht/~${owner}/${name}/archive/${rev}.tar.gz"
+> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
+> @@ -848,9 +857,7 @@ let
+>              order = "user,group,default";
+>              debug = true;
+>            }; }
+> -          { name = "kwallet5"; enable = cfg.enableKwallet; control = "optional"; modulePath = "${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so"; settings = {
+> -            kwalletd = "${pkgs.plasma5Packages.kwallet.bin}/bin/kwalletd5";
+> -          }; }
+> +          { name = "kwallet"; enable = cfg.kwallet.enable; control = "optional"; modulePath = "${cfg.kwallet.package}/lib/security/pam_kwallet5.so"; }
 
-This doesn’t make sense to me. Those fetchers do not support mirrors, but the project is mirrored. Both fetchers are just wrappers for the common-denominator of `fetchzip` anyhow which _does_ support mirrors. I have been in situations where I was wanting to hack on a Nix package, but one of the mirrors was down, but multiple mirrors were not specified.
+Does `pam_kwallet5.so` name still holds for `kdePackages`/kwallet6?

@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmitry: init at 1.3a-unstable-2020-06-22
-Date: Sat, 10 Feb 2024 16:50:34 +0000
-Message-ID: <287585.rc1485197747@nixpkgs.nixlore.dev>
-In-Reply-To: <287585.patch.2d20430493d5@nixpkgs.nixlore.dev>
-References: <287585@nixpkgs.nixlore.dev> <287585.patch.2d20430493d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rose-pine-cursor: init at 1.1.0
+Date: Sat, 10 Feb 2024 18:31:08 +0000
+Message-ID: <287612.rc1485213104@nixpkgs.nixlore.dev>
+In-Reply-To: <287612.patch.d444ffff4912@nixpkgs.nixlore.dev>
+References: <287612@nixpkgs.nixlore.dev> <287612.patch.d444ffff4912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287585#discussion_r1485197747
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287612#discussion_r1485213104
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dm/dmitry/package.nix b/pkgs/by-name/dm/dmitry/package.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/by-name/ro/rose-pine-cursor/package.nix b/pkgs/by-name/ro/rose-pine-cursor/package.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +  env.NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
+> +      hash = "sha256-hanfwx9ooT1TbmcgCr63KVYwC1OIzTwjmxzi4Zjcrdg=";
+> +    })
+> +  ];
 > +
-> +  meta = with lib; {
-> +    description = "Deepmagic Information Gathering Tool";
-> +    mainProgram = "dmitry";
-> +    homepage = "https://github.com/jaygreig86/dmitry";
-> +    maintainers = with maintainers; [ d3vil0p3r ];
-> +    platforms = platforms.unix;
+> +  sourceRoot = ".";
+> +
+> +  dontConfigure = true;
+> +  dontBuild = true;
 
-```suggestion
-    platforms = platforms.linux;
-```
-
-> src/dmitry.c:37:17: error: call to undeclared library function 'exit' with type 'void (int) __attribute__((noreturn))'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
+You can get rid of these, the default configure and build phases will not do anything if there is no configure script/makefile.

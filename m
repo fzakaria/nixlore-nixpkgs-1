@@ -1,47 +1,235 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] popcorntime: 0.4.9 -> 0.5.0
-Date: Sat, 10 Feb 2024 18:25:21 +0000
-Message-ID: <287835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] popcorntime: 0.4.9 -> 0.5.0
+Date: Sat, 10 Feb 2024 18:25:22 +0000
+Message-ID: <287835.patch.c3997c9525ed@nixpkgs.nixlore.dev>
+In-Reply-To: <287835@nixpkgs.nixlore.dev>
+References: <287835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287835/commits/c3997c9525ed62c4cf4195e5ca27440a083476d5
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/popcorntime/default.nix             | 94 -------------------
+ pkgs/by-name/po/popcorntime/package.nix       | 94 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 94 insertions(+), 96 deletions(-)
+ delete mode 100644 pkgs/applications/video/popcorntime/default.nix
+ create mode 100644 pkgs/by-name/po/popcorntime/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287835
-base-commit: 10b813040df67c4039086db0f6eaf65c536886c6
+diff --git a/pkgs/applications/video/popcorntime/default.nix b/pkgs/applications/video/popcorntime/default.nix
+deleted file mode 100644
+index 9e5a14d4983c..000000000000
+--- a/pkgs/applications/video/popcorntime/default.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{ autoPatchelfHook
+-, fetchurl
+-, gcc-unwrapped
+-, gsettings-desktop-schemas
+-, gtk3
+-, lib
+-, makeDesktopItem
+-, makeWrapper
+-, nwjs
+-, stdenv
+-, unzip
+-, udev
+-, wrapGAppsHook
+-, copyDesktopItems
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "popcorntime";
+-  version = "0.4.9";
+-
+-  src = fetchurl {
+-    url = "https://github.com/popcorn-official/popcorn-desktop/releases/download/v${version}/Popcorn-Time-${version}-linux64.zip";
+-    sha256 = "sha256-cbKL5bgweZD/yfi/8KS0L7Raha8PTHqIm4qSPFidjUc=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    makeWrapper
+-    unzip
+-    wrapGAppsHook
+-    copyDesktopItems
+-  ];
+-
+-  buildInputs = [
+-    gcc-unwrapped
+-    gsettings-desktop-schemas
+-    gtk3
+-    nwjs
+-    udev
+-  ];
+-
+-  sourceRoot = ".";
+-
+-  dontWrapGApps = true;
+-  dontUnpack = true;
+-
+-  makeWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib gtk3 udev ]}"
+-    "--prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}"
+-  ];
+-
+-  desktopItem = makeDesktopItem {
+-      name = pname;
+-      exec = pname;
+-      icon = pname;
+-      comment = meta.description;
+-      genericName = meta.description;
+-      type = "Application";
+-      desktopName = "Popcorn-Time";
+-      categories = [ "Video" "AudioVideo" ];
+-    };
+-
+-  # Extract and copy executable in $out/bin
+-  installPhase = ''
+-    mkdir -p $out/share/applications $out/bin $out/opt/bin $out/share/icons/hicolor/scalable/apps/
+-    # we can't unzip it in $out/lib, because nw.js will start with
+-    # an empty screen. Therefore it will be unzipped in a non-typical
+-    # folder and symlinked.
+-    unzip -q $src -d $out/opt/popcorntime
+-
+-    ln -s $out/opt/popcorntime/Popcorn-Time $out/bin/popcorntime
+-
+-    ln -s $out/opt/popcorntime/src/app/images/icon.png $out/share/icons/hicolor/scalable/apps/popcorntime.png
+-
+-    ln -s ${desktopItem}/share/applications/popcorntime.desktop $out/share/applications/popcorntime.desktop
+-  '';
+-
+-  # GSETTINGS_SCHEMAS_PATH is not set in installPhase
+-  preFixup = ''
+-    wrapProgram $out/bin/popcorntime \
+-      ''${makeWrapperArgs[@]} \
+-      ''${gappsWrapperArgs[@]}
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/popcorn-official/popcorn-desktop";
+-    description = "An application that streams movies and TV shows from torrents";
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    license = lib.licenses.gpl3;
+-    maintainers = with maintainers; [ onny ];
+-    mainProgram = "popcorntime";
+-  };
+-}
+diff --git a/pkgs/by-name/po/popcorntime/package.nix b/pkgs/by-name/po/popcorntime/package.nix
+new file mode 100644
+index 000000000000..240836d60049
+--- /dev/null
++++ b/pkgs/by-name/po/popcorntime/package.nix
+@@ -0,0 +1,94 @@
++{ autoPatchelfHook
++, fetchurl
++, gcc-unwrapped
++, gsettings-desktop-schemas
++, gtk3
++, lib
++, makeDesktopItem
++, makeWrapper
++, nwjs
++, stdenv
++, unzip
++, udev
++, wrapGAppsHook
++, copyDesktopItems
++}:
++
++stdenv.mkDerivation rec {
++  pname = "popcorntime";
++  version = "0.5.0";
++
++  src = fetchurl {
++    url = "https://github.com/popcorn-official/popcorn-desktop/releases/download/v${version}/Popcorn-Time-${version}-linux64.zip";
++    hash = "sha256-A5G66KkCQ1AiOOO02dZFAVz6dqvComrd5lXQ4Wc1S0s=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    makeWrapper
++    unzip
++    wrapGAppsHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    gcc-unwrapped
++    gsettings-desktop-schemas
++    gtk3
++    nwjs
++    udev
++  ];
++
++  sourceRoot = ".";
++
++  dontWrapGApps = true;
++  dontUnpack = true;
++
++  makeWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib gtk3 udev ]}"
++    "--prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}"
++  ];
++
++  desktopItem = makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      comment = meta.description;
++      genericName = meta.description;
++      type = "Application";
++      desktopName = "Popcorn-Time";
++      categories = [ "Video" "AudioVideo" ];
++    };
++
++  # Extract and copy executable in $out/bin
++  installPhase = ''
++    mkdir -p $out/share/applications $out/bin $out/opt/bin $out/share/icons/hicolor/scalable/apps/
++    # we can't unzip it in $out/lib, because nw.js will start with
++    # an empty screen. Therefore it will be unzipped in a non-typical
++    # folder and symlinked.
++    unzip -q $src -d $out/opt/popcorntime
++
++    ln -s $out/opt/popcorntime/Popcorn-Time $out/bin/popcorntime
++
++    ln -s $out/opt/popcorntime/src/app/images/icon.png $out/share/icons/hicolor/scalable/apps/popcorntime.png
++
++    ln -s ${desktopItem}/share/applications/popcorntime.desktop $out/share/applications/popcorntime.desktop
++  '';
++
++  # GSETTINGS_SCHEMAS_PATH is not set in installPhase
++  preFixup = ''
++    wrapProgram $out/bin/popcorntime \
++      ''${makeWrapperArgs[@]} \
++      ''${gappsWrapperArgs[@]}
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/popcorn-official/popcorn-desktop";
++    description = "An application that streams movies and TV shows from torrents";
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
++    license = lib.licenses.gpl3;
++    maintainers = with maintainers; [ onny ];
++    mainProgram = "popcorntime";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 18f033b29104..a0d9c0e10a29 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34598,8 +34598,6 @@ with pkgs;
+ 
+   pop-launcher = callPackage ../applications/misc/pop-launcher { };
+ 
+-  popcorntime = callPackage ../applications/video/popcorntime { };
+-
+   pot = callPackage ../applications/misc/pot { };
+ 
+   pothos = libsForQt5.callPackage ../applications/radio/pothos { };

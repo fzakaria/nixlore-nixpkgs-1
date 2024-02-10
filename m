@@ -1,87 +1,93 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.python-bring-api: init at 3.0.0-unstable-2024-02-03
-Date: Sat, 10 Feb 2024 13:30:01 +0000
-Message-ID: <287772.patch.34b27df0ef6d@nixpkgs.nixlore.dev>
-In-Reply-To: <287772@nixpkgs.nixlore.dev>
-References: <287772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.sentry-sdk: 1.40.0 -> 1.40.3
+Date: Sat, 10 Feb 2024 13:30:09 +0000
+Message-ID: <287694.c1937008135@nixpkgs.nixlore.dev>
+In-Reply-To: <287694@nixpkgs.nixlore.dev>
+References: <287694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287772/commits/34b27df0ef6d766d6e9783cc555c451b7a128872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287694#issuecomment-1937008135
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to access the Bring! shopping lists API
+Result of `nixpkgs-review pr 287694` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/eliasball/python-bring-api
----
- .../python-bring-api/default.nix              | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-bring-api/default.nix
+  27 packages failed to build:
 
-diff --git a/pkgs/development/python-modules/python-bring-api/default.nix b/pkgs/development/python-modules/python-bring-api/default.nix
-new file mode 100644
-index 000000000000..a5003690c404
---- /dev/null
-+++ b/pkgs/development/python-modules/python-bring-api/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, setuptools
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "python-bring-api";
-+  version = "3.0.0-unstable-2024-02-03";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "eliasball";
-+    repo = "python-bring-api";
-+    # https://github.com/eliasball/python-bring-api/issues/16
-+    rev = "8043562b22be1f6421a8771774868b105b6ca375";
-+    hash = "sha256-VCGCm9N6pMhEYT9WuWh7qKacZEf6bcIpEsILfCC6his=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "python_bring_api"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Module to access the Bring! shopping lists API";
-+    homepage = "https://github.com/eliasball/python-bring-api";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0d830f5dc02a..d36634ac1e0b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11767,6 +11767,8 @@ self: super: with self; {
- 
-   python-box = callPackage ../development/python-modules/python-box { };
- 
-+  python-bring-api = callPackage ../development/python-modules/python-bring-api { };
-+
-   python-bsblan = callPackage ../development/python-modules/python-bsblan { };
- 
-   python-cinderclient = callPackage ../development/python-modules/python-cinderclient { };
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- skytemple
+- skytemple.dist
+- tribler
+- tts
+- tts.dist
+
+  45 packages built:
+
+- alerta-server
+- alerta-server.dist
+- authentik
+- cura
+- gns3-gui
+- gns3-gui.dist
+- gns3-server
+- gns3-server.dist
+- home-assistant-component-tests.sentry
+- ledfx
+- ledfx.dist
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- moodle-dl
+- moodle-dl.dist
+- mozphab
+- mozphab.dist
+- netbox (netbox_3_7)
+- netbox_3_6
+- notus-scanner (python311Packages.notus-scanner)
+- notus-scanner.dist (python311Packages.notus-scanner.dist)
+- octoprint
+- octoprint.dist
+- ospd-openvas
+- ospd-openvas.dist
+- peering-manager
+- python311Packages.django-rq
+- python311Packages.django-rq.dist
+- python311Packages.sentry-sdk
+- python311Packages.sentry-sdk.dist
+- python311Packages.wagtail-localize
+- python311Packages.wagtail-localize.dist
+- python312Packages.notus-scanner
+- python312Packages.notus-scanner.dist
+- python312Packages.sentry-sdk
+- python312Packages.sentry-sdk.dist

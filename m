@@ -1,34 +1,27 @@
-From: "coxde" <coxde@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: spicetify-nix
-Date: Sat, 10 Feb 2024 13:53:05 +0000
-Message-ID: <287777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sttr: init at 0.2.18
+Date: Sat, 10 Feb 2024 13:54:44 +0000
+Message-ID: <287757.r1873675434@nixpkgs.nixlore.dev>
+In-Reply-To: <287757@nixpkgs.nixlore.dev>
+References: <287757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287777
-X-GitHub-Login: coxde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287757#pullrequestreview-1873675434
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Changes requested.
 
-spicetify-nix is a nix flake for configuring spicetify. Includes packaging for many popular themes and extensions. 
+Result of `nixpkgs-review pr 287757` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Like in https://github.com/NixOS/nixpkgs/pull/111946, it would be great for newbie like me to use it if this fork is in nixpkgs.
+  1 package failed to build:
 
-**Metadata**
-
-* homepage URL: https://github.com/the-argus/spicetify-nix
-* source URL: https://github.com/the-argus/spicetify-nix
-* license: gpl3
-* platforms: linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287777
+- sttr
+```
+┏━ 1 Errors:
+┃ error: hash mismatch in fixed-output derivation '/nix/store/9j4xzfmb7c1g8hrrdhgcx171m74w8z7m-source.drv':
+┃          specified: sha256-i+NwzDVitZOyiEO9M4HahWa9kaDQRBH4uksAG/MMLRU=
+┃             got:    sha256-zZ9zrKUbrRaYQrlUtjOZLfEuiaqp/yyXpOlDspBJbSQ=
+```

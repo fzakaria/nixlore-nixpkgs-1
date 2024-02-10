@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.26.0 -> 2.28.0
-Date: Fri, 09 Feb 2024 22:54:19 +0000
-Message-ID: <281696.c1936709846@nixpkgs.nixlore.dev>
-In-Reply-To: <281696@nixpkgs.nixlore.dev>
-References: <281696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogmouth: use same xdg package as upstream
+Date: Sat, 10 Feb 2024 04:55:34 +0000
+Message-ID: <281901.r1873401712@nixpkgs.nixlore.dev>
+In-Reply-To: <281901@nixpkgs.nixlore.dev>
+References: <281901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281696#issuecomment-1936709846
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281901#pullrequestreview-1873401712
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1441
+Reviewed-by: ghost <ghost@users.noreply.github.com>

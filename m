@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smiley-sans: 1.1.1 -> 2.0.1
-Date: Sat, 10 Feb 2024 11:40:37 +0000
-Message-ID: <287571.merged.1707565237@nixpkgs.nixlore.dev>
-In-Reply-To: <287571@nixpkgs.nixlore.dev>
-References: <287571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ols: nightly-2023-11-04 -> nightly-2024-02-09
+Date: Sat, 10 Feb 2024 11:47:43 +0000
+Message-ID: <287577.rc1485072363@nixpkgs.nixlore.dev>
+In-Reply-To: <287577.patch.3b6ecfeda950@nixpkgs.nixlore.dev>
+References: <287577@nixpkgs.nixlore.dev> <287577.patch.3b6ecfeda950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287571
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287577#discussion_r1485072363
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f19b385c376fb3aef41ab5880979b15e05a704d6.
+> diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "ols";
+> -  version = "nightly-2023-11-04";
+> +  version = "nightly-2024-02-09";
+
+Use the `0-unstable-<date>` format.

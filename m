@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.phpstan: 1.10.44 -> 1.10.57
-Date: Sat, 10 Feb 2024 15:24:46 +0000
-Message-ID: <287707.merged.1707578686@nixpkgs.nixlore.dev>
-In-Reply-To: <287707@nixpkgs.nixlore.dev>
-References: <287707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oelint-adv: 4.1.1 -> 4.2.0
+Date: Sat, 10 Feb 2024 15:24:53 +0000
+Message-ID: <287676.merged.1707578693@nixpkgs.nixlore.dev>
+In-Reply-To: <287676@nixpkgs.nixlore.dev>
+References: <287676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287707
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287676
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c468265140a694830bc8fa3fefbf9d0d1309037.
+Merged into master as da6dca8be5ded377682a879cac994ae007f31329.

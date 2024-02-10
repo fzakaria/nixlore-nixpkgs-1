@@ -1,52 +1,66 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Thomas Watson" <twatson52@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yosys: 0.37 -> 0.38
-Date: Sat, 10 Feb 2024 22:24:11 +0000
-Message-ID: <287887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yosys: 0.37 -> 0.38
+Date: Sat, 10 Feb 2024 22:24:12 +0000
+Message-ID: <287887.patch.65b289f68a2a@nixpkgs.nixlore.dev>
+In-Reply-To: <287887@nixpkgs.nixlore.dev>
+References: <287887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287887/commits/65b289f68a2a677e9d675b849a10c19f3b188252
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/YosysHQ/yosys/releases/tag/yosys-0.38
-
 Also fix test issues on macOS.
-
-Supersedes #287458
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/yosys/default.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287887
-base-commit: 8fe9d0d90a5b89bfb022dd0b2656ce11b389003d
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index 850e02dc6e67..ee8fe6cee576 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -77,13 +77,13 @@ let
+ 
+ in stdenv.mkDerivation (finalAttrs: {
+   pname   = "yosys";
+-  version = "0.37";
++  version = "0.38";
+ 
+   src = fetchFromGitHub {
+     owner = "YosysHQ";
+     repo  = "yosys";
+     rev   = "refs/tags/${finalAttrs.pname}-${finalAttrs.version}";
+-    hash  = "sha256-JRztXMZMBFhdZMeVHkRxFulRrFzyuNaLzcRlmgAz6Gc=";
++    hash  = "sha256-mzMBhnIEgToez6mGFOvO7zBA+rNivZ9OnLQsjBBDamA=";
+   };
+ 
+   enableParallelBuilding = true;
+@@ -107,7 +107,11 @@ in stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     substituteInPlace ./Makefile \
+-      --replace 'echo UNKNOWN' 'echo ${builtins.substring 0 10 finalAttrs.src.rev}'
++      --replace-fail 'echo UNKNOWN' 'echo ${builtins.substring 0 10 finalAttrs.src.rev}'
++
++    # https://github.com/YosysHQ/yosys/pull/4199
++    substituteInPlace ./tests/various/clk2fflogic_effects.sh \
++      --replace-fail 'tail +3' 'tail -n +3'
+ 
+     chmod +x ./misc/yosys-config.in
+     patchShebangs tests ./misc/yosys-config.in
+@@ -135,6 +139,13 @@ in stdenv.mkDerivation (finalAttrs: {
+     echo "BOOST_PYTHON_LIB := -lboost_python${lib.versions.major python3.version}${lib.versions.minor python3.version}" >> Makefile.conf
+   '';
+ 
++  preCheck = ''
++    # autotest.sh automatically compiles a utility during startup if it's out of date.
++    # having N check jobs race to do that creates spurious codesigning failures on macOS.
++    # run it once without asking it to do anything so that compilation is done before the jobs start.
++    tests/tools/autotest.sh
++  '';
++
+   checkTarget = "test";
+   doCheck = true;
+   nativeCheckInputs = [ verilog ];

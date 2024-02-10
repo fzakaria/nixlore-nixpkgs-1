@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog-5_1: 5.1.7 -> 5.1.11
-Date: Sat, 10 Feb 2024 13:29:31 +0000
-Message-ID: <287289.merged.1707571771@nixpkgs.nixlore.dev>
-In-Reply-To: <287289@nixpkgs.nixlore.dev>
-References: <287289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-5_2: init at 5.2.4
+Date: Sat, 10 Feb 2024 13:30:00 +0000
+Message-ID: <287294.merged.1707571800@nixpkgs.nixlore.dev>
+In-Reply-To: <287294@nixpkgs.nixlore.dev>
+References: <287294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287294
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e60eaafbfc8165d6fb7480d31c0655e2d16bed1b.
+Merged into master as 6802719a6b4f3ccaccf78effe0e1ee7c86c679a9.

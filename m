@@ -1,21 +1,15 @@
-From: "lelgenio" <lelgenio@users.noreply.github.com>
+From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Sat, 10 Feb 2024 04:06:22 +0000
-Message-ID: <286284.r1873393220@nixpkgs.nixlore.dev>
-In-Reply-To: <286284@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus: support kernel 6.7
+Date: Sat, 10 Feb 2024 10:02:56 +0000
+Message-ID: <286083.closed.1707559376@nixpkgs.nixlore.dev>
+In-Reply-To: <286083@nixpkgs.nixlore.dev>
+References: <286083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#pullrequestreview-1873393220
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286083
+X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:smiley: :+1: 
-
-It'd be good to have another mac user to actually run `nixpkgs-review` on this and independently test.
-
-Reviewed-by: lelgenio <lelgenio@users.noreply.github.com>
+Closed without merging.

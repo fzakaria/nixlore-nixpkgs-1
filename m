@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gssdp: fix build with `strictDeps = true;`
-Date: Sat, 10 Feb 2024 12:23:40 +0000
-Message-ID: <280712.merged.1707567820@nixpkgs.nixlore.dev>
-In-Reply-To: <280712@nixpkgs.nixlore.dev>
-References: <280712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python311Packages.pysigma: 0.10.10 -> 0.11.0
+Date: Sat, 10 Feb 2024 16:52:25 +0000
+Message-ID: <280938.merged.1707583945@nixpkgs.nixlore.dev>
+In-Reply-To: <280938@nixpkgs.nixlore.dev>
+References: <280938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280712
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2f932e93511d9931d84ca98be917514a69594dea.
+Merged into master as 5e1f07704d66f4359409395167f2e15a8382c027.

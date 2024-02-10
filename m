@@ -1,41 +1,56 @@
-From: "Patka" <patka@patka.dev>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.ilua: fix build
-Date: Sat, 10 Feb 2024 21:35:17 +0000
-Message-ID: <287876.patch.a947b8de7826@nixpkgs.nixlore.dev>
-In-Reply-To: <287876@nixpkgs.nixlore.dev>
-References: <287876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pingus: fix `gcc-13` build failure
+Date: Sat, 10 Feb 2024 21:37:56 +0000
+Message-ID: <287877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287876/commits/a947b8de78262af4f48fd5430bcc1c964cbb83b0
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287877
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ilua/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Without the change the build in `master` fails as
+https://hydra.nixos.org/build/247719962:
 
-diff --git a/pkgs/development/python-modules/ilua/default.nix b/pkgs/development/python-modules/ilua/default.nix
-index 9c6a7f6cb337..9eba6781a413 100644
---- a/pkgs/development/python-modules/ilua/default.nix
-+++ b/pkgs/development/python-modules/ilua/default.nix
-@@ -4,6 +4,7 @@
- , jupyter-console
- , jupyter-core
- , pygments
-+, setuptools
- , termcolor
- , txzmq
- }:
-@@ -18,6 +19,10 @@ buildPythonPackage rec {
-     hash = "sha256-YxV6xC7GS5NXyMPRZN9YIJxamgP2etwrZUAZjk5PjtU=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     jupyter-console
-     jupyter-core
+    In file included from /build/pingus-709546d/src/engine/display/font_description.hpp:23,
+                     from /build/pingus-709546d/src/engine/display/font_description.cpp:17:
+    /build/pingus-709546d/src/util/pathname.hpp:79:3: error: 'uint64_t' does not name a type
+       79 |   uint64_t mtime() const;
+          |   ^~~~~~~~
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287877
+base-commit: 87b1a9fcae2cea6ce60104392576387ad86fb1ac

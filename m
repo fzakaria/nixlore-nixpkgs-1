@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] remnote: 1.13.34 -> 1.13.52
-Date: Sat, 10 Feb 2024 15:47:52 +0000
-Message-ID: <287580.merged.1707580072@nixpkgs.nixlore.dev>
-In-Reply-To: <287580@nixpkgs.nixlore.dev>
-References: <287580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] cargo-flamegraph: 0.6.4 -> 0.6.5
+Date: Sat, 10 Feb 2024 15:47:59 +0000
+Message-ID: <287575.merged.1707580079@nixpkgs.nixlore.dev>
+In-Reply-To: <287575@nixpkgs.nixlore.dev>
+References: <287575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287575
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as d8ac72fed2eb24ab47343f923a2bc0ebae1af85b.
+Merged into release-23.11 as f019548f3162aceca7a5249b1f22dbd121c19351.

@@ -1,33 +1,57 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] haskellPackages.tar-conduit: temporarily pin to 0.4.1 to fix correctness bug
-Date: Sat, 10 Feb 2024 17:15:05 +0000
-Message-ID: <287823.patch.65b9499b84bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] tests.haskell.shellFor: change from using linear to cereal
+Date: Sat, 10 Feb 2024 17:15:06 +0000
+Message-ID: <287823.patch.9cc4b19ee67c@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/65b9499b84bde1af8c256cec92950668cf97aca9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/9cc4b19ee67ccf6a7137d2570fc788f8cad8382b
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+The current version of linear (1.22) has incorrect constraints in its
+cabal file (which has been corrected in a revision), so it is causing
+this test to fail.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index dcc070a67202..7d8ad48419e0 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2526,6 +2526,10 @@ self: super: {
-   ekg-core = assert super.ekg-core.version == "0.1.1.7"; doJailbreak super.ekg-core;
-   hasura-ekg-core = doJailbreak super.hasura-ekg-core;
+This commit just switches to another arbitrary package (cereal) for the
+tests.
+---
+ pkgs/test/haskell/shellFor/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/test/haskell/shellFor/default.nix b/pkgs/test/haskell/shellFor/default.nix
+index 83daf079cc0f..82cd9e38e731 100644
+--- a/pkgs/test/haskell/shellFor/default.nix
++++ b/pkgs/test/haskell/shellFor/default.nix
+@@ -1,7 +1,7 @@
+ { lib, writeText, haskellPackages, cabal-install }:
  
-+  # tar-conduit-0.4.0 has a correctness bug that is fixed in 0.4.1:
-+  # https://github.com/snoyberg/tar-conduit/issues/37
-+  tar-conduit = assert super.tar-conduit.version == "0.4.0"; super.tar-conduit_0_4_1;
-+
-   # Test suite doesn't support hspec 2.8
-   # https://github.com/zellige/hs-geojson/issues/29
-   geojson = dontCheck super.geojson;
+ (haskellPackages.shellFor {
+-  packages = p: [ p.constraints p.linear ];
++  packages = p: [ p.constraints p.cereal ];
+   # WARNING: When updating this, make sure that the libraries passed to
+   # `extraDependencies` are not actually transitive dependencies of libraries in
+   # `packages` above.  We explicitly want to test that it is possible to specify
+@@ -14,8 +14,8 @@
+     mkdir -p "$sourceRoot"
+     cd "$sourceRoot"
+     tar -xf ${haskellPackages.constraints.src}
+-    tar -xf ${haskellPackages.linear.src}
+-    cp ${writeText "cabal.project" "packages: constraints* linear*"} cabal.project
++    tar -xf ${haskellPackages.cereal.src}
++    cp ${writeText "cabal.project" "packages: constraints* cereal*"} cabal.project
+   '';
+   buildPhase = ''
+     export HOME=$(mktemp -d)
+@@ -37,7 +37,7 @@
+     fi
+ 
+     # Check packages arg
+-    cabal v2-build --offline --verbose constraints linear --ghc-options="-O0 -j$NIX_BUILD_CORES"
++    cabal v2-build --offline --verbose constraints cereal --ghc-options="-O0 -j$NIX_BUILD_CORES"
+   '';
+   installPhase = ''
+     touch $out

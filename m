@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osrm-backend: fix `gcc-13` build
-Date: Sat, 10 Feb 2024 17:58:25 +0000
-Message-ID: <287830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osrm-backend: fix `gcc-13` build
+Date: Sat, 10 Feb 2024 17:58:26 +0000
+Message-ID: <287830.patch.52eea7def29f@nixpkgs.nixlore.dev>
+In-Reply-To: <287830@nixpkgs.nixlore.dev>
+References: <287830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287830/commits/52eea7def29f0fbac97a3bb96b0b96b46ea180db
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,57 @@ https://hydra.nixos.org/build/247690774:
    /build/source/include/util/coordinate.hpp:66:34: error: 'int32_t' is not a member of 'std'
       66 | using FixedLatitude = Alias<std::int32_t, tag::latitude>;
          |                                  ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/osrm-backend/default.nix | 16 ++++++++++++++--
+ pkgs/top-level/all-packages.nix       |  2 +-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287830
-base-commit: ef6206934d5726ed9315ac78879f5ba2a6b55785
+diff --git a/pkgs/servers/osrm-backend/default.nix b/pkgs/servers/osrm-backend/default.nix
+index 454cb7abc1c5..bf1d588ff1a6 100644
+--- a/pkgs/servers/osrm-backend/default.nix
++++ b/pkgs/servers/osrm-backend/default.nix
+@@ -1,4 +1,4 @@
+-{lib, stdenv, fetchFromGitHub, cmake, pkg-config, bzip2, libxml2, libzip, boost179, lua, luabind, tbb, expat}:
++{lib, stdenv, fetchFromGitHub, fetchpatch, cmake, pkg-config, bzip2, libxml2, libzip, boost179, lua, luabind, tbb, expat}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "osrm-backend";
+@@ -15,12 +15,24 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ bzip2 libxml2 libzip boost179 lua luabind tbb expat ];
+ 
+-  patches = [ ./darwin.patch ];
++  patches = [
++    # gcc-13 build fix:
++    #   https://github.com/Project-OSRM/osrm-backend/pull/6632
++    (fetchpatch {
++      name = "gcc-13.patch";
++      url = "https://github.com/Project-OSRM/osrm-backend/commit/af59a9cfaee4d601b5c88391624a05f2a38da17b.patch";
++      hash = "sha256-dB9JP/DrJXpFGLD/paein2z64UtHIYZ17ycb91XWpEI=";
++    })
++
++    ./darwin.patch
++  ];
+ 
+   env.NIX_CFLAGS_COMPILE = toString [
+     # Needed with GCC 12
+     "-Wno-error=stringop-overflow"
+     "-Wno-error=uninitialized"
++    # Needed for GCC 13
++    "-Wno-error=array-bounds"
+   ];
+ 
+   postInstall = "mkdir -p $out/share/osrm-backend && cp -r ../profiles $out/share/osrm-backend/profiles";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 639142f3b882..131a25140668 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26685,7 +26685,7 @@ with pkgs;
+ 
+   openxr-loader = callPackage ../development/libraries/openxr-loader { };
+ 
+-  osrm-backend = disable-warnings-if-gcc13 (callPackage ../servers/osrm-backend { });
++  osrm-backend = callPackage ../servers/osrm-backend { };
+ 
+   oven-media-engine = callPackage ../servers/misc/oven-media-engine { };
+ 

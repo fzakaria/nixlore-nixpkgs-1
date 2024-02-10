@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prqlc: 0.11.1 -> 0.11.4
-Date: Sat, 10 Feb 2024 09:29:59 +0000
-Message-ID: <287132.r1873605910@nixpkgs.nixlore.dev>
-In-Reply-To: <287132@nixpkgs.nixlore.dev>
-References: <287132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang_odbc_javac: 25.3.2.8 -> 25.3.2.9
+Date: Sat, 10 Feb 2024 10:27:04 +0000
+Message-ID: <287338.c1936965423@nixpkgs.nixlore.dev>
+In-Reply-To: <287338@nixpkgs.nixlore.dev>
+References: <287338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287132#pullrequestreview-1873605910
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287338#issuecomment-1936965423
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+unless I'm wrong, the failures of mercury and not-much bower are not related.

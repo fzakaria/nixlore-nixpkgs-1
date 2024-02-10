@@ -1,33 +1,42 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] bench: allow optparse-applicative >= 0.18
-Date: Sat, 10 Feb 2024 17:14:41 +0000
-Message-ID: <287823.patch.c6d6fc10eea7@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] haskellPackages.filepath-bytestring: disable equivalency test suite
+Date: Sat, 10 Feb 2024 17:14:42 +0000
+Message-ID: <287823.patch.42cf316cee8e@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/c6d6fc10eea700e6cc4d0f88017b2b8a84ea0d2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/42cf316cee8e2c6a0778e76b177eecbeffb8a41d
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+filepath >= 1.4.100.4 and filepath-bytestring have diverged which is
+okay, though, at least for now.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../haskell-modules/configuration-common.nix           | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 49ca0c9a1c4c..6e7555dc8ddc 100644
+index 6e7555dc8ddc..97883648b30a 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -707,6 +707,10 @@ self: super: {
-   xsd = dontCheck super.xsd;
-   zip-archive = dontCheck super.zip-archive;  # https://github.com/jgm/zip-archive/issues/57
+@@ -1897,8 +1897,16 @@ self: super: {
+     "--haddock-option=--optghc=-fno-safe-haskell"
+   ] super.alg;
  
-+  # 2023-01-11: Too strict bounds on optparse-applicative
-+  # https://github.com/Gabriella439/bench/issues/49
-+  bench = doJailbreak super.bench;
++  # Windows.normalise changed in filepath >= 1.4.100.4 which fails the equivalency
++  # test suite. This is of no great consequence for us, though.
++  # Patch solving this has been submitted to upstream by me (@sternenseemann).
++  filepath-bytestring =
++    lib.warnIf
++      (lib.versionAtLeast super.filepath-bytestring.version "1.4.100.4")
++      "filepath-bytestring override may be obsolete"
++      dontCheck super.filepath-bytestring;
 +
-   # 2023-06-26: Test failure: https://hydra.nixos.org/build/224869905
-   comfort-blas = dontCheck super.comfort-blas;
+   # Break out of overspecified constraint on QuickCheck.
+-  filepath-bytestring = doJailbreak super.filepath-bytestring;
+   haddock-library = doJailbreak super.haddock-library;
  
+   # Test suite has overly strict bounds on tasty, jailbreaking fails.

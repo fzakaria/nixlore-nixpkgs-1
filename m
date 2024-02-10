@@ -1,38 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eksctl: 0.170.0 -> 0.171.0
+Subject: [PATCH 1/1] istioctl: 1.20.2 -> 1.20.3
 Date: Sat, 10 Feb 2024 06:32:53 +0000
-Message-ID: <287669.patch.a2fea7db0396@nixpkgs.nixlore.dev>
-In-Reply-To: <287669@nixpkgs.nixlore.dev>
-References: <287669@nixpkgs.nixlore.dev>
+Message-ID: <287670.patch.31ca7ca2418d@nixpkgs.nixlore.dev>
+In-Reply-To: <287670@nixpkgs.nixlore.dev>
+References: <287670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287669/commits/a2fea7db0396c790e3ebf26ac4ed9a7c15e65dce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287670/commits/31ca7ca2418de76468018eca1c49f8387a5c99bc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ek/eksctl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/istioctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ek/eksctl/package.nix b/pkgs/by-name/ek/eksctl/package.nix
-index 784d50ed5128..e4b00212265b 100644
---- a/pkgs/by-name/ek/eksctl/package.nix
-+++ b/pkgs/by-name/ek/eksctl/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/applications/networking/cluster/istioctl/default.nix b/pkgs/applications/networking/cluster/istioctl/default.nix
+index 24a0df3f70b5..4c19d2404834 100644
+--- a/pkgs/applications/networking/cluster/istioctl/default.nix
++++ b/pkgs/applications/networking/cluster/istioctl/default.nix
+@@ -2,15 +2,15 @@
  
  buildGoModule rec {
-   pname = "eksctl";
--  version = "0.170.0";
-+  version = "0.171.0";
+   pname = "istioctl";
+-  version = "1.20.2";
++  version = "1.20.3";
  
    src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
+     owner = "istio";
+     repo = "istio";
      rev = version;
--    hash = "sha256-aYkydocr5PDpxUYO4Cee2AbNQzBgjJRdRo3lonQRPy8=";
-+    hash = "sha256-+kM/RKC/HxGRH3qOzlhkzaxj1l60D+6aNGIkrDuTk7A=";
+-    hash = "sha256-0Ep7HPc+1e2M87Z6qCKvAxpYxWjajruTrpP9EBe1PC0=";
++    hash = "sha256-NimwuQj/EvWtXt87LgHWwcZ2hAd548o/agXY4TVK63o=";
    };
+-  vendorHash = "sha256-o9NFRVAY5AD5CB9GGSJTvxJM6uXBrDQVBy1slOByIrU=";
++  vendorHash = "sha256-4HzUsTLt4R35TS4jKOmrKW0At9q8W61TU+NTQ/K7Axk=";
  
-   vendorHash = "sha256-cuLzn0OZ5VC+RWGsJ8DCdJN8wm0DrsjH55K/cnyuqB8=";
+   nativeBuildInputs = [ installShellFiles ];
+ 

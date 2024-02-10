@@ -1,61 +1,167 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages: Avoid re-enabling previously disabled tests
-Date: Sat, 10 Feb 2024 14:52:41 +0000
-Message-ID: <287794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages: avoid re-enabling previously disabled tests
+Date: Sat, 10 Feb 2024 14:52:42 +0000
+Message-ID: <287794.patch.df284fa43c93@nixpkgs.nixlore.dev>
+In-Reply-To: <287794@nixpkgs.nixlore.dev>
+References: <287794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287794/commits/df284fa43c9365e1e03b08cda09b5e3ff83e2cfc
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The intent of all doCheck = <condition>, where condition is possibly true, is to disable
+the tests in a specific case. However, as currently written, this also has the effect of
+re-enabling the tests, even if they have been disabled by an override before, e.g. to
+mkDerivation.
 
-The intent of all `doCheck = <condition>`, where condition is possibly true, is to disable the tests in a specific case. However, as currently written, this also has the effect of re-enabling the tests, even if they have been disabled by an override before, e.g. to `mkDerivation`.
+This also affects the default value given in mkDerivation, which is !isCross. Before this
+change, aeson for example, would have been built with tests when cross-compiling, which
+was not intended.
 
-This also affects the default value given in mkDerivation, which is `!isCross`. Before this change, aeson for example, would have been built with tests when cross-compiling, which was not intended.
-
-The proper way is to set the `doCheck = false` attribute only conditionally, and otherwise rely on a previous override or the default value given in `mkDerivation`.
-
-## Things done
-
-The first commit fixes things as described.
-
-The effect can be seen when trying to build `pkgsCross.musl64.haskellPackages.aeson`. This is currently broken, because the hadrian-based GHC 9.6.x doesn't provide `ghc-iserv`, so it can't build template haskell. But this fails when building the **tests**, which should have been disabled before via the default in mkDerivation: `doCheck ? !isCross`.
-
-After this commit, `pkgsCross.musl64.haskellPackages.aeson` builds without tests and thus succeeds.
-
-The second commit introduces a `dontCheckIf` utility function to avoid such problems in the future.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The proper way is to set the doCheck = false attribute only conditionally, and otherwise
+rely on a previous override or the default value given in mkDerivation.
 ---
+ .../haskell-modules/configuration-common.nix  | 43 ++++++++++---------
+ .../haskell-modules/configuration-nix.nix     |  9 ++--
+ 2 files changed, 27 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287794
-base-commit: 85ebf8847ebcfa8316b8ff21135163887c7fc481
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index ccb2a145effe..64b388e5e57a 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -145,11 +145,11 @@ self: super: {
+   czipwith = doJailbreak super.czipwith;
+ 
+   # Deal with infinite and NaN values generated by QuickCheck-2.14.3
+-  aeson = overrideCabal {
++  aeson = overrideCabal (lib.optionalAttrs pkgs.stdenv.hostPlatform.is32bit {
+     # aeson's test suite includes some tests with big numbers that fail on 32bit
+     # https://github.com/haskell/aeson/issues/1060
+-    doCheck = !pkgs.stdenv.hostPlatform.is32bit;
+-  } (appendPatches [
++    doCheck = false;
++  }) (appendPatches [
+     (pkgs.fetchpatch {
+       name = "aeson-quickcheck-2.14.3-double-workaround.patch";
+       url = "https://github.com/haskell/aeson/commit/58766a1916b4980792763bab74f0c86e2a7ebf20.patch";
+@@ -1320,9 +1320,10 @@ self: super: {
+ 
+   # Requires pg_ctl command during tests
+   beam-postgres = overrideCabal (drv: {
+-    # https://github.com/NixOS/nixpkgs/issues/198495
+-    doCheck = pkgs.postgresql.doCheck;
+     testToolDepends = (drv.testToolDepends or []) ++ [pkgs.postgresql];
++  } // lib.optionalAttrs (!pkgs.postgresql.doCheck) {
++    # https://github.com/NixOS/nixpkgs/issues/198495
++    doCheck = false;
+   }) super.beam-postgres;
+ 
+   # PortMidi needs an environment variable to have ALSA find its plugins:
+@@ -1364,8 +1365,6 @@ self: super: {
+           sed -i test/PostgreSQL/Test.hs \
+             -e s^host=localhost^^
+         '';
+-        # https://github.com/NixOS/nixpkgs/issues/198495
+-        doCheck = pkgs.postgresql.doCheck;
+         # Match the test suite defaults (or hardcoded values?)
+         preCheck = drv.preCheck or "" + ''
+           PGUSER=esqutest
+@@ -1379,6 +1378,9 @@ self: super: {
+           pkgs.postgresql
+           pkgs.postgresqlTestHook
+         ];
++      } // lib.optionalAttrs (!pkgs.postgresql.doCheck) {
++        # https://github.com/NixOS/nixpkgs/issues/198495
++        doCheck = false;
+       })
+       super.esqueleto;
+ 
+@@ -1482,14 +1484,11 @@ self: super: {
+           sed -i test/PgInit.hs \
+             -e s^'host=" <> host <> "'^^
+         '';
+-        doCheck =
+-          # https://github.com/commercialhaskell/stackage/issues/6884
+-          # persistent-postgresql-2.13.5.1 needs persistent-test >= 2.13.1.3 which
+-          # is incompatible with the stackage version of persistent, so the tests
+-          # are disabled temporarily.
+-          false
+-          # https://github.com/NixOS/nixpkgs/issues/198495
+-          && pkgs.postgresql.doCheck;
++        # https://github.com/commercialhaskell/stackage/issues/6884
++        # persistent-postgresql-2.13.5.1 needs persistent-test >= 2.13.1.3 which
++        # is incompatible with the stackage version of persistent, so the tests
++        # are disabled temporarily.
++        doCheck = false;
+         preCheck = drv.preCheck or "" + ''
+           PGDATABASE=test
+           PGUSER=test
+@@ -1498,6 +1497,9 @@ self: super: {
+           pkgs.postgresql
+           pkgs.postgresqlTestHook
+         ];
++      } // lib.optionalAttrs (!pkgs.postgresql.doCheck) {
++        # https://github.com/NixOS/nixpkgs/issues/198495
++        doCheck = false;
+       })
+       super.persistent-postgresql;
+ 
+@@ -1665,12 +1667,13 @@ self: super: {
+     testToolDepends = drv.testToolDepends or [] ++ [
+       pkgs.postgresql pkgs.postgresqlTestHook
+     ];
+-    # https://github.com/NixOS/nixpkgs/issues/198495
+-    doCheck = pkgs.postgresql.doCheck;
+     preCheck = drv.preCheck or "" + ''
+       # empty string means use default connection
+       export DATABASE_URL=""
+     '';
++  } // lib.optionalAttrs (!pkgs.postgresql.doCheck) {
++    # https://github.com/NixOS/nixpkgs/issues/198495
++    doCheck = false;
+   }) (super.pg-client.override {
+     resource-pool = self.hasura-resource-pool;
+     ekg-core = self.hasura-ekg-core;
+@@ -2133,9 +2136,9 @@ self: super: {
+ 
+   # Tests need to lookup target triple x86_64-unknown-linux
+   # https://github.com/llvm-hs/llvm-hs/issues/334
+-  llvm-hs = overrideCabal {
+-    doCheck = pkgs.stdenv.targetPlatform.system == "x86_64-linux";
+-  } super.llvm-hs;
++  llvm-hs = overrideCabal (lib.optionalAttrs (pkgs.stdenv.targetPlatform.system != "x86_64-linux") {
++    doCheck = false;
++  }) super.llvm-hs;
+ 
+   # Fix build with bytestring >= 0.11 (GHC 9.2)
+   # https://github.com/llvm-hs/llvm-hs/pull/389
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 44780fe5e5db..8d976685e57a 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1103,7 +1103,7 @@ self: super: builtins.intersectAttrs super {
+   rel8 = pkgs.lib.pipe super.rel8 [
+     (addTestToolDepend pkgs.postgresql)
+     # https://github.com/NixOS/nixpkgs/issues/198495
+-    (overrideCabal { doCheck = pkgs.postgresql.doCheck; })
++    (overrideCabal (lib.optionalAttrs (!pkgs.postgresql.doCheck) { doCheck = false; }))
+   ];
+ 
+   # Wants running postgresql database accessible over ip, so postgresqlTestHook
+@@ -1178,10 +1178,9 @@ self: super: builtins.intersectAttrs super {
+ 
+   # Some hash implementations are x86 only, but part of the test suite.
+   # So executing and building it on non-x86 platforms will always fail.
+-  hashes = overrideCabal {
+-    doCheck = with pkgs.stdenv; hostPlatform == buildPlatform
+-      && buildPlatform.isx86;
+-  } super.hashes;
++  hashes = overrideCabal (lib.optionalAttrs (!pkgs.stdenv.hostPlatform.isx86) {
++    doCheck = false;
++  }) super.hashes;
+ 
+   # Tries to access network
+   aws-sns-verify = dontCheck super.aws-sns-verify;

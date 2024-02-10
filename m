@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gradle_7: 7.6.3 -> 7.6.4
-Date: Sat, 10 Feb 2024 11:47:34 +0000
-Message-ID: <286511.c1936983690@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 11:47:41 +0000
+Message-ID: <286511.c1936983722@nixpkgs.nixlore.dev>
 In-Reply-To: <286511@nixpkgs.nixlore.dev>
 References: <286511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286511#issuecomment-1936983690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286511#issuecomment-1936983722
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

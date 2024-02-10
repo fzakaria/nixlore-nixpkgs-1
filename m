@@ -1,25 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Plasma 6
-Date: Sat, 10 Feb 2024 15:50:15 +0000
-Message-ID: <286522.rc1485177865@nixpkgs.nixlore.dev>
-In-Reply-To: <286522.rc1485177691@nixpkgs.nixlore.dev>
-References: <286522@nixpkgs.nixlore.dev> <286522.rc1485177691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netevent: 20201018 -> 20230429
+Date: Sat, 10 Feb 2024 15:56:39 +0000
+Message-ID: <286404.c1937049905@nixpkgs.nixlore.dev>
+In-Reply-To: <286404@nixpkgs.nixlore.dev>
+References: <286404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1485177865
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286404#issuecomment-1937049905
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -848,9 +857,7 @@ let
->              order = "user,group,default";
->              debug = true;
->            }; }
-> -          { name = "kwallet5"; enable = cfg.enableKwallet; control = "optional"; modulePath = "${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so"; settings = {
-> -            kwalletd = "${pkgs.plasma5Packages.kwallet.bin}/bin/kwalletd5";
-> -          }; }
-> +          { name = "kwallet"; enable = cfg.kwallet.enable; control = "optional"; modulePath = "${cfg.kwallet.package}/lib/security/pam_kwallet5.so"; }
+Result of `nixpkgs-review pr 286404` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-_Yes_
+  3 packages built:
+
+- netevent
+- netevent.doc
+- netevent.man

@@ -1,57 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_odbc_javac: 25.3.2.8 -> 25.3.2.9
-Date: Sat, 10 Feb 2024 02:17:11 +0000
-Message-ID: <287338.c1936816153@nixpkgs.nixlore.dev>
-In-Reply-To: <287338@nixpkgs.nixlore.dev>
-References: <287338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] c-blosc2: init at 2.13.2, python3Packages.blosc2: 2.3.2 -> 2.5.1
+Date: Sat, 10 Feb 2024 02:23:38 +0000
+Message-ID: <287081.c1936818264@nixpkgs.nixlore.dev>
+In-Reply-To: <287081@nixpkgs.nixlore.dev>
+References: <287081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287338#issuecomment-1936816153
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287081#issuecomment-1936818264
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Hmm neither of those really feel appropriate here.
 
-  2 packages failed to build:
+I'd expect this to work out just fine:
 
-- mercury
-- notmuch-bower
+```nix
+  inherit (callPackages ../development/libraries/c-biosc { })
+    c-biosc c-biosc2;
+```
 
-  34 packages built:
+Or is there a problem with this?
 
-- akkoma
-- cl
-- couchdb3
-- elixir (elixir_1_15)
-- elixir-ls
-- elixir_1_10
-- elixir_1_11
-- elixir_1_12
-- elixir_1_13
-- elixir_1_14
-- elixir_1_16
-- elvis-erlang
-- erlang (erlang_25)
-- erlang-ls
-- erlang_javac
-- erlang_nox
-- erlang_odbc
-- erlang_odbc_javac
-- erlfmt
-- lfe (lfe_2_1)
-- livebook
-- mix2nix
-- mobilizon
-- plausible
-- pleroma
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- rebar
-- rebar3
-- sonic-pi
-- tsung
-- wings
-- yaws
+> Have you considered the ghetto option of simply making the checker ignore any attrnames ending in a digit?
+
+I have considered it, but it feels like a hack, which I'm really not fond of!
+
+It's actually really interesting to have this restriction, because it highlights the problem of multiple package versions and encourages exploration of better solutions.
+
+Even the above recommendation already has the benefit of being explicit about multiple attributes coming from the same source, which is a step in the right direction for future improvements.

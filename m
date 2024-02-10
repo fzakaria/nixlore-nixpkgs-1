@@ -1,229 +1,50 @@
-From: "mschwaig" <mschwaig@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/33]_rocmPackages.*_5.7.1=E2=86=92_6.0.2?=
-Date: Sat, 10 Feb 2024 20:40:10 +0000
-Message-ID: <287846.c1937115666@nixpkgs.nixlore.dev>
-In-Reply-To: <287846@nixpkgs.nixlore.dev>
-References: <287846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] paperless-ngx: 2.4.3 -> 2.5.0
+Date: Sat, 10 Feb 2024 20:40:28 +0000
+Message-ID: <287863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846#issuecomment-1937115666
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287863
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  14 packages marked as broken and skipped:
+## Description of changes
 
-- rocmPackages.llvm.flang
-- rocmPackages.llvm.flang.doc
-- rocmPackages.llvm.flang.info
-- rocmPackages.llvm.flang.man
-- rocmPackages.llvm.libclc
-- rocmPackages.rdc
-- rocmPackages.rdc.doc
-- rocmPackages_5.llvm.flang
-- rocmPackages_5.llvm.flang.doc
-- rocmPackages_5.llvm.flang.info
-- rocmPackages_5.llvm.flang.man
-- rocmPackages_5.llvm.libclc
-- rocmPackages_5.rdc
-- rocmPackages_5.rdc.doc
+https://github.com/paperless-ngx/paperless-ngx/releases/tag/v2.5.0
 
-  13 packages failed to build:
+## Things done
 
-- magma (magma-hip ,magma_2_7_2)
-- magma_2_6_2
-- opensyclWithRocm
-- rocmPackages.composable_kernel
-- rocmPackages.migraphx
-- rocmPackages.miopen (rocmPackages.miopen-hip)
-- rocmPackages.miopen-opencl
-- rocmPackages.rccl
-- rocmPackages.rocmlir
-- rocmPackages.rocmlir-rock
-- rocmPackages.rocmlir.external
-- rocmPackages.rocprofiler
-- rocmPackages_5.rocprofiler
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  175 packages built:
+---
 
-- blender-hip
-- rocmPackages.clang-ocl
-- rocmPackages.clr
-- rocmPackages.clr.icd
-- rocmPackages.half
-- rocmPackages.hip-common
-- rocmPackages.hipblas
-- rocmPackages.hipcc
-- rocmPackages.hipcub
-- rocmPackages.hipfft
-- rocmPackages.hipfort
-- rocmPackages.hipify
-- rocmPackages.hiprand
-- rocmPackages.hipsolver
-- rocmPackages.hipsparse
-- rocmPackages.hsa-amd-aqlprofile-bin
-- rocmPackages.llvm.bintools
-- rocmPackages.llvm.clang
-- rocmPackages.llvm.clang-tools-extra
-- rocmPackages.llvm.clang-tools-extra.doc
-- rocmPackages.llvm.clang-tools-extra.info
-- rocmPackages.llvm.clang-tools-extra.man
-- rocmPackages.llvm.clang-unwrapped
-- rocmPackages.llvm.clang-unwrapped.doc
-- rocmPackages.llvm.clang-unwrapped.info
-- rocmPackages.llvm.clang-unwrapped.man
-- rocmPackages.llvm.compiler-rt
-- rocmPackages.llvm.libc
-- rocmPackages.llvm.libc.doc
-- rocmPackages.llvm.libcxx
-- rocmPackages.llvm.libcxx.doc
-- rocmPackages.llvm.libcxxabi
-- rocmPackages.llvm.libunwind
-- rocmPackages.llvm.libunwind.doc
-- rocmPackages.llvm.lld
-- rocmPackages.llvm.lld.doc
-- rocmPackages.llvm.lldb
-- rocmPackages.llvm.lldb.doc
-- rocmPackages.llvm.lldb.info
-- rocmPackages.llvm.lldb.man
-- rocmPackages.llvm.llvm
-- rocmPackages.llvm.llvm.doc
-- rocmPackages.llvm.llvm.info
-- rocmPackages.llvm.llvm.man
-- rocmPackages.llvm.mlir
-- rocmPackages.llvm.openmp
-- rocmPackages.llvm.openmp.doc
-- rocmPackages.llvm.openmp.info
-- rocmPackages.llvm.openmp.man
-- rocmPackages.llvm.polly
-- rocmPackages.llvm.polly.doc
-- rocmPackages.llvm.polly.info
-- rocmPackages.llvm.polly.man
-- rocmPackages.llvm.pstl
-- rocmPackages.llvm.rocmClangStdenv
-- rocmPackages.rocalution
-- rocmPackages.rocblas
-- rocmPackages.rocdbgapi
-- rocmPackages.rocdbgapi.doc
-- rocmPackages.rocfft
-- rocmPackages.rocgdb
-- rocmPackages.rocm-cmake
-- rocmPackages.rocm-comgr
-- rocmPackages.rocm-core
-- rocmPackages.rocm-device-libs
-- rocmPackages.rocm-docs-core
-- rocmPackages.rocm-docs-core.dist
-- rocmPackages.rocm-runtime
-- rocmPackages.rocm-smi
-- rocmPackages.rocm-thunk
-- rocmPackages.rocminfo
-- rocmPackages.rocprim
-- rocmPackages.rocr-debug-agent
-- rocmPackages.rocsolver
-- rocmPackages.rocsparse
-- rocmPackages.rocthrust
-- rocmPackages.roctracer
-- rocmPackages.rocwmma
-- rocmPackages.rpp (rocmPackages.rpp-hip)
-- rocmPackages.rpp-cpu
-- rocmPackages.rpp-opencl
-- rocmPackages.tensile
-- rocmPackages.tensile.dist
-- rocmPackages_5.clang-ocl
-- rocmPackages_5.clr
-- rocmPackages_5.clr.icd
-- rocmPackages_5.composable_kernel
-- rocmPackages_5.half
-- rocmPackages_5.hip-common
-- rocmPackages_5.hipblas
-- rocmPackages_5.hipcc
-- rocmPackages_5.hipcub
-- rocmPackages_5.hipfft
-- rocmPackages_5.hipfort
-- rocmPackages_5.hipify
-- rocmPackages_5.hiprand
-- rocmPackages_5.hipsolver
-- rocmPackages_5.hipsparse
-- rocmPackages_5.hsa-amd-aqlprofile-bin
-- rocmPackages_5.llvm.bintools
-- rocmPackages_5.llvm.clang
-- rocmPackages_5.llvm.clang-tools-extra
-- rocmPackages_5.llvm.clang-tools-extra.doc
-- rocmPackages_5.llvm.clang-tools-extra.info
-- rocmPackages_5.llvm.clang-tools-extra.man
-- rocmPackages_5.llvm.clang-unwrapped
-- rocmPackages_5.llvm.clang-unwrapped.doc
-- rocmPackages_5.llvm.clang-unwrapped.info
-- rocmPackages_5.llvm.clang-unwrapped.man
-- rocmPackages_5.llvm.compiler-rt
-- rocmPackages_5.llvm.libc
-- rocmPackages_5.llvm.libc.doc
-- rocmPackages_5.llvm.libcxx
-- rocmPackages_5.llvm.libcxx.doc
-- rocmPackages_5.llvm.libcxxabi
-- rocmPackages_5.llvm.libunwind
-- rocmPackages_5.llvm.libunwind.doc
-- rocmPackages_5.llvm.lld
-- rocmPackages_5.llvm.lld.doc
-- rocmPackages_5.llvm.lldb
-- rocmPackages_5.llvm.lldb.doc
-- rocmPackages_5.llvm.lldb.info
-- rocmPackages_5.llvm.lldb.man
-- rocmPackages_5.llvm.llvm
-- rocmPackages_5.llvm.llvm.doc
-- rocmPackages_5.llvm.llvm.info
-- rocmPackages_5.llvm.llvm.man
-- rocmPackages_5.llvm.mlir
-- rocmPackages_5.llvm.openmp
-- rocmPackages_5.llvm.openmp.doc
-- rocmPackages_5.llvm.openmp.info
-- rocmPackages_5.llvm.openmp.man
-- rocmPackages_5.llvm.polly
-- rocmPackages_5.llvm.polly.doc
-- rocmPackages_5.llvm.polly.info
-- rocmPackages_5.llvm.polly.man
-- rocmPackages_5.llvm.pstl
-- rocmPackages_5.llvm.rocmClangStdenv
-- rocmPackages_5.migraphx
-- rocmPackages_5.miopen (rocmPackages_5.miopen-hip)
-- rocmPackages_5.miopen-opencl
-- rocmPackages_5.miopengemm
-- rocmPackages_5.miopengemm.doc
-- rocmPackages_5.rccl
-- rocmPackages_5.rocalution
-- rocmPackages_5.rocblas
-- rocmPackages_5.rocdbgapi
-- rocmPackages_5.rocdbgapi.doc
-- rocmPackages_5.rocfft
-- rocmPackages_5.rocgdb
-- rocmPackages_5.rocm-cmake
-- rocmPackages_5.rocm-comgr
-- rocmPackages_5.rocm-core
-- rocmPackages_5.rocm-device-libs
-- rocmPackages_5.rocm-docs-core
-- rocmPackages_5.rocm-docs-core.dist
-- rocmPackages_5.rocm-runtime
-- rocmPackages_5.rocm-smi
-- rocmPackages_5.rocm-thunk
-- rocmPackages_5.rocminfo
-- rocmPackages_5.rocmlir
-- rocmPackages_5.rocmlir-rock
-- rocmPackages_5.rocmlir.external
-- rocmPackages_5.rocprim
-- rocmPackages_5.rocr-debug-agent
-- rocmPackages_5.rocsolver
-- rocmPackages_5.rocsparse
-- rocmPackages_5.rocthrust
-- rocmPackages_5.roctracer
-- rocmPackages_5.rocwmma
-- rocmPackages_5.rpp (rocmPackages_5.rpp-hip)
-- rocmPackages_5.rpp-cpu
-- rocmPackages_5.rpp-opencl
-- rocmPackages_5.tensile
-- rocmPackages_5.tensile.dist
+Add a :+1: [reaction] to [pull requests you find important].
 
-  Screenshot illustrating what failed and crazy long build times.
-![rocm_build_results_crop](https://github.com/NixOS/nixpkgs/assets/3856390/04578c39-709d-4840-b2de-21921c842c6c)
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287863
+base-commit: c00ace12ae50ead6c5ae4e21146336277827910b

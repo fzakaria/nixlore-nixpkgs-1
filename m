@@ -1,8 +1,8 @@
 From: "nix-julia" <nix-julia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus: support kernel 6.7
-Date: Sat, 10 Feb 2024 10:02:56 +0000
-Message-ID: <286083.closed.1707559376@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 10:05:04 +0000
+Message-ID: <286083.reopened.1707559504@nixpkgs.nixlore.dev>
 In-Reply-To: <286083@nixpkgs.nixlore.dev>
 References: <286083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

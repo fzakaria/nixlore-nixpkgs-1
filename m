@@ -1,19 +1,23 @@
-From: "josephsurin" <josephsurin@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flatter: init at 0-unstable-2023-08-10
-Date: Sat, 10 Feb 2024 14:10:40 +0000
-Message-ID: <287778.c1937016960@nixpkgs.nixlore.dev>
-In-Reply-To: <287778@nixpkgs.nixlore.dev>
-References: <287778@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s: k3s_1_27 -> k3s_1_28
+Date: Sat, 10 Feb 2024 14:13:22 +0000
+Message-ID: <287782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287778#issuecomment-1937016960
-X-GitHub-Login: josephsurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287782
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287778` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+k3s: k3s_1_27 -> k3s_1_28
 
-  1 package built:
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/287344
 
-- flatter
+ping @euank @Mic92 @yajo @wrmilling
+
+## This PR is ready to be merged.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287782
+base-commit: 55725130384a70d0803d76a5e595b620762e50b6

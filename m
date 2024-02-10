@@ -1,32 +1,51 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "hexclover" <hexclover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yara: make patch unconditional
-Date: Sat, 10 Feb 2024 12:19:05 +0000
-Message-ID: <287755.patch.5e84b19d9114@nixpkgs.nixlore.dev>
-In-Reply-To: <287755@nixpkgs.nixlore.dev>
-References: <287755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.plugin-git: fix hash
+Date: Sat, 10 Feb 2024 12:22:23 +0000
+Message-ID: <287756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287755/commits/5e84b19d911434d206bee21259afc60ce3527b00
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287756
+X-GitHub-Login: hexclover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/yara/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/yara/default.nix b/pkgs/tools/security/yara/default.nix
-index 946a424ca681..a03763603382 100644
---- a/pkgs/tools/security/yara/default.nix
-+++ b/pkgs/tools/security/yara/default.nix
-@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
-     hash = "sha256-axHFy7YwLhhww+lh+ORyW6YG+T385msysIHK5SMyhMk=";
-   };
- 
--  # FIXME: make unconditional on staging
--  patches = lib.optionals (!stdenv.hostPlatform.isGnu && !stdenv.hostPlatform.isDarwin) [
-+  patches = [
-     (fetchpatch {
-       name = "musl.patch";
-       url = "https://github.com/VirusTotal/yara/commit/515ed861cf30e154b14a69ffd46c347fb81df72f.patch";
+In https://github.com/NixOS/nixpkgs/pull/287591, the revision was updated for `fetchFromGitHub` but the hash was not, so the build either fails or produces exactly the old output! This PR updates the hash to the correct one.
+
+Thank the original author @GaetanLepage and reviewer @UnsolvedCypher. Also thank @jhillyerd for making a new release :-)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287756
+base-commit: 1ab54f84dcd5ba80790ae7e9d593285d9b86b958

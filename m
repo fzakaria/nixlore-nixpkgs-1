@@ -1,15 +1,20 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
-Date: Sat, 10 Feb 2024 18:12:57 +0000
-Message-ID: <287796.c1937086570@nixpkgs.nixlore.dev>
-In-Reply-To: <287796@nixpkgs.nixlore.dev>
-References: <287796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-23.11] Electron updates
+Date: Sat, 10 Feb 2024 18:13:58 +0000
+Message-ID: <287832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#issuecomment-1937086570
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287832
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank now it should be good imho
+Bot-based backport to `release-23.11`, triggered by a label in #287045.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287832
+base-commit: 69c2d9c0c1a495501f1e224622950637aea831aa

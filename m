@@ -1,50 +1,49 @@
-From: "emilylange" <git@emilylange.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitea: warn when using `services.gitea` with forgejo
-Date: Sat, 10 Feb 2024 19:56:39 +0000
-Message-ID: <287856.patch.ca3cfc841aa9@nixpkgs.nixlore.dev>
-In-Reply-To: <287856@nixpkgs.nixlore.dev>
-References: <287856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.deepsparse: init at 1.8.0
+Date: Sat, 10 Feb 2024 19:58:37 +0000
+Message-ID: <287857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287856/commits/ca3cfc841aa9a064462b19b4559efa06433d9725
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287857
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since this is no longer supported and we have a dedicated module for
-forgejo for quite some time now.
+## Description of changes
 
-Such warning is, however, becoming more and more important, since
-forgejo is no longer a soft-fork of gitea, but rather a hard-fork.
+Add python package [deepsparse](https://docs.neuralmagic.com/products/deepsparse).
 
-And as such, it will slowly but surely no longer be a drop-in
-replacement.
+## Things done
 
-Additionally, I hope that this warning will prevent users from
-reporting issues with forgejo to nixos/gitea maintainers.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-The accompanying forgejo.md, from which the manual section is created,
-will be updated over the next few weeks when forgejo officially
-publishes their blog post about all this and the way forward, so we can
-link to it.
 ---
- nixos/modules/services/misc/gitea.nix | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
-index d0135b2ba7ac..08feea853e47 100644
---- a/nixos/modules/services/misc/gitea.nix
-+++ b/nixos/modules/services/misc/gitea.nix
-@@ -681,6 +681,11 @@ in
-       optional (cfg.database.password != "") "config.services.gitea.database.password will be stored as plaintext in the Nix store. Use database.passwordFile instead." ++
-       optional (cfg.extraConfig != null) ''
-         services.gitea.`extraConfig` is deprecated, please use services.gitea.`settings`.
-+      '' ++
-+      optional (lib.getName cfg.package == "forgejo") ''
-+        Running forgejo via services.gitea.package is no longer supported.
-+        Please use services.forgejo instead.
-+        See https://nixos.org/manual/nixos/unstable/#module-forgejo for migration instructions.
-       '';
- 
-     # Create database passwordFile default when password is configured.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287857
+base-commit: 31ab43f312ccf9d99ce528ca5c15935510fc1b97

@@ -1,57 +1,39 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "FavoritoHJS" <FavoritoHJS@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sptk: fix `gcc-13` build failure
-Date: Sat, 10 Feb 2024 23:33:07 +0000
-Message-ID: <287898.patch.ea3da05805c4@nixpkgs.nixlore.dev>
-In-Reply-To: <287898@nixpkgs.nixlore.dev>
-References: <287898@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_python311Packages.jupyterlab_4.0.12_=E2=86=92_4?= =?utf-8?q?.1.0?=
+Date: Sat, 10 Feb 2024 23:36:22 +0000
+Message-ID: <287899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287898/commits/ea3da05805c4a2b56510e9f22a0c29f1c0a5f0e9
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287899
+X-GitHub-Login: FavoritoHJS
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on` master` as
-https://hydra.nixos.org/build/247569562:
+- Package name: python311Packages.jupyterlab
+- Latest released version: 4.1.0
 
-    /build/source/src/conversion/autocorrelation_to_composite_sinusoidal_modeling.cc:25:1: error: 'uint64_t' does not name a type
-       25 | uint64_t CalculateBinomialCoefficient(int n, int k) {
-          | ^~~~~~~~
-    /build/source/src/conversion/autocorrelation_to_composite_sinusoidal_modeling.cc:21:1: note: 'uint64_t' is defined in header '<cstdint>'; did you forget to '#include <cstdint>'?
-       20 | #include <cmath>      // std::acos, std::fabs, std::pow
-      +++ |+#include <cstdint>
-       21 | #include <cstddef>    // std::size_t
+- Current version on the unstable channel: 4.0.12
+- Current version on the stable/release channel: 4.0.6
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+Why do I have to manually search where the fuck `lib.teams.jupyter.members` is defined instead of it appearing in a symbols popup... thanks for nothing githell
+@GaetanLepage @natsukium @thomasjm
+
+might want to check the automatic update alerts, i think this is the second time in a row y'all didn't get alerted of an update.
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
 ---
- pkgs/development/libraries/sptk/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/libraries/sptk/default.nix b/pkgs/development/libraries/sptk/default.nix
-index 3ad693ae5368..07b9bf3eb3c9 100644
---- a/pkgs/development/libraries/sptk/default.nix
-+++ b/pkgs/development/libraries/sptk/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , cmake
- , fetchFromGitHub
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,6 +16,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-lIyOcN2AR3ilUZ9stpicjbwlredbwgGPwmMICxZEijU=";
-   };
- 
-+  patches = [
-+    # Fix gcc-13 build failure:
-+    #   https://github.com/sp-nitech/SPTK/pull/57
-+    (fetchpatch {
-+      name = "gcc-13.patch";
-+      url = "https://github.com/sp-nitech/SPTK/commit/060bc2ad7a753c1f9f9114a70d4c4337b91cb7e0.patch";
-+      hash = "sha256-QfzpIS63LZyTHAaMGUZh974XLRNZLQG3om7ZJJ4RlgE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-   ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287899

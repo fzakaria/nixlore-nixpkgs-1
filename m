@@ -1,43 +1,39 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] haskellPackages.crypton-connection: remove obsolete override
-Date: Sat, 10 Feb 2024 17:15:09 +0000
-Message-ID: <287823.patch.83387128d7a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] haskellPackages.extensions: jailbreak
+Date: Sat, 10 Feb 2024 17:15:10 +0000
+Message-ID: <287823.patch.83c6ef3b9c75@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/83387128d7a9fe25d79173dd9c5f59b2e3d48f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/83c6ef3b9c75a50456309d5e1361c86311e43d69
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Allow building with hspec-hedgehog 0.1.1.0 https://github.com/kowainik/extensions/pull/92
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 -------
- 1 file changed, 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 71c457ded600..2d02fa5f2765 100644
+index 2d02fa5f2765..19be69145ca3 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1300,11 +1300,6 @@ self: super: {
-   dhall-nixpkgs = self.generateOptparseApplicativeCompletions [ "dhall-to-nixpkgs" ] (doJailbreak super.dhall-nixpkgs);
-   dhall-yaml = self.generateOptparseApplicativeCompletions ["dhall-to-yaml-ng" "yaml-to-dhall"] super.dhall-yaml;
+@@ -77,12 +77,13 @@ self: super: {
  
--  crypton-connection = super.crypton-connection.override {
--    # requires tls >= 1.7
--    tls = self.tls_1_9_0;
+   # Extensions wants the latest version of Cabal for its list of Haskell
+   # language extensions.
+-  extensions = super.extensions.override {
++  # 2024-01-15: jailbreak to allow hspec-hedgehog 0.1.1.0 https://github.com/kowainik/extensions/pull/92
++  extensions = doJailbreak (super.extensions.override {
+     Cabal =
+       if versionOlder self.ghc.version "9.6"
+       then self.Cabal_3_10_2_1
+       else null; # use GHC bundled version
 -  };
--
-   # musl fixes
-   # dontCheck: use of non-standard strptime "%s" which musl doesn't support; only used in test
-   unix-time = if pkgs.stdenv.hostPlatform.isMusl then dontCheck super.unix-time else super.unix-time;
-@@ -2343,8 +2338,6 @@ self: super: {
-     language-docker = self.language-docker_11_0_0;
-   };
++  });
  
--  nix-tree = super.nix-tree;
--
-   # test suite requires stack to run, https://github.com/dino-/photoname/issues/24
-   photoname = dontCheck super.photoname;
- 
+   #######################################
+   ### HASKELL-LANGUAGE-SERVER SECTION ###

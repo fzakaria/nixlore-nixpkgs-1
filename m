@@ -1,56 +1,33 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] pkgsStatic.haskellPackages: use haskell.packages.ghc94
-Date: Sat, 10 Feb 2024 17:14:32 +0000
-Message-ID: <287823.patch.dd8abb912117@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] haskellPackages.lzma-conduit: lift overly strict bounds
+Date: Sat, 10 Feb 2024 17:14:33 +0000
+Message-ID: <287823.patch.c1ac4da312d1@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/dd8abb912117202ddf9c1e288a421d2f330e6273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/c1ac4da312d1d2b2e15300f009b6c617ab55750e
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC 9.6 doesn't build with static rts etc. with hadrian:
-https://github.com/NixOS/nixpkgs/issues/208959
-
-Using GHC 9.4 is a bit safer than 9.8, since packages are generally more
-likely to build with the older GHC.
 ---
- pkgs/top-level/all-packages.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7728a213abea..143066888e28 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16226,9 +16226,11 @@ with pkgs;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 44c30e619583..93cbdf7b71f1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -517,6 +517,10 @@ self: super: {
+   # Generally a slightly packaging hostile bound practice.
+   matterhorn = doJailbreak super.matterhorn;
  
-   haskellPackages = dontRecurseIntoAttrs
-     # Prefer native-bignum to avoid linking issues with gmp
-+    # GHC 9.6 rts can't be built statically with hadrian, so we need to use 9.4
-+    # until 9.8 is ready
-+    (if stdenv.hostPlatform.isStatic then haskell.packages.native-bignum.ghc94
-     # JS backend can't use gmp
--    (if stdenv.hostPlatform.isStatic || stdenv.hostPlatform.isGhcjs
--    then haskell.packages.native-bignum.ghc96
-+    else if stdenv.hostPlatform.isGhcjs then haskell.packages.native-bignum.ghc96
-     else haskell.packages.ghc96)
-   // { __recurseIntoDerivationForReleaseJobs = true; };
- 
-@@ -16242,10 +16244,11 @@ with pkgs;
-   # plain, cross-compiled compiler (which is only theoretical at the moment).
-   ghc = targetPackages.haskellPackages.ghc or
-     # Prefer native-bignum to avoid linking issues with gmp
-+    # Use 9.4 for static over broken 9.6
-+    (if stdenv.targetPlatform.isStatic then haskell.compiler.native-bignum.ghc94
-     # JS backend can't use GMP
--    (if stdenv.targetPlatform.isStatic || stdenv.targetPlatform.isGhcjs
--       then haskell.compiler.native-bignum.ghc96
--       else haskell.compiler.ghc96);
-+    else if stdenv.targetPlatform.isGhcjs then haskell.compiler.native-bignum.ghc96
-+    else haskell.compiler.ghc96);
- 
-   alex = haskell.lib.compose.justStaticExecutables haskellPackages.alex;
- 
++  # Too strict bounds on transformers and resourcet
++  # https://github.com/alphaHeavy/lzma-conduit/issues/23
++  lzma-conduit = doJailbreak super.lzma-conduit;
++
+   # 2020-06-05: HACK: does not pass own build suite - `dontCheck`
+   hnix = dontCheck (super.hnix.override {
+     # 2023-12-11: Needs older core due to remote

@@ -1,44 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syn2mas: 0.7.0 -> 0.8.0
+Subject: [PATCH 1/1] otpclient: 3.3.0 -> 3.5.0
 Date: Sat, 10 Feb 2024 11:00:48 +0000
-Message-ID: <287731.patch.fe797561031d@nixpkgs.nixlore.dev>
-In-Reply-To: <287731@nixpkgs.nixlore.dev>
-References: <287731@nixpkgs.nixlore.dev>
+Message-ID: <287732.patch.404c702b97b1@nixpkgs.nixlore.dev>
+In-Reply-To: <287732@nixpkgs.nixlore.dev>
+References: <287732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287731/commits/fe797561031dfc0de6dcac6d92875935b8772b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287732/commits/404c702b97b19e9c208d7ba1dfe9d67e9a46cd9a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sy/syn2mas/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/otpclient/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sy/syn2mas/package.nix b/pkgs/by-name/sy/syn2mas/package.nix
-index d6d30b6c8ed1..6a147a2d647e 100644
---- a/pkgs/by-name/sy/syn2mas/package.nix
-+++ b/pkgs/by-name/sy/syn2mas/package.nix
-@@ -5,18 +5,18 @@
+diff --git a/pkgs/applications/misc/otpclient/default.nix b/pkgs/applications/misc/otpclient/default.nix
+index 15e2154bdfc0..328735d6d4a5 100644
+--- a/pkgs/applications/misc/otpclient/default.nix
++++ b/pkgs/applications/misc/otpclient/default.nix
+@@ -20,13 +20,13 @@
  
- buildNpmPackage rec {
-   pname = "syn2mas";
--  version = "0.7.0";
-+  version = "0.8.0";
+ stdenv.mkDerivation rec {
+   pname = "otpclient";
+-  version = "3.3.0";
++  version = "3.5.0";
  
    src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "matrix-authentication-service";
-     rev = "v${version}";
--    hash = "sha256-foipChunzRKIbeO+O+XYx0luzaA0G9LKrH59luQl9R0=";
-+    hash = "sha256-DPGigs6DifTRa7VQVHgizZ3BUy3FPX3YhZi++yoBFBA=";
+     owner = "paolostivanin";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ca0lGlpR9ynaGQPNLoe7/MegXcyRxLltF/65DJC3830=";
++    hash = "sha256-MiWEnyhHo6+3woWi4Vf75s+cfzJSPE0xdnvuPbsxrsc=";
    };
  
-   sourceRoot = "source/tools/syn2mas";
- 
--  npmDepsHash = "sha256-CdEjfT4rXINv0Fzy56T//XftuAzrn03lQd76/PC2QR8=";
-+  npmDepsHash = "sha256-HvBFuRyP1APg5V+yhvlODAJ02MEkdpuLfNjWB/UT2vg=";
- 
-   dontBuild = true;
- 
+   nativeBuildInputs = [

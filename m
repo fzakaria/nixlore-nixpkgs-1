@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages: 16.0.6 -> 17.0.6 on Linux
-Date: Sat, 10 Feb 2024 15:41:39 +0000
-Message-ID: <285333.c1937046787@nixpkgs.nixlore.dev>
-In-Reply-To: <285333@nixpkgs.nixlore.dev>
-References: <285333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glasskube: init at 0.0.4
+Date: Sat, 10 Feb 2024 16:46:11 +0000
+Message-ID: <285513.c1937060171@nixpkgs.nixlore.dev>
+In-Reply-To: <285513@nixpkgs.nixlore.dev>
+References: <285513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285333#issuecomment-1937046787
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285513#issuecomment-1937060171
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17 rejects it.  Presumably before it just ignored it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3418

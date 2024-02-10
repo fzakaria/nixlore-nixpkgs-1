@@ -1,48 +1,44 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lektor: fix build
-Date: Sat, 10 Feb 2024 15:09:16 +0000
-Message-ID: <287799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lektor: fix build
+Date: Sat, 10 Feb 2024 15:09:17 +0000
+Message-ID: <287799.patch.1fd3f0542efb@nixpkgs.nixlore.dev>
+In-Reply-To: <287799@nixpkgs.nixlore.dev>
+References: <287799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287799/commits/1fd3f0542efbcb8332bbd9cc595a8e431af871ea
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-see https://hydra.nixos.org/build/249314281
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/lektor/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287799
-base-commit: c65ffe3f171d721f017b3397f9fcbc00e091f242
+diff --git a/pkgs/tools/misc/lektor/default.nix b/pkgs/tools/misc/lektor/default.nix
+index 1b20b4355d8e..aef55ffb9b1f 100644
+--- a/pkgs/tools/misc/lektor/default.nix
++++ b/pkgs/tools/misc/lektor/default.nix
+@@ -20,7 +20,8 @@ let
+       });
+     };
+   };
+-in python.pkgs.buildPythonApplication rec {
++in
++python.pkgs.buildPythonApplication rec {
+   pname = "lektor";
+   version = "3.4.0b8";
+   format = "pyproject";
+@@ -70,6 +71,11 @@ in python.pkgs.buildPythonApplication rec {
+     pytest-click
+     pytest-mock
+     pytestCheckHook
++    pythonRelaxDepsHook
++  ];
++
++  pythonRelaxDeps = [
++    "werkzeug"
+   ];
+ 
+   postInstall = ''

@@ -1,28 +1,15 @@
-From: "Ligthiago" <Ligthiago@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sesh: init at 0.12.0
-Date: Sat, 10 Feb 2024 19:32:42 +0000
-Message-ID: <287838.rc1485223098@nixpkgs.nixlore.dev>
-In-Reply-To: <287838.patch.ba695f9ebfd5@nixpkgs.nixlore.dev>
-References: <287838@nixpkgs.nixlore.dev> <287838.patch.ba695f9ebfd5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stlink: set darwin badPlatforms
+Date: Sat, 10 Feb 2024 19:33:40 +0000
+Message-ID: <287801.c1937103090@nixpkgs.nixlore.dev>
+In-Reply-To: <287801@nixpkgs.nixlore.dev>
+References: <287801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287838#discussion_r1485223098
-X-GitHub-Login: Ligthiago
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287801#issuecomment-1937103090
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Smart session manager for the terminal.";
-> +    homepage = "https://github.com/joshmedeski/sesh";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ Meliketoaste ];
-> +  };
-> +
-
-```suggestion
-```
+So how do you think the change will be solved? Keep a 1.7.0 with patch or completely cancel the support for darwin.

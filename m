@@ -1,52 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purescript: 0.15.14 -> 0.15.15
-Date: Sat, 10 Feb 2024 22:59:33 +0000
-Message-ID: <287890.patch.3efdb8d6faaa@nixpkgs.nixlore.dev>
-In-Reply-To: <287890@nixpkgs.nixlore.dev>
-References: <287890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sgx-azure-dcap-client: fix `gcc-13` build failure
+Date: Sat, 10 Feb 2024 23:03:45 +0000
+Message-ID: <287891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287890/commits/3efdb8d6faaaf908036584b55b5a6db88ccbd1ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287891
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/purescript/purescript/default.nix           | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Without the change build fails on `master` as
+https://hydra.nixos.org/build/247706272:
 
-diff --git a/pkgs/development/compilers/purescript/purescript/default.nix b/pkgs/development/compilers/purescript/purescript/default.nix
-index 35fdf3d369b1..cbb938b28b96 100644
---- a/pkgs/development/compilers/purescript/purescript/default.nix
-+++ b/pkgs/development/compilers/purescript/purescript/default.nix
-@@ -15,7 +15,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "purescript";
--  version = "0.15.14";
-+  version = "0.15.15";
- 
-   # These hashes can be updated automatically by running the ./update.sh script.
-   src =
-@@ -25,17 +25,17 @@ in stdenv.mkDerivation rec {
-       then
-       fetchurl {
-         url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos-arm64.tar.gz";
--        sha256 = "1sc8ygiha980wbg60bkinvvpdn4bdasq9zffanbxck8msdwxc4zx";
-+        sha256 = "0bi231z1yhb7kjfn228wjkj6rv9lgpagz9f4djr2wy3kqgck4xg0";
-       }
-       else
-       fetchurl {
-         url = "https://github.com/${pname}/${pname}/releases/download/v${version}/macos.tar.gz";
--        sha256 = "01973wiybblfbgjbqrhr8435y6jk6c94i667nr3zxkxy4np3lv3q";
-+        sha256 = "178ix54k2yragcgn0j8z1cfa78s1qbh1bsx3v9jnngby8igr6yn3";
-       })
-     else
-     fetchurl {
-       url = "https://github.com/${pname}/${pname}/releases/download/v${version}/linux64.tar.gz";
--      sha256 = "0i717gb4d21m0pi1k90g5diq3yja1pwlw6ripv0d70jdnd9gsdl9";
-+      sha256 = "1w4jgjpfhaw3gkx9sna64lq9m030x49w4lwk01ik5ci0933imzj3";
-     };
- 
- 
+    local_cache.cpp: In function 'void throw_if(bool, const std::string&)':
+    local_cache.cpp:40:20: error: 'runtime_error' is not a member of 'std'
+       40 |         throw std::runtime_error(error);
+          |                    ^~~~~~~~~~~~~
+    local_cache.cpp:17:1: note: 'std::runtime_error' is defined in header '<stdexcept>'; did you forget to '#include <stdexcept>'?
+       16 | #include <sys/file.h>
+      +++ |+#include <stdexcept>
+       17 | #include <sys/stat.h>
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287891
+base-commit: e05648ed37cf79ba55babb70a22909d370e84c29

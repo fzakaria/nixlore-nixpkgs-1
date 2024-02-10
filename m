@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx5-openbangla-keyboard package does not work
-Date: Sat, 10 Feb 2024 11:52:44 +0000
-Message-ID: <271697.closed.1707565964@nixpkgs.nixlore.dev>
-In-Reply-To: <271697@nixpkgs.nixlore.dev>
-References: <271697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clash-meta: rename to mihomo
+Date: Sat, 10 Feb 2024 16:39:13 +0000
+Message-ID: <271658.c1937058792@nixpkgs.nixlore.dev>
+In-Reply-To: <271658@nixpkgs.nixlore.dev>
+References: <271658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271697
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/271658#issuecomment-1937058792
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg eval

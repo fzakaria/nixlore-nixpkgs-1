@@ -1,34 +1,30 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] darcs: simplify flag override
-Date: Sat, 10 Feb 2024 17:14:55 +0000
-Message-ID: <287823.patch.c2a3a06e0fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] haskell.packages.ghc98.hourglass: disable broken test suite
+Date: Sat, 10 Feb 2024 17:14:56 +0000
+Message-ID: <287823.patch.429c0aea4b38@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/c2a3a06e0fbce8fac7238cf97448ff91aab4df23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/429c0aea4b38f935bc674ef920dc4ed29578ae4b
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 671ad0dd82ab..8d3a9a44c9b3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31015,9 +31015,8 @@ with pkgs;
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+index e24dd6c6a101..31f8781c2b4a 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.8.x.nix
+@@ -103,6 +103,7 @@ self: super: {
+   #
+   unordered-containers = dontCheck super.unordered-containers; # ChasingBottoms doesn't support base 4.20
+   lifted-base = dontCheck super.lifted-base; # doesn't compile with transformers == 0.6.*
++  hourglass = dontCheck super.hourglass; # umaintained, test suite doesn't compile anymore
  
-   daktilo = callPackage ../tools/misc/daktilo { };
- 
--  darcs = haskell.lib.compose.overrideCabal (drv: {
--    configureFlags = (lib.remove "-flibrary" drv.configureFlags or []) ++ ["-f-library"];
--  }) (haskell.lib.compose.justStaticExecutables haskell.packages.ghc94.darcs);
-+  darcs = haskell.lib.compose.disableCabalFlag "library"
-+    (haskell.lib.compose.justStaticExecutables haskell.packages.ghc94.darcs);
- 
-   darkman = callPackage ../applications/misc/darkman { };
- 
+   #
+   # Other build fixes

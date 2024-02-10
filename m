@@ -1,27 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
-Date: Sat, 10 Feb 2024 16:32:03 +0000
-Message-ID: <287796.rc1485191486@nixpkgs.nixlore.dev>
-In-Reply-To: <287796.rc1485159384@nixpkgs.nixlore.dev>
-References: <287796@nixpkgs.nixlore.dev> <287796.rc1485159384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openloco: 23.02 -> 24.01.1
+Date: Sat, 10 Feb 2024 16:32:18 +0000
+Message-ID: <287797.c1937057394@nixpkgs.nixlore.dev>
+In-Reply-To: <287797@nixpkgs.nixlore.dev>
+References: <287797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485191486
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287797#issuecomment-1937057394
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mimikatz/package.nix b/pkgs/by-name/mi/mimikatz/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/share/mimikatz
-> +    cp -a * $out/share/mimikatz
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
+Result of `nixpkgs-review pr 287797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not planned.
+  1 package built:
+
+- openloco

@@ -1,53 +1,96 @@
-From: "NeverBehave" <NeverBehave@users.noreply.github.com>
+From: "NeverBehave" <git@never.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.ioncube-loader: init at 13.0.2
-Date: Sat, 10 Feb 2024 00:07:34 +0000
-Message-ID: <287617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.ioncube-loader: init at 13.0.2
+Date: Sat, 10 Feb 2024 00:07:35 +0000
+Message-ID: <287617.patch.33eb2e8a9c60@nixpkgs.nixlore.dev>
+In-Reply-To: <287617@nixpkgs.nixlore.dev>
+References: <287617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287617/commits/33eb2e8a9c60d08b7ef3d77422007105ae3a10de
 X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-ioncube-loader is an extension to use ionCube-encoded files on a web server.
-
-I am not entirely sure if ts(thread safety) version should be controlled by a parameter and right now they are ignored (file ends with `_ts`).
-
-This PR has not yet built: I do a simple drv locally to test it but not against the whole nixpkgs. Any docs to test extension I could take a look? Thanks!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../php-packages/ioncube-loader/default.nix   | 57 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/php-packages/ioncube-loader/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287617
-base-commit: 82b583ba2ba2e5706b35dbe23f31362e62be2a9d
+diff --git a/pkgs/development/php-packages/ioncube-loader/default.nix b/pkgs/development/php-packages/ioncube-loader/default.nix
+new file mode 100644
+index 000000000000..290abdffbedd
+--- /dev/null
++++ b/pkgs/development/php-packages/ioncube-loader/default.nix
+@@ -0,0 +1,57 @@
++{ stdenv
++, lib
++, fetchzip
++, php
++}:
++
++let
++  phpVersion = lib.versions.majorMinor php.version;
++
++  variant = {
++    "aarch64-darwin" = {
++      url = "https://web.archive.org/web/20240209234707/https://downloads.ioncube.com/loader_downloads/ioncube_loaders_dar_arm64.tar.gz";
++      sha256 = "sha256-J6+bOXX9uRdrGouMAxt7nROjjfH4P2txb1hmPoHUmdM=";
++      prefix = "dar";
++    };
++    "aarch64-linux" = {
++      url = "https://web.archive.org/web/20240209234617/https://downloads.ioncube.com/loader_downloads/ioncube_loaders_lin_aarch64.tar.gz";
++      sha256 = "sha256-oOO4zr0CssxVGIUIfmAujILqOfQf8dJPADkr03a8HAs=";
++      prefix = "lin";
++    };
++    "x86_64-linux" = {
++      url = "https://web.archive.org/web/20240209052345if_/https://downloads.ioncube.com/loader_downloads/ioncube_loaders_lin_x86-64.tar.gz";
++      sha256 = "sha256-rsXKgxKHldBKDjJTsOdJP4SxfxLmMPDY+GizBpuDeyw=";
++      prefix = "lin";
++    };
++    "x86_64-darwin" = {
++      url = "https://web.archive.org/web/20240209234406/https://downloads.ioncube.com/loader_downloads/ioncube_loaders_mac_x86-64.tar.gz";
++      sha256 = "sha256-bz2hQOaFbXePa8MhAZHESpZMRjjBH51IgvbR2EfBYMg=";
++      prefix = "mac";
++    };
++  };
++in
++stdenv.mkDerivation {
++  version = "13.0.2";
++  pname = "ioncube-loader";
++  extensionName = "ioncube-loader";
++
++  src = fetchzip {
++    url = variant.${stdenv.hostPlatform.system}.url;
++    sha256 = variant.${stdenv.hostPlatform.system}.sha256;
++  };
++
++  installPhase = ''
++    mkdir -p $out/lib/php/extensions
++    cp $src/ioncube_loader_${variant.${stdenv.hostPlatform.system}.prefix}_${phpVersion}.so $out/lib/php/extensions/ioncube-loader.so
++  '';
++
++  meta = with lib; {
++    description = "Use ionCube-encoded files on a web server";
++    changelog = "https://www.ioncube.com/loaders.php";
++    homepage = "https://www.ioncube.com";
++    sourceProvenance = [ sourceTypes.binaryNativeCode ];
++    license = licenses.unfree;
++    maintainers = with maintainers; [ neverbehave ];
++    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++  };
++}
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 345ed56b95e7..a1e9f801e3b0 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -260,6 +260,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+     inotify = callPackage ../development/php-packages/inotify { };
+ 
++    ioncube-loader = callPackage ../development/php-packages/ioncube-loader { };
++
+     mailparse = callPackage ../development/php-packages/mailparse { };
+ 
+     maxminddb = callPackage ../development/php-packages/maxminddb { };

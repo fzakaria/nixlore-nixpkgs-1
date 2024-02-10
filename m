@@ -1,23 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/logiops: init
-Date: Sat, 10 Feb 2024 13:58:37 +0000
-Message-ID: <287399.rc1485121637@nixpkgs.nixlore.dev>
-In-Reply-To: <287399.patch.14d265d20e3d@nixpkgs.nixlore.dev>
-References: <287399@nixpkgs.nixlore.dev> <287399.patch.14d265d20e3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
+Date: Sat, 10 Feb 2024 14:04:04 +0000
+Message-ID: <287497.rc1485123677@nixpkgs.nixlore.dev>
+In-Reply-To: <287497.rc1484395218@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev> <287497.rc1484395218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1485121637
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485123677
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/logiops.nix b/nixos/modules/services/hardware/logiops.nix
-> @@ -0,0 +1,164 @@
-> +{ config, lib, pkgs, ... }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -41948,4 +41948,6 @@ with pkgs;
+>    insulator2 = callPackage ../applications/misc/insulator2 {};
+>  
+>    animdl = python3Packages.callPackage ../applications/video/animdl { };
 > +
-> +let
-> +  inherit (lib) mdDoc mkEnableOption mkIf mkOption types;
-> +  cfg = config.services.keyd;
+> +  one-click-backup = qt6Packages.callPackage ../applications/backup/nis-one-click-backup { };
 
-Is this correct? I would've expected it to say `cfg = config.services.logiops`
+Use `qt6.wrapQtAppsHook`.

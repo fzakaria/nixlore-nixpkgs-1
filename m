@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jan: init at 0.4.6
-Date: Sat, 10 Feb 2024 13:35:33 +0000
-Message-ID: <287000.merged.1707572133@nixpkgs.nixlore.dev>
-In-Reply-To: <287000@nixpkgs.nixlore.dev>
-References: <287000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrpc: 3.2.0 -> 3.3.0
+Date: Sat, 10 Feb 2024 13:49:13 +0000
+Message-ID: <286659.rc1485116165@nixpkgs.nixlore.dev>
+In-Reply-To: <286659.rc1485046314@nixpkgs.nixlore.dev>
+References: <286659@nixpkgs.nixlore.dev> <286659.rc1485046314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286659#discussion_r1485116165
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6dbda4cd940421b58c789fe7de24b82f7e9e4a1d.
+> diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
+> @@ -1,41 +1,31 @@
+>  { lib
+>  , buildNpmPackage
+>  , fetchFromGitHub
+> -, fetchpatch
+> -}:
+> -
+> -buildNpmPackage {
+> +}: buildNpmPackage {
+
+I can inherit it inside src, that's not exactly a problem. But I've went ahead with rec anyway.

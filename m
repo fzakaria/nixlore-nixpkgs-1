@@ -1,25 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: Avoid re-enabling previously disabled tests
-Date: Sat, 10 Feb 2024 18:09:32 +0000
-Message-ID: <287794.c1937085851@nixpkgs.nixlore.dev>
-In-Reply-To: <287794@nixpkgs.nixlore.dev>
-References: <287794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
+Date: Sat, 10 Feb 2024 18:11:05 +0000
+Message-ID: <287796.rc1485210797@nixpkgs.nixlore.dev>
+In-Reply-To: <287796.rc1485187255@nixpkgs.nixlore.dev>
+References: <287796@nixpkgs.nixlore.dev> <287796.rc1485187255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287794#issuecomment-1937085851
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485210797
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The alternative is of course to have the following which doesn't need a new library function.
+> diff --git a/pkgs/by-name/mi/mimikatz/package.nix b/pkgs/by-name/mi/mimikatz/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    hash = "sha256-wmatI/rEMziBdNiA3HE3MJ0ckdpvsD+LdbB7SKOYdI0=";
+> +    stripRoot=false;
+> +  };
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/share/mimikatz
+> +    cp -a * $out/share/mimikatz
 
-```
-overrideCabal (drv: {
-  doCheck = !stdenv.hostPlatform.is32bit && drv.doCheck;
-}
-```
-
-> This is currently broken, because the hadrian-based GHC 9.6.x doesn't provide ghc-iserv, so it can't build template haskell.
-
-FTR, I don't think that's the issue. It would surprise me if GHC uses iserv somehow without `-fexternal-interpreter` being passed.
+According to the usage on red teaming and pentesting activity, also `stdenv.is64bit` is not applicable here, because the pentester Linux could be 32-bit what the important aspect that the pentester knows is that the target Windows machine should be 64-bit.

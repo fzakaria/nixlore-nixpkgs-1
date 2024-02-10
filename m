@@ -1,51 +1,37 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "Tim Cuthbertson" <tim@gfxmonk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] musl: add unreleased upstream patch; fixes NixOS#285141
-Date: Sat, 10 Feb 2024 01:53:45 +0000
-Message-ID: <287631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] musl: add unreleased upstream patch; fixes NixOS#285141
+Date: Sat, 10 Feb 2024 01:53:46 +0000
+Message-ID: <287631.patch.457efcf7936b@nixpkgs.nixlore.dev>
+In-Reply-To: <287631@nixpkgs.nixlore.dev>
+References: <287631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287631/commits/457efcf7936bf273e4b483dbe41c650565e58cf6
 X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Building musl on Darwin results in unreadable symlinks (#285141). Patch has been committed upstream, but not yet released.
-
-I've only included the patch when building on Darwin. It'd have no effect on linux so might as well save some unnecessary rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/musl/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287631
-base-commit: f37ba1976518f61217dcee655412288b09441cde
+diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+index 9f7867065ea8..fcf8b255f572 100644
+--- a/pkgs/os-specific/linux/musl/default.nix
++++ b/pkgs/os-specific/linux/musl/default.nix
+@@ -77,7 +77,13 @@ stdenv.mkDerivation rec {
+       url = "https://git.musl-libc.org/cgit/musl/patch/?id=751bee0ee727e8d8b003c87cff77ac76f1dbecd6";
+       sha256 = "sha256-qCw132TCSaZrkISmtDb8Q8ufyt8sAJdwACkvfwuoi/0=";
+     })
+-  ];
++  ] ++ lib.optional stdenv.isDarwin (
++    # fix issue #285141, installed symlinks are unreadable on darwin. NOTE: Remove for the next release since it has been merged upstream
++    (fetchurl {
++      url = "https://git.musl-libc.org/cgit/musl/patch/?id=2e1bb87af24e3cb053bb3d5f4bb6e2e72f79c44a";
++      sha256 = "sha256-V0qoIDonvFHQSdNfws5UzDoaTMZhjasThdh+Ml3ByI8=";
++    })
++  );
+   CFLAGS = [ "-fstack-protector-strong" ]
+     ++ lib.optional stdenv.hostPlatform.isPower "-mlong-double-64";
+ 

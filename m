@@ -1,38 +1,33 @@
 From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/33] rocmPackages: set GPU_TARGETS for migraphx
-Date: Sat, 10 Feb 2024 19:14:03 +0000
-Message-ID: <287846.patch.3bc74475b16c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/33] rocmPackages: fix rccl build by adding version info to clr output
+Date: Sat, 10 Feb 2024 19:14:04 +0000
+Message-ID: <287846.patch.bc377c1e4aac@nixpkgs.nixlore.dev>
 In-Reply-To: <287846@nixpkgs.nixlore.dev>
 References: <287846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846/commits/3bc74475b16cd154a9a8256477b2d0f0f04708d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287846/commits/bc377c1e4aac79af33c248aa2f96abec5b66baef
 X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocm-modules/6/migraphx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/rocm-modules/6/clr/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/rocm-modules/6/migraphx/default.nix b/pkgs/development/rocm-modules/6/migraphx/default.nix
-index 1aea9cd4ec86..4185f2c89f36 100644
---- a/pkgs/development/rocm-modules/6/migraphx/default.nix
-+++ b/pkgs/development/rocm-modules/6/migraphx/default.nix
-@@ -29,6 +29,7 @@
- , python3Packages
- , buildDocs ? false
- , buildTests ? false
-+, gpuTargets ? clr.gpuTargets
- }:
+diff --git a/pkgs/development/rocm-modules/6/clr/default.nix b/pkgs/development/rocm-modules/6/clr/default.nix
+index fc22c7ff13f2..e4af02c5e21f 100644
+--- a/pkgs/development/rocm-modules/6/clr/default.nix
++++ b/pkgs/development/rocm-modules/6/clr/default.nix
+@@ -123,6 +123,10 @@ in stdenv.mkDerivation (finalAttrs: {
+     # Replace rocm-opencl-icd functionality
+     mkdir -p $icd/etc/OpenCL/vendors
+     echo "$out/lib/libamdocl64.so" > $icd/etc/OpenCL/vendors/amdocl64.icd
++
++    # add version info to output (downstream rocmPackages look for this)
++    mkdir $out/.info
++    echo "${finalAttrs.version}" > $out/.info/version
+   '';
  
- let
-@@ -109,6 +110,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_INSTALL_BINDIR=bin"
-     "-DCMAKE_INSTALL_LIBDIR=lib"
-     "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+    "-DGPU_TARGETS=${lib.concatStringsSep ";" gpuTargets}"
-   ];
- 
-   postPatch = ''
+   passthru = {

@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kstars: 3.6.7 -> 3.6.9
-Date: Fri, 09 Feb 2024 22:54:20 +0000
-Message-ID: <281099.c1936709858@nixpkgs.nixlore.dev>
-In-Reply-To: <281099@nixpkgs.nixlore.dev>
-References: <281099@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 17:00:36 +0000
+Message-ID: <281099.rc1485200884@nixpkgs.nixlore.dev>
+In-Reply-To: <281099.patch.f9b6960581d2@nixpkgs.nixlore.dev>
+References: <281099@nixpkgs.nixlore.dev> <281099.patch.f9b6960581d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281099#issuecomment-1936709858
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281099#discussion_r1485200884
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/science/astronomy/kstars/default.nix b/pkgs/applications/science/astronomy/kstars/default.nix
+> @@ -1,36 +1,86 @@
+> [...]
+>    pname = "kstars";
+> -  version = "3.6.7";
+> +  version = "3.6.8";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://kde/stable/kstars/kstars-${version}.tar.xz";
+> -    sha256 = "sha256-uEgzvhlHHpXyvi3Djfwg3GmYeZq+r48m7OJFIDARpe4=";
+> +  src = fetchFromGitHub {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1441
+We should continue to use the mirror as this is the official source and github is just a mirror

@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.gremlinpython: 3.6.4 -> 3.7.1
-Date: Sat, 10 Feb 2024 15:26:08 +0000
-Message-ID: <268309.rc1485168578@nixpkgs.nixlore.dev>
-In-Reply-To: <268309.patch.e374cddcbecc@nixpkgs.nixlore.dev>
-References: <268309@nixpkgs.nixlore.dev> <268309.patch.e374cddcbecc@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 16:49:14 +0000
+Message-ID: <268309.rc1485197316@nixpkgs.nixlore.dev>
+In-Reply-To: <268309.rc1485168578@nixpkgs.nixlore.dev>
+References: <268309@nixpkgs.nixlore.dev> <268309.rc1485168578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268309#discussion_r1485168578
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268309#discussion_r1485197316
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "test_transaction_close_tx_from_parent"
 > +    ];
 
-Why does `disabledTests` not work for these?
+It does, but there are similarly named tests in different files which I'd rather avoid disabling too.

@@ -1,15 +1,26 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_iotas:_0.2.2_=E2=86=92_0.2.7?=
-Date: Sat, 10 Feb 2024 11:51:47 +0000
-Message-ID: <286781.merged.1707565907@nixpkgs.nixlore.dev>
-In-Reply-To: <286781@nixpkgs.nixlore.dev>
-References: <286781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arrpc: 3.2.0 -> 3.3.0
+Date: Sat, 10 Feb 2024 12:16:15 +0000
+Message-ID: <286659.rc1485086321@nixpkgs.nixlore.dev>
+In-Reply-To: <286659.rc1485046314@nixpkgs.nixlore.dev>
+References: <286659@nixpkgs.nixlore.dev> <286659.rc1485046314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286781
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286659#discussion_r1485086321
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8748b2ab7ec7958645377395708de754431ab25a.
+> diff --git a/pkgs/by-name/ar/arrpc/package.nix b/pkgs/by-name/ar/arrpc/package.nix
+> @@ -1,41 +1,31 @@
+>  { lib
+>  , buildNpmPackage
+>  , fetchFromGitHub
+> -, fetchpatch
+> -}:
+> -
+> -buildNpmPackage {
+> +}: buildNpmPackage {
+
+I don't see a reason to use rec - a `let in` block does the job fine.

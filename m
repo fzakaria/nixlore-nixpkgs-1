@@ -1,40 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/8]_gnome.gnome-bluetooth:_42.7_=E2=86=92_42.8?=
-Date: Sat, 10 Feb 2024 13:11:47 +0000
-Message-ID: <287766.patch.f62b86fc4605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/8]_gnome.gnome-nibbles:_4.0.1_=E2=86=92_4.0.2?=
+Date: Sat, 10 Feb 2024 13:11:48 +0000
+Message-ID: <287766.patch.cae23c3edbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <287766@nixpkgs.nixlore.dev>
 References: <287766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/f62b86fc4605eaded0829d30fc3f78d41fe31105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287766/commits/cae23c3edbb207c809ed3eaeac44d7dda6639019
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-bluetooth/-/compare/42.7...42.8
+https://gitlab.gnome.org/GNOME/gnome-nibbles/-/compare/4.0.1...4.0.2
 ---
- pkgs/desktops/gnome/core/gnome-bluetooth/default.nix | 4 ++--
+ pkgs/desktops/gnome/games/gnome-nibbles/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-index 7c80f475e564..6482ba231f77 100644
---- a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
+index 30812f940071..cf7a0038c145 100644
+--- a/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
++++ b/pkgs/desktops/gnome/games/gnome-nibbles/default.nix
+@@ -20,11 +20,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "gnome-bluetooth";
--  version = "42.7";
-+  version = "42.8";
- 
-   # TODO: split out "lib"
-   outputs = [ "out" "dev" "devdoc" "man" ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnome-nibbles";
+-  version = "4.0.1";
++  version = "4.0.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "lN8XKdvsO7EF5Yjq9TEru6oFxJ6nMyAqENw/dTK9+Gk=";
-+    sha256 = "dsJB6MosmxA1NkU1yiYIT4n8XA4YKVEPiQlYMRX8wts=";
+     url = "mirror://gnome/sources/gnome-nibbles/${lib.versions.majorMinor finalAttrs.version}/gnome-nibbles-${finalAttrs.version}.tar.xz";
+-    sha256 = "xrG89vesx0RQAmveV7OONcJJ08K3xC2c/hH4YvPW12I=";
++    sha256 = "SF+Mnq03/xr/ANXFfZk40PXc/xyocDHyKkrjhS6HU8U=";
    };
  
    nativeBuildInputs = [

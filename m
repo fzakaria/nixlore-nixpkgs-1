@@ -1,17 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] github-runner: 2.312.0 -> 2.313.0
-Date: Sat, 10 Feb 2024 22:17:55 +0000
-Message-ID: <287259.r1874266219@nixpkgs.nixlore.dev>
-In-Reply-To: <287259@nixpkgs.nixlore.dev>
-References: <287259@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linux-tkg
+Date: Sat, 10 Feb 2024 22:34:05 +0000
+Message-ID: <287189.c1937304278@nixpkgs.nixlore.dev>
+In-Reply-To: <287189@nixpkgs.nixlore.dev>
+References: <287189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287259#pullrequestreview-1874266219
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-1937304278
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: newAM <newAM@users.noreply.github.com>
+Since this patches the kernel can it still be packaged as a normal package or something else needs to be done?

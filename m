@@ -1,53 +1,51 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] haskell.packages.*.optparse-applicative: fix infinite recursion
-Date: Sat, 10 Feb 2024 17:14:23 +0000
-Message-ID: <287823.patch.e006e61ab891@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] haskell.packages.ghc94.haskell-language-server: fix eval
+Date: Sat, 10 Feb 2024 17:14:24 +0000
+Message-ID: <287823.patch.960bbb996324@nixpkgs.nixlore.dev>
 In-Reply-To: <287823@nixpkgs.nixlore.dev>
 References: <287823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/e006e61ab89196524e9dbefc51cad7c437d3ead8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287823/commits/960bbb9963243d952d8620aa579ff74be2472e89
 X-GitHub-Login: danielrolls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This can be broken by e.g. dontCheck-ing syb or
-prettyprinter-ansi-terminal which cause this problem via tasty. It
-worked by accident in haskell.packages.ghc96, now we've solved it for
-all package sets.
+A lot of version upgrades now go away, but we need to keep this
+machinery, it seems, due to the Cabal-syntax upgrade.
 ---
- pkgs/development/haskell-modules/configuration-common.nix    | 3 +++
- pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix | 5 -----
- 2 files changed, 3 insertions(+), 5 deletions(-)
+ .../haskell-modules/configuration-ghc-9.4.x.nix       | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2869818bf328..6d3b7cff895c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1679,6 +1679,9 @@ self: super: {
-   # Break infinite recursion via doctest-lib
-   utility-ht = dontCheck super.utility-ht;
- 
-+  # Break infinite recursion via optparse-applicative (alternatively, dontCheck syb)
-+  prettyprinter-ansi-terminal = dontCheck super.prettyprinter-ansi-terminal;
-+
-   # Tests rely on `Int` being 64-bit: https://github.com/hspec/hspec/issues/431.
-   # Also, we need QuickCheck-2.14.x to build the test suite, which isn't easy in LTS-16.x.
-   # So let's not go there and just disable the tests altogether.
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-index f17472cca2af..5eecffa508bf 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.6.x.nix
-@@ -103,11 +103,6 @@ self: super: {
-       })
-     ] (super.hourglass);
- 
--
--  # Test suite doesn't compile with base-4.18 / GHC 9.6
--  # https://github.com/dreixel/syb/issues/40
--  syb = dontCheck super.syb;
--
-   # Patch 0.17.1 for support of mtl-2.3
-   xmonad-contrib = appendPatch
-     (pkgs.fetchpatch {
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index f4daa4648d83..d8a79b01ab3d 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -109,23 +109,18 @@ in {
+     (
+       let
+         hls_overlay = lself: lsuper: {
+-          ghc-lib-parser = lself.ghc-lib-parser_9_6_3_20231121;
+-          ghc-lib-parser-ex = doDistribute lself.ghc-lib-parser-ex_9_6_0_2;
+           Cabal-syntax = lself.Cabal-syntax_3_10_2_0;
+         };
+       in
+       lib.mapAttrs (_: pkg: doDistribute (pkg.overrideScope hls_overlay)) {
+         haskell-language-server = allowInconsistentDependencies super.haskell-language-server;
+-        fourmolu = self.fourmolu_0_14_0_0;
+-        ormolu = self.generateOptparseApplicativeCompletions [ "ormolu" ] (enableSeparateBinOutput super.ormolu_0_7_2_0);
+-        hlint = super.hlint_3_6_1;
++        fourmolu = super.fourmolu;
++        ormolu = super.ormolu;
++        hlint = super.hlint;
+         stylish-haskell = super.stylish-haskell;
+       }
+     )
+     haskell-language-server
+-    # HLS from 2.3 needs at least formolu 0.14.
+-    # This means we need to bump a lot of other tools, too, because they all us ghc-lib-parser
+-    # We do this globally to prevent inconsistent formatting or lints between hls and the command line tools.
+     fourmolu
+     ormolu
+     hlint

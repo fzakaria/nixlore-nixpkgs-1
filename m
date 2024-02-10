@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MalteJanz" <MalteJanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parabolic: fix mainProgram
-Date: Sat, 10 Feb 2024 13:34:43 +0000
-Message-ID: <285968.c1937009106@nixpkgs.nixlore.dev>
-In-Reply-To: <285968@nixpkgs.nixlore.dev>
-References: <285968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ludtwig: 0.8.0 -> 0.8.2
+Date: Sat, 10 Feb 2024 14:13:35 +0000
+Message-ID: <285799.c1937017523@nixpkgs.nixlore.dev>
+In-Reply-To: <285799@nixpkgs.nixlore.dev>
+References: <285799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285968#issuecomment-1937009106
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285799#issuecomment-1937017523
+X-GitHub-Login: MalteJanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+I just updated ludtwig again (now version 0.8.2) and that should include the latest dependencies and a newly generated `Cargo.lock` (with `cargo generate-lockfile` or `cargo update`).
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-285968-to-release-23.11 origin/release-23.11
-cd .worktree/backport-285968-to-release-23.11
-git switch --create backport-285968-to-release-23.11
-git cherry-pick -x e83e8317cf7f90b2120745a3a6099e9c334b616b
-```
+@sikmir I'm sorry, but what do you mean by `cargoPatches`? As I already said, I'm not very familiar with nix 🙈 .

@@ -1,19 +1,15 @@
-From: "Anomalocaridid" <Anomalocaridid@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arrpc: 3.2.0 -> 3.3.0
-Date: Sat, 10 Feb 2024 16:45:21 +0000
-Message-ID: <286659.r1873750844@nixpkgs.nixlore.dev>
-In-Reply-To: <286659@nixpkgs.nixlore.dev>
-References: <286659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] sourcehut: update all components
+Date: Sat, 10 Feb 2024 16:52:53 +0000
+Message-ID: <286993.merged.1707583973@nixpkgs.nixlore.dev>
+In-Reply-To: <286993@nixpkgs.nixlore.dev>
+References: <286993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286659#pullrequestreview-1873750844
-X-GitHub-Login: Anomalocaridid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286993
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Still LGTM
-
-Reviewed-by: Anomalocaridid <Anomalocaridid@users.noreply.github.com>
+Merged into master as 6e60c8526b38c2e2f0ada345d7e52f2ec7d41231.

@@ -1,51 +1,67 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <js@alien8.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualbox: 7.0.12 -> 7.0.14
-Date: Sat, 10 Feb 2024 21:43:07 +0000
-Message-ID: <287878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualbox: 7.0.12 -> 7.0.14
+Date: Sat, 10 Feb 2024 21:43:08 +0000
+Message-ID: <287878.patch.ea2bb08e937f@nixpkgs.nixlore.dev>
+In-Reply-To: <287878@nixpkgs.nixlore.dev>
+References: <287878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287878/commits/ea2bb08e937fcc14cbe2b85013372ffb1585bf11
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates VirtualBox to 7.0.14. Find the changelog here: https://www.virtualbox.org/wiki/Changelog
-
-For people interested in the [VirtualBox KVM variant](https://cyberus-technology.de/articles/vbox-kvm-public-release), this PR updates VBox in nixpkgs to the same version that the KVM variant is based on. The next step after this PR is to add the opportunity to switch between the two in the virtualbox module.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/virtualbox/default.nix       | 4 ++--
+ pkgs/applications/virtualization/virtualbox/extpack.nix       | 2 +-
+ .../virtualization/virtualbox/guest-additions/default.nix     | 2 +-
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287878
-base-commit: 87b1a9fcae2cea6ce60104392576387ad86fb1ac
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index ca3d15db0fea..7b9fc52ca17f 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -26,14 +26,14 @@ let
+   buildType = "release";
+   # Use maintainers/scripts/update.nix to update the version and all related hashes or
+   # change the hashes in extpack.nix and guest-additions/default.nix as well manually.
+-  version = "7.0.12";
++  version = "7.0.14";
+ in stdenv.mkDerivation {
+   pname = "virtualbox";
+   inherit version;
+ 
+   src = fetchurl {
+     url = "https://download.virtualbox.org/virtualbox/${version}/VirtualBox-${version}.tar.bz2";
+-    sha256 = "d76634c6ccf62503726a5aeae6c78a3462474c51a0ebe4942591ccc2d939890a";
++    sha256 = "45860d834804a24a163c1bb264a6b1cb802a5bc7ce7e01128072f8d6a4617ca9";
+   };
+ 
+   outputs = [ "out" "modsrc" ];
+diff --git a/pkgs/applications/virtualization/virtualbox/extpack.nix b/pkgs/applications/virtualization/virtualbox/extpack.nix
+index c7057c2de76c..1831d42a129e 100644
+--- a/pkgs/applications/virtualization/virtualbox/extpack.nix
++++ b/pkgs/applications/virtualization/virtualbox/extpack.nix
+@@ -12,7 +12,7 @@ fetchurl rec {
+     # Manually sha256sum the extensionPack file, must be hex!
+     # Thus do not use `nix-prefetch-url` but instead plain old `sha256sum`.
+     # Checksums can also be found at https://www.virtualbox.org/download/hashes/${version}/SHA256SUMS
+-    let value = "dbf7ce39e5c021d420fc6b2045b084a68fc5172937192bd70c3207efa786278d";
++    let value = "42cb36fbf439a9ed28c95d2bbc718a0eac902225eb579c884c549af2e94be633";
+     in assert (builtins.stringLength value) == 64; value;
+ 
+   meta = {
+diff --git a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+index 3d6fc0a64c00..6f9e3cab4f59 100644
+--- a/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/guest-additions/default.nix
+@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "http://download.virtualbox.org/virtualbox/${version}/VBoxGuestAdditions_${version}.iso";
+-    sha256 = "b37f6aabe5a32e8b96ccca01f37fb49f4fd06674f1b29bc8fe0f423ead37b917";
++    sha256 = "0efbcb9bf4722cb19292ae00eba29587432e918d3b1f70905deb70f7cf78e8ce";
+   };
+ 
+   KERN_DIR = "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";

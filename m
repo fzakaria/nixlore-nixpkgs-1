@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "soispha" <soispha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pkg-about: 1.0.8 -> 1.1.5
-Date: Sat, 10 Feb 2024 13:08:43 +0000
-Message-ID: <287746.merged.1707570523@nixpkgs.nixlore.dev>
-In-Reply-To: <287746@nixpkgs.nixlore.dev>
-References: <287746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlykey-agent: add missing `pkg_resources` dependency
+Date: Sat, 10 Feb 2024 13:10:33 +0000
+Message-ID: <287758.c1937004394@nixpkgs.nixlore.dev>
+In-Reply-To: <287758@nixpkgs.nixlore.dev>
+References: <287758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287746
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287758#issuecomment-1937004394
+X-GitHub-Login: soispha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 034f76dd9c35e4b10109429bafb846e22a594f0f.
+Result of `nixpkgs-review pr 287758` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- onlykey-agent
+- onlykey-agent.dist

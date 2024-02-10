@@ -1,17 +1,71 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lldap: make user configurable
-Date: Sat, 10 Feb 2024 23:20:42 +0000
-Message-ID: <287873.c1937349810@nixpkgs.nixlore.dev>
-In-Reply-To: <287873@nixpkgs.nixlore.dev>
-References: <287873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: 7.0.12 -> 7.0.14
+Date: Sat, 10 Feb 2024 23:21:46 +0000
+Message-ID: <287878.c1937350083@nixpkgs.nixlore.dev>
+In-Reply-To: <287878@nixpkgs.nixlore.dev>
+References: <287878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287873#issuecomment-1937349810
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287878#issuecomment-1937350083
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [...] and if it is a dynamic systemd user (may not be wanted if you want secret management for privkeys / ssl certs) configurable
+Result of `nixpkgs-review pr 287878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sounds like an XY problem. For secret management, LoadCredential= should work?
+  53 packages built:
+
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxKernel.packages.linux_4_19.virtualboxGuestAdditions
+- linuxKernel.packages.linux_4_19_hardened.virtualbox
+- linuxKernel.packages.linux_4_19_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_10_hardened.virtualbox
+- linuxKernel.packages.linux_5_10_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_15.virtualbox
+- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_15_hardened.virtualbox
+- linuxKernel.packages.linux_5_15_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxKernel.packages.linux_5_4.virtualboxGuestAdditions
+- linuxKernel.packages.linux_5_4_hardened.virtualbox
+- linuxKernel.packages.linux_5_4_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_1.virtualbox
+- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
+- linuxKernel.packages.linux_hardened.virtualbox (linuxKernel.packages.linux_6_1_hardened.virtualbox)
+- linuxKernel.packages.linux_hardened.virtualboxGuestAdditions (linuxKernel.packages.linux_6_1_hardened.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_6_5.virtualbox
+- linuxKernel.packages.linux_6_5.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_5_hardened.virtualbox
+- linuxKernel.packages.linux_6_5_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6.virtualbox
+- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_6_hardened.virtualbox
+- linuxKernel.packages.linux_6_6_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_7.virtualbox
+- linuxKernel.packages.linux_6_7.virtualboxGuestAdditions
+- linuxKernel.packages.linux_6_7_hardened.virtualbox
+- linuxKernel.packages.linux_6_7_hardened.virtualboxGuestAdditions
+- linuxKernel.packages.linux_latest_libre.virtualbox
+- linuxKernel.packages.linux_latest_libre.virtualboxGuestAdditions
+- linuxKernel.packages.linux_libre.virtualbox
+- linuxKernel.packages.linux_libre.virtualboxGuestAdditions
+- linuxKernel.packages.linux_lqx.virtualbox
+- linuxKernel.packages.linux_lqx.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod.virtualbox
+- linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions
+- linuxKernel.packages.linux_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_stable.virtualbox)
+- linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_zen.virtualbox
+- linuxKernel.packages.linux_zen.virtualboxGuestAdditions
+- virtualbox
+- virtualbox.modsrc
+- virtualboxExtpack
+- virtualboxHardened
+- virtualboxHardened.modsrc
+- virtualboxHeadless
+- virtualboxHeadless.modsrc
+- virtualboxWithExtpack
+- virtualboxWithExtpack.modsrc

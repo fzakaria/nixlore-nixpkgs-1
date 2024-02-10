@@ -1,45 +1,50 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "Ligthiago" <Ligthiago@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] electron_26: 26.6.6 -> 26.6.9
-Date: Sat, 10 Feb 2024 18:14:01 +0000
-Message-ID: <287832.patch.0c77520092bc@nixpkgs.nixlore.dev>
-In-Reply-To: <287832@nixpkgs.nixlore.dev>
-References: <287832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] leetgo: init at 1.4.1
+Date: Sat, 10 Feb 2024 18:16:34 +0000
+Message-ID: <287833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287832/commits/0c77520092bc4b2e543cc785da9a94cb556a725d
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287833
+X-GitHub-Login: Ligthiago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45bb39f1ea024f64eb42b5cdca332ce2eafa61ff)
----
- pkgs/development/tools/electron/info.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
-index 3b3ab5a5e53f..6a493f49d435 100644
---- a/pkgs/development/tools/electron/info.json
-+++ b/pkgs/development/tools/electron/info.json
-@@ -1787,10 +1787,10 @@
-         "deps": {
-             "src/electron": {
-                 "fetcher": "fetchFromGitHub",
--                "hash": "sha256-Y9SiwDHCkHi+s5zYWPtFPhxjpCQMrpZP+IBi/xYZFVo=",
-+                "hash": "sha256-jIoRqmPge36KJBM+zXF2CXlPjjIVm9dEnt/EryHr7X4=",
-                 "owner": "electron",
-                 "repo": "electron",
--                "rev": "v26.6.6"
-+                "rev": "v26.6.9"
-             },
-             "src": {
-                 "fetcher": "fetchFromGitiles",
-@@ -2609,7 +2609,7 @@
-                 "rev": "78d3966b3c331292ea29ec38661b25df0a245948"
-             }
-         },
--        "version": "26.6.6",
-+        "version": "26.6.9",
-         "modules": "116",
-         "chrome": "116.0.5845.228",
-         "node": "18.16.1",
+New package: leetgo
+https://github.com/j178/leetgo
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287833
+base-commit: 10b813040df67c4039086db0f6eaf65c536886c6

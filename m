@@ -1,22 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.certbot: 2.7.4 -> 2.9.0
-Date: Sat, 10 Feb 2024 14:50:46 +0000
-Message-ID: <287613.rc1485150077@nixpkgs.nixlore.dev>
-In-Reply-To: <287613.rc1485026889@nixpkgs.nixlore.dev>
-References: <287613@nixpkgs.nixlore.dev> <287613.rc1485026889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ols: nightly-2023-11-04 -> nightly-2024-02-09
+Date: Sat, 10 Feb 2024 15:09:12 +0000
+Message-ID: <287577.rc1485160486@nixpkgs.nixlore.dev>
+In-Reply-To: <287577.rc1485072363@nixpkgs.nixlore.dev>
+References: <287577@nixpkgs.nixlore.dev> <287577.rc1485072363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287613#discussion_r1485150077
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287577#discussion_r1485160486
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-> @@ -72,8 +71,6 @@ buildPythonPackage rec {
->      "-W ignore::DeprecationWarning"
->    ];
+> diff --git a/pkgs/development/tools/ols/default.nix b/pkgs/development/tools/ols/default.nix
+> @@ -2,13 +2,13 @@
 >  
-> -  doCheck = true;
+>  stdenv.mkDerivation {
+>    pname = "ols";
+> -  version = "nightly-2023-11-04";
+> +  version = "nightly-2024-02-09";
 
-It's set by `buildPythonPackage`.
+I mean, a stable nightly tag. From what I understood this is always changing right?

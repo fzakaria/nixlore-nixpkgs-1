@@ -1,49 +1,104 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.pyquil: 4.2.0 -> 4.6.1
-Date: Sat, 10 Feb 2024 21:14:59 +0000
-Message-ID: <287872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.quil: init at 0.6.5
+Date: Sat, 10 Feb 2024 21:15:00 +0000
+Message-ID: <287872.patch.42ed907474a1@nixpkgs.nixlore.dev>
+In-Reply-To: <287872@nixpkgs.nixlore.dev>
+References: <287872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287872/commits/42ed907474a11c4383349fb850e9463bc1830f16
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Help with getting the tests to work would be appreciated.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/quil/default.nix           | 65 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/python-modules/quil/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287872
-base-commit: 9c112d37cd69c4908fb5e7fb19edadd836e59464
+diff --git a/pkgs/development/python-modules/quil/default.nix b/pkgs/development/python-modules/quil/default.nix
+new file mode 100644
+index 000000000000..181f82d5f433
+--- /dev/null
++++ b/pkgs/development/python-modules/quil/default.nix
+@@ -0,0 +1,65 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, rustPlatform
++, numpy
++, pytestCheckHook
++, syrupy
++}:
++
++buildPythonPackage rec {
++  pname = "quil";
++  version = "0.6.5";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "rigetti";
++    repo = "quil-rs";
++    rev = "quil-py/v${version}";
++    hash = "sha256-SYq0NOzYGJuXFPGjvYzGgKvioCk0hBxLR5S6VFU5d88=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    name = "${pname}-${version}";
++    inherit src;
++    hash = "sha256-qZY9eQxxlH59DE/RrZFC3G6Pp3IdJupPN5AhUnrKSKs=";
++  };
++
++  buildAndTestSubdir = "quil-py";
++
++  preConfigure = ''
++    cargo metadata --offline
++  '';
++
++  nativeBuildInputs = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  propagatedBuildInputs = [
++    numpy
++  ];
++
++  pythonImportsCheck = [ "numpy" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    syrupy
++  ];
++
++  disabledTests = [
++    # Syrupy snapshot needs to be regenerated
++    "test_filter_instructions"
++  ];
++
++  meta = {
++    changelog = "https://github.com/rigetti/quil-rs/blob/${src.rev}/quil-py/CHANGELOG.md";
++    description = "Python package for building and parsing Quil programs";
++    homepage = "https://github.com/rigetti/quil-rs/tree/main/quil-py";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 739cf91b6409..691393a9c8a6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12418,6 +12418,8 @@ self: super: with self; {
+ 
+   queuelib = callPackage ../development/python-modules/queuelib { };
+ 
++  quil = callPackage ../development/python-modules/quil { };
++
+   qutip = callPackage ../development/python-modules/qutip { };
+ 
+   qmk-dotty-dict = callPackage ../development/python-modules/qmk-dotty-dict { };

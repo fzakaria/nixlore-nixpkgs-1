@@ -1,23 +1,16 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Sat, 10 Feb 2024 14:04:04 +0000
-Message-ID: <287497.rc1485123677@nixpkgs.nixlore.dev>
-In-Reply-To: <287497.rc1484395218@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev> <287497.rc1484395218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 17.2.1 -> 18.0.0
+Date: Sat, 10 Feb 2024 15:13:56 +0000
+Message-ID: <287492.c1937040121@nixpkgs.nixlore.dev>
+In-Reply-To: <287492@nixpkgs.nixlore.dev>
+References: <287492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1485123677
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287492#issuecomment-1937040121
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -41948,4 +41948,6 @@ with pkgs;
->    insulator2 = callPackage ../applications/misc/insulator2 {};
->  
->    animdl = python3Packages.callPackage ../applications/video/animdl { };
-> +
-> +  one-click-backup = qt6Packages.callPackage ../applications/backup/nis-one-click-backup { };
-
-Use `qt6.wrapQtAppsHook`.
+@happysalada No, just wanted to incorporate the Name-based package directories changes.
+Should be good now.

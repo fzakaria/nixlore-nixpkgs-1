@@ -1,13 +1,13 @@
-From: "josephsurin" <josephsurin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] flatter: init at 0-unstable-2023-08-10
-Date: Sat, 10 Feb 2024 21:56:52 +0000
-Message-ID: <287778.rc1485314980@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 22:00:10 +0000
+Message-ID: <287778.rc1485316582@nixpkgs.nixlore.dev>
 In-Reply-To: <287778.rc1485207847@nixpkgs.nixlore.dev>
 References: <287778@nixpkgs.nixlore.dev> <287778.rc1485207847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287778#discussion_r1485314980
-X-GitHub-Login: josephsurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287778#discussion_r1485316582
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ cmake blas gmp mpfr fplll eigen ];
 
-With `strictDeps = true`, building fails as CMake fails to find the needed libraries (BLAS, GMP, etc.). `strictDeps = true` builds fine if these are moved into `buildInputs` instead. Is this preferrable?
+Yes, libraries [usually go to `buildInputs`](https://nixos.org/manual/nixpkgs/stable/#ssec-stdenv-dependencies-overview).

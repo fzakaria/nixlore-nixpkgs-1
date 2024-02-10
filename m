@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mimikatz: init at 2.2.0-20220919
-Date: Sat, 10 Feb 2024 16:26:30 +0000
-Message-ID: <287796.rc1485189797@nixpkgs.nixlore.dev>
+Date: Sat, 10 Feb 2024 16:29:31 +0000
+Message-ID: <287796.rc1485190753@nixpkgs.nixlore.dev>
 In-Reply-To: <287796.rc1485187446@nixpkgs.nixlore.dev>
 References: <287796@nixpkgs.nixlore.dev> <287796.rc1485187446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485189797
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287796#discussion_r1485190753
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ d3vil0p3r ];
 > +    platforms = lib.platforms.all;
 
-You can always build  `pkgsCross.mingw32.mimikatz` or `pkgsCross.mingwW64.mimikatz` instead. I don't think it's right to give the illusion that `mimikatz` can be executed elsewhere, especially considering the review of `mainProgram` above.
+Mimikatz should be used only by InfoSec professional, so, what I suggest is to remove `mainProgram` because no useful in this context, but I would still keep it as `all` as explained above. Look also `powersploit` package that has the same principle.

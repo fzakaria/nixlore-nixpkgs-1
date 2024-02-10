@@ -1,46 +1,116 @@
-From: "Robin Appelman" <robin@icewind.nl>
+From: "Silveere" <Silveere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] add ensureDBOwnership to documentation and changelog
-Date: Sat, 10 Feb 2024 14:30:02 +0000
-Message-ID: <287788.patch.59aabe88c77b@nixpkgs.nixlore.dev>
-In-Reply-To: <287788@nixpkgs.nixlore.dev>
-References: <287788@nixpkgs.nixlore.dev>
+Subject: Build failure: google-fonts
+Date: Sat, 10 Feb 2024 14:31:12 +0000
+Message-ID: <287789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788/commits/59aabe88c77b7071e1627b82404086f03fdb7dba
-X-GitHub-Login: icewind1991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287789
+X-GitHub-Login: Silveere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
- nixos/modules/services/databases/postgresql.md    | 3 +++
- 2 files changed, 5 insertions(+)
+### Steps To Reproduce
 
-diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-index 065b0101691f..4a3d59300b18 100644
---- a/nixos/doc/manual/release-notes/rl-2405.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2405.section.md
-@@ -529,6 +529,8 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
- 
- - `services.soju` now has a wrapper for the `sojuctl` command, pointed at the service config file. It also has the new option `adminSocket.enable`, which creates a unix admin socket at `/run/soju/admin`.
- 
-+- `services.postgresql.ensureUsers.*.ensureDBOwnership` now accepts a list of database names of which to set the owner besides setting it to `true` to set the owner of the database with the same name as the owner.
-+
- - Gitea 1.21 upgrade has several breaking changes, including:
-   - Custom themes and other assets that were previously stored in `custom/public/*` now belong in `custom/public/assets/*`
-   - New instances of Gitea using MySQL now ignore the `[database].CHARSET` config option and always use the `utf8mb4` charset, existing instances should migrate via the `gitea doctor convert` CLI command.
-diff --git a/nixos/modules/services/databases/postgresql.md b/nixos/modules/services/databases/postgresql.md
-index 8a587832cd8c..08fbfdf529ba 100644
---- a/nixos/modules/services/databases/postgresql.md
-+++ b/nixos/modules/services/databases/postgresql.md
-@@ -69,6 +69,9 @@ postgres by default will accept a passwordless connection via unix
- domain socket. This makes it possible to run many postgres-backed
- services without creating any database secrets at all
- 
-+Additionally, you can assign `services.postgresql.ensureUsers.*.ensureDBOwnership`
-+to a list of database names of which to set the database ownership.
-+
- ### Assigning extra permissions {#module-services-postgres-initializing-extra-permissions}
- 
- For many cases, it will be enough to have the database user be the
+Steps to reproduce the behavior:
+1. choose any font with an incompatible filename (`find . -type f  -iregex '[^-[]+.ttf'` at root of Google Fonts repo)
+2. build with incompatible font; e.g.,  `google-fonts.override { fonts = [ "NovaSquare" ]; }`
+
+### Build log
+```
+this derivation will be built:
+  /nix/store/2sa86gwmsrmmk8ivhyi3glx3jn5yzalr-google-fonts-unstable-2023-10-20.drv
+building '/nix/store/2sa86gwmsrmmk8ivhyi3glx3jn5yzalr-google-fonts-unstable-2023-10-20.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/ig7wq1hm40ch40gss5c001gxw0dv6wh5-source
+source root is source
+Running phase: patchPhase
+removed 'ofl/cabincondensed/CabinCondensed-Bold.ttf'
+removed 'ofl/cabincondensed/CabinCondensed-Medium.ttf'
+removed 'ofl/cabincondensed/CabinCondensed-Regular.ttf'
+removed 'ofl/cabincondensed/CabinCondensed-SemiBold.ttf'
+removed 'ofl/cabincondensed/DESCRIPTION.en_us.html'
+removed 'ofl/cabincondensed/FONTLOG.txt'
+removed 'ofl/cabincondensed/METADATA.pb'
+removed 'ofl/cabincondensed/OFL.txt'
+removed directory 'ofl/cabincondensed'
+removed 'ofl/signikanegative/DESCRIPTION.en_us.html'
+removed 'ofl/signikanegative/FONTLOG.txt'
+removed 'ofl/signikanegative/METADATA.pb'
+removed 'ofl/signikanegative/OFL.txt'
+removed 'ofl/signikanegative/SignikaNegative[wght].ttf'
+removed 'ofl/signikanegative/upstream.yaml'
+removed directory 'ofl/signikanegative'
+removed 'ofl/signikanegativesc/DESCRIPTION.en_us.html'
+removed 'ofl/signikanegativesc/FONTLOG.txt'
+removed 'ofl/signikanegativesc/METADATA.pb'
+removed 'ofl/signikanegativesc/OFL.txt'
+removed 'ofl/signikanegativesc/SignikaNegativeSC-Bold.ttf'
+removed 'ofl/signikanegativesc/SignikaNegativeSC-Light.ttf'
+removed 'ofl/signikanegativesc/SignikaNegativeSC-Regular.ttf'
+removed 'ofl/signikanegativesc/SignikaNegativeSC-SemiBold.ttf'
+removed directory 'ofl/signikanegativesc'
+removed 'ofl/notosansnko_todelist/DESCRIPTION.en_us.html'
+removed 'ofl/notosansnko_todelist/METADATA.pb'
+removed 'ofl/notosansnko_todelist/NotoSansNKo-Regular.ttf'
+removed 'ofl/notosansnko_todelist/OFL.txt'
+removed 'ofl/notosansnko_todelist/article/ARTICLE.en_us.html'
+removed directory 'ofl/notosansnko_todelist/article'
+removed directory 'ofl/notosansnko_todelist'
+removed 'axisregistry/tests/data/MavenPro-Regular.ttf'
+removed 'axisregistry/tests/data/OpenSans-Italic[wdth,wght].ttf'
+removed 'axisregistry/tests/data/OpenSans-Italic[wdth,wght]_STAT.ttx'
+removed 'axisregistry/tests/data/OpenSansCondensed-Italic[wght].ttf'
+removed 'axisregistry/tests/data/OpenSansCondensed-Italic[wght]_STAT.ttx'
+removed 'axisregistry/tests/data/OpenSansCondensed[wght].ttf'
+removed 'axisregistry/tests/data/OpenSansCondensed[wght]_STAT.ttx'
+removed 'axisregistry/tests/data/OpenSans[wdth,wght].ttf'
+removed 'axisregistry/tests/data/OpenSans[wdth,wght]_STAT.ttx'
+removed 'axisregistry/tests/data/Playfair[opsz,wdth,wght].ttf'
+removed 'axisregistry/tests/data/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght].ttf'
+removed 'axisregistry/tests/data/RobotoFlex[GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC,opsz,slnt,wdth,wght]_STAT.ttx'
+removed 'axisregistry/tests/data/Wavefont[ROND,YALN,wght].ttf'
+removed 'axisregistry/tests/data/Wavefont[ROND,YALN,wght]_STAT.ttx'
+removed 'axisregistry/tests/data/Wonky[wdth,wght].ttf'
+removed 'axisregistry/tests/data/Wonky[wdth,wght]_STAT.ttx'
+removed directory 'axisregistry/tests/data'
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/ld9mpvl82ivajk1hjvnl5irqayc5smic-google-fonts-unstable-2023-10-20-adobeBlank
+checking for references to /build/ in /nix/store/ld9mpvl82ivajk1hjvnl5irqayc5smic-google-fonts-unstable-2023-10-20-adobeBlank...
+patching script interpreter paths in /nix/store/ld9mpvl82ivajk1hjvnl5irqayc5smic-google-fonts-unstable-2023-10-20-adobeBlank
+error: builder for '/nix/store/2sa86gwmsrmmk8ivhyi3glx3jn5yzalr-google-fonts-unstable-2023-10-20.drv' failed to produce output path for output 'out' at '/nix/store/2sa86gwmsrmmk8ivhyi3glx3jn5yzalr-google-fonts-unstable-2023-10-20.drv.chroot/nix/store/hs7g16lw9chx6cpys6gsfh4w78ixm8kv-google-fonts-unstable-2023-10-20'
+```
+### Additional context
+
+This occurs because the find command in the `google-fonts` build script looks for fonts matching `$font-*.ttf` or `$font[*.ttf`, but some of the fonts don't match this format (e.g., Nova Square is `NovaSquare.ttf`). I've created pull request  #286476 which should fix this.
+
+### Notify maintainers
+
+@manveru (Should I have pinged you in my pull request? I'm pretty new to contributing to Nixpkgs and open-source in general.)
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+➜  ~ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 23.11 (Tapir), 23.11.20240207.6832d0d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/l6ymqz1y4fiy57xh6f3y23zwp0i9lr4f-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287789

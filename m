@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colons" <colons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restya-board: drop
-Date: Sat, 10 Feb 2024 16:28:05 +0000
-Message-ID: <282971.merged.1707582485@nixpkgs.nixlore.dev>
-In-Reply-To: <282971@nixpkgs.nixlore.dev>
-References: <282971@nixpkgs.nixlore.dev>
+Subject: Re: ir.lv2 does not build because it is no longer hosted on github
+Date: Sat, 10 Feb 2024 21:54:09 +0000
+Message-ID: <282694.c1937224560@nixpkgs.nixlore.dev>
+In-Reply-To: <282694@nixpkgs.nixlore.dev>
+References: <282694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282971
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/282694#issuecomment-1937224560
+X-GitHub-Login: colons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 756e574ebd69975bacc5b5e9021893a6a1d44bef.
+is there any chance this fix could be backported (maybe without the gcc 13 adjustment) to existing releases, since it's a complete removal of its ability to build?

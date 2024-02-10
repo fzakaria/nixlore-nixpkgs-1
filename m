@@ -1,17 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minio: 2024-01-28T22-35-53Z -> 2024-01-31T20-20-33Z
-Date: Sat, 10 Feb 2024 21:23:04 +0000
-Message-ID: <286211.c1937176278@nixpkgs.nixlore.dev>
-In-Reply-To: <286211@nixpkgs.nixlore.dev>
-References: <286211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: remove inactive maintainers
+Date: Sat, 10 Feb 2024 22:42:01 +0000
+Message-ID: <286363.c1937320156@nixpkgs.nixlore.dev>
+In-Reply-To: <286363@nixpkgs.nixlore.dev>
+References: <286363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286211#issuecomment-1937176278
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286363#issuecomment-1937320156
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-24747.
+Drafting because I want to adopt some!
 
-@bachp @mfrw How should we deal with it for 23.11?
+- nv-codec-headers: https://github.com/NixOS/nixpkgs/pull/287918

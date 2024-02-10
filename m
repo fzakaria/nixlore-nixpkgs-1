@@ -1,15 +1,17 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Window Maximize and Tile Broken
-Date: Sat, 10 Feb 2024 12:52:39 +0000
-Message-ID: <287206.c1937000327@nixpkgs.nixlore.dev>
-In-Reply-To: <287206@nixpkgs.nixlore.dev>
-References: <287206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog-5_1: 5.1.7 -> 5.1.11
+Date: Sat, 10 Feb 2024 13:29:23 +0000
+Message-ID: <287289.r1873639246@nixpkgs.nixlore.dev>
+In-Reply-To: <287289@nixpkgs.nixlore.dev>
+References: <287289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287206#issuecomment-1937000327
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287289#pullrequestreview-1873639246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @urbas, will try that later and report back. It would explain why it doesn't work on my new laptop. How surprising, though.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

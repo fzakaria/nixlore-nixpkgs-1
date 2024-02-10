@@ -1,15 +1,22 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyngrok: 7.1.0 -> 7.1.1
-Date: Sat, 10 Feb 2024 13:31:56 +0000
-Message-ID: <287672.merged.1707571916@nixpkgs.nixlore.dev>
-In-Reply-To: <287672@nixpkgs.nixlore.dev>
-References: <287672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-bring-api: init at 3.0.0-unstable-2024-02-03
+Date: Sat, 10 Feb 2024 13:38:41 +0000
+Message-ID: <287772.c1937009890@nixpkgs.nixlore.dev>
+In-Reply-To: <287772@nixpkgs.nixlore.dev>
+References: <287772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287672
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287772#issuecomment-1937009890
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01aca470b5ab85b8c3e36090b720af09c61ae862.
+Result of `nixpkgs-review pr 287772` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.python-bring-api
+- python311Packages.python-bring-api.dist
+- python312Packages.python-bring-api
+- python312Packages.python-bring-api.dist

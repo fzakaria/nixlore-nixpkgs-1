@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkcut: add hidden setuptools dependency
-Date: Sat, 10 Feb 2024 12:59:46 +0000
-Message-ID: <287547.merged.1707569986@nixpkgs.nixlore.dev>
-In-Reply-To: <287547@nixpkgs.nixlore.dev>
-References: <287547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brev-cli: 0.6.267 -> 0.6.273
+Date: Sat, 10 Feb 2024 13:09:27 +0000
+Message-ID: <287389.merged.1707570567@nixpkgs.nixlore.dev>
+In-Reply-To: <287389@nixpkgs.nixlore.dev>
+References: <287389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287547
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287389
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80546ed3e66338eb7e39458510e1a9a6a6aa719e.
+Merged into master as 6fce5ac2c9196d9bf5dce5f20aff9c818524a2f5.

@@ -1,29 +1,34 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcbeautify: init at 1.4.0
-Date: Sun, 11 Feb 2024 22:08:34 +0000
-Message-ID: <286284.rc1485674204@nixpkgs.nixlore.dev>
-In-Reply-To: <286284.patch.fb5603461839@nixpkgs.nixlore.dev>
-References: <286284@nixpkgs.nixlore.dev> <286284.patch.fb5603461839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Plasma 6
+Date: Sun, 11 Feb 2024 22:18:09 +0000
+Message-ID: <286522.rc1485675709@nixpkgs.nixlore.dev>
+In-Reply-To: <286522.rc1478646278@nixpkgs.nixlore.dev>
+References: <286522@nixpkgs.nixlore.dev> <286522.rc1478646278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286284#discussion_r1485674204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286522#discussion_r1485675709
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xc/xcbeautify/package.nix b/pkgs/by-name/xc/xcbeautify/package.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/nixos/modules/services/x11/desktop-managers/plasma6.nix b/nixos/modules/services/x11/desktop-managers/plasma6.nix
+> @@ -0,0 +1,263 @@
 > [...]
+> +      # kde.enableKwallet = true;
+> +      kde = {};
+> +      kde-fingerprint = lib.mkIf config.services.fprintd.enable { fprintAuth = true; };
+> +      kde-smartcard = lib.mkIf config.security.pam.p11.enable { p11Auth = true; };
+> +    };
 > +
-> +    install -D xcbeautify $out/bin/xcbeautify
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A little beautifier tool for xcodebuild";
+> +    programs.dconf.enable = true;
+> +    programs.firefox.nativeMessagingHosts.packages = [kdePackages.plasma-browser-integration];
 
-```suggestion
-    description = "Little beautifier tool for xcodebuild";
+The linked PR got merged. Can you add the following to enable the browser integration?
+
+```
+  programs.chromium = {
+    enablePlasmaBrowserIntegration = true;
+    plasmaBrowserIntegrationPackage = pkgs.kdePackages.plasma-browser-integration;
+  };
 ```

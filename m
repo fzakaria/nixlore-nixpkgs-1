@@ -1,59 +1,81 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonCatchConflictsHook: scan $out, not sys.path (2)
-Date: Sun, 11 Feb 2024 07:35:16 +0000
-Message-ID: <287957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python/catch_conflicts: scan $out, not sys.path
+Date: Sun, 11 Feb 2024 07:35:17 +0000
+Message-ID: <287957.patch.2651ddc7b078@nixpkgs.nixlore.dev>
+In-Reply-To: <287957@nixpkgs.nixlore.dev>
+References: <287957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287957/commits/2651ddc7b0788932df9da7416ccd1618d76c11fe
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on #284067
-Fixes https://github.com/NixOS/nixpkgs/issues/283695
+This changes the non-legacy version of pythonCatchConflictsHook
+to recursively scan the output of the target derivation  as well
+as its propagatedBuildInputs for duplicate dependencies.
 
-- pythonCatchConflictsHook: scan only $out for conflicts instead of $PYTHONPATH (see #283695 on why this is better)
-- improve error message: print part of the dependency tree that leads to the conflict
-- add test cases for the hook testing 3 important scenarios
-  - ensure hook ignores build time packages
-  - ensure hook catches simple conflict
-  - ensure hook catches transitive conflict
+Previously, we did scan sys.path but did prove problematic as it
+produced false positives i.e. when build-time dependencies of
+hooks - such as setuptools in pythonCatchConflictsHook itself -
+where mistakenly flagged as duplicates; even though the are
+not included in the outputs of the target dervation.
 
-cc @mweinelt @phaer @FRidh
+As all python runtime-dependencies are currently passed via
+propagatedBuildInputs in nixpkgs, scanning that plus
+site-packages seems sufficient to catch all conflicts that
+matter at runtime and less likely to produce false positives.
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The legacyHook in catch_conflicts_py2.py needs to be migrated
+as well, if it's still needed.
 ---
+ .../python/catch_conflicts/catch_conflicts.py | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287957
-base-commit: 4c7e59780d7169f21bfb74fe8e6ee0102b5348f5
+diff --git a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+index d5c99e64751c..9339c62a6399 100644
+--- a/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
++++ b/pkgs/development/interpreters/python/catch_conflicts/catch_conflicts.py
+@@ -2,21 +2,35 @@ from importlib.metadata import PathDistribution
+ from pathlib import Path
+ import collections
+ import sys
++import os
+ 
+ 
+ do_abort = False
+ packages = collections.defaultdict(list)
++out_path = Path(os.getenv("out"))
++version = sys.version_info
++site_packages_path = f'lib/python{version[0]}.{version[1]}/site-packages'
+ 
+ 
+-for path in sys.path:
+-    for dist_info in Path(path).glob("*.dist-info"):
+-        dist = PathDistribution(dist_info)
++def find_packages(store_path, site_packages_path):
++    site_packages = (store_path / site_packages_path)
++    propagated_build_inputs = (store_path / "nix-support/propagated-build-inputs")
++    if site_packages.exists():
++        for dist_info in site_packages.glob("*.dist-info"):
++            dist = PathDistribution(dist_info)
++            packages[dist._normalized_name].append(
++                f"{dist._normalized_name} {dist.version} ({dist._path})"
++            )
+ 
+-        packages[dist._normalized_name].append(
+-            f"{dist._normalized_name} {dist.version} ({dist._path})"
+-        )
++    if propagated_build_inputs.exists():
++        with open(propagated_build_inputs, "r") as f:
++            build_inputs = f.read().strip().split(" ")
++            for build_input in build_inputs:
++                find_packages(Path(build_input), site_packages_path)
+ 
+ 
++find_packages(out_path, site_packages_path)
++
+ for name, duplicates in packages.items():
+     if len(duplicates) > 1:
+         do_abort = True

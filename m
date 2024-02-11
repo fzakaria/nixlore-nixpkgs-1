@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlfmt: 0.10.0 -> 0.11.0
-Date: Sun, 11 Feb 2024 17:23:03 +0000
-Message-ID: <287995.merged.1707672183@nixpkgs.nixlore.dev>
-In-Reply-To: <287995@nixpkgs.nixlore.dev>
-References: <287995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sispmctl: init at 4.11
+Date: Sun, 11 Feb 2024 17:35:08 +0000
+Message-ID: <288029.rc1485634276@nixpkgs.nixlore.dev>
+In-Reply-To: <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
+References: <288029@nixpkgs.nixlore.dev> <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287995
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288029#discussion_r1485634276
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f8ecdfda510112379f79f222d17e8f54a361a61.
+> diff --git a/pkgs/by-name/si/sispmctl/package.nix b/pkgs/by-name/si/sispmctl/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    homepage = "https://sispmctl.sourceforge.net/";
+> +    description = "USB controlled powerstrips management software";
+> +    license = licenses.gpl2;
+> +    mainProgram = "sispmctl";
+> +    maintainers = [ maintainers._9R ];
+> +    platforms = platforms.linux;
+
+```suggestion
+    platforms = platforms.unix;
+```

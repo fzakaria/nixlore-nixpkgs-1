@@ -1,40 +1,19 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_docker_24.0.5_=E2=86=92_25.0.3?=
-Date: Sun, 11 Feb 2024 10:54:49 +0000
-Message-ID: <288001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sillytavern: init at 1.11.5
+Date: Sun, 11 Feb 2024 10:57:48 +0000
+Message-ID: <287908.c1937568286@nixpkgs.nixlore.dev>
+In-Reply-To: <287908@nixpkgs.nixlore.dev>
+References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288001
-X-GitHub-Login: MagicRB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908#issuecomment-1937568286
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: `docker`
-- Latest released version: `25.0.3`
+Result of `nixpkgs-review pr 287908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: `24.0.5`
-- Current version on the stable/release channel: `24.0.5`
+  1 package built:
 
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@offlinehacker
-@vdemeester
-@periklis
-
-Note that this a rather important update, since it bumps `runc` and fixes [CVE-2024-21626](https://github.com/opencontainers/runc/security/advisories/GHSA-xr7r-f8xq-vfvv)
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288001
+- sillytavern

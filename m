@@ -1,23 +1,25 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] _86Box: bring roms together
-Date: Sun, 11 Feb 2024 17:01:56 +0000
-Message-ID: <288072.c1937809468@nixpkgs.nixlore.dev>
-In-Reply-To: <288072@nixpkgs.nixlore.dev>
-References: <288072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: mitigate broken ASLR on >=2MB libraries
+Date: Sun, 11 Feb 2024 17:02:27 +0000
+Message-ID: <288073.rc1485629681@nixpkgs.nixlore.dev>
+In-Reply-To: <288073.rc1485626521@nixpkgs.nixlore.dev>
+References: <288073@nixpkgs.nixlore.dev> <288073.rc1485626521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288072#issuecomment-1937809468
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288073#discussion_r1485629681
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I appreciate what you have done here, however the 86box roms repository is unfree. I'm sure some PC BIOS ROMs were redistributable to some degree, but they are still considered unfree as they're not available under an open source license.
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -590,6 +590,23 @@ let
+>        CRYPTO_DRBG_HASH                 = yes;
+>        CRYPTO_DRBG_CTR                  = yes;
+>  
+> +      # Set ARCH_MMAP_RND_{COMPAT_,}BITS to the maximum to regain ASLR entropy
+> +      # https://zolutal.github.io/aslrnt/
+> +      # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble/commit/?h=master-next&id=760c2b1fa1f5e95be1117bc7b80afb8441d4b002
+> +      ARCH_MMAP_RND_BITS = with stdenv.hostPlatform; mkMerge [
 
-If you just want decent usability, I've found cloning the ROMs into the home directory, under `~/.local/share/86Box/`, is a good solution. Then the package works without needing to do anything strange.
-
-I'm not sure what the best course of action is here. If it would be acceptable, maybe an input to the derivation could specify whether or not ROMs should be fetched and included, and also make sure the license is marked unfree, and then this could be set up to a new `_86Box-with-roms` package entry. That said, I would not feel confident that this is the right way to go, and it might need more discussion.
-
-> Fix problem about QT complaining a version conflict
-
-This on the other hand is interesting. I assume this happens when `QT_PLUGIN_PATH` is set in the environment that 86Box is ran and the plugins are incompatible. Do you have a way I could reproduce this? If this is something that can be easily reproduced and this fix works, it seems like getting that fix in would be worth it regardless of the roms situation.
+Also... wasn't this fixed in recent kernels?

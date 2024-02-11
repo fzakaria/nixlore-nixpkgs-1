@@ -1,107 +1,114 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] python311Packages.fastapi-sso: init at 0.11.0
-Date: Sun, 11 Feb 2024 10:05:25 +0000
-Message-ID: <287983.patch.4939a683ceeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python311Packages.prisma: init at 0.12.0
+Date: Sun, 11 Feb 2024 10:05:26 +0000
+Message-ID: <287983.patch.68aa8a1e11b3@nixpkgs.nixlore.dev>
 In-Reply-To: <287983@nixpkgs.nixlore.dev>
 References: <287983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/4939a683ceeb35fcb8aa729eb17aabd5ae28effa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/68aa8a1e11b36f71928506903a1113066d929abb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FastAPI plugin to enable SSO to most common providers (such as Facebook login, Google login and login via Microsoft Office 365 Account
+Auto-generated and fully type-safe database client for prisma
 
-https://github.com/tomasvotava/fastapi-sso
+https://github.com/RobertCraigie/prisma-client-py
 ---
- .../python-modules/fastapi-sso/default.nix    | 65 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
+ .../python-modules/prisma/default.nix         | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
  2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastapi-sso/default.nix
+ create mode 100644 pkgs/development/python-modules/prisma/default.nix
 
-diff --git a/pkgs/development/python-modules/fastapi-sso/default.nix b/pkgs/development/python-modules/fastapi-sso/default.nix
+diff --git a/pkgs/development/python-modules/prisma/default.nix b/pkgs/development/python-modules/prisma/default.nix
 new file mode 100644
-index 000000000000..e74cfcd72999
+index 000000000000..7d1a74a7f5b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastapi-sso/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/prisma/default.nix
+@@ -0,0 +1,63 @@
 +{ lib
 +, buildPythonPackage
-+, email-validator
-+, fastapi
++, click
 +, fetchFromGitHub
 +, httpx
-+, oauthlib
-+, poetry-core
++, jinja2
++, nodeenv
 +, pydantic
-+, pylint
-+, pytest-asyncio
-+, pytest-xdist
 +, pytestCheckHook
++, python-dotenv
 +, pythonOlder
++, setuptools
++, strenum
++, tomlkit
++, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fastapi-sso";
-+  version = "0.11.0";
++  pname = "prisma";
++  version = "0.12.0";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
-+    owner = "tomasvotava";
-+    repo = "fastapi-sso";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-bz4rr7h90d/QkBBqQN1pLF8ANhOiq2v0Vv2pjBGpeTs=";
++    owner = "RobertCraigie";
++    repo = "prisma-client-py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vmcYBUPDhFbxgWyrF+AjoXwAAH2R/tJYttFD+41bPbA=";
 +  };
 +
-+  postPatch = ''
-+    sed -i "/--cov/d" pyproject.toml
-+  '';
-+
 +  nativeBuildInputs = [
-+    poetry-core
++    setuptools
 +  ];
 +
 +  propagatedBuildInputs = [
-+    fastapi
++    click
 +    httpx
-+    oauthlib
++    jinja2
++    nodeenv
 +    pydantic
-+    pylint
++    python-dotenv
++    tomlkit
++    typing-extensions
++  ] ++ lib.optionals (pythonOlder "3.11") [
++    strenum
 +  ];
 +
-+  nativeCheckInputs = [
-+    email-validator
-+    pytest-asyncio
-+    pytest-xdist
-+    pytestCheckHook
-+  ];
++  # Building the client requires network access
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "fastapi_sso"
++    "prisma"
 +  ];
 +
 +  meta = with lib; {
-+    description = "FastAPI plugin to enable SSO to most common providers (such as Facebook login, Google login and login via Microsoft Office 365 Account";
-+    homepage = "https://github.com/tomasvotava/fastapi-sso";
-+    changelog = "https://github.com/tomasvotava/fastapi-sso/releases/tag/${version}";
-+    license = licenses.mit;
++    description = "Auto-generated and fully type-safe database client for prisma";
++    homepage = "https://github.com/RobertCraigie/prisma-client-py";
++    changelog = "https://github.com/RobertCraigie/prisma-client-py/releases/tag/v${version}";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 92354bbb789b..00f0c33ecf52 100644
+index 00f0c33ecf52..77367d6f09b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3939,6 +3939,8 @@ self: super: with self; {
+@@ -9895,6 +9895,8 @@ self: super: with self; {
  
-   fastapi-mail = callPackage ../development/python-modules/fastapi-mail { };
+   priority = callPackage ../development/python-modules/priority { };
  
-+  fastapi-sso = callPackage ../development/python-modules/fastapi-sso { };
++  prisma = callPackage ../development/python-modules/prisma { };
 +
-   fast-histogram = callPackage ../development/python-modules/fast-histogram { };
+   prison = callPackage ../development/python-modules/prison { };
  
-   fastavro = callPackage ../development/python-modules/fastavro { };
+   proboscis = callPackage ../development/python-modules/proboscis { };
+@@ -12666,6 +12668,8 @@ self: super: with self; {
+ 
+   resampy = callPackage ../development/python-modules/resampy { };
+ 
++  resend = callPackage ../development/python-modules/resend { };
++
+   resize-right = callPackage ../development/python-modules/resize-right { };
+ 
+   resolvelib = callPackage ../development/python-modules/resolvelib { };

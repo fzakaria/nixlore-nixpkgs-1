@@ -1,48 +1,102 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scrounge-ntfs: init at 0.9
-Date: Sun, 11 Feb 2024 13:38:52 +0000
-Message-ID: <288039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scrounge-ntfs: init at 0.9
+Date: Sun, 11 Feb 2024 13:38:53 +0000
+Message-ID: <288039.patch.96294a048d99@nixpkgs.nixlore.dev>
+In-Reply-To: <288039@nixpkgs.nixlore.dev>
+References: <288039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288039/commits/96294a048d993610633732493d9d6092b2f5b157
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Note: the file source URL is only HTTP.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scrounge-ntfs/darwin.diff | 42 +++++++++++++++++++++++
+ pkgs/by-name/sc/scrounge-ntfs/package.nix | 27 +++++++++++++++
+ 2 files changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/sc/scrounge-ntfs/darwin.diff
+ create mode 100644 pkgs/by-name/sc/scrounge-ntfs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288039
-base-commit: 5d874ac46894c896119bce68e758e9e80bdb28f1
+diff --git a/pkgs/by-name/sc/scrounge-ntfs/darwin.diff b/pkgs/by-name/sc/scrounge-ntfs/darwin.diff
+new file mode 100644
+index 000000000000..fb4620198d07
+--- /dev/null
++++ b/pkgs/by-name/sc/scrounge-ntfs/darwin.diff
+@@ -0,0 +1,42 @@
++diff -ur a/src/compat.h b/src/compat.h
++--- a/src/compat.h	2007-05-27 00:59:43.000000000 +0000
+++++ b/src/compat.h	2024-02-17 11:53:01.541895388 +0000
++@@ -27,6 +27,7 @@
++ #ifdef HAVE_CONFIG_H
++ #include "config.h"
++ #endif
+++#include <sys/stat.h>
++ #endif
++ 
++ #include <sys/types.h>
++@@ -186,6 +187,8 @@
++ void vwarnc(int code, const char *fmt, va_list ap);
++ void warnx(const char *fmt, ...);
++ void vwarnx(const char *fmt, va_list ap);
+++#else
+++#include <err.h>
++ #endif
++ 
++ #ifndef HAVE_REALLOCF
++@@ -323,7 +326,8 @@
++   #ifdef _WIN32
++     #define lseek64 _lseeki64
++   #else 
++-    #if SIZEOF_OFF_T == 8 
+++    #if SIZEOF_OFF_T == 8 || defined(__APPLE__)
+++      _Static_assert(sizeof(off_t) == 8, "off_t must be 8 bytes");
++       #define lseek64 lseek
++     #else
++       #error ERROR: Must have a working 64 bit seek function
++diff -ur a/src/ntfs.c b/src/ntfs.c
++--- a/src/ntfs.c	2007-05-27 01:00:08.000000000 +0000
+++++ b/src/ntfs.c	2024-02-17 11:48:19.402694507 +0000
++@@ -20,7 +20,7 @@
++ #include "usuals.h"
++ #include "ntfs.h"
++ 
++-#include "malloc.h"
+++#include "stdlib.h"
++ #include "string.h"
++ 
++ 
+diff --git a/pkgs/by-name/sc/scrounge-ntfs/package.nix b/pkgs/by-name/sc/scrounge-ntfs/package.nix
+new file mode 100644
+index 000000000000..51c0b1860750
+--- /dev/null
++++ b/pkgs/by-name/sc/scrounge-ntfs/package.nix
+@@ -0,0 +1,27 @@
++{ lib
++, stdenv
++, fetchurl
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "scrounge-ntfs";
++  version = "0.9";
++
++  src = fetchurl {
++    url = "http://thewalter.net/stef/software/scrounge/scrounge-ntfs-${finalAttrs.version}.tar.gz";
++    hash = "sha256-HYrMIMTRPmgAac/vaZ1jaUFchyAl5B0quxgHH0DHJ84=";
++  };
++
++  patches = [
++    ./darwin.diff
++  ];
++
++  meta = with lib; {
++    description = "Data recovery program for NTFS file systems";
++    mainProgram = "scrounge-ntfs";
++    homepage = "http://thewalter.net/stef/software/scrounge/";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.unix;
++    license = licenses.bsd3;
++  };
++})

@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] formats.envvars: init
-Date: Sun, 11 Feb 2024 17:40:55 +0000
-Message-ID: <287633.c1937819403@nixpkgs.nixlore.dev>
-In-Reply-To: <287633@nixpkgs.nixlore.dev>
-References: <287633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkmark: unstable-2022-09-09 -> 2017.08-unstable-2023-04-12
+Date: Sun, 11 Feb 2024 17:45:08 +0000
+Message-ID: <288015.merged.1707673508@nixpkgs.nixlore.dev>
+In-Reply-To: <288015@nixpkgs.nixlore.dev>
+References: <288015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287633#issuecomment-1937819403
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288015
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> but maybe `environment` or `environmentVariables` is better?
-
-In NixOS we have `environment.variables`. The `.` is a bit unfortunate, because in normal use (not in an option) we just want a single identifier. That would be `environmentVariables`. I'd like that name.
+Merged into master as fe3749296e8cd9bc0502a4d3cb461ac13f96d045.

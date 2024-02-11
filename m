@@ -1,13 +1,13 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tandoor-recipes: Fix support for `SCRIPT_NAME` setting
-Date: Sun, 11 Feb 2024 19:36:47 +0000
-Message-ID: <262892.rc1485651862@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 19:47:57 +0000
+Message-ID: <262892.rc1485653414@nixpkgs.nixlore.dev>
 In-Reply-To: <262892.rc1485568036@nixpkgs.nixlore.dev>
 References: <262892@nixpkgs.nixlore.dev> <262892.rc1485568036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262892#discussion_r1485651862
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/262892#discussion_r1485653414
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    machine.succeed(f"DJANGO_SUPERUSER_PASSWORD='{password}' ${pkgs.tandoor-recipes}/lib/tandoor-recipes/manage.py createsuperuser --no-input --username='{username}' --email=nobody@example.com")
 
-That seems to be [barely documented](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+%22tandoor-recipes-manage%22&type=code):
-
-> A script to manage the instance (by wrapping Django's manage.py) is linked to `/var/lib/tandoor-recipes/tandoor-recipes-manage`.
-
-Why not just wrap `manage.py`? It's what the official docs use.
+1. It does just wrap `manage.py`.
+2. It's the pattern that is used by other Django services in NixOS (e.g: `paperless`). Nextcloud also does a similar thing with its CLI administration tool.
+3. The technical reason is to use the same environment variables (i.e: configuration) as the service. 
+4. You can improve the documentation if you feel it is unclear.

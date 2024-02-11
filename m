@@ -1,29 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sispmctl: init at 4.11
-Date: Sun, 11 Feb 2024 15:28:49 +0000
-Message-ID: <288029.rc1485615311@nixpkgs.nixlore.dev>
-In-Reply-To: <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
-References: <288029@nixpkgs.nixlore.dev> <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] pixelfed: 0.11.8 -> 0.11.11
+Date: Sun, 11 Feb 2024 15:30:55 +0000
+Message-ID: <288023.merged.1707665455@nixpkgs.nixlore.dev>
+In-Reply-To: <288023@nixpkgs.nixlore.dev>
+References: <288023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288029#discussion_r1485615311
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288023
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sispmctl/package.nix b/pkgs/by-name/si/sispmctl/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    libusb-compat-0_1
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://sispmctl.sourceforge.net/";
-> +    description = "USB controlled powerstrips management software";
-> +    license = licenses.gpl2;
-> +    mainProgram = sispmctl;
-
-```suggestion
-    mainProgram = "sispmctl";
-```
+Merged into release-23.11 as 1400d445000855678938faf089603223870daafe.

@@ -1,45 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pablodraw: init at 3.3.13-beta
+Subject: [PATCH 0/1] svaba: fix `gcc-13` build failure
 Date: Sun, 11 Feb 2024 10:06:59 +0000
-Message-ID: <287984@nixpkgs.nixlore.dev>
+Message-ID: <287985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287984
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287985
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without the change build fails on `master` as
+https://hydra.nixos.org/build/249164637:
+
+    In file included from Histogram.cpp:1:
+    Histogram.h:104:61: error: 'uint32_t' does not name a type
+      104 |   Histogram(const int32_t& start, const int32_t& end, const uint32_t& width);
+          |                                                             ^~~~~~~~
+
 ## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/88615 (4 years later, lol)
-
-(This is ascii art editor, not yet another drawing app)
-
-@kip93 agreed to be one of the maintainers.
-```
-./result
-├── bin
-│   └── PabloDraw
-├── lib
-│   └── pablodraw
-│       ├── PabloDraw
-│       ├── PabloDraw.pdb
-│       ├── Pablo.Interface.pdb
-│       └── Pablo.pdb
-└── share
-    ├── applications
-    │   └── PabloDraw.desktop
-    └── icons
-        └── hicolor
-            ├── 512x512
-            │   └── apps
-            │       └── pablodraw.png
-            └── 64x64
-                └── apps
-                    └── pablodraw.png
-```
-![image](https://github.com/NixOS/nixpkgs/assets/42209822/011ece52-f903-47d4-b479-e28c3be01e1c)
 
 ## Things done
 
@@ -57,7 +36,7 @@ Closes https://github.com/NixOS/nixpkgs/issues/88615 (4 years later, lol)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -72,5 +51,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/287984
-base-commit: 800270a1f79133aba4d33d0c11af5496647376ad
+GitHub: https://github.com/NixOS/nixpkgs/pull/287985
+base-commit: b533f994cb30270fe51000ea257a48b113793d77

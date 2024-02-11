@@ -1,47 +1,64 @@
-From: "purrpurrn" <purrpurrn@users.noreply.github.com>
+From: "purrpurrn" <scrcpynovideoaudiocodecraw+hdmzwl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mpvScripts.memo: init at 0-unstable-2023-10-31
-Date: Sun, 11 Feb 2024 18:04:08 +0000
-Message-ID: <288105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mpvScripts.memo: init at 0-unstable-2023-10-31
+Date: Sun, 11 Feb 2024 18:04:09 +0000
+Message-ID: <288105.patch.b76dcf4604fa@nixpkgs.nixlore.dev>
+In-Reply-To: <288105@nixpkgs.nixlore.dev>
+References: <288105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105/commits/b76dcf4604fab6396e8dbedd7c2bfa31b10c8279
 X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/mpv/scripts/default.nix             |  1 +
+ pkgs/applications/video/mpv/scripts/memo.nix  | 26 +++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/mpv/scripts/memo.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288105
-base-commit: 8d6e630bb5b25eb701b59f099cde9f7306c4e9a3
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index fac7c910d57a..c20ac69ab068 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -69,6 +69,7 @@ let
+     cutter = callPackage ./cutter.nix { };
+     dynamic-crop = callPackage ./dynamic-crop.nix { };
+     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
++    memo = callPackage ./memo.nix { };
+     modernx = callPackage ./modernx.nix { };
+     modernx-zydezu = callPackage ./modernx-zydezu.nix { };
+     mpris = callPackage ./mpris.nix { };
+diff --git a/pkgs/applications/video/mpv/scripts/memo.nix b/pkgs/applications/video/mpv/scripts/memo.nix
+new file mode 100644
+index 000000000000..5361b796268e
+--- /dev/null
++++ b/pkgs/applications/video/mpv/scripts/memo.nix
+@@ -0,0 +1,26 @@
++{ fetchFromGitHub
++, buildLua
++, lib
++, unstableGitUpdater
++}:
++
++buildLua {
++  pname = "memo";
++  version = "0-unstable-2023-10-31";
++
++  src = fetchFromGitHub {
++    owner = "po5";
++    repo = "memo";
++    rev = "6f2b036ef860e130ea584657389e0a7ceb4d954f";
++    hash = "sha256-m8ikXuw7PM4Btg8w7ufLneKA4fnYjMyfVJYueZILMw8=";
++  };
++
++  passthru.updateScript = unstableGitUpdater {};
++
++  meta = with lib; {
++    description = "A recent files menu for mpv";
++    homepage = "https://github.com/po5/memo";
++    license = licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ purrpurrn ];
++  };
++}

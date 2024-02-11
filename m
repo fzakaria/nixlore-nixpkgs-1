@@ -1,15 +1,15 @@
-From: "wyndon" <wyndon@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokinet: fix build (gcc13->gcc12)
-Date: Sat, 10 Feb 2024 22:16:44 +0000
-Message-ID: <281069.closed.1707603404@nixpkgs.nixlore.dev>
-In-Reply-To: <281069@nixpkgs.nixlore.dev>
-References: <281069@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Paper Plane
+Date: Sun, 11 Feb 2024 19:53:29 +0000
+Message-ID: <281095.closed.1707681209@nixpkgs.nixlore.dev>
+In-Reply-To: <281095@nixpkgs.nixlore.dev>
+References: <281095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281069
-X-GitHub-Login: wyndon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281095
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

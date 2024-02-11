@@ -1,115 +1,36 @@
-From: "ocfox" <i@ocfox.me>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strictdoc: 0.0.40 -> 0.0.49
-Date: Sun, 11 Feb 2024 15:13:54 +0000
-Message-ID: <288061.patch.0cb0e9ab0c34@nixpkgs.nixlore.dev>
-In-Reply-To: <288061@nixpkgs.nixlore.dev>
-References: <288061@nixpkgs.nixlore.dev>
+Subject: [API design] Bootloaders in NixOS
+Date: Sun, 11 Feb 2024 15:19:38 +0000
+Message-ID: <288062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288061/commits/0cb0e9ab0c3438a9375d80642e647f3a93f771ee
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288062
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strictdoc/package.nix | 76 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 -
- 2 files changed, 76 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/st/strictdoc/package.nix
+## Issue description
 
-diff --git a/pkgs/by-name/st/strictdoc/package.nix b/pkgs/by-name/st/strictdoc/package.nix
-new file mode 100644
-index 000000000000..18bc6db8c215
---- /dev/null
-+++ b/pkgs/by-name/st/strictdoc/package.nix
-@@ -0,0 +1,76 @@
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "strictdoc";
-+  version = "0.0.49";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "strictdoc-project";
-+    repo = "strictdoc";
-+    rev = version;
-+    hash = "sha256-WtDplupXBtq39oKyo31p5NgXMWtbWgxtpnKn4qCJz3I=";
-+  };
-+
-+  nativeBuildInputs = [
-+    python3.pkgs.hatchling
-+    python3.pkgs.pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-+    beautifulsoup4
-+    docutils
-+    fastapi
-+    graphviz
-+    html5lib
-+    jinja2
-+    lxml
-+    pybtex
-+    pygments
-+    datauri
-+    python-multipart
-+    selenium
-+    requests
-+    spdx-tools
-+    webdriver-manager
-+    reqif
-+    setuptools
-+    textx
-+    toml
-+    uvicorn
-+    websockets
-+    xlrd
-+    xlsxwriter
-+  ];
-+
-+  passthru.optional-dependencies = with python3.pkgs; {
-+    development = [
-+      invoke
-+      tox
-+    ];
-+    nuitka = [
-+      nuitka
-+      ordered-set
-+    ];
-+  };
-+
-+  pythonRelaxDeps = [
-+    "python-datauri"
-+    "xlsxwriter"
-+    "lxml"
-+  ];
-+
-+  pythonImportsCheck = [ "strictdoc" ];
-+
-+  meta = with lib; {
-+    description = "Software for technical documentation and requirements management";
-+    homepage = "https://github.com/strictdoc-project/strictdoc";
-+    changelog = "https://github.com/strictdoc-project/strictdoc/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ yuu ];
-+    mainProgram = "strictdoc";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c9bca9f2acfa..cd28b3db8b71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -39147,8 +39147,6 @@ with pkgs;
- 
-   jflap = callPackage ../applications/science/engineering/jflap { };
- 
--  strictdoc = python3.pkgs.callPackage ../applications/science/engineering/strictdoc { };
--
-   ### SCIENCE / ELECTRONICS
- 
-   adms = callPackage ../applications/science/electronics/adms { };
+Bootloaders in NixOS suffers from various API design issues, e.g. direct boot requires a lot of hacks to disable various assertion checks or assumptions in the rest of the system code.
+
+In addition, it's not obvious how should behave:
+
+- bootloader composition: the fact of enabling multiple bootloaders 
+- bootloader chaining: the fact of building a new bootloading chain from existing bootloaders chained
+- bootloader extension: extending NixOS with a new out-of-tree bootloader or modifying an existing bootloader
+
+https://github.com/NixOS/nixpkgs/pull/244907 attempts to move things a bit.
+
+[@roberth writes](https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1483489111):
+
+> Basically what I'm proposing is to change e.g. boot.loader.systemd-boot etc to be a submodule, each of which can individually import a module with just these options at the top level.
+> It does change the structure of the options module argument a bit, changing e.g. options.boot.loader.systemd-boot to an option instead of a tree of options. Not sure what's the trade-off here; whether that's a change worth making.
+
+[@pennae mention that `supportsInitrdSecrets` is better off to be a `uniq bool`](https://github.com/NixOS/nixpkgs/pull/244907#discussion_r1271367699), this enables:
+> we should still catch accidental assignments by users though.
+
+There's more work to do in the future after this PR lands, this aims to track this work.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288062

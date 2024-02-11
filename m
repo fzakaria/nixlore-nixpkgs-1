@@ -1,97 +1,151 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.gpuctypes: add gpu tests
-Date: Sun, 11 Feb 2024 02:27:22 +0000
-Message-ID: <287914.patch.b7bcf94a708c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.tinygrad: init at 0.8.0
+Date: Sun, 11 Feb 2024 02:27:23 +0000
+Message-ID: <287914.patch.24833cd162ba@nixpkgs.nixlore.dev>
 In-Reply-To: <287914@nixpkgs.nixlore.dev>
 References: <287914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914/commits/b7bcf94a708ce799a8586ce6255f80a27615731c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914/commits/24833cd162babe2c4d50b910d439d714fa8897d2
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: SomeoneSerge <sergei.kozlukov@aalto.fi>
+Co-authored-by: matthewcroughan <matt@croughan.sh>
 ---
- .../python-modules/gpuctypes/default.nix      | 44 +++++++++++++++++--
- 1 file changed, 40 insertions(+), 4 deletions(-)
+ .../python-modules/tinygrad/default.nix       | 111 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 113 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tinygrad/default.nix
 
-diff --git a/pkgs/development/python-modules/gpuctypes/default.nix b/pkgs/development/python-modules/gpuctypes/default.nix
-index 4b1d8560fa4d..e5987f78ee07 100644
---- a/pkgs/development/python-modules/gpuctypes/default.nix
-+++ b/pkgs/development/python-modules/gpuctypes/default.nix
-@@ -11,7 +11,14 @@
- , ocl-icd
- , rocmPackages
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/tinygrad/default.nix b/pkgs/development/python-modules/tinygrad/default.nix
+new file mode 100644
+index 000000000000..25b1f049bf69
+--- /dev/null
++++ b/pkgs/development/python-modules/tinygrad/default.nix
+@@ -0,0 +1,111 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, setuptools
++, wheel
 +, gpuctypes
-+, testCudaRuntime ? false
-+, testOpenclRuntime ? false
-+, testRocmRuntime ? false
- }:
-+assert testCudaRuntime -> cudaSupport;
-+assert testRocmRuntime -> rocmSupport;
++, numpy
++, tqdm
++, hypothesis
++, librosa
++, onnx
++, pillow
++, pytest-xdist
++, pytestCheckHook
++, safetensors
++, sentencepiece
++, tiktoken
++, torch
++, transformers
++}:
 +
- buildPythonPackage rec {
-   pname = "gpuctypes";
-   version = "0.3.0";
-@@ -61,7 +68,7 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTestPaths = [
-+  disabledTestPaths = lib.optionals (!testOpenclRuntime) [
-     "test/test_opencl.py"
-   ] ++ lib.optionals (!rocmSupport) [
-     "test/test_hip.py"
-@@ -70,17 +77,46 @@ buildPythonPackage rec {
-   ];
- 
-   # Require GPU access to run (not available in the sandbox)
--  pytestFlagsArray = [
-+  pytestFlagsArray = lib.optionals (!testCudaRuntime) [
-     "-k" "'not TestCUDADevice'"
-+  ] ++ lib.optionals (!testRocmRuntime) [
-     "-k" "'not TestHIPDevice'"
-+  ] ++ lib.optionals (testCudaRuntime || testOpenclRuntime || testRocmRuntime) [
-+    "-v"
-+  ];
++buildPythonPackage rec {
++  pname = "tinygrad";
++  version = "0.8.0";
++  pyproject = true;
 +
-+  # Running these tests requires special configuration on the builder.
-+  # e.g. https://github.com/NixOS/nixpkgs/pull/256230 implements a nix
-+  # pre-build hook which exposes the devices and the drivers in the sandbox
-+  # based on requiredSystemFeatures:
-+  requiredSystemFeatures = lib.optionals testCudaRuntime [
-+    "cuda"
-+  ] ++ lib.optionals testOpenclRuntime [
-+    "opencl"
-+  ] ++ lib.optionals testRocmRuntime [
-+    "rocm"
-   ];
- 
--  preCheck = lib.optionalString cudaSupport ''
-+  passthru.gpuChecks = {
-+    cuda = gpuctypes.override {
-+      cudaSupport = true;
-+      testCudaRuntime = true;
-+    };
-+    opencl = gpuctypes.override {
-+      testOpenclRuntime = true;
-+    };
-+    rocm = gpuctypes.override {
-+      rocmSupport = true;
-+      testRocmRuntime = true;
-+    };
++  src = fetchFromGitHub {
++    owner = "tinygrad";
++    repo = "tinygrad";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-QAccZ79qUbe27yUykIf22WdkxYUlOffnMlShakKfp60=";
 +  };
 +
-+  preCheck = lib.optionalString (cudaSupport && !testCudaRuntime) ''
-     addToSearchPath LD_LIBRARY_PATH ${lib.getLib cudaPackages.cuda_cudart}/lib/stubs
-   '';
++  nativeBuildInputs = [
++    setuptools
++    wheel
++  ];
++
++  propagatedBuildInputs = [
++    gpuctypes
++    numpy
++    tqdm
++  ];
++
++  pythonImportsCheck = [ "tinygrad" ];
++
++  nativeCheckInputs = [
++    hypothesis
++    librosa
++    onnx
++    pillow
++    pytest-xdist
++    pytestCheckHook
++    safetensors
++    sentencepiece
++    tiktoken
++    torch
++    transformers
++  ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  disabledTests = [
++    # Require internet access
++    "test_benchmark_openpilot_model"
++    "test_bn_alone"
++    "test_bn_linear"
++    "test_bn_mnist"
++    "test_car"
++    "test_chicken"
++    "test_chicken_bigbatch"
++    "test_conv_mnist"
++    "testCopySHMtoDefault"
++    "test_data_parallel_resnet"
++    "test_e2e_big"
++    "test_fetch_small"
++    "test_huggingface_enet_safetensors"
++    "test_linear_mnist"
++    "test_load_convnext"
++    "test_load_enet"
++    "test_load_enet_alt"
++    "test_load_llama2bfloat"
++    "test_load_resnet"
++    "test_openpilot_model"
++    "test_resnet"
++    "test_shufflenet"
++    "test_transcribe_batch12"
++    "test_transcribe_batch21"
++    "test_transcribe_file1"
++    "test_transcribe_file2"
++    "test_transcribe_long"
++    "test_transcribe_long_no_batch"
++    "test_vgg7"
++  ];
++
++  disabledTestPaths = [
++    "test/extra/test_lr_scheduler.py"
++    "test/models/test_mnist.py"
++    "test/models/test_real_world.py"
++  ];
++
++  meta = with lib; {
++    description = "A simple and powerful neural network framework";
++    homepage = "https://github.com/tinygrad/tinygrad";
++    changelog = "https://github.com/tinygrad/tinygrad/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1da6f92cce85..8bcdbe939dc9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14761,6 +14761,8 @@ self: super: with self; {
  
-   # If neither rocmSupport or cudaSupport is enabled, no tests are selected
--  dontUsePytestCheck = !(rocmSupport || cudaSupport);
-+  dontUsePytestCheck = !(rocmSupport || cudaSupport) && (!testOpenclRuntime);
+   tinydb = callPackage ../development/python-modules/tinydb { };
  
-   meta = with lib; {
-     description = "Ctypes wrappers for HIP, CUDA, and OpenCL";
++  tinygrad = callPackage ../development/python-modules/tinygrad { };
++
+   tinyobjloader-py = callPackage ../development/python-modules/tinyobjloader-py { };
+ 
+   tinyrecord = callPackage ../development/python-modules/tinyrecord { };

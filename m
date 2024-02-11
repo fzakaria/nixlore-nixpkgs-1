@@ -2,14 +2,14 @@ From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.gpuctypes: init at unstable-2023-11-26
 Date: Sun, 11 Feb 2024 03:04:33 +0000
-Message-ID: <278187.c1937405165@nixpkgs.nixlore.dev>
+Message-ID: <278187.closed.1707620673@nixpkgs.nixlore.dev>
 In-Reply-To: <278187@nixpkgs.nixlore.dev>
 References: <278187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278187#issuecomment-1937405165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278187
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Obsoleted by https://github.com/NixOS/nixpkgs/pull/287914
+Closed without merging.

@@ -1,17 +1,15 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.python-telegram-bot: 20.7 -> 20.8
-Date: Sun, 11 Feb 2024 10:33:35 +0000
-Message-ID: <287986.r1874342174@nixpkgs.nixlore.dev>
-In-Reply-To: <287986@nixpkgs.nixlore.dev>
-References: <287986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: Add runtime dependencies
+Date: Sun, 11 Feb 2024 10:33:37 +0000
+Message-ID: <287978.r1874342026@nixpkgs.nixlore.dev>
+In-Reply-To: <287978@nixpkgs.nixlore.dev>
+References: <287978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287986#pullrequestreview-1874342174
-X-GitHub-Login: pingiun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287978#pullrequestreview-1874342026
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pingiun <pingiun@users.noreply.github.com>
+Changes requested.

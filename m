@@ -1,43 +1,17 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 32.5.2 -> 33.0.0
-Date: Sun, 11 Feb 2024 14:17:26 +0000
-Message-ID: <288044.patch.af61ca6cdd78@nixpkgs.nixlore.dev>
-In-Reply-To: <288044@nixpkgs.nixlore.dev>
-References: <288044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc: 1.24.4 -> 1.25.4
+Date: Sun, 11 Feb 2024 14:19:17 +0000
+Message-ID: <288027.r1874377968@nixpkgs.nixlore.dev>
+In-Reply-To: <288027@nixpkgs.nixlore.dev>
+References: <288027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288044/commits/af61ca6cdd78b6790625babb0efd7677980657cb
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288027#pullrequestreview-1874377968
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index 80af659b0f76..bc4235d82795 100644
---- a/pkgs/applications/networking/browsers/palemoon/bin.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -19,7 +19,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "32.5.2";
-+  version = "33.0.0";
- 
-   src = fetchzip {
-     urls = [
-@@ -27,9 +27,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "https://rm-us.palemoon.org/release/palemoon-${finalAttrs.version}.linux-x86_64-gtk${if withGTK3 then "3" else "2"}.tar.xz"
-     ];
-     hash = if withGTK3 then
--      "sha256-DPGRcgZTPBeMkA7KpL47wE4fQt33qw4f84HuAy2lkY8="
-+      "sha256-qZX23dsKNg5AOIaBAAmTWT6VDEl3OGz3kb3idtvJElw="
-     else
--      "sha256-/tZj1b+IxUJOpKQToQ8iF/A+KL8W1nt9Tdc5VrwoPbs=";
-+      "sha256-Lz1+5I8Rj0GrBUBTJoRsatpyzkqVHZuWbKARkuWFs5U=";
-   };
- 
-   preferLocalBuild = true;
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>

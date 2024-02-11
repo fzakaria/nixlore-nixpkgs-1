@@ -1,15 +1,15 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.0.12 -> 7.0.14
-Date: Sun, 11 Feb 2024 04:51:12 +0000
-Message-ID: <287878.merged.1707627072@nixpkgs.nixlore.dev>
-In-Reply-To: <287878@nixpkgs.nixlore.dev>
-References: <287878@nixpkgs.nixlore.dev>
+Subject: Re: `python311Packages.hypothesis` build failure on x86_64-linux as of `a971794a`
+Date: Sun, 11 Feb 2024 04:52:36 +0000
+Message-ID: <287911.c1937425094@nixpkgs.nixlore.dev>
+In-Reply-To: <287911@nixpkgs.nixlore.dev>
+References: <287911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287878
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287911#issuecomment-1937425094
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7c8d1d8427590de4ea9769732d0f27a4c117416.
+Cause it's a false positive.

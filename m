@@ -1,15 +1,20 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelfed: 0.11.8 -> 0.11.11
-Date: Sun, 11 Feb 2024 12:36:48 +0000
-Message-ID: <288009.merged.1707655008@nixpkgs.nixlore.dev>
-In-Reply-To: <288009@nixpkgs.nixlore.dev>
-References: <288009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-23.11] pixelfed: 0.11.8 -> 0.11.11
+Date: Sun, 11 Feb 2024 12:37:16 +0000
+Message-ID: <288023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288009
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288023
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0feb91600e5a909a0fceecc57b293322fe834088.
+Bot-based backport to `release-23.11`, triggered by a label in #288009.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288023
+base-commit: 809cca784b9f72a5ad4b991e0e7bcf8890f9c3a6

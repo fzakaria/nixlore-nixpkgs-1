@@ -1,18 +1,19 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wolfram-notebook: Qt issued a fatal error: Cannot find libdbus-1 in your system to resolve symbol 'dbus_get_local_machine_id'.
-Date: Sat, 10 Feb 2024 21:00:17 +0000
-Message-ID: <279311.c1937132654@nixpkgs.nixlore.dev>
-In-Reply-To: <279311@nixpkgs.nixlore.dev>
-References: <279311@nixpkgs.nixlore.dev>
+Subject: Re: `xdg-desktop-portal.service` started without required environment variables on login
+Date: Sun, 11 Feb 2024 03:08:55 +0000
+Message-ID: <279434.c1937405794@nixpkgs.nixlore.dev>
+In-Reply-To: <279434@nixpkgs.nixlore.dev>
+References: <279434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279311#issuecomment-1937132654
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279434#issuecomment-1937405794
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that the same fix won't fix the issue of wolfram-notebook. The following command raises the same error as before:
-```shell
-LD_LIBRARY_PATH=/nix/store/vw8rfrcf4rqc72a5z6lzy4sgn7p6c11z-dbus-1.14.10-lib/lib /nix/store/c15my4jb8faf3wqsalnrc35rnpygvybk-wolfram-engine-13.3.0/bin/wolfram -script /nix/store/07p925pzcv7p4byykv331h0msx5agf21-wolfram-for-jupyter-kernel-0.9.2/share/Wolfram/WolframLanguageForJupyter/Resources/KernelForWolframLanguageForJupyter.wl /home/ulysses/data/jupyter/Untitled.ipynb ScriptInstall
-```
+I've seen this for i3 before due to the way graphical-session.target gets started or due to `services.xserver.windowManager.i3.updateSessionEnvironment` being disabled.
+
+Bodge for graphical-session.target issue: https://github.com/LunNova/nixos-configs/blob/abb5e7e8f124fd2680e05b3bd74f73983b4dcd2d/nixpkgs-patches/graphical-session-delay.patch
+
+I don't use gnome but it might be related to the same issue on i3

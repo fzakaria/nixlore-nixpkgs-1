@@ -1,42 +1,68 @@
-From: "AmanSe" <amansetiarjp@gmail.com>
+From: "cronyakatsuki" <cronyakatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] game-rs: 0.1.3 -> 0.2.0
-Date: Sun, 11 Feb 2024 18:29:51 +0000
-Message-ID: <288109.patch.712a0c60a5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <288109@nixpkgs.nixlore.dev>
-References: <288109@nixpkgs.nixlore.dev>
+Subject: qutebrowser qute-keepassxc doesn't work when launch from .desktop
+Date: Sun, 11 Feb 2024 18:38:27 +0000
+Message-ID: <288110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288109/commits/712a0c60a5cfe7c65ac329dbd9ecc24767497927
-X-GitHub-Login: Amanse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288110
+X-GitHub-Login: cronyakatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/game-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When using an userscript called qute-keepassxc gpg throws an error code 2 when trying to get passwords when run from kde application mene with .desktop, but when run from the shell in terminal gpg work's with no issues.
 
-diff --git a/pkgs/by-name/ga/game-rs/package.nix b/pkgs/by-name/ga/game-rs/package.nix
-index 127e06f7129e..40c66d6f8c71 100644
---- a/pkgs/by-name/ga/game-rs/package.nix
-+++ b/pkgs/by-name/ga/game-rs/package.nix
-@@ -6,16 +6,16 @@
+### Expected behavior
+gpg doesn't throw an error and the script works with no issues
+
+### Additional context
+home.nix
+```nix
+  home.packages = [
+    ...
+    pkgs.qutebrowser
+    ...
+  ];
+
+  ...
  
- rustPlatform.buildRustPackage rec {
-   pname = "game-rs";
--  version = "0.1.3";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "amanse";
-     repo = "game-rs";
-     rev = "v${version}";
--    hash = "sha256-M9/hFItoCL8fSrc0dFNn43unqkIaD179OGUdbXL6/Rs=";
-+    hash = "sha256-FuZl2yNre5jNSfHqF3tjiGwg5mRKbYer2FOPpLy0OrA=";
+  programs.gpg = {
+     enable = true;
+     homedir = "${config.xdg.dataHome}/gnupg";
    };
- 
--  cargoHash = "sha256-aq58sFK4/Zd8S4dOWjag+g5PmTeaVAK3FS3fW/YlCLs=";
-+  cargoHash = "sha256-fNC8Aff09nTSbtxZg5qEKtvFyKFLRVjaokWiZihZCgM=";
- 
-   buildFeatures = [ "nixos" ];
- 
+
+   ...
+
+  services.gpg-agent = {
+     enable = true;
+     pinentryFlavor = "qt";
+   };
+```
+
+Qutebrowser message error
+```log
+19:37:13 ERROR message message:error:63 Command '['gpg', '--decrypt', '/home/crony/.local/share/qutebrowser/keepassxc.key.gpg']' returned non-zero exit status 2.
+```
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.77, NixOS, 24.05 (Uakari), 24.05.20240207.f8e2ebd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288110

@@ -1,168 +1,133 @@
-From: "Raito Bezarius" <masterancpp@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/boot: use newer knobs of the test framework
-Date: Sun, 11 Feb 2024 16:58:19 +0000
-Message-ID: <288079.patch.8f0a19e8b944@nixpkgs.nixlore.dev>
-In-Reply-To: <288079@nixpkgs.nixlore.dev>
-References: <288079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpdf: 4.04 -> 4.05
+Date: Sun, 11 Feb 2024 16:59:43 +0000
+Message-ID: <288080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288079/commits/8f0a19e8b9449b8b4b4fbc312a2103dd405409ce
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288080
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was using legacy APIs for a while, this documents and removes the
-old cruft.
+Fixes a bunch of CVEs (but not all of them apparently).
 
-Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+Changes:
+https://forum.xpdfreader.com/viewtopic.php?t=43343
+```
+4.05 (2024-feb-08)
+------------------
+Added the '-overwrite' option to pdftohtml.
+Added the 'ignoreWrongSizeToUnicode' xpdfrc setting.
+Added the loadSession and saveSession commands, and the 'Load last
+  session' menu item.
+Added code to automatically save and restore the xpdf session under
+  control of a session manager.  This has not been thoroughly tested
+  yet.
+Added the zoomScaleFactor xpdfrc setting.
+Added the zoomValues xpdfrc setting.
+Added a 'smart case' option for search in xpdf.
+Added the '-custom' flag to pdfinfo.
+Added a color/gray/mono switch to the 'save image' dialog.
+Added the separateRotatedText xpdfrc setting.
+Added the '-meta' flag to pdftohtml.
+Added the allowLinksToChangeZoom xpdfrc setting.
+Added the 'uses JavaScript' output to pdfinfo.
+Implemented pattern stroking of text.  Also fixed the various
+  combinations of filling/stroking with color/pattern + clipping, some
+  of which weren't being handled correctly.
+Pdftops now (re)compresses any uncompressed or RLE-compressed images.
+On an out-of-memory error, the command line tools now exit with an
+  "out of memory" message, rather than an exception message.
+Add code to pdfimages to extract images from tiling patterns.
+Pdftops can now embed external 8-bit OpenType CFF fonts.
+Fixed a corner case in the text extractor related to characters drawn
+  at extremely large coordinates.  [Thanks to elvadisas for the bug
+  report.]
+Fixed an integer overflow in the transparency group code.  [Thanks to
+  elvadisas for the bug report.]
+Modify Annots::Annots() to skip annotations that have been turned into
+  AcroFormFields -- invalid Widget-type annots will now be rendered as
+  annots.
+Added a missing integer overflow check in the JBIG2 decoder.  [Thanks
+  to sangjun for the bug report.]
+Added some sanity checks to the JBIG2 decoder.  [Thanks to sangjun and
+  ycdxsb for the bug reports.]
+Tiling patterns that use non-Normal blend modes can't be cached.
+Fixed a bitmap size sanity check in the JBIG2 decoder.  [Thanks to Han
+  Zheng (NCNIPC of China, Hexhive), for the bug report.]
+Fixed a missing bounds check in FoFiType1C::convertToOpenType (used in
+  pdftohtml).  [Thanks to cyth for the bug report.]
+Fixed a use-after-free bug in pdftohtml.  [Thanks to FeRDNYC for the
+  bug report.]
+Merged aconf2.h into aconf.h; corrected the cmake config settings for
+  paths; added the BASE14_FONT_DIR config option.  [Thanks to FeRDNYC
+  for the suggestions.]
+Fixed a missing check for a zero-length index in the CFF (Type1C) font
+  parser.  [Thanks to Yuhang Huang (NCNIPC of China), Han Zheng
+
+  (NCNIPC of China, Hexhive), Wanying Cao, Jiayu Zhao (NCNIPC of
+  China) for the bug report.]
+Add an object loop check to Catalog::countPageTree().
+The DCT decoder wasn't checking for an SOF before the first SOS.
+  [Thanks to cyth for the bug report.]
+The inline image decoder was skipping to end-of-stream in the wrong
+  stream object.  [Thanks to cyth for the bug report.]
+Fixed a bug in the JPEG 2000 decoder when nLayers > 1 and the
+  'termination on each coding pass' flag is set.
+Removed the #pragma interface/implementation stuff (which is outdated
+  and useless at this point).
+Fixed a bug in the ICCBased color space parser that was allowing the
+  number of components to be zero.  (CVE-2023-2662)  [Thanks to
+  huckleberry for the bug report.]
+Added checks for PDF object loops in AcroForm::scanField()
+  (CVE-2018-7453, CVE-2018-16369, CVE-2022-36561, CVE-2022-41844),
+  Catalog::readPageLabelTree2() (CVE-2023-2663), and
+  Catalog::readEmbeddedFileTree() (CVE-2023-2664).
+The zero-width character problem can also happen if the page size is
+  very large -- that needs to be limited too, the same way as
+  character position coordinates.  (CVE-2023-3044) [Thanks to jlinliu
+  for the bug report.]
+Add some missing bounds check code in DCTStream.  [Thanks to Jiahao
+  Liu for the bug report.]
+Fix a deadlock when an object stream's length field is contained in
+  another object stream.  (CVE-2023-3436) [Thanks to Jiahao Liu for
+  the bug report.]
+Correctly handle tiling patterns with negative step values.
+Ignore overprint in soft masks (to match Adobe's behavior).
+```
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/installer/cd-dvd/channel.nix |   4 +-
- nixos/tests/boot.nix                       | 101 +++++++++++++++++----
- 2 files changed, 87 insertions(+), 18 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
-index bc70dc985fe0..d7d395559d12 100644
---- a/nixos/modules/installer/cd-dvd/channel.nix
-+++ b/nixos/modules/installer/cd-dvd/channel.nix
-@@ -55,7 +55,9 @@ in
-             -i ${channelSources} --quiet --option build-use-substitutes false \
-             ${lib.optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
-           mkdir -m 0700 -p /root/.nix-defexpr
--          ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
-+          # We do not want to ship broken channels.
-+          unlink /root/.nix-defexpr/channels
-+          ln -sf /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels || fail
-           mkdir -m 0755 -p /var/lib/nixos
-           touch /var/lib/nixos/did-channel-init
-         fi
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index ec2a9f6527c9..b7c8f476cf12 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -60,9 +60,37 @@ let
-       config = (import ../lib/eval-config.nix {
-           inherit system;
-           modules =
--            [ ../modules/installer/netboot/netboot.nix
-+            [
-+              ../modules/installer/netboot/netboot-minimal.nix
-               ../modules/testing/test-instrumentation.nix
--              { key = "serial"; }
-+              {
-+                system.nixos.revision = mkForce "constant-nixos-revision";
-+                documentation.enable = false;
-+              }
-+              {
-+                nix.settings = {
-+                  substituters = [ ];
-+                  hashed-mirrors = null;
-+                  connect-timeout = 1;
-+                };
-+
-+                system.extraDependencies = with pkgs; [
-+                  curl
-+                  desktop-file-utils
-+                  docbook5
-+                  docbook_xsl_ns
-+                  kmod.dev
-+                  libarchive
-+                  libarchive.dev
-+                  libxml2.bin
-+                  libxslt.bin
-+                  python3Minimal
-+                  shared-mime-info
-+                  stdenv
-+                  sudo
-+                  xorg.lndir
-+                ];
-+              }
-             ];
-         }).config;
-       ipxeBootDir = pkgs.symlinkJoin {
-@@ -73,21 +101,56 @@ let
-           config.system.build.netbootIpxeScript
-         ];
-       };
--      machineConfig = pythonDict ({
--        qemuBinary = qemu-common.qemuBinary pkgs.qemu_test;
--        qemuFlags = "-boot order=n -m 2000";
--        netBackendArgs = "tftp=${ipxeBootDir},bootfile=netboot.ipxe";
--      } // extraConfig);
-     in
-       makeTest {
--        name = "boot-netboot-" + name;
--        nodes = { };
--        testScript = ''
--            machine = create_machine(${machineConfig})
--            machine.start()
--            machine.wait_for_unit("multi-user.target")
--            machine.shutdown()
--          '';
-+        name = "boot-netboot-${name}";
-+        meta.maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
-+        nodes.machine = {
-+          imports = [
-+            extraConfig
-+          ];
-+
-+          # We *NEVER* want to use a Nix store image with a netboot image.
-+          virtualisation.useNixStoreImage = mkForce false;
-+          # We want to use at least the netboot's image Nix store!
-+          virtualisation.mountHostNixStore = mkForce false;
-+          # 2GiB because we are loading the binaries from memory.
-+          virtualisation.memorySize = 2048;
-+          # We do not need `diskImage` here.
-+          virtualisation.diskImage = null;
-+          # We do not want to direct boot the NixOS system generated by this expression.
-+          virtualisation.directBoot.enable = false;
-+
-+          virtualisation.qemu.options = [
-+            # Network is the ONLY way to *boot*.
-+            # No disk, no CD.
-+            "-boot order=n,strict=true"
-+          ];
-+
-+          # We do not want any networking in the guest, except for our TFTP stuff.
-+          virtualisation.vlans = mkDefault [];
-+          virtualisation.qemu.networkingOptions = [
-+            # Simulate a TFTP server, user.0 is already taken by the existing networking system.
-+            ''-netdev user,id=user.1,net=10.0.3.0/24,tftp-server-name="NixOS QEMU test built-in server",tftp=${ipxeBootDir},bootfile=netboot.ipxe,''${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}''
-+            "-device virtio-net-pci,netdev=user.1"
-+          ];
-+        };
-+        testScript =
-+        ''
-+          machine.start()
-+          machine.wait_for_unit("multi-user.target")
-+
-+          # For debugging purpose and sanity checks.
-+          print(machine.succeed("lsblk"))
-+          print(machine.succeed("mount"))
-+
-+          machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
-+          with subtest("Check whether the channel got installed correctly"):
-+              machine.succeed("nix-instantiate --dry-run '<nixpkgs>' -A hello")
-+              machine.succeed("nix-env --dry-run -iA nixos.procps")
-+
-+          machine.shutdown()
-+        '';
-       };
-   uefiBinary = {
-     x86_64-linux = "${pkgs.OVMF.fd}/FV/OVMF.fd";
-@@ -105,9 +168,13 @@ in {
-     };
- 
-     uefiNetboot = makeNetbootTest "uefi" {
--      bios = uefiBinary;
-+      virtualisation.useEFIBoot = true;
-+      # TODO: an ideal test would be to try netbooting through another machine with DHCP and proper configuration.
-+      # Disable romfile for iPXE in NIC, we want to use EDK2 network stack.
-+      # virtualisation.qemu.networkingOptions = [ "-global virtio-net-pci.romfile=" ];
-+
-       # Custom ROM is needed for EFI PXE boot. I failed to understand exactly why, because QEMU should still use iPXE for EFI.
--      netFrontendArgs = "romfile=${pkgs.ipxe}/ipxe.efirom";
-+      virtualisation.qemu.networkingOptions = [ "-global virtio-net-pci.romfile=${pkgs.ipxe}/ipxe.efirom" ];
-     };
- } // optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
-     biosCdrom = makeBootTest "bios-cdrom" {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288080
+base-commit: b9b2eb52d6f5248e5018c282e558e5e711ef8eff

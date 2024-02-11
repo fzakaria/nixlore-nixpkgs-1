@@ -1,30 +1,55 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "8bitbuddhist" <8bitbuddhist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] osm2pgsql: add geospatial team to maintainers
-Date: Sun, 11 Feb 2024 18:13:52 +0000
-Message-ID: <288107.patch.bdf0b68c0802@nixpkgs.nixlore.dev>
-In-Reply-To: <288107@nixpkgs.nixlore.dev>
-References: <288107@nixpkgs.nixlore.dev>
+Subject: Build failure: python311Packages.tpm2-pytss
+Date: Sun, 11 Feb 2024 18:14:38 +0000
+Message-ID: <288108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288107/commits/bdf0b68c080204b9d7814a658c868e1b5037380d
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288108
+X-GitHub-Login: 8bitbuddhist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/osm2pgsql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+[python311-tpm2-pytss.log](https://github.com/NixOS/nixpkgs/files/14233527/python311-tpm2-pytss.log)
+### Steps To Reproduce
 
-diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
-index addfb26dfe3f..59ea5afb0e93 100644
---- a/pkgs/tools/misc/osm2pgsql/default.nix
-+++ b/pkgs/tools/misc/osm2pgsql/default.nix
-@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://osm2pgsql.org";
-     license = licenses.gpl2Plus;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ jglukasik das-g ];
-+    maintainers = with maintainers; teams.geospatial.members ++ [ jglukasik das-g ];
-   };
- })
+Steps to reproduce the behavior:
+1. Run `nixos-rebuild switch --flake .`
+2. During build phase, python311Packages.tpm2-pytss 
+[python311-tpm2-pytss.log](https://github.com/NixOS/nixpkgs/files/14233508/python311-tpm2-pytss.log)
+fails with this error: `TypeError: type 'cryptography.hazmat.primitives.asymmetric.rsa.RSAPrivateNumbers' is not an acceptable base type`
+
+### Build log
+
+[https://gist.github.com/8bitbuddhist/4036c51560ca7822967ef8d0d6eb4762](https://gist.github.com/8bitbuddhist/4036c51560ca7822967ef8d0d6eb4762)
+
+### Additional context
+
+N/A
+
+### Notify maintainers
+
+@baloo 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.76, NixOS, 24.05 (Uakari), 24.05.20240205.faf912b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288108

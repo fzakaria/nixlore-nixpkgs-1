@@ -1,45 +1,38 @@
-From: "Schweber" <64630479+Schweber@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] grsync: Add wrapGAppsHook
-Date: Sun, 11 Feb 2024 16:55:15 +0000
-Message-ID: <288078.patch.995980ca2548@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] keycloak: 23.0.5 -> 23.0.6
+Date: Sun, 11 Feb 2024 16:55:16 +0000
+Message-ID: <288078.patch.7825385aaf52@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/995980ca254892d6869d306985b3f93bb5595a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/7825385aaf527b4c10491de6ef25dcb61ec957d9
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e5d75aff4ac4dd4195d31e98aea4e2b22407d97)
+Diff: https://github.com/keycloak/keycloak/compare/23.0.5...23.0.6
+(cherry picked from commit 0081f5b10d4fd9b4f0db73c317f2cbcecff0971a)
 ---
- pkgs/applications/misc/grsync/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/keycloak/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/grsync/default.nix b/pkgs/applications/misc/grsync/default.nix
-index 856eeea21f37..da41a71d95ea 100644
---- a/pkgs/applications/misc/grsync/default.nix
-+++ b/pkgs/applications/misc/grsync/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, dee, gtk3, intltool, libdbusmenu-gtk3, libunity, pkg-config, rsync }:
-+{ lib, stdenv, fetchurl, dee, gtk3, intltool, libdbusmenu-gtk3, libunity, pkg-config, rsync, wrapGAppsHook }:
+diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
+index fac37227c8bc..16e08aa82962 100644
+--- a/pkgs/servers/keycloak/default.nix
++++ b/pkgs/servers/keycloak/default.nix
+@@ -18,11 +18,11 @@ let
+   '';
+ in stdenv.mkDerivation rec {
+   pname = "keycloak";
+-  version = "23.0.5";
++  version = "23.0.6";
  
- stdenv.mkDerivation rec {
-   version = "1.3.1";
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     intltool
-     pkg-config
-+    wrapGAppsHook
-   ];
- 
-   buildInputs = [
-@@ -27,6 +28,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.opbyte.it/grsync/";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
-+    mainProgram = "grsync";
-     maintainers = [ maintainers.kuznero ];
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
+-    hash = "sha256-6oIe1lKHVcddCTQacLHrEJ8yTMqN9FsVwbwpHDnN1oA=";
++    hash = "sha256-Sw+6UloKSvYjkm7qYROmsZxKk/sky4DKvgupo+S61Q8=";
    };
- }
+ 
+   nativeBuildInputs = [ makeWrapper jre ];

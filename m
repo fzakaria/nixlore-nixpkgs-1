@@ -1,75 +1,97 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "poliorcetics" <poliorcetics@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: expose enableCET as overridable argument, default "permissive"
-Date: Sun, 11 Feb 2024 14:54:04 +0000
-Message-ID: <288052.patch.da25f95bf4f0@nixpkgs.nixlore.dev>
-In-Reply-To: <288052@nixpkgs.nixlore.dev>
-References: <288052@nixpkgs.nixlore.dev>
+Subject: Build failure: `cargo-update` (macOS)
+Date: Sun, 11 Feb 2024 14:54:10 +0000
+Message-ID: <288053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288052/commits/da25f95bf4f0cbfdcb853f48e60229d6b30bb550
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288053
+X-GitHub-Login: poliorcetics
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this should be a gentler way to introduce CET-compiled
-binaries into general usage
----
- pkgs/development/libraries/glibc/common.nix  | 7 ++++---
- pkgs/development/libraries/glibc/default.nix | 3 ++-
- 2 files changed, 6 insertions(+), 4 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 4d6fb5a54b39..c2776a157764 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -36,6 +36,7 @@
- , withLinuxHeaders ? false
- , profilingLibraries ? false
- , withGd ? false
-+, enableCET ? false
- , extraBuildInputs ? []
- , extraNativeBuildInputs ? []
- , ...
-@@ -154,9 +155,9 @@ stdenv.mkDerivation ({
-       # and on aarch64 with binutils 2.30 or later.
-       # https://sourceware.org/glibc/wiki/PortStatus
-       "--enable-static-pie"
--    ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [
-+    ] ++ lib.optionals (enableCET != false) [
-       # Enable Intel Control-flow Enforcement Technology (CET) support
--      "--enable-cet"
-+      "--enable-cet${if builtins.isString enableCET then "=${enableCET}"  else ""}"
-     ] ++ lib.optionals withLinuxHeaders [
-       "--enable-kernel=3.10.0" # RHEL 7 and derivatives, seems oldest still supported kernel
-     ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-@@ -208,7 +209,7 @@ stdenv.mkDerivation ({
-   passthru = { inherit version; minorRelease = version; };
- }
- 
--// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" "makeFlags" ]) //
-+// (removeAttrs args [ "withLinuxHeaders" "withGd" "enableCET" "postInstall" "makeFlags" ]) //
- 
- {
-   src = fetchurl {
-diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
-index 3f7331461fea..e07c354aa4e0 100644
---- a/pkgs/development/libraries/glibc/default.nix
-+++ b/pkgs/development/libraries/glibc/default.nix
-@@ -2,6 +2,7 @@
- , withLinuxHeaders ? true
- , profilingLibraries ? false
- , withGd ? false
-+, enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false
- , pkgsBuildBuild
- , libgcc
- }:
-@@ -15,7 +16,7 @@ let
- in
- 
- (callPackage ./common.nix { inherit stdenv; } {
--  inherit withLinuxHeaders withGd profilingLibraries;
-+  inherit withLinuxHeaders withGd profilingLibraries enableCET;
-   pname = "glibc" + lib.optionalString withGd "-gd" + lib.optionalString (stdenv.cc.isGNU && libgcc==null) "-nolibgcc";
- }).overrideAttrs(previousAttrs: {
- 
+Steps to reproduce the behavior:
+
+1. `nix-shell -p cargo-update` **on macOS**
+
+### Build log
+```
+  1) Failure:
+network::url::parse::hostname_implied_root_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:68]
+  Function call failed: (git_net_url_parse(&conndata, "http://example.com:"))
+  error -12 - malformed URL 'http://example.com:'
+
+  2) Failure:
+network::url::parse::hostname_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:134]
+  Function call failed: (git_net_url_parse(&conndata, "http://example.com:/resource"))
+  error -12 - malformed URL 'http://example.com:/resource'
+
+  3) Failure:
+network::url::parse::ipv4_implied_root_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:224]
+  Function call failed: (git_net_url_parse(&conndata, "http://192.168.1.1:"))
+  error -12 - malformed URL 'http://192.168.1.1:'
+
+  4) Failure:
+network::url::parse::ipv4_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:288]
+  Function call failed: (git_net_url_parse(&conndata, "http://192.168.1.1:/resource"))
+  error -12 - malformed URL 'http://192.168.1.1:/resource'
+
+  5) Failure:
+network::url::parse::ipv6_implied_root_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:376]
+  Function call failed: (git_net_url_parse(&conndata, "http://[fe80::dcad:beff:fe00:0001]:"))
+  error -12 - malformed URL 'http://[fe80::dcad:beff:fe00:0001]:'
+
+  6) Failure:
+network::url::parse::ipv6_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:440]
+  Function call failed: (git_net_url_parse(&conndata, "http://[fe80::dcad:beff:fe00:0001]:/resource"))
+  error -12 - malformed URL 'http://[fe80::dcad:beff:fe00:0001]:/resource'
+
+error: builder for '/nix/store/jjqxgs8nx2nwmidn406cv0lmjzvsbahc-libgit2-1.5.1.drv' failed with exit code 6;
+       last 10 log lines:
+       >   5) Failure:
+       > network::url::parse::ipv6_implied_root_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:376]
+       >   Function call failed: (git_net_url_parse(&conndata, "http://[fe80::dcad:beff:fe00:0001]:"))
+       >   error -12 - malformed URL 'http://[fe80::dcad:beff:fe00:0001]:'
+       >
+       >   6) Failure:
+       > network::url::parse::ipv6_empty_port [/tmp/nix-build-libgit2-1.5.1.drv-0/source/tests/libgit2/network/url/parse.c:440]
+       >   Function call failed: (git_net_url_parse(&conndata, "http://[fe80::dcad:beff:fe00:0001]:/resource"))
+       >   error -12 - malformed URL 'http://[fe80::dcad:beff:fe00:0001]:/resource'
+       >
+       For full logs, run 'nix-store -l /nix/store/jjqxgs8nx2nwmidn406cv0lmjzvsbahc-libgit2-1.5.1.drv'.
+error: 1 dependencies of derivation '/nix/store/xnvgzr7xb57zv71wjp1ni352i9rcvj79-cargo-update-13.3.0.drv' failed to build
+```
+### Additional context
+
+I don't have the issue when I do `nix-shell -p libgit2`.
+
+Initially I saw it by trying to add `cargo-update` to my home-manager config. I thought something like `pkgs.cargo-update.override { doInstallCheck = false; }` would fix it but it hasn't (and it's already `false` by default on macOS anyway)
+
+### Notify maintainers
+
+@gerschtli @Br1ght0ne @johntitor @matthiasbeyer
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.3.0, macOS 14.3`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/alexis/.nix-defexpr/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288053

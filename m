@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rl_json: init at 0.14
-Date: Sat, 10 Feb 2024 13:31:36 +0000
-Message-ID: <266231.merged.1707571896@nixpkgs.nixlore.dev>
-In-Reply-To: <266231@nixpkgs.nixlore.dev>
-References: <266231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/postgresql: deprecate ensurePermissions, fix ensureUsers for postgresql15
+Date: Sun, 11 Feb 2024 12:01:07 +0000
+Message-ID: <266270.c1937646847@nixpkgs.nixlore.dev>
+In-Reply-To: <266270@nixpkgs.nixlore.dev>
+References: <266270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266270#issuecomment-1937646847
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd3bb71f303d466eea24a4011a14041ad432eb06.
+https://github.com/NixOS/nixpkgs/pull/287788 extends `ensureDBOwnership` to allow it to cover some more of the cases that could previously be handled with `ensurePermissions`.

@@ -1,15 +1,15 @@
-From: "omgbebebe" <omgbebebe@users.noreply.github.com>
+From: "hcsch" <hcsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxkb: 0.9.3 -> 0.9.5
-Date: Sun, 11 Feb 2024 09:23:26 +0000
-Message-ID: <279293.closed.1707643406@nixpkgs.nixlore.dev>
-In-Reply-To: <279293@nixpkgs.nixlore.dev>
-References: <279293@nixpkgs.nixlore.dev>
+Subject: Re: `xdg-desktop-portal.service` started without required environment variables on login
+Date: Sun, 11 Feb 2024 09:33:00 +0000
+Message-ID: <279434.c1937491841@nixpkgs.nixlore.dev>
+In-Reply-To: <279434@nixpkgs.nixlore.dev>
+References: <279434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279293
-X-GitHub-Login: omgbebebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/279434#issuecomment-1937491841
+X-GitHub-Login: hcsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's exactly as you say. The variables do get imported into the systemd user environment, the `xdg-desktop-portal` service just seems to be started before that happens. Restarting it resolves the issue. Not quite sure how to get the service started at the right time, but I'll have a look again some time soon.

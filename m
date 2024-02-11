@@ -1,24 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wozeparrot" <wozeparrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.tinygrad: init at 0.8.0
-Date: Sun, 11 Feb 2024 02:37:50 +0000
-Message-ID: <287914.c1937400462@nixpkgs.nixlore.dev>
-In-Reply-To: <287914@nixpkgs.nixlore.dev>
-References: <287914@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 02:43:34 +0000
+Message-ID: <287914.rc1485433467@nixpkgs.nixlore.dev>
+In-Reply-To: <287914.rc1485429839@nixpkgs.nixlore.dev>
+References: <287914@nixpkgs.nixlore.dev> <287914.rc1485429839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914#issuecomment-1937400462
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287914#discussion_r1485433467
+X-GitHub-Login: wozeparrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 287914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/gpuctypes/default.nix b/pkgs/development/python-modules/gpuctypes/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      --replace "/opt/rocm/lib/libamdhip64.so" "${rocmPackages.clr}/lib/libamdhip64.so"
+> +    substituteInPlace gpuctypes/hip.py \
+> +      --replace "/opt/rocm/lib/libhiprtc.so" "${rocmPackages.clr}/lib/libhiprtc.so"
+> +  '';
+> +
+> +  pythonImportsCheck = [ "gpuctypes" ];
+> +
+> +  # All tests require a GPU to work. This is not possible in the sandbox.
 
-  6 packages built:
-
-- python311Packages.gpuctypes
-- python311Packages.gpuctypes.dist
-- python311Packages.tinygrad
-- python311Packages.tinygrad.dist
-- python312Packages.gpuctypes
-- python312Packages.gpuctypes.dist
+Oh my bad read package name wrong, thought this was in tinygrad

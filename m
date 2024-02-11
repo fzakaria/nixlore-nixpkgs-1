@@ -1,52 +1,15 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildLinux: passthru by <pkg>.overrideAttrs instead of lib.extendDerivation
-Date: Sun, 11 Feb 2024 22:59:04 +0000
-Message-ID: <288154.patch.f10331cf2e8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildLinux: Fix result derivation overriding with `passthru` via `stdenv.mkDerivation` instead of `lib.extendDerivation`
+Date: Sun, 11 Feb 2024 23:01:20 +0000
+Message-ID: <288154.c1937904206@nixpkgs.nixlore.dev>
 In-Reply-To: <288154@nixpkgs.nixlore.dev>
 References: <288154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288154/commits/f10331cf2e8ebe5125f7890769861545d91a6690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288154#issuecomment-1937904206
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/generic.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
-index a2f80505cd95..58b7b96fbf21 100644
---- a/pkgs/os-specific/linux/kernel/generic.nix
-+++ b/pkgs/os-specific/linux/kernel/generic.nix
-@@ -212,7 +212,10 @@ let
-     config = { CONFIG_MODULES = "y"; CONFIG_FW_LOADER = "m"; } // lib.optionalAttrs withRust { CONFIG_RUST = "y"; };
-   } // lib.optionalAttrs (modDirVersion != null) { inherit modDirVersion; });
- 
--  passthru = basicArgs // {
-+in
-+kernel.overrideAttrs (finalAttrs: previousAttrs: {
-+
-+  passthru = previousAttrs.passthru or { } // basicArgs // {
-     features = kernelFeatures;
-     inherit commonStructuredConfig structuredExtraConfig extraMakeFlags isZen isHardened isLibre;
-     isXen = lib.warn "The isXen attribute is deprecated. All Nixpkgs kernels that support it now have Xen enabled." true;
-@@ -225,9 +228,8 @@ let
-       ]);
-     });
- 
--    passthru = kernel.passthru // (removeAttrs passthru [ "passthru" ]);
-     tests = let
--      overridableKernel = finalKernel // {
-+      overridableKernel = finalAttrs.finalPackage // {
-         override = args:
-           lib.warn (
-             "override is stubbed for NixOS kernel tests, not applying changes these arguments: "
-@@ -237,5 +239,4 @@ let
-     in [ (nixosTests.kernel-generic.passthru.testsForKernel overridableKernel) ] ++ kernelTests;
-   };
- 
--  finalKernel = lib.extendDerivation true passthru kernel;
--in finalKernel
-+})
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)

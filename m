@@ -1,27 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.torch: package NNPACK separately
-Date: Sun, 11 Feb 2024 21:26:38 +0000
-Message-ID: <288140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustdesk-flutter: unstable-2024-02-03 -> 1.2.3-unstable-2024-02-11
+Date: Sun, 11 Feb 2024 21:30:00 +0000
+Message-ID: <288093.rc1485668294@nixpkgs.nixlore.dev>
+In-Reply-To: <288093.patch.1d5f9ae48641@nixpkgs.nixlore.dev>
+References: <288093@nixpkgs.nixlore.dev> <288093.patch.1d5f9ae48641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288140
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288093#discussion_r1485668294
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/by-name/ru/rustdesk-flutter/package.nix b/pkgs/by-name/ru/rustdesk-flutter/package.nix
+> @@ -134,8 +139,12 @@ in flutter313.buildFlutterApplication rec {
+>      xdotool
+>    ];
+>  
+> -  postPatch = ''
+> +  prePatch = ''
+>      chmod -R +w ..
+> +  '';
+> +  patchFlags = "-p1 -d ..";
 
-Torch needs to be rid of `fetchSubmodules = true` (they prevent dependency injection; https://github.com/NixOS/nixpkgs/pull/239291, https://github.com/NixOS/nixpkgs/pull/277789, https://github.com/NixOS/nixpkgs/issues/276585), but in particular in https://github.com/NixOS/nixpkgs/pull/285249 we encountered the need to patch and configure NNPACK (unconditionally downloads dependencies from the internet without any error handling, fails configuration phase by running python with an invalid PYTHONPATH). Doing so inside the torch derivation would be cumbersome and doesn't scale (many more git-submodule time bombs). We should handle NNPACK once, without adding complexity to the torch expression. We should also ensure we can pass `cmakeFlags` to torch (currently obstructed by the `setup.py` wrapper)
-
-## References
-
-https://github.com/NixOS/nixpkgs/issues/239211
-
-
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288140
+```suggestion
+  patchFlags = [ "-p1" "-d" ".." ];
+```
+that should be an array

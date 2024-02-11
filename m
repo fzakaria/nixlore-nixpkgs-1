@@ -1,13 +1,13 @@
-From: "kylechui" <kylechui@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/logiops: init
-Date: Sun, 11 Feb 2024 01:01:31 +0000
-Message-ID: <287399.rc1485398211@nixpkgs.nixlore.dev>
-In-Reply-To: <287399.patch.14d265d20e3d@nixpkgs.nixlore.dev>
-References: <287399@nixpkgs.nixlore.dev> <287399.patch.14d265d20e3d@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 01:06:02 +0000
+Message-ID: <287399.rc1485399942@nixpkgs.nixlore.dev>
+In-Reply-To: <287399.rc1485398211@nixpkgs.nixlore.dev>
+References: <287399@nixpkgs.nixlore.dev> <287399.rc1485398211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1485398211
-X-GitHub-Login: kylechui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1485399942
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >    cfg = config.services.logiops;
 > +  format = pkgs.formats.logiops { };
 
-Just for clarification, is this supposed to be `pkgs.formats.logiops` or `pkgs.formats.libconfig`?
+It's supposed to be `pkgs.formats.libconfig`. Libconfig is the configuration language of choice that is used to configure `logiops` (https://github.com/PixlOne/logiops/wiki/Configuration)

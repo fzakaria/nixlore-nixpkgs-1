@@ -1,51 +1,64 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mythtv: 32.0 -> 34.0
-Date: Sun, 11 Feb 2024 12:43:21 +0000
-Message-ID: <288026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mythtv: 32.0 -> 34.0
+Date: Sun, 11 Feb 2024 12:43:22 +0000
+Message-ID: <288026.patch.df5e98b44c60@nixpkgs.nixlore.dev>
+In-Reply-To: <288026@nixpkgs.nixlore.dev>
+References: <288026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288026/commits/df5e98b44c60fd969d64ee3976ccd654cd8dce44
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://www.mythtv.org/wiki/Release_Notes_-_33
-https://www.mythtv.org/wiki/Release_Notes_-_34
-
-Closes https://github.com/NixOS/nixpkgs/issues/287809
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mythtv/default.nix           | 12 ++----------
+ .../video/mythtv/dont-source-os-release.patch        |  2 +-
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288026
-base-commit: 0feb91600e5a909a0fceecc57b293322fe834088
+diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
+index 0f355577a6a4..fba7eb16839e 100644
+--- a/pkgs/applications/video/mythtv/default.nix
++++ b/pkgs/applications/video/mythtv/default.nix
+@@ -8,26 +8,18 @@
+ 
+ mkDerivation rec {
+   pname = "mythtv";
+-  version = "32.0";
++  version = "34.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MythTV";
+     repo = "mythtv";
+     rev = "v${version}";
+-    sha256 = "0i4fs3rbk1jggh62wflpa2l03na9i1ihpz2vsdic9vfahqqjxff1";
++    hash = "sha256-6/TEoyYIRq6pufYzGOmO5DB05JuDo9lqRAYT5N5M/L4=";
+   };
+ 
+   patches = [
+     # Disable sourcing /etc/os-release
+     ./dont-source-os-release.patch
+-
+-    # Fix QMake variable substitution syntax - MythTV/mythtv#550
+-    (fetchpatch {
+-      name = "fix-qmake-var-syntax.patch";
+-      url = "https://github.com/MythTV/mythtv/commit/a8da7f7e7ec069164adbef65a8104adc9bb52e36.patch";
+-      stripLen = 1;
+-      hash = "sha256-JfRME00YNNjl6SKs1HBa0wBa/lR/Rt3zbQtWhsC36JM=";
+-    })
+   ];
+ 
+   setSourceRoot = "sourceRoot=$(echo */mythtv)";
+diff --git a/pkgs/applications/video/mythtv/dont-source-os-release.patch b/pkgs/applications/video/mythtv/dont-source-os-release.patch
+index fb4dc686af6a..0ef27450d634 100644
+--- a/pkgs/applications/video/mythtv/dont-source-os-release.patch
++++ b/pkgs/applications/video/mythtv/dont-source-os-release.patch
+@@ -1,6 +1,6 @@
+ --- a/configure
+ +++ b/configure
+-@@ -5894,9 +5894,9 @@ else
++@@ -5451,9 +5451,9 @@ else
+      die "ERROR: cannot find soundtouch 1.8.0 or later."
+  fi
+  

@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xpdf: 4.04 -> 4.05
-Date: Sun, 11 Feb 2024 16:59:43 +0000
-Message-ID: <288080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xpdf: 4.04 -> 4.05
+Date: Sun, 11 Feb 2024 16:59:44 +0000
+Message-ID: <288080.patch.6afc4c0c227f@nixpkgs.nixlore.dev>
+In-Reply-To: <288080@nixpkgs.nixlore.dev>
+References: <288080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288080/commits/6afc4c0c227fefb770de27ef17d07a2f15ed705d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,6 +16,7 @@ Fixes a bunch of CVEs (but not all of them apparently).
 
 Changes:
 https://forum.xpdfreader.com/viewtopic.php?t=43343
+
 ```
 4.05 (2024-feb-08)
 ------------------
@@ -96,38 +99,69 @@ Fix a deadlock when an object stream's length field is contained in
 Correctly handle tiling patterns with negative step values.
 Ignore overprint in soft masks (to match Adobe's behavior).
 ```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xpdf/default.nix | 15 ++++++---------
+ pkgs/top-level/all-packages.nix         |  4 +++-
+ 2 files changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288080
-base-commit: b9b2eb52d6f5248e5018c282e558e5e711ef8eff
+diff --git a/pkgs/applications/misc/xpdf/default.nix b/pkgs/applications/misc/xpdf/default.nix
+index 0205208c86ba..38b92eb77b9f 100644
+--- a/pkgs/applications/misc/xpdf/default.nix
++++ b/pkgs/applications/misc/xpdf/default.nix
+@@ -12,11 +12,14 @@ assert enablePrinting -> cups != null;
+ 
+ stdenv.mkDerivation rec {
+   pname = "xpdf";
+-  version = "4.04";
++  version = "4.05";
+ 
+   src = fetchzip {
+-    url = "https://dl.xpdfreader.com/xpdf-${version}.tar.gz";
+-    hash = "sha256-ujH9KDwFRjPIKwdMg79Mab9BfA2HooY5+2PESUgnGDY=";
++    urls = [
++      "https://dl.xpdfreader.com/xpdf-${version}.tar.gz"
++      "https://dl.xpdfreader.com/old/xpdf-${version}.tar.gz"
++    ];
++    hash = "sha256-LBxKSrXTdoulZDjPiyYMaJr63jFHHI+VCgVJx310i/w=";
+   };
+ 
+   # Fix "No known features for CXX compiler", see
+@@ -73,8 +76,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ sikmir ];
+     knownVulnerabilities = [
+-      "CVE-2018-7453: loop in PDF objects"
+-      "CVE-2018-16369: loop in PDF objects"
+       "CVE-2019-9587: loop in PDF objects"
+       "CVE-2019-9588: loop in PDF objects"
+       "CVE-2019-16088: loop in PDF objects"
+@@ -82,14 +83,10 @@ stdenv.mkDerivation rec {
+       "CVE-2022-38928"
+       "CVE-2022-41842"
+       "CVE-2022-41843"
+-      "CVE-2022-41844"
+       "CVE-2022-43071"
+       "CVE-2022-43295"
+       "CVE-2022-45586"
+       "CVE-2022-45587"
+-      "CVE-2023-2662"
+-      "CVE-2023-2663"
+-      "CVE-2023-2664"
+       "CVE-2023-26930"
+       "CVE-2023-26931"
+       "CVE-2023-26934"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a55ef0fe1d60..31b0b1938954 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36547,7 +36547,9 @@ with pkgs;
+ 
+   apvlv = callPackage ../applications/misc/apvlv { };
+ 
+-  xpdf = libsForQt5.callPackage ../applications/misc/xpdf { };
++  xpdf = libsForQt5.callPackage ../applications/misc/xpdf {
++    stdenv = if stdenv.isDarwin then darwin.apple_sdk_11_0.stdenv else stdenv;
++  };
+ 
+   xplugd = callPackage ../tools/X11/xplugd { };
+ 

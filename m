@@ -1,27 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flameshot: add withWaylandClipboard argument
-Date: Sun, 11 Feb 2024 07:38:20 +0000
-Message-ID: <287307.r1874315940@nixpkgs.nixlore.dev>
-In-Reply-To: <287307@nixpkgs.nixlore.dev>
-References: <287307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/qt: refresh
+Date: Sun, 11 Feb 2024 08:03:06 +0000
+Message-ID: <287169.rc1485521336@nixpkgs.nixlore.dev>
+In-Reply-To: <287169.rc1485510982@nixpkgs.nixlore.dev>
+References: <287169@nixpkgs.nixlore.dev> <287169.rc1485510982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287307#pullrequestreview-1874315940
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287169#discussion_r1485521336
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -3,72 +3,61 @@
+> [...]
+>  ```
+>  
+>  The entries are passed as arguments to [wrapProgram](#fun-wrapProgram).
+>  
+> -Set `dontWrapQtApps` to stop applications from being wrapped automatically.
+> -Wrap programs manually with `wrapQtApp`, using the syntax of
+> -[wrapProgram](#fun-wrapProgram):
+> +If you need more control over the wrapping process, set `dontWrapQtApps` to disable automatic wrapped generation,
 
-Clipboard works for me under KDE with this patch.
-
----
-
-Result of `nixpkgs-review pr 287307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- flameshot
-
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Nice catch, fixed.

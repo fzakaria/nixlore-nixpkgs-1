@@ -1,15 +1,42 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shfmt: 3.7.0 -> 3.8.0
-Date: Sun, 11 Feb 2024 23:26:09 +0000
-Message-ID: <288139.c1937910464@nixpkgs.nixlore.dev>
-In-Reply-To: <288139@nixpkgs.nixlore.dev>
-References: <288139@nixpkgs.nixlore.dev>
+Subject: Documentation for `pkgs.formats.hocon` missing
+Date: Sun, 11 Feb 2024 23:26:19 +0000
+Message-ID: <288163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288139#issuecomment-1937910464
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288163
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+## Problem
+
+In https://github.com/NixOS/nixpkgs/pull/280322, `pkgs.formats.hocon` was added. In the review I forgot to mention that documentation should be added.
+
+## Proposal
+
+Add documentation to [`nixos/doc/manual/development/settings-options.section.md`](https://github.com/NixOS/nixpkgs/blob/44ea03ae51045e51387cbf6b5d6b35233fec0b56/nixos/doc/manual/development/settings-options.section.md#nix-representable-formats-json-yaml-toml-ini--sec-settings-nix-representable), where the other `pkgs.formats` are also documented.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288163

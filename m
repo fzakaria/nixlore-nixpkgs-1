@@ -1,49 +1,44 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] vault-bin: 1.15.4 -> 1.15.5
-Date: Sun, 11 Feb 2024 16:55:45 +0000
-Message-ID: <288078.patch.140b79d3a2f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] unison-ucm: 0.5.14 -> 0.5.15
+Date: Sun, 11 Feb 2024 16:55:46 +0000
+Message-ID: <288078.patch.fb05d04c8b58@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/140b79d3a2f2140dd0675a86776940ccbe1c895c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/fb05d04c8b5809c34fa32b3b5d9a9ef740a2ead7
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e4c6fa30650e43341f60508f2155c6a2da71e45b)
+(cherry picked from commit d87e9494a30bc4276124d1f0e6cb95d69cfdfefd)
 ---
- pkgs/tools/security/vault/vault-bin.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/compilers/unison/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
-index abb548e68775..88430d842841 100644
---- a/pkgs/tools/security/vault/vault-bin.nix
-+++ b/pkgs/tools/security/vault/vault-bin.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/compilers/unison/default.nix b/pkgs/development/compilers/unison/default.nix
+index 402171764800..56ca3a0104cf 100644
+--- a/pkgs/development/compilers/unison/default.nix
++++ b/pkgs/development/compilers/unison/default.nix
+@@ -11,17 +11,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "vault-bin";
--  version = "1.15.4";
-+  version = "1.15.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unison-code-manager";
+-  version = "0.5.14";
++  version = "0.5.15";
  
-   src =
-     let
-@@ -16,11 +16,11 @@ stdenv.mkDerivation rec {
-         aarch64-darwin = "darwin_arm64";
-       };
-       sha256 = selectSystem {
--        x86_64-linux = "sha256-E1tNqPkaZVnJXtV+ENt2Ajpdq0AYMPZSFMLAFiSxknY=";
--        aarch64-linux = "sha256-p+pYU4WenDHZmQQQFTm2ttHjxL+63NWy8G+cbAZLJEI=";
--        i686-linux = "sha256-FoClSgz/QAD7uktFcYmKsCXnS8kIm8a7BLd2N29Z/fE=";
--        x86_64-darwin = "sha256-Lykhs/tTFDBqk8SJ26k712oMUAhXlmBeNNi3Ve/M1B4=";
--        aarch64-darwin = "sha256-r9OamlIgFUGgIFX1baQCdBsDGmPwZoTVu+Zab99KnhM=";
-+        x86_64-linux = "sha256-WchJdMn8PkCu3MydY6ssbXpMCaQBlDbyTQ1kF69KQ+0=";
-+        aarch64-linux = "sha256-tjLyPC156q8y4RKB0+QVIxiXbkW6/qTytCC0WhOo8xU=";
-+        i686-linux = "sha256-TSAhomxTIKSHE0BE1jiL9a15hpGRmF7clFbTwsrDxuk=";
-+        x86_64-darwin = "sha256-vG3S84P7+zvQnIjohPHN3JefN4wM9uDdPqindnwlXpE=";
-+        aarch64-darwin = "sha256-nQsKXD+1gGclUoZLlUpA6k9QuNv/NQ+roRa6kvXCIXQ=";
-       };
-     in
-     fetchzip {
+   src = if stdenv.isDarwin then
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-macos.tar.gz";
+-      hash = "sha256-LLyJy0qz5qm08Xj+mb09lBN5sw3v8AnaSYv832sYefg=";
++      hash = "sha256-Umpu9WQhg6ln6aBb6bPVUZSax1Zeh6vcYHwmQuFRx2Y=";
+     }
+   else
+     fetchurl {
+       url = "https://github.com/unisonweb/unison/releases/download/release/${finalAttrs.version}/ucm-linux.tar.gz";
+-      hash = "sha256-sIw3mc78cGPi+E+fXEpMvt+IEfPW03lex30bs0TVevo=";
++      hash = "sha256-cFucBQcyye4F6Vep6O9buENFzqJ96q8/2cVr9NFvHB8=";
+     };
+ 
+   # The tarball is just the prebuilt binary, in the archive root.

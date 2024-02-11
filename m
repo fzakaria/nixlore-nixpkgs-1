@@ -1,27 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spooftooph: init at 0.5.2
-Date: Sun, 11 Feb 2024 01:02:35 +0000
-Message-ID: <287874.rc1485398691@nixpkgs.nixlore.dev>
-In-Reply-To: <287874.rc1485334554@nixpkgs.nixlore.dev>
-References: <287874@nixpkgs.nixlore.dev> <287874.rc1485334554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.apycula: 0.10.0 -> 0.11.1
+Date: Sun, 11 Feb 2024 01:03:08 +0000
+Message-ID: <287660.r1874285859@nixpkgs.nixlore.dev>
+In-Reply-To: <287660@nixpkgs.nixlore.dev>
+References: <287660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287874#discussion_r1485398691
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287660#pullrequestreview-1874285859
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spooftooph/package.nix b/pkgs/by-name/sp/spooftooph/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    bluez
-> +    bluez-tools
-> +    ncurses
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace makefile \
-> +      --replace /usr/bin $out/bin
+Approved.
 
-Thank you very much ^^
+Reviewed-by: newAM <newAM@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmitry: init at 1.3a-unstable-2020-06-22
-Date: Sun, 11 Feb 2024 21:45:19 +0000
-Message-ID: <287585.c1937881366@nixpkgs.nixlore.dev>
-In-Reply-To: <287585@nixpkgs.nixlore.dev>
-References: <287585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ols: nightly-2023-11-04 -> nightly-2024-02-09
+Date: Sun, 11 Feb 2024 21:52:59 +0000
+Message-ID: <287577.closed.1707688379@nixpkgs.nixlore.dev>
+In-Reply-To: <287577@nixpkgs.nixlore.dev>
+References: <287577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287585#issuecomment-1937881366
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287577
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #288143
+Closed without merging.

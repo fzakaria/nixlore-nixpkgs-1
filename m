@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-hack: 0.6.17 -> 0.6.18
-Date: Sun, 11 Feb 2024 05:59:01 +0000
-Message-ID: <287952.patch.c2232d06150e@nixpkgs.nixlore.dev>
-In-Reply-To: <287952@nixpkgs.nixlore.dev>
-References: <287952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awatcher: init at 0.3.0
+Date: Sun, 11 Feb 2024 06:02:52 +0000
+Message-ID: <287858.c1937441311@nixpkgs.nixlore.dev>
+In-Reply-To: <287858@nixpkgs.nixlore.dev>
+References: <287858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287952/commits/c2232d06150e55de45f24249510d79e28a19648f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287858#issuecomment-1937441311
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index 0d684a0c0ed2..4cc982f9433d 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.6.17";
-+  version = "0.6.18";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-suZkrbxhKFFGfRJDRw6MEc135Xk5Ace3MpKgN7lRnmc=";
-+    hash = "sha256-SHLYS7XRzOC6sTUjaJI5S+a230sV69a9m7cTW5gQkXQ=";
-   };
- 
--  cargoHash = "sha256-9SQ45f5X3fQeYmemES4t6d4M+2/LEBkgQDYgjuy1J5I=";
-+  cargoHash = "sha256-vqgrffgMQWzmjIjGswObLPc63hjqXTOwJ3YrA/KyCck=";
- 
-   # some necessary files are absent in the crate version
-   doCheck = false;
+Please squash.

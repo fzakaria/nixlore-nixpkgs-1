@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildMozillaMach: addon signing and sideloading fixes
-Date: Thu, 08 Feb 2024 21:19:55 +0000
-Message-ID: <269817.merged.1707427195@nixpkgs.nixlore.dev>
-In-Reply-To: <269817@nixpkgs.nixlore.dev>
-References: <269817@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_mpv_0.36.0_=E2=86=92_0.37.0?=
+Date: Sun, 11 Feb 2024 20:35:25 +0000
+Message-ID: <270002.closed.1707683725@nixpkgs.nixlore.dev>
+In-Reply-To: <270002@nixpkgs.nixlore.dev>
+References: <270002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269817
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270002
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bad0e53e483680ce4858549d2cc99cc22e0f07d3.
+Closed.

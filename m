@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sispmctl: init at 4.11
-Date: Sun, 11 Feb 2024 14:34:45 +0000
-Message-ID: <288029.rc1485606306@nixpkgs.nixlore.dev>
-In-Reply-To: <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
-References: <288029@nixpkgs.nixlore.dev> <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 14:46:26 +0000
+Message-ID: <288029.rc1485608295@nixpkgs.nixlore.dev>
+In-Reply-To: <288029.rc1485606306@nixpkgs.nixlore.dev>
+References: <288029@nixpkgs.nixlore.dev> <288029.rc1485606306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288029#discussion_r1485606306
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288029#discussion_r1485608295
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  meta = with lib; {
 
-Please add `mainProgram` even if it's the same as `pname`.
+done

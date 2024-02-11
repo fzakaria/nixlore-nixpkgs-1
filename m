@@ -1,15 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] github-runner: 2.312.0 -> 2.313.0
-Date: Sun, 11 Feb 2024 11:13:30 +0000
-Message-ID: <287259.merged.1707650010@nixpkgs.nixlore.dev>
-In-Reply-To: <287259@nixpkgs.nixlore.dev>
-References: <287259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 1.2.1 -> 1.3.0
+Date: Sun, 11 Feb 2024 11:21:31 +0000
+Message-ID: <287157.c1937597132@nixpkgs.nixlore.dev>
+In-Reply-To: <287157@nixpkgs.nixlore.dev>
+References: <287157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287259
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287157#issuecomment-1937597132
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as 809cca784b9f72a5ad4b991e0e7bcf8890f9c3a6.
+https://nvd.nist.gov/vuln/detail/CVE-2024-20290

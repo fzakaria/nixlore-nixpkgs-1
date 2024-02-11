@@ -1,16 +1,20 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rshijack: 0.5.0 -> 0.5.1
-Date: Sun, 11 Feb 2024 15:05:33 +0000
-Message-ID: <287940.c1937779657@nixpkgs.nixlore.dev>
-In-Reply-To: <287940@nixpkgs.nixlore.dev>
-References: <287940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "stlink: fix stlink build for macos"
+Date: Sun, 11 Feb 2024 15:07:15 +0000
+Message-ID: <287987.c1937780085@nixpkgs.nixlore.dev>
+In-Reply-To: <287987@nixpkgs.nixlore.dev>
+References: <287987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287940#issuecomment-1937779657
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287987#issuecomment-1937780085
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-23.11`:
-- #288058
+Result of `nixpkgs-review pr 287987` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- stlink
+- stlink-gui

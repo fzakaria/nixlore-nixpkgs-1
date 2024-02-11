@@ -1,51 +1,97 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python311Packages.google-auth: 2.21.0 -> 2.27.0
-Date: Sun, 11 Feb 2024 17:47:33 +0000
-Message-ID: <288101@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python311Packages.google-auth: 2.21.0 -> 2.27.0
+Date: Sun, 11 Feb 2024 17:47:34 +0000
+Message-ID: <288101.patch.04833c6bd87b@nixpkgs.nixlore.dev>
+In-Reply-To: <288101@nixpkgs.nixlore.dev>
+References: <288101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101/commits/04833c6bd87b38c1df97db992421fbddbe602e57
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/googleapis/google-auth-library-python/blob/v2.27.0/CHANGELOG.md
-
-fixes https://github.com/NixOS/nixpkgs/issues/288057
-cc @r3n3gad3p3arl
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/google-auth/default.nix    | 30 ++++++-------------
+ 1 file changed, 9 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288101
-base-commit: 6f49991ae3bb701fb18ebdd48d88392192efe965
+diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
+index 4785bed59fb3..905f301c2cc8 100644
+--- a/pkgs/development/python-modules/google-auth/default.nix
++++ b/pkgs/development/python-modules/google-auth/default.nix
+@@ -5,7 +5,6 @@
+ , buildPythonPackage
+ , cachetools
+ , cryptography
+-, fetchpatch
+ , fetchPypi
+ , flask
+ , freezegun
+@@ -22,40 +21,29 @@
+ , requests
+ , responses
+ , rsa
+-, six
+-, urllib3
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "google-auth";
+-  version = "2.21.0";
+-  format = "setuptools";
++  version = "2.27.0";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-so6ASOV3J+fPDlvY5ydrISrvR2ZUoJURNUqoJ1O0XGY=";
++    hash = "sha256-6GOlbMwtjvqD33qAJyYB5DSH+ppyijdiBchsJqrvqCE=";
+   };
+ 
+-  patches = [
+-    # Although the migration to urllib3-2.0.0 is incomplete,
+-    # the discussion in the following PR has addressed the concerns.
+-    # https://github.com/googleapis/google-auth-library-python/pull/1290
+-    (fetchpatch {
+-      name = "support-urllib3_2.patch";
+-      url = "https://github.com/googleapis/google-auth-library-python/commit/9ed006d02d7c9de3e6898ee819648c2fd3367c1d.patch";
+-      hash = "sha256-64g0GzZeyO8l/s1jqfsogr8pTOBbG9xfp/UeVZNA4q8=";
+-      includes = [ "google/auth/transport/urllib3.py" ];
+-    })
++  nativeBuildInputs = [
++    setuptools
+   ];
+ 
+   propagatedBuildInputs = [
+     cachetools
+     pyasn1-modules
+     rsa
+-    six
+-    urllib3
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -68,6 +56,7 @@ buildPythonPackage rec {
+       pyopenssl
+     ];
+     pyopenssl = [
++      cryptography
+       pyopenssl
+     ];
+     reauth = [
+@@ -90,8 +79,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     responses
+   ] ++ passthru.optional-dependencies.aiohttp
+-  # `cryptography` is still required on `aarch64-darwin` for `tests/crypt/*`
+-  ++ (if (stdenv.isDarwin && stdenv.isAarch64) then [ cryptography ] else passthru.optional-dependencies.enterprise_cert)
++  ++ passthru.optional-dependencies.enterprise_cert
+   ++ passthru.optional-dependencies.reauth;
+ 
+   pythonImportsCheck = [

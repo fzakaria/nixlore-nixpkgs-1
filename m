@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/22] python311Packages.approvaltests: 10.3.0 -> 10.4.0
-Date: Sun, 11 Feb 2024 19:45:42 +0000
-Message-ID: <288125.patch.847f22d0c299@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/22] python311Packages.xknxproject: 3.5.0 -> 3.6.0
+Date: Sun, 11 Feb 2024 19:45:43 +0000
+Message-ID: <288125.patch.2837198c914f@nixpkgs.nixlore.dev>
 In-Reply-To: <288125@nixpkgs.nixlore.dev>
 References: <288125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288125/commits/847f22d0c2997b16897b6dae8027e6c6f8400049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288125/commits/2837198c914f81e4e2a63c8f6076d769ab27eefa
 X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/XKNX/xknxproject/compare/refs/tags/3.5.0...3.6.0
+
+Changelog: https://github.com/XKNX/xknxproject/releases/tag/3.6.0
 ---
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
+ pkgs/development/python-modules/xknxproject/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 53ad86c4ea37..6c49acf449cf 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/xknxproject/default.nix b/pkgs/development/python-modules/xknxproject/default.nix
+index 940ab2423374..f5e47f196dca 100644
+--- a/pkgs/development/python-modules/xknxproject/default.nix
++++ b/pkgs/development/python-modules/xknxproject/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "10.3.0";
-+  version = "10.4.0";
+   pname = "xknxproject";
+-  version = "3.5.0";
++  version = "3.6.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1f0iTwLREF20Khkd4/xEfxXINJIpc4LfszsvCblS/yM=";
-+    hash = "sha256-/UsrUzCd4aYEQ4epZggk2O2esJCUG0DxRseK+s6yJd4=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "XKNX";
+     repo = "xknxproject";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0tnmD5X2wskyX9AKhn3JKwzZFpkKy5cKaGnzkUyjWhk=";
++    hash = "sha256-7WK4TgrTuUwR33d1N8+VmgZ6iylyfIJbFCyxh49luL0=";
    };
  
    nativeBuildInputs = [

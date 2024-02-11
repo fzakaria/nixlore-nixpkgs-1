@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitea: warn when using `services.gitea` with forgejo
-Date: Sun, 11 Feb 2024 17:06:53 +0000
-Message-ID: <287856.c1937810917@nixpkgs.nixlore.dev>
-In-Reply-To: <287856@nixpkgs.nixlore.dev>
-References: <287856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stenc: fix `gcc-13` build failure
+Date: Sun, 11 Feb 2024 17:08:30 +0000
+Message-ID: <287974.r1874403499@nixpkgs.nixlore.dev>
+In-Reply-To: <287974@nixpkgs.nixlore.dev>
+References: <287974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287856#issuecomment-1937810917
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287974#pullrequestreview-1874403499
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
 
-Backporting, so more people doing that will notice.
+Reviewed-by: woffs <woffs@users.noreply.github.com>

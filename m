@@ -1,47 +1,46 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tinyxml: apply patches for CVE-2023-34194 and CVE-2021-42260
-Date: Sun, 11 Feb 2024 18:45:01 +0000
-Message-ID: <288114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tinyxml: apply patches for CVE-2023-34194 and CVE-2021-42260
+Date: Sun, 11 Feb 2024 18:45:02 +0000
+Message-ID: <288114.patch.830cfc27d99a@nixpkgs.nixlore.dev>
+In-Reply-To: <288114@nixpkgs.nixlore.dev>
+References: <288114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288114/commits/830cfc27d99aed29f149b83e175e747105748d0d
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (made almost a full rebuild on Linux x86_64, I do not have the resources right now to finish this)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/tinyxml/2.6.2.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288114
-base-commit: ec060b9e04c593ebc7649db777494b4cbcb0e55a
+diff --git a/pkgs/development/libraries/tinyxml/2.6.2.nix b/pkgs/development/libraries/tinyxml/2.6.2.nix
+index ebfd8e5670ff..6589e718f10e 100644
+--- a/pkgs/development/libraries/tinyxml/2.6.2.nix
++++ b/pkgs/development/libraries/tinyxml/2.6.2.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, unzip }:
++{ lib, stdenv, fetchurl, fetchpatch, unzip }:
+ 
+ let
+   version = "2.6.2";
+@@ -21,6 +21,17 @@ in stdenv.mkDerivation {
+ 
+     # Use CC, CXX, and LD from environment
+     ./2.6.2-cxx.patch
++
++    (fetchpatch {
++      name = "CVE-2023-34194.patch";
++      url = "https://salsa.debian.org/debian/tinyxml/-/raw/2366e1f23d059d4c20c43c54176b6bd78d6a83fc/debian/patches/CVE-2023-34194.patch";
++      hash = "sha256-ow4LmLQV24SAU6M1J8PXpW5c95+el3t8weM9JK5xJfg=";
++    })
++    (fetchpatch {
++      name = "CVE-2021-42260.patch";
++      url = "https://salsa.debian.org/debian/tinyxml/-/raw/dc332a9f4e05496c8342b778c14b256083beb1ee/debian/patches/CVE-2021-42260.patch";
++      hash = "sha256-pIM0uOnUQOW93w/PEPuW3yKq1mdvNT/ClCYVc2hLoY8=";
++    })
+   ];
+ 
+   preConfigure = "export LD=${stdenv.cc.targetPrefix}c++";

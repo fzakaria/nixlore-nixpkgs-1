@@ -1,12 +1,12 @@
 From: "kylechui" <kylechui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/logiops: init
-Date: Sun, 11 Feb 2024 23:32:42 +0000
-Message-ID: <287399.rc1485689131@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 23:38:41 +0000
+Message-ID: <287399.rc1485689938@nixpkgs.nixlore.dev>
 In-Reply-To: <287399.rc1485119583@nixpkgs.nixlore.dev>
 References: <287399@nixpkgs.nixlore.dev> <287399.rc1485119583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1485689131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287399#discussion_r1485689938
 X-GitHub-Login: kylechui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        ExecStartPre = "${pkgs.kmod}/bin/modprobe hid_logitech_hidpp || :";
 > +        User = "root";
 
-It does not seem to behave properly if not run as `root`; I'll see if there's any particular reason why
+It seems like the service needs to be run as `root`:
+
+https://github.com/PixlOne/logiops/issues/374#issuecomment-1561950210

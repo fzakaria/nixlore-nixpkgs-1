@@ -1,16 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mongoc: 1.24.4 -> 1.25.4
-Date: Sun, 11 Feb 2024 12:45:47 +0000
-Message-ID: <288027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mongoc: 1.24.4 -> 1.25.4
+Date: Sun, 11 Feb 2024 12:45:48 +0000
+Message-ID: <288027.patch.c17c1cc84b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <288027@nixpkgs.nixlore.dev>
+References: <288027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288027/commits/c17c1cc84b9ddb12557efb11faf90208609e075f
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Fixes CVE-2023-0437.
 
@@ -20,50 +20,65 @@ https://github.com/mongodb/mongo-c-driver/releases/tag/1.25.3
 https://github.com/mongodb/mongo-c-driver/releases/tag/1.25.2
 https://github.com/mongodb/mongo-c-driver/releases/tag/1.25.1
 https://github.com/mongodb/mongo-c-driver/releases/tag/1.25.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- collectd
-- libmongocrypt
-- mongoc
-- mongocxx
-- n8n
-- rsyslog
-- syslogng
-- syslogng.man
-
 ---
+ pkgs/development/libraries/mongoc/default.nix   | 10 +++-------
+ pkgs/development/libraries/mongocxx/default.nix |  4 ++++
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288027
-base-commit: 0feb91600e5a909a0fceecc57b293322fe834088
+diff --git a/pkgs/development/libraries/mongoc/default.nix b/pkgs/development/libraries/mongoc/default.nix
+index b1c88a5b7524..16e7830a3547 100644
+--- a/pkgs/development/libraries/mongoc/default.nix
++++ b/pkgs/development/libraries/mongoc/default.nix
+@@ -14,20 +14,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mongoc";
+-  version = "1.24.4";
++  version = "1.25.4";
+ 
+   src = fetchFromGitHub {
+     owner = "mongodb";
+     repo = "mongo-c-driver";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-cOPZ4o9q/cOBtGXFv6mOenTSyU/L2U6DZB4UmMnhtes=";
++    hash = "sha256-4Bz6sftXSZDDV8PlTQG8ndOwwp+QHXtzacJ1BXfJAkQ=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/libbson/CMakeLists.txt src/libmongoc/CMakeLists.txt \
+-      --replace "\\\''${prefix}/" ""
+-  '';
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -48,6 +43,7 @@ stdenv.mkDerivation rec {
+     "-DBUILD_VERSION=${version}"
+     "-DENABLE_UNINSTALL=OFF"
+     "-DENABLE_AUTOMATIC_INIT_AND_CLEANUP=OFF"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
+   ];
+ 
+   # remove forbidden reference to $TMPDIR
+diff --git a/pkgs/development/libraries/mongocxx/default.nix b/pkgs/development/libraries/mongocxx/default.nix
+index b5963e123844..ad96e81159a7 100644
+--- a/pkgs/development/libraries/mongocxx/default.nix
++++ b/pkgs/development/libraries/mongocxx/default.nix
+@@ -2,6 +2,8 @@
+ , stdenv
+ , fetchFromGitHub
+ , mongoc
++, openssl
++, cyrus_sasl
+ , cmake
+ , validatePkgConfig
+ , testers
+@@ -31,6 +33,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     mongoc
++    openssl
++    cyrus_sasl
+   ];
+ 
+   cmakeFlags = [

@@ -1,27 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_liquidctl:_fix_test_for_pillow_=E2=89=A5_10.2.0?=
-Date: Sun, 11 Feb 2024 19:04:01 +0000
-Message-ID: <288085.rc1485646946@nixpkgs.nixlore.dev>
-In-Reply-To: <288085.patch.0aa480f30ac1@nixpkgs.nixlore.dev>
-References: <288085@nixpkgs.nixlore.dev> <288085.patch.0aa480f30ac1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.tesla-fleet-api: 0.4.0 -> 0.4.1
+Date: Sun, 11 Feb 2024 19:05:07 +0000
+Message-ID: <288099.c1937840228@nixpkgs.nixlore.dev>
+In-Reply-To: <288099@nixpkgs.nixlore.dev>
+References: <288099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288085#discussion_r1485646946
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288099#issuecomment-1937840228
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-> @@ -31,6 +32,13 @@ buildPythonPackage rec {
->      hash = "sha256-LU8rQmXrEIoOBTTFotGvMeHqksYGrtNo2YSl2l2e/UI=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/liquidctl/liquidctl/commit/c50afa4e610bd2e268e85c347e2644794c817a78.diff";
+Result of `nixpkgs-review pr 288099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-      name = "tests-pillow-10.2.0-compat.patch";
-      url = "https://github.com/liquidctl/liquidctl/commit/c50afa4e610bd2e268e85c347e2644794c817a78.diff";
-```
+  5 packages built:
+
+- home-assistant-component-tests.teslemetry
+- python311Packages.tesla-fleet-api
+- python311Packages.tesla-fleet-api.dist
+- python312Packages.tesla-fleet-api
+- python312Packages.tesla-fleet-api.dist

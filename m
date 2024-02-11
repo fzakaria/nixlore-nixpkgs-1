@@ -1,40 +1,43 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nixos/incus: add zfs/lib/udev to path
-Date: Sun, 11 Feb 2024 16:55:22 +0000
-Message-ID: <288078.patch.4adadf4494b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] dendrite: 0.13.5 -> 0.13.6
+Date: Sun, 11 Feb 2024 16:55:23 +0000
+Message-ID: <288078.patch.42b069c714f9@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/4adadf4494b1d8fff751430c886ce2a59811768a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/42b069c714f92997b375fcea5c52021ee8e911d5
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incus needs to find zvol_id for some operations, but zfs does not put
-this executable in the bin directory. Exposing lib/udev into the Incus
-path solves discovery of the executable
-
-https://github.com/lxc/incus/blob/e5690705e842d3961d8a1d18c0ec002c25345af8/internal/server/storage/drivers/driver_zfs_volumes.go#L1820C1-L1820C41
-(cherry picked from commit 7585f26855f12bd56b82e170617454443eb39a4e)
+(cherry picked from commit 36e8179e03d7e802ff843646bbbc463f6d080dcd)
 ---
- nixos/modules/virtualisation/incus.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/servers/dendrite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/incus.nix b/nixos/modules/virtualisation/incus.nix
-index 4b627d51a93b..20f8c58b26d2 100644
---- a/nixos/modules/virtualisation/incus.nix
-+++ b/nixos/modules/virtualisation/incus.nix
-@@ -158,7 +158,10 @@ in
-         "network-online.target"
-       ];
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index 720b41a9350c..7b8ff4fae133 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -10,16 +10,16 @@
  
--      path = lib.mkIf config.boot.zfs.enabled [ config.boot.zfs.package ];
-+      path = lib.mkIf config.boot.zfs.enabled [
-+        config.boot.zfs.package
-+        "${config.boot.zfs.package}/lib/udev"
-+      ];
+ buildGoModule rec {
+   pname = "matrix-dendrite";
+-  version = "0.13.5";
++  version = "0.13.6";
  
-       environment = {
-         # Override Path to the LXC template configuration directory
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "dendrite";
+     rev = "v${version}";
+-    hash = "sha256-tKywmFSSWc538i7raCrZnFpMDnFMT23hYVoYndnIKJ4=";
++    hash = "sha256-R/67y7ZiqH2Yg7JFsNYOuGocvR161srlWjRgjyZsqaE=";
+   };
+ 
+-  vendorHash = "sha256-eFoXUroJgrstNYjSYsP6o0vTEW2k/+6JjyVn6bb4um8=";
++  vendorHash = "sha256-/+JSL54y7u7mGeDwAJV17Ibjb/LffitUOgonUd9EzDA=";
+ 
+   subPackages = [
+     # The server

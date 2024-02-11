@@ -1,31 +1,31 @@
-From: "evils" <30512529+evils@users.noreply.github.com>
+From: "abdennourzahaf" <abdennourzahaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/python-modules/liquidctl/default.nix
-Date: Sun, 11 Feb 2024 17:17:10 +0000
-Message-ID: <288085.patch.0aa480f30ac1@nixpkgs.nixlore.dev>
-In-Reply-To: <288085@nixpkgs.nixlore.dev>
-References: <288085@nixpkgs.nixlore.dev>
+Subject: Package request: emmet-language-server
+Date: Sun, 11 Feb 2024 17:20:24 +0000
+Message-ID: <288086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288085/commits/0aa480f30ac192ab4bb41c0507e05a82f73fc278
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288086
+X-GitHub-Login: abdennourzahaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Scott <github@humanleg.org.uk>
----
- pkgs/development/python-modules/liquidctl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Project description**
+A language server for [emmet.io](https://emmet.io/)
 
-diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-index 933c9818e0d0..94a232ef5659 100644
---- a/pkgs/development/python-modules/liquidctl/default.nix
-+++ b/pkgs/development/python-modules/liquidctl/default.nix
-@@ -34,6 +34,7 @@ buildPythonPackage rec {
- 
-   patches = [
-     (fetchpatch {
-+      name = "tests-pillow-10.2.0-compat.patch";
-       url = "https://github.com/liquidctl/liquidctl/commit/c50afa4e610bd2e268e85c347e2644794c817a78.diff";
-       hash = "sha256-1cKk3drl3RybHmnPXdlJoeYK6UDz25jHSS2YS/XLHIY=";
-     })
+**Metadata**
+
+* homepage URL: https://github.com/olrtg/emmet-language-server
+* source URL: https://github.com/olrtg/emmet-language-server.git
+* license: MIT
+* platforms: unix, linux, darwin, ...
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288086

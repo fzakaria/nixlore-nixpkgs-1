@@ -1,43 +1,52 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svaba: fix `gcc-13` build failure
-Date: Sun, 11 Feb 2024 10:07:00 +0000
-Message-ID: <287985.patch.a59d5e302874@nixpkgs.nixlore.dev>
-In-Reply-To: <287985@nixpkgs.nixlore.dev>
-References: <287985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.python-telegram-bot: 20.7 -> 20.8
+Date: Sun, 11 Feb 2024 10:09:05 +0000
+Message-ID: <287986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287985/commits/a59d5e302874e2c3dc4e08693ae43635fd2f0157
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287986
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change build fails on `master` as
-https://hydra.nixos.org/build/249164637:
+Diff: https://github.com/python-telegram-bot/python-telegram-bot/compare/refs/tags/v20.7...v20.8
 
-    In file included from Histogram.cpp:1:
-    Histogram.h:104:61: error: 'uint32_t' does not name a type
-      104 |   Histogram(const int32_t& start, const int32_t& end, const uint32_t& width);
-          |                                                             ^~~~~~~~
+Changelog: https://github.com/python-telegram-bot/python-telegram-bot/blob/v20.8/CHANGES.rst
+
+## Description of changes
+Fix build (https://hydra.nixos.org/build/249109793)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/science/biology/svaba/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/applications/science/biology/svaba/default.nix b/pkgs/applications/science/biology/svaba/default.nix
-index 441c7ed6dcc3..d36c4b668ec3 100644
---- a/pkgs/applications/science/biology/svaba/default.nix
-+++ b/pkgs/applications/science/biology/svaba/default.nix
-@@ -14,6 +14,13 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib bzip2 xz ];
- 
-+  postPatch = ''
-+    # Fix gcc-13 build failure due to missing includes
-+    sed -e '1i #include <cstdint>' -i \
-+      SeqLib/src/non_api/Histogram.h \
-+      src/svaba/Histogram.h
-+  '';
-+
-   # Workaround build failure on -fno-common toolchains like upstream
-   # gcc-10. Otherwise build fails as:
-   #   ld: ./libfml.a(rle.o):/build/source/SeqLib/fermi-lite/rle.h:33: multiple definition of
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287986
+base-commit: b533f994cb30270fe51000ea257a48b113793d77

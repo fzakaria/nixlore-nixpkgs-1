@@ -1,59 +1,96 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: fixes for 2024.2.0
-Date: Sun, 11 Feb 2024 03:22:37 +0000
-Message-ID: <287926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] home-assistant: update patch to follow symlinks in static dir
+Date: Sun, 11 Feb 2024 03:22:38 +0000
+Message-ID: <287926.patch.ad719a450376@nixpkgs.nixlore.dev>
+In-Reply-To: <287926@nixpkgs.nixlore.dev>
+References: <287926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287926/commits/ad719a45037641bf03524b956b0e71218634528e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes a few issues, that I failed to notice during the 2024.2 upgrade.
-
-- Updates the patch that allows following symlinks from within the static files
-  - Support for following symlinks was removed completely upstream, because it was unused
-  - But we use it for shipping custom lovelace modules, so this unbreaks them
-- Expose `services.home-assistant.defaultIntegrations`, a list of integrations, which are always loaded at bootstrap time
-  - These cannot be deconfigured and their dependencies will now always be provided
-
-You may notice the following lingo change:
-
-On the package and module we have always talked about components, that can be configured – and that led to some confusion here and there. So we're going to start calling them integrations instead. This better reflects documentation from [home-assistant](https://www.home-assistant.io/integrations/) or [HACS](https://hacs.xyz/docs/categories/integrations/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/home-assistant/default.nix       |  2 +-
+ .../patches/static-follow-symlinks.patch      | 12 ++++++
+ .../patches/static-symlinks.patch             | 37 -------------------
+ 3 files changed, 13 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/servers/home-assistant/patches/static-follow-symlinks.patch
+ delete mode 100644 pkgs/servers/home-assistant/patches/static-symlinks.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287926
-base-commit: f8781c3668a2d1003ece23de690b8a679ff5ec30
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index a3d74d51c4df..107a93fed6a9 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -485,7 +485,7 @@ in python.pkgs.buildPythonApplication rec {
+   # leave this in, so users don't have to constantly update their downstream patch handling
+   patches = [
+     # Follow symlinks in /var/lib/hass/www
+-    ./patches/static-symlinks.patch
++    ./patches/static-follow-symlinks.patch
+ 
+     # Patch path to ffmpeg binary
+     (substituteAll {
+diff --git a/pkgs/servers/home-assistant/patches/static-follow-symlinks.patch b/pkgs/servers/home-assistant/patches/static-follow-symlinks.patch
+new file mode 100644
+index 000000000000..c99a8d88a1e8
+--- /dev/null
++++ b/pkgs/servers/home-assistant/patches/static-follow-symlinks.patch
+@@ -0,0 +1,12 @@
++diff --git a/homeassistant/components/http/static.py b/homeassistant/components/http/static.py
++index e6e773d4c0..b53e0b4a11 100644
++--- a/homeassistant/components/http/static.py
+++++ b/homeassistant/components/http/static.py
++@@ -31,7 +31,6 @@ def _get_file_path(rel_url: str, directory: Path) -> Path | None:
++         # where the static dir is totally different
++         raise HTTPForbidden
++     filepath: Path = directory.joinpath(filename).resolve()
++-    filepath.relative_to(directory)
++     # on opening a dir, load its contents if allowed
++     if filepath.is_dir():
++         return None
+diff --git a/pkgs/servers/home-assistant/patches/static-symlinks.patch b/pkgs/servers/home-assistant/patches/static-symlinks.patch
+deleted file mode 100644
+index 7784a60f6b2a..000000000000
+--- a/pkgs/servers/home-assistant/patches/static-symlinks.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/homeassistant/components/frontend/__init__.py b/homeassistant/components/frontend/__init__.py
+-index 2ec991750f..9a937006ce 100644
+---- a/homeassistant/components/frontend/__init__.py
+-+++ b/homeassistant/components/frontend/__init__.py
+-@@ -383,7 +383,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
+- 
+-     local = hass.config.path("www")
+-     if os.path.isdir(local):
+--        hass.http.register_static_path("/local", local, not is_dev)
+-+        hass.http.register_static_path("/local", local, not is_dev, follow_symlinks=True)
+- 
+-     # Can be removed in 2023
+-     hass.http.register_redirect("/config/server_control", "/developer-tools/yaml")
+-diff --git a/homeassistant/components/http/__init__.py b/homeassistant/components/http/__init__.py
+-index 122b7b79ce..3cf2b7e0db 100644
+---- a/homeassistant/components/http/__init__.py
+-+++ b/homeassistant/components/http/__init__.py
+-@@ -411,16 +411,16 @@ class HomeAssistantHTTP:
+-         )
+- 
+-     def register_static_path(
+--        self, url_path: str, path: str, cache_headers: bool = True
+-+        self, url_path: str, path: str, cache_headers: bool = True, follow_symlinks: bool = False
+-     ) -> None:
+-         """Register a folder or file to serve as a static path."""
+-         if os.path.isdir(path):
+-             if cache_headers:
+-                 resource: CachingStaticResource | web.StaticResource = (
+--                    CachingStaticResource(url_path, path)
+-+                    CachingStaticResource(url_path, path, follow_symlinks=follow_symlinks)
+-                 )
+-             else:
+--                resource = web.StaticResource(url_path, path)
+-+                resource = web.StaticResource(url_path, path, follow_symlinks=follow_symlinks)
+-             self.app.router.register_resource(resource)
+-             self.app["allow_configured_cors"](resource)
+-             return

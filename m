@@ -1,17 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "nonetrix" <nonetrix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
-Date: Sun, 11 Feb 2024 04:16:37 +0000
-Message-ID: <287270.r1874300046@nixpkgs.nixlore.dev>
-In-Reply-To: <287270@nixpkgs.nixlore.dev>
-References: <287270@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linux-tkg
+Date: Sun, 11 Feb 2024 06:44:09 +0000
+Message-ID: <287189.c1937451198@nixpkgs.nixlore.dev>
+In-Reply-To: <287189@nixpkgs.nixlore.dev>
+References: <287189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270#pullrequestreview-1874300046
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-1937451198
+X-GitHub-Login: nonetrix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+Also it doesn't have a license in the repo itself which is odd, so that might need to be resolved. I would assume it would have to be the same as the kernel? I'm not a legal expert. That is the reason I put "gpl v2?" Instead of just "gpl v2"

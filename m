@@ -1,54 +1,58 @@
-From: "Redyf" <mateusalvespereira7@gmail.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vimPlugins.neocord: init at 2024-02-10
-Date: Sun, 11 Feb 2024 02:36:25 +0000
-Message-ID: <287916.patch.82640fb9b413@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mongodb: Use scons 4
+Date: Sun, 11 Feb 2024 02:36:26 +0000
+Message-ID: <287916.patch.06dfa4006550@nixpkgs.nixlore.dev>
 In-Reply-To: <287916@nixpkgs.nixlore.dev>
 References: <287916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916/commits/82640fb9b4132450f810a90445f35ed0f12b9f77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916/commits/06dfa4006550c7cea7aead7ccf34ab177f44a926
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+ pkgs/servers/nosql/mongodb/mongodb.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 21b33ce25c47..2d333c6d11c3 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -6094,6 +6094,18 @@ final: prev:
-     meta.homepage = "https://github.com/folke/neoconf.nvim/";
+diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
+index c37f06d5e8bd..2b0c1b1aca14 100644
+--- a/pkgs/servers/nosql/mongodb/mongodb.nix
++++ b/pkgs/servers/nosql/mongodb/mongodb.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, scons_3_1_2
++, scons
+ , boost
+ , gperftools
+ , pcre-cpp
+@@ -44,8 +44,6 @@ let
+         pymongo
+       ]);
+ 
+-      scons = scons_3_1_2;
+-
+       mozjsVersion = "60";
+       mozjsReplace = "defined(HAVE___SINCOS)";
+ 
+@@ -58,8 +56,6 @@ let
+         setuptools
+       ]);
+ 
+-      scons = scons_3_1_2;
+-
+       mozjsVersion = "60";
+       mozjsReplace = "defined(HAVE___SINCOS)";
+ 
+@@ -87,7 +83,7 @@ in stdenv.mkDerivation rec {
+     inherit sha256;
    };
  
-+  neocord = buildVimPlugin {
-+    pname = "neocord";
-+    version = "2024-02-10";
-+    src = fetchFromGitHub {
-+      owner = "IogaMaster";
-+      repo = "neocord";
-+      rev = "d5f51d466644fe3c62eda4c41e373ecdc299a367";
-+      sha256 = "1gv7lkqgiljgazzm0r5nbnvj3rj0l376bcz3hf2d881h4xi2lq3l";
-+    };
-+    meta.homepage = "https://github.com/IogaMaster/neocord";
-+  };
-+
-   neodark-vim = buildVimPlugin {
-     pname = "neodark.vim";
-     version = "2024-01-12";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 516734783087..e3c893d4c73c 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -573,6 +573,7 @@ https://github.com/MunifTanjim/nui.nvim/,main,
- https://github.com/jose-elias-alvarez/null-ls.nvim/,,
- https://github.com/nacro90/numb.nvim/,,
- https://github.com/nvchad/nvchad/,HEAD,
-+https://github.com/IogaMaster/neocord.git,main,
- https://github.com/ChristianChiarulli/nvcode-color-schemes.vim/,,
- https://github.com/catppuccin/nvim/,,catppuccin-nvim
- https://github.com/AckslD/nvim-FeMaco.lua/,HEAD,
+-  nativeBuildInputs = [ variants.scons ]
++  nativeBuildInputs = [ scons ]
+                       ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
+ 
+   buildInputs = [

@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Deprecating ueberzug in favor of ueberzugpp
-Date: Sun, 11 Feb 2024 08:04:27 +0000
-Message-ID: <287962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygit2: 1.14.0 -> 1.14.1
+Date: Sun, 11 Feb 2024 08:06:32 +0000
+Message-ID: <287945.r1874319498@nixpkgs.nixlore.dev>
+In-Reply-To: <287945@nixpkgs.nixlore.dev>
+References: <287945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287962
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287945#pullrequestreview-1874319498
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ueberzug` [has been archived since Jan 8, 2023](https://github.com/seebye/ueberzug/blob/master/README.md), but these packages still depend on it:
+Approved.
 
-- [ ] `pkgs/applications/audio/miniplayer`
-- [ ] `pkgs/applications/audio/ncspot`
-- [ ] `pkgs/applications/editors/vim/plugins/overrides.nix` - `magma-nvim-goose`
-- [ ] `pkgs/applications/file-managers/lf/ctpv.nix`
-- [ ] `pkgs/applications/video/adl` (nobody maintains, don't know how to get it working at all)
-- [ ] `pkgs/development/haskell-modules/hackage-packages.nix` - `haskellPackages.ueberzug` (marked as broken)
+Change looks good to me.
 
-Please check if switching to `ueberzugpp` is possible. If it doesn't work, consider submitting an issue upstream or removing related dependencies.
-
-@azahi @marsam @wesleyjrz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287962
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

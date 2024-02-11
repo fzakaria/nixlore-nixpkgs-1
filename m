@@ -1,76 +1,47 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] mongodb: Fix cross compilation
-Date: Sun, 11 Feb 2024 02:36:28 +0000
-Message-ID: <287916.patch.1c674ff052df@nixpkgs.nixlore.dev>
-In-Reply-To: <287916@nixpkgs.nixlore.dev>
-References: <287916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rubyPackages: update
+Date: Sun, 11 Feb 2024 02:36:44 +0000
+Message-ID: <287917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916/commits/1c674ff052df8696ccf5fc078f82d41f6b625d10
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287917
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/mongodb/mongodb.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 666e04ccd2be..928e50a0ae8c 100644
---- a/pkgs/servers/nosql/mongodb/mongodb.nix
-+++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchurl
--, scons
-+, buildPackages
- , boost
- , gperftools
- , pcre-cpp
-@@ -32,6 +32,7 @@ with lib;
- }:
- 
- let
-+  scons = buildPackages.scons;
-   python = scons.python.withPackages (ps: with ps; [
-     pyyaml
-     cheetah3
-@@ -67,8 +68,10 @@ in stdenv.mkDerivation rec {
-     inherit sha256;
-   };
- 
--  nativeBuildInputs = [ scons ]
--                      ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
-+  nativeBuildInputs = [
-+    scons
-+    python
-+  ] ++ lib.optional stdenv.isLinux net-snmp;
- 
-   buildInputs = [
-     boost
-@@ -79,13 +82,12 @@ in stdenv.mkDerivation rec {
-     openssl
-     openldap
-     pcre-cpp
--    python
-     sasl
-     snappy
-     zlib
-   ] ++ lib.optionals stdenv.isDarwin [ Security CoreFoundation cctools ]
--  ++ lib.optionals stdenv.isLinux [ net-snmp ];
--
-+  ++ lib.optional stdenv.isLinux net-snmp
-+  ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
- 
-   # MongoDB keeps track of its build parameters, which tricks nix into
-   # keeping dependencies to build inputs in the final output.
-@@ -142,6 +144,7 @@ in stdenv.mkDerivation rec {
-   preBuild = ''
-     sconsFlags+=" CC=$CC"
-     sconsFlags+=" CXX=$CXX"
-+    sconsFlags+=" AR=$AR"
-   '' + optionalString stdenv.isAarch64 ''
-     sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
-   '';
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/287917
+base-commit: c898ce22834cf40ea69adf6093755532df412102

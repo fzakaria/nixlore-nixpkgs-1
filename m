@@ -1,65 +1,38 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exe2hex: init at 1.5.2-unstable-2020-04-27
+Subject: [PATCH 1/1] wxmaxima: 24.02.0 -> 24.02.1
 Date: Sun, 11 Feb 2024 19:58:01 +0000
-Message-ID: <288126.patch.e4391a5d29aa@nixpkgs.nixlore.dev>
-In-Reply-To: <288126@nixpkgs.nixlore.dev>
-References: <288126@nixpkgs.nixlore.dev>
+Message-ID: <288127.patch.3ea21a4ea9a5@nixpkgs.nixlore.dev>
+In-Reply-To: <288127@nixpkgs.nixlore.dev>
+References: <288127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288126/commits/e4391a5d29aac212862ccfb0114ee83df13f10d9
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288127/commits/3ea21a4ea9a5d033dea3762f9dfcc6e4023e527e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ex/exe2hex/package.nix | 40 +++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ex/exe2hex/package.nix
+ pkgs/applications/science/math/wxmaxima/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ex/exe2hex/package.nix b/pkgs/by-name/ex/exe2hex/package.nix
-new file mode 100644
-index 000000000000..4213a6905d8f
---- /dev/null
-+++ b/pkgs/by-name/ex/exe2hex/package.nix
-@@ -0,0 +1,40 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, python3Packages
-+, expect
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "exe2hex";
-+  version = "1.5.2-unstable-2020-04-27";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "g0tmi1k";
-+    repo = "exe2hex";
-+    rev = "e563b353306a0f34d96150b8992f543931f907ea";
-+    hash = "sha256-wriB1k45QWNCIsSb30Z3IilTGZqnc+X1+qkRrxgDxzU=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    expect
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace exe2hex.py \
-+      --replace-fail "/usr/bin/expect" "${lib.getExe expect}"
-+  '';
-+
-+  postInstall = ''
-+    install -Dm 555 exe2hex.py $out/bin/exe2hex
-+  '';
-+
-+  meta = with lib; {
-+    description = "Inline file transfer using in-built Windows tools";
-+    homepage = "https://github.com/g0tmi1k/exe2hex";
-+    mainProgram = "exe2hex";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ d3vil0p3r ];
-+  };
-+}
+diff --git a/pkgs/applications/science/math/wxmaxima/default.nix b/pkgs/applications/science/math/wxmaxima/default.nix
+index 345542503a37..174a78697917 100644
+--- a/pkgs/applications/science/math/wxmaxima/default.nix
++++ b/pkgs/applications/science/math/wxmaxima/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs:{
+   pname = "wxmaxima";
+-  version = "24.02.0";
++  version = "24.02.1";
+ 
+   src = fetchFromGitHub {
+     owner = "wxMaxima-developers";
+     repo = "wxmaxima";
+     rev = "Version-${finalAttrs.version}";
+-    hash = "sha256-X4nx8zARToogQS4bfkv3CbsS2qU2uL9BBYw0Lw7QC18=";
++    hash = "sha256-ORrIZlLqZsxMpqtw5Z7GMI9dDod50hj94ro6urjBD/A=";
+   };
+ 
+   buildInputs = [

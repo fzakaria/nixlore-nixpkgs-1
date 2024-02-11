@@ -1,31 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python311Packages.bx-python: update disabled
-Date: Sun, 11 Feb 2024 14:49:03 +0000
-Message-ID: <288049.patch.efec1b5c14c2@nixpkgs.nixlore.dev>
-In-Reply-To: <288049@nixpkgs.nixlore.dev>
-References: <288049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: allow specifying multiple databases in ensureDBOwnership
+Date: Sun, 11 Feb 2024 14:50:22 +0000
+Message-ID: <287788.rc1485609002@nixpkgs.nixlore.dev>
+In-Reply-To: <287788.patch.691572e3d6a1@nixpkgs.nixlore.dev>
+References: <287788@nixpkgs.nixlore.dev> <287788.patch.691572e3d6a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288049/commits/efec1b5c14c247d351e680c3e57d21658c7cf5eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788#discussion_r1485609002
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bx-python/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -450,11 +452,14 @@ in
+>  
+>    config = mkIf cfg.enable {
+>  
+> -    assertions = map ({ name, ensureDBOwnership, ... }: {
+> -      assertion = ensureDBOwnership -> builtins.elem name cfg.ensureDatabases;
+> +    assertions = map ({ name, ensureDBOwnership, ... }: let
+> +        dbOwnershipList = if builtins.isList ensureDBOwnership then ensureDBOwnership else if ensureDBOwnership then [name] else [];
 
-diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
-index 35c8996a9dee..c504c0cc77f3 100644
---- a/pkgs/development/python-modules/bx-python/default.nix
-+++ b/pkgs/development/python-modules/bx-python/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   version = "0.11.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "bxlab";
+Rather than repeat this multiple time, you can use `apply` in the option definition to tranform a `true` into a singleton list `[ name ]`.

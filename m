@@ -1,27 +1,15 @@
-From: "AnnoyingRain5" <AnnoyingRain5@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] squawk-chat: init at 0.2.3
-Date: Sun, 11 Feb 2024 22:39:57 +0000
-Message-ID: <286873.rc1485679426@nixpkgs.nixlore.dev>
-In-Reply-To: <286873.rc1481356498@nixpkgs.nixlore.dev>
-References: <286873@nixpkgs.nixlore.dev> <286873.rc1481356498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeswitch: fix name and shell completion
+Date: Sun, 11 Feb 2024 22:53:39 +0000
+Message-ID: <286620.closed.1707692019@nixpkgs.nixlore.dev>
+In-Reply-To: <286620@nixpkgs.nixlore.dev>
+References: <286620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286873#discussion_r1485679426
-X-GitHub-Login: AnnoyingRain5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286620
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sq/squawk-chat/package.nix b/pkgs/by-name/sq/squawk-chat/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +    "-DSYSTEM_LMDBAL=False"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "squawk";
-> +    homepage = "https://git.macaw.me/blue/squawk";
-> +    license = licenses.gpl3;
-> +    maintainers = [ maintainers.annoyingrains ];
-
-Ah, yeah that looks a bit nicer, fixed
+Closed without merging.

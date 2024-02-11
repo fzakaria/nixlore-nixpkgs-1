@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awatcher: init at 0.3.0
-Date: Sun, 11 Feb 2024 00:59:49 +0000
-Message-ID: <287858.r1874285650@nixpkgs.nixlore.dev>
-In-Reply-To: <287858@nixpkgs.nixlore.dev>
-References: <287858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spooftooph: init at 0.5.2
+Date: Sun, 11 Feb 2024 01:02:35 +0000
+Message-ID: <287874.rc1485398691@nixpkgs.nixlore.dev>
+In-Reply-To: <287874.rc1485334554@nixpkgs.nixlore.dev>
+References: <287874@nixpkgs.nixlore.dev> <287874.rc1485334554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287858#pullrequestreview-1874285650
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287874#discussion_r1485398691
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the indentation.
+> diff --git a/pkgs/by-name/sp/spooftooph/package.nix b/pkgs/by-name/sp/spooftooph/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    bluez
+> +    bluez-tools
+> +    ncurses
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace makefile \
+> +      --replace /usr/bin $out/bin
+
+Thank you very much ^^

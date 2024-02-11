@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sudoforge" <sudoforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.26.0 -> 2.28.0
-Date: Sun, 11 Feb 2024 07:35:12 +0000
-Message-ID: <281696.c1937460000@nixpkgs.nixlore.dev>
-In-Reply-To: <281696@nixpkgs.nixlore.dev>
-References: <281696@nixpkgs.nixlore.dev>
+Subject: Re: trezor-suite fails to see device
+Date: Sun, 11 Feb 2024 21:43:57 +0000
+Message-ID: <281975.c1937880904@nixpkgs.nixlore.dev>
+In-Reply-To: <281975@nixpkgs.nixlore.dev>
+References: <281975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281696#issuecomment-1937460000
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281975#issuecomment-1937880904
+X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-23.11`, because it was unable to cherry-pick the commit(s).
+@prusnak is there any plan for tackling this _extremely show-stopping bug_? i'm very willing to assist with debugging.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-23.11
-git worktree add -d .worktree/backport-281696-to-release-23.11 origin/release-23.11
-cd .worktree/backport-281696-to-release-23.11
-git switch --create backport-281696-to-release-23.11
-git cherry-pick -x 1acef57f423e7a141bfcd2ba8ff06ec3650d4f0f
-```
+this makes trezor impossible to recommend to other users.

@@ -1,59 +1,47 @@
-From: "Wint3rmute" <Wint3rmute@users.noreply.github.com>
+From: "Kenos" <75338427+kenos1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] nixos/strongswan-swanctl: add includes option for secrets (#285590)
-Date: Sun, 11 Feb 2024 16:54:29 +0000
-Message-ID: <288078.patch.9d2e45caa591@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] armcord: 3.2.5 -> 3.2.6
+Date: Sun, 11 Feb 2024 16:54:30 +0000
+Message-ID: <288078.patch.a47f71ce7fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/9d2e45caa5919ac28081c9614c7cb4a5d2eccd04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/a47f71ce7fbd3385a77d4c1bb60007f1f8ae1551
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3f06727985162348e09baab2b076f5c1f759d12)
-
-Co-authored-by: Yureka <yuka@yuka.dev>
+https://github.com/ArmCord/ArmCord/releases/tag/v3.2.6
+(cherry picked from commit 05be11b82bfac622d22e25bb059f72be78b99f4c)
 ---
- .../networking/strongswan-swanctl/module.nix        | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/armcord/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/networking/strongswan-swanctl/module.nix b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-index bfea89969728..f64fb2fceb40 100644
---- a/nixos/modules/services/networking/strongswan-swanctl/module.nix
-+++ b/nixos/modules/services/networking/strongswan-swanctl/module.nix
-@@ -5,6 +5,9 @@ with (import ./param-lib.nix lib);
+diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+index 9b16c05241c8..71593897787e 100644
+--- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
+@@ -38,7 +38,7 @@
  
- let
-   cfg = config.services.strongswan-swanctl;
-+  configFile = pkgs.writeText "swanctl.conf"
-+      ( (paramsToConf cfg.swanctl swanctlParams)
-+      + (concatMapStrings (i: "\ninclude ${i}") cfg.includes));
-   swanctlParams = import ./swanctl-params.nix lib;
- in  {
-   options.services.strongswan-swanctl = {
-@@ -28,6 +31,13 @@ in  {
-     };
+ stdenv.mkDerivation rec {
+   pname = "armcord";
+-  version = "3.2.5";
++  version = "3.2.6";
  
-     swanctl = paramsToOptions swanctlParams;
-+    includes = mkOption {
-+      type = types.listOf types.path;
-+      default = [];
-+      description = ''
-+        Extra configuration files to include in the swanctl configuration. This can be used to provide secret values from outside the nix store.
-+      '';
-+    };
-   };
+   src =
+     let
+@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
+       {
+         x86_64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
+-          hash = "sha256-6zlYm4xuYpG+Bgsq5S+B/Zt9TRB2GZnueKAg2ywYLE4=";
++          hash = "sha256-9AcxqCxhLAjYclaw6lri06R0PgQQeRHTbLJLEdhDCWU=";
+         };
+         aarch64-linux = fetchurl {
+           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
+-          hash = "sha256-HJu1lRa3zOTohsPMe23puHxg1VMWNR2aOjDQJqc4TqE=";
++          hash = "sha256-/uk2slpNF1sSTW6z319Yg9yx/s45fJPvJQJpY11ULVw=";
+         };
+       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
  
-   config = mkIf cfg.enable {
-@@ -38,8 +48,7 @@ in  {
-       }
-     ];
- 
--    environment.etc."swanctl/swanctl.conf".text =
--      paramsToConf cfg.swanctl swanctlParams;
-+    environment.etc."swanctl/swanctl.conf".source = configFile;
- 
-     # The swanctl command complains when the following directories don't exist:
-     # See: https://wiki.strongswan.org/projects/strongswan/wiki/Swanctldirectory

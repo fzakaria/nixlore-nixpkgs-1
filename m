@@ -1,17 +1,25 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [23.11] nixos/fwupd: mark enableTestRemote as internal
-Date: Sun, 11 Feb 2024 22:14:05 +0000
-Message-ID: <288133.r1874444361@nixpkgs.nixlore.dev>
-In-Reply-To: <288133@nixpkgs.nixlore.dev>
-References: <288133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvino: fix aarch64 build
+Date: Sun, 11 Feb 2024 22:14:39 +0000
+Message-ID: <288136.rc1485675121@nixpkgs.nixlore.dev>
+In-Reply-To: <288136.rc1485673141@nixpkgs.nixlore.dev>
+References: <288136@nixpkgs.nixlore.dev> <288136.rc1485673141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288133#pullrequestreview-1874444361
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288136#discussion_r1485675121
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/openvino/default.nix b/pkgs/development/libraries/openvino/default.nix
+> @@ -125,8 +129,8 @@ stdenv.mkDerivation rec {
+>      (cmakeBool "ENABLE_SAMPLES" false)
+>  
+>      # features
+> -    (cmakeBool "ENABLE_INTEL_CPU" true)
+> -    (cmakeBool "ENABLE_INTEL_GNA" true)
+> +    (cmakeBool "ENABLE_INTEL_CPU" (! stdenv.isAarch64))
+> +    (cmakeBool "ENABLE_INTEL_GNA" (! stdenv.isAarch64))
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Done. Thanks for the suggestion!

@@ -1,31 +1,30 @@
 From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] ili2c: add geospatial team to maintainers
-Date: Sun, 11 Feb 2024 18:13:51 +0000
-Message-ID: <288107.patch.1b4ce12069ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] osm2pgsql: add geospatial team to maintainers
+Date: Sun, 11 Feb 2024 18:13:52 +0000
+Message-ID: <288107.patch.bdf0b68c0802@nixpkgs.nixlore.dev>
 In-Reply-To: <288107@nixpkgs.nixlore.dev>
 References: <288107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288107/commits/1b4ce12069ed3e8649b0d81c0b4fd12032bcd911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288107/commits/bdf0b68c080204b9d7814a658c868e1b5037380d
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/ili2c/default.nix | 2 +-
+ pkgs/tools/misc/osm2pgsql/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/ili2c/default.nix b/pkgs/tools/misc/ili2c/default.nix
-index ac4e3274e308..99c1353631e9 100644
---- a/pkgs/tools/misc/ili2c/default.nix
-+++ b/pkgs/tools/misc/ili2c/default.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-       binaryBytecode # source bundles dependencies as jars
-     ];
-     license = licenses.lgpl21Plus;
--    maintainers = [ maintainers.das-g ];
-+    maintainers = with maintainers; teams.geospatial.members ++ [ das-g ];
-     platforms = platforms.linux;
-     mainProgram = "ili2c";
+diff --git a/pkgs/tools/misc/osm2pgsql/default.nix b/pkgs/tools/misc/osm2pgsql/default.nix
+index addfb26dfe3f..59ea5afb0e93 100644
+--- a/pkgs/tools/misc/osm2pgsql/default.nix
++++ b/pkgs/tools/misc/osm2pgsql/default.nix
+@@ -72,6 +72,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://osm2pgsql.org";
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ jglukasik das-g ];
++    maintainers = with maintainers; teams.geospatial.members ++ [ jglukasik das-g ];
    };
+ })

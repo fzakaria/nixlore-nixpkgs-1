@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuxclocker-nvidia-plugin: 1.5.0 -> 1.5.1
-Date: Sun, 11 Feb 2024 04:10:31 +0000
-Message-ID: <287935.patch.f720bee00def@nixpkgs.nixlore.dev>
-In-Reply-To: <287935@nixpkgs.nixlore.dev>
-References: <287935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages: update
+Date: Sun, 11 Feb 2024 04:29:53 +0000
+Message-ID: <287917.merged.1707625793@nixpkgs.nixlore.dev>
+In-Reply-To: <287917@nixpkgs.nixlore.dev>
+References: <287917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287935/commits/f720bee00defc4ed747d321275bd426a879e05e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287917
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tuxclocker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/tuxclocker/default.nix b/pkgs/applications/misc/tuxclocker/default.nix
-index 4b264fd10bf4..7a47e571cee0 100644
---- a/pkgs/applications/misc/tuxclocker/default.nix
-+++ b/pkgs/applications/misc/tuxclocker/default.nix
-@@ -17,14 +17,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tuxclocker";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "Lurkki14";
-     repo = "tuxclocker";
-     fetchSubmodules = true;
-     rev = finalAttrs.version;
--    hash = "sha256-VJchgImSGykenss4/TyLATljYMMXNmgLSMT8ixSnReA=";
-+    hash = "sha256-QLKLqTCpVMWxlDINa8Bo1vgCDcjwovoaXUs/PdMnxv0=";
-   };
- 
-   # Meson doesn't find boost without these
+Merged into master as 5079a85ae10ebf41deae7119faad9c75181c1865.

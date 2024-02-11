@@ -1,38 +1,48 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] brave: 1.62.153 -> 1.62.156
-Date: Sun, 11 Feb 2024 16:54:11 +0000
-Message-ID: <288078.patch.f76577b27c19@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] kdash: 0.5.0 -> 0.6.0
+Date: Sun, 11 Feb 2024 16:54:12 +0000
+Message-ID: <288078.patch.444e9bc98484@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/f76577b27c19c7c1b0498eeef7409100af903827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/444e9bc98484f22906ce3649519fd621d64d327a
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-62-156/529175
-(cherry picked from commit 73c2eefe6f6e88f8966f7c796b0fe552b9475c27)
+(cherry picked from commit 05a0d94bc53b96b56b34a625e2c155dbe8b0c3a0)
 ---
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/kdash/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 4c574cd112dc..ade7076309ec 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -92,11 +92,11 @@ in
+diff --git a/pkgs/development/tools/kdash/default.nix b/pkgs/development/tools/kdash/default.nix
+index c7f4e8b7525f..73746875247d 100644
+--- a/pkgs/development/tools/kdash/default.nix
++++ b/pkgs/development/tools/kdash/default.nix
+@@ -12,13 +12,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.62.153";
-+  version = "1.62.156";
+ rustPlatform.buildRustPackage rec {
+   pname = "kdash";
+-  version = "0.5.0";
++  version = "0.6.0";
  
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    hash = "sha256-7ifBFWKsegXe0zBdVQO2BiKoBd2zhYX8RYiYcs8v0bg=";
-+    hash = "sha256-U+MjXuF3rv5N4juKeIzUfnSNVLx1LGn+Ws+b5p252Qk=";
+   src = fetchFromGitHub {
+     owner = "kdash-rs";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Vk0Pf5uF9AANv/vf32ZrICJJTp6QRsR/nFW40xnkImo=";
++    sha256 = "sha256-XY6aBqLHbif3RsytNm7JnDXspICJuhS7SJ+ApwTeqX4=";
    };
  
-   dontConfigure = true;
+   nativeBuildInputs = [ perl python3 pkg-config ];
+@@ -26,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [ openssl xorg.xcbutil ]
+     ++ lib.optional stdenv.isDarwin AppKit;
+ 
+-  cargoHash = "sha256-gY4ywjTokEc5Uv4InARH2s3WYiPGYSDDWk2kltyQa+0=";
++  cargoHash = "sha256-ODQf+Fvil+oBJcM38h1HdrcgtJw0b65f5auLuZtUgik=";
+ 
+   meta = with lib; {
+     description = "A simple and fast dashboard for Kubernetes";

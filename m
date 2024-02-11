@@ -1,36 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python311Packages.qcodes specifies version 0.0 in METADATA
-Date: Sun, 11 Feb 2024 23:16:42 +0000
-Message-ID: <288158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.google-cloud-securitycenter: 1.26.0 -> 1.26.1
+Date: Sun, 11 Feb 2024 23:17:30 +0000
+Message-ID: <288115.merged.1707693450@nixpkgs.nixlore.dev>
+In-Reply-To: <288115@nixpkgs.nixlore.dev>
+References: <288115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288158
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288115
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-```
-$ nix-build -A python311.pkgs.qcodes
-$ cat result/lib/python3.11/site-packages/qcodes-0.0.dist-info/METADATA
-Metadata-Version: 2.1
-Name: qcodes
-Version: 0.0
-Summary: Python-based data acquisition framework developed by the Copenhagen / Delft / Sydney / Microsoft quantum computing consortium
-...
-```
-This breaks qcodes-contrib-drivers.
-
-### Notify maintainers
-@evilmav 
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/288158
+Merged into master as ddf6a8daff91d8bb815252117e04cb0e3d46f77b.

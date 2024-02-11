@@ -1,27 +1,15 @@
-From: "itslychee" <itslychee@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jishaku: init at 2.5.2
-Date: Sun, 11 Feb 2024 04:46:33 +0000
-Message-ID: <287864.rc1485462360@nixpkgs.nixlore.dev>
-In-Reply-To: <287864.rc1485387621@nixpkgs.nixlore.dev>
-References: <287864@nixpkgs.nixlore.dev> <287864.rc1485387621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.summarytools: add missing setuptools
+Date: Sun, 11 Feb 2024 04:50:57 +0000
+Message-ID: <287919.merged.1707627057@nixpkgs.nixlore.dev>
+In-Reply-To: <287919@nixpkgs.nixlore.dev>
+References: <287919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287864#discussion_r1485462360
-X-GitHub-Login: itslychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287919
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/import-expression/default.nix b/pkgs/development/python-modules/import-expression/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    hash = "sha256-BghqarO/pSixxHjmM9at8rOpkOMUQPZAGw8+oSsGWak=";
-> +  };
-> +  pythonImportsCheck = [
-> +    "import_expression"
-> +    "import_expression._codec"
-> +  ];
-> +  propagatedBuildInputs = [ astunparse ];
-> +  doCheck = false;
-
-:+1:
+Merged into master as 50ca10e7a5577abc9333796b1ace93d8e161f1b6.

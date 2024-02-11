@@ -1,21 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cablespaghetti" <cablespaghetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Live555 updates
-Date: Sun, 11 Feb 2024 17:23:04 +0000
-Message-ID: <280963.c1937815130@nixpkgs.nixlore.dev>
-In-Reply-To: <280963@nixpkgs.nixlore.dev>
-References: <280963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sabnzbd: Add configurability of state directory owner and firewall
+Date: Sun, 11 Feb 2024 18:37:24 +0000
+Message-ID: <281000.c1937833573@nixpkgs.nixlore.dev>
+In-Reply-To: <281000@nixpkgs.nixlore.dev>
+References: <281000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/280963#issuecomment-1937815130
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281000#issuecomment-1937833573
+X-GitHub-Login: cablespaghetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-P.S.: I have made a backup containing the tarballs I have found from live555:
+It took a couple of hours and my laptop nearly melted but I can now genuinely say that I've run the tests and they still pass. :laughing: 
 
-https://github.com/museoa/live555-backups/tree/tarballs
-
-The "raw" source code is on trunk:
-
-https://github.com/museoa/live555-backups/tree/trunk
+I think this should be good to go now.

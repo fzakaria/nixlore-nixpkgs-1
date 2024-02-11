@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duckstation: unstable-2023-09-30 -> 0.1-6292
-Date: Sat, 10 Feb 2024 22:27:01 +0000
-Message-ID: <277565.rc1485333626@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 13:33:14 +0000
+Message-ID: <277565.rc1485595921@nixpkgs.nixlore.dev>
 In-Reply-To: <277565.rc1485264118@nixpkgs.nixlore.dev>
 References: <277565@nixpkgs.nixlore.dev> <277565.rc1485264118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1485333626
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277565#discussion_r1485595921
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > -stdenv.mkDerivation (finalAttrs: {
 > +llvmPackages_16.stdenv.mkDerivation (finalAttrs: {
 
-Is this somehow mandatory? "Duckstation does not accept bug reports when built with GCC" or something like that?
+It actually doesn't accept bug reports outside the official Flatpak or AppImage period.
+So no, it's not mandatory.
+Looking at the nixpkgs manual, I couldn't find anywhere whether it's preferred to follow upstream for these kinds of things.

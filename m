@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
-Date: Sun, 11 Feb 2024 21:33:22 +0000
-Message-ID: <285505.c1937877473@nixpkgs.nixlore.dev>
-In-Reply-To: <285505@nixpkgs.nixlore.dev>
-References: <285505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
+Date: Sun, 11 Feb 2024 22:12:21 +0000
+Message-ID: <285249.rc1485674821@nixpkgs.nixlore.dev>
+In-Reply-To: <285249.rc1483147532@nixpkgs.nixlore.dev>
+References: <285249@nixpkgs.nixlore.dev> <285249.rc1483147532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1937877473
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#discussion_r1485674821
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or it could be that the cmake file is not correct. I am not sure.
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -247,6 +248,9 @@ in buildPythonPackage rec {
+>    # Also avoids pytorch exporting the headers of pybind11
+>    USE_SYSTEM_PYBIND11 = true;
+>  
+> +  # NB technical debt: building without NNPACK as workaround for missing `six`
+> +  USE_NNPACK = 0;
+
+> @samuela are you also alright with merging this without NNPACK ?
+
+yup, fine with me

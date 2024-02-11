@@ -1,22 +1,17 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sun, 11 Feb 2024 04:49:16 +0000
-Message-ID: <274052.rc1485462641@nixpkgs.nixlore.dev>
-In-Reply-To: <274052.rc1485460989@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev> <274052.rc1485460989@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 13:56:21 +0000
+Message-ID: <274052.c1937761794@nixpkgs.nixlore.dev>
+In-Reply-To: <274052@nixpkgs.nixlore.dev>
+References: <274052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1485462641
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#issuecomment-1937761794
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,278 @@
-> +{ config, lib, pkgs, utils, ... }:
-> +
-> +with lib;
+I remember again why I like passing things via environment variables, where possible. It keeps the command line lean and offers a key/value style passing method, that we don't need to escape.
 
-to clarify, just removing `with lib;` here wont do, consider using `inherits` to get from `lib.*`.
-a lsp may be useful here as it will show you where you are trying to use something you don't have access to.
+Can you implement that upstream? Then we can stick with the proper (broken) escaping, which gets more useful, once you also expose `services.draupnir.extraArgs`, where users can append arbitrary things to the command line, as needed.

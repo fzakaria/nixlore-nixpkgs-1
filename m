@@ -1,39 +1,21 @@
-From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] wamr: 1.3.1 -> 1.3.2
-Date: Sun, 11 Feb 2024 16:55:47 +0000
-Message-ID: <288078.patch.a1f263c54f94@nixpkgs.nixlore.dev>
-In-Reply-To: <288078@nixpkgs.nixlore.dev>
-References: <288078@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nerdfonts
+Date: Sun, 11 Feb 2024 16:56:33 +0000
+Message-ID: <288074.c1937808020@nixpkgs.nixlore.dev>
+In-Reply-To: <288074@nixpkgs.nixlore.dev>
+References: <288074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/a1f263c54f94421436bb9832bc62b2b7e13fb880
-X-GitHub-Login: Wint3rmute
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288074#issuecomment-1937808020
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 603f4c661c9f251a5d473d2fadaf891e7aa2a654)
----
- pkgs/development/interpreters/wamr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please specify a Nixpkgs commit hash on which the issue is reproducible with the command:
 
-diff --git a/pkgs/development/interpreters/wamr/default.nix b/pkgs/development/interpreters/wamr/default.nix
-index 56f8274828ca..d1d0796f5e97 100644
---- a/pkgs/development/interpreters/wamr/default.nix
-+++ b/pkgs/development/interpreters/wamr/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wamr";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-micro-runtime";
-     rev = "WAMR-${finalAttrs.version}";
--    hash = "sha256-brQ0hYRN44kT/khlKagAmqgkE3ALkN5IqB3fj+YmtHE=";
-+    hash = "sha256-4iH1PC0fEPehlez8YWgqPBxWnePFcMBzbGfd2CQjvd4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```
+nix build -Lf. nerdfonts
+```
+
+The build didn't fail for me on b6d10991241f2163fee7e60883689fcadcbc7ffa .

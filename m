@@ -1,34 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] linux_latest-libre: 19482 -> 19489
-Date: Sun, 11 Feb 2024 16:54:23 +0000
-Message-ID: <288078.patch.7ccf196c61f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] gitea: prevent unauthorized access to containers from public repos if REQUIRE_SIGNIN_VIEW is set
+Date: Sun, 11 Feb 2024 16:54:24 +0000
+Message-ID: <288078.patch.b1a29ef525a2@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/7ccf196c61f35fb530860e100b1197df9ba8f072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/b1a29ef525a2e1ffd5555ebbf5b062001e2fc449
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a858cd498a1d9120facc39ce6a24a9aa1aa6de65)
+The issue got fixed in 1.21, but we still have 1.20 on 23.11.
+See https://github.com/go-gitea/gitea/issues/28875 / https://github.com/go-gitea/gitea/issues/28875
 ---
- pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitea/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
-index aba6462451a9..e4716dfa6d96 100644
---- a/pkgs/os-specific/linux/kernel/linux-libre.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
-@@ -1,8 +1,8 @@
- { stdenv, lib, fetchsvn, linux
- , scripts ? fetchsvn {
-     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
--    rev = "19482";
--    sha256 = "0y9w9jwlhxv88mjr67g64wgypjf3ikc6c5gr8wrvxiawi24kdhca";
-+    rev = "19489";
-+    sha256 = "1adnk4710iyq87bj48bfxzmzhv5hk0x3fmyz6ydk5af364fl87mk";
-   }
- , ...
- }:
+diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+index 868354056896..f3c05bdbeb73 100644
+--- a/pkgs/applications/version-management/gitea/default.nix
++++ b/pkgs/applications/version-management/gitea/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildGoModule
+ , fetchurl
++, fetchpatch
+ , makeWrapper
+ , git
+ , bash
+@@ -32,6 +33,11 @@ buildGoModule rec {
+ 
+   patches = [
+     ./static-root-path.patch
++    # https://github.com/go-gitea/gitea/pull/28877
++    (fetchpatch {
++      url = "https://patch-diff.githubusercontent.com/raw/go-gitea/gitea/pull/28877.patch";
++      hash = "sha256-cThW3EnHR695thajbnmfNziVB/iBP9OPeDgWbszYIeg=";
++    })
+   ];
+ 
+   postPatch = ''

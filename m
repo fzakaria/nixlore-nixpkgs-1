@@ -1,24 +1,15 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_liquidctl:_fix_test_for_pillow_=E2=89=A5_10.2.0?=
-Date: Sun, 11 Feb 2024 23:31:06 +0000
-Message-ID: <288085.rc1485688341@nixpkgs.nixlore.dev>
-In-Reply-To: <288085.rc1485646946@nixpkgs.nixlore.dev>
-References: <288085@nixpkgs.nixlore.dev> <288085.rc1485646946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] libgit2: drop all old versions
+Date: Sun, 11 Feb 2024 23:32:28 +0000
+Message-ID: <288149.c1937912236@nixpkgs.nixlore.dev>
+In-Reply-To: <288149@nixpkgs.nixlore.dev>
+References: <288149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288085#discussion_r1485688341
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149#issuecomment-1937912236
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
-> @@ -31,6 +32,13 @@ buildPythonPackage rec {
->      hash = "sha256-LU8rQmXrEIoOBTTFotGvMeHqksYGrtNo2YSl2l2e/UI=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/liquidctl/liquidctl/commit/c50afa4e610bd2e268e85c347e2644794c817a78.diff";
-
-thanks, also applied this to the stable branch PR
+A better commit message would be `cargo-update: unpin libgit2`.

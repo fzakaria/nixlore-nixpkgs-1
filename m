@@ -1,30 +1,22 @@
-From: "Maxine Aubrey" <max@ine.dev>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/fwupd: mark enableTestRemote as internal
-Date: Sun, 11 Feb 2024 20:21:00 +0000
-Message-ID: <288133.patch.d1e20d86253a@nixpkgs.nixlore.dev>
-In-Reply-To: <288133@nixpkgs.nixlore.dev>
-References: <288133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.correctionlib: fix build
+Date: Sun, 11 Feb 2024 20:25:33 +0000
+Message-ID: <288112.c1937860113@nixpkgs.nixlore.dev>
+In-Reply-To: <288112@nixpkgs.nixlore.dev>
+References: <288112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288133/commits/d1e20d86253a7ff58ccb0350b577d1f200ef5045
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288112#issuecomment-1937860113
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/hardware/fwupd.nix | 1 +
- 1 file changed, 1 insertion(+)
+Remove wheel from `nativeBuildInputs`
 
-diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
-index 7b6c336bd221..8fdf23cc1bb3 100644
---- a/nixos/modules/services/hardware/fwupd.nix
-+++ b/nixos/modules/services/hardware/fwupd.nix
-@@ -86,6 +86,7 @@ in {
-       };
- 
-       enableTestRemote = mkOption {
-+        internal = true;
-         type = types.bool;
-         default = false;
-         description = lib.mdDoc ''
+https://github.com/cms-nanoAOD/correctionlib/blob/v2.5.0/pyproject.toml#L2-L8
+
+Move `numpy` into `propagatedBuildInputs`
+Add `packaging` to `propagatedBuildInputs`
+
+https://github.com/cms-nanoAOD/correctionlib/blob/v2.5.0/setup.cfg#L27-L33

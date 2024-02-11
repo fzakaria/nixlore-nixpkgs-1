@@ -1,51 +1,17 @@
-From: "Dawid Dziurla" <dawidd0811@gmail.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] molecule: add version test
-Date: Sun, 11 Feb 2024 10:11:42 +0000
-Message-ID: <287990.patch.caefd1615b22@nixpkgs.nixlore.dev>
-In-Reply-To: <287990@nixpkgs.nixlore.dev>
-References: <287990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [23.11] ansible_2_15: 2.15.5 -> 2.15.9
+Date: Sun, 11 Feb 2024 10:13:32 +0000
+Message-ID: <287886.c1937515644@nixpkgs.nixlore.dev>
+In-Reply-To: <287886@nixpkgs.nixlore.dev>
+References: <287886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287990/commits/caefd1615b2232ea7c49fcc25fb42f6980f6cd82
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287886#issuecomment-1937515644
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/molecule/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+On `master` `ansible_2_15` is defined in `all-packages.nix`, cherry picking it would have required to deal with the conflict resolution to end up with a change that is entirely managed manually like I did here. Also `ansible_2_15` is the default `ansible` on 23.11, it is not the case on `master`, more things are likely to be impacted by the bump.
 
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 79d7b56984b5..6b46ae62258c 100644
---- a/pkgs/development/python-modules/molecule/default.nix
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -1,11 +1,13 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, testers
- , ansible-compat
- , ansible-core
- , click-help-colors
- , enrich
- , jsonschema
-+, molecule
- , withPlugins ? true, molecule-plugins
- , packaging
- , pluggy
-@@ -51,6 +53,14 @@ buildPythonPackage rec {
-   # tests can't be easily run without installing things from ansible-galaxy
-   doCheck = false;
- 
-+  passthru.tests.version = (testers.testVersion {
-+    package = molecule;
-+    command = "PY_COLORS=0 ${pname} --version";
-+  }).overrideAttrs (old: {
-+    # workaround the error: Permission denied: '/homeless-shelter'
-+    HOME = "$(mktemp -d)";
-+  });
-+
-   meta = with lib; {
-     description = "Molecule aids in the development and testing of Ansible roles";
-     homepage = "https://github.com/ansible-community/molecule";
+I can still add the cherry pick info if you feel it would be best.

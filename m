@@ -1,17 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow-lite: fix `gcc-13` build failure
-Date: Sun, 11 Feb 2024 11:52:12 +0000
-Message-ID: <287992.r1874353400@nixpkgs.nixlore.dev>
-In-Reply-To: <287992@nixpkgs.nixlore.dev>
-References: <287992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer/cd-dvd: use `EFI/BOOT` and `EFI/BOOT/BOOT$ARCH.EFI` for paths
+Date: Sun, 11 Feb 2024 11:52:54 +0000
+Message-ID: <287798.c1937636124@nixpkgs.nixlore.dev>
+In-Reply-To: <287798@nixpkgs.nixlore.dev>
+References: <287798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287992#pullrequestreview-1874353400
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287798#issuecomment-1937636124
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @RaitoBezarius It'll be a bit moot if we don't also fix `systemd-boot-builder.py` to use uppercase `EFI`, won't it? It currently has a bunch of paths written with lowercase `efi`.
 
-Reviewed-by: cpcloud <cpcloud@users.noreply.github.com>
+Well, that's about moving the needle first.

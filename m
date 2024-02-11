@@ -1,27 +1,15 @@
-From: "raspher" <raspher@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lubelogger: init at 1.2.1
-Date: Sun, 11 Feb 2024 01:49:41 +0000
-Message-ID: <283610.rc1485415410@nixpkgs.nixlore.dev>
-In-Reply-To: <283610.rc1469397773@nixpkgs.nixlore.dev>
-References: <283610@nixpkgs.nixlore.dev> <283610.rc1469397773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeInitrdNGTool: 0.1.0 -> 0.1.0
+Date: Sun, 11 Feb 2024 03:19:21 +0000
+Message-ID: <283770.merged.1707621561@nixpkgs.nixlore.dev>
+In-Reply-To: <283770@nixpkgs.nixlore.dev>
+References: <283770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283610#discussion_r1485415410
-X-GitHub-Login: raspher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283770
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lubelog/package.nix b/pkgs/by-name/lu/lubelog/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Vehicle Service Records and Maintainence Tracker";
-> +    longDescription = ''
-> +      Self-Hosted, Open-Source, Unconventionally-Named Vehicle Maintenance Records and Fuel Mileage Tracker
-> +    '';
-> +    homepage = "https://lubelogger.com";
-> +    changelog = "https://github.com/hargata/lubelog/releases/tag/v1.0.9";
-> +    license = licenses.mit;
-
-`unfreeRedistributable` seems best option for me
+Merged into master as f8781c3668a2d1003ece23de690b8a679ff5ec30.

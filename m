@@ -1,16 +1,27 @@
-From: "meirisoda" <meirisoda@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM: Can't login into plasma wayland sessions / sddm-helper exited with 1
-Date: Sun, 11 Feb 2024 07:57:43 +0000
-Message-ID: <287646.c1937463678@nixpkgs.nixlore.dev>
-In-Reply-To: <287646@nixpkgs.nixlore.dev>
-References: <287646@nixpkgs.nixlore.dev>
+Subject: Deprecating ueberzug in favor of ueberzugpp
+Date: Sun, 11 Feb 2024 08:04:27 +0000
+Message-ID: <287962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287646#issuecomment-1937463678
-X-GitHub-Login: meirisoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287962
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched `services.xserver.displayManager.sddm` over to `lightdm` and that also does not let me log in. 
-It skips the greeter altogether and stops at `reached target Graphical Interface`.
+`ueberzug` [has been archived since Jan 8, 2023](https://github.com/seebye/ueberzug/blob/master/README.md), but these packages still depend on it:
+
+- [ ] `pkgs/applications/audio/miniplayer`
+- [ ] `pkgs/applications/audio/ncspot`
+- [ ] `pkgs/applications/editors/vim/plugins/overrides.nix` - `magma-nvim-goose`
+- [ ] `pkgs/applications/file-managers/lf/ctpv.nix`
+- [ ] `pkgs/applications/video/adl` (nobody maintains, don't know how to get it working at all)
+- [ ] `pkgs/development/haskell-modules/hackage-packages.nix` - `haskellPackages.ueberzug` (marked as broken)
+
+Please check if switching to `ueberzugpp` is possible. If it doesn't work, consider submitting an issue upstream or removing related dependencies.
+
+@azahi @marsam @wesleyjrz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/287962

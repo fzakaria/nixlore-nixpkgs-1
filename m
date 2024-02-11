@@ -1,49 +1,165 @@
-From: "aikooo7" <aikooo7@users.noreply.github.com>
+From: "aikooo7" <prozinhopro1973@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sillytavern: init at 1.11.5
-Date: Sun, 11 Feb 2024 01:27:51 +0000
-Message-ID: <287908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sillytavern: init at 1.11.5
+Date: Sun, 11 Feb 2024 01:27:52 +0000
+Message-ID: <287908.patch.3f57efd27607@nixpkgs.nixlore.dev>
+In-Reply-To: <287908@nixpkgs.nixlore.dev>
+References: <287908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287908/commits/3f57efd276071399c125c26b56daa6838c3d65dc
 X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Closes #287868
-
 ---
+ pkgs/by-name/si/sillytavern/package.nix       | 123 ++++++++++++++++++
+ .../si/sillytavern/sillytavern.desktop        |   9 ++
+ 2 files changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/si/sillytavern/package.nix
+ create mode 100644 pkgs/by-name/si/sillytavern/sillytavern.desktop
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287908
-base-commit: 7f66c2e0a779397c06603eea55d7b85ee26fe50a
+diff --git a/pkgs/by-name/si/sillytavern/package.nix b/pkgs/by-name/si/sillytavern/package.nix
+new file mode 100644
+index 000000000000..5c57e080c999
+--- /dev/null
++++ b/pkgs/by-name/si/sillytavern/package.nix
+@@ -0,0 +1,123 @@
++{ lib
++, buildNpmPackage
++, fetchFromGitHub
++, makeWrapper
++, pkgs
++}:
++
++let
++wrapperScript = pkgs.writeShellScriptBin "sillytavern-wrapper" ''
++  _name="sillytavern"
++  _BUILDLIBPREFIX="$(dirname "$(readlink -f "$0")")/../lib/sillytavern"
++  _SHAREPREFIX="$(dirname "$(readlink -f "$0")")/../share/sillytavern"
++  _config_dir="$HOME/.config/$_name"
++  _yellow_color_code="\33[2K\r\033[1;33m%s\033[0m\n\33[2K\r\033[1;33m%s\033[0m\n"
++  export NODE_PATH="$_BUILDLIBPREFIX/node_modules"
++
++  fusecleanup()
++  {
++    if ${pkgs.mount}/bin/mount | ${pkgs.gnugrep}/bin/grep -q "$_config_dir/opt"; then
++      echo "Cleaning up fusemount"
++      fusermount -zu "$_config_dir/opt"
++    fi
++  }
++
++trap fusecleanup 1 2 3 6 15
++
++  mkdir -p "$_config_dir/opt" "$_config_dir/optdiff"
++  fusecleanup
++  echo "Fuse mounting of $_config_dir/optdiff and $_SHAREPREFIX to $_config_dir/opt"
++  ${pkgs.unionfs-fuse}/bin/unionfs -o cow -o umask=000 $_SHAREPREFIX=ro:$_config_dir/optdiff=rw $_config_dir/opt|| exit 1
++
++  printf $_yellow_color_code "If automatic unmounting fails, run this command:" "fusermount -zu $_config_dir/opt" >&2
++
++  if [ ! -d $_config_dir/optdiff/public/user/images/ ]; then
++    echo "Creating $_config_dir/optdiff/public/user/images/"
++    mkdir -p $_config_dir/optdiff/public/user/images/
++  fi
++
++  if [ ! -d $_config_dir/optdiff/default/ ]; then
++    echo "Creating $_config_dir/optdiff/default/"
++    mkdir -p $_config_dir/optdiff/default/
++  fi
++
++  cp -R $_SHAREPREFIX/publicc/* $_config_dir/optdiff/public
++  cp -R $_SHAREPREFIX/defaultt/* $_config_dir/optdiff/default
++
++  chmod +rw -R $_config_dir/optdiff
++
++  echo "Entering SillyTavern..."
++  cd "$_config_dir/opt"
++  echo "Starting SillyTavern..."
++
++  ${pkgs.nodejs}/bin/node ./server.js
++
++  fusecleanup
++'';
++
++in
++
++
++buildNpmPackage rec {
++  pname = "sillytavern";
++  version = "1.11.5";
++  src = fetchFromGitHub {
++    owner = "SillyTavern";
++    repo = "SillyTavern";
++    rev = "${version}";
++    hash = "sha256-ErTDqn/PhoempJvOIcPHTcT2jEpCJxnRbUW/4tos94M=";
++  };
++
++  npmDepsHash = "sha256-InOI5A6NuuMpadH5KIJUDPisvN2gjXxZonpo0Y/V8RA=";
++
++  desktopFile = ./sillytavern.desktop;
++
++  dontNpmBuild = true;
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  # Heavily inspired on https://mpr.makedeb.org/pkgbase/sillytavern/git/tree/PKGBUILD
++
++  installPhase = ''
++        runHook preInstall
++
++    # Cleanup
++        rm -Rf node_modules/onnxruntime-node/bin/napi-v3/{darwin,win32}
++
++    # Creating Directories
++        mkdir -p $out/{bin,share/{${pname},doc/${pname},applications,icons/hicolor/72x72/apps},lib/${pname}}
++
++    # doc
++        cp LICENSE $out/share/doc/${pname}/license
++        cp SECURITY.md $out/share/doc/${pname}/security
++        mv .github/readme* $out/share/doc/${pname}/
++
++    # Install
++        install -Dm755 ${wrapperScript}/bin/* $out/bin/sillytavern
++        mv node_modules $out/lib/${pname}
++
++    # Icon and desktop file
++        cp public/img/apple-icon-72x72.png $out/share/icons/hicolor/72x72/apps/${pname}.png
++        install -Dm644 ${desktopFile} $out/share/applications/${pname}.desktop
++        mv * $out/share/${pname}
++
++    # Name here and at configuration folder can't be equal otherwise it will conflict and make the config folder unwritable (for the files/folder with the same name)
++        mv $out/share/${pname}/public $out/share/${pname}/publicc
++        mv $out/share/${pname}/default $out/share/${pname}/defaultt
++
++        runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "LLM Frontend for Power Users.";
++    longDescription = ''
++      SillyTavern is a user interface you can install on your computer (and Android phones) that allows you to interact with
++      text generation AIs and chat/roleplay with characters you or the community create.
++    '';
++    downloadPage = "https://github.com/SillyTavern/SillyTavern/releases";
++    homepage = "https://docs.sillytavern.app/";
++    mainProgram = "sillytavern";
++    license = licenses.agpl3;
++    maintainers = [ maintainers.aikooo7 ];
++  };
++}
+diff --git a/pkgs/by-name/si/sillytavern/sillytavern.desktop b/pkgs/by-name/si/sillytavern/sillytavern.desktop
+new file mode 100644
+index 000000000000..cd5fc4a1fa87
+--- /dev/null
++++ b/pkgs/by-name/si/sillytavern/sillytavern.desktop
+@@ -0,0 +1,9 @@
++[Desktop Entry]
++Type=Application
++Icon=sillytavern
++Name=SillyTavern
++Exec=sillytavern
++Terminal=true
++Hidden=false
++Categories=Education
++Comment="LLM Frontend for Power Users"

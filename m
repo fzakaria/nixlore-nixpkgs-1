@@ -1,15 +1,15 @@
-From: "Astavie" <Astavie@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: unstable-2023-11-04 -> unstable-2024-02-10
-Date: Sun, 11 Feb 2024 12:31:49 +0000
-Message-ID: <288003.c1937688780@nixpkgs.nixlore.dev>
-In-Reply-To: <288003@nixpkgs.nixlore.dev>
-References: <288003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelfed: 0.11.8 -> 0.11.11
+Date: Sun, 11 Feb 2024 12:36:48 +0000
+Message-ID: <288009.merged.1707655008@nixpkgs.nixlore.dev>
+In-Reply-To: <288009@nixpkgs.nixlore.dev>
+References: <288009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288003#issuecomment-1937688780
-X-GitHub-Login: Astavie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288009
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A PR for this already exists: #287577 which has some review comments. I believe @znaniye is back after the weekend to finish up the PR
+Merged into master as 0feb91600e5a909a0fceecc57b293322fe834088.

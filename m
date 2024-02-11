@@ -1,15 +1,15 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "gngram" <gngram@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: expand on parameters passed to QEMU VMs
-Date: Sun, 11 Feb 2024 03:12:06 +0000
-Message-ID: <287445.merged.1707621126@nixpkgs.nixlore.dev>
-In-Reply-To: <287445@nixpkgs.nixlore.dev>
-References: <287445@nixpkgs.nixlore.dev>
+Subject: Re: [PAM Password quality] change password allowed using wrong credentials
+Date: Sun, 11 Feb 2024 05:12:39 +0000
+Message-ID: <287420.c1937429360@nixpkgs.nixlore.dev>
+In-Reply-To: <287420@nixpkgs.nixlore.dev>
+References: <287420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287445
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287420#issuecomment-1937429360
+X-GitHub-Login: gngram
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4ee957afa5a0123eb23f3d797bee85fec3d5890.
+Yes

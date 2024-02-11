@@ -1,54 +1,45 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-23.11] minio: 2023-09-20T22-49-55Z -> 2024-01-31T20-20-33Z
-Date: Sun, 11 Feb 2024 07:23:13 +0000
-Message-ID: <287955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minio: 2023-09-20T22-49-55Z -> 2024-01-31T20-20-33Z
+Date: Sun, 11 Feb 2024 07:23:14 +0000
+Message-ID: <287955.patch.8fbaf3059046@nixpkgs.nixlore.dev>
+In-Reply-To: <287955@nixpkgs.nixlore.dev>
+References: <287955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287955/commits/8fbaf3059046721d7e15bdb3d7b1b30da9c97aea
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of: #286211
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Description of changes
 Diff: https://github.com/minio/minio/compare/RELEASE.2023-09-20T22-49-55Z...RELEASE.2024-01-31T20-20-33Z
 Changelog: https://github.com/minio/minio/releases/tag/RELEASE.2024-01-31T20-20-33Z
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
+ pkgs/servers/minio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-/cc @LeSuisse
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287955
-base-commit: d8cd80616c8800feec0cab64331d7c3d5a1a6d98
+diff --git a/pkgs/servers/minio/default.nix b/pkgs/servers/minio/default.nix
+index bc61b99f0453..59d0270cef67 100644
+--- a/pkgs/servers/minio/default.nix
++++ b/pkgs/servers/minio/default.nix
+@@ -21,16 +21,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "minio";
+-  version = "2023-09-20T22-49-55Z";
++  version = "2024-01-31T20-20-33Z";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio";
+     rev = "RELEASE.${version}";
+-    sha256 = "sha256-JX+bxFAxTmOjpY6HAVVhdZftFx9HlniX+3zKY7Qui9w=";
++    hash = "sha256-cQqgLjUGjLGV9o1asMbZrmGZ2FPB0/08JaoYW6hgDPE=";
+   };
+ 
+-  vendorHash = "sha256-fcaMYm7Tw5zqtHhPzmUS/5E7AYI8P2fuxT2sDQwNttc=";
++  vendorHash = "sha256-v6Mn0f8xNsaV1ixnuVs9cPi5FghAGKjX5nWiBZLhBUU=";
+ 
+   doCheck = false;
+ 

@@ -1,17 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "maxteufel" <maxteufel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-23.11] libewf-legacy: init at 20140814
-Date: Sun, 11 Feb 2024 12:45:42 +0000
-Message-ID: <283201.c1937707956@nixpkgs.nixlore.dev>
-In-Reply-To: <283201@nixpkgs.nixlore.dev>
-References: <283201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] colord: 1.4.6 -> 1.4.7
+Date: Sun, 11 Feb 2024 16:39:44 +0000
+Message-ID: <283184.c1937804083@nixpkgs.nixlore.dev>
+In-Reply-To: <283184@nixpkgs.nixlore.dev>
+References: <283184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283201#issuecomment-1937707956
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283184#issuecomment-1937804083
+X-GitHub-Login: maxteufel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is missing the `callPackage`. This cannot work.
-
-@mweinelt https://github.com/NixOS/nixpkgs/pull/287912 has been merged. For backporting it, is it needed to open this backport PR here?
+Hi, I believe this update causes the `colord.service` unit to fail on startup, when for some reason, the `/var/lib/colord` directory does not exist (such as when installing a new system, or when using an ephemeral root file system).

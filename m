@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccache: 0.7.6 -> 0.7.7
-Date: Sun, 11 Feb 2024 13:31:03 +0000
-Message-ID: <287166.merged.1707658263@nixpkgs.nixlore.dev>
-In-Reply-To: <287166@nixpkgs.nixlore.dev>
-References: <287166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lxd: use networkd for DHCP/RA
+Date: Sun, 11 Feb 2024 14:41:00 +0000
+Message-ID: <287270.merged.1707662460@nixpkgs.nixlore.dev>
+In-Reply-To: <287270@nixpkgs.nixlore.dev>
+References: <287270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287166
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287270
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f998202c425d24f33bd9366bdf6d795f28ce7c20.
+Merged into master as 7e2cabc5ea5ae772d838dfd185b25f78b63565c7.

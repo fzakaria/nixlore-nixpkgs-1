@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "janik-git" <janik-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rshijack: 0.5.0 -> 0.5.1
-Date: Sun, 11 Feb 2024 15:05:33 +0000
-Message-ID: <288058.patch.0cf0755053f5@nixpkgs.nixlore.dev>
-In-Reply-To: <288058@nixpkgs.nixlore.dev>
-References: <288058@nixpkgs.nixlore.dev>
+Subject: ncu (nsight_compute) fails in finding nsight-compute directory
+Date: Sun, 11 Feb 2024 15:13:00 +0000
+Message-ID: <288059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288058/commits/0cf0755053f5542f966bde2fbeb3a207f91a018c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288059
+X-GitHub-Login: janik-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1dd0975bed064319d96096483d340fda4c154bf4)
----
- pkgs/tools/networking/rshijack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+Installing `cudaPackages_11_8.nsight_compute`  and subsequently calling `ncu` leads to 
+`ERROR : nsight-compute directory is not found under /nix/store/wyb1jvq175232ncw6v173bv1n62091ri-nsight_compute-2022.3.0.22/bin/../ or /opt/nvidia. Nsight Compute is not installed on your system.`
 
-diff --git a/pkgs/tools/networking/rshijack/default.nix b/pkgs/tools/networking/rshijack/default.nix
-index 150502572e64..41d716bf61c5 100644
---- a/pkgs/tools/networking/rshijack/default.nix
-+++ b/pkgs/tools/networking/rshijack/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rshijack";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ys1uiUQbge/eKAog2f0wL9xM+RxuxNlsc8ZceoDJk9s=";
-+    sha256 = "sha256-UyrHMw+3JE4zR+N7rdcTkLP3m4h6txkYa8uG9r7S9ZE=";
-   };
- 
--  cargoHash = "sha256-GkoRgl0jzej8HoD2wojLg71NQcGvQZTtdD4zuvsJa4Y=";
-+  cargoHash = "sha256-bGGbZ3JXeo6eytiDHrgHOQN3VgfaqtWssz5hY0RZoZ0=";
- 
-   meta = with lib; {
-     description = "TCP connection hijacker";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+`NIXPKGS_ALLOW_UNFREE=1 nix-shell -p cudaPackages_11_8.nsight_compute`
+
+### Expected behavior
+Expected behavior can be achieved by manually navigating to `/nix/store/wyb1jvq175232ncw6v173bv1n62091ri-nsight_compute-2022.3.0.22/nsight-compute/2022.3.0/ncu`
+
+
+### Additional context
+Using a different version (cudaPackages_11.nsight_compute) leads to the same behavior.
+While _12 fails building because auto-patchelf could not satisfy dependency,
+https://github.com/NixOS/nixpkgs/issues/276597#issue-2055303305
+
+### Notify maintainers
+@NixOS/cuda-maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ system: `"x86_64-linux"`
+ - host os: `Linux 6.1.71, NixOS, 23.11 (Tapir), 23.11.20240110.3dc440f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/288059

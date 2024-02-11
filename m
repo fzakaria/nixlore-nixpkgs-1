@@ -1,75 +1,144 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] python311Packages.resend: init at 0.7.2
-Date: Sun, 11 Feb 2024 10:05:27 +0000
-Message-ID: <287983.patch.165a3b532331@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] python311Packages.litellm: 1.23.0 -> 1.23.9
+Date: Sun, 11 Feb 2024 10:05:28 +0000
+Message-ID: <287983.patch.777188914f6d@nixpkgs.nixlore.dev>
 In-Reply-To: <287983@nixpkgs.nixlore.dev>
 References: <287983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/165a3b532331ed4f6b1b6d199f30164b8f3e8344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/777188914f6dee812dffefc33a44b38f0aef2a94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDK for Resend
+Diff: https://github.com/BerriAI/litellm/compare/refs/tags/v1.23.0...v1.23.9
 
-https://github.com/resend/resend-python
+Changelog: https://github.com/BerriAI/litellm/releases/tag/v1.23.9
 ---
- .../python-modules/resend/default.nix         | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/resend/default.nix
+ .../python-modules/litellm/default.nix        | 78 ++++++++++++++-----
+ 1 file changed, 59 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-new file mode 100644
-index 000000000000..0fc371a76d2d
---- /dev/null
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, setuptools
+diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
+index d34dece547a9..e15ddf71a009 100644
+--- a/pkgs/development/python-modules/litellm/default.nix
++++ b/pkgs/development/python-modules/litellm/default.nix
+@@ -1,31 +1,48 @@
+ { lib
++, aiohttp
++, apscheduler
++, azure-identity
++, azure-keyvault-secrets
++, backoff
+ , buildPythonPackage
++, click
++, fastapi
++, fastapi-sso
+ , fetchFromGitHub
+-, poetry-core
++, google-cloud-kms
++, gunicorn
+ , importlib-metadata
++, jinja2
+ , openai
++, orjson
++, poetry-core
++, prisma
++, pyjwt
+ , python-dotenv
++, python-multipart
 +, pythonOlder
-+, pytestCheckHook
++, pyyaml
 +, requests
-+}:
++, resend
++, rq
++, streamlit
+ , tiktoken
+ , tokenizers
+-, click
+-, jinja2
+-, certifi
+-, appdirs
+-, aiohttp
++, uvicorn
+ }:
+-let
+-  version = "1.23.0";
+-in
+-buildPythonPackage {
 +
 +buildPythonPackage rec {
-+  pname = "resend";
-+  version = "0.7.2";
-+  pyproject = true;
+   pname = "litellm";
+-  inherit version;
++  version = "1.23.9";
+   pyproject = true;
+ 
++  disabled = pythonOlder "3.8";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "resend";
-+    repo = "resend-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3wX2xNz/6Erv97TlQCuF0Sha0fbJJX1LK9dx8xYG4M0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-+  propagatedBuildInputs = [
+   src = fetchFromGitHub {
+     owner = "BerriAI";
+     repo = "litellm";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-Pl3Fet0TvGrNHNw4ssUMqa+UhzBYgqTydNfD96TeY7I=";
++    hash = "sha256-5VqYo9JhRwtPnk0z7w7jFKN8/E2JhZ50Zi4HgbFiyhE=";
+   };
+ 
+   postPatch = ''
+@@ -37,18 +54,41 @@ buildPythonPackage {
+   ];
+ 
+   propagatedBuildInputs = [
++    aiohttp
++    click
++    importlib-metadata
++    jinja2
+     openai
 +    requests
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "resend"
-+  ];
-+
-+  meta = with lib; {
-+    description = "SDK for Resend";
-+    homepage = "https://github.com/resend/resend-python";
-+    changelog = "https://github.com/resend/resend-python/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
+     python-dotenv
+     tiktoken
+-    importlib-metadata
+     tokenizers
+-    click
+-    jinja2
+-    certifi
+-    appdirs
+-    aiohttp
+   ];
+ 
++  passthru.optional-dependencies = {
++    proxy = [
++      apscheduler
++      backoff
++      fastapi
++      fastapi-sso
++      gunicorn
++      orjson
++      pyjwt
++      python-multipart
++      pyyaml
++      rq
++      uvicorn
++    ];
++    extra_proxy = [
++      azure-identity
++      azure-keyvault-secrets
++      google-cloud-kms
++      prisma
++      resend
++      streamlit
++    ];
 +  };
-+}
++
+   # the import check phase fails trying to do a network request to openai
+   # pythonImportsCheck = [ "litellm" ];
+ 
+@@ -58,8 +98,8 @@ buildPythonPackage {
+   meta = with lib; {
+     description = "Use any LLM as a drop in replacement for gpt-3.5-turbo. Use Azure, OpenAI, Cohere, Anthropic, Ollama, VLLM, Sagemaker, HuggingFace, Replicate (100+ LLMs)";
+     homepage = "https://github.com/BerriAI/litellm";
+-    license = licenses.mit;
+     changelog = "https://github.com/BerriAI/litellm/releases/tag/v${version}";
++    license = licenses.mit;
+     maintainers = with maintainers; [ happysalada ];
+   };
+ }

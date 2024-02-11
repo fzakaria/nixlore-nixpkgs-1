@@ -1,51 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] cargo-generate: unpin libgit2
-Date: Sun, 11 Feb 2024 22:39:53 +0000
-Message-ID: <288149.patch.dff2c4fe1812@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] cargo-workspaces: drop unused libgit2 dependency
+Date: Sun, 11 Feb 2024 22:39:54 +0000
+Message-ID: <288149.patch.3cacc38028c0@nixpkgs.nixlore.dev>
 In-Reply-To: <288149@nixpkgs.nixlore.dev>
 References: <288149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149/commits/dff2c4fe181295b51a099cc16f5f9a68ad66acd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149/commits/3cacc38028c0f03b761875653f4217a2319054e8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is using gix and libgit2{,-sys} is not in the lockfile
+https://github.com/pksunkara/cargo-workspaces/blob/v0.3.1/cargo-workspaces/Cargo.lock#L680
 ---
- pkgs/development/tools/rust/cargo-generate/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/tools/rust/cargo-workspaces/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
-index f29943a6eada..299bcd7ffad7 100644
---- a/pkgs/development/tools/rust/cargo-generate/default.nix
-+++ b/pkgs/development/tools/rust/cargo-generate/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/development/tools/rust/cargo-workspaces/default.nix b/pkgs/development/tools/rust/cargo-workspaces/default.nix
+index 5cb3c4de96b1..b087ef552ca9 100644
+--- a/pkgs/development/tools/rust/cargo-workspaces/default.nix
++++ b/pkgs/development/tools/rust/cargo-workspaces/default.nix
+@@ -2,7 +2,6 @@
  , rustPlatform
- , fetchFromGitHub
+ , fetchCrate
  , pkg-config
 -, libgit2_1_6
-+, libgit2
+ , libssh2
  , openssl
- , stdenv
- , darwin
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libgit2_1_6 openssl ] ++ lib.optionals stdenv.isDarwin [
-+  buildInputs = [ libgit2 openssl ] ++ lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+ , zlib
+@@ -26,7 +25,6 @@ rustPlatform.buildRustPackage rec {
    ];
  
-@@ -48,6 +48,10 @@ rustPlatform.buildRustPackage rec {
-     "--skip=git::utils::should_canonicalize"
-   ];
- 
-+  env = {
-+    LIBGIT2_NO_VENDOR = 1;
-+  };
-+
-   meta = with lib; {
-     description = "A tool to generate a new Rust project by leveraging a pre-existing git repository as a template";
-     homepage = "https://github.com/cargo-generate/cargo-generate";
+   buildInputs = [
+-    libgit2_1_6
+     libssh2
+     openssl
+     zlib

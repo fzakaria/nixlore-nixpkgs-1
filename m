@@ -1,168 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell.compiler: no dynamic way without enableShared/enableProfiledLibs
-Date: Sun, 11 Feb 2024 17:53:14 +0000
-Message-ID: <288103.patch.f4f56c7af274@nixpkgs.nixlore.dev>
-In-Reply-To: <288103@nixpkgs.nixlore.dev>
-References: <288103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbd: init at 1.50-unstable-2016-01-04
+Date: Sun, 11 Feb 2024 17:54:27 +0000
+Message-ID: <288104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288103/commits/f4f56c7af274170b68f93a9b0561f674a07b5add
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288104
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This disables building dynamic libraries for GHC 9.4.x and before, when enableShared and
-enableProfiledLibs are set to false. Currently this only disables dynamic linking of GHC
-itself, but still creates dynamic libraries.
+## Description of changes
 
-The hadrian-based GHC 9.6+ already disable building dynamic libraries via the no_dynamic_libs
-transformer in this case.
+## Things done
 
-The reason for this happening before was, that the default was assumed to be "v p dyn", of
-which "p" was taken away when profiled libs were disabled. But this would unconditionally
-enable the dyn way. Using the BUILD_PROF_LIBS flag in this case will let GHC's config.mk.in
-script make the proper decisions about which GhcLibWays to build.
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/compilers/ghc/8.10.7.nix | 2 +-
- pkgs/development/compilers/ghc/9.0.2.nix  | 2 +-
- pkgs/development/compilers/ghc/9.2.5.nix  | 2 +-
- pkgs/development/compilers/ghc/9.2.6.nix  | 2 +-
- pkgs/development/compilers/ghc/9.2.7.nix  | 2 +-
- pkgs/development/compilers/ghc/9.2.8.nix  | 2 +-
- pkgs/development/compilers/ghc/9.4.5.nix  | 2 +-
- pkgs/development/compilers/ghc/9.4.6.nix  | 2 +-
- pkgs/development/compilers/ghc/9.4.7.nix  | 2 +-
- pkgs/development/compilers/ghc/9.4.8.nix  | 2 +-
- 10 files changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.10.7.nix b/pkgs/development/compilers/ghc/8.10.7.nix
-index c49c274c67d4..4a770d993a67 100644
---- a/pkgs/development/compilers/ghc/8.10.7.nix
-+++ b/pkgs/development/compilers/ghc/8.10.7.nix
-@@ -103,7 +103,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' + lib.optionalString enableRelocatedStaticLibs ''
-     GhcLibHcOpts += -fPIC
-     GhcRtsHcOpts += -fPIC
-diff --git a/pkgs/development/compilers/ghc/9.0.2.nix b/pkgs/development/compilers/ghc/9.0.2.nix
-index bdfff2b795a4..175d1fe2450b 100644
---- a/pkgs/development/compilers/ghc/9.0.2.nix
-+++ b/pkgs/development/compilers/ghc/9.0.2.nix
-@@ -105,7 +105,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.2.5.nix b/pkgs/development/compilers/ghc/9.2.5.nix
-index 034a09511b2b..6c86e05ebbd4 100644
---- a/pkgs/development/compilers/ghc/9.2.5.nix
-+++ b/pkgs/development/compilers/ghc/9.2.5.nix
-@@ -105,7 +105,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.2.6.nix b/pkgs/development/compilers/ghc/9.2.6.nix
-index 83cd1e051c6a..6ff58f087f8a 100644
---- a/pkgs/development/compilers/ghc/9.2.6.nix
-+++ b/pkgs/development/compilers/ghc/9.2.6.nix
-@@ -105,7 +105,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.2.7.nix b/pkgs/development/compilers/ghc/9.2.7.nix
-index 4bf7252643de..f605bfda1981 100644
---- a/pkgs/development/compilers/ghc/9.2.7.nix
-+++ b/pkgs/development/compilers/ghc/9.2.7.nix
-@@ -105,7 +105,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.2.8.nix b/pkgs/development/compilers/ghc/9.2.8.nix
-index 0d469f733525..72cfdd242f42 100644
---- a/pkgs/development/compilers/ghc/9.2.8.nix
-+++ b/pkgs/development/compilers/ghc/9.2.8.nix
-@@ -105,7 +105,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.4.5.nix b/pkgs/development/compilers/ghc/9.4.5.nix
-index 9670d4a4fd57..298af6596e71 100644
---- a/pkgs/development/compilers/ghc/9.4.5.nix
-+++ b/pkgs/development/compilers/ghc/9.4.5.nix
-@@ -107,7 +107,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.4.6.nix b/pkgs/development/compilers/ghc/9.4.6.nix
-index f971f4e5a309..310787e477b2 100644
---- a/pkgs/development/compilers/ghc/9.4.6.nix
-+++ b/pkgs/development/compilers/ghc/9.4.6.nix
-@@ -107,7 +107,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.4.7.nix b/pkgs/development/compilers/ghc/9.4.7.nix
-index ac060dce91d0..e87f8fc3a907 100644
---- a/pkgs/development/compilers/ghc/9.4.7.nix
-+++ b/pkgs/development/compilers/ghc/9.4.7.nix
-@@ -107,7 +107,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
-diff --git a/pkgs/development/compilers/ghc/9.4.8.nix b/pkgs/development/compilers/ghc/9.4.8.nix
-index db79b72830d5..5ac2b60b1cd7 100644
---- a/pkgs/development/compilers/ghc/9.4.8.nix
-+++ b/pkgs/development/compilers/ghc/9.4.8.nix
-@@ -107,7 +107,7 @@ let
-     Stage1Only = ${if targetPlatform.system == hostPlatform.system then "NO" else "YES"}
-     CrossCompilePrefix = ${targetPrefix}
-   '' + lib.optionalString (!enableProfiledLibs) ''
--    GhcLibWays = "v dyn"
-+    BUILD_PROF_LIBS = NO
-   '' +
-   # -fexternal-dynamic-refs apparently (because it's not clear from the documentation)
-   # makes the GHC RTS able to load static libraries, which may be needed for TemplateHaskell.
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288104
+base-commit: 000d7f0ab78390bf0d9ab5d593b3d4fd6447b450

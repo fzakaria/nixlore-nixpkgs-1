@@ -1,22 +1,17 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: python3Packages.opencv-contrib-python
-Date: Sun, 11 Feb 2024 10:31:10 +0000
-Message-ID: <273668.c1937536175@nixpkgs.nixlore.dev>
-In-Reply-To: <273668@nixpkgs.nixlore.dev>
-References: <273668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/update-users-groups: fix uid/gid instability
+Date: Sun, 11 Feb 2024 19:57:05 +0000
+Message-ID: <273758.c1937852800@nixpkgs.nixlore.dev>
+In-Reply-To: <273758@nixpkgs.nixlore.dev>
+References: <273758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273668#issuecomment-1937536175
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273758#issuecomment-1937852800
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still: packaging fooocus might be a bit more challenging than that:
-- I had to use a 3 month old Nixpkgs version
-- Fooocus has some interesting approaches to packaging: the entry script sets up the environment and installs dependencies. No setup.py.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-In other words:
-A Nix package will require some patching / modifications on top of the upstream project.
-
-With the flake.nix I've wrote, at least you will be able to execute the project.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/3424

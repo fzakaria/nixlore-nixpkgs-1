@@ -1,49 +1,70 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Matthieu Coudron" <886074+teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildLuarocksPackage: remove rockspecDir
-Date: Sun, 11 Feb 2024 13:32:39 +0000
-Message-ID: <288036@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildLuarocksPackage: remove rockspecDir
+Date: Sun, 11 Feb 2024 13:32:40 +0000
+Message-ID: <288036.patch.fb82fa2efea8@nixpkgs.nixlore.dev>
+In-Reply-To: <288036@nixpkgs.nixlore.dev>
+References: <288036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288036/commits/fb82fa2efea8f77de1c2eed26d9e1d82b593f52f
 X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 it was used only once and complexifies the build uselessly
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../interpreters/lua-5/build-luarocks-package.nix            | 4 +---
+ pkgs/development/lua-modules/nfd/default.nix                 | 5 ++---
+ 2 files changed, 3 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288036
-base-commit: b6d10991241f2163fee7e60883689fcadcbc7ffa
+diff --git a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+index c388d0eef8c1..ea46fd107980 100644
+--- a/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
++++ b/pkgs/development/interpreters/lua-5/build-luarocks-package.nix
+@@ -57,8 +57,6 @@
+ 
+ # relative to srcRoot, path to the rockspec to use when using rocks
+ , rockspecFilename ? null
+-# relative to srcRoot, path to folder that contains the expected rockspec
+-, rockspecDir ?  "."
+ 
+ # must be set for packages that don't have a rock
+ , knownRockspec ? null
+@@ -87,7 +85,7 @@ let
+     LUAROCKS_CONFIG = self.configFile;
+   } // attrs.env or {};
+ 
+-  generatedRockspecFilename = "${rockspecDir}/${pname}-${rockspecVersion}.rockspec";
++  generatedRockspecFilename = "./${self.pname}-${self.rockspecVersion}.rockspec";
+ 
+   nativeBuildInputs = [
+     wrapLua
+diff --git a/pkgs/development/lua-modules/nfd/default.nix b/pkgs/development/lua-modules/nfd/default.nix
+index 148b074666e8..a02fd0a1df4d 100644
+--- a/pkgs/development/lua-modules/nfd/default.nix
++++ b/pkgs/development/lua-modules/nfd/default.nix
+@@ -20,7 +20,7 @@ buildLuarocksPackage {
+       inherit zenity;
+     })
+   ];
+-  rockspecDir = "lua";
++  knownRockspec = "lua/nfd-scm-1.rockspec";
+ 
+   extraVariables.LUA_LIBDIR = "${lua}/lib";
+   nativeBuildInputs = [ pkg-config ];
+@@ -31,13 +31,12 @@ buildLuarocksPackage {
+     find $out -name nfd_zenity.so -execdir mv {} nfd.so \;
+   '';
+ 
+-  disabled = with lua; (luaversion != "5.1");
+-
+   meta = {
+     description =
+       "A tiny, neat lua library that portably invokes native file open and save dialogs.";
+     homepage = "https://github.com/Alloyed/nativefiledialog/tree/master/lua";
+     license = lib.licenses.zlib;
+     maintainers = [ lib.maintainers.scoder12 ];
++    broken = lua.luaversion != "5.1";
+   };
+ }

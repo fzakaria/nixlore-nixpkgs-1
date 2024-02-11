@@ -1,32 +1,56 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: mitigate broken ASLR on >=2MB libraries
-Date: Sun, 11 Feb 2024 17:29:53 +0000
-Message-ID: <288073.rc1485633418@nixpkgs.nixlore.dev>
-In-Reply-To: <288073.rc1485626521@nixpkgs.nixlore.dev>
-References: <288073@nixpkgs.nixlore.dev> <288073.rc1485626521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustdesk-flutter: unstable-2024-02-03 -> 1.2.3-unstable-2024-02-11
+Date: Sun, 11 Feb 2024 17:35:23 +0000
+Message-ID: <288093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288073#discussion_r1485633418
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288093
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -590,6 +590,23 @@ let
->        CRYPTO_DRBG_HASH                 = yes;
->        CRYPTO_DRBG_CTR                  = yes;
->  
-> +      # Set ARCH_MMAP_RND_{COMPAT_,}BITS to the maximum to regain ASLR entropy
-> +      # https://zolutal.github.io/aslrnt/
-> +      # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble/commit/?h=master-next&id=760c2b1fa1f5e95be1117bc7b80afb8441d4b002
-> +      ARCH_MMAP_RND_BITS = with stdenv.hostPlatform; mkMerge [
+Also multiple fixups:
+- Fix strucuted attrs
+- Switch to Flutter 3.16
+- Add some comments on how to generate files
+- Make patches apply more neatly
+- Use proper cc
+- Make output hash independant of metadata
+- Softcode .so file ending
 
-> Can you set the mitigation conditionally based on the kernel version?
+## Description of changes
 
-Fixed.
+## Things done
 
-> Also... wasn't this fixed in recent kernels?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://github.com/torvalds/linux/commit/4ef9ad19e17676b9ef071309bc62020e2373705d
-Oops, is it this patch?
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288093
+base-commit: 29f575d7e680cae88c1863fb0a029accd0a1a01d

@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findex: 0.7.1 -> 0.8.1
-Date: Sun, 11 Feb 2024 17:01:44 +0000
-Message-ID: <287716.c1937809424@nixpkgs.nixlore.dev>
-In-Reply-To: <287716@nixpkgs.nixlore.dev>
-References: <287716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon-bin: 32.5.2 -> 33.0.0
+Date: Sun, 11 Feb 2024 17:02:18 +0000
+Message-ID: <288044.r1874402720@nixpkgs.nixlore.dev>
+In-Reply-To: <288044@nixpkgs.nixlore.dev>
+References: <288044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287716#issuecomment-1937809424
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288044#pullrequestreview-1874402720
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am on wayland with Xwayland, upon start, it asked for a keybinding, I didn't know what to use and gave up.
+Approved.
+
+Changes look OK.
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

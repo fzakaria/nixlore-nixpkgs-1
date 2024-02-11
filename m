@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyuavcan: remove deprecated package
-Date: Sun, 11 Feb 2024 18:06:00 +0000
-Message-ID: <287543.merged.1707674760@nixpkgs.nixlore.dev>
-In-Reply-To: <287543@nixpkgs.nixlore.dev>
-References: <287543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] atuin: 17.2.1 -> 18.0.0
+Date: Sun, 11 Feb 2024 18:31:02 +0000
+Message-ID: <287492.merged.1707676262@nixpkgs.nixlore.dev>
+In-Reply-To: <287492@nixpkgs.nixlore.dev>
+References: <287492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287543
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287492
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebddbb71b1516370a2c1e2362732ad0624c3daa5.
+Merged into master as 290f0788663763e854ab407800f6199225be8b04.

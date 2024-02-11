@@ -1,60 +1,54 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vkmark: unstable-2022-09-09 -> 2017.08-unstable-2023-04-12
-Date: Sun, 11 Feb 2024 11:57:00 +0000
-Message-ID: <288015.patch.29753a7cdff0@nixpkgs.nixlore.dev>
-In-Reply-To: <288015@nixpkgs.nixlore.dev>
-References: <288015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [23.11] clamav: 1.2.1 -> 1.2.2
+Date: Sun, 11 Feb 2024 12:00:15 +0000
+Message-ID: <288016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288015/commits/29753a7cdff01eacbba57ff855527f8b521c3a01
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288016
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the update build fails on `master` after `gcc-13` update as
-https://hydra.nixos.org/build/249036926:
+## Description of changes
 
-    In file included from ../src/benchmark.cpp:25:
-    ../src/scene.h:79:5: error: 'uint64_t' does not name a type
-       79 |     uint64_t start_time;
-          |     ^~~~~~~~
+CVE-2024-20290
+CVE-2024-20328
+
+https://blog.clamav.net/2023/11/clamav-130-122-105-released.html
+
+Unstable addressed by  #287157
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/tools/graphics/vkmark/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vkmark/default.nix b/pkgs/tools/graphics/vkmark/default.nix
-index d9c4f8a2024f..e6b72eb20702 100644
---- a/pkgs/tools/graphics/vkmark/default.nix
-+++ b/pkgs/tools/graphics/vkmark/default.nix
-@@ -13,17 +13,18 @@
- , assimp
- , libxcb
- , xcbutilwm
-+, unstableGitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "vkmark";
--  version = "unstable-2022-09-09";
-+  version = "2017.08-unstable-2023-04-12";
- 
-   src = fetchFromGitHub {
-     owner = "vkmark";
-     repo = "vkmark";
--    rev = "30d2cd37f0566589d90914501fc7c51a4e51f559";
--    sha256 = "sha256-/awEJbmSiNJT71bijI5mrJkKN4DhRNxXO/qYpQECFnA=";
-+    rev = "ab6e6f34077722d5ae33f6bd40b18ef9c0e99a15";
-+    sha256 = "sha256-X1Y2U1aJymKrv3crJLN7tvXHG2W+w0W5gB2g00y4yvc=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config ];
-@@ -39,6 +40,8 @@ stdenv.mkDerivation rec {
-     wayland-protocols
-   ];
- 
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     description = "An extensible Vulkan benchmarking suite";
-     homepage = "https://github.com/vkmark/vkmark";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288016
+base-commit: 809cca784b9f72a5ad4b991e0e7bcf8890f9c3a6

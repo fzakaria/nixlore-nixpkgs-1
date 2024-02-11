@@ -1,19 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paper-plane: init at 0.1.0-beta.5
-Date: Sun, 11 Feb 2024 13:11:21 +0000
-Message-ID: <284804.rc1485592294@nixpkgs.nixlore.dev>
-In-Reply-To: <284804.rc1481978774@nixpkgs.nixlore.dev>
-References: <284804@nixpkgs.nixlore.dev> <284804.rc1481978774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/github-runners: remove single runner module, rework default name, add `noDefaultLabels`
+Date: Sun, 11 Feb 2024 14:05:15 +0000
+Message-ID: <284814.c1937764067@nixpkgs.nixlore.dev>
+In-Reply-To: <284814@nixpkgs.nixlore.dev>
+References: <284814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284804#discussion_r1485592294
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284814#issuecomment-1937764067
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paper-plane/tdlib.nix b/pkgs/by-name/pa/paper-plane/tdlib.nix
-> @@ -0,0 +1,40 @@
-> +{ fetchFromGitHub, gperf, openssl, readline, zlib, cmake, lib, stdenv }:
+> I see. I'm not against having a new option which controls the default hardening options as long as those are enabled by default. That's probably another PR though 🙂
 
-I have changed to overrideAttrs, but if the build fails because the original package modifies the build script someday, I will not try to maintain this solution.
+it's really more of a nixos in general thing, not specific to this module. the changes to this module just make my workaround ineffective... but that's not your problem.
+
+thanks for taking such great care of this package and module - it is very helpful to me 👍

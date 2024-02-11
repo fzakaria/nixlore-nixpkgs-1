@@ -1,19 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.{torch,torch-bin}: 2.1.1 -> 2.2.0
-Date: Sun, 11 Feb 2024 21:29:38 +0000
-Message-ID: <285249.r1874437217@nixpkgs.nixlore.dev>
-In-Reply-To: <285249@nixpkgs.nixlore.dev>
-References: <285249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.celery: disable failing test
+Date: Sun, 11 Feb 2024 21:31:01 +0000
+Message-ID: <285554.c1937876813@nixpkgs.nixlore.dev>
+In-Reply-To: <285554@nixpkgs.nixlore.dev>
+References: <285554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285249#pullrequestreview-1874437217
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285554#issuecomment-1937876813
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Merging tomorrow noon (UTC) unless there are objections
-
-Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
+I am a bit confused at this point

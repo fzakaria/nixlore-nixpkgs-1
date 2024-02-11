@@ -1,49 +1,65 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "Patka" <patka@patka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python311Packages.pytest-mypy: fix build
-Date: Sun, 11 Feb 2024 00:00:20 +0000
-Message-ID: <287900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python311Packages.pytest-mypy: fix build
+Date: Sun, 11 Feb 2024 00:00:21 +0000
+Message-ID: <287900.patch.58906a9d0906@nixpkgs.nixlore.dev>
+In-Reply-To: <287900@nixpkgs.nixlore.dev>
+References: <287900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287900/commits/58906a9d0906d63f7606f1d49a58723c2f5bf4e3
 X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The build was broken: https://hydra.nixos.org/build/249322047/nixlog/1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytest-mypy/default.nix    | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287900
-base-commit: c2576b5a255dc400c6ffff1d05e2e8d71c9d28f6
+diff --git a/pkgs/development/python-modules/pytest-mypy/default.nix b/pkgs/development/python-modules/pytest-mypy/default.nix
+index 4e368fb1f169..bfe9fb613e24 100644
+--- a/pkgs/development/python-modules/pytest-mypy/default.nix
++++ b/pkgs/development/python-modules/pytest-mypy/default.nix
+@@ -1,27 +1,38 @@
+ { lib
++, attrs
+ , buildPythonPackage
+ , fetchPypi
+ , filelock
+ , pytest
+ , mypy
++, setuptools
+ , setuptools-scm
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-mypy";
+   version = "0.10.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-+EWPZCMj8Toso+LmFQn3dnlmtSe02K3M1QMsPntP09s=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  buildInputs = [ pytest ];
++  buildInputs = [
++    pytest
++  ];
+ 
+-  propagatedBuildInputs = [ mypy filelock ];
++  propagatedBuildInputs = [
++    attrs
++    mypy
++    filelock
++  ];
+ 
+   # does not contain tests
+   doCheck = false;

@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-02-12
-Date: Sun, 11 Feb 2024 23:30:33 +0000
-Message-ID: <288165.c1937911591@nixpkgs.nixlore.dev>
-In-Reply-To: <288165@nixpkgs.nixlore.dev>
-References: <288165@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_liquidctl:_fix_test_for_pillow_=E2=89=A5_10.2.0?=
+Date: Sun, 11 Feb 2024 23:31:06 +0000
+Message-ID: <288085.rc1485688341@nixpkgs.nixlore.dev>
+In-Reply-To: <288085.rc1485646946@nixpkgs.nixlore.dev>
+References: <288085@nixpkgs.nixlore.dev> <288085.rc1485646946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288165#issuecomment-1937911591
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288085#discussion_r1485688341
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test kernel-generic.linux_testing
+> diff --git a/pkgs/development/python-modules/liquidctl/default.nix b/pkgs/development/python-modules/liquidctl/default.nix
+> @@ -31,6 +32,13 @@ buildPythonPackage rec {
+>      hash = "sha256-LU8rQmXrEIoOBTTFotGvMeHqksYGrtNo2YSl2l2e/UI=";
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/liquidctl/liquidctl/commit/c50afa4e610bd2e268e85c347e2644794c817a78.diff";
+
+thanks, also applied this to the stable branch PR

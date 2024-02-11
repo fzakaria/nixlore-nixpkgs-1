@@ -1,17 +1,15 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Create qbittorrent-nox service
-Date: Sun, 11 Feb 2024 03:18:46 +0000
-Message-ID: <279716.c1937407250@nixpkgs.nixlore.dev>
-In-Reply-To: <279716@nixpkgs.nixlore.dev>
-References: <279716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] degate: init at 2.0.0
+Date: Sun, 11 Feb 2024 22:39:17 +0000
+Message-ID: <279656.merged.1707691157@nixpkgs.nixlore.dev>
+In-Reply-To: <279656@nixpkgs.nixlore.dev>
+References: <279656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279716#issuecomment-1937407250
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/279656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created https://github.com/NixOS/nixpkgs/pull/287923 with the current issues listed, I have only somewhat addressed the read write directorys and open ports issues as defaults should be filled in properly.
-
-please ensure that PR has the same goal and functionality as you do here before closing anything, thank you.
+Merged into master as 4b96fcd46b05926d16c5c635e36ec85da4cbecb9.

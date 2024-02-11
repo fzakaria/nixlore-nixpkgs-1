@@ -1,25 +1,20 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: mitigate broken ASLR on >=2MB libraries
-Date: Sun, 11 Feb 2024 19:10:15 +0000
-Message-ID: <288073.rc1485647881@nixpkgs.nixlore.dev>
-In-Reply-To: <288073.rc1485626521@nixpkgs.nixlore.dev>
-References: <288073@nixpkgs.nixlore.dev> <288073.rc1485626521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.fastembed: fix build
+Date: Sun, 11 Feb 2024 19:10:23 +0000
+Message-ID: <288119.c1937841547@nixpkgs.nixlore.dev>
+In-Reply-To: <288119@nixpkgs.nixlore.dev>
+References: <288119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288073#discussion_r1485647881
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288119#issuecomment-1937841547
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-> @@ -590,6 +590,23 @@ let
->        CRYPTO_DRBG_HASH                 = yes;
->        CRYPTO_DRBG_CTR                  = yes;
->  
-> +      # Set ARCH_MMAP_RND_{COMPAT_,}BITS to the maximum to regain ASLR entropy
-> +      # https://zolutal.github.io/aslrnt/
-> +      # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble/commit/?h=master-next&id=760c2b1fa1f5e95be1117bc7b80afb8441d4b002
-> +      ARCH_MMAP_RND_BITS = with stdenv.hostPlatform; mkMerge [
+Result of `nixpkgs-review pr 288119` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-removed mitigation for 32-bit libraries
+  2 packages built:
+
+- python311Packages.fastembed
+- python311Packages.fastembed.dist

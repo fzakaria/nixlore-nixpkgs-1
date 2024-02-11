@@ -1,42 +1,15 @@
-From: "Christoph Heiss" <christoph@c8h4.io>
+From: "Wint3rmute" <Wint3rmute@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] floorp: 11.8.2 -> 11.9.0
-Date: Sun, 11 Feb 2024 16:55:25 +0000
-Message-ID: <288078.patch.837b0580fb82@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] Merge pull request #286067 from NixOS/backport-283274-to-release-23.11
+Date: Sun, 11 Feb 2024 16:55:26 +0000
+Message-ID: <288078.patch.e0cc80b1a928@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/837b0580fb829deb8c9ee0e4c29d42a012dab7ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/e0cc80b1a92850472cbd5a10bbc000cea2ea63d2
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christoph Heiss <christoph@c8h4.io>
-(cherry picked from commit 5689023b0102631285d7410fa5eaf589c0f2964e)
----
- pkgs/applications/networking/browsers/floorp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
-index d824a385ad5f..099e9fcde4b6 100644
---- a/pkgs/applications/networking/browsers/floorp/default.nix
-+++ b/pkgs/applications/networking/browsers/floorp/default.nix
-@@ -7,7 +7,7 @@
- 
- ((buildMozillaMach rec {
-   pname = "floorp";
--  packageVersion = "11.8.2";
-+  packageVersion = "11.9.0";
-   applicationName = "Floorp";
-   binaryName = "floorp";
- 
-@@ -19,7 +19,7 @@
-     repo = "Floorp";
-     fetchSubmodules = true;
-     rev = "v${packageVersion}";
--    hash = "sha256-bEHl+0MzvQNMCxOjBuFx92gwNr0spVA+on0znBUIhz0=";
-+    hash = "sha256-Mk/5bkaSLQYFFGhCSjVho8CUilZSYDGarnIt4Wg9/6g=";
-   };
- 
-   extraConfigureFlags = [
+[nixlore: commit e0cc80b1a92850472cbd5a10bbc000cea2ea63d2 is a merge and has no patch of its own.]

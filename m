@@ -1,15 +1,17 @@
-From: "Steinhagen" <Steinhagen@users.noreply.github.com>
+From: "aikooo7" <aikooo7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] protonvpn-gui: 4.1.0-unstable-2023-10-25 -> 4.1.10
-Date: Sun, 11 Feb 2024 10:27:07 +0000
-Message-ID: <287086.c1937531366@nixpkgs.nixlore.dev>
-In-Reply-To: <287086@nixpkgs.nixlore.dev>
-References: <287086@nixpkgs.nixlore.dev>
+Subject: Re: Package request: linux-tkg
+Date: Sun, 11 Feb 2024 10:45:53 +0000
+Message-ID: <287189.c1937553873@nixpkgs.nixlore.dev>
+In-Reply-To: <287189@nixpkgs.nixlore.dev>
+References: <287189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287086#issuecomment-1937531366
-X-GitHub-Login: Steinhagen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287189#issuecomment-1937553873
+X-GitHub-Login: aikooo7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gave this a try and everything worked as expected.
+> Also it doesn't have a license in the repo itself which is odd, so that might need to be resolved. I would assume it would have to be the same as the kernel? I'm not a legal expert. That is the reason I put "gpl v2?" Instead of just "gpl v2" 
+
+I'm not even sure if we can use a project without a license

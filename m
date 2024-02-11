@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Astavie" <Astavie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.21.2 -> 2.22.0
-Date: Sun, 11 Feb 2024 12:29:30 +0000
-Message-ID: <288022.patch.30dae7ef218d@nixpkgs.nixlore.dev>
-In-Reply-To: <288022@nixpkgs.nixlore.dev>
-References: <288022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ols: unstable-2023-11-04 -> unstable-2024-02-10
+Date: Sun, 11 Feb 2024 12:31:49 +0000
+Message-ID: <288003.c1937688780@nixpkgs.nixlore.dev>
+In-Reply-To: <288003@nixpkgs.nixlore.dev>
+References: <288003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288022/commits/30dae7ef218d6166829c145d42ec1a80423906db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288003#issuecomment-1937688780
+X-GitHub-Login: Astavie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/phrase-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/phrase-cli/default.nix b/pkgs/tools/misc/phrase-cli/default.nix
-index 80e29992c4b2..9a7c6fc4633e 100644
---- a/pkgs/tools/misc/phrase-cli/default.nix
-+++ b/pkgs/tools/misc/phrase-cli/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.21.2";
-+  version = "2.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-I+ETZhYOd8AMiFf7aLME9FiNHFNfvjGAjSuOjxdkJc8=";
-+    sha256 = "sha256-k0Di69toio7uZiTCI34H0N+PnYXfxygQW9sZ9GpG3rU=";
-   };
- 
--  vendorHash = "sha256-aabTjk6MJy6wnpGVTL3J7qMxvU1SfAd+lPOH5HUPkg4=";
-+  vendorHash = "sha256-/V1jAF3Uf0AT8JF7hERK3Kc4fX15lDnoEsjeHS0QjpE=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+A PR for this already exists: #287577 which has some review comments. I believe @znaniye is back after the weekend to finish up the PR

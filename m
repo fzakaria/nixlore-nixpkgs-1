@@ -1,111 +1,97 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: freecad, medfile errors
-Date: Sun, 11 Feb 2024 03:13:21 +0000
-Message-ID: <287922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qbittorrent: init
+Date: Sun, 11 Feb 2024 03:14:38 +0000
+Message-ID: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287922
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+create a module to use qbittorrent as a service.
 
-Steps to reproduce the behavior:
-1. build *freecad*
+## user notes
+### in ui settings changes
+stateful service config management is possible, simply dont set `serverConfig`
+setting `serverConfig` will still allow settings to be changed while the service runs but rebuilds, reboots etc will lose those changes that arent defined in `serverConfig`
 
-### Build log
+### password formatting
+the password format that qbittorrent expects can be generated using [this tool](https://codeberg.org/feathecutie/qbittorrent_password) ( thanks Fea )
+it can also be gotten from running the service independently and grabbing the formatted string out of the generated file after the setup phase
+
+### alternative UI's
+custom webuis managed with nix are possible, examples with VueTorrent.
+
+fetchzip to get VueTorrent from the source.
+```nix
+serverConfig.Preferences.WebUI = {
+  AlternativeUIEnabled = true;
+  RootFolder = "${pkgs.fetchzip {
+    url = "https://github.com/VueTorrent/VueTorrent/releases/download/v2.7.2/vuetorrent.zip";
+    hash = "sha256-bJyI7RvVCf0M5vs8Qi+uAHv74CWxSDZ0Bb6zWJ4x4CM=";
+  }}";
+};
 ```
-error: builder for '/nix/store/r0my79is3mizsx85yyxqfyj6g73i4a5h-med-4.1.1.tar.gz.drv' failed with exit code 1;
-       last 7 log lines:
-       >
-       > trying http://files.salome-platform.org/Salome/other/med-4.1.1.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0   315    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download med-4.1.1.tar.gz from any mirror
-       For full logs, run 'nix log /nix/store/r0my79is3mizsx85yyxqfyj6g73i4a5h-med-4.1.1.tar.gz.drv'.
-error: 1 dependencies of derivation '/nix/store/fx0326vjig8imd1lgm1d9zv8swvzxgl1-medfile-4.1.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/n1w8xgw97840hvvx9na83qbfdrjbzdkc-freecad-0.21.2.drv' failed to build
-mdsymbol-0.5-tex> building '/nix/store/93p3p232ygvz67yx9r8sy4zj3jxb8hwa-mdsymbol-0.5-tex.drv'
-mecaso-1.0-tex> building '/nix/store/r0k7ccgbiqi71a9ywf7nwmwj14khb7c0-mecaso-1.0-tex.drv'
-media9.r64047.tar.xz> building '/nix/store/9hlvjg42ndzq5l7qbcpg7a98v04lhvn5-media9.r64047.tar.xz.drv'
-medstarbeamer.r38828.tar.xz> building '/nix/store/8z303a909wk094aicn26636spvywbjvc-medstarbeamer.r38828.tar.xz.drv'
-meetingmins.r31878.tar.xz> building '/nix/store/kkhd6m3j0z4qa6fp84ivis97rdk6awf2-meetingmins.r31878.tar.xz.drv'
-error: 1 dependencies of derivation '/nix/store/kdsks0z7gwxv378byb4bbwq348ahrnyz-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/b1a1rq5m1jxpfmjq560rsfb03k6xxxyx-home-manager-generation.drv' failed to build
-membranecomputing.r64627.tar.xz> building '/nix/store/3h48jmiw9hjivpg3n092kjdy8drp28z4-membranecomputing.r64627.tar.xz.drv'
-memexsupp.r15878.tar.xz> building '/nix/store/w2lxkz14ih09lbrq7njdnqn4gg6rs86q-memexsupp.r15878.tar.xz.drv'
-error: 1 dependencies of derivation '/nix/store/3ydmkd6hplqz71nr4llw1gsq0pxajay5-unit-home-manager-novaviper.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ig0ax23bkx0xl96w0rmjih9gwxdpkfbn-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hffnswz3mwlfy8p1wqw05ys63yq0qhfz-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/y8mx7ffqlavj2apxzwdh15psa7ahydr9-nixos-system-yoganova-24.05.20240207.f8e2ebd.drv' failed to build
-┏━ 1 Errors:
- ⋮
-┃       │           │  │           ├─ ⏸ media9-1.25-tex
-┃       │           │  │           │  ┌─ ⏵ media4svg.r64686.tar.xz ⏱ 22s
-┃       │           │  │           ├─ ⏸ media4svg-0.13-tex
-┃       │           │  │        ┌─ ⏸ texlive-2023-env-texmfdist
-┃       │           │  │     ┌─ ⏸ texlive-2023-env
-┃       │           │  │  ┌─ ⏸ asymptote-2.86
-┃       │           │  ├─ ⏸ asymptote-2.86
-┃       │           ├─ ⏸ texlive-combined-full-2023.20240114
-┃       │           │              ┌─ ⏵ libksba-1.6.5 (buildPhase) ⏱ 2m2s
-┃       │           │           ┌─ ⏸ gnupg-2.4.3
-┃       │           │           │  ┌─ ⏵ binutils-2.40 (buildPhase) ⏱ 4m47s
-┃       │           │           ├─ ⏸ bpftools-6.6
-┃       │           │           ├─ ⏵ libgcrypt-1.10.3 (buildPhase) ⏱ 2m2s
-┃       │           │        ┌─ ⏸ systemd-255.2
-┃       │           │     ┌─ ⏸ pulseaudio-16.1
-┃       │           │  ┌─ ⏸ qtwebengine-5.15.16
-┃       │           │  │  ┌─ ⚠ med-4.1.1.tar.gz failed with exit code 1 after ⏱ 4s
-┃       │           │  ├─ ⏸ medfile-4.1.1
-┃       │           │  ├─ ⏵ gfortran-13.2.0 (buildPhase) ⏱ 21m40s
-┃       │           ├─ ⏸ freecad-0.21.2
-┃       │        ┌─ ⏸ home-manager-path
-┃       │     ┌─ ⏸ activation-script
-┃       │  ┌─ ⏸ home-manager-generation
-┃       ├─ ⏸ unit-home-manager-novaviper.service
-┃    ┌─ ⏸ system-units
-┃ ┌─ ⏸ etc
-┃ ⏸ nixos-system-yoganova-24.05.20240207.f8e2ebd
-┣━━━ Builds                  │ Downloads
-┗━ ∑ ⏵ 15 │ ✔ 1201 │ ⏸ 11372 │ ↓ 0 │ ↓ 0 │ ⏸ 90 │ ⚠ Exited after 1 build failures at 21:03:11 after 22m39s
-Error:
-   0: Command exited with status Exited(1)
-
-Location:
-   /build/rustc-1.75.0-src/library/core/src/convert/mod.rs:757
+from nixpkgs.
 ```
-### Additional context
-
-It seems in particular that its dependecy medfile is what's causing it to fail
-
-### Notify maintainers
-@viric
-@gebner
-@AndersonTorres
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.7.1, NixOS, 24.05 (Uakari), 24.05.20240121.612f972`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.1`
- - nixpkgs: `/nix/store/rqdf3gfjq8zh488msnv62h03kkzr308q-source`
+serverConfig.Preferences.WebUI.RootFolder = "${pkgs.vuetorrent}/share/vuetorrent";
 ```
----
+### use before merge example
+assumes you have this (https://github.com/fsnkty/nixpkgs/tree/init-nixos-qbittorrent) branch as an input named `qbit`
+```nix
+{
+  inputs,
+  pkgs,
+  ...
+}:
+{
+  imports = [ "${inputs.qbit}/nixos/modules/services/torrent/qbittorrent.nix" ];
+  services.qbittorrent = {
+    enable = true;
+    package = inputs.qbit.legacyPackages.${pkgs.system}.qbittorrent-nox;
+    serverConfig.LegalNotice.Accepted = true;
+  };
+}
+```
 
-Add a :+1: [reaction] to [issues you find important].
+## nice to haves / future PR ideas
+- [x] some way to generate the bizare password format used independently. (Thank you [feathecutie](https://github.com/feathecutie)!)
+  - [ ] format conversion within the module (/on activation/ whatever else)
+- [ ] `gendeepINI`
+  - [ ] a more fitting type to use for this option.
+  - [ ] output merging with stateful service config
+  - [ ] handles `migrationVersion` in service config before hand
+
+## Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/287922
+GitHub: https://github.com/NixOS/nixpkgs/pull/287923
+base-commit: cac6860d6862bb4e3ddcd6a827508905dc8d1bfa

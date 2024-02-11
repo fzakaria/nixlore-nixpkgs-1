@@ -1,47 +1,75 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "D3vil0p3r" <vozaanthony@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ext3grep: init at 0.10.2
-Date: Sun, 11 Feb 2024 20:31:18 +0000
-Message-ID: <288134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ext3grep: init at 0.10.2
+Date: Sun, 11 Feb 2024 20:31:19 +0000
+Message-ID: <288134.patch.597c5d2f710b@nixpkgs.nixlore.dev>
+In-Reply-To: <288134@nixpkgs.nixlore.dev>
+References: <288134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288134/commits/597c5d2f710be97b3d04a36036a703a2c18d1dbb
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ex/ext3grep/package.nix | 50 ++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ex/ext3grep/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288134
-base-commit: b05b56d24858cfbc2064bda18d00a242bed5ddfb
+diff --git a/pkgs/by-name/ex/ext3grep/package.nix b/pkgs/by-name/ex/ext3grep/package.nix
+new file mode 100644
+index 000000000000..9e5ab4daf37f
+--- /dev/null
++++ b/pkgs/by-name/ex/ext3grep/package.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchpatch
++, e2fsprogs
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "ext3grep";
++  version = "0.10.2";
++
++  src = fetchurl {
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/ext3grep/ext3grep-${finalAttrs.version}.tar.gz";
++    hash = "sha256-WG8+k50v/XgvbwBrgaPfLcR3xtoD8h7biGDFxPcZjz4=";
++  };
++
++  nativeBuildInputs = [ e2fsprogs ];
++
++  patches = [
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/6150141b945dd12240629c07ada0a033b275baeb/debian/patches/001_fix-ftbfs-e2fsprogs_1.42-WIP-702.diff";
++      hash = "sha256-27M+o3vw4eGCFpdqVLXX6b73a8v29yuKphMo8K0xJ3U=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/7c4bfb4c19eabaa11e6bf435289bfcd6e6847a9c/debian/patches/002_remove_i_dir_acl.diff";
++      hash = "sha256-2bdlJ+zlsd7zX3ztV7NOTwSmEZf0N1BM8qJ/5avKX+M=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/58d63611bb8dfe5c4eacd568e79914f4f0cb2a0f/debian/patches/005_fix-FTBFS-dh-11.patch";
++      hash = "sha256-GfiSMRxbGz1gDMfAjo+FRmNIRK1zq96TVkLBO03pzbI=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/8bb5322ced9b099d2af73e77d4a84b6e5b1a9f7f/debian/patches/010_fix-spellings.patch";
++      hash = "sha256-YHUInewf634HaRFUW9djtRZqg7Wdqh/rjp0pbJuOT2M=";
++    })
++    (fetchpatch {
++      url = "https://salsa.debian.org/pkg-security-team/ext3grep/-/raw/662e314abca7d466add8015fc3d2cd49653cffcf/debian/patches/015_fix-clang-build.patch";
++      hash = "sha256-GctPFpBxdZYi5l2dtFTrFx4cTmDXV8BARvpwK+oxMdc=";
++    })
++  ];
++
++  meta = with lib; {
++    description = "A tool to investigate an ext3 file system for deleted content and possibly recover it";
++    mainProgram = "ext3grep";
++    homepage = "https://code.google.com/archive/p/ext3grep/";
++    maintainers = with maintainers; [ d3vil0p3r ];
++    platforms = platforms.linux;
++    license = licenses.gpl2Plus;
++  };
++})

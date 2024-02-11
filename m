@@ -1,59 +1,86 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] python311Packages.openai: 1.11.0 -> 1.12.0
-Date: Sun, 11 Feb 2024 10:05:22 +0000
-Message-ID: <287983.patch.2bcfbc136d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] python311Packages.click-default-group: 1.2.2 -> 1.2.4
+Date: Sun, 11 Feb 2024 10:05:23 +0000
+Message-ID: <287983.patch.60ecefd7daf8@nixpkgs.nixlore.dev>
 In-Reply-To: <287983@nixpkgs.nixlore.dev>
 References: <287983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/2bcfbc136d3640b65d3feb7b84660d003a8dfdb6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287983/commits/60ecefd7daf84d38231a600bcc48f4878817806c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openai/openai-python/compare/refs/tags/v1.11.0...v1.12.0
-
-Changelog: https://github.com/openai/openai-python/releases/tag/v1.12.0
+Diff: https://github.com/click-contrib/click-default-group/compare/refs/tags/v1.2.2...v1.2.4
 ---
- pkgs/development/python-modules/openai/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../click-default-group/default.nix           | 38 ++++++++++---------
+ 1 file changed, 21 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index fcd9620cdf4a..5b8140e1d0a3 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/click-default-group/default.nix b/pkgs/development/python-modules/click-default-group/default.nix
+index 043627b0501e..49422099ad78 100644
+--- a/pkgs/development/python-modules/click-default-group/default.nix
++++ b/pkgs/development/python-modules/click-default-group/default.nix
+@@ -1,41 +1,45 @@
+ { lib
+ , buildPythonPackage
+-, fetchFromGitHub
+-, fetchpatch
+ , click
++, fetchFromGitHub
+ , pytestCheckHook
++, pythonOlder
++, flit-core
+ }:
  
  buildPythonPackage rec {
-   pname = "openai";
--  version = "1.11.1";
-+  version = "1.12.0";
-   pyproject = true;
+   pname = "click-default-group";
+-  version = "1.2.2";
+-  format = "setuptools";
++  version = "1.2.4";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7.1";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "openai";
-     repo = "openai-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-PtxKQQfcM4aOlqU0qIJDpB/24Wkt/omx+uDk4mRZU4s=";
-+    hash = "sha256-v623+dxttNDAfVh+2h64SqT4FvaOGRe0zvHCchIy/Wg=";
+-  # No tests in Pypi tarball
+   src = fetchFromGitHub {
+     owner = "click-contrib";
+     repo = "click-default-group";
+-    rev = "v${version}";
+-    sha256 = "0nk39lmkn208w8kvq6f4h3a6qzxrrvxixahpips6ik3zflbkss86";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9Vk4LdgLDAWG2YCQPLKR6PIVnULmpOoe7RtS8DgWARo=";
    };
  
-   nativeBuildInputs = [
-@@ -75,12 +75,13 @@ buildPythonPackage rec {
+-  patches = [
+-    # make tests compatible with click 8
+-    (fetchpatch {
+-      url = "https://github.com/click-contrib/click-default-group/commit/9415c77d05cf7d16876e7d70a49a41a6189983b4.patch";
+-      sha256 = "1czzma8nmwyxhwhnr8rfw5bjw6d46b3s5r5bfb8ly3sjwqjlwhw2";
+-    })
++  nativeBuildInputs = [
++    flit-core
    ];
  
-   disabledTests = [
--    # makes network requests
-+    # Tests make network requests
-     "test_streaming_response"
-+    "test_copy_build_request"
-   ];
+-  propagatedBuildInputs = [ click ];
++  propagatedBuildInputs = [
++    click
++  ];
  
-   disabledTestPaths = [
--    # makes network requests
-+    # Test makes network requests
-     "tests/api_resources"
-   ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
  
+-  pythonImportsCheck = [ "click_default_group" ];
++  pythonImportsCheck = [
++    "click_default_group"
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/click-contrib/click-default-group";
+     description = "Group to invoke a command without explicit subcommand name";
++    homepage = "https://github.com/click-contrib/click-default-group";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jakewaksbaum ];
+   };

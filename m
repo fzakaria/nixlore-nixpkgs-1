@@ -1,45 +1,64 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] pdfmixtool: fix build
-Date: Sun, 11 Feb 2024 16:55:32 +0000
-Message-ID: <288078.patch.fe59a4052fc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] kodi: 20.2 -> 20.3
+Date: Sun, 11 Feb 2024 16:55:33 +0000
+Message-ID: <288078.patch.0a6172ca4979@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/fe59a4052fc757fe171e4cf4fe00c4a4e77523bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/0a6172ca4979f57e5a1006ae164dfddf7061aa8e
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apply https://gitlab.com/scarpetta/pdfmixtool/-/merge_requests/14
-
-(cherry picked from commit 8842051f9915a4ab5aa0ea51629496dd4b098f91)
+(cherry picked from commit 9845a55be107a3acc558ce1c49dcbe3025ea766a)
 ---
- pkgs/applications/office/pdfmixtool/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/video/kodi/unwrapped.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/office/pdfmixtool/default.nix b/pkgs/applications/office/pdfmixtool/default.nix
-index f7b58acf22b8..585c2d43c433 100644
---- a/pkgs/applications/office/pdfmixtool/default.nix
-+++ b/pkgs/applications/office/pdfmixtool/default.nix
-@@ -2,6 +2,7 @@
- , mkDerivation
- , fetchFromGitLab
- , fetchpatch
-+, fetchpatch2
- , cmake
- , pkg-config
- , qtbase
-@@ -41,6 +42,11 @@ mkDerivation rec {
-       url = "https://gitlab.com/scarpetta/pdfmixtool/-/commit/bd5f78c3a4d977d9b0c74302ce2521c737189b43.diff";
-       hash = "sha256-h2g5toFqgEEnObd2TYQms1a1WFTgN7VsIHyy0Uyq4/I=";
-     })
-+    # https://gitlab.com/scarpetta/pdfmixtool/-/merge_requests/14
-+    (fetchpatch2 {
-+      url = "https://gitlab.com/scarpetta/pdfmixtool/-/commit/268291317ccd1805dc1c801ff88641ba06c6a7f0.patch";
-+      hash = "sha256-56bDoFtE+IOQHcV9xPfyrgYYFvTfB0QiLIfRl91irb0=";
-+    })
-   ];
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+index 0f0008bd7a1c..0728fb73bb26 100644
+--- a/pkgs/applications/video/kodi/unwrapped.nix
++++ b/pkgs/applications/video/kodi/unwrapped.nix
+@@ -1,5 +1,4 @@
+ { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
+-, fetchpatch
+ , pkg-config, cmake, yasm, python3Packages
+ , libxcrypt, libgcrypt, libgpg-error, libunistring
+ , boost, avahi, lame
+@@ -39,15 +38,15 @@ assert usbSupport -> !udevSupport; # libusb-compat-0_1 won't be used if udev is
+ assert gbmSupport || waylandSupport || x11Support;
  
-   meta = with lib; {
+ let
+-  kodiReleaseDate = "20230629";
+-  kodiVersion = "20.2";
++  kodiReleaseDate = "20240109";
++  kodiVersion = "20.3";
+   rel = "Nexus";
+ 
+   kodi_src = fetchFromGitHub {
+     owner = "xbmc";
+     repo = "xbmc";
+     rev = "${kodiVersion}-${rel}";
+-    hash = "sha256-nNdBjqY9gkpv3g/hcyjWPENHFwOlxrKs2cT4IvRPuXs=";
++    hash = "sha256-OMm8WhTQiEZvu8jHOUp2zT4Xd4NU3svMobW2k8AAtNI=";
+   };
+ 
+   # see https://github.com/xbmc/xbmc/blob/${kodiVersion}-${rel}/tools/depends/target/ to get suggested versions for all dependencies
+@@ -111,15 +110,6 @@ in stdenv.mkDerivation {
+     version = kodiVersion;
+ 
+     src = kodi_src;
+-    patches = [
+-      # Fix compatiblity with fmt 10.0 (from spdlog).
+-      # Remove with the next release: https://github.com/xbmc/xbmc/pull/23453
+-      (fetchpatch {
+-        name = "Fix fmt10 compat";
+-        url = "https://github.com/xbmc/xbmc/compare/acca69baa2eae65123e78ee2f77249181725ef5d...26c164a28cfd18ceef7a1f2bbba5bf8a4a5a750c.patch";
+-        hash = "sha256-zMUparbQ8gfgeXj8W3MDmPi5OgLNz/zGCJINU7H6Rx0=";
+-      })
+-    ];
+     buildInputs = [
+       gnutls libidn2 libtasn1 nasm p11-kit
+       libxml2 python3Packages.python

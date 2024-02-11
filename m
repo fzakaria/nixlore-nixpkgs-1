@@ -1,36 +1,17 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: klfc
-Date: Sun, 11 Feb 2024 09:05:30 +0000
-Message-ID: <287972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: fix build via a patch for newer cryptography
+Date: Sun, 11 Feb 2024 09:07:55 +0000
+Message-ID: <287804.r1874328579@nixpkgs.nixlore.dev>
+In-Reply-To: <287804@nixpkgs.nixlore.dev>
+References: <287804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287972
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287804#pullrequestreview-1874328579
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Keyboard Layout Files Creator (klfc in short) has a self-explanatory name.
-
-**Metadata**
-
-* homepage URL: [39aldo39/klfc](https://github.com/39aldo39/klfc)
-* source URL: [39aldo39/klfc](https://github.com/39aldo39/klfc)
-* license: gpl3
-* platforms: any
-
-**Additional Information**
-
-This package already uses nix + niv for ensuring reproducible builds, so it should require less efforts to be add to nixpkgs than a from-scratch packaging.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287972
+Reviewed-by: baloo <baloo@users.noreply.github.com>

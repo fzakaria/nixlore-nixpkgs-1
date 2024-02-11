@@ -1,16 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib.types.unique: Check inner type deeply
-Date: Sun, 11 Feb 2024 17:42:56 +0000
-Message-ID: <284512.c1937819910@nixpkgs.nixlore.dev>
-In-Reply-To: <284512@nixpkgs.nixlore.dev>
-References: <284512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: Add revision argument to callHackageDirect
+Date: Sun, 11 Feb 2024 18:03:50 +0000
+Message-ID: <284490.c1937824719@nixpkgs.nixlore.dev>
+In-Reply-To: <284490@nixpkgs.nixlore.dev>
+References: <284490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284512#issuecomment-1937819910
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284490#issuecomment-1937824719
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree. The initial version - when I added the label - was far less breaking.
-This should not be backported, even if it could be considered a bugfix.
+@maralorn is there anything that this is still blocked on or can this be merged?

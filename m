@@ -1,23 +1,17 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Enable MS-compatible secure boot with OVMF
-Date: Sun, 11 Feb 2024 21:55:52 +0000
-Message-ID: <284874.c1937884709@nixpkgs.nixlore.dev>
-In-Reply-To: <284874@nixpkgs.nixlore.dev>
-References: <284874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] buildGoModule: find build/test targets with `go list`
+Date: Sun, 11 Feb 2024 22:31:20 +0000
+Message-ID: <284568.c1937895746@nixpkgs.nixlore.dev>
+In-Reply-To: <284568@nixpkgs.nixlore.dev>
+References: <284568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284874#issuecomment-1937884709
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284568#issuecomment-1937895746
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> no confirmation from the others in this thread that their concerns have been fully resolved.
+I've implemented `excludedPackages` and flags for `go list` commands and started fixing the many test failures. An early feedback on the general design of the changes to the builder would be much appreciated. Putting this PR from draft to ready-for-review so people know they can start reviewing, even there are still fixes for many packages missing (currently at 'd' in alphabetical order).
 
-I think @alyssais and @infinisil have confirmed their concerns were addressed above. @ElvishJerricco’s concern no longer apply to this PR (the relevant changes were moved to #285108). @baloo, can you confirm your concerns are addressed?
-
-> I’d also like to have my own opportunity to fully review and test the changes before approving a merge.
-> 
-> I’d ask that you please be patient. I understand the desire to get things done, but this will need some more time.
-
-Sure, not in a rush, just wanted to see if there was anything you were waiting on. Happy to wait for your testing.
+One point I thought about is whether we should move most of the functions we define in the builder into the configure flag. Currently, the `checkPhase` depends on `buildPhase`, so `checkPhase` will always fail when `buildPhase` if overridden. Maybe even into an external file, coding this amount of bash inline isn't that fun.

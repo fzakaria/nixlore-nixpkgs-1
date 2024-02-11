@@ -1,17 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs.formats: pkgs.formats version of lib.generators.toINIWithGlobalSection
-Date: Sun, 11 Feb 2024 22:56:16 +0000
-Message-ID: <286399.r1874448389@nixpkgs.nixlore.dev>
-In-Reply-To: <286399@nixpkgs.nixlore.dev>
-References: <286399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus: support kernel 6.7
+Date: Sun, 11 Feb 2024 23:03:08 +0000
+Message-ID: <286083.r1874453208@nixpkgs.nixlore.dev>
+In-Reply-To: <286083@nixpkgs.nixlore.dev>
+References: <286083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286399#pullrequestreview-1874448389
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286083#pullrequestreview-1874453208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Nice work, this is looking good overall! Left a couple suggestions :)
+please squash merge
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

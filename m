@@ -1,38 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xrootd: 5.5.5 -> 5.6.6, python311Packages.xrootd: init at 5.6.6
-Date: Sun, 11 Feb 2024 02:41:15 +0000
-Message-ID: <285505.c1937401130@nixpkgs.nixlore.dev>
-In-Reply-To: <285505@nixpkgs.nixlore.dev>
-References: <285505@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 03:36:13 +0000
+Message-ID: <285505.rc1485450404@nixpkgs.nixlore.dev>
+In-Reply-To: <285505.patch.3720ce9c3eda@nixpkgs.nixlore.dev>
+References: <285505@nixpkgs.nixlore.dev> <285505.patch.3720ce9c3eda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#issuecomment-1937401130
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285505#discussion_r1485450404
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/xrootd/default.nix b/pkgs/development/python-modules/xrootd/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "xrootd";
+> +    repo = "xrootd";
+> +    rev = "refs/tags/v${version}";
+> +    hash = "sha256-Su3h1/HLj5bAAnKNKz43C2+DbBUhPWKnqpu80FN6YoA=";
+> +  };
 
-  8 packages failed to build:
-
-- hepmc3
-- ns-3
-- python311Packages.hepmc3
-- python312Packages.hepmc3
-- root
-- root.debug
-- xfitter
-- yoda-with-root
-
-  9 packages built:
-
-- python311Packages.xrootd
-- python311Packages.xrootd.dist
-- python312Packages.xrootd
-- python312Packages.xrootd.dist
-- xrootd
-- xrootd.bin
-- xrootd.dev
-- xrootd.etc
-- xrootd.man
+```suggestion
+  inherit (pkgs.xrootd) version src;
+```

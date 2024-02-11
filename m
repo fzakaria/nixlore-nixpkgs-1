@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "bergey" <bergey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules: Add revision argument to callHackageDirect
-Date: Sun, 11 Feb 2024 18:03:50 +0000
-Message-ID: <284490.c1937824719@nixpkgs.nixlore.dev>
-In-Reply-To: <284490@nixpkgs.nixlore.dev>
-References: <284490@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: llvm-16.0.6
+Date: Sun, 11 Feb 2024 19:42:02 +0000
+Message-ID: <284056.c1937849271@nixpkgs.nixlore.dev>
+In-Reply-To: <284056@nixpkgs.nixlore.dev>
+References: <284056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284490#issuecomment-1937824719
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/284056#issuecomment-1937849271
+X-GitHub-Login: bergey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maralorn is there anything that this is still blocked on or can this be merged?
+I'm glad we have this record of what's going on for the next person who runs into this.  It's not clear to me what the right packaging answer is.  I agree that upstream in llvm would be better than in nixpkgs, since I assume the problem is not unique to nixpkgs.

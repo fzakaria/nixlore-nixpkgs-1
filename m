@@ -1,10 +1,12 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stone-phaser: fix `gcc-13` build failure
-Date: Sun, 11 Feb 2024 09:29:56 +0000
-Message-ID: <287977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stone-phaser: fix `gcc-13` build failure
+Date: Sun, 11 Feb 2024 09:29:57 +0000
+Message-ID: <287977.patch.8744f66ee51c@nixpkgs.nixlore.dev>
+In-Reply-To: <287977@nixpkgs.nixlore.dev>
+References: <287977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287977/commits/8744f66ee51c7adbe37d249d44f10c15ac3c0c38
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,39 +21,21 @@ https://hydra.nixos.org/build/247541110:
     ./ui/Color.h:4:5: error: 'uint8_t' does not name a type
         4 |     uint8_t r, g, b, a;
           |     ^~~~~~~
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/stone-phaser/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/287977
-base-commit: 12c51274bba83333312a8b74c2ba3e72d62a1511
+diff --git a/pkgs/applications/audio/stone-phaser/default.nix b/pkgs/applications/audio/stone-phaser/default.nix
+index 4feaf9cd99ac..a60200fa567f 100644
+--- a/pkgs/applications/audio/stone-phaser/default.nix
++++ b/pkgs/applications/audio/stone-phaser/default.nix
+@@ -20,6 +20,9 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     patch -d dpf -p 1 -i "$src/resources/patch/DPF-bypass.patch"
+     patchShebangs ./dpf/utils/generate-ttl.sh
++
++    # Fix gcc-13 build failure due to missing includes
++    sed -e '1i #include <cstdint>' -i plugins/stone-phaser/ui/Color.h
+   '';
+ 
+   installFlags = [ "PREFIX=$(out)" ];

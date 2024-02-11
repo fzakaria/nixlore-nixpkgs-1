@@ -1,15 +1,15 @@
-From: "sanjsingh07" <sanjsingh07@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: siege
-Date: Sun, 11 Feb 2024 11:42:29 +0000
-Message-ID: <286775.c1937623098@nixpkgs.nixlore.dev>
-In-Reply-To: <286775@nixpkgs.nixlore.dev>
-References: <286775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gImageReader: 3.4.1 -> 3.4.2
+Date: Sun, 11 Feb 2024 12:08:37 +0000
+Message-ID: <286627.merged.1707653317@nixpkgs.nixlore.dev>
+In-Reply-To: <286627@nixpkgs.nixlore.dev>
+References: <286627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286775#issuecomment-1937623098
-X-GitHub-Login: sanjsingh07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286627
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the suggestions and comments, but I'm new to using nix, nixpkg and nixenv so I'm still unsure how to resolve the issue. Could you please tell me what and where to update in my flake.nix or any other relevant file? If you need my flake.nix file, please let me know. Thank you!
+Merged into master as 80e187287de0e1c7307cd3df4708a227425030b1.

@@ -1,50 +1,75 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: expose `enableCET` as overridable argument, default `permissive`
-Date: Sun, 11 Feb 2024 14:54:03 +0000
-Message-ID: <288052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: expose enableCET as overridable argument, default "permissive"
+Date: Sun, 11 Feb 2024 14:54:04 +0000
+Message-ID: <288052.patch.da25f95bf4f0@nixpkgs.nixlore.dev>
+In-Reply-To: <288052@nixpkgs.nixlore.dev>
+References: <288052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288052/commits/da25f95bf4f0cbfdcb853f48e60229d6b30bb550
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This should be a gentler way to introduce CET-compiled binaries into general usage: the "permissive" mode will silently disable CET when a non-CET-compiled `.so` rather than throwing an error.
-
-Non-permissive mode could still easily be enabled for e.g. `pkgsExtraHardening`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this should be a gentler way to introduce CET-compiled
+binaries into general usage
 ---
+ pkgs/development/libraries/glibc/common.nix  | 7 ++++---
+ pkgs/development/libraries/glibc/default.nix | 3 ++-
+ 2 files changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288052
-base-commit: 9d21bcb0df1f515a5eba8a0e3db2eb892f75ff15
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 4d6fb5a54b39..c2776a157764 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -36,6 +36,7 @@
+ , withLinuxHeaders ? false
+ , profilingLibraries ? false
+ , withGd ? false
++, enableCET ? false
+ , extraBuildInputs ? []
+ , extraNativeBuildInputs ? []
+ , ...
+@@ -154,9 +155,9 @@ stdenv.mkDerivation ({
+       # and on aarch64 with binutils 2.30 or later.
+       # https://sourceware.org/glibc/wiki/PortStatus
+       "--enable-static-pie"
+-    ] ++ lib.optionals stdenv.hostPlatform.isx86_64 [
++    ] ++ lib.optionals (enableCET != false) [
+       # Enable Intel Control-flow Enforcement Technology (CET) support
+-      "--enable-cet"
++      "--enable-cet${if builtins.isString enableCET then "=${enableCET}"  else ""}"
+     ] ++ lib.optionals withLinuxHeaders [
+       "--enable-kernel=3.10.0" # RHEL 7 and derivatives, seems oldest still supported kernel
+     ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+@@ -208,7 +209,7 @@ stdenv.mkDerivation ({
+   passthru = { inherit version; minorRelease = version; };
+ }
+ 
+-// (removeAttrs args [ "withLinuxHeaders" "withGd" "postInstall" "makeFlags" ]) //
++// (removeAttrs args [ "withLinuxHeaders" "withGd" "enableCET" "postInstall" "makeFlags" ]) //
+ 
+ {
+   src = fetchurl {
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 3f7331461fea..e07c354aa4e0 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -2,6 +2,7 @@
+ , withLinuxHeaders ? true
+ , profilingLibraries ? false
+ , withGd ? false
++, enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false
+ , pkgsBuildBuild
+ , libgcc
+ }:
+@@ -15,7 +16,7 @@ let
+ in
+ 
+ (callPackage ./common.nix { inherit stdenv; } {
+-  inherit withLinuxHeaders withGd profilingLibraries;
++  inherit withLinuxHeaders withGd profilingLibraries enableCET;
+   pname = "glibc" + lib.optionalString withGd "-gd" + lib.optionalString (stdenv.cc.isGNU && libgcc==null) "-nolibgcc";
+ }).overrideAttrs(previousAttrs: {
+ 

@@ -1,49 +1,168 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/boot: use newer knobs of the test framework
-Date: Sun, 11 Feb 2024 16:58:18 +0000
-Message-ID: <288079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/boot: use newer knobs of the test framework
+Date: Sun, 11 Feb 2024 16:58:19 +0000
+Message-ID: <288079.patch.8f0a19e8b944@nixpkgs.nixlore.dev>
+In-Reply-To: <288079@nixpkgs.nixlore.dev>
+References: <288079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288079/commits/8f0a19e8b9449b8b4b4fbc312a2103dd405409ce
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This was using legacy APIs for a while, this documents and removes the
+old cruft.
 
-This was using legacy APIs for a while, this documents and removes the old cruft. Not everything is good, this is a WIP.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
 ---
+ nixos/modules/installer/cd-dvd/channel.nix |   4 +-
+ nixos/tests/boot.nix                       | 101 +++++++++++++++++----
+ 2 files changed, 87 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288079
-base-commit: d08d996a529a4b0102dd61c17853915a6f32ebce
+diff --git a/nixos/modules/installer/cd-dvd/channel.nix b/nixos/modules/installer/cd-dvd/channel.nix
+index bc70dc985fe0..d7d395559d12 100644
+--- a/nixos/modules/installer/cd-dvd/channel.nix
++++ b/nixos/modules/installer/cd-dvd/channel.nix
+@@ -55,7 +55,9 @@ in
+             -i ${channelSources} --quiet --option build-use-substitutes false \
+             ${lib.optionalString config.boot.initrd.systemd.enable "--option sandbox false"} # There's an issue with pivot_root
+           mkdir -m 0700 -p /root/.nix-defexpr
+-          ln -s /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels
++          # We do not want to ship broken channels.
++          unlink /root/.nix-defexpr/channels
++          ln -sf /nix/var/nix/profiles/per-user/root/channels /root/.nix-defexpr/channels || fail
+           mkdir -m 0755 -p /var/lib/nixos
+           touch /var/lib/nixos/did-channel-init
+         fi
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index ec2a9f6527c9..b7c8f476cf12 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -60,9 +60,37 @@ let
+       config = (import ../lib/eval-config.nix {
+           inherit system;
+           modules =
+-            [ ../modules/installer/netboot/netboot.nix
++            [
++              ../modules/installer/netboot/netboot-minimal.nix
+               ../modules/testing/test-instrumentation.nix
+-              { key = "serial"; }
++              {
++                system.nixos.revision = mkForce "constant-nixos-revision";
++                documentation.enable = false;
++              }
++              {
++                nix.settings = {
++                  substituters = [ ];
++                  hashed-mirrors = null;
++                  connect-timeout = 1;
++                };
++
++                system.extraDependencies = with pkgs; [
++                  curl
++                  desktop-file-utils
++                  docbook5
++                  docbook_xsl_ns
++                  kmod.dev
++                  libarchive
++                  libarchive.dev
++                  libxml2.bin
++                  libxslt.bin
++                  python3Minimal
++                  shared-mime-info
++                  stdenv
++                  sudo
++                  xorg.lndir
++                ];
++              }
+             ];
+         }).config;
+       ipxeBootDir = pkgs.symlinkJoin {
+@@ -73,21 +101,56 @@ let
+           config.system.build.netbootIpxeScript
+         ];
+       };
+-      machineConfig = pythonDict ({
+-        qemuBinary = qemu-common.qemuBinary pkgs.qemu_test;
+-        qemuFlags = "-boot order=n -m 2000";
+-        netBackendArgs = "tftp=${ipxeBootDir},bootfile=netboot.ipxe";
+-      } // extraConfig);
+     in
+       makeTest {
+-        name = "boot-netboot-" + name;
+-        nodes = { };
+-        testScript = ''
+-            machine = create_machine(${machineConfig})
+-            machine.start()
+-            machine.wait_for_unit("multi-user.target")
+-            machine.shutdown()
+-          '';
++        name = "boot-netboot-${name}";
++        meta.maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
++        nodes.machine = {
++          imports = [
++            extraConfig
++          ];
++
++          # We *NEVER* want to use a Nix store image with a netboot image.
++          virtualisation.useNixStoreImage = mkForce false;
++          # We want to use at least the netboot's image Nix store!
++          virtualisation.mountHostNixStore = mkForce false;
++          # 2GiB because we are loading the binaries from memory.
++          virtualisation.memorySize = 2048;
++          # We do not need `diskImage` here.
++          virtualisation.diskImage = null;
++          # We do not want to direct boot the NixOS system generated by this expression.
++          virtualisation.directBoot.enable = false;
++
++          virtualisation.qemu.options = [
++            # Network is the ONLY way to *boot*.
++            # No disk, no CD.
++            "-boot order=n,strict=true"
++          ];
++
++          # We do not want any networking in the guest, except for our TFTP stuff.
++          virtualisation.vlans = mkDefault [];
++          virtualisation.qemu.networkingOptions = [
++            # Simulate a TFTP server, user.0 is already taken by the existing networking system.
++            ''-netdev user,id=user.1,net=10.0.3.0/24,tftp-server-name="NixOS QEMU test built-in server",tftp=${ipxeBootDir},bootfile=netboot.ipxe,''${QEMU_NET_OPTS:+,$QEMU_NET_OPTS}''
++            "-device virtio-net-pci,netdev=user.1"
++          ];
++        };
++        testScript =
++        ''
++          machine.start()
++          machine.wait_for_unit("multi-user.target")
++
++          # For debugging purpose and sanity checks.
++          print(machine.succeed("lsblk"))
++          print(machine.succeed("mount"))
++
++          machine.succeed("nix store verify --no-trust -r --option experimental-features nix-command /run/current-system")
++          with subtest("Check whether the channel got installed correctly"):
++              machine.succeed("nix-instantiate --dry-run '<nixpkgs>' -A hello")
++              machine.succeed("nix-env --dry-run -iA nixos.procps")
++
++          machine.shutdown()
++        '';
+       };
+   uefiBinary = {
+     x86_64-linux = "${pkgs.OVMF.fd}/FV/OVMF.fd";
+@@ -105,9 +168,13 @@ in {
+     };
+ 
+     uefiNetboot = makeNetbootTest "uefi" {
+-      bios = uefiBinary;
++      virtualisation.useEFIBoot = true;
++      # TODO: an ideal test would be to try netbooting through another machine with DHCP and proper configuration.
++      # Disable romfile for iPXE in NIC, we want to use EDK2 network stack.
++      # virtualisation.qemu.networkingOptions = [ "-global virtio-net-pci.romfile=" ];
++
+       # Custom ROM is needed for EFI PXE boot. I failed to understand exactly why, because QEMU should still use iPXE for EFI.
+-      netFrontendArgs = "romfile=${pkgs.ipxe}/ipxe.efirom";
++      virtualisation.qemu.networkingOptions = [ "-global virtio-net-pci.romfile=${pkgs.ipxe}/ipxe.efirom" ];
+     };
+ } // optionalAttrs (pkgs.stdenv.hostPlatform.system == "x86_64-linux") {
+     biosCdrom = makeBootTest "bios-cdrom" {

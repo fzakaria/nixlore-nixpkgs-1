@@ -1,56 +1,35 @@
-From: "kpcyrd" <git@rxv.cc>
+From: "Raito Bezarius" <masterancpp@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] sniffglue: enable darwin support
-Date: Sun, 11 Feb 2024 16:54:53 +0000
-Message-ID: <288078.patch.bde94a58c7b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] synapse-matrix: have a valid `meta` attribute
+Date: Sun, 11 Feb 2024 16:54:54 +0000
+Message-ID: <288078.patch.dfce2405993a@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/bde94a58c7b7bd3a16e97ab63d75e83c2429a25d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/dfce2405993ad2672cd5f9b2a1774f416756a27a
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80823874927a60e0712c247aae0cb861dd81c53f)
----
- pkgs/tools/networking/sniffglue/default.nix | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+Previously, only the unwrapped derivation had it. This is problematic to report
+issues on Synapse because you cannot read the maintainers from the REPL. :)
 
-diff --git a/pkgs/tools/networking/sniffglue/default.nix b/pkgs/tools/networking/sniffglue/default.nix
-index be6a95f4e928..a17ecad26066 100644
---- a/pkgs/tools/networking/sniffglue/default.nix
-+++ b/pkgs/tools/networking/sniffglue/default.nix
-@@ -1,4 +1,11 @@
--{ lib, fetchFromGitHub, rustPlatform, libpcap, libseccomp, pkg-config }:
-+{ lib
-+, fetchFromGitHub
-+, libpcap
-+, libseccomp
-+, pkg-config
-+, rustPlatform
-+, stdenv
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sniffglue";
-@@ -15,13 +22,17 @@ rustPlatform.buildRustPackage rec {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ libpcap libseccomp ];
-+  buildInputs = [
-+    libpcap
-+  ] ++ lib.optionals stdenv.isLinux [
-+    libseccomp
-+  ];
- 
-   meta = with lib; {
-     description = "Secure multithreaded packet sniffer";
-     homepage = "https://github.com/kpcyrd/sniffglue";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ xrelkd ];
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
+Signed-off-by: Raito Bezarius <masterancpp@gmail.com>
+(cherry picked from commit 295952fd5102dec076c1bbf3400c3e1009b2f5ac)
+---
+ pkgs/servers/matrix-synapse/wrapper.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+index 5b7ce47b367c..55d280e0ec65 100644
+--- a/pkgs/servers/matrix-synapse/wrapper.nix
++++ b/pkgs/servers/matrix-synapse/wrapper.nix
+@@ -41,4 +41,7 @@ stdenv.mkDerivation {
+     # for backward compatibility
+     inherit (matrix-synapse-unwrapped) plugins tools;
    };
++
++  # Carry the maintainer, licenses, and various useful information.
++  inherit (matrix-synapse-unwrapped) meta;
  }

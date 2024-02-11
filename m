@@ -1,47 +1,42 @@
-From: "Kenos" <75338427+kenos1@users.noreply.github.com>
+From: "Wint3rmute" <Wint3rmute@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] armcord: 3.2.5 -> 3.2.6
-Date: Sun, 11 Feb 2024 16:54:30 +0000
-Message-ID: <288078.patch.a47f71ce7fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] nixos/modules/security/wrappers: limit argv0 to 512 bytes (#285593)
+Date: Sun, 11 Feb 2024 16:54:31 +0000
+Message-ID: <288078.patch.e3b81cedd4a0@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/a47f71ce7fbd3385a77d4c1bb60007f1f8ae1551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/e3b81cedd4a07cecb2a00d9e6da1f8c04d85fd8a
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ArmCord/ArmCord/releases/tag/v3.2.6
-(cherry picked from commit 05be11b82bfac622d22e25bb059f72be78b99f4c)
----
- .../networking/instant-messengers/armcord/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This mitigates CVE-2023-6246, crucially without a mass-rebuild.
 
-diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-index 9b16c05241c8..71593897787e 100644
---- a/pkgs/applications/networking/instant-messengers/armcord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-@@ -38,7 +38,7 @@
+Change-Id: I762a0d489ade88dafd3775d54a09f555dc8c2527
+(cherry picked from commit b4c9840652ec2fa8ac59b14a9b0349f5e474e07c)
+
+Co-authored-by: edef <edef@edef.eu>
+---
+ nixos/modules/security/wrappers/wrapper.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+index 3277e7ef6f79..3e126875c687 100644
+--- a/nixos/modules/security/wrappers/wrapper.c
++++ b/nixos/modules/security/wrappers/wrapper.c
+@@ -172,6 +172,13 @@ static int make_caps_ambient(const char *self_path) {
+ int main(int argc, char **argv) {
+     ASSERT(argc >= 1);
  
- stdenv.mkDerivation rec {
-   pname = "armcord";
--  version = "3.2.5";
-+  version = "3.2.6";
++    // argv[0] goes into a lot of places, to a far greater degree than other elements
++    // of argv. glibc has had buffer overflows relating to argv[0], eg CVE-2023-6246.
++    // Since we expect the wrappers to be invoked from either $PATH or /run/wrappers/bin,
++    // there should be no reason to pass any particularly large values here, so we can
++    // be strict for strictness' sake.
++    ASSERT(strlen(argv[0]) < 512);
++
+     int debug = getenv(wrapper_debug) != NULL;
  
-   src =
-     let
-@@ -47,11 +47,11 @@ stdenv.mkDerivation rec {
-       {
-         x86_64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_amd64.deb";
--          hash = "sha256-6zlYm4xuYpG+Bgsq5S+B/Zt9TRB2GZnueKAg2ywYLE4=";
-+          hash = "sha256-9AcxqCxhLAjYclaw6lri06R0PgQQeRHTbLJLEdhDCWU=";
-         };
-         aarch64-linux = fetchurl {
-           url = "${base}/v${version}/ArmCord_${version}_arm64.deb";
--          hash = "sha256-HJu1lRa3zOTohsPMe23puHxg1VMWNR2aOjDQJqc4TqE=";
-+          hash = "sha256-/uk2slpNF1sSTW6z319Yg9yx/s45fJPvJQJpY11ULVw=";
-         };
-       }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
+     // Drop insecure environment variables explicitly

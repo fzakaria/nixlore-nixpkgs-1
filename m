@@ -1,31 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "KodyVB" <KodyVB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] draupnir: init at 2.0.0
-Date: Sat, 10 Feb 2024 23:43:53 +0000
-Message-ID: <274052.rc1485367367@nixpkgs.nixlore.dev>
-In-Reply-To: <274052@nixpkgs.nixlore.dev>
-References: <274052@nixpkgs.nixlore.dev>
+Subject: Re: betterbird graphic bug
+Date: Sun, 11 Feb 2024 02:05:34 +0000
+Message-ID: <273848.c1937393628@nixpkgs.nixlore.dev>
+In-Reply-To: <273848@nixpkgs.nixlore.dev>
+References: <273848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274052#discussion_r1485367367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273848#issuecomment-1937393628
+X-GitHub-Login: KodyVB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/draupnir.nix b/nixos/modules/services/matrix/draupnir.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +        "dendrite.service"
-> +      ];
-> +      wantedBy = [ "multi-user.target" ];
-> +
-> +      serviceConfig = {
-> +        ExecStart = utils.escapeSystemdExecArgs ([
-> +          (lib.getExe pkgs.draupnir)
-> +          "--draupnir-config" "${configFile}"
-
-```suggestion
-          "--draupnir-config" configFile
-```
-
-I think we don't need the interpolation here.
+Sorry for the late reply - it was a very busy week. I tried opening in a new window and that did work, but only while the window was still open. If I closed the window and then tried clicking on another message, the preview pane stopped updating, and only showed the previously previewed window (until I clicked on another email account, when it went blank again).

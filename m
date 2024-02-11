@@ -1,67 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.google-auth-oauthlib: 1.1.0 -> 1.2.0
-Date: Sun, 11 Feb 2024 17:47:35 +0000
-Message-ID: <288101.patch.b7c377eb94f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.tensorboard: 2.15.1 -> 2.16.0
+Date: Sun, 11 Feb 2024 17:47:36 +0000
+Message-ID: <288101.patch.58a94a9273b9@nixpkgs.nixlore.dev>
 In-Reply-To: <288101@nixpkgs.nixlore.dev>
 References: <288101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101/commits/b7c377eb94f09fe60bd805be06dd6490d38f285e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288101/commits/58a94a9273b908e45e9915b40a0a2c4b4cc60d07
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/googleapis/google-auth-library-python-oauthlib/blob/v1.2.0/CHANGELOG.md
+Changelog: https://github.com/tensorflow/tensorboard/blob/2.16.0/RELEASE.md
 ---
- .../python-modules/google-auth-oauthlib/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tensorboard/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-index 2a24f4c04b03..abc6fef98d09 100644
---- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-+++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, setuptools
- , click
- , mock
- , pytestCheckHook
-@@ -12,16 +13,20 @@
+diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
+index d06c9e6d7d8e..fc35d4719fc5 100644
+--- a/pkgs/development/python-modules/tensorboard/default.nix
++++ b/pkgs/development/python-modules/tensorboard/default.nix
+@@ -23,15 +23,15 @@
  
  buildPythonPackage rec {
-   pname = "google-auth-oauthlib";
--  version = "1.1.0";
--  format = "setuptools";
-+  version = "1.2.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
+   pname = "tensorboard";
+-  version = "2.15.1";
++  version = "2.16.0";
+   format = "wheel";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.9";
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-g+qMOwiB5FN5C6/0RI6KYRKsh3jR3p2gtoAQuEOTevs=";
-+    hash = "sha256-KS0tN4M0nysHNKCgIHseHjIqwZPCwJ2PfGE/t8xQHqg=";
+     inherit pname version format;
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-xGwdHPE6RYxCmGiniyUx2P9faCBY1p7AhAsLx6OPHA8=";
++    hash = "sha256-JjuQmiAJyzp52qar5kwXhcwxfCWlTk2y/stkKf/FTFg=";
    };
  
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     google-auth
-     requests-oauthlib
-@@ -43,9 +48,11 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+@@ -76,6 +76,7 @@ buildPythonPackage rec {
    ];
  
    meta = with lib; {
-+    changelog = "https://github.com/googleapis/google-auth-library-python-oauthlib/blob/v${version}/CHANGELOG.md";
-     description = "Google Authentication Library: oauthlib integration";
-     homepage = "https://github.com/GoogleCloudPlatform/google-auth-library-python-oauthlib";
++    changelog = "https://github.com/tensorflow/tensorboard/blob/${version}/RELEASE.md";
+     description = "TensorFlow's Visualization Toolkit";
+     homepage = "https://www.tensorflow.org/";
      license = licenses.asl20;
-+    mainProgram = "google-oauthlib-tool";
-     maintainers = with maintainers; [ terlar ];
-   };
- }

@@ -1,15 +1,27 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/matter-server: init
-Date: Sun, 11 Feb 2024 22:19:36 +0000
-Message-ID: <264087.c1937892115@nixpkgs.nixlore.dev>
-In-Reply-To: <264087@nixpkgs.nixlore.dev>
-References: <264087@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 22:45:21 +0000
+Message-ID: <264087.rc1485680348@nixpkgs.nixlore.dev>
+In-Reply-To: <264087.patch.6d6935549997@nixpkgs.nixlore.dev>
+References: <264087@nixpkgs.nixlore.dev> <264087.patch.6d6935549997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#issuecomment-1937892115
-X-GitHub-Login: leonm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264087#discussion_r1485680348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt could you take another look at this PR? I think it's ready to merge.
+> diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+> @@ -26,6 +28,28 @@
+>  , pytestCheckHook
+>  }:
+>  
+> +let
+> +  paaCerts = stdenvNoCC.mkDerivation {
+> +    name = "matter-server-paa-certificates";
+
+```suggestion
+    pname = "matter-server-paa-certificates";
+    version = "1.2.0.1";
+```

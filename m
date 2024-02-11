@@ -1,87 +1,76 @@
 From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] mongodb: Eliminate 'variants' redundancy.
-Date: Sun, 11 Feb 2024 02:36:27 +0000
-Message-ID: <287916.patch.24227bbe3bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mongodb: Fix cross compilation
+Date: Sun, 11 Feb 2024 02:36:28 +0000
+Message-ID: <287916.patch.1c674ff052df@nixpkgs.nixlore.dev>
 In-Reply-To: <287916@nixpkgs.nixlore.dev>
 References: <287916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916/commits/24227bbe3bfdd531f01b3a792f7cfda8df412d42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916/commits/1c674ff052df8696ccf5fc078f82d41f6b625d10
 X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/mongodb/mongodb.nix | 44 ++++++++------------------
- 1 file changed, 14 insertions(+), 30 deletions(-)
+ pkgs/servers/nosql/mongodb/mongodb.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-index 2b0c1b1aca14..666e04ccd2be 100644
+index 666e04ccd2be..928e50a0ae8c 100644
 --- a/pkgs/servers/nosql/mongodb/mongodb.nix
 +++ b/pkgs/servers/nosql/mongodb/mongodb.nix
-@@ -32,34 +32,18 @@ with lib;
+@@ -1,7 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, scons
++, buildPackages
+ , boost
+ , gperftools
+ , pcre-cpp
+@@ -32,6 +32,7 @@ with lib;
  }:
  
  let
--  variants =
--    if versionAtLeast version "6.0"
--    then rec {
--      python = scons.python.withPackages (ps: with ps; [
--        pyyaml
--        cheetah3
--        psutil
--        setuptools
--        packaging
--        pymongo
--      ]);
--
--      mozjsVersion = "60";
--      mozjsReplace = "defined(HAVE___SINCOS)";
--
--    }
--    else rec {
--      python = scons.python.withPackages (ps: with ps; [
--        pyyaml
--        cheetah3
--        psutil
--        setuptools
--      ]);
--
--      mozjsVersion = "60";
--      mozjsReplace = "defined(HAVE___SINCOS)";
--
--    };
-+  python = scons.python.withPackages (ps: with ps; [
-+    pyyaml
-+    cheetah3
-+    psutil
-+    setuptools
-+  ] ++ lib.optionals (versionAtLeast version "6.0") [
-+    packaging
-+    pymongo
-+  ]);
-+
-+  mozjsVersion = "60";
-+  mozjsReplace = "defined(HAVE___SINCOS)";
++  scons = buildPackages.scons;
+   python = scons.python.withPackages (ps: with ps; [
+     pyyaml
+     cheetah3
+@@ -67,8 +68,10 @@ in stdenv.mkDerivation rec {
+     inherit sha256;
+   };
  
-   system-libraries = [
-     "boost"
-@@ -95,7 +79,7 @@ in stdenv.mkDerivation rec {
+-  nativeBuildInputs = [ scons ]
+-                      ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
++  nativeBuildInputs = [
++    scons
++    python
++  ] ++ lib.optional stdenv.isLinux net-snmp;
+ 
+   buildInputs = [
+     boost
+@@ -79,13 +82,12 @@ in stdenv.mkDerivation rec {
      openssl
      openldap
      pcre-cpp
--    variants.python
-+    python
+-    python
      sasl
      snappy
      zlib
-@@ -123,7 +107,7 @@ in stdenv.mkDerivation rec {
-     # remove -march overriding, we know better.
-     sed -i 's/env.Append.*-march=.*$/pass/' SConstruct
-   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "6.0") ''
--    substituteInPlace src/third_party/mozjs-${variants.mozjsVersion}/extract/js/src/jsmath.cpp --replace '${variants.mozjsReplace}' 0
-+    substituteInPlace src/third_party/mozjs-${mozjsVersion}/extract/js/src/jsmath.cpp --replace '${mozjsReplace}' 0
-   '' + lib.optionalString (stdenv.isDarwin && versionOlder version "3.6") ''
-     substituteInPlace src/third_party/s2/s1angle.cc --replace drem remainder
-     substituteInPlace src/third_party/s2/s1interval.cc --replace drem remainder
+   ] ++ lib.optionals stdenv.isDarwin [ Security CoreFoundation cctools ]
+-  ++ lib.optionals stdenv.isLinux [ net-snmp ];
+-
++  ++ lib.optional stdenv.isLinux net-snmp
++  ++ lib.optionals (versionAtLeast version "4.4") [ xz ];
+ 
+   # MongoDB keeps track of its build parameters, which tricks nix into
+   # keeping dependencies to build inputs in the final output.
+@@ -142,6 +144,7 @@ in stdenv.mkDerivation rec {
+   preBuild = ''
+     sconsFlags+=" CC=$CC"
+     sconsFlags+=" CXX=$CXX"
++    sconsFlags+=" AR=$AR"
+   '' + optionalString stdenv.isAarch64 ''
+     sconsFlags+=" CCFLAGS='-march=armv8-a+crc'"
+   '';

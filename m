@@ -1,64 +1,35 @@
 From: "purrpurrn" <scrcpynovideoaudiocodecraw+hdmzwl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpvScripts.memo: init at 0-unstable-2023-10-31
-Date: Sun, 11 Feb 2024 18:04:09 +0000
-Message-ID: <288105.patch.b76dcf4604fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainer: add purrpurrn
+Date: Sun, 11 Feb 2024 18:04:10 +0000
+Message-ID: <288105.patch.dab2685da75d@nixpkgs.nixlore.dev>
 In-Reply-To: <288105@nixpkgs.nixlore.dev>
 References: <288105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105/commits/b76dcf4604fab6396e8dbedd7c2bfa31b10c8279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288105/commits/dab2685da75d5d119a8cf65bbcdf9909fb948c66
 X-GitHub-Login: purrpurrn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/mpv/scripts/default.nix             |  1 +
- pkgs/applications/video/mpv/scripts/memo.nix  | 26 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/video/mpv/scripts/memo.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index fac7c910d57a..c20ac69ab068 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -69,6 +69,7 @@ let
-     cutter = callPackage ./cutter.nix { };
-     dynamic-crop = callPackage ./dynamic-crop.nix { };
-     inhibit-gnome = callPackage ./inhibit-gnome.nix { };
-+    memo = callPackage ./memo.nix { };
-     modernx = callPackage ./modernx.nix { };
-     modernx-zydezu = callPackage ./modernx-zydezu.nix { };
-     mpris = callPackage ./mpris.nix { };
-diff --git a/pkgs/applications/video/mpv/scripts/memo.nix b/pkgs/applications/video/mpv/scripts/memo.nix
-new file mode 100644
-index 000000000000..5361b796268e
---- /dev/null
-+++ b/pkgs/applications/video/mpv/scripts/memo.nix
-@@ -0,0 +1,26 @@
-+{ fetchFromGitHub
-+, buildLua
-+, lib
-+, unstableGitUpdater
-+}:
-+
-+buildLua {
-+  pname = "memo";
-+  version = "0-unstable-2023-10-31";
-+
-+  src = fetchFromGitHub {
-+    owner = "po5";
-+    repo = "memo";
-+    rev = "6f2b036ef860e130ea584657389e0a7ceb4d954f";
-+    hash = "sha256-m8ikXuw7PM4Btg8w7ufLneKA4fnYjMyfVJYueZILMw8=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f401de4e995c..28bef032be9a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16313,6 +16313,12 @@
+     githubId = 5636;
+     name = "Steve Purcell";
+   };
++  purrpurrn = {
++    email = "scrcpynovideoaudiocodecraw+nixpkgs@gmail.com";
++    github = "purrpurrn";
++    githubId = 142632643;
++    name = "purrpurrn";
 +  };
-+
-+  passthru.updateScript = unstableGitUpdater {};
-+
-+  meta = with lib; {
-+    description = "A recent files menu for mpv";
-+    homepage = "https://github.com/po5/memo";
-+    license = licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ purrpurrn ];
-+  };
-+}
+   putchar = {
+     email = "slim.cadoux@gmail.com";
+     matrix = "@putch4r:matrix.org";

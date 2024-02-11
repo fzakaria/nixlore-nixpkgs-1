@@ -1,77 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libredwg: 0.12.5.6313 -> 0.13.3
-Date: Sun, 11 Feb 2024 21:52:52 +0000
-Message-ID: <288144.patch.720094c2d060@nixpkgs.nixlore.dev>
-In-Reply-To: <288144@nixpkgs.nixlore.dev>
-References: <288144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abuse: 0.8 -> 0.9.1
+Date: Sun, 11 Feb 2024 21:52:55 +0000
+Message-ID: <288145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288144/commits/720094c2d0606d0d4d86ee3f3b7dabe3d245fd8e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288145
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libredwg/default.nix            | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/libredwg/default.nix b/pkgs/development/libraries/libredwg/default.nix
-index 7759917d9750..6eb06a1ebe67 100644
---- a/pkgs/development/libraries/libredwg/default.nix
-+++ b/pkgs/development/libraries/libredwg/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , autoreconfHook
- , writeShellScript
- , pkg-config
-@@ -18,24 +17,16 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "libredwg";
--  version = "0.12.5.6313";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "LibreDWG";
-     repo = pname;
-     rev = version;
--    hash = "sha256-TM+cZ7N5PD6UG9cvy0XFa0sNYc3apbAJvEMh3husjRk=";
-+    hash = "sha256-FlBHwNsqVSBE8dTDewoKkCbs8Jd/4d69MPpEFzg6Ruc=";
-     fetchSubmodules = true;
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2023-26157.patch";
--      url = "https://github.com/LibreDWG/libredwg/commit/c8cf03ce4c2315b146caf582ea061c0460193bcc.patch";
--      hash = "sha256-EEF3YYPW+6SvXRiAw3zz6tWU9w/qmGtc09Tf8wn7hVc=";
--    })
--  ];
--
-   postPatch = let
-     printVersion = writeShellScript "print-version" ''
-       echo -n ${lib.escapeShellArg version}
-@@ -43,8 +34,6 @@ stdenv.mkDerivation rec {
-   in ''
-     # avoid git dependency
-     cp ${printVersion} build-aux/git-version-gen
--    # failing to build otherwise since glibc-2.38
--    sed '1i#include <string.h>' -i programs/dwg2SVG.c
-   '';
- 
-   preConfigure = lib.optionalString (stdenv.isDarwin && enablePython) ''
-@@ -64,8 +53,8 @@ stdenv.mkDerivation rec {
-   # prevent python tests from running when not building with python
-   configureFlags = lib.optional (!enablePython) "--disable-python";
- 
--  # example_r13.dxf roundtrip fail: expect 5286, got 5285 entities
--  doCheck = !(stdenv.isLinux && stdenv.isAarch64);
-+  # FAIL: alive.test
-+  doCheck = !stdenv.isLinux;
- 
-   # the "xmlsuite" test requires the libxml2 c library as well as the python module
-   nativeCheckInputs = lib.optionals enablePython [ libxml2 libxml2.dev ];
+Fixes #287934-
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/288145
+base-commit: e59be0613f82fe4505765572c6f536379071e6fb

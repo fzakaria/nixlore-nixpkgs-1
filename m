@@ -1,22 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.correctionlib: fix build
-Date: Sun, 11 Feb 2024 20:26:17 +0000
-Message-ID: <288112.rc1485658972@nixpkgs.nixlore.dev>
-In-Reply-To: <288112.patch.9c1643718655@nixpkgs.nixlore.dev>
-References: <288112@nixpkgs.nixlore.dev> <288112.patch.9c1643718655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luarocks: 3.9.1 -> 3.9.2
+Date: Sun, 11 Feb 2024 20:27:11 +0000
+Message-ID: <288130.c1937860455@nixpkgs.nixlore.dev>
+In-Reply-To: <288130@nixpkgs.nixlore.dev>
+References: <288130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288112#discussion_r1485658972
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288130#issuecomment-1937860455
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/correctionlib/default.nix b/pkgs/development/python-modules/correctionlib/default.nix
-> @@ -2,6 +2,7 @@
->  , buildPythonPackage
->  , fetchPypi
->  , cmake
-> +, fsspec
+as per pkgs/by-name check
 
-This belongs to `python3Packages.awkward.propagatedBuildInputs` instead: https://github.com/scikit-hep/awkward/issues/2970
+>  pkgs.luarocks: This attribute is manually defined (most likely in pkgs/top-level/all-packages.nix), which is only allowed if the definition is of the form `pkgs.callPackage pkgs/by-name/lu/luarocks/package.nix { ... }` with a non-empty second argument.
+
+this is probably due to this in all-packages.nix
+```
+  luarocks = luaPackages.luarocks;
+  luarocks-nix = luaPackages.luarocks-nix;
+```
+
+maybe @infinisil can suggest a solution ?

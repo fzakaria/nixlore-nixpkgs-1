@@ -1,43 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] dendrite: 0.13.5 -> 0.13.6
-Date: Sun, 11 Feb 2024 16:55:23 +0000
-Message-ID: <288078.patch.42b069c714f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] floorp: 11.7.1 -> 11.8.2
+Date: Sun, 11 Feb 2024 16:55:24 +0000
+Message-ID: <288078.patch.0230332e6981@nixpkgs.nixlore.dev>
 In-Reply-To: <288078@nixpkgs.nixlore.dev>
 References: <288078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/42b069c714f92997b375fcea5c52021ee8e911d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288078/commits/0230332e6981e8899f8732ca710e4bee27237d66
 X-GitHub-Login: Wint3rmute
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 36e8179e03d7e802ff843646bbbc463f6d080dcd)
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
+(cherry picked from commit 8dcfdd4def0d8038b10a4b82100aa1e16c6ad40d)
 ---
- pkgs/servers/dendrite/default.nix | 6 +++---
+ pkgs/applications/networking/browsers/floorp/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 720b41a9350c..7b8ff4fae133 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/applications/networking/browsers/floorp/default.nix b/pkgs/applications/networking/browsers/floorp/default.nix
+index 9e2bba5b4807..d824a385ad5f 100644
+--- a/pkgs/applications/networking/browsers/floorp/default.nix
++++ b/pkgs/applications/networking/browsers/floorp/default.nix
+@@ -7,19 +7,19 @@
  
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.13.5";
-+  version = "0.13.6";
+ ((buildMozillaMach rec {
+   pname = "floorp";
+-  packageVersion = "11.7.1";
++  packageVersion = "11.8.2";
+   applicationName = "Floorp";
+   binaryName = "floorp";
+ 
+   # Must match the contents of `browser/config/version.txt` in the source tree
+-  version = "115.6.0";
++  version = "115.7.0";
  
    src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    hash = "sha256-tKywmFSSWc538i7raCrZnFpMDnFMT23hYVoYndnIKJ4=";
-+    hash = "sha256-R/67y7ZiqH2Yg7JFsNYOuGocvR161srlWjRgjyZsqaE=";
+     owner = "Floorp-Projects";
+     repo = "Floorp";
+     fetchSubmodules = true;
+     rev = "v${packageVersion}";
+-    hash = "sha256-1GxWqibUR10gz0TjQuCtFntlxoNkq4CY5Yt/4FcIDDQ=";
++    hash = "sha256-bEHl+0MzvQNMCxOjBuFx92gwNr0spVA+on0znBUIhz0=";
    };
  
--  vendorHash = "sha256-eFoXUroJgrstNYjSYsP6o0vTEW2k/+6JjyVn6bb4um8=";
-+  vendorHash = "sha256-/+JSL54y7u7mGeDwAJV17Ibjb/LffitUOgonUd9EzDA=";
- 
-   subPackages = [
-     # The server
+   extraConfigureFlags = [

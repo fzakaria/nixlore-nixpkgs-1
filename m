@@ -1,15 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-23.11] minio: 2023-09-20T22-49-55Z -> 2024-01-31T20-20-33Z
-Date: Sun, 11 Feb 2024 15:14:03 +0000
-Message-ID: <287955.merged.1707664443@nixpkgs.nixlore.dev>
-In-Reply-To: <287955@nixpkgs.nixlore.dev>
-References: <287955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/postgresql: allow specifying multiple databases in ensureDBOwnership
+Date: Sun, 11 Feb 2024 15:14:41 +0000
+Message-ID: <287788.rc1485612981@nixpkgs.nixlore.dev>
+In-Reply-To: <287788.rc1485609002@nixpkgs.nixlore.dev>
+References: <287788@nixpkgs.nixlore.dev> <287788.rc1485609002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287955
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287788#discussion_r1485612981
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-23.11 as a708db75a85851399f143ad33c532e6b4cb71022.
+> diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+> @@ -450,11 +452,14 @@ in
+>  
+>    config = mkIf cfg.enable {
+>  
+> -    assertions = map ({ name, ensureDBOwnership, ... }: {
+> -      assertion = ensureDBOwnership -> builtins.elem name cfg.ensureDatabases;
+> +    assertions = map ({ name, ensureDBOwnership, ... }: let
+> +        dbOwnershipList = if builtins.isList ensureDBOwnership then ensureDBOwnership else if ensureDBOwnership then [name] else [];
+
+I tried that but couldn't figure out how to use the value of `name` within the `apply` function

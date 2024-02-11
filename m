@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mealie: init at 1.2.0
-Date: Sun, 11 Feb 2024 22:26:51 +0000
-Message-ID: <278454.rc1485677325@nixpkgs.nixlore.dev>
-In-Reply-To: <278454.patch.c1373dd3abaa@nixpkgs.nixlore.dev>
-References: <278454@nixpkgs.nixlore.dev> <278454.patch.c1373dd3abaa@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 22:33:42 +0000
+Message-ID: <278454.rc1485678403@nixpkgs.nixlore.dev>
+In-Reply-To: <278454.rc1485677252@nixpkgs.nixlore.dev>
+References: <278454@nixpkgs.nixlore.dev> <278454.rc1485677252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1485677325
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278454#discussion_r1485678403
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/mealie/mealie-frontend.nix b/pkgs/by-name/me/mealie/mealie-frontend.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch b/pkgs/by-name/me/mealie/mealie-logs-to-stdout.patch
+> @@ -0,0 +1,103 @@
 > [...]
-> +    runHook postBuild
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mv dist $out
-> +    runHook postInstall
-> +  '';
+> +index 29db504f..3da5ef84 100644
+> +--- a/mealie/core/root_logger.py
+> ++++ b/mealie/core/root_logger.py
+> +@@ -9,7 +9,6 @@ DATA_DIR = determine_data_dir()
+> + 
+> + from .config import get_app_settings  # noqa E402
+> + 
+> +-LOGGER_FILE = DATA_DIR.joinpath("mealie.log")
 
-meta is missing
+This was confirmed to not work previously,

@@ -1,32 +1,31 @@
-From: "Jonathan Pulsifer" <jonathan@pulsifer.ca>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: fix 'install -o' command in cfssl.preStart service
-Date: Sun, 11 Feb 2024 18:51:43 +0000
-Message-ID: <288116.patch.0d67ba5483c3@nixpkgs.nixlore.dev>
-In-Reply-To: <288116@nixpkgs.nixlore.dev>
-References: <288116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: mitigate broken ASLR on >=2MB libraries
+Date: Sun, 11 Feb 2024 18:52:18 +0000
+Message-ID: <288073.rc1485645212@nixpkgs.nixlore.dev>
+In-Reply-To: <288073.rc1485626521@nixpkgs.nixlore.dev>
+References: <288073@nixpkgs.nixlore.dev> <288073.rc1485626521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288116/commits/0d67ba5483c30e46183047374ba6b79e639f0d9c
-X-GitHub-Login: jonpulsifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288073#discussion_r1485645212
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `-u` flag is not valid, so the cfssl prestart service is failing. Replacing it with `-o` per the man page to set the owner
----
- nixos/modules/services/cluster/kubernetes/pki.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+> @@ -590,6 +590,23 @@ let
+>        CRYPTO_DRBG_HASH                 = yes;
+>        CRYPTO_DRBG_CTR                  = yes;
+>  
+> +      # Set ARCH_MMAP_RND_{COMPAT_,}BITS to the maximum to regain ASLR entropy
+> +      # https://zolutal.github.io/aslrnt/
+> +      # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/noble/commit/?h=master-next&id=760c2b1fa1f5e95be1117bc7b80afb8441d4b002
+> +      ARCH_MMAP_RND_BITS = with stdenv.hostPlatform; mkMerge [
 
-diff --git a/nixos/modules/services/cluster/kubernetes/pki.nix b/nixos/modules/services/cluster/kubernetes/pki.nix
-index c47ceb218e66..9a01238c2391 100644
---- a/nixos/modules/services/cluster/kubernetes/pki.nix
-+++ b/nixos/modules/services/cluster/kubernetes/pki.nix
-@@ -174,7 +174,7 @@ in
-       '')
-       (optionalString cfg.genCfsslAPIToken ''
-         if [ ! -f "${cfsslAPITokenPath}" ]; then
--          install -u cfssl -m 400 <(head -c ${toString (cfsslAPITokenLength / 2)} /dev/urandom | od -An -t x | tr -d ' ') "${cfsslAPITokenPath}"
-+          install -o cfssl -m 400 <(head -c ${toString (cfsslAPITokenLength / 2)} /dev/urandom | od -An -t x | tr -d ' ') "${cfsslAPITokenPath}"
-         fi
-       '')]);
- 
+it looks like next stable kernels are also getting this patch
+
+https://lore.kernel.org/all/ZamGsyJ5JTQ9GYNL@casper.infradead.org/T/#mf00cba2a41cb6a911b49dff4afa125ac6194b120
+
+so we won't need to increase `ARCH_MMAP_RND_COMPAT_BITS`
+
+64bit ASLR entropy are still reduced by 9 bits, though

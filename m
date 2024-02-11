@@ -1,15 +1,23 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vimPlugins.neocord: init at 2024-02-10
-Date: Sun, 11 Feb 2024 15:33:06 +0000
-Message-ID: <287916.closed.1707665586@nixpkgs.nixlore.dev>
-In-Reply-To: <287916@nixpkgs.nixlore.dev>
-References: <287916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-23.11] libgit2_1_6: 1.6.4 -> 1.6.5
+Date: Sun, 11 Feb 2024 15:34:13 +0000
+Message-ID: <288047.c1937787150@nixpkgs.nixlore.dev>
+In-Reply-To: <288047@nixpkgs.nixlore.dev>
+References: <288047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287916
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288047#issuecomment-1937787150
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 288047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- biome
+- cargo-generate
+- cargo-workspaces
+- libgit2_1_6
+- nix-init

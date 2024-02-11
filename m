@@ -1,32 +1,17 @@
-From: "jthulhu" <jthulhu@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: kalamine
-Date: Sun, 11 Feb 2024 09:00:20 +0000
-Message-ID: <287971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtrack: 2023.3.23390 -> 2023.3.24329
+Date: Sun, 11 Feb 2024 09:03:12 +0000
+Message-ID: <287969.r1874327877@nixpkgs.nixlore.dev>
+In-Reply-To: <287969@nixpkgs.nixlore.dev>
+References: <287969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287971
-X-GitHub-Login: jthulhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287969#pullrequestreview-1874327877
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Kalamine is a cross-compatible keyboard layout builder.
-
-**Metadata**
-
-* homepage URL: [OneDeadKey/kalamine](https://github.com/OneDeadKey/kalamine/)
-* source URL: [OneDeadKey/kalamine](https://github.com/OneDeadKey/kalamine/)
-* license: mit
-* platforms: any (the software is written in Python)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/287971
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

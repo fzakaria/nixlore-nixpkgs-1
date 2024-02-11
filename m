@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/security/ca: enable support for compatibility bundles
-Date: Sun, 11 Feb 2024 15:10:33 +0000
-Message-ID: <286857.rc1485612367@nixpkgs.nixlore.dev>
+Date: Sun, 11 Feb 2024 15:14:53 +0000
+Message-ID: <286857.rc1485613000@nixpkgs.nixlore.dev>
 In-Reply-To: <286857.rc1485611860@nixpkgs.nixlore.dev>
 References: <286857@nixpkgs.nixlore.dev> <286857.rc1485611860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286857#discussion_r1485612367
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286857#discussion_r1485613000
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +    security.pki.enableCompatibleBundle = mkEnableOption ''usage of a compatibility bundle.
 
-Somewhat related https://github.com/NixOS/rfcs/pull/169
+Transformed into `useXYZ`.

@@ -1,51 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/17] cargo-dephell: unpin libgit2
-Date: Sun, 11 Feb 2024 22:39:56 +0000
-Message-ID: <288149.patch.f3ceb584123e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/17] turbogit: make libgit2 override local to package
+Date: Sun, 11 Feb 2024 22:39:57 +0000
+Message-ID: <288149.patch.051e7991a21e@nixpkgs.nixlore.dev>
 In-Reply-To: <288149@nixpkgs.nixlore.dev>
 References: <288149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149/commits/f3ceb584123e95482bd269ae0454fe6a4d9b12a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288149/commits/051e7991a21e98bb7ade1f603cab455712d4f429
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the last user of an old libgit2 version which cannot
+easily be updated and takes away the burden from the libgit2
+maintainers.
 ---
- pkgs/development/tools/rust/cargo-dephell/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-dephell/default.nix b/pkgs/development/tools/rust/cargo-dephell/default.nix
-index 63a8cabccefa..b01a722e5ea1 100644
---- a/pkgs/development/tools/rust/cargo-dephell/default.nix
-+++ b/pkgs/development/tools/rust/cargo-dephell/default.nix
-@@ -6,7 +6,7 @@
- , curl
- , openssl
- , darwin
--, libgit2_1_3_0
-+, libgit2
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a5c1c6d1fcb4..2549e2f91c0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20133,7 +20133,22 @@ with pkgs;
+   ttyd = callPackage ../servers/ttyd { };
  
- rustPlatform.buildRustPackage rec {
-@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage rec {
-   ] ++ lib.optionals stdenv.isDarwin [
-     curl
-     darwin.apple_sdk.frameworks.Security
--    libgit2_1_3_0
-+    libgit2
-   ];
+   turbogit = callPackage ../development/tools/turbogit {
+-    libgit2 = libgit2_1_3_0;
++    libgit2 = libgit2.overrideAttrs rec {
++      version = "1.3.0";
++      src = pkgs.fetchFromGitHub {
++        owner = "libgit2";
++        repo = "libgit2";
++        rev = "v${version}";
++        hash = "sha256-7atNkOBzX+nU1gtFQEaE+EF1L+eex+Ajhq2ocoJY920=";
++      };
++      patches = [];
++      # tests fail on old version
++      doCheck = false;
++      meta = libgit2.meta // {
++        maintainers = [];
++        knownVulnerabilities = [ "CVE-2024-24575" "CVE-2024-24577" "CVE-2022-29187" "CVE 2022-24765" ];
++      };
++    };
+   };
  
-   # update Cargo.lock to work with openssl 3
-@@ -43,6 +43,10 @@ rustPlatform.buildRustPackage rec {
-     ln -sf ${./Cargo.lock} Cargo.lock
-   '';
- 
-+  env = {
-+    LIBGIT2_NO_VENDOR = 1;
-+  };
-+
-   meta = with lib; {
-     description = "A tool to analyze the third-party dependencies imported by a rust crate or rust workspace";
-     homepage = "https://github.com/mimoo/cargo-dephell";
+   tweak = callPackage ../applications/editors/tweak { };

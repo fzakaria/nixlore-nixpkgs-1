@@ -1,30 +1,22 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sispmctl: init at 4.11
-Date: Sun, 11 Feb 2024 17:14:49 +0000
-Message-ID: <288029.rc1485631364@nixpkgs.nixlore.dev>
-In-Reply-To: <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
-References: <288029@nixpkgs.nixlore.dev> <288029.patch.57da038a87c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgx-azure-dcap-client: fix `gcc-13` build failure
+Date: Sun, 11 Feb 2024 17:16:00 +0000
+Message-ID: <287891.c1937813303@nixpkgs.nixlore.dev>
+In-Reply-To: <287891@nixpkgs.nixlore.dev>
+References: <287891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288029#discussion_r1485631364
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287891#issuecomment-1937813303
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sispmctl/package.nix b/pkgs/by-name/si/sispmctl/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  buildInputs = [
-> +    libusb-compat-0_1
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://sispmctl.sourceforge.net/";
-> +    description = "USB controlled powerstrips management software";
-> +    license = licenses.gpl2;
+Ah,the test did build two things:
 
-```suggestion
-    license = licenses.gpl2Plus;
 ```
-See https://sourceforge.net/p/sispmctl/git/ci/master/tree/src/main.c
+  /nix/store/sr0wrbjnwbyq465g3qfwcvm71afiqjxw-azure-dcap-client-1.12.1.drv
+  /nix/store/vdv0bs6inxgd8yik1q70spsbji42d6ks-azure-dcap-client-1.12.1.drv
+```
+
+Somehow one of them did not apply patches. Switching to draft until figure it out.

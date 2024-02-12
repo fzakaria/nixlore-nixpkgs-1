@@ -1,17 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ols: nightly-2023-11-04 -> 0-unstable-2024-02-09
-Date: Mon, 12 Feb 2024 12:22:46 +0000
-Message-ID: <288276.r1875125003@nixpkgs.nixlore.dev>
-In-Reply-To: <288276@nixpkgs.nixlore.dev>
-References: <288276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espflash: add installShellCompletion
+Date: Mon, 12 Feb 2024 12:23:57 +0000
+Message-ID: <288279.c1938581278@nixpkgs.nixlore.dev>
+In-Reply-To: <288279@nixpkgs.nixlore.dev>
+References: <288279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288276#pullrequestreview-1875125003
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288279#issuecomment-1938581278
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 288279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+  1 package built:
+
+- espflash

@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cue: 0.7.0 -> 0.7.1
-Date: Mon, 12 Feb 2024 18:04:11 +0000
-Message-ID: <288344.patch.326a5bd27179@nixpkgs.nixlore.dev>
-In-Reply-To: <288344@nixpkgs.nixlore.dev>
-References: <288344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: fix backport PR title format inconsistency
+Date: Mon, 12 Feb 2024 18:11:00 +0000
+Message-ID: <288328.rc1486582431@nixpkgs.nixlore.dev>
+In-Reply-To: <288328.rc1486501253@nixpkgs.nixlore.dev>
+References: <288328@nixpkgs.nixlore.dev> <288328.rc1486501253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288344/commits/326a5bd27179b01d15ac6d29bf67855e64b3e8e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1486582431
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cue/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -298,7 +298,7 @@ To manually create a backport pull request, follow [the standard pull request pr
+>  > In the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+>  
+>  - In the pull request description, link to the original pull request to `master`.
+> -  The pull request title should include `[YY.MM]` matching the release you're backporting to.
+> +  The pull request title should include `[Backport release-YY.MM]` matching the release you're backporting to.
 
-diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
-index 1afee9cd7551..ad89197fcf64 100644
---- a/pkgs/development/tools/cue/default.nix
-+++ b/pkgs/development/tools/cue/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "cue";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "cue-lang";
-     repo = "cue";
-     rev = "v${version}";
--    hash = "sha256-L2KEOnUmQ6K+VtyJEha0LBWPVt+FqNh94gi3cMg82x0=";
-+    hash = "sha256-x8DXAKrkqrZE6mxkIfjMhxZBnFbQnqWhmrvjrFjnQuc=";
-   };
- 
-   vendorHash = "sha256-Eq51sydt2eu3pSCRjepvxpU01T0vr0axx9XEk34db28=";
+Fixed it so it also mentions the staging branches.

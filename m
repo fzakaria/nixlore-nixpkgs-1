@@ -1,17 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [release-23.11] llama-cpp: 1538 -> 2105; cuda fixes
-Date: Mon, 12 Feb 2024 17:02:42 +0000
-Message-ID: <288206.c1939155918@nixpkgs.nixlore.dev>
-In-Reply-To: <288206@nixpkgs.nixlore.dev>
-References: <288206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: fix backport PR title format inconsistency
+Date: Mon, 12 Feb 2024 17:03:29 +0000
+Message-ID: <288328.rc1486501253@nixpkgs.nixlore.dev>
+In-Reply-To: <288328.patch.a1afb2cc9ac3@nixpkgs.nixlore.dev>
+References: <288328@nixpkgs.nixlore.dev> <288328.patch.a1afb2cc9ac3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288206#issuecomment-1939155918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288328#discussion_r1486501253
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are backports from master, I didn't come up with any of this. I just build tested it.
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -298,7 +298,7 @@ To manually create a backport pull request, follow [the standard pull request pr
+>  > In the case of squashed or rebased merges, the commit hash will change and the new commits can be found in the merge message at the bottom of the master pull request.
+>  
+>  - In the pull request description, link to the original pull request to `master`.
+> -  The pull request title should include `[YY.MM]` matching the release you're backporting to.
+> +  The pull request title should include `[Backport release-YY.MM]` matching the release you're backporting to.
 
-cc @happysalada
+I fail to see the value here. Also, this doesn't take into account the option to backport against stable staging branches.

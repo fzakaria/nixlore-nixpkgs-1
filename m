@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.myuplink: init at 0.2.1
-Date: Mon, 12 Feb 2024 16:22:49 +0000
-Message-ID: <288325.c1939072262@nixpkgs.nixlore.dev>
-In-Reply-To: <288325@nixpkgs.nixlore.dev>
-References: <288325@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[23.11]_liquidctl:_fix_test_for_pillow_?= =?utf-8?q?=E2=89=A5_10.2.0?=
+Date: Mon, 12 Feb 2024 16:22:59 +0000
+Message-ID: <288100.reopened.1707754979@nixpkgs.nixlore.dev>
+In-Reply-To: <288100@nixpkgs.nixlore.dev>
+References: <288100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288325#issuecomment-1939072262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288100
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for #288233 to be merged to keep the `component-packages.nix` update simple.
+Reopened.

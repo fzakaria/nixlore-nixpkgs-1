@@ -1,31 +1,30 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Add NIS One-Click-Backup
-Date: Mon, 12 Feb 2024 14:48:47 +0000
-Message-ID: <287497.rc1486289523@nixpkgs.nixlore.dev>
-In-Reply-To: <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
-References: <287497@nixpkgs.nixlore.dev> <287497.patch.ee28c27e50ce@nixpkgs.nixlore.dev>
+Date: Mon, 12 Feb 2024 14:52:09 +0000
+Message-ID: <287497.r1875412150@nixpkgs.nixlore.dev>
+In-Reply-To: <287497@nixpkgs.nixlore.dev>
+References: <287497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#discussion_r1486289523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287497#pullrequestreview-1875412150
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/one-click-backup/package.nix b/pkgs/by-name/on/one-click-backup/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Simple Program to backup folders to an external location by copying them";
-> +    homepage = "https://gitlab.com/dev-nis/nis-one-click-backup-qt";
-> +    changelog = "https://gitlab.com/dev-nis/nis-one-click-backup-qt/-/blob/${finalAttrs.version}/CHANGELOG.md";
-> +    license = licenses.gpl3Only;
-> +    maintainers = with maintainers; [ NIS ];
-> +    mainProgram = "one-click-backup";
+Changes requested.
 
-The installed executable is called `NIS_One-Click-Backup_Qt`.
+Result of `nixpkgs-review pr 287497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    mainProgram = "NIS_One-Click-Backup_Qt";
-```
+  1 package built:
+
+- one-click-backup
+
+---
+
+![image](https://github.com/NixOS/nixpkgs/assets/23431373/1cfca6f5-058c-4735-9b56-d507dd74268c)
+
+Launches. Please see the suggestion I added, then squash as explained earlier. Expected order & format of commits is:
+
+- `maintainers: add NIS`
+- `one-click-backup: init at 1.2.2.1`

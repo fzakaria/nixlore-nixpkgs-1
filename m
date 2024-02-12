@@ -1,47 +1,133 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scitoken-cpp -> scitokens-cpp
-Date: Mon, 12 Feb 2024 21:10:49 +0000
-Message-ID: <288390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scitoken-cpp -> scitokens-cpp
+Date: Mon, 12 Feb 2024 21:10:50 +0000
+Message-ID: <288390.patch.49a4e4a2c215@nixpkgs.nixlore.dev>
+In-Reply-To: <288390@nixpkgs.nixlore.dev>
+References: <288390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288390/commits/49a4e4a2c2150131928701ef044b8c002cc1c10e
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ht/htcondor/package.nix      |  4 +--
+ pkgs/by-name/sc/scitoken-cpp/package.nix  | 32 -----------------------
+ pkgs/by-name/sc/scitokens-cpp/package.nix | 32 +++++++++++++++++++++++
+ pkgs/top-level/aliases.nix                |  1 +
+ 4 files changed, 35 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/by-name/sc/scitoken-cpp/package.nix
+ create mode 100644 pkgs/by-name/sc/scitokens-cpp/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288390
-base-commit: b05b56d24858cfbc2064bda18d00a242bed5ddfb
+diff --git a/pkgs/by-name/ht/htcondor/package.nix b/pkgs/by-name/ht/htcondor/package.nix
+index f8dec4143667..4f400d1f009e 100644
+--- a/pkgs/by-name/ht/htcondor/package.nix
++++ b/pkgs/by-name/ht/htcondor/package.nix
+@@ -14,7 +14,7 @@
+ , munge
+ , voms
+ , perl
+-, scitoken-cpp
++, scitokens-cpp
+ , openssl
+ }:
+ 
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     munge
+     voms
+     perl
+-    scitoken-cpp
++    scitokens-cpp
+   ];
+ 
+ 
+diff --git a/pkgs/by-name/sc/scitoken-cpp/package.nix b/pkgs/by-name/sc/scitoken-cpp/package.nix
+deleted file mode 100644
+index f66c99900fb8..000000000000
+--- a/pkgs/by-name/sc/scitoken-cpp/package.nix
++++ /dev/null
+@@ -1,32 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libuuid, curl, sqlite, openssl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "scitoken-cpp";
+-  version = "1.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "scitokens";
+-    repo = "scitokens-cpp";
+-
+-    rev = "v1.1.0";
+-    hash = "sha256-g97Ah5Oob0iOvMQegpG/AACLZCW37kA0RpSIcKOyQnE=";
+-  };
+-
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [
+-    libuuid
+-    openssl
+-    curl
+-    sqlite
+-  ];
+-
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/scitokens/scitokens-cpp/";
+-    description =
+-      "A C++ implementation of the SciTokens library with a C library interface";
+-    platforms = platforms.linux;
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ evey ];
+-  };
+-}
+diff --git a/pkgs/by-name/sc/scitokens-cpp/package.nix b/pkgs/by-name/sc/scitokens-cpp/package.nix
+new file mode 100644
+index 000000000000..0bc01d16cf72
+--- /dev/null
++++ b/pkgs/by-name/sc/scitokens-cpp/package.nix
+@@ -0,0 +1,32 @@
++{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, libuuid, curl, sqlite, openssl }:
++
++stdenv.mkDerivation rec {
++  pname = "scitokens-cpp";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "scitokens";
++    repo = "scitokens-cpp";
++
++    rev = "v1.1.0";
++    hash = "sha256-g97Ah5Oob0iOvMQegpG/AACLZCW37kA0RpSIcKOyQnE=";
++  };
++
++  nativeBuildInputs = [ cmake pkg-config ];
++  buildInputs = [
++    libuuid
++    openssl
++    curl
++    sqlite
++  ];
++
++
++  meta = with lib; {
++    homepage = "https://github.com/scitokens/scitokens-cpp/";
++    description =
++      "A C++ implementation of the SciTokens library with a C library interface";
++    platforms = platforms.linux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ evey ];
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d94efa53ea09..eeaf485a951f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -978,6 +978,7 @@ mapAliases ({
+     https://github.com/SchildiChat/schildichat-desktop/issues/215''; # Added 2023-12-05
+   schildichat-desktop = schildichat-web;
+   schildichat-desktop-wayland = schildichat-web;
++  scitoken-cpp = scitokens-cpp; # Added 2024-02-12
+   sdlmame = throw "'sdlmame' has been renamed to/replaced by 'mame'"; # Converted to throw 2023-09-10
+   searx = throw "'searx' has been removed as it is unmaintained. Please switch to searxng"; # Added 2023-10-03
+   session-desktop-appimage = session-desktop;

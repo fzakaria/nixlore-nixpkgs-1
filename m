@@ -1,49 +1,58 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offpunk: 2.1 -> 2.2
-Date: Mon, 12 Feb 2024 21:48:07 +0000
-Message-ID: <288397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offpunk: 2.1 -> 2.2
+Date: Mon, 12 Feb 2024 21:48:08 +0000
+Message-ID: <288397.patch.1b71ae2afadc@nixpkgs.nixlore.dev>
+In-Reply-To: <288397@nixpkgs.nixlore.dev>
+References: <288397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288397/commits/1b71ae2afadc70ee65a4698c2104bd3a09a70a1a
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://lists.sr.ht/~lioploum/offpunk-users/%3C170777385215.6.13512070620790331499.266071897%40ploum.eu%3E
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/of/offpunk/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/288397
-base-commit: 452e6c82463c594e351c28bb3d002cf2736ee828
+diff --git a/pkgs/by-name/of/offpunk/package.nix b/pkgs/by-name/of/offpunk/package.nix
+index 72642b17b540..935d4c0a6140 100644
+--- a/pkgs/by-name/of/offpunk/package.nix
++++ b/pkgs/by-name/of/offpunk/package.nix
+@@ -32,7 +32,7 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "offpunk";
+-  version = "2.1";
++  version = "2.2";
+   pyproject = true;
+ 
+   disabled = python3Packages.pythonOlder "3.7";
+@@ -41,7 +41,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "~lioploum";
+     repo = "offpunk";
+     rev = "v${version}";
+-    hash = "sha256-IFqasTI2dZCauLUAq6/rvwkfraVK7SGUXpHCPEgSPGk=";
++    hash = "sha256-ygVL17qqmNB7hzw1VuYIAbirbaq4EVppWCHSvTl+/Jw=";
+   };
+ 
+   nativeBuildInputs = [ python3Packages.hatchling installShellFiles ];
+@@ -53,11 +53,12 @@ python3Packages.buildPythonApplication rec {
+ 
+   passthru.tests.version = testers.testVersion { package = offpunk; };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "A command-line and offline-first smolnet browser/feed reader";
+     homepage = src.meta.homepage;
+-    maintainers = with maintainers; [ DamienCassou ];
+-    platforms = platforms.linux;
+-    license = licenses.agpl3Plus;
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "offpunk";
++    maintainers = with lib.maintainers; [ DamienCassou ];
++    platforms = lib.platforms.linux;
+   };
+ }

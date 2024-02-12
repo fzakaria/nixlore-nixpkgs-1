@@ -1,41 +1,19 @@
-From: "Isidor Zeuner" <nix@quidecco.pl>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: disregard xz exit status in order to fix subtle decompression issues
-Date: Mon, 12 Feb 2024 23:47:32 +0000
-Message-ID: <288416.patch.ea7f363dfee1@nixpkgs.nixlore.dev>
-In-Reply-To: <288416@nixpkgs.nixlore.dev>
-References: <288416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.typeguard: refactor
+Date: Mon, 12 Feb 2024 23:49:57 +0000
+Message-ID: <288240.r1876576874@nixpkgs.nixlore.dev>
+In-Reply-To: <288240@nixpkgs.nixlore.dev>
+References: <288240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288416/commits/ea7f363dfee18a1bbc98d98e5b46eaf08811d508
-X-GitHub-Login: zeuner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288240#pullrequestreview-1876576874
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a subtle bug with unpacking `tar.xz` archives which seems to happen only on some setups, and sometimes not in a reproducible manner (https://github.com/NixOS/nixpkgs/issues/278130, https://github.com/NixOS/nixpkgs/issues/20950). On the last occurrence, it could be tracked down to `xz` failing from a `SIGPIPE`, which can happen when it's connected to `tar` through a pipe and `tar` exits earlier (see e.g. https://www.linuxquestions.org/questions/slackware-14/%5Bpatch%5D-tar-issuing-a-sigpipe-in-installpkg-4175637923/ or https://bugs.gentoo.org/573642#c5).
+Approved.
 
-Since `tar` should be able by itself to detect whether the archive is complete, I suggest to disregard the exit code from the `xz` invocation, done in this PR.
+WFM, macos 12 x86_64 & nixos x86_64
 
-Fixes  https://github.com/NixOS/nixpkgs/issues/278130 (script tested here: https://github.com/NixOS/nixpkgs/pull/286579)
-Probably also fixes https://github.com/NixOS/nixpkgs/issues/20950 (issue not reproduced here, feedback therefore welcome)
----
- pkgs/stdenv/generic/setup.sh | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 780ef709683b..b671d82b1597 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1044,7 +1044,11 @@ _defaultUnpack() {
-         case "$fn" in
-             *.tar.xz | *.tar.lzma | *.txz)
-                 # Don't rely on tar knowing about .xz.
--                xz -d < "$fn" | tar xf - --warning=no-timestamp
-+                # Since tar does not control the decompression, we need to
-+                # disregard the error code from the xz invocation. Otherwise,
-+                # it can happen that tar exits earlier, causing xz to fail
-+                # from a SIGPIPE.
-+                (xz -d < "$fn"; true) | tar xf - --warning=no-timestamp
-                 ;;
-             *.tar | *.tar.* | *.tgz | *.tbz2 | *.tbz)
-                 # GNU tar can automatically select the decompression method
+Reviewed-by: risicle <risicle@users.noreply.github.com>

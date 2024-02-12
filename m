@@ -1,31 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "sleepynix" <sleepynix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.home-assistant-chip-core: fix hash on aarch64
-Date: Mon, 12 Feb 2024 11:45:04 +0000
-Message-ID: <288275.patch.9a47ff9b6c50@nixpkgs.nixlore.dev>
-In-Reply-To: <288275@nixpkgs.nixlore.dev>
-References: <288275@nixpkgs.nixlore.dev>
+Subject: Re: mediathekview: warnings about JVM parameters at launch and missing entry in GNOME applications grid
+Date: Mon, 12 Feb 2024 11:47:00 +0000
+Message-ID: <288255.c1938524984@nixpkgs.nixlore.dev>
+In-Reply-To: <288255@nixpkgs.nixlore.dev>
+References: <288255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288275/commits/9a47ff9b6c505b336d1f9cad52aecf50cb7ac99b
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288255#issuecomment-1938524984
+X-GitHub-Login: sleepynix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/home-assistant-chip-core/default.nix         | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/home-assistant-chip-core/default.nix b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-index 3ed3b1729de9..66a232d86577 100644
---- a/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-+++ b/pkgs/development/python-modules/home-assistant-chip-core/default.nix
-@@ -37,7 +37,7 @@ buildPythonPackage rec {
-     system = {
-       "aarch64-linux" = {
-         name = "aarch64";
--        hash = "sha256-mWJ3/IKm/kcNztr7+Q9Rhjka9niGOshLvGShS3ugR6g=";
-+        hash = "sha256-UiikZ2DVhTqX6WYfiE8sp2e52BMlyoQnDjLap/efmNc=";
-       };
-       "x86_64-linux" = {
-         name = "x86_64";
+Thanks for the quick reply. Those changes will indeed close this issue. Sorry for opening it in the first place. I am new to Git and GitHub and searched for already existing open issues but not for pull requests. Do I have to close this issue now or will it be closed automatically after approval of the pr?

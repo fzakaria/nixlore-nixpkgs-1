@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python311Packages.approvaltests: 10.3.0 -> 10.4.0
-Date: Mon, 12 Feb 2024 07:36:55 +0000
-Message-ID: <288231.patch.847f22d0c299@nixpkgs.nixlore.dev>
-In-Reply-To: <288231@nixpkgs.nixlore.dev>
-References: <288231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.levenshtein: 0.24.0 -> 0.25.0
+Date: Mon, 12 Feb 2024 07:37:21 +0000
+Message-ID: <288157.c1938174104@nixpkgs.nixlore.dev>
+In-Reply-To: <288157@nixpkgs.nixlore.dev>
+References: <288157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288231/commits/847f22d0c2997b16897b6dae8027e6c6f8400049
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288157#issuecomment-1938174104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/approvaltests/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 53ad86c4ea37..6c49acf449cf 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "10.3.0";
-+  version = "10.4.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-1f0iTwLREF20Khkd4/xEfxXINJIpc4LfszsvCblS/yM=";
-+    hash = "sha256-/UsrUzCd4aYEQ4epZggk2O2esJCUG0DxRseK+s6yJd4=";
-   };
- 
-   nativeBuildInputs = [
+- `pbr` is still broken on Python 3.12
+- `pypemicro` for `pynitrokey` is `unfree`
+- `pyarrow` still uses `distutils`

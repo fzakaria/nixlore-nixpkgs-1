@@ -1,27 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localai: init at 2.8.0
-Date: Mon, 12 Feb 2024 11:58:29 +0000
-Message-ID: <288269.rc1486084570@nixpkgs.nixlore.dev>
-In-Reply-To: <288269.patch.8b0990fb5860@nixpkgs.nixlore.dev>
-References: <288269@nixpkgs.nixlore.dev> <288269.patch.8b0990fb5860@nixpkgs.nixlore.dev>
+Subject: Re: pdfarranger: theme preference greyed out (libhandy missing)
+Date: Mon, 12 Feb 2024 11:59:55 +0000
+Message-ID: <288246.c1938543812@nixpkgs.nixlore.dev>
+In-Reply-To: <288246@nixpkgs.nixlore.dev>
+References: <288246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288269#discussion_r1486084570
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/288246#issuecomment-1938543812
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/localai/package.nix b/pkgs/by-name/lo/localai/package.nix
-> @@ -0,0 +1,245 @@
-> [...]
-> +, onnxruntime
-> +, cmake
-> +, buildGoModule
-> +, pkg-config
-> +, cudaPackages
-> +, makeWrapper
-> +, runCommand
-> +, buildType ? ""
+> Thanks for your quick reply, @chewblacka . I'm new to Git and GitHub, do I have to do something now, like close this issue manually or will it be closed automatically after the changes are merged? Thanks again!
 
-`buildType` deserves a comment about its possible values
+Don't worry issue will be closed automatically when the changes are merged into master (usually by the person who does the merge).

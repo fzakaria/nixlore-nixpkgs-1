@@ -1,46 +1,19 @@
-From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just: 1.23.0 -> 1.24.0
-Date: Mon, 12 Feb 2024 02:50:52 +0000
-Message-ID: <288181.patch.8b13b3923582@nixpkgs.nixlore.dev>
-In-Reply-To: <288181@nixpkgs.nixlore.dev>
-References: <288181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 3.94.20 -> 3.95.22
+Date: Mon, 12 Feb 2024 02:53:39 +0000
+Message-ID: <288151.r1874505989@nixpkgs.nixlore.dev>
+In-Reply-To: <288151@nixpkgs.nixlore.dev>
+References: <288151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288181/commits/8b13b3923582375e2256e7c8f2aa03bae99f0f12
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/288151#pullrequestreview-1874505989
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/casey/just/compare/refs/tags/1.23.0...1.24.0
-Changelog: https://github.com/casey/just/blob/1.24.0/CHANGELOG.md
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
----
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index b24ddd16f4d7..991da4278499 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -11,17 +11,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "1.23.0";
-+  version = "1.24.0";
-   outputs = [ "out" "man" "doc" ];
- 
-   src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-GAi5wAp2o95pbjzV2Ez4BaUjLvrzEBIe9umO6Z1aGXE=";
-+    hash = "sha256-S5L8efxYpsZn51JvNVeBmA1+KtzpdYcHj7OVaG4Sckc=";
-   };
- 
--  cargoHash = "sha256-V1S4zQ/a0IAueNt81fAaw8grk7Rm7DM0+KyzzLJg+bg=";
-+  cargoHash = "sha256-wlCG3evv5VxtlfznCZSTtorZYLMiH3Wr+t6ZMq+VqFk=";
- 
-   nativeBuildInputs = [ installShellFiles mdbook ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+Tested, works for me.
+
+Reviewed-by: mjm <mjm@users.noreply.github.com>

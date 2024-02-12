@@ -1,17 +1,18 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jackwilsdon" <jackwilsdon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/stub-ld: init module"
-Date: Mon, 12 Feb 2024 19:14:23 +0000
-Message-ID: <287246.c1939373280@nixpkgs.nixlore.dev>
-In-Reply-To: <287246@nixpkgs.nixlore.dev>
-References: <287246@nixpkgs.nixlore.dev>
+Subject: Re: nixos/hardened: some packages checks fail in nix build
+Date: Mon, 12 Feb 2024 19:33:20 +0000
+Message-ID: <287194.c1939414759@nixpkgs.nixlore.dev>
+In-Reply-To: <287194@nixpkgs.nixlore.dev>
+References: <287194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287246#issuecomment-1939373280
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287194#issuecomment-1939414759
+X-GitHub-Login: jackwilsdon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has to be fixed one way or another. The error is hard to debug; I don't expect most users to be able to bisect their nixpkgs to find where the problem was introduced. I wouldn't be so adamant if it were a leaf module, but this is core to the OS. The issue has been standing for two months.
+I can only reproduce this with hardening enabled (seems like @MrQubo also has it enabled from their metadata). Some related threads on Discourse:
 
-I pushed a partial revert to be more graceful with the change. If you have a fix, then I won't push for that revert.
+* https://discourse.nixos.org/t/logrotate-config-fails-due-to-missing-group-30000/28501
+* https://discourse.nixos.org/t/cant-rebuild-the-system/32802
